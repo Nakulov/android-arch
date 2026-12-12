@@ -113,7 +113,7 @@ CI и документация:
   - [x] Задача 2: `build-logic` и плагин `strata.library` с KMP-целями
   - [x] Задача 3: Контроль публичного API
   - [x] Задача 4: Публикация
-  - [ ] Задача 5: CI и README
+  - [x] Задача 5: CI и README
   - [ ] Приёмка
 - PR 2: sample на библиотеке с подменой на артефакты
   - [ ] Задача 6: Плагины приложений sample
@@ -515,7 +515,7 @@ CI и документация:
 
 Тест: не применим — workflow проверяется прогоном CI на PR этого блока (приёмка); README — текст.
 
-- [ ] 1. `.github/workflows/build.yml`:
+- [x] 1. `.github/workflows/build.yml`:
   ```yaml
   name: build
   on:
@@ -551,7 +551,7 @@ CI и документация:
         # Публикация не уходит в сеть: проверяет, что POM и KMP-метаданные собираются для каждого модуля.
         - run: ./gradlew publishToMavenLocal
   ```
-- [ ] 2. `.github/workflows/release.yml`:
+- [x] 2. `.github/workflows/release.yml`:
   ```yaml
   # Выпуск по тегу vX.Y.Z: тег ставит task release, в его тексте — заметки выпуска. Шаги «Общее» — для всех проектов,
   # «Проектное» — свои; договор — docs/commands/release.md стандарта, «Общее и проектное». Тесты не запускаются:
@@ -617,7 +617,7 @@ CI и документация:
             GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           run: gh release create "$TAG" --verify-tag --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md"
   ```
-- [ ] 3. `README.md`:
+- [x] 3. `README.md`:
   ````markdown
   # Strata
 
@@ -647,15 +647,15 @@ CI и документация:
   в GitHub Packages. Подключение у потребителя — репозиторий `https://maven.pkg.github.com/Nakulov/android-arch`
   с тем же токеном.
   ````
-- [ ] 4. Запустить `./gradlew build` — `BUILD SUCCESSFUL` (workflow повторяет эти команды)
-- [ ] 5. Коммит
+- [x] 4. Запустить `./gradlew build` — `BUILD SUCCESSFUL` (workflow повторяет эти команды)
+- [x] 5. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew build publishToMavenLocal` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `strata-core` собирается, проверяет API и публикуется в mavenLocal тремя артефактами (задача 4, шаг 2)
+- [x] Запустить `./gradlew build publishToMavenLocal` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `strata-core` собирается, проверяет API и публикуется в mavenLocal тремя артефактами (задача 4, шаг 2)
 - [ ] Крайние случаи обработаны: сборка без `gpr.user`/`gpr.key` падает на скачивании KotestKit с ответом 401, а не раньше (`./gradlew help` проходит)
 - [ ] CI `build` на PR блока — зелёный (нет — проверить доступ пакета KotestKit для `android-arch`, «После завершения»)
-- [ ] Документация: README — раздел «Настройка токена» и «Выпуск»
+- [x] Документация: README — раздел «Настройка токена» и «Выпуск»
 
 ## PR 2: sample на библиотеке с подменой на артефакты
 **Объём:** `build-logic` sample (5 файлов), каталог, корень, настройки (3), приложения sample (5), README (1); ≈ 14 файлов
