@@ -159,8 +159,8 @@ strata-core-test:
   - [x] Приёмка
 - PR 4: Saver переводит состояние через кодировщик владельца
   - [x] Задача 5: Зависимость serialization-core
-  - [ ] Задача 6: `Saver`, `StateEncoder`, `StateDecoder`
-  - [ ] Приёмка
+  - [x] Задача 6: `Saver`, `StateEncoder`, `StateDecoder`
+  - [x] Приёмка
 - PR 5: Feature доставляет действия по порядку без потерь
   - [ ] Задача 7: Feature с Reducer и Processor
   - [ ] Приёмка
@@ -927,7 +927,7 @@ strata-core-test:
 - Создать: `strata-core/src/commonTest/kotlin/io/github/nakulov/strata/core/SaverSpec.kt`, `SaverSpecData.kt`
 - Изменить: `strata-core/api/android/strata-core.api`, `strata-core/api/desktop/strata-core.api` — порождаются
 
-- [ ] 1. Тест: кодирование сохраняемого, восстановление из сохранённого, сохранённого нет — начальное
+- [x] 1. Тест: кодирование сохраняемого, восстановление из сохранённого, сохранённого нет — начальное
 
   `SaverSpecData.kt`:
   ```kotlin
@@ -988,7 +988,7 @@ strata-core-test:
       }
   })
   ```
-- [ ] 2. Минимальный код
+- [x] 2. Минимальный код
 
   `StateEncoder.kt`:
   ```kotlin
@@ -1050,14 +1050,14 @@ strata-core-test:
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-core:desktopTest --tests '*SaverSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Обновить дампы `./gradlew :strata-core:updateLegacyAbi` — в дампах `Saver`, `StateEncoder`, `StateDecoder`; затем `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест, код и дампы вместе
+- [x] 3. Запустить `./gradlew :strata-core:desktopTest --tests '*SaverSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Обновить дампы `./gradlew :strata-core:updateLegacyAbi` — в дампах `Saver`, `StateEncoder`, `StateDecoder`; затем `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест, код и дампы вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `Saver` кодирует и восстанавливает через интерфейсы владельца
-- [ ] Крайние случаи обработаны: сохранённого нет — начальное состояние
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `Saver` кодирует и восстанавливает через интерфейсы владельца
+- [x] Крайние случаи обработаны: сохранённого нет — начальное состояние
 
 ## PR 5: Feature доставляет действия по порядку без потерь
 **Объём:** `Reducer.kt`, `PreProcessor.kt`, `PostProcessor.kt`, `Feature.kt`, `TestFeature.kt`, `FeatureSpec.kt`, `FeatureSpecData.kt`, 2 дампа API; ≈ 9 файлов
