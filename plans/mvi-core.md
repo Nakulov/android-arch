@@ -148,8 +148,8 @@ strata-core-test:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: Действия с маркерами и реакции Processor
-  - [ ] Задача 1: Маркеры действий и реакции `Out` / `Next`
-  - [ ] Приёмка
+  - [x] Задача 1: Маркеры действий и реакции `Out` / `Next`
+  - [x] Приёмка
 - PR 2: Actor запускает обработчики по стратегиям
   - [ ] Задача 2: Зависимости coroutines и MockK
   - [ ] Задача 3: Actor, Handler и стратегии
@@ -195,7 +195,7 @@ strata-core-test:
 - Создать: `strata-core/src/commonTest/kotlin/io/github/nakulov/strata/core/ReactionSpec.kt` — `Out`, `Next`, два маркера
 - Изменить: `strata-core/api/android/strata-core.api`, `strata-core/api/desktop/strata-core.api` — порождаются
 
-- [ ] 1. Тест: `Out` отдаёт News, `Next` отдаёт действие, `Next` с двумя маркерами — `IllegalArgumentException`
+- [x] 1. Тест: `Out` отдаёт News, `Next` отдаёт действие, `Next` с двумя маркерами — `IllegalArgumentException`
 
   `TestAction.kt`:
   ```kotlin
@@ -249,7 +249,7 @@ strata-core-test:
       }
   })
   ```
-- [ ] 2. Минимальный код: маркеры и реакции
+- [x] 2. Минимальный код: маркеры и реакции
 
   `Action.kt`:
   ```kotlin
@@ -319,15 +319,15 @@ strata-core-test:
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-core:desktopTest --tests '*ReactionSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Обновить дампы `./gradlew :strata-core:updateLegacyAbi` — `BUILD SUCCESSFUL`, в дампах `Action`, `Wish`, `Internal`, `Reaction$Out`, `Reaction$Next`; затем `./gradlew :strata-core:check` — `BUILD SUCCESSFUL` (падение: имя правила detekt или порог покрытия — непокрытая строка: новый случай теста по KT-TEST-7; строку не покрыть — остановиться и спросить)
-- [ ] 5. Коммит — тест, код и дампы вместе
+- [x] 3. Запустить `./gradlew :strata-core:desktopTest --tests '*ReactionSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Обновить дампы `./gradlew :strata-core:updateLegacyAbi` — `BUILD SUCCESSFUL`, в дампах `Action`, `Wish`, `Internal`, `Reaction$Out`, `Reaction$Next`; затем `./gradlew :strata-core:check` — `BUILD SUCCESSFUL` (падение: имя правила detekt или порог покрытия — непокрытая строка: новый случай теста по KT-TEST-7; строку не покрыть — остановиться и спросить)
+- [x] 5. Коммит — тест, код и дампы вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: маркеры и реакции есть в дампах API
-- [ ] Крайние случаи обработаны: `Next` с двумя маркерами — исключение
-- [ ] Вручную: временно дописать в `ReactionSpec` строку `Reaction.Next(action = TestAction.Load(id = FIRST_ID))` — `./gradlew :strata-core:compileTestKotlinDesktop` падает с `actual type is 'TestAction.Load'` (или `'Load'`), но `'Internal' was expected`; строку убрать. Компилируется — запасной путь (проверка в рантайме): остановиться и спросить
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: маркеры и реакции есть в дампах API
+- [x] Крайние случаи обработаны: `Next` с двумя маркерами — исключение
+- [x] Вручную: временно дописать в `ReactionSpec` строку `Reaction.Next(action = TestAction.Load(id = FIRST_ID))` — `./gradlew :strata-core:compileTestKotlinDesktop` падает с `actual type is 'TestAction.Load'` (или `'Load'`), но `'Internal' was expected`; строку убрать. Компилируется — запасной путь (проверка в рантайме): остановиться и спросить
 
 ## PR 2: Actor запускает обработчики по стратегиям
 **Объём:** `libs.versions.toml`, `strata-core/build.gradle.kts`, `Strategy.kt`, `Handler.kt`, `Actor.kt`, `HandlerRunner.kt`, `ActorSpec.kt`, `ActorSpecData.kt`, 2 дампа API; ≈ 10 файлов

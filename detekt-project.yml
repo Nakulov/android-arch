@@ -1,0 +1,4 @@
+ktlint:
+  ClassSignature: # KT-FMT-1; спеки — `class … : BehaviorSpec({` одной строкой, в том числе в тестовых source set'ах KMP
+    forceMultilineWhenParameterCountGreaterOrEqualThan: '1'
+    excludes: ['**/test/**', '**/*Test/**']
