@@ -448,6 +448,7 @@ strata-core-test:
   import io.kotest.core.spec.style.BehaviorSpec
   import io.mockk.confirmVerified
   import io.mockk.every
+  import io.mockk.justRun
   import io.mockk.mockk
   import io.mockk.verifySequence
   import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -466,7 +467,9 @@ strata-core-test:
       val failHandler = mockk<Handler<TestAction.Fail, Int, Int>> {
           every { strategy } returns Strategy.Merge
       }
-      val effectConsumer = mockk<(Int) -> Unit>(relaxUnitFun = true)
+      val effectConsumer = mockk<(Int) -> Unit> {
+          justRun { invoke(any()) }
+      }
       val castFunction = mockk<(TestAction) -> TestAction.Fail>()
       val mergeActor = makeActor(
           loadStrategy = Strategy.Merge,
@@ -576,7 +579,7 @@ strata-core-test:
       }
   })
   ```
-- [ ] 2. Минимальный код: стратегия, обработчик, Actor, выполнение
+- [x] 2. Минимальный код: стратегия, обработчик, Actor, выполнение
 
   `Strategy.kt`:
   ```kotlin
@@ -1120,6 +1123,7 @@ strata-core-test:
   import io.kotest.matchers.shouldBe
   import io.mockk.confirmVerified
   import io.mockk.every
+  import io.mockk.justRun
   import io.mockk.mockk
   import io.mockk.verifySequence
   import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -1141,7 +1145,9 @@ strata-core-test:
       val reloadFunction = mockk<(Int) -> Flow<Int>>()
       val preProcessor = mockk<PreProcessor<Int, Int, TestAction, Int>>()
       val postProcessor = mockk<PostProcessor<Int, Int, TestAction, Int>>()
-      val newsConsumer = mockk<(Int) -> Unit>(relaxUnitFun = true)
+      val newsConsumer = mockk<(Int) -> Unit> {
+          justRun { invoke(any()) }
+      }
       val encoder = mockk<StateEncoder<String>>()
       val decoder = mockk<StateDecoder>()
       val actor = makeFeatureActor(loadFunction, reloadFunction)
@@ -1883,6 +1889,7 @@ strata-core-test:
   import io.kotest.core.spec.IsolationMode
   import io.kotest.core.spec.style.BehaviorSpec
   import io.kotest.matchers.shouldBe
+  import io.mockk.justRun
   import io.mockk.mockk
   import io.mockk.verifySequence
   import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -1893,7 +1900,9 @@ strata-core-test:
   class FeatureTestSpec : BehaviorSpec({
       isolationMode = IsolationMode.InstancePerRoot
 
-      val newsConsumer = mockk<(List<Int>) -> Unit>(relaxUnitFun = true)
+      val newsConsumer = mockk<(List<Int>) -> Unit> {
+          justRun { invoke(any()) }
+      }
       val feature = StepFeature(makeStepActor())
 
       given(name = "сценарий отправил Continue") {
