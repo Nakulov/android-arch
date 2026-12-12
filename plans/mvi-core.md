@@ -173,7 +173,7 @@ strata-core-test:
   - [x] Приёмка
 - PR 8: `FakeFeatureHandle` для тестов шагов
   - [x] Задача 11: Модуль `strata-core-test` и `FakeFeatureHandle`
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 9: `feature.test(scope)` и README ядра
   - [ ] Задача 12: `feature.test(scope)`
   - [ ] Задача 13: README `strata-core`
@@ -1829,9 +1829,9 @@ strata-core-test:
 - [x] 6. Коммит — модуль, тест, код и дампы вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: шаг тестируется без общей фичи
-- [ ] Крайние случаи обработаны: `wishes` — снимок (случай «снимок wishes до accept»)
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: шаг тестируется без общей фичи
+- [x] Крайние случаи обработаны: `wishes` — снимок (случай «снимок wishes до accept»)
 
 ## PR 9: `feature.test(scope)` и README ядра
 **Объём:** `strata-core-test/build.gradle.kts`, `FeatureTest.kt`, `StepFeature.kt`, `FeatureTestSpec.kt`, `FeatureTestSpecData.kt`, 2 дампа API, `strata-core/README.md`; ≈ 8 файлов
