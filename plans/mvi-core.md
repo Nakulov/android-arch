@@ -170,7 +170,7 @@ strata-core-test:
   - [x] Приёмка
 - PR 7: `accept` после отмены scope пишется в лог
   - [x] Задача 10: Запись `accept` после отмены
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 8: `FakeFeatureHandle` для тестов шагов
   - [ ] Задача 11: Модуль `strata-core-test` и `FakeFeatureHandle`
   - [ ] Приёмка
@@ -1679,9 +1679,9 @@ strata-core-test:
 - [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `accept` после отмены пишет предупреждение
-- [ ] Крайние случаи обработаны: `accept` до старта в лог не пишет (очередь не закрыта — случай «два Load до старта»)
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `accept` после отмены пишет предупреждение
+- [x] Крайние случаи обработаны: `accept` до старта в лог не пишет (очередь не закрыта — случай «два Load до старта»)
 
 ## PR 8: `FakeFeatureHandle` для тестов шагов
 **Объём:** `settings.gradle.kts`, `strata-core-test/build.gradle.kts`, `FakeFeatureHandle.kt`, `StepAction.kt`, `FakeFeatureHandleSpec.kt`, 2 дампа API; ≈ 7 файлов
