@@ -468,7 +468,7 @@ strata-core-test:
           every { strategy } returns Strategy.Merge
       }
       val effectConsumer = mockk<(Int) -> Unit> {
-          justRun { invoke(any()) }
+          justRun { this@mockk(any()) }
       }
       val castFunction = mockk<(TestAction) -> TestAction.Fail>()
       val mergeActor = makeActor(
@@ -1146,7 +1146,7 @@ strata-core-test:
       val preProcessor = mockk<PreProcessor<Int, Int, TestAction, Int>>()
       val postProcessor = mockk<PostProcessor<Int, Int, TestAction, Int>>()
       val newsConsumer = mockk<(Int) -> Unit> {
-          justRun { invoke(any()) }
+          justRun { this@mockk(any()) }
       }
       val encoder = mockk<StateEncoder<String>>()
       val decoder = mockk<StateDecoder>()
@@ -1901,7 +1901,7 @@ strata-core-test:
       isolationMode = IsolationMode.InstancePerRoot
 
       val newsConsumer = mockk<(List<Int>) -> Unit> {
-          justRun { invoke(any()) }
+          justRun { this@mockk(any()) }
       }
       val feature = StepFeature(makeStepActor())
 
