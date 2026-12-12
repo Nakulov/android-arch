@@ -103,17 +103,17 @@ CI и документация:
 - Координаты: groupId `io.github.nakulov.strata`; artifactId = имя модуля, KMP добавляет `-android`, `-desktop`; версия — `version` из `gradle.properties`, выпуск — `-Pversion=X.Y.Z`.
 - Репозитории: чтение KotestKit — `gpr.user`/`gpr.key` (`~/.gradle/gradle.properties`, в CI — из `GITHUB_TOKEN`); публикация — `GitHubPackagesUsername`/`GitHubPackagesPassword` (`ORG_GRADLE_PROJECT_*` в CI).
 - Android-цель KMP: тип DSL `com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget` — extension на `kotlin { }`; не компилируется в AGP 9.5 — тот же блок с `KotlinMultiplatformAndroidLibraryExtension` того же пакета (⚠️ в «Прогресс»). Host-тесты Android у этого плагина выключены по умолчанию — тесты только на `desktop`.
-- ABI: `kotlin { abiValidation { enabled.set(true) } }` (`@OptIn(ExperimentalAbiValidation::class)`); задачи KGP 2.2+ — `checkLegacyAbi`, `updateLegacyAbi`; другое имя в 2.5 — шаг 2 задачи 3 его покажет, имя в `PublicApi.kt` меняется на показанное.
+- ABI: `kotlin { abiValidation() }` (`@OptIn(ExperimentalAbiValidation::class)`); в KGP 2.5 свойство `enabled` удалено — вызов `abiValidation()` сам включает проверку; задачи KGP 2.2+ — `checkLegacyAbi`, `updateLegacyAbi`; другое имя в 2.5 — шаг 2 задачи 3 его покажет, имя в `PublicApi.kt` меняется на показанное.
 - Поток `-Pstrata.useArtifacts`: настройки добавляют `mavenLocal()` с `includeGroup("io.github.nakulov.strata")` → плагин sample ставит `dependencySubstitution` для каждого `rootProject.subprojects` с префиксом `strata-` → разрешение берёт KMP-публикацию из `~/.m2`, Gradle module metadata выбирает вариант `-android` или `-desktop`.
 
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: сборка и публикация библиотечного модуля Strata
-  - [ ] Задача 1: Обвязка Gradle
-  - [ ] Задача 2: `build-logic` и плагин `strata.library` с KMP-целями
-  - [ ] Задача 3: Контроль публичного API
-  - [ ] Задача 4: Публикация
-  - [ ] Задача 5: CI и README
+  - [x] Задача 1: Обвязка Gradle
+  - [x] Задача 2: `build-logic` и плагин `strata.library` с KMP-целями
+  - [x] Задача 3: Контроль публичного API
+  - [x] Задача 4: Публикация
+  - [x] Задача 5: CI и README
   - [ ] Приёмка
 - PR 2: sample на библиотеке с подменой на артефакты
   - [ ] Задача 6: Плагины приложений sample
@@ -136,14 +136,14 @@ CI и документация:
 
 Тест: не применим — файлы настроек без логики; тест — запуск `./gradlew help`.
 
-- [ ] 0. Запустить `git status --short .gitignore` — пустой вывод (setup стандарта закоммичен пользователем). Не пусто — остановиться и спросить пользователя
-- [ ] 1. `.gitignore` — дописать в конец файла (после строки `.kotlin/` блока проекта):
+- [x] 0. Запустить `git status --short .gitignore` — пустой вывод (setup стандарта закоммичен пользователем). Не пусто — остановиться и спросить пользователя
+- [x] 1. `.gitignore` — дописать в конец файла (после строки `.kotlin/` блока проекта):
   ```gitignore
 
   # Gradle wrapper — единственный jar в репозитории: без него ./gradlew не запускается.
   !gradle/wrapper/gradle-wrapper.jar
   ```
-- [ ] 2. `gradle.properties`:
+- [x] 2. `gradle.properties`:
   ```properties
   # Локальная сборка — младше любой опубликованной версии; номер выпуска приходит только из тега (-Pversion).
   version=0.0.0-SNAPSHOT
@@ -152,7 +152,7 @@ CI и документация:
   org.gradle.caching=true
   org.gradle.configuration-cache=true
   ```
-- [ ] 3. `gradle/libs.versions.toml`:
+- [x] 3. `gradle/libs.versions.toml`:
   ```toml
   [versions]
   # Последние стабильные на 2026-12-12; совместимость Kotlin ↔ AGP ↔ Gradle проверена сборкой (#2).
@@ -175,7 +175,7 @@ CI и документация:
   # Плагины build-logic: версии нет — их даёт includeBuild("build-logic").
   strata-library = { id = "strata.library" }
   ```
-- [ ] 4. `settings.gradle.kts` (без `build-logic` и модулей — их добавит задача 2):
+- [x] 4. `settings.gradle.kts` (без `build-logic` и модулей — их добавит задача 2):
   ```kotlin
   pluginManagement {
       repositories {
@@ -215,12 +215,12 @@ CI и документация:
 
   rootProject.name = "strata"
   ```
-- [ ] 5. Wrapper — чужим wrapper'ом KotestKit, затем своим (второй прогон кладёт jar самой 9.9.4):
+- [x] 5. Wrapper — чужим wrapper'ом KotestKit, затем своим (второй прогон кладёт jar самой 9.9.4):
   `/Users/nakulov/projects/KotestKit/gradlew -p /Users/nakulov/projects/android-arch wrapper --gradle-version=9.9.4 --distribution-type=bin` — `BUILD SUCCESSFUL`
   `./gradlew wrapper --gradle-version=9.9.4 --distribution-type=bin` — `BUILD SUCCESSFUL`
-- [ ] 6. JDK демона: `./gradlew updateDaemonJvm --jvm-version=21` — `BUILD SUCCESSFUL`, появился `gradle/gradle-daemon-jvm.properties` с `toolchainVersion=21`
-- [ ] 7. Запустить `./gradlew help` — `BUILD SUCCESSFUL`; `git status --short gradle/wrapper` — показывает `gradle-wrapper.jar` (не спрятан `.gitignore`)
-- [ ] 8. Коммит — все файлы задачи
+- [x] 6. JDK демона: `./gradlew updateDaemonJvm --jvm-version=21` — `BUILD SUCCESSFUL`, появился `gradle/gradle-daemon-jvm.properties` с `toolchainVersion=21`
+- [x] 7. Запустить `./gradlew help` — `BUILD SUCCESSFUL`; `git status --short gradle/wrapper` — показывает `gradle-wrapper.jar` (не спрятан `.gitignore`)
+- [x] 8. Коммит — все файлы задачи
 
 ### Задача 2: `build-logic` и плагин `strata.library` с KMP-целями
 - Создать: `build-logic/settings.gradle.kts`, `build-logic/convention/build.gradle.kts`
@@ -230,7 +230,7 @@ CI и документация:
 
 Тест: не применим — `build-logic` проверяется сборкой `strata-core` (шаги 9–11); Kotest-спек в `strata-core` нет до #3.
 
-- [ ] 1. `build-logic/settings.gradle.kts`:
+- [x] 1. `build-logic/settings.gradle.kts`:
   ```kotlin
   dependencyResolutionManagement {
       repositories {
@@ -249,7 +249,7 @@ CI и документация:
   rootProject.name = "build-logic"
   include(":convention")
   ```
-- [ ] 2. `build-logic/convention/build.gradle.kts`:
+- [x] 2. `build-logic/convention/build.gradle.kts`:
   ```kotlin
   plugins {
       `kotlin-dsl`
@@ -271,7 +271,7 @@ CI и документация:
       }
   }
   ```
-- [ ] 3. `…/buildlogic/StrataBuild.kt`:
+- [x] 3. `…/buildlogic/StrataBuild.kt`:
   ```kotlin
   package io.github.nakulov.strata.buildlogic
 
@@ -286,7 +286,7 @@ CI и документация:
       const val ANDROID_MIN_SDK = 23
   }
   ```
-- [ ] 4. `…/buildlogic/Libs.kt`:
+- [x] 4. `…/buildlogic/Libs.kt`:
   ```kotlin
   package io.github.nakulov.strata.buildlogic
 
@@ -301,7 +301,7 @@ CI и документация:
       get() = extensions.getByType<VersionCatalogsExtension>()
           .named(CATALOG_NAME)
   ```
-- [ ] 5. `…/buildlogic/Namespace.kt`:
+- [x] 5. `…/buildlogic/Namespace.kt`:
   ```kotlin
   package io.github.nakulov.strata.buildlogic
 
@@ -320,7 +320,7 @@ CI и документация:
       return StrataBuild.GROUP + PACKAGE_SEPARATOR + suffix
   }
   ```
-- [ ] 6. `…/buildlogic/KotlinMultiplatform.kt`:
+- [x] 6. `…/buildlogic/KotlinMultiplatform.kt`:
   ```kotlin
   package io.github.nakulov.strata.buildlogic
 
@@ -358,7 +358,7 @@ CI и документация:
           }
   }
   ```
-- [ ] 7. `…/buildlogic/StrataLibraryPlugin.kt` (публикацию и API добавят задачи 3 и 4):
+- [x] 7. `…/buildlogic/StrataLibraryPlugin.kt` (публикацию и API добавят задачи 3 и 4):
   ```kotlin
   package io.github.nakulov.strata.buildlogic
 
@@ -382,7 +382,7 @@ CI и документация:
       }
   }
   ```
-- [ ] 8. Корень и модуль:
+- [x] 8. Корень и модуль:
   `build.gradle.kts`:
   ```kotlin
   // Плагины build-logic подключают Kotlin и AGP по id: их классы должны быть на classpath корня, иначе каждый
@@ -409,10 +409,10 @@ CI и документация:
 
   include(":strata-core")
   ```
-- [ ] 9. Запустить `./gradlew :strata-core:build` — `BUILD SUCCESSFUL`. Падает на `Unresolved reference: KotlinMultiplatformAndroidLibraryTarget` — заменить тип на `KotlinMultiplatformAndroidLibraryExtension` (тот же пакет), ⚠️ в «Прогресс»
-- [ ] 10. Запустить `./gradlew :strata-core:dependencies --configuration desktopTestRuntimeClasspath` — в выводе `io.github.nakulov:kotestkit:2.3.1` и `io.kotest:kotest-runner-junit5` (KotestKit разрешается из GitHub Packages)
-- [ ] 11. Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] 12. Коммит
+- [x] 9. Запустить `./gradlew :strata-core:build` — `BUILD SUCCESSFUL`. Падает на `Unresolved reference: KotlinMultiplatformAndroidLibraryTarget` — заменить тип на `KotlinMultiplatformAndroidLibraryExtension` (тот же пакет), ⚠️ в «Прогресс»
+- [x] 10. Запустить `./gradlew :strata-core:dependencies --configuration desktopTestRuntimeClasspath` — в выводе `io.github.nakulov:kotestkit:2.3.1` и `io.kotest:kotest-runner-junit5` (KotestKit разрешается из GitHub Packages)
+- [x] 11. Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] 12. Коммит
 
 ### Задача 3: Контроль публичного API
 - Создать: `…/buildlogic/PublicApi.kt`
@@ -421,7 +421,7 @@ CI и документация:
 
 Тест: не применим — проверка — `check` проходит с дампом и падает на его расхождении (шаги 4–5).
 
-- [ ] 1. `…/buildlogic/PublicApi.kt`:
+- [x] 1. `…/buildlogic/PublicApi.kt`:
   ```kotlin
   package io.github.nakulov.strata.buildlogic
 
@@ -438,9 +438,7 @@ CI и документация:
   internal fun Project.configurePublicApi() {
       extensions.configure<KotlinMultiplatformExtension> {
           explicitApi()
-          abiValidation {
-              enabled.set(true)
-          }
+          abiValidation()
       }
       tasks.named(CHECK_TASK) {
           dependsOn(CHECK_ABI_TASK)
@@ -451,11 +449,11 @@ CI и документация:
   ```kotlin
           target.configurePublicApi()
   ```
-- [ ] 2. Запустить `./gradlew :strata-core:tasks --all` — в выводе `checkLegacyAbi` и `updateLegacyAbi`. Имена другие — заменить `CHECK_ABI_TASK` и команду шага 3 на показанные, ⚠️ в «Прогресс»
-- [ ] 3. Запустить `./gradlew :strata-core:updateLegacyAbi` — `BUILD SUCCESSFUL`, дамп в `strata-core/api/`
-- [ ] 4. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`; в выводе `--dry-run` той же команды есть `:strata-core:checkLegacyAbi`
-- [ ] 5. Проверка падения: дописать в конец любого файла из `strata-core/api/` строку `public final class Fake {}` (Edit), запустить `./gradlew :strata-core:check` — падает на `checkLegacyAbi` с расхождением дампа (`API check failed`); вернуть дамп — `./gradlew :strata-core:updateLegacyAbi` (дамп ещё не в git), `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — `PublicApi.kt`, плагин и всё из `strata-core/api/`
+- [x] 2. Запустить `./gradlew :strata-core:tasks --all` — в выводе `checkLegacyAbi` и `updateLegacyAbi`. Имена другие — заменить `CHECK_ABI_TASK` и команду шага 3 на показанные, ⚠️ в «Прогресс»
+- [x] 3. Запустить `./gradlew :strata-core:updateLegacyAbi` — `BUILD SUCCESSFUL`, дамп в `strata-core/api/`
+- [x] 4. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`; в выводе `--dry-run` той же команды есть `:strata-core:checkLegacyAbi`
+- [x] 5. Проверка падения: дописать в конец любого файла из `strata-core/api/` строку `public final class Fake {}` (Edit), запустить `./gradlew :strata-core:check` — падает на `checkLegacyAbi` с расхождением дампа (`API check failed`); вернуть дамп — `./gradlew :strata-core:updateLegacyAbi` (дамп ещё не в git), `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — `PublicApi.kt`, плагин и всё из `strata-core/api/`
 
 ### Задача 4: Публикация
 - Создать: `…/buildlogic/Publishing.kt`
@@ -463,7 +461,7 @@ CI и документация:
 
 Тест: не применим — проверка — содержимое mavenLocal после `publishToMavenLocal` (шаги 2–3).
 
-- [ ] 1. `…/buildlogic/Publishing.kt`:
+- [x] 1. `…/buildlogic/Publishing.kt`:
   ```kotlin
   package io.github.nakulov.strata.buildlogic
 
@@ -472,6 +470,7 @@ CI и документация:
   import org.gradle.api.publish.PublishingExtension
   import org.gradle.api.publish.maven.MavenPublication
   import org.gradle.kotlin.dsl.configure
+  import org.gradle.kotlin.dsl.credentials
   import org.gradle.kotlin.dsl.withType
 
   private const val MAVEN_PUBLISH_PLUGIN = "maven-publish"
@@ -506,17 +505,17 @@ CI и документация:
   ```kotlin
           target.configurePublishing()
   ```
-- [ ] 2. Запустить `./gradlew publishToMavenLocal` — `BUILD SUCCESSFUL`; `ls ~/.m2/repository/io/github/nakulov/strata` — `strata-core`, `strata-core-android`, `strata-core-desktop`; в каждой — папка `0.0.0-SNAPSHOT`
-- [ ] 3. Запустить `unzip -p ~/.m2/repository/io/github/nakulov/strata/strata-core-android/0.0.0-SNAPSHOT/strata-core-android-0.0.0-SNAPSHOT.aar AndroidManifest.xml` — `package="io.github.nakulov.strata.core"`
-- [ ] 4. Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит
+- [x] 2. Запустить `./gradlew publishToMavenLocal` — `BUILD SUCCESSFUL`; `ls ~/.m2/repository/io/github/nakulov/strata` — `strata-core`, `strata-core-android`, `strata-core-desktop`; в каждой — папка `0.0.0-SNAPSHOT`
+- [x] 3. Запустить `unzip -p ~/.m2/repository/io/github/nakulov/strata/strata-core-android/0.0.0-SNAPSHOT/strata-core-android-0.0.0-SNAPSHOT.aar AndroidManifest.xml` — `package="io.github.nakulov.strata.core"`
+- [x] 4. Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит
 
 ### Задача 5: CI и README
 - Создать: `.github/workflows/build.yml`, `.github/workflows/release.yml`, `README.md`
 
 Тест: не применим — workflow проверяется прогоном CI на PR этого блока (приёмка); README — текст.
 
-- [ ] 1. `.github/workflows/build.yml`:
+- [x] 1. `.github/workflows/build.yml`:
   ```yaml
   name: build
   on:
@@ -552,7 +551,7 @@ CI и документация:
         # Публикация не уходит в сеть: проверяет, что POM и KMP-метаданные собираются для каждого модуля.
         - run: ./gradlew publishToMavenLocal
   ```
-- [ ] 2. `.github/workflows/release.yml`:
+- [x] 2. `.github/workflows/release.yml`:
   ```yaml
   # Выпуск по тегу vX.Y.Z: тег ставит task release, в его тексте — заметки выпуска. Шаги «Общее» — для всех проектов,
   # «Проектное» — свои; договор — docs/commands/release.md стандарта, «Общее и проектное». Тесты не запускаются:
@@ -618,7 +617,7 @@ CI и документация:
             GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           run: gh release create "$TAG" --verify-tag --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md"
   ```
-- [ ] 3. `README.md`:
+- [x] 3. `README.md`:
   ````markdown
   # Strata
 
@@ -648,15 +647,15 @@ CI и документация:
   в GitHub Packages. Подключение у потребителя — репозиторий `https://maven.pkg.github.com/Nakulov/android-arch`
   с тем же токеном.
   ````
-- [ ] 4. Запустить `./gradlew build` — `BUILD SUCCESSFUL` (workflow повторяет эти команды)
-- [ ] 5. Коммит
+- [x] 4. Запустить `./gradlew build` — `BUILD SUCCESSFUL` (workflow повторяет эти команды)
+- [x] 5. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew build publishToMavenLocal` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `strata-core` собирается, проверяет API и публикуется в mavenLocal тремя артефактами (задача 4, шаг 2)
-- [ ] Крайние случаи обработаны: сборка без `gpr.user`/`gpr.key` падает на скачивании KotestKit с ответом 401, а не раньше (`./gradlew help` проходит)
+- [x] Запустить `./gradlew build publishToMavenLocal` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `strata-core` собирается, проверяет API и публикуется в mavenLocal тремя артефактами (задача 4, шаг 2)
+- [x] Крайние случаи обработаны: сборка без `gpr.user`/`gpr.key` падает на скачивании KotestKit с ответом 401, а не раньше (`./gradlew help` проходит)
 - [ ] CI `build` на PR блока — зелёный (нет — проверить доступ пакета KotestKit для `android-arch`, «После завершения»)
-- [ ] Документация: README — раздел «Настройка токена» и «Выпуск»
+- [x] Документация: README — раздел «Настройка токена» и «Выпуск»
 
 ## PR 2: sample на библиотеке с подменой на артефакты
 **Объём:** `build-logic` sample (5 файлов), каталог, корень, настройки (3), приложения sample (5), README (1); ≈ 14 файлов

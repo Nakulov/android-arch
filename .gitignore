@@ -1,3 +1,24 @@
+# >>> engineering-standards
+# Общий блок стандарта: его пишет и сверяет setup, правки внутри перезапишутся. Строки проекта — ниже блока,
+# в том числе исключения через «!» (последняя подходящая строка выигрывает).
+.DS_Store
+.idea/*
+.gradle/
+.kotlin/
+build/
+local.properties
+*.hprof
+hs_err_pid*
+__pycache__/
+.coverage
+.venv/
+node_modules/
+.claude/worktrees/
+.worktrees/
+plans/done/
+plans/journal/
+# <<< engineering-standards
+
 # Compiled class file
 *.class
 
@@ -25,3 +46,6 @@ replay_pid*
 
 # Kotlin Gradle plugin data, see https://kotlinlang.org/docs/whatsnew20.html#new-directory-for-kotlin-data-in-gradle-projects
 .kotlin/
+
+# Gradle wrapper — единственный jar в репозитории: без него ./gradlew не запускается.
+!gradle/wrapper/gradle-wrapper.jar
