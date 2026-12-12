@@ -90,6 +90,16 @@ public abstract interface class io/github/nakulov/strata/core/StateEncoder {
 	public abstract fun encode (Lkotlinx/serialization/SerializationStrategy;Ljava/lang/Object;)Ljava/lang/Object;
 }
 
+public final class io/github/nakulov/strata/core/StrataCore {
+	public static final field INSTANCE Lio/github/nakulov/strata/core/StrataCore;
+	public final fun getLogger ()Lio/github/nakulov/strata/core/StrataCoreLogger;
+	public final fun setLogger (Lio/github/nakulov/strata/core/StrataCoreLogger;)V
+}
+
+public abstract interface class io/github/nakulov/strata/core/StrataCoreLogger {
+	public abstract fun warn (Ljava/lang/String;)V
+}
+
 public abstract interface annotation class io/github/nakulov/strata/core/StrataTestApi : java/lang/annotation/Annotation {
 }
 
