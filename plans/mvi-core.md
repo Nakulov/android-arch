@@ -158,7 +158,7 @@ strata-core-test:
   - [x] Задача 4: `FeatureHandle` и `accept`
   - [x] Приёмка
 - PR 4: Saver переводит состояние через кодировщик владельца
-  - [ ] Задача 5: Зависимость serialization-core
+  - [x] Задача 5: Зависимость serialization-core
   - [ ] Задача 6: `Saver`, `StateEncoder`, `StateDecoder`
   - [ ] Приёмка
 - PR 5: Feature доставляет действия по порядку без потерь
@@ -911,16 +911,16 @@ strata-core-test:
 
 Тест: не применим — сборка без логики; проверка — сборка модуля.
 
-- [ ] 1. `gradle/libs.versions.toml` — в `[versions]` после `kotlinx-coroutines`: `kotlinx-serialization = "1.13.0"`; в `# Strata` после `kotlinx-coroutines-core`:
+- [x] 1. `gradle/libs.versions.toml` — в `[versions]` после `kotlinx-coroutines`: `kotlinx-serialization = "1.13.0"`; в `# Strata` после `kotlinx-coroutines-core`:
   ```toml
   kotlinx-serialization-core = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "kotlinx-serialization" }
   ```
-- [ ] 2. `strata-core/build.gradle.kts` — в `commonMain.dependencies` после `api(libs.kotlinx.coroutines.core)`:
+- [x] 2. `strata-core/build.gradle.kts` — в `commonMain.dependencies` после `api(libs.kotlinx.coroutines.core)`:
   ```kotlin
               api(libs.kotlinx.serialization.core)
   ```
-- [ ] 3. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит
+- [x] 3. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит
 
 ### Задача 6: `Saver`, `StateEncoder`, `StateDecoder`
 - Создать: `strata-core/src/commonMain/kotlin/io/github/nakulov/strata/core/Saver.kt`, `StateEncoder.kt`, `StateDecoder.kt`

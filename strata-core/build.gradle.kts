@@ -6,6 +6,7 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             api(libs.kotlinx.coroutines.core)
+            api(libs.kotlinx.serialization.core)
         }
         commonTest.dependencies {
             implementation(libs.kotlinx.coroutines.test)
