@@ -155,8 +155,8 @@ strata-core-test:
   - [x] Задача 3: Actor, Handler и стратегии
   - [x] Приёмка
 - PR 3: `FeatureHandle` принимает только Wish
-  - [ ] Задача 4: `FeatureHandle` и `accept`
-  - [ ] Приёмка
+  - [x] Задача 4: `FeatureHandle` и `accept`
+  - [x] Приёмка
 - PR 4: Saver переводит состояние через кодировщик владельца
   - [ ] Задача 5: Зависимость serialization-core
   - [ ] Задача 6: `Saver`, `StateEncoder`, `StateDecoder`
@@ -793,7 +793,7 @@ strata-core-test:
 - Создать: `strata-core/src/commonTest/kotlin/io/github/nakulov/strata/core/FeatureHandleSpec.kt`
 - Изменить: `strata-core/api/android/strata-core.api`, `strata-core/api/desktop/strata-core.api` — порождаются
 
-- [ ] 1. Тест: `accept(Wish)` доходит до `receive`, два маркера — `IllegalArgumentException`
+- [x] 1. Тест: `accept(Wish)` доходит до `receive`, два маркера — `IllegalArgumentException`
 
   `RecordingFeatureHandle.kt`:
   ```kotlin
@@ -843,7 +843,7 @@ strata-core-test:
       }
   })
   ```
-- [ ] 2. Минимальный код: маркер согласия и `FeatureHandle`
+- [x] 2. Минимальный код: маркер согласия и `FeatureHandle`
 
   `StrataTestApi.kt`:
   ```kotlin
@@ -893,15 +893,15 @@ strata-core-test:
       send(wish)
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-core:desktopTest --tests '*FeatureHandleSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Обновить дампы `./gradlew :strata-core:updateLegacyAbi` — в дампах `StrataTestApi`, `FeatureHandle`, `FeatureHandleKt.accept`; затем `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест, код и дампы вместе
+- [x] 3. Запустить `./gradlew :strata-core:desktopTest --tests '*FeatureHandleSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Обновить дампы `./gradlew :strata-core:updateLegacyAbi` — в дампах `StrataTestApi`, `FeatureHandle`, `FeatureHandleKt.accept`; затем `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест, код и дампы вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `accept` доставляет Wish, два маркера — исключение
-- [ ] Крайние случаи обработаны: двойник без согласия `@OptIn(StrataTestApi::class)` не компилируется (сообщение `requires opt-in to be implemented: FeatureHandle наследует только тестовый двойник…`)
-- [ ] Вручную: временно дописать в `FeatureHandleSpec` строку `handle.accept(TestAction.Reload)` — `./gradlew :strata-core:compileTestKotlinDesktop` падает с `actual type is 'TestAction.Reload'` (или `'Reload'`); строку убрать. Компилируется — запасной путь (проверка в рантайме): остановиться и спросить
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `accept` доставляет Wish, два маркера — исключение
+- [x] Крайние случаи обработаны: двойник без согласия `@OptIn(StrataTestApi::class)` не компилируется (сообщение `requires opt-in to be implemented: FeatureHandle наследует только тестовый двойник…`)
+- [x] Вручную: временно дописать в `FeatureHandleSpec` строку `handle.accept(TestAction.Reload)` — `./gradlew :strata-core:compileTestKotlinDesktop` падает с `actual type is 'TestAction.Reload'` (или `'Reload'`); строку убрать. Компилируется — запасной путь (проверка в рантайме): остановиться и спросить
 
 ## PR 4: Saver переводит состояние через кодировщик владельца
 **Объём:** `libs.versions.toml`, `strata-core/build.gradle.kts`, `Saver.kt`, `StateEncoder.kt`, `StateDecoder.kt`, `SaverSpec.kt`, `SaverSpecData.kt`, 2 дампа API; ≈ 9 файлов
