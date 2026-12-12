@@ -14,7 +14,7 @@ import kotlinx.coroutines.launch
  * Feature<…>(initialState = …, actor = actor, reducer = SearchReducer)` — все члены базы `final`.
  * Действия принимаются с любого потока, по порядку и без потерь; обработчики [Actor] запускаются в scope владельца;
  * каждый Effect проходит [PreProcessor] → [Reducer] → [PostProcessor] в одной корутине. Жизнь фичи — scope
- * владельца: [start] запускает, отмена scope завершает, после неё действия игнорируются.
+ * владельца: [start] запускает, отмена scope завершает, после неё действия игнорируются с предупреждением в [StrataCore.logger].
  */
 // abstract — чтобы у каждой фичи был свой именованный тип: DI, конструктор ViewModel, debug-сообщения.
 @Suppress("AbstractClassCanBeConcreteClass")
@@ -50,7 +50,11 @@ public abstract class Feature<ACTION : Action, STATE, EFFECT : Any, NEWS : Any>(
     }
 
     final override fun receive(action: ACTION) {
-        tasks.trySend { actionConsumer(action, mutableState.value) }
+        val result = tasks.trySend { actionConsumer(action, mutableState.value) }
+        if (result.isClosed) {
+            StrataCore.logger
+                .warn(message = "${this::class.simpleName}: accept после отмены scope — $action")
+        }
     }
 
     /**

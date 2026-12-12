@@ -12,6 +12,7 @@ import io.mockk.confirmVerified
 import io.mockk.every
 import io.mockk.justRun
 import io.mockk.mockk
+import io.mockk.mockkObject
 import io.mockk.verifySequence
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.cancel
@@ -37,6 +38,7 @@ class FeatureSpec : BehaviorSpec({
     }
     val encoder = mockk<StateEncoder<String>>()
     val decoder = mockk<StateDecoder>()
+    val logger = mockk<StrataCoreLogger>(relaxUnitFun = true)
     val actor = makeFeatureActor(loadFunction, reloadFunction)
 
     given(name = "два Load до старта и до подписки на News") {
@@ -107,13 +109,17 @@ class FeatureSpec : BehaviorSpec({
         feature.start(scope)
         scope.cancel()
         scope.advanceUntilIdle()
-        `when` {
-            feature.accept(TestAction.Load(id = FIRST_ID))
-            scope.advanceUntilIdle()
-            then {
-                feature.state
-                    .value shouldBe INITIAL_STATE
-                confirmVerified(loadFunction)
+        mockkObject(StrataCore) {
+            every { StrataCore.logger } returns logger
+            `when` {
+                feature.accept(TestAction.Load(id = FIRST_ID))
+                scope.advanceUntilIdle()
+                then {
+                    feature.state
+                        .value shouldBe INITIAL_STATE
+                    confirmVerified(loadFunction)
+                    verifySequence { logger.warn(message = "TestFeature: accept после отмены scope — Load(id=1)") }
+                }
             }
         }
     }
