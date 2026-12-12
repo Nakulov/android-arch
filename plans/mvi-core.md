@@ -169,7 +169,7 @@ strata-core-test:
   - [x] Задача 9: `StrataCoreLogger` и лог платформы
   - [x] Приёмка
 - PR 7: `accept` после отмены scope пишется в лог
-  - [ ] Задача 10: Запись `accept` после отмены
+  - [x] Задача 10: Запись `accept` после отмены
   - [ ] Приёмка
 - PR 8: `FakeFeatureHandle` для тестов шагов
   - [ ] Задача 11: Модуль `strata-core-test` и `FakeFeatureHandle`
@@ -1635,7 +1635,7 @@ strata-core-test:
 - Изменить: `strata-core/src/commonMain/kotlin/io/github/nakulov/strata/core/Feature.kt` — `receive`, KDoc класса
 - Изменить: `strata-core/src/commonTest/kotlin/io/github/nakulov/strata/core/FeatureSpec.kt` — случай «accept после отмены scope»
 
-- [ ] 1. Падающий тест: в `FeatureSpec` импорт `io.mockk.mockkObject`, на уровне спеки после `val decoder`:
+- [x] 1. Падающий тест: в `FeatureSpec` импорт `io.mockk.mockkObject`, на уровне спеки после `val decoder`:
   ```kotlin
       val logger = mockk<StrataCoreLogger>(relaxUnitFun = true)
   ```
@@ -1662,8 +1662,8 @@ strata-core-test:
           }
       }
   ```
-- [ ] 2. Запустить `./gradlew :strata-core:desktopTest --tests '*FeatureSpec*'` — падает на проверке `verifySequence` случая «accept после отмены scope»: `Verification failed` — вызов `warn` не записан (падение на компиляции — разобраться до кода)
-- [ ] 3. Минимальный код: `Feature.receive`
+- [x] 2. Запустить `./gradlew :strata-core:desktopTest --tests '*FeatureSpec*'` — падает на проверке `verifySequence` случая «accept после отмены scope»: `Verification failed` — вызов `warn` не записан (падение на компиляции — разобраться до кода)
+- [x] 3. Минимальный код: `Feature.receive`
   ```kotlin
       final override fun receive(action: ACTION) {
           val result = tasks.trySend { actionConsumer(action, mutableState.value) }
@@ -1674,9 +1674,9 @@ strata-core-test:
       }
   ```
   KDoc класса `Feature`, последнее предложение: «…отмена scope завершает, после неё действия игнорируются с предупреждением в [StrataCore.logger].»
-- [ ] 4. Запустить `./gradlew :strata-core:desktopTest --tests '*FeatureSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :strata-core:desktopTest --tests '*FeatureSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
 - [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
