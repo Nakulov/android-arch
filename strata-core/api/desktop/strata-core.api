@@ -1,0 +1,34 @@
+public abstract interface class io/github/nakulov/strata/core/Action {
+}
+
+public abstract interface class io/github/nakulov/strata/core/Internal : io/github/nakulov/strata/core/Action {
+}
+
+public abstract interface class io/github/nakulov/strata/core/Reaction {
+}
+
+public final class io/github/nakulov/strata/core/Reaction$Next : io/github/nakulov/strata/core/Reaction {
+	public fun <init> (Lio/github/nakulov/strata/core/Internal;)V
+	public final fun component1 ()Lio/github/nakulov/strata/core/Internal;
+	public final fun copy (Lio/github/nakulov/strata/core/Internal;)Lio/github/nakulov/strata/core/Reaction$Next;
+	public static synthetic fun copy$default (Lio/github/nakulov/strata/core/Reaction$Next;Lio/github/nakulov/strata/core/Internal;ILjava/lang/Object;)Lio/github/nakulov/strata/core/Reaction$Next;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAction ()Lio/github/nakulov/strata/core/Internal;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/nakulov/strata/core/Reaction$Out : io/github/nakulov/strata/core/Reaction {
+	public fun <init> (Ljava/lang/Object;)V
+	public final fun component1 ()Ljava/lang/Object;
+	public final fun copy (Ljava/lang/Object;)Lio/github/nakulov/strata/core/Reaction$Out;
+	public static synthetic fun copy$default (Lio/github/nakulov/strata/core/Reaction$Out;Ljava/lang/Object;ILjava/lang/Object;)Lio/github/nakulov/strata/core/Reaction$Out;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getNews ()Ljava/lang/Object;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class io/github/nakulov/strata/core/Wish : io/github/nakulov/strata/core/Action {
+}
+
