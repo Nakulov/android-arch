@@ -93,7 +93,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: сборка и CI проверяют Strata detekt и порогом покрытия стандарта
-  - [ ] Задача 1: плагин `standards.kotlin` доступен сборке
+  - [x] Задача 1: плагин `standards.kotlin` доступен сборке
   - [ ] Задача 2: `strata-core` под detekt и Kover
   - [ ] Задача 3: sample-десктоп под detekt и Kover
   - [ ] Задача 4: токен GitHub Packages из секрета в CI и README
@@ -114,7 +114,7 @@
 Тест: не применим — настройка сборки без логики; проверка — разрешение плагина при настройке (`apply false` скачивает маркер и плагин).
 Проверки языка: `./gradlew check` в этой задаче не меняется — плагин ещё не применён ни к одному модулю.
 
-- [ ] 1. `gradle/libs.versions.toml`: после строки `androidx-activity = "1.13.0"` (`:7`) добавить версию, в конец `[plugins]` перед комментарием плагинов `build-logic` (`:29`) — плагин:
+- [x] 1. `gradle/libs.versions.toml`: после строки `androidx-activity = "1.13.0"` (`:7`) добавить версию, в конец `[plugins]` перед комментарием плагинов `build-logic` (`:29`) — плагин:
   ```toml
   [versions]
   # Последние стабильные на 2026-12-12; совместимость Kotlin ↔ AGP ↔ Gradle проверена сборкой (#2).
@@ -131,7 +131,7 @@
 
   # Плагины build-logic: версии нет — их даёт includeBuild("build-logic").
   ```
-- [ ] 2. `build.gradle.kts` целиком:
+- [x] 2. `build.gradle.kts` целиком:
   ```kotlin
   // Плагины build-logic подключают Kotlin, AGP, Compose и standards.kotlin по id: их классы должны быть на classpath
   // корня, иначе каждый модуль загрузит свою копию плагина.
@@ -145,7 +145,7 @@
       alias(libs.plugins.standards.kotlin) apply false
   }
   ```
-- [ ] 3. `settings.gradle.kts`: блок `pluginManagement` (`:1-8`) целиком:
+- [x] 3. `settings.gradle.kts`: блок `pluginManagement` (`:1-8`) целиком:
   ```kotlin
   pluginManagement {
       includeBuild(/* rootProject = */ "build-logic")
@@ -171,9 +171,9 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew help` — `BUILD SUCCESSFUL`; падение — ошибка разрешения плагина `standards.kotlin` (401 или нет учётных данных — нет `gpr.user`/`gpr.key` в `~/.gradle/gradle.properties`; «not found» — нет репозитория в `pluginManagement`).
-- [ ] 5. Запустить `./gradlew check` — `BUILD SUCCESSFUL` (сборка как до задачи).
-- [ ] 6. Коммит «Плагин standards.kotlin доступен сборке» — три файла.
+- [x] 4. Запустить `./gradlew help` — `BUILD SUCCESSFUL`; падение — ошибка разрешения плагина `standards.kotlin` (401 или нет учётных данных — нет `gpr.user`/`gpr.key` в `~/.gradle/gradle.properties`; «not found» — нет репозитория в `pluginManagement`).
+- [x] 5. Запустить `./gradlew check` — `BUILD SUCCESSFUL` (сборка как до задачи).
+- [x] 6. Коммит «Плагин standards.kotlin доступен сборке» — три файла.
 
 ### Задача 2: `strata-core` под detekt и Kover
 - Изменить: `build-logic/convention/src/main/kotlin/io/github/nakulov/strata/buildlogic/StrataLibraryPlugin.kt:6-22` — применяет `standards.kotlin`
