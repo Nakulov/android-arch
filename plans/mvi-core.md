@@ -166,7 +166,7 @@ strata-core-test:
   - [x] Приёмка
 - PR 6: Лог ядра на Android и десктопе
   - [x] Задача 8: Host-тесты Android
-  - [ ] Задача 9: `StrataCoreLogger` и лог платформы
+  - [x] Задача 9: `StrataCoreLogger` и лог платформы
   - [ ] Приёмка
 - PR 7: `accept` после отмены scope пишется в лог
   - [ ] Задача 10: Запись `accept` после отмены
@@ -1472,7 +1472,7 @@ strata-core-test:
 - Создать: `strata-core/src/desktopTest/kotlin/io/github/nakulov/strata/core/PlatformLoggerSpec.kt`
 - Изменить: `strata-core/api/android/strata-core.api`, `strata-core/api/desktop/strata-core.api` — порождаются
 
-- [ ] 1. Тест: лог Android пишет `Log.w` с тегом `Strata`, лог десктопа пишет сообщение в поток
+- [x] 1. Тест: лог Android пишет `Log.w` с тегом `Strata`, лог десктопа пишет сообщение в поток
 
   `androidHostTest/.../PlatformLoggerSpec.kt`:
   ```kotlin
@@ -1549,7 +1549,7 @@ strata-core-test:
       }
   })
   ```
-- [ ] 2. Минимальный код
+- [x] 2. Минимальный код
 
   `StrataCoreLogger.kt`:
   ```kotlin
@@ -1619,9 +1619,9 @@ strata-core-test:
       return StrataCoreLogger { message -> stream.println(message) }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-core:testAndroidHostTest --tests '*PlatformLoggerSpec*'` — `BUILD SUCCESSFUL`; `./gradlew :strata-core:desktopTest --tests '*PlatformLoggerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Обновить дампы `./gradlew :strata-core:updateLegacyAbi` — в дампах `StrataCoreLogger`, `StrataCore`; затем `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тесты, код и дампы вместе
+- [x] 3. Запустить `./gradlew :strata-core:testAndroidHostTest --tests '*PlatformLoggerSpec*'` — `BUILD SUCCESSFUL`; `./gradlew :strata-core:desktopTest --tests '*PlatformLoggerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Обновить дампы `./gradlew :strata-core:updateLegacyAbi` — в дампах `StrataCoreLogger`, `StrataCore`; затем `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тесты, код и дампы вместе
 
 ### Приёмка
 - [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
