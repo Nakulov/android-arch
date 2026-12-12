@@ -7,6 +7,17 @@ public abstract class io/github/nakulov/strata/core/Actor {
 	public final fun register (Lkotlin/reflect/KClass;Lio/github/nakulov/strata/core/Handler;Lkotlin/jvm/functions/Function1;)V
 }
 
+public abstract class io/github/nakulov/strata/core/Feature : io/github/nakulov/strata/core/FeatureHandle {
+	public fun <init> (Ljava/lang/Object;Lio/github/nakulov/strata/core/Actor;Lio/github/nakulov/strata/core/Reducer;Lio/github/nakulov/strata/core/PreProcessor;Lio/github/nakulov/strata/core/PostProcessor;Lio/github/nakulov/strata/core/Saver;)V
+	public synthetic fun <init> (Ljava/lang/Object;Lio/github/nakulov/strata/core/Actor;Lio/github/nakulov/strata/core/Reducer;Lio/github/nakulov/strata/core/PreProcessor;Lio/github/nakulov/strata/core/PostProcessor;Lio/github/nakulov/strata/core/Saver;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getNews ()Lkotlinx/coroutines/flow/Flow;
+	public final fun getState ()Lkotlinx/coroutines/flow/StateFlow;
+	protected final fun receive (Lio/github/nakulov/strata/core/Action;)V
+	public final fun restoreState (Lio/github/nakulov/strata/core/StateDecoder;)V
+	public final fun saveState (Lio/github/nakulov/strata/core/StateEncoder;)Ljava/lang/Object;
+	public final fun start (Lkotlinx/coroutines/CoroutineScope;)V
+}
+
 public abstract class io/github/nakulov/strata/core/FeatureHandle {
 	public fun <init> ()V
 	public abstract fun getState ()Lkotlinx/coroutines/flow/StateFlow;
@@ -25,6 +36,14 @@ public abstract class io/github/nakulov/strata/core/Handler {
 }
 
 public abstract interface class io/github/nakulov/strata/core/Internal : io/github/nakulov/strata/core/Action {
+}
+
+public abstract interface class io/github/nakulov/strata/core/PostProcessor {
+	public abstract fun process (Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
+}
+
+public abstract interface class io/github/nakulov/strata/core/PreProcessor {
+	public abstract fun process (Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
 }
 
 public abstract interface class io/github/nakulov/strata/core/Reaction {
@@ -50,6 +69,10 @@ public final class io/github/nakulov/strata/core/Reaction$Out : io/github/nakulo
 	public final fun getNews ()Ljava/lang/Object;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class io/github/nakulov/strata/core/Reducer {
+	public abstract fun reduce (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 }
 
 public abstract class io/github/nakulov/strata/core/Saver {
