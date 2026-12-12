@@ -126,7 +126,7 @@ strata-core-test:
   - Очередь фичи — `Channel<() -> Unit>(UNLIMITED)`: `accept`, `Next` и Effect ставят задачу, одна корутина выполняет их по порядку.
   - Host-тесты Android включаются для всех `strata-*` (PR 6): `commonTest` идёт и на Android JVM, код `androidMain` выполняется в тестах и входит в порог; `isReturnDefaultValues = false` — неподменённый вызов Android API в тесте падает. Меняет решение #20 «Android host-тесты выключены»; выбор пользователя.
   - Отклонение от KT-KIT-3 согласовано пользователем: `RecordingFeatureHandle` — ручной двойник, MockK подменил бы и `final send`, проверка маркеров не выполнилась бы.
-  - Подавления detekt — согласуются этим планом (KT-DOC-7): `TooGenericExceptionCaught` на параметре `catch` в `HandlerRunner.execute` — граница обработчика, любое исключение решает фича в `onError`; `UnnecessaryAbstractClass` на `Actor` и `Feature`, если detekt его выдаст, — `abstract` нужен, чтобы у каждой фичи и Actor был свой именованный тип (`groom-3.md:13`).
+  - Подавления detekt — согласуются этим планом (KT-DOC-7): `TooGenericExceptionCaught` на параметре `catch` в `HandlerRunner.execute` — граница обработчика, любое исключение решает фича в `onError`; `AbstractClassCanBeConcreteClass` на `Actor` и `Feature`, если detekt его выдаст, — `abstract` нужен, чтобы у каждой фичи и Actor был свой именованный тип (`groom-3.md:13`).
   - Строка, которая встречается в тесте один раз, остаётся литералом (KT-CLASS-3 требует константу только для повтора); константа одной спеки — `private const` в её файле (KT-CLASS-1); общие значения нескольких спек — `CoreSpecData.kt`.
   - Порядок блоков: Saver (PR 4) до Feature (PR 5) — `Feature` сразу пишется с `saveState` / `restoreState`; лог (PR 6) отдельно от записи `accept` после отмены (PR 7) — оба блока укладываются в лимит.
 - Как вписывается в систему: `strata-screen` (#4) — `start(viewModelScope)`, `news`, `saveState` / `restoreState` через `SavedState`; навигация от ядра не зависит.
@@ -393,7 +393,7 @@ strata-core-test:
 - Создать: `strata-core/src/commonTest/kotlin/io/github/nakulov/strata/core/ActorSpec.kt`, `ActorSpecData.kt`
 - Изменить: `strata-core/api/android/strata-core.api`, `strata-core/api/desktop/strata-core.api` — порождаются
 
-- [ ] 1. Тест: стратегии, `onError` → Effect, `onError` → `null`, отмена без `onError`, нет обработчика, второй обработчик
+- [x] 1. Тест: стратегии, `onError` → Effect, `onError` → `null`, отмена без `onError`, нет обработчика, второй обработчик
 
   `ActorSpecData.kt`:
   ```kotlin
@@ -439,10 +439,10 @@ strata-core-test:
   ```kotlin
   package io.github.nakulov.strata.core
 
-  import io.github.nakulov.kotestkit.`when`
   import io.github.nakulov.kotestkit.case
   import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
   import io.github.nakulov.kotestkit.then
+  import io.github.nakulov.kotestkit.`when`
   import io.github.nakulov.kotestkit.withGivens
   import io.kotest.core.spec.IsolationMode
   import io.kotest.core.spec.style.BehaviorSpec
@@ -625,9 +625,9 @@ strata-core-test:
   ```kotlin
   package io.github.nakulov.strata.core
 
-  import kotlin.reflect.KClass
   import kotlinx.coroutines.CoroutineScope
   import kotlinx.coroutines.flow.Flow
+  import kotlin.reflect.KClass
 
   private typealias HandlerRunnerFunction<ACTION, STATE, EFFECT> =
       (CoroutineScope, (EFFECT) -> Unit) -> HandlerRunner<ACTION, *, STATE, EFFECT>
@@ -769,11 +769,11 @@ strata-core-test:
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-core:desktopTest --tests '*ActorSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Обновить дампы `./gradlew :strata-core:updateLegacyAbi` — в дампах `Strategy`, `Handler`, `Actor` (`on`, `handle` и `@PublishedApi` `register`, `createLambdaHandler`); затем `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`. detekt выдал `UnnecessaryAbstractClass` на `Actor` — согласованное подавление (Обзор решения) строкой над классом:
+- [x] 3. Запустить `./gradlew :strata-core:desktopTest --tests '*ActorSpec*'` — `BUILD SUCCESSFUL`
+- [ ] 4. Обновить дампы `./gradlew :strata-core:updateLegacyAbi` — в дампах `Strategy`, `Handler`, `Actor` (`on`, `handle` и `@PublishedApi` `register`, `createLambdaHandler`); затем `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`. detekt выдал `AbstractClassCanBeConcreteClass` на `Actor` — согласованное подавление (Обзор решения) строкой над классом:
   ```kotlin
   // abstract — чтобы у каждого Actor был свой именованный тип: DI и debug-сообщения различают Actor фич.
-  @Suppress("UnnecessaryAbstractClass")
+  @Suppress("AbstractClassCanBeConcreteClass")
   ```
 - [ ] 5. Коммит — тест, код и дампы вместе
 
@@ -817,9 +817,9 @@ strata-core-test:
   ```kotlin
   package io.github.nakulov.strata.core
 
-  import io.github.nakulov.kotestkit.`when`
   import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
   import io.github.nakulov.kotestkit.then
+  import io.github.nakulov.kotestkit.`when`
   import io.kotest.core.spec.IsolationMode
   import io.kotest.core.spec.style.BehaviorSpec
   import io.kotest.matchers.shouldBe
@@ -1114,10 +1114,10 @@ strata-core-test:
   package io.github.nakulov.strata.core
 
   import io.github.nakulov.kotestkit.TestOptions
-  import io.github.nakulov.kotestkit.`when`
   import io.github.nakulov.kotestkit.shouldReturnTest
   import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
   import io.github.nakulov.kotestkit.then
+  import io.github.nakulov.kotestkit.`when`
   import io.kotest.core.spec.IsolationMode
   import io.kotest.core.spec.style.BehaviorSpec
   import io.kotest.matchers.shouldBe
@@ -1427,10 +1427,10 @@ strata-core-test:
   }
   ```
 - [ ] 3. Запустить `./gradlew :strata-core:desktopTest --tests '*FeatureSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Обновить дампы `./gradlew :strata-core:updateLegacyAbi` — в дампах `Reducer`, `PreProcessor`, `PostProcessor`, `Feature` (`state`, `receive` — `final`); затем `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`. detekt выдал `UnnecessaryAbstractClass` на `Feature` — согласованное подавление строкой над классом:
+- [ ] 4. Обновить дампы `./gradlew :strata-core:updateLegacyAbi` — в дампах `Reducer`, `PreProcessor`, `PostProcessor`, `Feature` (`state`, `receive` — `final`); затем `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`. detekt выдал `AbstractClassCanBeConcreteClass` на `Feature` — согласованное подавление строкой над классом:
   ```kotlin
   // abstract — чтобы у каждой фичи был свой именованный тип: DI, конструктор ViewModel, debug-сообщения.
-  @Suppress("UnnecessaryAbstractClass")
+  @Suppress("AbstractClassCanBeConcreteClass")
   ```
 - [ ] 5. Коммит — тест, код и дампы вместе
 
@@ -1478,8 +1478,8 @@ strata-core-test:
   package io.github.nakulov.strata.core
 
   import android.util.Log
-  import io.github.nakulov.kotestkit.`when`
   import io.github.nakulov.kotestkit.then
+  import io.github.nakulov.kotestkit.`when`
   import io.kotest.core.spec.style.BehaviorSpec
   import io.mockk.every
   import io.mockk.mockkStatic
@@ -1507,8 +1507,8 @@ strata-core-test:
   ```kotlin
   package io.github.nakulov.strata.core
 
-  import io.github.nakulov.kotestkit.`when`
   import io.github.nakulov.kotestkit.then
+  import io.github.nakulov.kotestkit.`when`
   import io.kotest.core.spec.IsolationMode
   import io.kotest.core.spec.style.BehaviorSpec
   import io.mockk.mockk
@@ -1723,8 +1723,8 @@ strata-core-test:
   ```kotlin
   package io.github.nakulov.strata.core.test
 
-  import io.github.nakulov.kotestkit.`when`
   import io.github.nakulov.kotestkit.then
+  import io.github.nakulov.kotestkit.`when`
   import io.github.nakulov.strata.core.accept
   import io.kotest.core.spec.IsolationMode
   import io.kotest.core.spec.style.BehaviorSpec
@@ -1883,8 +1883,8 @@ strata-core-test:
   ```kotlin
   package io.github.nakulov.strata.core.test
 
-  import io.github.nakulov.kotestkit.`when`
   import io.github.nakulov.kotestkit.then
+  import io.github.nakulov.kotestkit.`when`
   import io.github.nakulov.strata.core.accept
   import io.kotest.core.spec.IsolationMode
   import io.kotest.core.spec.style.BehaviorSpec
