@@ -1,6 +1,19 @@
 public abstract interface class io/github/nakulov/strata/core/Action {
 }
 
+public abstract class io/github/nakulov/strata/core/Actor {
+	public fun <init> ()V
+	public final fun createLambdaHandler (Lio/github/nakulov/strata/core/Strategy;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;)Lio/github/nakulov/strata/core/Handler;
+	public final fun register (Lkotlin/reflect/KClass;Lio/github/nakulov/strata/core/Handler;Lkotlin/jvm/functions/Function1;)V
+}
+
+public abstract class io/github/nakulov/strata/core/Handler {
+	public fun <init> (Lio/github/nakulov/strata/core/Strategy;)V
+	public final fun getStrategy ()Lio/github/nakulov/strata/core/Strategy;
+	public abstract fun handle (Lio/github/nakulov/strata/core/Action;Ljava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+	public abstract fun onError (Lio/github/nakulov/strata/core/Action;Ljava/lang/Throwable;)Ljava/lang/Object;
+}
+
 public abstract interface class io/github/nakulov/strata/core/Internal : io/github/nakulov/strata/core/Action {
 }
 
@@ -27,6 +40,15 @@ public final class io/github/nakulov/strata/core/Reaction$Out : io/github/nakulo
 	public final fun getNews ()Ljava/lang/Object;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/nakulov/strata/core/Strategy : java/lang/Enum {
+	public static final field Latest Lio/github/nakulov/strata/core/Strategy;
+	public static final field Merge Lio/github/nakulov/strata/core/Strategy;
+	public static final field Sequential Lio/github/nakulov/strata/core/Strategy;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/nakulov/strata/core/Strategy;
+	public static fun values ()[Lio/github/nakulov/strata/core/Strategy;
 }
 
 public abstract interface class io/github/nakulov/strata/core/Wish : io/github/nakulov/strata/core/Action {

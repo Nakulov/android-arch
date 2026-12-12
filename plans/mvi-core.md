@@ -152,7 +152,7 @@ strata-core-test:
   - [x] Приёмка
 - PR 2: Actor запускает обработчики по стратегиям
   - [x] Задача 2: Зависимости coroutines и MockK
-  - [ ] Задача 3: Actor, Handler и стратегии
+  - [x] Задача 3: Actor, Handler и стратегии
   - [ ] Приёмка
 - PR 3: `FeatureHandle` принимает только Wish
   - [ ] Задача 4: `FeatureHandle` и `accept`
@@ -770,12 +770,12 @@ strata-core-test:
   }
   ```
 - [x] 3. Запустить `./gradlew :strata-core:desktopTest --tests '*ActorSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Обновить дампы `./gradlew :strata-core:updateLegacyAbi` — в дампах `Strategy`, `Handler`, `Actor` (`on`, `handle` и `@PublishedApi` `register`, `createLambdaHandler`); затем `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`. detekt выдал `AbstractClassCanBeConcreteClass` на `Actor` — согласованное подавление (Обзор решения) строкой над классом:
+- [x] 4. Обновить дампы `./gradlew :strata-core:updateLegacyAbi` — в дампах `Strategy`, `Handler`, `Actor` (`on`, `handle` и `@PublishedApi` `register`, `createLambdaHandler`); затем `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`. detekt выдал `AbstractClassCanBeConcreteClass` на `Actor` — согласованное подавление (Обзор решения) строкой над классом:
   ```kotlin
   // abstract — чтобы у каждого Actor был свой именованный тип: DI и debug-сообщения различают Actor фич.
   @Suppress("AbstractClassCanBeConcreteClass")
   ```
-- [ ] 5. Коммит — тест, код и дампы вместе
+- [x] 5. Коммит — тест, код и дампы вместе
 
 ### Приёмка
 - [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
