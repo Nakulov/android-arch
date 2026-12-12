@@ -175,7 +175,7 @@ strata-core-test:
   - [x] Задача 11: Модуль `strata-core-test` и `FakeFeatureHandle`
   - [x] Приёмка
 - PR 9: `feature.test(scope)` и README ядра
-  - [ ] Задача 12: `feature.test(scope)`
+  - [x] Задача 12: `feature.test(scope)`
   - [ ] Задача 13: README `strata-core`
   - [ ] Приёмка
 
@@ -1842,7 +1842,7 @@ strata-core-test:
 - Создать: `strata-core-test/src/commonTest/kotlin/io/github/nakulov/strata/core/test/StepFeature.kt`, `FeatureTestSpec.kt`, `FeatureTestSpecData.kt`
 - Изменить: `strata-core-test/api/android/strata-core-test.api`, `strata-core-test/api/desktop/strata-core-test.api` — порождаются
 
-- [ ] 1. Зависимости: в `strata-core-test/build.gradle.kts` блок `kotlin` целиком:
+- [x] 1. Зависимости: в `strata-core-test/build.gradle.kts` блок `kotlin` целиком:
   ```kotlin
   kotlin {
       sourceSets {
@@ -1856,7 +1856,7 @@ strata-core-test:
       }
   }
   ```
-- [ ] 2. Тест: сценарий отправил Wish — News записаны, состояние обновлено
+- [x] 2. Тест: сценарий отправил Wish — News записаны, состояние обновлено
 
   `StepFeature.kt`:
   ```kotlin
@@ -1940,7 +1940,7 @@ strata-core-test:
       }
   })
   ```
-- [ ] 3. Минимальный код: `FeatureTest.kt`
+- [x] 3. Минимальный код: `FeatureTest.kt`
   ```kotlin
   package io.github.nakulov.strata.core.test
 
@@ -1987,9 +1987,9 @@ strata-core-test:
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :strata-core-test:desktopTest --tests '*FeatureTestSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Дампы `./gradlew :strata-core-test:updateLegacyAbi` — в дампах `FeatureTestKt.test`; затем `./gradlew :strata-core-test:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и дампы вместе
+- [x] 4. Запустить `./gradlew :strata-core-test:desktopTest --tests '*FeatureTestSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Дампы `./gradlew :strata-core-test:updateLegacyAbi` — в дампах `FeatureTestKt.test`; затем `./gradlew :strata-core-test:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и дампы вместе
 
 ### Задача 13: README `strata-core`
 - Создать: `strata-core/README.md` — как писать фичу

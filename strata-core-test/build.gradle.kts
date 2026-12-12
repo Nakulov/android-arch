@@ -6,6 +6,10 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             api(projects.strataCore)
+            api(libs.kotlinx.coroutines.test)
+        }
+        commonTest.dependencies {
+            implementation(libs.mockk)
         }
     }
 }
