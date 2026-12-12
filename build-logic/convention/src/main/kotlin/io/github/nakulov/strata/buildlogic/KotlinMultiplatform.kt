@@ -25,13 +25,18 @@ internal fun Project.configureKotlinMultiplatform() {
                 }
             }
             minSdk = StrataBuild.ANDROID_MIN_SDK
+            // commonTest идёт и на Android JVM: код androidMain выполняется в тестах и входит в порог покрытия.
+            withHostTest {
+                // Неподменённый вызов Android API в тесте падает: заглушка — только явная (mockkStatic).
+                isReturnDefaultValues = false
+            }
         }
         sourceSets.getByName(COMMON_TEST)
             .dependencies {
                 implementation(kotestkit)
             }
     }
-    // Android host-тесты выключены: тесты commonTest идут только на цели desktop, Kotest — на JUnit Platform.
+    // Kotest — на JUnit Platform: и тесты desktop, и host-тесты Android.
     tasks.withType<Test>()
         .configureEach {
             useJUnitPlatform()

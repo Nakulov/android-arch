@@ -1,0 +1,11 @@
+public final class io/github/nakulov/strata/core/test/FakeFeatureHandle : io/github/nakulov/strata/core/FeatureHandle {
+	public fun <init> (Ljava/lang/Object;)V
+	public fun getState ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun getWishes ()Ljava/util/List;
+	public final fun setState (Ljava/lang/Object;)V
+}
+
+public final class io/github/nakulov/strata/core/test/FeatureTestKt {
+	public static final fun test (Lio/github/nakulov/strata/core/Feature;Lkotlinx/coroutines/test/TestScope;Lkotlin/jvm/functions/Function2;)V
+}
+
