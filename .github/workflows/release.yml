@@ -42,14 +42,15 @@ jobs:
             17
             21
           cache: gradle
-      # Проектное: KotestKit — из GitHub Packages. На чистом раннере ~/.gradle ещё нет.
+      # Проектное: KotestKit и standards.kotlin — из GitHub Packages других репозиториев, токен — из секрета GPR_KEY.
+      # На чистом раннере ~/.gradle ещё нет.
       - name: Учётные данные GitHub Packages
         run: |
           mkdir -p ~/.gradle
           printf 'gpr.user=%s\ngpr.key=%s\n' "$GPR_USER" "$GPR_KEY" >> ~/.gradle/gradle.properties
         env:
           GPR_USER: ${{ github.actor }}
-          GPR_KEY: ${{ secrets.GITHUB_TOKEN }}
+          GPR_KEY: ${{ secrets.GPR_KEY }}
       # Проектное: публикация всех модулей одной версией — -Pversion перебивает 0.0.0-SNAPSHOT из gradle.properties.
       - name: Публикация
         run: ./gradlew publish -Pversion="$VERSION"
