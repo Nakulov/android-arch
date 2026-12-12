@@ -112,7 +112,7 @@ CI и документация:
   - [x] Задача 1: Обвязка Gradle
   - [x] Задача 2: `build-logic` и плагин `strata.library` с KMP-целями
   - [x] Задача 3: Контроль публичного API
-  - [ ] Задача 4: Публикация
+  - [x] Задача 4: Публикация
   - [ ] Задача 5: CI и README
   - [ ] Приёмка
 - PR 2: sample на библиотеке с подменой на артефакты
@@ -461,7 +461,7 @@ CI и документация:
 
 Тест: не применим — проверка — содержимое mavenLocal после `publishToMavenLocal` (шаги 2–3).
 
-- [ ] 1. `…/buildlogic/Publishing.kt`:
+- [x] 1. `…/buildlogic/Publishing.kt`:
   ```kotlin
   package io.github.nakulov.strata.buildlogic
 
@@ -470,6 +470,7 @@ CI и документация:
   import org.gradle.api.publish.PublishingExtension
   import org.gradle.api.publish.maven.MavenPublication
   import org.gradle.kotlin.dsl.configure
+  import org.gradle.kotlin.dsl.credentials
   import org.gradle.kotlin.dsl.withType
 
   private const val MAVEN_PUBLISH_PLUGIN = "maven-publish"
@@ -504,10 +505,10 @@ CI и документация:
   ```kotlin
           target.configurePublishing()
   ```
-- [ ] 2. Запустить `./gradlew publishToMavenLocal` — `BUILD SUCCESSFUL`; `ls ~/.m2/repository/io/github/nakulov/strata` — `strata-core`, `strata-core-android`, `strata-core-desktop`; в каждой — папка `0.0.0-SNAPSHOT`
-- [ ] 3. Запустить `unzip -p ~/.m2/repository/io/github/nakulov/strata/strata-core-android/0.0.0-SNAPSHOT/strata-core-android-0.0.0-SNAPSHOT.aar AndroidManifest.xml` — `package="io.github.nakulov.strata.core"`
-- [ ] 4. Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит
+- [x] 2. Запустить `./gradlew publishToMavenLocal` — `BUILD SUCCESSFUL`; `ls ~/.m2/repository/io/github/nakulov/strata` — `strata-core`, `strata-core-android`, `strata-core-desktop`; в каждой — папка `0.0.0-SNAPSHOT`
+- [x] 3. Запустить `unzip -p ~/.m2/repository/io/github/nakulov/strata/strata-core-android/0.0.0-SNAPSHOT/strata-core-android-0.0.0-SNAPSHOT.aar AndroidManifest.xml` — `package="io.github.nakulov.strata.core"`
+- [x] 4. Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит
 
 ### Задача 5: CI и README
 - Создать: `.github/workflows/build.yml`, `.github/workflows/release.yml`, `README.md`
