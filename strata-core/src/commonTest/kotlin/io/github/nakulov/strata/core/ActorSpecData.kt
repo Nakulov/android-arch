@@ -7,6 +7,7 @@ import kotlinx.coroutines.flow.flow
 const val ERROR_EFFECT = -1
 const val SHORT_DELAY = 100L
 const val LONG_DELAY = 200L
+const val TOTAL_DELAY = 300L
 const val FAIL_MESSAGE = "сбой обработчика"
 
 fun makeActor(

@@ -89,7 +89,7 @@ class ActorSpec : BehaviorSpec({
                 val actionConsumer = actor.createActionConsumer(backgroundScope, effectConsumer)
                 actionConsumer(TestAction.Load(id = FIRST_ID), INITIAL_STATE)
                 actionConsumer(TestAction.Load(id = SECOND_ID), INITIAL_STATE)
-                advanceTimeBy(LONG_DELAY + SHORT_DELAY)
+                advanceTimeBy(TOTAL_DELAY)
                 runCurrent()
             }
             then {
