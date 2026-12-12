@@ -1,0 +1,32 @@
+[versions]
+# Последние стабильные на 2026-12-12; совместимость Kotlin ↔ AGP ↔ Gradle проверена сборкой (#2).
+kotlin = "2.5.0"
+agp = "9.5.3"
+kotestkit = "2.3.1"
+compose-multiplatform = "1.13.0"
+androidx-activity = "1.13.0"
+
+[libraries]
+# Build logic
+android-gradle-plugin = { module = "com.android.tools.build:gradle", version.ref = "agp" }
+kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
+
+# Sample
+androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidx-activity" }
+compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose-multiplatform" }
+
+# Tests
+kotestkit = { module = "io.github.nakulov:kotestkit", version.ref = "kotestkit" }
+
+[plugins]
+kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+android-kotlin-multiplatform-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+compose-multiplatform = { id = "org.jetbrains.compose", version.ref = "compose-multiplatform" }
+
+# Плагины build-logic: версии нет — их даёт includeBuild("build-logic").
+strata-library = { id = "strata.library" }
+strata-sample-android = { id = "strata.sample.android" }
+strata-sample-desktop = { id = "strata.sample.desktop" }
