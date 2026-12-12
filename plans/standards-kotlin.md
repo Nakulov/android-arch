@@ -94,7 +94,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: сборка и CI проверяют Strata detekt и порогом покрытия стандарта
   - [x] Задача 1: плагин `standards.kotlin` доступен сборке
-  - [ ] Задача 2: `strata-core` под detekt и Kover
+  - [x] Задача 2: `strata-core` под detekt и Kover
   - [ ] Задача 3: sample-десктоп под detekt и Kover
   - [ ] Задача 4: токен GitHub Packages из секрета в CI и README
   - [ ] Приёмка
@@ -181,7 +181,7 @@
 
 Тест: не применим — плагин `build-logic` без своей логики (применение плагина по id), тестов `build-logic` в проекте нет; проверка — граф и прогон `check` модуля. Плагин и порог — в одной задаче: плагин без порога роняет настройку модуля (`FindMissingSetup.kt` стандарта).
 
-- [ ] 1. `StrataLibraryPlugin.kt` целиком:
+- [x] 1. `StrataLibraryPlugin.kt` целиком:
   ```kotlin
   package io.github.nakulov.strata.buildlogic
 
@@ -211,7 +211,7 @@
       }
   }
   ```
-- [ ] 2. `strata-core/build.gradle.kts` целиком:
+- [x] 2. `strata-core/build.gradle.kts` целиком:
   ```kotlin
   plugins {
       alias(libs.plugins.strata.library)
@@ -222,10 +222,10 @@
       coverageMinBound = 100
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-core:check --dry-run` — в выводе строки `:strata-core:detektMainDesktop SKIPPED`, `:strata-core:detektMainAndroid SKIPPED`, `:strata-core:koverVerify SKIPPED`; строки `:strata-core:detekt SKIPPED` нет. Падение `standards.kotlin: задайте порог покрытия` — шаг 2 не применился.
-- [ ] 4. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`. Падает `koverVerify` на пустом модуле (порог 100 не принят) — ⚠️ остановиться: значение порога пустого модуля решает пользователь (груминг, пункт 2/5).
-- [ ] 5. Проверить `git status --short` — файлов `strata-core/detekt-baseline-*.xml` нет.
-- [ ] 6. Коммит «strata-core проверяется detekt и порогом покрытия» — два файла.
+- [x] 3. Запустить `./gradlew :strata-core:check --dry-run` — в выводе строки `:strata-core:detektMainDesktop SKIPPED`, `:strata-core:detektMainAndroid SKIPPED`, `:strata-core:koverVerify SKIPPED`; строки `:strata-core:detekt SKIPPED` нет. Падение `standards.kotlin: задайте порог покрытия` — шаг 2 не применился.
+- [x] 4. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`. Падает `koverVerify` на пустом модуле (порог 100 не принят) — ⚠️ остановиться: значение порога пустого модуля решает пользователь (груминг, пункт 2/5).
+- [x] 5. Проверить `git status --short` — файлов `strata-core/detekt-baseline-*.xml` нет.
+- [x] 6. Коммит «strata-core проверяется detekt и порогом покрытия» — два файла.
 
 ### Задача 3: sample-десктоп под detekt и Kover
 - Изменить: `build-logic/convention/src/main/kotlin/io/github/nakulov/strata/buildlogic/StrataSampleDesktopPlugin.kt:8-27` — применяет `standards.kotlin`
