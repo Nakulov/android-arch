@@ -162,8 +162,8 @@ strata-core-test:
   - [x] Задача 6: `Saver`, `StateEncoder`, `StateDecoder`
   - [x] Приёмка
 - PR 5: Feature доставляет действия по порядку без потерь
-  - [ ] Задача 7: Feature с Reducer и Processor
-  - [ ] Приёмка
+  - [x] Задача 7: Feature с Reducer и Processor
+  - [x] Приёмка
 - PR 6: Лог ядра на Android и десктопе
   - [ ] Задача 8: Host-тесты Android
   - [ ] Задача 9: `StrataCoreLogger` и лог платформы
@@ -1067,7 +1067,7 @@ strata-core-test:
 - Создать: `strata-core/src/commonTest/kotlin/io/github/nakulov/strata/core/TestFeature.kt`, `FeatureSpec.kt`, `FeatureSpecData.kt`
 - Изменить: `strata-core/api/android/strata-core.api`, `strata-core/api/desktop/strata-core.api` — порождаются
 
-- [ ] 1. Тест: порядок и News без потерь до старта и до подписки, `Next` из PreProcessor — со `stateBefore` и после уже отправленного Effect, повторный `start`, `accept` после отмены, `saveState` / `restoreState`
+- [x] 1. Тест: порядок и News без потерь до старта и до подписки, `Next` из PreProcessor — со `stateBefore` и после уже отправленного Effect, повторный `start`, `accept` после отмены, `saveState` / `restoreState`
 
   `TestFeature.kt`:
   ```kotlin
@@ -1269,7 +1269,7 @@ strata-core-test:
       }
   })
   ```
-- [ ] 2. Минимальный код
+- [x] 2. Минимальный код
 
   `Reducer.kt`:
   ```kotlin
@@ -1431,14 +1431,14 @@ strata-core-test:
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-core:desktopTest --tests '*FeatureSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Обновить дампы `./gradlew :strata-core:updateLegacyAbi` — в дампах `Reducer`, `PreProcessor`, `PostProcessor`, `Feature` (`state`, `receive` — `final`); затем `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест, код и дампы вместе
+- [x] 3. Запустить `./gradlew :strata-core:desktopTest --tests '*FeatureSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Обновить дампы `./gradlew :strata-core:updateLegacyAbi` — в дампах `Reducer`, `PreProcessor`, `PostProcessor`, `Feature` (`state`, `receive` — `final`); затем `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест, код и дампы вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: порядок и News без потерь, `Next` после уже отправленного Effect, `stateBefore` в PreProcessor
-- [ ] Крайние случаи обработаны: повторный `start`; `accept` после отмены; `restoreState` после `start`; фича без `Saver`
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: порядок и News без потерь, `Next` после уже отправленного Effect, `stateBefore` в PreProcessor
+- [x] Крайние случаи обработаны: повторный `start`; `accept` после отмены; `restoreState` после `start`; фича без `Saver`
 
 ## PR 6: Лог ядра на Android и десктопе
 **Объём:** `build-logic/.../KotlinMultiplatform.kt`, `StrataCoreLogger.kt`, `StrataCore.kt`, `PlatformLogger.kt`, `PlatformLogger.android.kt`, `PlatformLogger.desktop.kt`, 2 × `PlatformLoggerSpec.kt` (androidHostTest, desktopTest), 2 дампа API; ≈ 10 файлов
