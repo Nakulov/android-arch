@@ -153,7 +153,7 @@ strata-core-test:
 - PR 2: Actor запускает обработчики по стратегиям
   - [x] Задача 2: Зависимости coroutines и MockK
   - [x] Задача 3: Actor, Handler и стратегии
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 3: `FeatureHandle` принимает только Wish
   - [ ] Задача 4: `FeatureHandle` и `accept`
   - [ ] Приёмка
@@ -778,9 +778,9 @@ strata-core-test:
 - [x] 5. Коммит — тест, код и дампы вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: три стратегии и обе формы обработчика в `ActorSpec`
-- [ ] Крайние случаи обработаны: отмена `Latest` не вызывает `onError`; `onError` → `null` пробрасывает исключение; нет обработчика; второй обработчик
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: три стратегии и обе формы обработчика в `ActorSpec`
+- [x] Крайние случаи обработаны: отмена `Latest` не вызывает `onError`; `onError` → `null` пробрасывает исключение; нет обработчика; второй обработчик
 
 ## PR 3: `FeatureHandle` принимает только Wish
 **Объём:** `StrataTestApi.kt`, `FeatureHandle.kt`, `RecordingFeatureHandle.kt`, `FeatureHandleSpec.kt`, 2 дампа API; ≈ 6 файлов
