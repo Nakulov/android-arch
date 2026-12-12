@@ -110,7 +110,7 @@ CI и документация:
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: сборка и публикация библиотечного модуля Strata
   - [x] Задача 1: Обвязка Gradle
-  - [ ] Задача 2: `build-logic` и плагин `strata.library` с KMP-целями
+  - [x] Задача 2: `build-logic` и плагин `strata.library` с KMP-целями
   - [ ] Задача 3: Контроль публичного API
   - [ ] Задача 4: Публикация
   - [ ] Задача 5: CI и README
@@ -230,7 +230,7 @@ CI и документация:
 
 Тест: не применим — `build-logic` проверяется сборкой `strata-core` (шаги 9–11); Kotest-спек в `strata-core` нет до #3.
 
-- [ ] 1. `build-logic/settings.gradle.kts`:
+- [x] 1. `build-logic/settings.gradle.kts`:
   ```kotlin
   dependencyResolutionManagement {
       repositories {
@@ -249,7 +249,7 @@ CI и документация:
   rootProject.name = "build-logic"
   include(":convention")
   ```
-- [ ] 2. `build-logic/convention/build.gradle.kts`:
+- [x] 2. `build-logic/convention/build.gradle.kts`:
   ```kotlin
   plugins {
       `kotlin-dsl`
@@ -271,7 +271,7 @@ CI и документация:
       }
   }
   ```
-- [ ] 3. `…/buildlogic/StrataBuild.kt`:
+- [x] 3. `…/buildlogic/StrataBuild.kt`:
   ```kotlin
   package io.github.nakulov.strata.buildlogic
 
@@ -286,7 +286,7 @@ CI и документация:
       const val ANDROID_MIN_SDK = 23
   }
   ```
-- [ ] 4. `…/buildlogic/Libs.kt`:
+- [x] 4. `…/buildlogic/Libs.kt`:
   ```kotlin
   package io.github.nakulov.strata.buildlogic
 
@@ -301,7 +301,7 @@ CI и документация:
       get() = extensions.getByType<VersionCatalogsExtension>()
           .named(CATALOG_NAME)
   ```
-- [ ] 5. `…/buildlogic/Namespace.kt`:
+- [x] 5. `…/buildlogic/Namespace.kt`:
   ```kotlin
   package io.github.nakulov.strata.buildlogic
 
@@ -320,7 +320,7 @@ CI и документация:
       return StrataBuild.GROUP + PACKAGE_SEPARATOR + suffix
   }
   ```
-- [ ] 6. `…/buildlogic/KotlinMultiplatform.kt`:
+- [x] 6. `…/buildlogic/KotlinMultiplatform.kt`:
   ```kotlin
   package io.github.nakulov.strata.buildlogic
 
@@ -358,7 +358,7 @@ CI и документация:
           }
   }
   ```
-- [ ] 7. `…/buildlogic/StrataLibraryPlugin.kt` (публикацию и API добавят задачи 3 и 4):
+- [x] 7. `…/buildlogic/StrataLibraryPlugin.kt` (публикацию и API добавят задачи 3 и 4):
   ```kotlin
   package io.github.nakulov.strata.buildlogic
 
@@ -382,7 +382,7 @@ CI и документация:
       }
   }
   ```
-- [ ] 8. Корень и модуль:
+- [x] 8. Корень и модуль:
   `build.gradle.kts`:
   ```kotlin
   // Плагины build-logic подключают Kotlin и AGP по id: их классы должны быть на classpath корня, иначе каждый
@@ -409,10 +409,10 @@ CI и документация:
 
   include(":strata-core")
   ```
-- [ ] 9. Запустить `./gradlew :strata-core:build` — `BUILD SUCCESSFUL`. Падает на `Unresolved reference: KotlinMultiplatformAndroidLibraryTarget` — заменить тип на `KotlinMultiplatformAndroidLibraryExtension` (тот же пакет), ⚠️ в «Прогресс»
-- [ ] 10. Запустить `./gradlew :strata-core:dependencies --configuration desktopTestRuntimeClasspath` — в выводе `io.github.nakulov:kotestkit:2.3.1` и `io.kotest:kotest-runner-junit5` (KotestKit разрешается из GitHub Packages)
-- [ ] 11. Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] 12. Коммит
+- [x] 9. Запустить `./gradlew :strata-core:build` — `BUILD SUCCESSFUL`. Падает на `Unresolved reference: KotlinMultiplatformAndroidLibraryTarget` — заменить тип на `KotlinMultiplatformAndroidLibraryExtension` (тот же пакет), ⚠️ в «Прогресс»
+- [x] 10. Запустить `./gradlew :strata-core:dependencies --configuration desktopTestRuntimeClasspath` — в выводе `io.github.nakulov:kotestkit:2.3.1` и `io.kotest:kotest-runner-junit5` (KotestKit разрешается из GitHub Packages)
+- [x] 11. Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] 12. Коммит
 
 ### Задача 3: Контроль публичного API
 - Создать: `…/buildlogic/PublicApi.kt`

@@ -1,4 +1,5 @@
 pluginManagement {
+    includeBuild(/* rootProject = */ "build-logic")
     repositories {
         google()
         mavenCentral()
@@ -35,3 +36,5 @@ dependencyResolutionManagement {
 enableFeaturePreview(/* name = */ "TYPESAFE_PROJECT_ACCESSORS")
 
 rootProject.name = "strata"
+
+include(":strata-core")
