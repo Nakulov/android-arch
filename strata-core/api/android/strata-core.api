@@ -7,6 +7,16 @@ public abstract class io/github/nakulov/strata/core/Actor {
 	public final fun register (Lkotlin/reflect/KClass;Lio/github/nakulov/strata/core/Handler;Lkotlin/jvm/functions/Function1;)V
 }
 
+public abstract class io/github/nakulov/strata/core/FeatureHandle {
+	public fun <init> ()V
+	public abstract fun getState ()Lkotlinx/coroutines/flow/StateFlow;
+	protected abstract fun receive (Lio/github/nakulov/strata/core/Action;)V
+}
+
+public final class io/github/nakulov/strata/core/FeatureHandleKt {
+	public static final fun accept (Lio/github/nakulov/strata/core/FeatureHandle;Lio/github/nakulov/strata/core/Wish;)V
+}
+
 public abstract class io/github/nakulov/strata/core/Handler {
 	public fun <init> (Lio/github/nakulov/strata/core/Strategy;)V
 	public final fun getStrategy ()Lio/github/nakulov/strata/core/Strategy;
@@ -40,6 +50,9 @@ public final class io/github/nakulov/strata/core/Reaction$Out : io/github/nakulo
 	public final fun getNews ()Ljava/lang/Object;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface annotation class io/github/nakulov/strata/core/StrataTestApi : java/lang/annotation/Annotation {
 }
 
 public final class io/github/nakulov/strata/core/Strategy : java/lang/Enum {
