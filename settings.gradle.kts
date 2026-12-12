@@ -15,6 +15,16 @@ plugins {
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
+        // Только для -Pstrata.useArtifacts: sample на опубликованных strata-*, остальное — не из ~/.m2.
+        val isArtifactsRequested = providers.gradleProperty(/* propertyName = */ "strata.useArtifacts")
+            .isPresent
+        if (isArtifactsRequested) {
+            mavenLocal {
+                content {
+                    includeGroup(/* group = */ "io.github.nakulov.strata")
+                }
+            }
+        }
         google()
         mavenCentral()
         // KotestKit публикуется только в GitHub Packages: без gpr.user/gpr.key не скачать.

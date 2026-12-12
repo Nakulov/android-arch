@@ -118,7 +118,7 @@ CI и документация:
 - PR 2: sample на библиотеке с подменой на артефакты
   - [x] Задача 6: Плагины приложений sample
   - [x] Задача 7: Приложения sample
-  - [ ] Задача 8: Подмена на артефакты
+  - [x] Задача 8: Подмена на артефакты
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -923,7 +923,7 @@ CI и документация:
 
 Тест: не применим — подмена проверяется отчётом зависимостей с флагом и без (шаги 5–7).
 
-- [ ] 1. `…/buildlogic/ArtifactSubstitution.kt`:
+- [x] 1. `…/buildlogic/ArtifactSubstitution.kt`:
   ```kotlin
   package io.github.nakulov.strata.buildlogic
 
@@ -958,11 +958,11 @@ CI и документация:
       }
   }
   ```
-- [ ] 2. В `StrataSampleAndroidPlugin.apply` и `StrataSampleDesktopPlugin.apply` последней строкой:
+- [x] 2. В `StrataSampleAndroidPlugin.apply` и `StrataSampleDesktopPlugin.apply` последней строкой:
   ```kotlin
           target.substituteStrataArtifacts()
   ```
-- [ ] 3. `settings.gradle.kts` — в `dependencyResolutionManagement.repositories { }` первым, перед `google()`:
+- [x] 3. `settings.gradle.kts` — в `dependencyResolutionManagement.repositories { }` первым, перед `google()`:
   ```kotlin
           // Только для -Pstrata.useArtifacts: sample на опубликованных strata-*, остальное — не из ~/.m2.
           val isArtifactsRequested = providers.gradleProperty(/* propertyName = */ "strata.useArtifacts")
@@ -975,7 +975,7 @@ CI и документация:
               }
           }
   ```
-- [ ] 4. `README.md` — в конец:
+- [x] 4. `README.md` — в конец:
   ````markdown
 
   ## Sample на опубликованных артефактах
@@ -990,11 +990,11 @@ CI и документация:
   С флагом `strata.useArtifacts` модули `strata-*` берутся из `~/.m2`: видны ошибки публикации — `implementation`
   вместо `api`, неполный POM, пропавший вариант десктопа.
   ````
-- [ ] 5. Запустить `./gradlew publishToMavenLocal` — `BUILD SUCCESSFUL`
-- [ ] 6. Запустить `./gradlew -Pstrata.useArtifacts :sample:app-desktop:dependencies --configuration runtimeClasspath` — в выводе `project :strata-core -> io.github.nakulov.strata:strata-core:0.0.0-SNAPSHOT`; без `-Pstrata.useArtifacts` — `project :strata-core` без стрелки
-- [ ] 7. Запустить `./gradlew -Pstrata.useArtifacts :sample:app-android:assembleDebug :sample:app-desktop:build` — `BUILD SUCCESSFUL`
-- [ ] 8. Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] 9. Коммит
+- [x] 5. Запустить `./gradlew publishToMavenLocal` — `BUILD SUCCESSFUL`
+- [x] 6. Запустить `./gradlew -Pstrata.useArtifacts :sample:app-desktop:dependencies --configuration runtimeClasspath` — в выводе `project :strata-core -> io.github.nakulov.strata:strata-core:0.0.0-SNAPSHOT`; без `-Pstrata.useArtifacts` — `project :strata-core` без стрелки
+- [x] 7. Запустить `./gradlew -Pstrata.useArtifacts :sample:app-android:assembleDebug :sample:app-desktop:build` — `BUILD SUCCESSFUL`
+- [x] 8. Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] 9. Коммит
 
 ### Приёмка
 - [ ] Запустить `./gradlew build publishToMavenLocal` — `BUILD SUCCESSFUL`

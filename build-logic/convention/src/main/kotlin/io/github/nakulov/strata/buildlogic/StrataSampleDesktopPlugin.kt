@@ -23,5 +23,6 @@ class StrataSampleDesktopPlugin : Plugin<Project> {
             .configure<KotlinJvmProjectExtension> {
                 jvmToolchain(StrataBuild.JVM_VERSION)
             }
+        target.substituteStrataArtifacts()
     }
 }

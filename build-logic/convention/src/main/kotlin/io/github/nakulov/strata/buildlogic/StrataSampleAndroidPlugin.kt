@@ -35,5 +35,6 @@ class StrataSampleAndroidPlugin : Plugin<Project> {
             .configure<KotlinAndroidProjectExtension> {
                 jvmToolchain(StrataBuild.JVM_VERSION)
             }
+        target.substituteStrataArtifacts()
     }
 }
