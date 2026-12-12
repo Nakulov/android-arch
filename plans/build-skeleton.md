@@ -119,7 +119,7 @@ CI и документация:
   - [x] Задача 6: Плагины приложений sample
   - [x] Задача 7: Приложения sample
   - [x] Задача 8: Подмена на артефакты
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - В настройках пакета KotestKit (GitHub → Packages → kotestkit → Manage Actions access) дать репозиторию `android-arch` доступ на чтение — иначе `GITHUB_TOKEN` в CI не скачает KotestKit.
@@ -1001,7 +1001,7 @@ CI и документация:
 - [x] Что даёт этот PR — проверено: приложения sample собираются и с исходниками, и с `-Pstrata.useArtifacts` (задача 8, шаги 6–7)
 - [x] Крайние случаи обработаны: без флага `mavenLocal()` не подключён — `./gradlew :sample:app-desktop:dependencies --configuration runtimeClasspath` не показывает подмену; с флагом без публикации сборка падает на `Could not find io.github.nakulov.strata:strata-core:0.0.0-SNAPSHOT`, а не молча берёт исходники
 - [x] Последний блок: критерии цели из «Обзора» — по пунктам
-- [ ] CI `build` на PR блока — зелёный
+- [x] CI `build` на PR блока — зелёный (PR #18, `check` SUCCESS)
 - [x] Документация: README — раздел «Sample на опубликованных артефактах»
 
 ## Открыто
