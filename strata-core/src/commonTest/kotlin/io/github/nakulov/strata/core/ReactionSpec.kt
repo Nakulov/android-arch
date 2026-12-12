@@ -6,17 +6,16 @@ import io.kotest.core.spec.style.BehaviorSpec
 
 private const val NEWS_TEXT = "новость"
 
-class ReactionSpec :
-    BehaviorSpec({
-        shouldReturnTest(expected = NEWS_TEXT) {
-            Reaction.Out(news = NEWS_TEXT)
-                .news
-        }
-        shouldReturnTest(expected = TestAction.Reload) {
-            Reaction.Next(action = TestAction.Reload)
-                .action
-        }
-        shouldThrowWithMessageTest<IllegalArgumentException>(message = AMBIGUOUS_MESSAGE) {
-            Reaction.Next(action = TestAction.Ambiguous)
-        }
-    })
+class ReactionSpec : BehaviorSpec({
+    shouldReturnTest(expected = NEWS_TEXT) {
+        Reaction.Out(news = NEWS_TEXT)
+            .news
+    }
+    shouldReturnTest(expected = TestAction.Reload) {
+        Reaction.Next(action = TestAction.Reload)
+            .action
+    }
+    shouldThrowWithMessageTest<IllegalArgumentException>(message = AMBIGUOUS_MESSAGE) {
+        Reaction.Next(action = TestAction.Ambiguous)
+    }
+})
