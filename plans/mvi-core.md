@@ -165,7 +165,7 @@ strata-core-test:
   - [x] Задача 7: Feature с Reducer и Processor
   - [x] Приёмка
 - PR 6: Лог ядра на Android и десктопе
-  - [ ] Задача 8: Host-тесты Android
+  - [x] Задача 8: Host-тесты Android
   - [ ] Задача 9: `StrataCoreLogger` и лог платформы
   - [ ] Приёмка
 - PR 7: `accept` после отмены scope пишется в лог
@@ -1448,7 +1448,7 @@ strata-core-test:
 
 Тест: не применим — сборка без логики; проверка — задача `testAndroidHostTest` в сборке.
 
-- [ ] 1. `KotlinMultiplatform.kt` — после `minSdk = StrataBuild.ANDROID_MIN_SDK`:
+- [x] 1. `KotlinMultiplatform.kt` — после `minSdk = StrataBuild.ANDROID_MIN_SDK`:
   ```kotlin
               // commonTest идёт и на Android JVM: код androidMain выполняется в тестах и входит в порог покрытия.
               withHostTest {
@@ -1460,9 +1460,9 @@ strata-core-test:
   ```kotlin
       // Kotest — на JUnit Platform: и тесты desktop, и host-тесты Android.
   ```
-- [ ] 2. Запустить `./gradlew :strata-core:testAndroidHostTest` — `BUILD SUCCESSFUL` (спеки PR 1–5 прошли на Android JVM)
-- [ ] 3. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит
+- [x] 2. Запустить `./gradlew :strata-core:testAndroidHostTest` — `BUILD SUCCESSFUL` (спеки PR 1–5 прошли на Android JVM)
+- [x] 3. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит
 
 ### Задача 9: `StrataCoreLogger` и лог платформы
 - Создать: `strata-core/src/commonMain/kotlin/io/github/nakulov/strata/core/StrataCoreLogger.kt`, `StrataCore.kt`, `PlatformLogger.kt`
