@@ -95,7 +95,7 @@
 - PR 1: сборка и CI проверяют Strata detekt и порогом покрытия стандарта
   - [x] Задача 1: плагин `standards.kotlin` доступен сборке
   - [x] Задача 2: `strata-core` под detekt и Kover
-  - [ ] Задача 3: sample-десктоп под detekt и Kover
+  - [x] Задача 3: sample-десктоп под detekt и Kover
   - [ ] Задача 4: токен GitHub Packages из секрета в CI и README
   - [ ] Приёмка
 
@@ -233,7 +233,7 @@
 
 Тест: не применим — как в задаче 2; проверка — граф и прогон `check` модуля.
 
-- [ ] 1. `StrataSampleDesktopPlugin.kt` целиком:
+- [x] 1. `StrataSampleDesktopPlugin.kt` целиком:
   ```kotlin
   package io.github.nakulov.strata.buildlogic
 
@@ -268,7 +268,7 @@
       }
   }
   ```
-- [ ] 2. `sample/app-desktop/build.gradle.kts` целиком:
+- [x] 2. `sample/app-desktop/build.gradle.kts` целиком:
   ```kotlin
   plugins {
       alias(libs.plugins.strata.sample.desktop)
@@ -306,10 +306,10 @@
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:app-desktop:check --dry-run` — строки `:sample:app-desktop:detektMain SKIPPED`, `:sample:app-desktop:detektTest SKIPPED`, `:sample:app-desktop:koverVerify SKIPPED`; строки `:sample:app-desktop:detekt SKIPPED` нет.
-- [ ] 4. Запустить `./gradlew :sample:app-desktop:check` — `BUILD SUCCESSFUL`. Падает `koverVerify` — в `build/reports/kover/html` найти неисключённый класс точки входа: другое имя класса Compose — поправить список `classes(…)` и сообщить пользователю; падает при нуле классов (порог 100 не принят) — ⚠️ остановиться, как в задаче 2. Падает `detektMain` на `Main.kt` — ⚠️ остановиться: исправление по правилу — одиннадцатый файл, переход на запасной вариант (два блока) решает пользователь.
-- [ ] 5. Проверить `git status --short` — файлов `sample/app-desktop/detekt-baseline-*.xml` нет.
-- [ ] 6. Коммит «sample-десктоп проверяется detekt и порогом покрытия» — два файла.
+- [x] 3. Запустить `./gradlew :sample:app-desktop:check --dry-run` — строки `:sample:app-desktop:detektMain SKIPPED`, `:sample:app-desktop:detektTest SKIPPED`, `:sample:app-desktop:koverVerify SKIPPED`; строки `:sample:app-desktop:detekt SKIPPED` нет.
+- [x] 4. Запустить `./gradlew :sample:app-desktop:check` — `BUILD SUCCESSFUL`. Падает `koverVerify` — в `build/reports/kover/html` найти неисключённый класс точки входа: другое имя класса Compose — поправить список `classes(…)` и сообщить пользователю; падает при нуле классов (порог 100 не принят) — ⚠️ остановиться, как в задаче 2. Падает `detektMain` на `Main.kt` — ⚠️ остановиться: исправление по правилу — одиннадцатый файл, переход на запасной вариант (два блока) решает пользователь.
+- [x] 5. Проверить `git status --short` — файлов `sample/app-desktop/detekt-baseline-*.xml` нет.
+- [x] 6. Коммит «sample-десктоп проверяется detekt и порогом покрытия» — два файла.
 
 ### Задача 4: токен GitHub Packages из секрета в CI и README
 - Изменить: `.github/workflows/build.yml:23-30` — `gpr.key` из `secrets.GPR_KEY`
