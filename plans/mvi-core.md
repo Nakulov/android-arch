@@ -176,8 +176,8 @@ strata-core-test:
   - [x] Приёмка
 - PR 9: `feature.test(scope)` и README ядра
   - [x] Задача 12: `feature.test(scope)`
-  - [ ] Задача 13: README `strata-core`
-  - [ ] Приёмка
+  - [x] Задача 13: README `strata-core`
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Тело задачи #3: «Решено в работе» — PR блоков.
@@ -1996,7 +1996,7 @@ strata-core-test:
 
 Тест: не применим — документация без логики.
 
-- [ ] 1. `strata-core/README.md`:
+- [x] 1. `strata-core/README.md`:
   ````markdown
   # strata-core
 
@@ -2145,15 +2145,15 @@ strata-core-test:
   - `FakeFeatureHandle<ACTION, STATE>(initial)` — шаг, которому владелец отдал общую фичу: `wishes` — принятые Wish,
     `setState` — состояние.
   ````
-- [ ] 2. Проверка формата: имена в README совпадают с кодом — `grep -n "fun start\|saveState(\|fun restoreState\|errorFunction\|var logger\|fun setState\|val wishes" strata-core/src/commonMain/kotlin/io/github/nakulov/strata/core/*.kt strata-core-test/src/commonMain/kotlin/io/github/nakulov/strata/core/test/*.kt` — каждое имя найдено
-- [ ] 3. Коммит
+- [x] 2. Проверка формата: имена в README совпадают с кодом — `grep -n "fun start\|saveState(\|fun restoreState\|errorFunction\|var logger\|fun setState\|val wishes" strata-core/src/commonMain/kotlin/io/github/nakulov/strata/core/*.kt strata-core-test/src/commonMain/kotlin/io/github/nakulov/strata/core/test/*.kt` — каждое имя найдено
+- [x] 3. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: фича тестируется без ручного запуска и сбора News
-- [ ] Крайние случаи обработаны: News до подписки записываются (сбор начат до сценария)
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам
-- [ ] Документация: `strata-core/README.md` создан
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: фича тестируется без ручного запуска и сбора News
+- [x] Крайние случаи обработаны: News до подписки записываются (сбор начат до сценария)
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам
+- [x] Документация: `strata-core/README.md` создан
 
 ## Открыто
 - —
