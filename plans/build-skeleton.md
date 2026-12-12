@@ -34,7 +34,7 @@
   - jisho — `/Users/nakulov/projects/jisho/gradle/gradle-daemon-jvm.properties` (генерируется `updateDaemonJvm`, `toolchainVersion=21`);
   - образец `KotestKit/settings.gradle.kts` написан с отступом 2 — пишем по `.editorconfig` (4).
 - Зависимости: KotestKit `io.github.nakulov:kotestkit:2.3.1` — только в GitHub Packages (`https://maven.pkg.github.com/Nakulov/KotestKit`), тянет `kotest-runner-junit5` и `kotest-assertions-core` через `api`.
-- Версии — последние стабильные на 2026-12-12 (maven-metadata): Kotlin 2.5.0, AGP 9.5.3 (9.6 — alpha), CMP 1.13.0, Gradle 9.9.4, androidx `activity-compose` 1.13.0 (1.14 — alpha), foojay-resolver 1.0.0; платформа Android 37 установлена локально (`~/Library/Android/sdk/platforms/android-37.0`).
+- Версии — последние стабильные на 2026-12-12 (maven-metadata): Kotlin 2.5.0, AGP 9.5.3 (9.6 — alpha), CMP 1.13.0, Gradle 9.9.4, androidx `activity-compose` 1.13.0 (1.14 — alpha), foojay-resolver 1.0.0; Compose 1.13.0 требует платформу 37.1 и `minSdk` 24; локально есть только `~/Library/Android/sdk/platforms/android-37.0`, 37.1 AGP скачивает при сборке.
 
 ## Структура файлов
 
@@ -800,10 +800,11 @@ CI и документация:
 - Создать: `sample/app-android/build.gradle.kts`, `sample/app-android/src/main/AndroidManifest.xml`, `…/sample/app/android/MainActivity.kt`
 - Создать: `sample/app-desktop/build.gradle.kts`, `…/sample/app/desktop/Main.kt`
 - Изменить: `settings.gradle.kts` — `include` приложений
+- Изменить: `…/buildlogic/StrataBuild.kt`, `…/buildlogic/KotlinMultiplatform.kt`, `…/buildlogic/StrataSampleAndroidPlugin.kt` — `compileSdk` 37.1 и `minSdk` 24: этого требует Compose 1.13.0 (`checkDebugAarMetadata`, manifest merger)
 
-Тест: не применим — точки входа приложений без логики; проверка — сборка (шаги 6–7).
+Тест: не применим — точки входа приложений без логики; проверка — сборка (шаги 7–8).
 
-- [ ] 1. `sample/app-android/build.gradle.kts`:
+- [x] 1. `sample/app-android/build.gradle.kts`:
   ```kotlin
   plugins {
       alias(libs.plugins.strata.sample.android)
@@ -815,7 +816,7 @@ CI и документация:
       implementation(libs.compose.foundation)
   }
   ```
-- [ ] 2. `sample/app-android/src/main/AndroidManifest.xml`:
+- [x] 2. `sample/app-android/src/main/AndroidManifest.xml`:
   ```xml
   <?xml version="1.0" encoding="utf-8"?>
   <manifest xmlns:android="http://schemas.android.com/apk/res/android">
@@ -832,7 +833,7 @@ CI и документация:
       </application>
   </manifest>
   ```
-- [ ] 3. `sample/app-android/src/main/kotlin/io/github/nakulov/strata/sample/app/android/MainActivity.kt`:
+- [x] 3. `sample/app-android/src/main/kotlin/io/github/nakulov/strata/sample/app/android/MainActivity.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.app.android
 
@@ -852,7 +853,7 @@ CI и документация:
       }
   }
   ```
-- [ ] 4. `sample/app-desktop/build.gradle.kts`:
+- [x] 4. `sample/app-desktop/build.gradle.kts`:
   ```kotlin
   plugins {
       alias(libs.plugins.strata.sample.desktop)
@@ -870,7 +871,7 @@ CI и документация:
       }
   }
   ```
-- [ ] 5. `sample/app-desktop/src/main/kotlin/io/github/nakulov/strata/sample/app/desktop/Main.kt`:
+- [x] 5. `sample/app-desktop/src/main/kotlin/io/github/nakulov/strata/sample/app/desktop/Main.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.app.desktop
 
@@ -894,10 +895,25 @@ CI и документация:
   include(":sample:app-android")
   include(":sample:app-desktop")
   ```
-- [ ] 6. Запустить `./gradlew :sample:app-android:assembleDebug :sample:app-desktop:build` — `BUILD SUCCESSFUL`
-- [ ] 7. Запустить `unzip -l sample/app-android/build/outputs/apk/debug/app-android-debug.apk` — в списке `classes.dex`; `./gradlew :sample:app-desktop:dependencies --configuration runtimeClasspath` — `project :strata-core` (зависимость на исходники)
-- [ ] 8. Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] 9. Коммит
+- [ ] 6. SDK под Compose 1.13.0 (`androidx.compose.*-android:1.13.0` требуют `compileSdk` ≥ 37.1, `animation-core-android` — `minSdk` 24):
+  `StrataBuild.kt` — после `ANDROID_COMPILE_SDK = 37`:
+  ```kotlin
+      const val ANDROID_COMPILE_SDK_MINOR = 1
+  ```
+  `ANDROID_MIN_SDK = 23` → `ANDROID_MIN_SDK = 24`; комментарий над `ANDROID_TARGET_SDK` — `// Приложения sample тестируются на последней платформе — без минорной версии.`
+  `KotlinMultiplatform.kt` и `StrataSampleAndroidPlugin.kt` — `compileSdk = StrataBuild.ANDROID_COMPILE_SDK` заменить на:
+  ```kotlin
+  compileSdk {
+      version = release(StrataBuild.ANDROID_COMPILE_SDK) {
+          minorApiLevel = StrataBuild.ANDROID_COMPILE_SDK_MINOR
+      }
+  }
+  ```
+  Платформу android-37.1 AGP скачивает сам при первой сборке.
+- [ ] 7. Запустить `./gradlew :sample:app-android:assembleDebug :sample:app-desktop:build` — `BUILD SUCCESSFUL`
+- [ ] 8. Запустить `unzip -l sample/app-android/build/outputs/apk/debug/app-android-debug.apk` — в списке `classes.dex`; `./gradlew :sample:app-desktop:dependencies --configuration runtimeClasspath` — `project :strata-core` (зависимость на исходники)
+- [ ] 9. Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [ ] 10. Коммит
 
 ### Задача 8: Подмена на артефакты
 - Создать: `…/buildlogic/ArtifactSubstitution.kt`
@@ -990,7 +1006,7 @@ CI и документация:
 
 ## Открыто
 - Подключение `standards.kotlin` (detekt, покрытие) в `strata.library` — пользователь заводит задачу — после выпуска Nakulov/engineering-standards#424.
-- `minSdk` 23 против требований lifecycle KMP и Navigation 3 — задачи, которые подключают эти зависимости (manifest merger упадёт при большем `minSdk`).
+- `minSdk` поднят до 24 под Compose 1.13.0 (задача 7, шаг 6); lifecycle KMP и Navigation 3 могут потребовать больше — проверить в задачах, которые их подключают.
 - KotestKit в `commonTest` компилируется с одной JVM-целью; ABI-дамп покрывает Android-цель — первая спека и первый публичный API, #3 (в `strata-core` пока нет ни кода, ни тестов).
 - Прогон sample на артефактах в CI — #11 (груминг 9/9).
 - `strata.library.compose` — задача `strata-screen`; `strata.sample.library` — #11.
