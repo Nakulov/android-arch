@@ -369,13 +369,13 @@
 - [x] 5. Коммит «Токен GitHub Packages в CI — из секрета GPR_KEY» — три файла.
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `./gradlew check --dry-run` — задачи из «Критериев цели» у `:strata-core` и `:sample:app-desktop`, простого `detekt` нет; у `:sample:app-android` задач detekt нет
-- [ ] Крайний случай — нарушение в Android-исходниках: создать `strata-core/src/androidMain/kotlin/io/github/nakulov/strata/core/Probe.kt` с текстом `package io.github.nakulov.strata.core` и строкой `import java.io.*`; `./gradlew :strata-core:check` — падает на `:strata-core:detektMainAndroid` с `WildcardImport`; файл удалить, `git status --short` — пусто
-- [ ] Крайний случай — бейзлайн цели: `./gradlew :strata-core:detektBaselineMainAndroid` — создан `strata-core/detekt-baseline-mainAndroid.xml`, `detekt-baseline-main.xml` нет; файл удалить (пустой не коммитится, банк `README.md:48`)
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew check --dry-run` — задачи из «Критериев цели» у `:strata-core` и `:sample:app-desktop`, простого `detekt` нет; у `:sample:app-android` задач detekt нет
+- [x] Крайний случай — нарушение в Android-исходниках: создать `strata-core/src/androidMain/kotlin/io/github/nakulov/strata/core/Probe.kt` с текстом `package io.github.nakulov.strata.core` и строкой `import java.io.*`; `./gradlew :strata-core:check` — падает на `:strata-core:detektMainAndroid` с `WildcardImport`; файл удалить, `git status --short` — пусто
+- [x] Крайний случай — бейзлайн цели: `./gradlew :strata-core:detektBaselineMainAndroid` — создан `strata-core/detekt-baseline-mainAndroid.xml`, `detekt-baseline-main.xml` нет; файл удалить (пустой не коммитится, банк `README.md:48`)
 - [ ] CI `build` на PR зелёный с `gpr.key` из `GPR_KEY` (секрет создан пользователем — «Открыто»); 401 — ⚠️ остановиться: логин владельца токена во второй секрет `GPR_USER` («Обзор решения»), решает пользователь
 - [ ] Последний блок: критерии цели из «Обзора» — по пунктам
-- [ ] Документация: `README.md` — «Настройка токена» и «Сборка» (задача 4)
+- [x] Документация: `README.md` — «Настройка токена» и «Сборка» (задача 4)
 
 ## Открыто
 - Секрет `GPR_KEY` (classic PAT `read:packages`) в репозитории — пользователь — до проверки CI на PR.
