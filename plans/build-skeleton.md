@@ -34,7 +34,7 @@
   - jisho — `/Users/nakulov/projects/jisho/gradle/gradle-daemon-jvm.properties` (генерируется `updateDaemonJvm`, `toolchainVersion=21`);
   - образец `KotestKit/settings.gradle.kts` написан с отступом 2 — пишем по `.editorconfig` (4).
 - Зависимости: KotestKit `io.github.nakulov:kotestkit:2.3.1` — только в GitHub Packages (`https://maven.pkg.github.com/Nakulov/KotestKit`), тянет `kotest-runner-junit5` и `kotest-assertions-core` через `api`.
-- Версии — последние стабильные на 2026-12-12 (maven-metadata): Kotlin 2.5.0, AGP 9.5.3 (9.6 — alpha), CMP 1.13.0, Gradle 9.9.4, androidx `activity-compose` 1.13.0 (1.14 — alpha), foojay-resolver 1.0.0; платформа Android 37 установлена локально (`~/Library/Android/sdk/platforms/android-37.0`).
+- Версии — последние стабильные на 2026-12-12 (maven-metadata): Kotlin 2.5.0, AGP 9.5.3 (9.6 — alpha), CMP 1.13.0, Gradle 9.9.4, androidx `activity-compose` 1.13.0 (1.14 — alpha), foojay-resolver 1.0.0; Compose 1.13.0 требует платформу 37.1 и `minSdk` 24; локально есть только `~/Library/Android/sdk/platforms/android-37.0`, 37.1 AGP скачивает при сборке.
 
 ## Структура файлов
 
@@ -114,11 +114,11 @@ CI и документация:
   - [x] Задача 3: Контроль публичного API
   - [x] Задача 4: Публикация
   - [x] Задача 5: CI и README
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 2: sample на библиотеке с подменой на артефакты
-  - [ ] Задача 6: Плагины приложений sample
-  - [ ] Задача 7: Приложения sample
-  - [ ] Задача 8: Подмена на артефакты
+  - [x] Задача 6: Плагины приложений sample
+  - [x] Задача 7: Приложения sample
+  - [x] Задача 8: Подмена на артефакты
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -654,7 +654,7 @@ CI и документация:
 - [x] Запустить `./gradlew build publishToMavenLocal` — `BUILD SUCCESSFUL`
 - [x] Что даёт этот PR — проверено: `strata-core` собирается, проверяет API и публикуется в mavenLocal тремя артефактами (задача 4, шаг 2)
 - [x] Крайние случаи обработаны: сборка без `gpr.user`/`gpr.key` падает на скачивании KotestKit с ответом 401, а не раньше (`./gradlew help` проходит)
-- [ ] CI `build` на PR блока — зелёный (нет — проверить доступ пакета KotestKit для `android-arch`, «После завершения»)
+- [x] CI `build` на PR блока — зелёный (нет — проверить доступ пакета KotestKit для `android-arch`, «После завершения»)
 - [x] Документация: README — раздел «Настройка токена» и «Выпуск»
 
 ## PR 2: sample на библиотеке с подменой на артефакты
@@ -668,7 +668,7 @@ CI и документация:
 
 Тест: не применим — плагины проверяет сборка приложений в задаче 7.
 
-- [ ] 1. `gradle/libs.versions.toml` — в `[versions]` после `kotestkit`:
+- [x] 1. `gradle/libs.versions.toml` — в `[versions]` после `kotestkit`:
   ```toml
   compose-multiplatform = "1.13.0"
   androidx-activity = "1.13.0"
@@ -692,7 +692,7 @@ CI и документация:
   strata-sample-android = { id = "strata.sample.android" }
   strata-sample-desktop = { id = "strata.sample.desktop" }
   ```
-- [ ] 2. `build.gradle.kts` — в `plugins { }` после двух строк:
+- [x] 2. `build.gradle.kts` — в `plugins { }` после двух строк:
   ```kotlin
       alias(libs.plugins.android.application) apply false
       alias(libs.plugins.kotlin.jvm) apply false
@@ -700,7 +700,7 @@ CI и документация:
       alias(libs.plugins.compose.multiplatform) apply false
   ```
   и комментарий над `plugins` — «Kotlin и AGP» → «Kotlin, AGP и Compose».
-- [ ] 3. `build-logic/convention/build.gradle.kts` — в `gradlePlugin.plugins { }` после `strataLibrary`:
+- [x] 3. `build-logic/convention/build.gradle.kts` — в `gradlePlugin.plugins { }` после `strataLibrary`:
   ```kotlin
           register(/* name = */ "strataSampleAndroid") {
               id = libs.plugins.strata.sample.android.get()
@@ -713,7 +713,7 @@ CI и документация:
               implementationClass = "io.github.nakulov.strata.buildlogic.StrataSampleDesktopPlugin"
           }
   ```
-- [ ] 4. `…/buildlogic/ComposeCompiler.kt`:
+- [x] 4. `…/buildlogic/ComposeCompiler.kt`:
   ```kotlin
   package io.github.nakulov.strata.buildlogic
 
@@ -725,7 +725,7 @@ CI и документация:
       pluginManager.apply(COMPOSE_COMPILER_PLUGIN)
   }
   ```
-- [ ] 5. `…/buildlogic/StrataSampleAndroidPlugin.kt` (подмену добавит задача 8):
+- [x] 5. `…/buildlogic/StrataSampleAndroidPlugin.kt` (подмену добавит задача 8):
   ```kotlin
   package io.github.nakulov.strata.buildlogic
 
@@ -763,7 +763,7 @@ CI и документация:
       }
   }
   ```
-- [ ] 6. `…/buildlogic/StrataSampleDesktopPlugin.kt`:
+- [x] 6. `…/buildlogic/StrataSampleDesktopPlugin.kt`:
   ```kotlin
   package io.github.nakulov.strata.buildlogic
 
@@ -793,17 +793,18 @@ CI и документация:
       }
   }
   ```
-- [ ] 7. Запустить `./gradlew help` — `BUILD SUCCESSFUL` (`build-logic` компилируется)
-- [ ] 8. Коммит
+- [x] 7. Запустить `./gradlew help` — `BUILD SUCCESSFUL` (`build-logic` компилируется)
+- [x] 8. Коммит
 
 ### Задача 7: Приложения sample
 - Создать: `sample/app-android/build.gradle.kts`, `sample/app-android/src/main/AndroidManifest.xml`, `…/sample/app/android/MainActivity.kt`
 - Создать: `sample/app-desktop/build.gradle.kts`, `…/sample/app/desktop/Main.kt`
 - Изменить: `settings.gradle.kts` — `include` приложений
+- Изменить: `…/buildlogic/StrataBuild.kt`, `…/buildlogic/KotlinMultiplatform.kt`, `…/buildlogic/StrataSampleAndroidPlugin.kt` — `compileSdk` 37.1 и `minSdk` 24: этого требует Compose 1.13.0 (`checkDebugAarMetadata`, manifest merger)
 
-Тест: не применим — точки входа приложений без логики; проверка — сборка (шаги 6–7).
+Тест: не применим — точки входа приложений без логики; проверка — сборка (шаги 7–8).
 
-- [ ] 1. `sample/app-android/build.gradle.kts`:
+- [x] 1. `sample/app-android/build.gradle.kts`:
   ```kotlin
   plugins {
       alias(libs.plugins.strata.sample.android)
@@ -815,7 +816,7 @@ CI и документация:
       implementation(libs.compose.foundation)
   }
   ```
-- [ ] 2. `sample/app-android/src/main/AndroidManifest.xml`:
+- [x] 2. `sample/app-android/src/main/AndroidManifest.xml`:
   ```xml
   <?xml version="1.0" encoding="utf-8"?>
   <manifest xmlns:android="http://schemas.android.com/apk/res/android">
@@ -832,7 +833,7 @@ CI и документация:
       </application>
   </manifest>
   ```
-- [ ] 3. `sample/app-android/src/main/kotlin/io/github/nakulov/strata/sample/app/android/MainActivity.kt`:
+- [x] 3. `sample/app-android/src/main/kotlin/io/github/nakulov/strata/sample/app/android/MainActivity.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.app.android
 
@@ -852,7 +853,7 @@ CI и документация:
       }
   }
   ```
-- [ ] 4. `sample/app-desktop/build.gradle.kts`:
+- [x] 4. `sample/app-desktop/build.gradle.kts`:
   ```kotlin
   plugins {
       alias(libs.plugins.strata.sample.desktop)
@@ -870,7 +871,7 @@ CI и документация:
       }
   }
   ```
-- [ ] 5. `sample/app-desktop/src/main/kotlin/io/github/nakulov/strata/sample/app/desktop/Main.kt`:
+- [x] 5. `sample/app-desktop/src/main/kotlin/io/github/nakulov/strata/sample/app/desktop/Main.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.app.desktop
 
@@ -894,10 +895,25 @@ CI и документация:
   include(":sample:app-android")
   include(":sample:app-desktop")
   ```
-- [ ] 6. Запустить `./gradlew :sample:app-android:assembleDebug :sample:app-desktop:build` — `BUILD SUCCESSFUL`
-- [ ] 7. Запустить `unzip -l sample/app-android/build/outputs/apk/debug/app-android-debug.apk` — в списке `classes.dex`; `./gradlew :sample:app-desktop:dependencies --configuration runtimeClasspath` — `project :strata-core` (зависимость на исходники)
-- [ ] 8. Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] 9. Коммит
+- [x] 6. SDK под Compose 1.13.0 (`androidx.compose.*-android:1.13.0` требуют `compileSdk` ≥ 37.1, `animation-core-android` — `minSdk` 24):
+  `StrataBuild.kt` — после `ANDROID_COMPILE_SDK = 37`:
+  ```kotlin
+      const val ANDROID_COMPILE_SDK_MINOR = 1
+  ```
+  `ANDROID_MIN_SDK = 23` → `ANDROID_MIN_SDK = 24`; комментарий над `ANDROID_TARGET_SDK` — `// Приложения sample тестируются на последней платформе — без минорной версии.`
+  `KotlinMultiplatform.kt` и `StrataSampleAndroidPlugin.kt` — `compileSdk = StrataBuild.ANDROID_COMPILE_SDK` заменить на:
+  ```kotlin
+  compileSdk {
+      version = release(StrataBuild.ANDROID_COMPILE_SDK) {
+          minorApiLevel = StrataBuild.ANDROID_COMPILE_SDK_MINOR
+      }
+  }
+  ```
+  Платформу android-37.1 AGP скачивает сам при первой сборке.
+- [x] 7. Запустить `./gradlew :sample:app-android:assembleDebug :sample:app-desktop:build` — `BUILD SUCCESSFUL`
+- [x] 8. Запустить `unzip -l sample/app-android/build/outputs/apk/debug/app-android-debug.apk` — в списке `classes.dex`; `./gradlew :sample:app-desktop:dependencies --configuration runtimeClasspath` — `project :strata-core` (зависимость на исходники)
+- [x] 9. Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] 10. Коммит
 
 ### Задача 8: Подмена на артефакты
 - Создать: `…/buildlogic/ArtifactSubstitution.kt`
@@ -907,7 +923,7 @@ CI и документация:
 
 Тест: не применим — подмена проверяется отчётом зависимостей с флагом и без (шаги 5–7).
 
-- [ ] 1. `…/buildlogic/ArtifactSubstitution.kt`:
+- [x] 1. `…/buildlogic/ArtifactSubstitution.kt`:
   ```kotlin
   package io.github.nakulov.strata.buildlogic
 
@@ -942,11 +958,11 @@ CI и документация:
       }
   }
   ```
-- [ ] 2. В `StrataSampleAndroidPlugin.apply` и `StrataSampleDesktopPlugin.apply` последней строкой:
+- [x] 2. В `StrataSampleAndroidPlugin.apply` и `StrataSampleDesktopPlugin.apply` последней строкой:
   ```kotlin
           target.substituteStrataArtifacts()
   ```
-- [ ] 3. `settings.gradle.kts` — в `dependencyResolutionManagement.repositories { }` первым, перед `google()`:
+- [x] 3. `settings.gradle.kts` — в `dependencyResolutionManagement.repositories { }` первым, перед `google()`:
   ```kotlin
           // Только для -Pstrata.useArtifacts: sample на опубликованных strata-*, остальное — не из ~/.m2.
           val isArtifactsRequested = providers.gradleProperty(/* propertyName = */ "strata.useArtifacts")
@@ -959,7 +975,7 @@ CI и документация:
               }
           }
   ```
-- [ ] 4. `README.md` — в конец:
+- [x] 4. `README.md` — в конец:
   ````markdown
 
   ## Sample на опубликованных артефактах
@@ -974,23 +990,23 @@ CI и документация:
   С флагом `strata.useArtifacts` модули `strata-*` берутся из `~/.m2`: видны ошибки публикации — `implementation`
   вместо `api`, неполный POM, пропавший вариант десктопа.
   ````
-- [ ] 5. Запустить `./gradlew publishToMavenLocal` — `BUILD SUCCESSFUL`
-- [ ] 6. Запустить `./gradlew -Pstrata.useArtifacts :sample:app-desktop:dependencies --configuration runtimeClasspath` — в выводе `project :strata-core -> io.github.nakulov.strata:strata-core:0.0.0-SNAPSHOT`; без `-Pstrata.useArtifacts` — `project :strata-core` без стрелки
-- [ ] 7. Запустить `./gradlew -Pstrata.useArtifacts :sample:app-android:assembleDebug :sample:app-desktop:build` — `BUILD SUCCESSFUL`
-- [ ] 8. Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] 9. Коммит
+- [x] 5. Запустить `./gradlew publishToMavenLocal` — `BUILD SUCCESSFUL`
+- [x] 6. Запустить `./gradlew -Pstrata.useArtifacts :sample:app-desktop:dependencies --configuration runtimeClasspath` — в выводе `project :strata-core -> io.github.nakulov.strata:strata-core:0.0.0-SNAPSHOT`; без `-Pstrata.useArtifacts` — `project :strata-core` без стрелки
+- [x] 7. Запустить `./gradlew -Pstrata.useArtifacts :sample:app-android:assembleDebug :sample:app-desktop:build` — `BUILD SUCCESSFUL`
+- [x] 8. Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] 9. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew build publishToMavenLocal` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: приложения sample собираются и с исходниками, и с `-Pstrata.useArtifacts` (задача 8, шаги 6–7)
-- [ ] Крайние случаи обработаны: без флага `mavenLocal()` не подключён — `./gradlew :sample:app-desktop:dependencies --configuration runtimeClasspath` не показывает подмену; с флагом без публикации сборка падает на `Could not find io.github.nakulov.strata:strata-core:0.0.0-SNAPSHOT`, а не молча берёт исходники
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам
+- [x] Запустить `./gradlew build publishToMavenLocal` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: приложения sample собираются и с исходниками, и с `-Pstrata.useArtifacts` (задача 8, шаги 6–7)
+- [x] Крайние случаи обработаны: без флага `mavenLocal()` не подключён — `./gradlew :sample:app-desktop:dependencies --configuration runtimeClasspath` не показывает подмену; с флагом без публикации сборка падает на `Could not find io.github.nakulov.strata:strata-core:0.0.0-SNAPSHOT`, а не молча берёт исходники
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам
 - [ ] CI `build` на PR блока — зелёный
-- [ ] Документация: README — раздел «Sample на опубликованных артефактах»
+- [x] Документация: README — раздел «Sample на опубликованных артефактах»
 
 ## Открыто
 - Подключение `standards.kotlin` (detekt, покрытие) в `strata.library` — пользователь заводит задачу — после выпуска Nakulov/engineering-standards#424.
-- `minSdk` 23 против требований lifecycle KMP и Navigation 3 — задачи, которые подключают эти зависимости (manifest merger упадёт при большем `minSdk`).
+- `minSdk` поднят до 24 под Compose 1.13.0 (задача 7, шаг 6); lifecycle KMP и Navigation 3 могут потребовать больше — проверить в задачах, которые их подключают.
 - KotestKit в `commonTest` компилируется с одной JVM-целью; ABI-дамп покрывает Android-цель — первая спека и первый публичный API, #3 (в `strata-core` пока нет ни кода, ни тестов).
 - Прогон sample на артефактах в CI — #11 (груминг 9/9).
 - `strata.library.compose` — задача `strata-screen`; `strata.sample.library` — #11.

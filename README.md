@@ -25,3 +25,15 @@
 Тег `vX.Y.Z` на коммите `dev` запускает `.github/workflows/release.yml`: все модули публикуются версией `X.Y.Z`
 в GitHub Packages. Подключение у потребителя — репозиторий `https://maven.pkg.github.com/Nakulov/android-arch`
 с тем же токеном.
+
+## Sample на опубликованных артефактах
+
+Sample по умолчанию зависит от исходников модулей. Проверка того, что видит потребитель:
+
+```
+./gradlew publishToMavenLocal
+./gradlew :sample:app-desktop:run -Pstrata.useArtifacts
+```
+
+С флагом `strata.useArtifacts` модули `strata-*` берутся из `~/.m2`: видны ошибки публикации — `implementation`
+вместо `api`, неполный POM, пропавший вариант десктопа.
