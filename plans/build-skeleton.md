@@ -103,7 +103,7 @@ CI и документация:
 - Координаты: groupId `io.github.nakulov.strata`; artifactId = имя модуля, KMP добавляет `-android`, `-desktop`; версия — `version` из `gradle.properties`, выпуск — `-Pversion=X.Y.Z`.
 - Репозитории: чтение KotestKit — `gpr.user`/`gpr.key` (`~/.gradle/gradle.properties`, в CI — из `GITHUB_TOKEN`); публикация — `GitHubPackagesUsername`/`GitHubPackagesPassword` (`ORG_GRADLE_PROJECT_*` в CI).
 - Android-цель KMP: тип DSL `com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget` — extension на `kotlin { }`; не компилируется в AGP 9.5 — тот же блок с `KotlinMultiplatformAndroidLibraryExtension` того же пакета (⚠️ в «Прогресс»). Host-тесты Android у этого плагина выключены по умолчанию — тесты только на `desktop`.
-- ABI: `kotlin { abiValidation { enabled.set(true) } }` (`@OptIn(ExperimentalAbiValidation::class)`); задачи KGP 2.2+ — `checkLegacyAbi`, `updateLegacyAbi`; другое имя в 2.5 — шаг 2 задачи 3 его покажет, имя в `PublicApi.kt` меняется на показанное.
+- ABI: `kotlin { abiValidation() }` (`@OptIn(ExperimentalAbiValidation::class)`); в KGP 2.5 свойство `enabled` удалено — вызов `abiValidation()` сам включает проверку; задачи KGP 2.2+ — `checkLegacyAbi`, `updateLegacyAbi`; другое имя в 2.5 — шаг 2 задачи 3 его покажет, имя в `PublicApi.kt` меняется на показанное.
 - Поток `-Pstrata.useArtifacts`: настройки добавляют `mavenLocal()` с `includeGroup("io.github.nakulov.strata")` → плагин sample ставит `dependencySubstitution` для каждого `rootProject.subprojects` с префиксом `strata-` → разрешение берёт KMP-публикацию из `~/.m2`, Gradle module metadata выбирает вариант `-android` или `-desktop`.
 
 ## Состав работ
@@ -111,7 +111,7 @@ CI и документация:
 - PR 1: сборка и публикация библиотечного модуля Strata
   - [x] Задача 1: Обвязка Gradle
   - [x] Задача 2: `build-logic` и плагин `strata.library` с KMP-целями
-  - [ ] Задача 3: Контроль публичного API
+  - [x] Задача 3: Контроль публичного API
   - [ ] Задача 4: Публикация
   - [ ] Задача 5: CI и README
   - [ ] Приёмка
@@ -421,7 +421,7 @@ CI и документация:
 
 Тест: не применим — проверка — `check` проходит с дампом и падает на его расхождении (шаги 4–5).
 
-- [ ] 1. `…/buildlogic/PublicApi.kt`:
+- [x] 1. `…/buildlogic/PublicApi.kt`:
   ```kotlin
   package io.github.nakulov.strata.buildlogic
 
@@ -438,9 +438,7 @@ CI и документация:
   internal fun Project.configurePublicApi() {
       extensions.configure<KotlinMultiplatformExtension> {
           explicitApi()
-          abiValidation {
-              enabled.set(true)
-          }
+          abiValidation()
       }
       tasks.named(CHECK_TASK) {
           dependsOn(CHECK_ABI_TASK)
@@ -451,11 +449,11 @@ CI и документация:
   ```kotlin
           target.configurePublicApi()
   ```
-- [ ] 2. Запустить `./gradlew :strata-core:tasks --all` — в выводе `checkLegacyAbi` и `updateLegacyAbi`. Имена другие — заменить `CHECK_ABI_TASK` и команду шага 3 на показанные, ⚠️ в «Прогресс»
-- [ ] 3. Запустить `./gradlew :strata-core:updateLegacyAbi` — `BUILD SUCCESSFUL`, дамп в `strata-core/api/`
-- [ ] 4. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`; в выводе `--dry-run` той же команды есть `:strata-core:checkLegacyAbi`
-- [ ] 5. Проверка падения: дописать в конец любого файла из `strata-core/api/` строку `public final class Fake {}` (Edit), запустить `./gradlew :strata-core:check` — падает на `checkLegacyAbi` с расхождением дампа (`API check failed`); вернуть дамп — `./gradlew :strata-core:updateLegacyAbi` (дамп ещё не в git), `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — `PublicApi.kt`, плагин и всё из `strata-core/api/`
+- [x] 2. Запустить `./gradlew :strata-core:tasks --all` — в выводе `checkLegacyAbi` и `updateLegacyAbi`. Имена другие — заменить `CHECK_ABI_TASK` и команду шага 3 на показанные, ⚠️ в «Прогресс»
+- [x] 3. Запустить `./gradlew :strata-core:updateLegacyAbi` — `BUILD SUCCESSFUL`, дамп в `strata-core/api/`
+- [x] 4. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`; в выводе `--dry-run` той же команды есть `:strata-core:checkLegacyAbi`
+- [x] 5. Проверка падения: дописать в конец любого файла из `strata-core/api/` строку `public final class Fake {}` (Edit), запустить `./gradlew :strata-core:check` — падает на `checkLegacyAbi` с расхождением дампа (`API check failed`); вернуть дамп — `./gradlew :strata-core:updateLegacyAbi` (дамп ещё не в git), `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — `PublicApi.kt`, плагин и всё из `strata-core/api/`
 
 ### Задача 4: Публикация
 - Создать: `…/buildlogic/Publishing.kt`

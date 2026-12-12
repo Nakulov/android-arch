@@ -17,5 +17,6 @@ class StrataLibraryPlugin : Plugin<Project> {
         target.pluginManager
             .apply(ANDROID_LIBRARY_PLUGIN)
         target.configureKotlinMultiplatform()
+        target.configurePublicApi()
     }
 }
