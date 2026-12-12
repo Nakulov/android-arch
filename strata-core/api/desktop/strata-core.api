@@ -52,6 +52,21 @@ public final class io/github/nakulov/strata/core/Reaction$Out : io/github/nakulo
 	public fun toString ()Ljava/lang/String;
 }
 
+public abstract class io/github/nakulov/strata/core/Saver {
+	public fun <init> (Lkotlinx/serialization/KSerializer;)V
+	public final fun getSerializer ()Lkotlinx/serialization/KSerializer;
+	public abstract fun restore (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+	public abstract fun save (Ljava/lang/Object;)Ljava/lang/Object;
+}
+
+public abstract interface class io/github/nakulov/strata/core/StateDecoder {
+	public abstract fun decode (Lkotlinx/serialization/DeserializationStrategy;)Ljava/lang/Object;
+}
+
+public abstract interface class io/github/nakulov/strata/core/StateEncoder {
+	public abstract fun encode (Lkotlinx/serialization/SerializationStrategy;Ljava/lang/Object;)Ljava/lang/Object;
+}
+
 public abstract interface annotation class io/github/nakulov/strata/core/StrataTestApi : java/lang/annotation/Annotation {
 }
 
