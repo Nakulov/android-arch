@@ -109,7 +109,7 @@ CI и документация:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: сборка и публикация библиотечного модуля Strata
-  - [ ] Задача 1: Обвязка Gradle
+  - [x] Задача 1: Обвязка Gradle
   - [ ] Задача 2: `build-logic` и плагин `strata.library` с KMP-целями
   - [ ] Задача 3: Контроль публичного API
   - [ ] Задача 4: Публикация
@@ -136,14 +136,14 @@ CI и документация:
 
 Тест: не применим — файлы настроек без логики; тест — запуск `./gradlew help`.
 
-- [ ] 0. Запустить `git status --short .gitignore` — пустой вывод (setup стандарта закоммичен пользователем). Не пусто — остановиться и спросить пользователя
-- [ ] 1. `.gitignore` — дописать в конец файла (после строки `.kotlin/` блока проекта):
+- [x] 0. Запустить `git status --short .gitignore` — пустой вывод (setup стандарта закоммичен пользователем). Не пусто — остановиться и спросить пользователя
+- [x] 1. `.gitignore` — дописать в конец файла (после строки `.kotlin/` блока проекта):
   ```gitignore
 
   # Gradle wrapper — единственный jar в репозитории: без него ./gradlew не запускается.
   !gradle/wrapper/gradle-wrapper.jar
   ```
-- [ ] 2. `gradle.properties`:
+- [x] 2. `gradle.properties`:
   ```properties
   # Локальная сборка — младше любой опубликованной версии; номер выпуска приходит только из тега (-Pversion).
   version=0.0.0-SNAPSHOT
@@ -152,7 +152,7 @@ CI и документация:
   org.gradle.caching=true
   org.gradle.configuration-cache=true
   ```
-- [ ] 3. `gradle/libs.versions.toml`:
+- [x] 3. `gradle/libs.versions.toml`:
   ```toml
   [versions]
   # Последние стабильные на 2026-12-12; совместимость Kotlin ↔ AGP ↔ Gradle проверена сборкой (#2).
@@ -175,7 +175,7 @@ CI и документация:
   # Плагины build-logic: версии нет — их даёт includeBuild("build-logic").
   strata-library = { id = "strata.library" }
   ```
-- [ ] 4. `settings.gradle.kts` (без `build-logic` и модулей — их добавит задача 2):
+- [x] 4. `settings.gradle.kts` (без `build-logic` и модулей — их добавит задача 2):
   ```kotlin
   pluginManagement {
       repositories {
@@ -215,12 +215,12 @@ CI и документация:
 
   rootProject.name = "strata"
   ```
-- [ ] 5. Wrapper — чужим wrapper'ом KotestKit, затем своим (второй прогон кладёт jar самой 9.9.4):
+- [x] 5. Wrapper — чужим wrapper'ом KotestKit, затем своим (второй прогон кладёт jar самой 9.9.4):
   `/Users/nakulov/projects/KotestKit/gradlew -p /Users/nakulov/projects/android-arch wrapper --gradle-version=9.9.4 --distribution-type=bin` — `BUILD SUCCESSFUL`
   `./gradlew wrapper --gradle-version=9.9.4 --distribution-type=bin` — `BUILD SUCCESSFUL`
-- [ ] 6. JDK демона: `./gradlew updateDaemonJvm --jvm-version=21` — `BUILD SUCCESSFUL`, появился `gradle/gradle-daemon-jvm.properties` с `toolchainVersion=21`
-- [ ] 7. Запустить `./gradlew help` — `BUILD SUCCESSFUL`; `git status --short gradle/wrapper` — показывает `gradle-wrapper.jar` (не спрятан `.gitignore`)
-- [ ] 8. Коммит — все файлы задачи
+- [x] 6. JDK демона: `./gradlew updateDaemonJvm --jvm-version=21` — `BUILD SUCCESSFUL`, появился `gradle/gradle-daemon-jvm.properties` с `toolchainVersion=21`
+- [x] 7. Запустить `./gradlew help` — `BUILD SUCCESSFUL`; `git status --short gradle/wrapper` — показывает `gradle-wrapper.jar` (не спрятан `.gitignore`)
+- [x] 8. Коммит — все файлы задачи
 
 ### Задача 2: `build-logic` и плагин `strata.library` с KMP-целями
 - Создать: `build-logic/settings.gradle.kts`, `build-logic/convention/build.gradle.kts`
