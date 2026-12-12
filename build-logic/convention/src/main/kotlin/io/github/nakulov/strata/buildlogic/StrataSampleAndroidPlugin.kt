@@ -20,7 +20,11 @@ class StrataSampleAndroidPlugin : Plugin<Project> {
         target.extensions
             .configure<ApplicationExtension> {
                 namespace = target.createNamespace()
-                compileSdk = StrataBuild.ANDROID_COMPILE_SDK
+                compileSdk {
+                    version = release(StrataBuild.ANDROID_COMPILE_SDK) {
+                        minorApiLevel = StrataBuild.ANDROID_COMPILE_SDK_MINOR
+                    }
+                }
                 defaultConfig {
                     applicationId = target.createNamespace()
                     minSdk = StrataBuild.ANDROID_MIN_SDK

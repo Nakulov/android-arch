@@ -19,7 +19,11 @@ internal fun Project.configureKotlinMultiplatform() {
         jvm(DESKTOP_TARGET)
         extensions.configure<KotlinMultiplatformAndroidLibraryTarget> {
             namespace = createNamespace()
-            compileSdk = StrataBuild.ANDROID_COMPILE_SDK
+            compileSdk {
+                version = release(StrataBuild.ANDROID_COMPILE_SDK) {
+                    minorApiLevel = StrataBuild.ANDROID_COMPILE_SDK_MINOR
+                }
+            }
             minSdk = StrataBuild.ANDROID_MIN_SDK
         }
         sourceSets.getByName(COMMON_TEST)

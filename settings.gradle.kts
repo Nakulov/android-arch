@@ -38,3 +38,5 @@ enableFeaturePreview(/* name = */ "TYPESAFE_PROJECT_ACCESSORS")
 rootProject.name = "strata"
 
 include(":strata-core")
+include(":sample:app-android")
+include(":sample:app-desktop")

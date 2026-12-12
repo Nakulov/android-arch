@@ -117,7 +117,7 @@ CI и документация:
   - [x] Приёмка
 - PR 2: sample на библиотеке с подменой на артефакты
   - [x] Задача 6: Плагины приложений sample
-  - [ ] Задача 7: Приложения sample
+  - [x] Задача 7: Приложения sample
   - [ ] Задача 8: Подмена на артефакты
   - [ ] Приёмка
 
@@ -895,7 +895,7 @@ CI и документация:
   include(":sample:app-android")
   include(":sample:app-desktop")
   ```
-- [ ] 6. SDK под Compose 1.13.0 (`androidx.compose.*-android:1.13.0` требуют `compileSdk` ≥ 37.1, `animation-core-android` — `minSdk` 24):
+- [x] 6. SDK под Compose 1.13.0 (`androidx.compose.*-android:1.13.0` требуют `compileSdk` ≥ 37.1, `animation-core-android` — `minSdk` 24):
   `StrataBuild.kt` — после `ANDROID_COMPILE_SDK = 37`:
   ```kotlin
       const val ANDROID_COMPILE_SDK_MINOR = 1
@@ -910,10 +910,10 @@ CI и документация:
   }
   ```
   Платформу android-37.1 AGP скачивает сам при первой сборке.
-- [ ] 7. Запустить `./gradlew :sample:app-android:assembleDebug :sample:app-desktop:build` — `BUILD SUCCESSFUL`
-- [ ] 8. Запустить `unzip -l sample/app-android/build/outputs/apk/debug/app-android-debug.apk` — в списке `classes.dex`; `./gradlew :sample:app-desktop:dependencies --configuration runtimeClasspath` — `project :strata-core` (зависимость на исходники)
-- [ ] 9. Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] 10. Коммит
+- [x] 7. Запустить `./gradlew :sample:app-android:assembleDebug :sample:app-desktop:build` — `BUILD SUCCESSFUL`
+- [x] 8. Запустить `unzip -l sample/app-android/build/outputs/apk/debug/app-android-debug.apk` — в списке `classes.dex`; `./gradlew :sample:app-desktop:dependencies --configuration runtimeClasspath` — `project :strata-core` (зависимость на исходники)
+- [x] 9. Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] 10. Коммит
 
 ### Задача 8: Подмена на артефакты
 - Создать: `…/buildlogic/ArtifactSubstitution.kt`
