@@ -151,7 +151,7 @@ strata-core-test:
   - [x] Задача 1: Маркеры действий и реакции `Out` / `Next`
   - [x] Приёмка
 - PR 2: Actor запускает обработчики по стратегиям
-  - [ ] Задача 2: Зависимости coroutines и MockK
+  - [x] Задача 2: Зависимости coroutines и MockK
   - [ ] Задача 3: Actor, Handler и стратегии
   - [ ] Приёмка
 - PR 3: `FeatureHandle` принимает только Wish
@@ -338,7 +338,7 @@ strata-core-test:
 
 Тест: не применим — сборка без логики; проверка — сборка модуля.
 
-- [ ] 1. `gradle/libs.versions.toml` — в `[versions]` после `standards`:
+- [x] 1. `gradle/libs.versions.toml` — в `[versions]` после `standards`:
   ```toml
   kotlinx-coroutines = "1.11.0"
   mockk = "1.14.13"
@@ -354,7 +354,7 @@ strata-core-test:
   kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinx-coroutines" }
   mockk = { module = "io.mockk:mockk", version.ref = "mockk" }
   ```
-- [ ] 2. `strata-core/build.gradle.kts` целиком:
+- [x] 2. `strata-core/build.gradle.kts` целиком:
   ```kotlin
   plugins {
       alias(libs.plugins.strata.library)
@@ -382,8 +382,8 @@ strata-core-test:
       coverageMinBound = 100
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит
+- [x] 3. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит
 
 ### Задача 3: Actor, Handler и стратегии
 - Создать: `strata-core/src/commonMain/kotlin/io/github/nakulov/strata/core/Strategy.kt`
