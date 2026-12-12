@@ -36,7 +36,7 @@
 - Задействованные файлы:
   - `strata-core/build.gradle.kts` — сейчас `strata.library`, `detekt { config.from(detekt-project.yml) }` (исключение `ClassSignature` для тестов KMP, PR #24) и `coverageMinBound = 100`;
   - `gradle/libs.versions.toml` — нет coroutines, serialization, mockk;
-  - `settings.gradle.kts:50` — `include(":strata-core")`, сюда же `:strata-core-test`;
+  - `settings.gradle.kts:65` — `include(":strata-core")`, сюда же `:strata-core-test`;
   - `strata-core/api/android/strata-core.api`, `strata-core/api/desktop/strata-core.api` — пустые дампы;
   - `build-logic/.../KotlinMultiplatform.kt:20-28` — настройка Android-цели, `:34` — комментарий «Android host-тесты выключены»;
   - `build-logic/.../Namespace.kt:10` — `:strata-core-test` → пакет `io.github.nakulov.strata.core.test`;
@@ -93,7 +93,7 @@ Feature:
 - Создать: `core/desktopTest/PlatformLoggerSpec.kt` — запись в поток
 
 strata-core-test:
-- Изменить: `settings.gradle.kts:50` — `include(":strata-core-test")`
+- Изменить: `settings.gradle.kts:65` — `include(":strata-core-test")`
 - Создать: `strata-core-test/build.gradle.kts` — модуль, зависимость от ядра, порог
 - Создать: `core-test/commonMain/FakeFeatureHandle.kt` — двойник `FeatureHandle`
 - Создать: `core-test/commonTest/StepAction.kt`, `FakeFeatureHandleSpec.kt` — запись Wish и состояние
@@ -406,6 +406,7 @@ strata-core-test:
   const val ERROR_EFFECT = -1
   const val SHORT_DELAY = 100L
   const val LONG_DELAY = 200L
+  const val TOTAL_DELAY = 300L
   const val FAIL_MESSAGE = "сбой обработчика"
 
   fun makeActor(
@@ -528,7 +529,7 @@ strata-core-test:
                   val actionConsumer = actor.createActionConsumer(backgroundScope, effectConsumer)
                   actionConsumer(TestAction.Load(id = FIRST_ID), INITIAL_STATE)
                   actionConsumer(TestAction.Load(id = SECOND_ID), INITIAL_STATE)
-                  advanceTimeBy(LONG_DELAY + SHORT_DELAY)
+                  advanceTimeBy(TOTAL_DELAY)
                   runCurrent()
               }
               then {
@@ -899,7 +900,7 @@ strata-core-test:
 ### Приёмка
 - [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
 - [ ] Что даёт этот PR — проверено: `accept` доставляет Wish, два маркера — исключение
-- [ ] Крайние случаи обработаны: двойник без согласия `@OptIn(StrataTestApi::class)` не компилируется (сообщение `StrataTestApi`)
+- [ ] Крайние случаи обработаны: двойник без согласия `@OptIn(StrataTestApi::class)` не компилируется (сообщение `requires opt-in to be implemented: FeatureHandle наследует только тестовый двойник…`)
 - [ ] Вручную: временно дописать в `FeatureHandleSpec` строку `handle.accept(TestAction.Reload)` — `./gradlew :strata-core:compileTestKotlinDesktop` падает с `actual type is 'TestAction.Reload'` (или `'Reload'`); строку убрать. Компилируется — запасной путь (проверка в рантайме): остановиться и спросить
 
 ## PR 4: Saver переводит состояние через кодировщик владельца
@@ -1184,7 +1185,9 @@ strata-core-test:
           every { loadFunction(TestAction.Load(id = FIRST_ID)) } returns flowOf(FIRST_ID)
           every { loadFunction(TestAction.Load(id = SECOND_ID)) } returns flowOf(SECOND_ID)
           every { reloadFunction(SECOND_ID) } returns flowOf(RELOADED_EFFECT)
-          every { preProcessor.process(INITIAL_STATE, FIRST_ID) } returns listOf(Reaction.Next(action = TestAction.Reload))
+          every { preProcessor.process(INITIAL_STATE, FIRST_ID) } returns listOf(
+              Reaction.Next(action = TestAction.Reload),
+          )
           every { preProcessor.process(FIRST_ID, SECOND_ID) } returns emptyList()
           every { preProcessor.process(SECOND_ID, RELOADED_EFFECT) } returns emptyList()
           val feature = TestFeature(actor, preProcessor = preProcessor)
@@ -1330,6 +1333,8 @@ strata-core-test:
    * каждый Effect проходит [PreProcessor] → [Reducer] → [PostProcessor] в одной корутине. Жизнь фичи — scope
    * владельца: [start] запускает, отмена scope завершает, после неё действия игнорируются.
    */
+  // abstract — чтобы у каждой фичи был свой именованный тип: DI, конструктор ViewModel, debug-сообщения.
+  @Suppress("AbstractClassCanBeConcreteClass")
   @OptIn(StrataTestApi::class)
   public abstract class Feature<ACTION : Action, STATE, EFFECT : Any, NEWS : Any>(
       initialState: STATE,
@@ -1427,11 +1432,7 @@ strata-core-test:
   }
   ```
 - [ ] 3. Запустить `./gradlew :strata-core:desktopTest --tests '*FeatureSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Обновить дампы `./gradlew :strata-core:updateLegacyAbi` — в дампах `Reducer`, `PreProcessor`, `PostProcessor`, `Feature` (`state`, `receive` — `final`); затем `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`. detekt выдал `AbstractClassCanBeConcreteClass` на `Feature` — согласованное подавление строкой над классом:
-  ```kotlin
-  // abstract — чтобы у каждой фичи был свой именованный тип: DI, конструктор ViewModel, debug-сообщения.
-  @Suppress("AbstractClassCanBeConcreteClass")
-  ```
+- [ ] 4. Обновить дампы `./gradlew :strata-core:updateLegacyAbi` — в дампах `Reducer`, `PreProcessor`, `PostProcessor`, `Feature` (`state`, `receive` — `final`); затем `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`
 - [ ] 5. Коммит — тест, код и дампы вместе
 
 ### Приёмка
@@ -1493,7 +1494,8 @@ strata-core-test:
           mockkStatic(Log::class) {
               every { Log.w(TAG, WARNING) } returns 0
               `when` {
-                  createPlatformLogger().warn(WARNING)
+                  StrataCore.logger
+                      .warn(WARNING)
                   then {
                       verifySequence { Log.w(TAG, WARNING) }
                   }
@@ -1511,6 +1513,7 @@ strata-core-test:
   import io.github.nakulov.kotestkit.`when`
   import io.kotest.core.spec.IsolationMode
   import io.kotest.core.spec.style.BehaviorSpec
+  import io.mockk.excludeRecords
   import io.mockk.mockk
   import io.mockk.verifySequence
   import java.io.PrintStream
@@ -1520,11 +1523,25 @@ strata-core-test:
   class PlatformLoggerSpec : BehaviorSpec({
       isolationMode = IsolationMode.InstancePerRoot
 
-      val stream = mockk<PrintStream>(relaxUnitFun = true)
+      // Gradle сбрасывает System.err в начале теста — flush не запись лога.
+      val stream = mockk<PrintStream>(relaxUnitFun = true) {
+          excludeRecords { this@mockk.flush() }
+      }
 
       given(name = "лог потока") {
           `when` {
               createStreamLogger(stream).warn(WARNING)
+              then {
+                  verifySequence { stream.println(WARNING) }
+              }
+          }
+      }
+      given(name = "лог платформы") {
+          val systemErr = System.err
+          System.setErr(stream)
+          `when` {
+              createPlatformLogger().warn(WARNING)
+              System.setErr(systemErr)
               then {
                   verifySequence { stream.println(WARNING) }
               }
@@ -1670,7 +1687,7 @@ strata-core-test:
 **Объём:** `settings.gradle.kts`, `strata-core-test/build.gradle.kts`, `FakeFeatureHandle.kt`, `StepAction.kt`, `FakeFeatureHandleSpec.kt`, 2 дампа API; ≈ 7 файлов
 
 ### Задача 11: Модуль `strata-core-test` и `FakeFeatureHandle`
-- Изменить: `settings.gradle.kts:50` — подключить модуль
+- Изменить: `settings.gradle.kts:65` — подключить модуль
 - Создать: `strata-core-test/build.gradle.kts`
 - Создать: `strata-core-test/src/commonMain/kotlin/io/github/nakulov/strata/core/test/FakeFeatureHandle.kt`
 - Создать: `strata-core-test/src/commonTest/kotlin/io/github/nakulov/strata/core/test/StepAction.kt`, `FakeFeatureHandleSpec.kt`
@@ -2128,7 +2145,7 @@ strata-core-test:
   - `FakeFeatureHandle<ACTION, STATE>(initial)` — шаг, которому владелец отдал общую фичу: `wishes` — принятые Wish,
     `setState` — состояние.
   ````
-- [ ] 2. Проверка формата: имена в README совпадают с кодом — `grep -n "fun start\|fun saveState\|fun restoreState\|errorFunction\|var logger\|fun setState\|val wishes" strata-core/src/commonMain/kotlin/io/github/nakulov/strata/core/*.kt strata-core-test/src/commonMain/kotlin/io/github/nakulov/strata/core/test/*.kt` — каждое имя найдено
+- [ ] 2. Проверка формата: имена в README совпадают с кодом — `grep -n "fun start\|saveState(\|fun restoreState\|errorFunction\|var logger\|fun setState\|val wishes" strata-core/src/commonMain/kotlin/io/github/nakulov/strata/core/*.kt strata-core-test/src/commonMain/kotlin/io/github/nakulov/strata/core/test/*.kt` — каждое имя найдено
 - [ ] 3. Коммит
 
 ### Приёмка
