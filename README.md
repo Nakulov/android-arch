@@ -5,7 +5,8 @@
 
 ## Настройка токена
 
-Сборка скачивает KotestKit из GitHub Packages, а GitHub Packages отдаёт пакеты только по токену.
+Сборка скачивает из GitHub Packages KotestKit и плагин проверок `standards.kotlin` (detekt и порог покрытия), а GitHub
+Packages отдаёт пакеты только по токену.
 
 1. Создай classic-токен GitHub с правом `read:packages`.
 2. Добавь в `~/.gradle/gradle.properties`:
@@ -14,9 +15,11 @@
    gpr.key=<токен>
    ```
 
+В CI тот же токен — секрет репозитория `GPR_KEY`.
+
 ## Сборка
 
-- `./gradlew build` — сборка и проверки всех модулей, включая дамп публичного API.
+- `./gradlew build` — сборка и проверки всех модулей: тесты, detekt, порог покрытия, дамп публичного API.
 - `./gradlew :<модуль>:updateLegacyAbi` — обновить дамп API после изменения публичного API модуля.
 - `./gradlew publishToMavenLocal` — публикация в `~/.m2` версией `0.0.0-SNAPSHOT`.
 

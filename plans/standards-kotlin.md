@@ -96,7 +96,7 @@
   - [x] Задача 1: плагин `standards.kotlin` доступен сборке
   - [x] Задача 2: `strata-core` под detekt и Kover
   - [x] Задача 3: sample-десктоп под detekt и Kover
-  - [ ] Задача 4: токен GitHub Packages из секрета в CI и README
+  - [x] Задача 4: токен GitHub Packages из секрета в CI и README
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -319,7 +319,7 @@
 Тест: не применим — YAML и текст без логики проекта; проверка — CI на PR (Приёмка), секрет создаёт пользователь.
 Проверки языка: не применимы — нет Kotlin.
 
-- [ ] 1. `.github/workflows/build.yml`, шаг «Учётные данные GitHub Packages» (`:23-30`):
+- [x] 1. `.github/workflows/build.yml`, шаг «Учётные данные GitHub Packages» (`:23-30`):
   ```yaml
         - name: Учётные данные GitHub Packages
           # KotestKit и standards.kotlin — в GitHub Packages других репозиториев: их читает classic-токен
@@ -331,7 +331,7 @@
             GPR_USER: ${{ github.actor }}
             GPR_KEY: ${{ secrets.GPR_KEY }}
   ```
-- [ ] 2. `.github/workflows/release.yml`, шаг «Учётные данные GitHub Packages» (`:45-52`); шаг «Публикация» не меняется — `github.token`:
+- [x] 2. `.github/workflows/release.yml`, шаг «Учётные данные GitHub Packages» (`:45-52`); шаг «Публикация» не меняется — `github.token`:
   ```yaml
         # Проектное: KotestKit и standards.kotlin — из GitHub Packages других репозиториев, токен — из секрета GPR_KEY.
         # На чистом раннере ~/.gradle ещё нет.
@@ -343,7 +343,7 @@
             GPR_USER: ${{ github.actor }}
             GPR_KEY: ${{ secrets.GPR_KEY }}
   ```
-- [ ] 3. `README.md`, разделы «Настройка токена» и «Сборка» (`:6-21`):
+- [x] 3. `README.md`, разделы «Настройка токена» и «Сборка» (`:6-21`):
   ````markdown
   ## Настройка токена
 
@@ -365,8 +365,8 @@
   - `./gradlew :<модуль>:updateLegacyAbi` — обновить дамп API после изменения публичного API модуля.
   - `./gradlew publishToMavenLocal` — публикация в `~/.m2` версией `0.0.0-SNAPSHOT`.
   ````
-- [ ] 4. Проверить `git diff .github` — меняются только строки `GPR_KEY` и комментарии шагов; `ORG_GRADLE_PROJECT_GitHubPackagesPassword: ${{ github.token }}` на месте.
-- [ ] 5. Коммит «Токен GitHub Packages в CI — из секрета GPR_KEY» — три файла.
+- [x] 4. Проверить `git diff .github` — меняются только строки `GPR_KEY` и комментарии шагов; `ORG_GRADLE_PROJECT_GitHubPackagesPassword: ${{ github.token }}` на месте.
+- [x] 5. Коммит «Токен GitHub Packages в CI — из секрета GPR_KEY» — три файла.
 
 ### Приёмка
 - [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`

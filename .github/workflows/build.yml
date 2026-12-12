@@ -21,13 +21,14 @@ jobs:
             21
           cache: gradle
       - name: Учётные данные GitHub Packages
-        # KotestKit — только в GitHub Packages. На чистом раннере ~/.gradle ещё нет.
+        # KotestKit и standards.kotlin — в GitHub Packages других репозиториев: их читает classic-токен
+        # с read:packages из секрета GPR_KEY (README стандарта). На чистом раннере ~/.gradle ещё нет.
         run: |
           mkdir -p ~/.gradle
           printf 'gpr.user=%s\ngpr.key=%s\n' "$GPR_USER" "$GPR_KEY" >> ~/.gradle/gradle.properties
         env:
           GPR_USER: ${{ github.actor }}
-          GPR_KEY: ${{ secrets.GITHUB_TOKEN }}
+          GPR_KEY: ${{ secrets.GPR_KEY }}
       - run: ./gradlew build
       # Публикация не уходит в сеть: проверяет, что POM и KMP-метаданные собираются для каждого модуля.
       - run: ./gradlew publishToMavenLocal
