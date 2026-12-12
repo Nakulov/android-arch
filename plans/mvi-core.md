@@ -34,7 +34,7 @@
 
 ## Контекст
 - Задействованные файлы:
-  - `strata-core/build.gradle.kts` — сейчас только `strata.library` и `coverageMinBound = 100` (`origin/dev`);
+  - `strata-core/build.gradle.kts` — сейчас `strata.library`, `detekt { config.from(detekt-project.yml) }` (исключение `ClassSignature` для тестов KMP, PR #24) и `coverageMinBound = 100`;
   - `gradle/libs.versions.toml` — нет coroutines, serialization, mockk;
   - `settings.gradle.kts:50` — `include(":strata-core")`, сюда же `:strata-core-test`;
   - `strata-core/api/android/strata-core.api`, `strata-core/api/desktop/strata-core.api` — пустые дампы;
@@ -370,6 +370,11 @@ strata-core-test:
               implementation(libs.mockk)
           }
       }
+  }
+
+  // Тестовые source set'ы KMP (`commonTest`, `desktopTest`) не попадают под маску `**/test/**` стандарта.
+  detekt {
+      config.from(rootProject.file("detekt-project.yml"))
   }
 
   // Порог — замер (KT-TEST-7): поднимается, не снижается.
@@ -1678,6 +1683,11 @@ strata-core-test:
               api(projects.strataCore)
           }
       }
+  }
+
+  // Тестовые source set'ы KMP (`commonTest`, `desktopTest`) не попадают под маску `**/test/**` стандарта.
+  detekt {
+      config.from(rootProject.file("detekt-project.yml"))
   }
 
   // Порог — замер (KT-TEST-7): поднимается, не снижается.
