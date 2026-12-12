@@ -15,5 +15,15 @@ gradlePlugin {
                 .pluginId
             implementationClass = "io.github.nakulov.strata.buildlogic.StrataLibraryPlugin"
         }
+        register(/* name = */ "strataSampleAndroid") {
+            id = libs.plugins.strata.sample.android.get()
+                .pluginId
+            implementationClass = "io.github.nakulov.strata.buildlogic.StrataSampleAndroidPlugin"
+        }
+        register(/* name = */ "strataSampleDesktop") {
+            id = libs.plugins.strata.sample.desktop.get()
+                .pluginId
+            implementationClass = "io.github.nakulov.strata.buildlogic.StrataSampleDesktopPlugin"
+        }
     }
 }

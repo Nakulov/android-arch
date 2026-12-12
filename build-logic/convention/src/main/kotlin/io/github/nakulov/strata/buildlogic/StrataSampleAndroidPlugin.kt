@@ -1,0 +1,35 @@
+package io.github.nakulov.strata.buildlogic
+
+import com.android.build.api.dsl.ApplicationExtension
+import org.gradle.api.Plugin
+import org.gradle.api.Project
+import org.gradle.kotlin.dsl.configure
+import org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtension
+
+private const val ANDROID_APPLICATION_PLUGIN = "com.android.application"
+
+/**
+ * Плагин Android-приложения sample с Compose: Kotlin встроен в AGP 9, отдельный плагин Kotlin не применяется.
+ */
+class StrataSampleAndroidPlugin : Plugin<Project> {
+
+    override fun apply(target: Project) {
+        target.pluginManager
+            .apply(ANDROID_APPLICATION_PLUGIN)
+        target.applyComposeCompiler()
+        target.extensions
+            .configure<ApplicationExtension> {
+                namespace = target.createNamespace()
+                compileSdk = StrataBuild.ANDROID_COMPILE_SDK
+                defaultConfig {
+                    applicationId = target.createNamespace()
+                    minSdk = StrataBuild.ANDROID_MIN_SDK
+                    targetSdk = StrataBuild.ANDROID_TARGET_SDK
+                }
+            }
+        target.extensions
+            .configure<KotlinAndroidProjectExtension> {
+                jvmToolchain(StrataBuild.JVM_VERSION)
+            }
+    }
+}

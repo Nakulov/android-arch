@@ -116,7 +116,7 @@ CI и документация:
   - [x] Задача 5: CI и README
   - [x] Приёмка
 - PR 2: sample на библиотеке с подменой на артефакты
-  - [ ] Задача 6: Плагины приложений sample
+  - [x] Задача 6: Плагины приложений sample
   - [ ] Задача 7: Приложения sample
   - [ ] Задача 8: Подмена на артефакты
   - [ ] Приёмка
@@ -668,7 +668,7 @@ CI и документация:
 
 Тест: не применим — плагины проверяет сборка приложений в задаче 7.
 
-- [ ] 1. `gradle/libs.versions.toml` — в `[versions]` после `kotestkit`:
+- [x] 1. `gradle/libs.versions.toml` — в `[versions]` после `kotestkit`:
   ```toml
   compose-multiplatform = "1.13.0"
   androidx-activity = "1.13.0"
@@ -692,7 +692,7 @@ CI и документация:
   strata-sample-android = { id = "strata.sample.android" }
   strata-sample-desktop = { id = "strata.sample.desktop" }
   ```
-- [ ] 2. `build.gradle.kts` — в `plugins { }` после двух строк:
+- [x] 2. `build.gradle.kts` — в `plugins { }` после двух строк:
   ```kotlin
       alias(libs.plugins.android.application) apply false
       alias(libs.plugins.kotlin.jvm) apply false
@@ -700,7 +700,7 @@ CI и документация:
       alias(libs.plugins.compose.multiplatform) apply false
   ```
   и комментарий над `plugins` — «Kotlin и AGP» → «Kotlin, AGP и Compose».
-- [ ] 3. `build-logic/convention/build.gradle.kts` — в `gradlePlugin.plugins { }` после `strataLibrary`:
+- [x] 3. `build-logic/convention/build.gradle.kts` — в `gradlePlugin.plugins { }` после `strataLibrary`:
   ```kotlin
           register(/* name = */ "strataSampleAndroid") {
               id = libs.plugins.strata.sample.android.get()
@@ -713,7 +713,7 @@ CI и документация:
               implementationClass = "io.github.nakulov.strata.buildlogic.StrataSampleDesktopPlugin"
           }
   ```
-- [ ] 4. `…/buildlogic/ComposeCompiler.kt`:
+- [x] 4. `…/buildlogic/ComposeCompiler.kt`:
   ```kotlin
   package io.github.nakulov.strata.buildlogic
 
@@ -725,7 +725,7 @@ CI и документация:
       pluginManager.apply(COMPOSE_COMPILER_PLUGIN)
   }
   ```
-- [ ] 5. `…/buildlogic/StrataSampleAndroidPlugin.kt` (подмену добавит задача 8):
+- [x] 5. `…/buildlogic/StrataSampleAndroidPlugin.kt` (подмену добавит задача 8):
   ```kotlin
   package io.github.nakulov.strata.buildlogic
 
@@ -763,7 +763,7 @@ CI и документация:
       }
   }
   ```
-- [ ] 6. `…/buildlogic/StrataSampleDesktopPlugin.kt`:
+- [x] 6. `…/buildlogic/StrataSampleDesktopPlugin.kt`:
   ```kotlin
   package io.github.nakulov.strata.buildlogic
 
@@ -793,8 +793,8 @@ CI и документация:
       }
   }
   ```
-- [ ] 7. Запустить `./gradlew help` — `BUILD SUCCESSFUL` (`build-logic` компилируется)
-- [ ] 8. Коммит
+- [x] 7. Запустить `./gradlew help` — `BUILD SUCCESSFUL` (`build-logic` компилируется)
+- [x] 8. Коммит
 
 ### Задача 7: Приложения sample
 - Создать: `sample/app-android/build.gradle.kts`, `sample/app-android/src/main/AndroidManifest.xml`, `…/sample/app/android/MainActivity.kt`
