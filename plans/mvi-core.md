@@ -148,8 +148,8 @@ strata-core-test:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: Действия с маркерами и реакции Processor
-  - [ ] Задача 1: Маркеры действий и реакции `Out` / `Next`
-  - [ ] Приёмка
+  - [x] Задача 1: Маркеры действий и реакции `Out` / `Next`
+  - [x] Приёмка
 - PR 2: Actor запускает обработчики по стратегиям
   - [ ] Задача 2: Зависимости coroutines и MockK
   - [ ] Задача 3: Actor, Handler и стратегии
@@ -195,7 +195,7 @@ strata-core-test:
 - Создать: `strata-core/src/commonTest/kotlin/io/github/nakulov/strata/core/ReactionSpec.kt` — `Out`, `Next`, два маркера
 - Изменить: `strata-core/api/android/strata-core.api`, `strata-core/api/desktop/strata-core.api` — порождаются
 
-- [ ] 1. Тест: `Out` отдаёт News, `Next` отдаёт действие, `Next` с двумя маркерами — `IllegalArgumentException`
+- [x] 1. Тест: `Out` отдаёт News, `Next` отдаёт действие, `Next` с двумя маркерами — `IllegalArgumentException`
 
   `TestAction.kt`:
   ```kotlin
@@ -205,13 +205,21 @@ strata-core-test:
 
       data class Load(
           val id: Int,
-      ) : TestAction, Wish
+      ) : TestAction,
+          Wish
 
-      data object Fail : TestAction, Wish
+      data object Fail :
+          TestAction,
+          Wish
 
-      data object Reload : TestAction, Internal
+      data object Reload :
+          TestAction,
+          Internal
 
-      data object Ambiguous : TestAction, Wish, Internal
+      data object Ambiguous :
+          TestAction,
+          Wish,
+          Internal
   }
   ```
 
@@ -235,21 +243,22 @@ strata-core-test:
 
   private const val NEWS_TEXT = "новость"
 
-  class ReactionSpec : BehaviorSpec({
-      shouldReturnTest(expected = NEWS_TEXT) {
-          Reaction.Out(news = NEWS_TEXT)
-              .news
-      }
-      shouldReturnTest(expected = TestAction.Reload) {
-          Reaction.Next(action = TestAction.Reload)
-              .action
-      }
-      shouldThrowWithMessageTest<IllegalArgumentException>(message = AMBIGUOUS_MESSAGE) {
-          Reaction.Next(action = TestAction.Ambiguous)
-      }
-  })
+  class ReactionSpec :
+      BehaviorSpec({
+          shouldReturnTest(expected = NEWS_TEXT) {
+              Reaction.Out(news = NEWS_TEXT)
+                  .news
+          }
+          shouldReturnTest(expected = TestAction.Reload) {
+              Reaction.Next(action = TestAction.Reload)
+                  .action
+          }
+          shouldThrowWithMessageTest<IllegalArgumentException>(message = AMBIGUOUS_MESSAGE) {
+              Reaction.Next(action = TestAction.Ambiguous)
+          }
+      })
   ```
-- [ ] 2. Минимальный код: маркеры и реакции
+- [x] 2. Минимальный код: маркеры и реакции
 
   `Action.kt`:
   ```kotlin
@@ -319,15 +328,15 @@ strata-core-test:
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-core:desktopTest --tests '*ReactionSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Обновить дампы `./gradlew :strata-core:updateLegacyAbi` — `BUILD SUCCESSFUL`, в дампах `Action`, `Wish`, `Internal`, `Reaction$Out`, `Reaction$Next`; затем `./gradlew :strata-core:check` — `BUILD SUCCESSFUL` (падение: имя правила detekt или порог покрытия — непокрытая строка: новый случай теста по KT-TEST-7; строку не покрыть — остановиться и спросить)
-- [ ] 5. Коммит — тест, код и дампы вместе
+- [x] 3. Запустить `./gradlew :strata-core:desktopTest --tests '*ReactionSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Обновить дампы `./gradlew :strata-core:updateLegacyAbi` — `BUILD SUCCESSFUL`, в дампах `Action`, `Wish`, `Internal`, `Reaction$Out`, `Reaction$Next`; затем `./gradlew :strata-core:check` — `BUILD SUCCESSFUL` (падение: имя правила detekt или порог покрытия — непокрытая строка: новый случай теста по KT-TEST-7; строку не покрыть — остановиться и спросить)
+- [x] 5. Коммит — тест, код и дампы вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: маркеры и реакции есть в дампах API
-- [ ] Крайние случаи обработаны: `Next` с двумя маркерами — исключение
-- [ ] Вручную: временно дописать в `ReactionSpec` строку `Reaction.Next(action = TestAction.Load(id = FIRST_ID))` — `./gradlew :strata-core:compileTestKotlinDesktop` падает с `actual type is 'TestAction.Load'` (или `'Load'`), но `'Internal' was expected`; строку убрать. Компилируется — запасной путь (проверка в рантайме): остановиться и спросить
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: маркеры и реакции есть в дампах API
+- [x] Крайние случаи обработаны: `Next` с двумя маркерами — исключение
+- [x] Вручную: временно дописать в `ReactionSpec` строку `Reaction.Next(action = TestAction.Load(id = FIRST_ID))` — `./gradlew :strata-core:compileTestKotlinDesktop` падает с `actual type is 'TestAction.Load'` (или `'Load'`), но `'Internal' was expected`; строку убрать. Компилируется — запасной путь (проверка в рантайме): остановиться и спросить
 
 ## PR 2: Actor запускает обработчики по стратегиям
 **Объём:** `libs.versions.toml`, `strata-core/build.gradle.kts`, `Strategy.kt`, `Handler.kt`, `Actor.kt`, `HandlerRunner.kt`, `ActorSpec.kt`, `ActorSpecData.kt`, 2 дампа API; ≈ 10 файлов
@@ -453,121 +462,122 @@ strata-core-test:
   import kotlinx.coroutines.test.runTest
 
   @OptIn(ExperimentalCoroutinesApi::class)
-  class ActorSpec : BehaviorSpec({
-      isolationMode = IsolationMode.InstancePerRoot
+  class ActorSpec :
+      BehaviorSpec({
+          isolationMode = IsolationMode.InstancePerRoot
 
-      val loadFunction = mockk<(TestAction.Load) -> Flow<Int>>()
-      val loadErrorFunction = mockk<(Throwable) -> Int?>()
-      val failHandler = mockk<Handler<TestAction.Fail, Int, Int>> {
-          every { strategy } returns Strategy.Merge
-      }
-      val effectConsumer = mockk<(Int) -> Unit>(relaxUnitFun = true)
-      val castFunction = mockk<(TestAction) -> TestAction.Fail>()
-      val mergeActor = makeActor(
-          loadStrategy = Strategy.Merge,
-          loadFunction = loadFunction,
-          loadErrorFunction = loadErrorFunction,
-          failHandler = failHandler,
-      )
-
-      given(name = "Latest: второй Load, пока первый выполняется") {
-          every { loadFunction(TestAction.Load(id = FIRST_ID)) } returns makeDelayedFlow(FIRST_ID, SHORT_DELAY)
-          every { loadFunction(TestAction.Load(id = SECOND_ID)) } returns makeDelayedFlow(SECOND_ID, SHORT_DELAY)
-          val actor = makeActor(
-              loadStrategy = Strategy.Latest,
-              loadFunction = loadFunction,
-              loadErrorFunction = loadErrorFunction,
-              failHandler = failHandler,
-          )
-          `when` {
-              runTest {
-                  val actionConsumer = actor.createActionConsumer(backgroundScope, effectConsumer)
-                  actionConsumer(TestAction.Load(id = FIRST_ID), INITIAL_STATE)
-                  runCurrent()
-                  actionConsumer(TestAction.Load(id = SECOND_ID), INITIAL_STATE)
-                  advanceUntilIdle()
-              }
-              then {
-                  verifySequence { effectConsumer(SECOND_ID) }
-                  confirmVerified(loadErrorFunction)
-              }
+          val loadFunction = mockk<(TestAction.Load) -> Flow<Int>>()
+          val loadErrorFunction = mockk<(Throwable) -> Int?>()
+          val failHandler = mockk<Handler<TestAction.Fail, Int, Int>> {
+              every { strategy } returns Strategy.Merge
           }
-      }
-      withGivens(
-          nameFn = { case -> "${case.arg1}: второй Load короче первого" },
-          case(
-              arg1 = Strategy.Sequential,
-              arg2 = FIRST_ID,
-              arg3 = SECOND_ID,
-          ),
-          case(
-              arg1 = Strategy.Merge,
-              arg2 = SECOND_ID,
-              arg3 = FIRST_ID,
-          ),
-      ) { strategy, firstEffect, secondEffect ->
-          every { loadFunction(TestAction.Load(id = FIRST_ID)) } returns makeDelayedFlow(FIRST_ID, LONG_DELAY)
-          every { loadFunction(TestAction.Load(id = SECOND_ID)) } returns makeDelayedFlow(SECOND_ID, SHORT_DELAY)
-          val actor = makeActor(
-              loadStrategy = strategy,
+          val effectConsumer = mockk<(Int) -> Unit>(relaxUnitFun = true)
+          val castFunction = mockk<(TestAction) -> TestAction.Fail>()
+          val mergeActor = makeActor(
+              loadStrategy = Strategy.Merge,
               loadFunction = loadFunction,
               loadErrorFunction = loadErrorFunction,
               failHandler = failHandler,
           )
-          `when` {
-              runTest {
-                  val actionConsumer = actor.createActionConsumer(backgroundScope, effectConsumer)
-                  actionConsumer(TestAction.Load(id = FIRST_ID), INITIAL_STATE)
-                  actionConsumer(TestAction.Load(id = SECOND_ID), INITIAL_STATE)
-                  advanceUntilIdle()
-              }
-              then {
-                  verifySequence {
-                      effectConsumer(firstEffect)
-                      effectConsumer(secondEffect)
+
+          given(name = "Latest: второй Load, пока первый выполняется") {
+              every { loadFunction(TestAction.Load(id = FIRST_ID)) } returns makeDelayedFlow(FIRST_ID, SHORT_DELAY)
+              every { loadFunction(TestAction.Load(id = SECOND_ID)) } returns makeDelayedFlow(SECOND_ID, SHORT_DELAY)
+              val actor = makeActor(
+                  loadStrategy = Strategy.Latest,
+                  loadFunction = loadFunction,
+                  loadErrorFunction = loadErrorFunction,
+                  failHandler = failHandler,
+              )
+              `when` {
+                  runTest {
+                      val actionConsumer = actor.createActionConsumer(backgroundScope, effectConsumer)
+                      actionConsumer(TestAction.Load(id = FIRST_ID), INITIAL_STATE)
+                      runCurrent()
+                      actionConsumer(TestAction.Load(id = SECOND_ID), INITIAL_STATE)
+                      advanceUntilIdle()
+                  }
+                  then {
+                      verifySequence { effectConsumer(SECOND_ID) }
+                      confirmVerified(loadErrorFunction)
                   }
               }
           }
-      }
-      given(name = "обработчик-лямбда упал, onError вернул Effect") {
-          val error = IllegalStateException(FAIL_MESSAGE)
-          every { loadFunction(TestAction.Load(id = FIRST_ID)) } returns makeFailingFlow(error)
-          every { loadErrorFunction(error) } returns ERROR_EFFECT
-          `when` {
-              runTest {
-                  val actionConsumer = mergeActor.createActionConsumer(backgroundScope, effectConsumer)
-                  actionConsumer(TestAction.Load(id = FIRST_ID), INITIAL_STATE)
-                  advanceUntilIdle()
-              }
-              then {
-                  verifySequence { effectConsumer(ERROR_EFFECT) }
+          withGivens(
+              nameFn = { case -> "${case.arg1}: второй Load короче первого" },
+              case(
+                  arg1 = Strategy.Sequential,
+                  arg2 = FIRST_ID,
+                  arg3 = SECOND_ID,
+              ),
+              case(
+                  arg1 = Strategy.Merge,
+                  arg2 = SECOND_ID,
+                  arg3 = FIRST_ID,
+              ),
+          ) { strategy, firstEffect, secondEffect ->
+              every { loadFunction(TestAction.Load(id = FIRST_ID)) } returns makeDelayedFlow(FIRST_ID, LONG_DELAY)
+              every { loadFunction(TestAction.Load(id = SECOND_ID)) } returns makeDelayedFlow(SECOND_ID, SHORT_DELAY)
+              val actor = makeActor(
+                  loadStrategy = strategy,
+                  loadFunction = loadFunction,
+                  loadErrorFunction = loadErrorFunction,
+                  failHandler = failHandler,
+              )
+              `when` {
+                  runTest {
+                      val actionConsumer = actor.createActionConsumer(backgroundScope, effectConsumer)
+                      actionConsumer(TestAction.Load(id = FIRST_ID), INITIAL_STATE)
+                      actionConsumer(TestAction.Load(id = SECOND_ID), INITIAL_STATE)
+                      advanceUntilIdle()
+                  }
+                  then {
+                      verifySequence {
+                          effectConsumer(firstEffect)
+                          effectConsumer(secondEffect)
+                      }
+                  }
               }
           }
-      }
-      given(name = "обработчик-класс упал, onError вернул null") {
-          val error = IllegalStateException(FAIL_MESSAGE)
-          every { failHandler.handle(TestAction.Fail, INITIAL_STATE) } returns makeFailingFlow(error)
-          every { failHandler.onError(TestAction.Fail, error) } returns null
-          shouldThrowWithMessageTest<IllegalStateException>(message = FAIL_MESSAGE) {
-              runTest {
-                  val actionConsumer = mergeActor.createActionConsumer(backgroundScope, effectConsumer)
-                  actionConsumer(TestAction.Fail, INITIAL_STATE)
-                  advanceUntilIdle()
+          given(name = "обработчик-лямбда упал, onError вернул Effect") {
+              val error = IllegalStateException(FAIL_MESSAGE)
+              every { loadFunction(TestAction.Load(id = FIRST_ID)) } returns makeFailingFlow(error)
+              every { loadErrorFunction(error) } returns ERROR_EFFECT
+              `when` {
+                  runTest {
+                      val actionConsumer = mergeActor.createActionConsumer(backgroundScope, effectConsumer)
+                      actionConsumer(TestAction.Load(id = FIRST_ID), INITIAL_STATE)
+                      advanceUntilIdle()
+                  }
+                  then {
+                      verifySequence { effectConsumer(ERROR_EFFECT) }
+                  }
               }
           }
-      }
-      shouldThrowWithMessageTest<IllegalStateException>(message = "Нет обработчика для Ambiguous") {
-          val actionConsumer = mergeActor.createActionConsumer(TestScope(), effectConsumer)
-          actionConsumer(TestAction.Ambiguous, INITIAL_STATE)
-      }
-      shouldThrowWithMessageTest<IllegalArgumentException>(message = "Второй обработчик для Fail") {
-          mergeActor.register(
-              TestAction.Fail::class,
-              failHandler,
-              castFunction,
-          )
-      }
-  })
+          given(name = "обработчик-класс упал, onError вернул null") {
+              val error = IllegalStateException(FAIL_MESSAGE)
+              every { failHandler.handle(TestAction.Fail, INITIAL_STATE) } returns makeFailingFlow(error)
+              every { failHandler.onError(TestAction.Fail, error) } returns null
+              shouldThrowWithMessageTest<IllegalStateException>(message = FAIL_MESSAGE) {
+                  runTest {
+                      val actionConsumer = mergeActor.createActionConsumer(backgroundScope, effectConsumer)
+                      actionConsumer(TestAction.Fail, INITIAL_STATE)
+                      advanceUntilIdle()
+                  }
+              }
+          }
+          shouldThrowWithMessageTest<IllegalStateException>(message = "Нет обработчика для Ambiguous") {
+              val actionConsumer = mergeActor.createActionConsumer(TestScope(), effectConsumer)
+              actionConsumer(TestAction.Ambiguous, INITIAL_STATE)
+          }
+          shouldThrowWithMessageTest<IllegalArgumentException>(message = "Второй обработчик для Fail") {
+              mergeActor.register(
+                  TestAction.Fail::class,
+                  failHandler,
+                  castFunction,
+              )
+          }
+      })
   ```
 - [ ] 2. Минимальный код: стратегия, обработчик, Actor, выполнение
 
@@ -814,23 +824,24 @@ strata-core-test:
   import io.kotest.core.spec.style.BehaviorSpec
   import io.kotest.matchers.shouldBe
 
-  class FeatureHandleSpec : BehaviorSpec({
-      isolationMode = IsolationMode.InstancePerRoot
+  class FeatureHandleSpec :
+      BehaviorSpec({
+          isolationMode = IsolationMode.InstancePerRoot
 
-      val handle = RecordingFeatureHandle()
+          val handle = RecordingFeatureHandle()
 
-      given(name = "Wish") {
-          `when` {
-              handle.accept(TestAction.Load(id = FIRST_ID))
-              then {
-                  handle.actions shouldBe listOf(TestAction.Load(id = FIRST_ID))
+          given(name = "Wish") {
+              `when` {
+                  handle.accept(TestAction.Load(id = FIRST_ID))
+                  then {
+                      handle.actions shouldBe listOf(TestAction.Load(id = FIRST_ID))
+                  }
               }
           }
-      }
-      shouldThrowWithMessageTest<IllegalArgumentException>(message = AMBIGUOUS_MESSAGE) {
-          handle.accept(TestAction.Ambiguous)
-      }
-  })
+          shouldThrowWithMessageTest<IllegalArgumentException>(message = AMBIGUOUS_MESSAGE) {
+              handle.accept(TestAction.Ambiguous)
+          }
+      })
   ```
 - [ ] 2. Минимальный код: маркер согласия и `FeatureHandle`
 
@@ -953,29 +964,30 @@ strata-core-test:
   import io.mockk.mockk
   import kotlinx.serialization.serializer
 
-  class SaverSpec : BehaviorSpec({
-      isolationMode = IsolationMode.InstancePerRoot
+  class SaverSpec :
+      BehaviorSpec({
+          isolationMode = IsolationMode.InstancePerRoot
 
-      val saver = makeIdentitySaver()
-      val encoder = mockk<StateEncoder<String>> {
-          every { encode(serializer<Int>(), FIRST_ID) } returns ENCODED_STATE
-      }
-      val decoder = mockk<StateDecoder>()
-
-      shouldReturnTest(expected = ENCODED_STATE) {
-          saver.encode(FIRST_ID, encoder)
-      }
-      withGivens(
-          nameFn = { case -> "сохранено: ${case.arg1}" },
-          case(arg1 = FIRST_ID, arg2 = FIRST_ID),
-          case(arg1 = null, arg2 = INITIAL_STATE),
-      ) { saved, expected ->
-          every { decoder.decode(serializer<Int>()) } returns saved
-          shouldReturnTest(expected) {
-              saver.decode(INITIAL_STATE, decoder)
+          val saver = makeIdentitySaver()
+          val encoder = mockk<StateEncoder<String>> {
+              every { encode(serializer<Int>(), FIRST_ID) } returns ENCODED_STATE
           }
-      }
-  })
+          val decoder = mockk<StateDecoder>()
+
+          shouldReturnTest(expected = ENCODED_STATE) {
+              saver.encode(FIRST_ID, encoder)
+          }
+          withGivens(
+              nameFn = { case -> "сохранено: ${case.arg1}" },
+              case(arg1 = FIRST_ID, arg2 = FIRST_ID),
+              case(arg1 = null, arg2 = INITIAL_STATE),
+          ) { saved, expected ->
+              every { decoder.decode(serializer<Int>()) } returns saved
+              shouldReturnTest(expected) {
+                  saver.decode(INITIAL_STATE, decoder)
+              }
+          }
+      })
   ```
 - [ ] 2. Минимальный код
 
@@ -1126,131 +1138,132 @@ strata-core-test:
   import kotlinx.serialization.serializer
 
   @OptIn(ExperimentalCoroutinesApi::class)
-  class FeatureSpec : BehaviorSpec({
-      isolationMode = IsolationMode.InstancePerRoot
+  class FeatureSpec :
+      BehaviorSpec({
+          isolationMode = IsolationMode.InstancePerRoot
 
-      val loadFunction = mockk<(TestAction.Load) -> Flow<Int>>()
-      val reloadFunction = mockk<(Int) -> Flow<Int>>()
-      val preProcessor = mockk<PreProcessor<Int, Int, TestAction, Int>>()
-      val postProcessor = mockk<PostProcessor<Int, Int, TestAction, Int>>()
-      val newsConsumer = mockk<(Int) -> Unit>(relaxUnitFun = true)
-      val encoder = mockk<StateEncoder<String>>()
-      val decoder = mockk<StateDecoder>()
-      val actor = makeFeatureActor(loadFunction, reloadFunction)
+          val loadFunction = mockk<(TestAction.Load) -> Flow<Int>>()
+          val reloadFunction = mockk<(Int) -> Flow<Int>>()
+          val preProcessor = mockk<PreProcessor<Int, Int, TestAction, Int>>()
+          val postProcessor = mockk<PostProcessor<Int, Int, TestAction, Int>>()
+          val newsConsumer = mockk<(Int) -> Unit>(relaxUnitFun = true)
+          val encoder = mockk<StateEncoder<String>>()
+          val decoder = mockk<StateDecoder>()
+          val actor = makeFeatureActor(loadFunction, reloadFunction)
 
-      given(name = "два Load до старта и до подписки на News") {
-          every { loadFunction(TestAction.Load(id = FIRST_ID)) } returns flowOf(FIRST_ID)
-          every { loadFunction(TestAction.Load(id = SECOND_ID)) } returns flowOf(SECOND_ID)
-          every { postProcessor.process(FIRST_ID, FIRST_ID) } returns listOf(Reaction.Out(news = FIRST_ID))
-          every { postProcessor.process(SECOND_ID, SECOND_ID) } returns listOf(Reaction.Out(news = SECOND_ID))
-          val feature = TestFeature(actor, postProcessor = postProcessor)
-          `when` {
-              feature.accept(TestAction.Load(id = FIRST_ID))
-              feature.accept(TestAction.Load(id = SECOND_ID))
-              runTest {
-                  feature.start(backgroundScope)
-                  advanceUntilIdle()
-                  backgroundScope.launch {
-                      feature.news
-                          .collect { news -> newsConsumer(news) }
+          given(name = "два Load до старта и до подписки на News") {
+              every { loadFunction(TestAction.Load(id = FIRST_ID)) } returns flowOf(FIRST_ID)
+              every { loadFunction(TestAction.Load(id = SECOND_ID)) } returns flowOf(SECOND_ID)
+              every { postProcessor.process(FIRST_ID, FIRST_ID) } returns listOf(Reaction.Out(news = FIRST_ID))
+              every { postProcessor.process(SECOND_ID, SECOND_ID) } returns listOf(Reaction.Out(news = SECOND_ID))
+              val feature = TestFeature(actor, postProcessor = postProcessor)
+              `when` {
+                  feature.accept(TestAction.Load(id = FIRST_ID))
+                  feature.accept(TestAction.Load(id = SECOND_ID))
+                  runTest {
+                      feature.start(backgroundScope)
+                      advanceUntilIdle()
+                      backgroundScope.launch {
+                          feature.news
+                              .collect { news -> newsConsumer(news) }
+                      }
+                      advanceUntilIdle()
                   }
-                  advanceUntilIdle()
-              }
-              then {
-                  verifySequence {
-                      newsConsumer(FIRST_ID)
-                      newsConsumer(SECOND_ID)
+                  then {
+                      verifySequence {
+                          newsConsumer(FIRST_ID)
+                          newsConsumer(SECOND_ID)
+                      }
+                      feature.state
+                          .value shouldBe SECOND_ID
                   }
-                  feature.state
-                      .value shouldBe SECOND_ID
               }
           }
-      }
-      given(name = "PreProcessor вернул Next, второй Effect уже в очереди") {
-          every { loadFunction(TestAction.Load(id = FIRST_ID)) } returns flowOf(FIRST_ID)
-          every { loadFunction(TestAction.Load(id = SECOND_ID)) } returns flowOf(SECOND_ID)
-          every { reloadFunction(SECOND_ID) } returns flowOf(RELOADED_EFFECT)
-          every { preProcessor.process(INITIAL_STATE, FIRST_ID) } returns listOf(Reaction.Next(action = TestAction.Reload))
-          every { preProcessor.process(FIRST_ID, SECOND_ID) } returns emptyList()
-          every { preProcessor.process(SECOND_ID, RELOADED_EFFECT) } returns emptyList()
-          val feature = TestFeature(actor, preProcessor = preProcessor)
-          `when` {
-              feature.accept(TestAction.Load(id = FIRST_ID))
-              feature.accept(TestAction.Load(id = SECOND_ID))
-              runTest {
-                  feature.start(backgroundScope)
-                  advanceUntilIdle()
-              }
-              then {
-                  verifySequence {
-                      preProcessor.process(INITIAL_STATE, FIRST_ID)
-                      preProcessor.process(FIRST_ID, SECOND_ID)
-                      preProcessor.process(SECOND_ID, RELOADED_EFFECT)
+          given(name = "PreProcessor вернул Next, второй Effect уже в очереди") {
+              every { loadFunction(TestAction.Load(id = FIRST_ID)) } returns flowOf(FIRST_ID)
+              every { loadFunction(TestAction.Load(id = SECOND_ID)) } returns flowOf(SECOND_ID)
+              every { reloadFunction(SECOND_ID) } returns flowOf(RELOADED_EFFECT)
+              every { preProcessor.process(INITIAL_STATE, FIRST_ID) } returns listOf(Reaction.Next(action = TestAction.Reload))
+              every { preProcessor.process(FIRST_ID, SECOND_ID) } returns emptyList()
+              every { preProcessor.process(SECOND_ID, RELOADED_EFFECT) } returns emptyList()
+              val feature = TestFeature(actor, preProcessor = preProcessor)
+              `when` {
+                  feature.accept(TestAction.Load(id = FIRST_ID))
+                  feature.accept(TestAction.Load(id = SECOND_ID))
+                  runTest {
+                      feature.start(backgroundScope)
+                      advanceUntilIdle()
                   }
-                  feature.state
-                      .value shouldBe RELOADED_EFFECT
+                  then {
+                      verifySequence {
+                          preProcessor.process(INITIAL_STATE, FIRST_ID)
+                          preProcessor.process(FIRST_ID, SECOND_ID)
+                          preProcessor.process(SECOND_ID, RELOADED_EFFECT)
+                      }
+                      feature.state
+                          .value shouldBe RELOADED_EFFECT
+                  }
               }
           }
-      }
-      shouldThrowWithMessageTest<IllegalStateException>(message = "Фича уже запущена: TestFeature") {
-          val feature = TestFeature(actor)
-          val scope = TestScope()
-          feature.start(scope)
-          feature.start(scope)
-      }
-      given(name = "accept после отмены scope") {
-          val feature = TestFeature(actor)
-          val scope = TestScope()
-          feature.start(scope)
-          scope.cancel()
-          scope.advanceUntilIdle()
-          `when` {
-              feature.accept(TestAction.Load(id = FIRST_ID))
+          shouldThrowWithMessageTest<IllegalStateException>(message = "Фича уже запущена: TestFeature") {
+              val feature = TestFeature(actor)
+              val scope = TestScope()
+              feature.start(scope)
+              feature.start(scope)
+          }
+          given(name = "accept после отмены scope") {
+              val feature = TestFeature(actor)
+              val scope = TestScope()
+              feature.start(scope)
+              scope.cancel()
               scope.advanceUntilIdle()
-              then {
-                  feature.state
-                      .value shouldBe INITIAL_STATE
-                  confirmVerified(loadFunction)
+              `when` {
+                  feature.accept(TestAction.Load(id = FIRST_ID))
+                  scope.advanceUntilIdle()
+                  then {
+                      feature.state
+                          .value shouldBe INITIAL_STATE
+                      confirmVerified(loadFunction)
+                  }
               }
           }
-      }
-      shouldReturnTest(expected = null, options = TestOptions(name = "saveState без Saver")) {
-          TestFeature(actor).saveState(encoder)
-      }
-      given(name = "saveState с Saver") {
-          every { encoder.encode(serializer<Int>(), INITIAL_STATE) } returns ENCODED_STATE
-          shouldReturnTest(expected = ENCODED_STATE) {
-              TestFeature(actor, saver = makeIdentitySaver()).saveState(encoder)
+          shouldReturnTest(expected = null, options = TestOptions(name = "saveState без Saver")) {
+              TestFeature(actor).saveState(encoder)
           }
-      }
-      given(name = "restoreState: сохранено FIRST_ID") {
-          every { decoder.decode(serializer<Int>()) } returns FIRST_ID
-          val feature = TestFeature(actor, saver = makeIdentitySaver())
-          `when` {
+          given(name = "saveState с Saver") {
+              every { encoder.encode(serializer<Int>(), INITIAL_STATE) } returns ENCODED_STATE
+              shouldReturnTest(expected = ENCODED_STATE) {
+                  TestFeature(actor, saver = makeIdentitySaver()).saveState(encoder)
+              }
+          }
+          given(name = "restoreState: сохранено FIRST_ID") {
+              every { decoder.decode(serializer<Int>()) } returns FIRST_ID
+              val feature = TestFeature(actor, saver = makeIdentitySaver())
+              `when` {
+                  feature.restoreState(decoder)
+                  then {
+                      feature.state
+                          .value shouldBe FIRST_ID
+                  }
+              }
+          }
+          given(name = "restoreState без Saver") {
+              val feature = TestFeature(actor)
+              `when` {
+                  feature.restoreState(decoder)
+                  then {
+                      feature.state
+                          .value shouldBe INITIAL_STATE
+                      confirmVerified(decoder)
+                  }
+              }
+          }
+          shouldThrowWithMessageTest<IllegalStateException>(message = "Восстановление после запуска: TestFeature") {
+              val feature = TestFeature(actor, saver = makeIdentitySaver())
+              feature.start(TestScope())
               feature.restoreState(decoder)
-              then {
-                  feature.state
-                      .value shouldBe FIRST_ID
-              }
           }
-      }
-      given(name = "restoreState без Saver") {
-          val feature = TestFeature(actor)
-          `when` {
-              feature.restoreState(decoder)
-              then {
-                  feature.state
-                      .value shouldBe INITIAL_STATE
-                  confirmVerified(decoder)
-              }
-          }
-      }
-      shouldThrowWithMessageTest<IllegalStateException>(message = "Восстановление после запуска: TestFeature") {
-          val feature = TestFeature(actor, saver = makeIdentitySaver())
-          feature.start(TestScope())
-          feature.restoreState(decoder)
-      }
-  })
+      })
   ```
 - [ ] 2. Минимальный код
 
@@ -1474,19 +1487,20 @@ strata-core-test:
   private const val TAG = "Strata"
   private const val WARNING = "предупреждение"
 
-  class PlatformLoggerSpec : BehaviorSpec({
-      given(name = "лог Android") {
-          mockkStatic(Log::class) {
-              every { Log.w(TAG, WARNING) } returns 0
-              `when` {
-                  createPlatformLogger().warn(WARNING)
-                  then {
-                      verifySequence { Log.w(TAG, WARNING) }
+  class PlatformLoggerSpec :
+      BehaviorSpec({
+          given(name = "лог Android") {
+              mockkStatic(Log::class) {
+                  every { Log.w(TAG, WARNING) } returns 0
+                  `when` {
+                      createPlatformLogger().warn(WARNING)
+                      then {
+                          verifySequence { Log.w(TAG, WARNING) }
+                      }
                   }
               }
           }
-      }
-  })
+      })
   ```
 
   `desktopTest/.../PlatformLoggerSpec.kt`:
@@ -1503,20 +1517,21 @@ strata-core-test:
 
   private const val WARNING = "предупреждение"
 
-  class PlatformLoggerSpec : BehaviorSpec({
-      isolationMode = IsolationMode.InstancePerRoot
+  class PlatformLoggerSpec :
+      BehaviorSpec({
+          isolationMode = IsolationMode.InstancePerRoot
 
-      val stream = mockk<PrintStream>(relaxUnitFun = true)
+          val stream = mockk<PrintStream>(relaxUnitFun = true)
 
-      given(name = "лог потока") {
-          `when` {
-              createStreamLogger(stream).warn(WARNING)
-              then {
-                  verifySequence { stream.println(WARNING) }
+          given(name = "лог потока") {
+              `when` {
+                  createStreamLogger(stream).warn(WARNING)
+                  then {
+                      verifySequence { stream.println(WARNING) }
+                  }
               }
           }
-      }
-  })
+      })
   ```
 - [ ] 2. Минимальный код
 
@@ -1606,30 +1621,30 @@ strata-core-test:
 
 - [ ] 1. Падающий тест: в `FeatureSpec` импорт `io.mockk.mockkObject`, на уровне спеки после `val decoder`:
   ```kotlin
-      val logger = mockk<StrataCoreLogger>(relaxUnitFun = true)
+          val logger = mockk<StrataCoreLogger>(relaxUnitFun = true)
   ```
   Случай «accept после отмены scope» целиком (`mockkObject` с блоком — подмена не утекает в другие спеки, KT-KIT-5):
   ```kotlin
-      given(name = "accept после отмены scope") {
-          val feature = TestFeature(actor)
-          val scope = TestScope()
-          feature.start(scope)
-          scope.cancel()
-          scope.advanceUntilIdle()
-          mockkObject(StrataCore) {
-              every { StrataCore.logger } returns logger
-              `when` {
-                  feature.accept(TestAction.Load(id = FIRST_ID))
-                  scope.advanceUntilIdle()
-                  then {
-                      feature.state
-                          .value shouldBe INITIAL_STATE
-                      confirmVerified(loadFunction)
-                      verifySequence { logger.warn(message = "TestFeature: accept после отмены scope — Load(id=1)") }
+          given(name = "accept после отмены scope") {
+              val feature = TestFeature(actor)
+              val scope = TestScope()
+              feature.start(scope)
+              scope.cancel()
+              scope.advanceUntilIdle()
+              mockkObject(StrataCore) {
+                  every { StrataCore.logger } returns logger
+                  `when` {
+                      feature.accept(TestAction.Load(id = FIRST_ID))
+                      scope.advanceUntilIdle()
+                      then {
+                          feature.state
+                              .value shouldBe INITIAL_STATE
+                          confirmVerified(loadFunction)
+                          verifySequence { logger.warn(message = "TestFeature: accept после отмены scope — Load(id=1)") }
+                      }
                   }
               }
           }
-      }
   ```
 - [ ] 2. Запустить `./gradlew :strata-core:desktopTest --tests '*FeatureSpec*'` — падает на проверке `verifySequence` случая «accept после отмены scope»: `Verification failed` — вызов `warn` не записан (падение на компиляции — разобраться до кода)
 - [ ] 3. Минимальный код: `Feature.receive`
@@ -1696,7 +1711,9 @@ strata-core-test:
 
   sealed interface StepAction : Action {
 
-      data object Continue : StepAction, Wish
+      data object Continue :
+          StepAction,
+          Wish
   }
   ```
 
@@ -1713,38 +1730,39 @@ strata-core-test:
 
   private const val STEP_STATE = 3
 
-  class FakeFeatureHandleSpec : BehaviorSpec({
-      isolationMode = IsolationMode.InstancePerRoot
+  class FakeFeatureHandleSpec :
+      BehaviorSpec({
+          isolationMode = IsolationMode.InstancePerRoot
 
-      val handle = FakeFeatureHandle<StepAction, Int>(initial = 0)
+          val handle = FakeFeatureHandle<StepAction, Int>(initial = 0)
 
-      given(name = "шаг отправил Continue") {
-          `when` {
-              handle.accept(StepAction.Continue)
-              then {
-                  handle.wishes shouldBe listOf(StepAction.Continue)
+          given(name = "шаг отправил Continue") {
+              `when` {
+                  handle.accept(StepAction.Continue)
+                  then {
+                      handle.wishes shouldBe listOf(StepAction.Continue)
+                  }
               }
           }
-      }
-      given(name = "снимок wishes до accept") {
-          val wishes = handle.wishes
-          `when` {
-              handle.accept(StepAction.Continue)
-              then {
-                  wishes shouldBe emptyList()
+          given(name = "снимок wishes до accept") {
+              val wishes = handle.wishes
+              `when` {
+                  handle.accept(StepAction.Continue)
+                  then {
+                      wishes shouldBe emptyList()
+                  }
               }
           }
-      }
-      given(name = "тест задал состояние") {
-          `when` {
-              handle.setState(STEP_STATE)
-              then {
-                  handle.state
-                      .value shouldBe STEP_STATE
+          given(name = "тест задал состояние") {
+              `when` {
+                  handle.setState(STEP_STATE)
+                  then {
+                      handle.state
+                          .value shouldBe STEP_STATE
+                  }
               }
           }
-      }
-  })
+      })
   ```
 - [ ] 3. Минимальный код: `FakeFeatureHandle.kt`
   ```kotlin
@@ -1877,29 +1895,30 @@ strata-core-test:
   import kotlinx.coroutines.test.runTest
 
   @OptIn(ExperimentalCoroutinesApi::class)
-  class FeatureTestSpec : BehaviorSpec({
-      isolationMode = IsolationMode.InstancePerRoot
+  class FeatureTestSpec :
+      BehaviorSpec({
+          isolationMode = IsolationMode.InstancePerRoot
 
-      val newsConsumer = mockk<(List<Int>) -> Unit>(relaxUnitFun = true)
-      val feature = StepFeature(makeStepActor())
+          val newsConsumer = mockk<(List<Int>) -> Unit>(relaxUnitFun = true)
+          val feature = StepFeature(makeStepActor())
 
-      given(name = "сценарий отправил Continue") {
-          `when` {
-              runTest {
-                  feature.test(this) { news ->
-                      accept(StepAction.Continue)
-                      advanceUntilIdle()
-                      newsConsumer(news)
+          given(name = "сценарий отправил Continue") {
+              `when` {
+                  runTest {
+                      feature.test(this) { news ->
+                          accept(StepAction.Continue)
+                          advanceUntilIdle()
+                          newsConsumer(news)
+                      }
+                  }
+                  then {
+                      verifySequence { newsConsumer(listOf(STEP_EFFECT)) }
+                      feature.state
+                          .value shouldBe STEP_EFFECT
                   }
               }
-              then {
-                  verifySequence { newsConsumer(listOf(STEP_EFFECT)) }
-                  feature.state
-                      .value shouldBe STEP_EFFECT
-              }
           }
-      }
-  })
+      })
   ```
 - [ ] 3. Минимальный код: `FeatureTest.kt`
   ```kotlin
@@ -1969,9 +1988,12 @@ strata-core-test:
 
       data class Query(
           val text: String,
-      ) : SearchAction, Wish
+      ) : SearchAction,
+          Wish
 
-      data object Retry : SearchAction, Internal
+      data object Retry :
+          SearchAction,
+          Internal
   }
 
   class SearchActor(
