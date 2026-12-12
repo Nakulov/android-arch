@@ -997,12 +997,12 @@ CI и документация:
 - [x] 9. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew build publishToMavenLocal` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: приложения sample собираются и с исходниками, и с `-Pstrata.useArtifacts` (задача 8, шаги 6–7)
-- [ ] Крайние случаи обработаны: без флага `mavenLocal()` не подключён — `./gradlew :sample:app-desktop:dependencies --configuration runtimeClasspath` не показывает подмену; с флагом без публикации сборка падает на `Could not find io.github.nakulov.strata:strata-core:0.0.0-SNAPSHOT`, а не молча берёт исходники
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам
+- [x] Запустить `./gradlew build publishToMavenLocal` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: приложения sample собираются и с исходниками, и с `-Pstrata.useArtifacts` (задача 8, шаги 6–7)
+- [x] Крайние случаи обработаны: без флага `mavenLocal()` не подключён — `./gradlew :sample:app-desktop:dependencies --configuration runtimeClasspath` не показывает подмену; с флагом без публикации сборка падает на `Could not find io.github.nakulov.strata:strata-core:0.0.0-SNAPSHOT`, а не молча берёт исходники
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам
 - [ ] CI `build` на PR блока — зелёный
-- [ ] Документация: README — раздел «Sample на опубликованных артефактах»
+- [x] Документация: README — раздел «Sample на опубликованных артефактах»
 
 ## Открыто
 - Подключение `standards.kotlin` (detekt, покрытие) в `strata.library` — пользователь заводит задачу — после выпуска Nakulov/engineering-standards#424.
