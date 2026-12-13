@@ -1,0 +1,23 @@
+public abstract interface annotation class io/github/nakulov/strata/screen/viewmodel/StrataScreenHostApi : java/lang/annotation/Annotation {
+}
+
+public abstract class io/github/nakulov/strata/screen/viewmodel/StrataViewModel : androidx/lifecycle/ViewModel {
+	public fun <init> (Ljava/util/List;)V
+	public final fun connect (Landroidx/lifecycle/SavedStateHandle;)V
+	public final fun dispatchHidden (Lio/github/nakulov/strata/screen/viewmodel/VisibilityReason;)V
+	public final fun dispatchVisible ()V
+	public abstract fun getViewState ()Lkotlinx/coroutines/flow/StateFlow;
+	protected fun onCreate ()V
+	protected fun onHidden (Lio/github/nakulov/strata/screen/viewmodel/VisibilityReason;)V
+	protected fun onVisible (Lio/github/nakulov/strata/screen/viewmodel/VisibilityReason;)V
+}
+
+public final class io/github/nakulov/strata/screen/viewmodel/VisibilityReason : java/lang/Enum {
+	public static final field AppForeground Lio/github/nakulov/strata/screen/viewmodel/VisibilityReason;
+	public static final field ConfigurationChange Lio/github/nakulov/strata/screen/viewmodel/VisibilityReason;
+	public static final field Navigation Lio/github/nakulov/strata/screen/viewmodel/VisibilityReason;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/nakulov/strata/screen/viewmodel/VisibilityReason;
+	public static fun values ()[Lio/github/nakulov/strata/screen/viewmodel/VisibilityReason;
+}
+
