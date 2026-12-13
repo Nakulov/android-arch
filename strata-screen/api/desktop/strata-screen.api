@@ -1,3 +1,7 @@
+public final class io/github/nakulov/strata/screen/log/LocalStrataScreenLoggerKt {
+	public static final fun getLocalStrataScreenLogger ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+}
+
 public abstract interface class io/github/nakulov/strata/screen/log/StrataScreenLogger {
 	public abstract fun warn (Ljava/lang/String;)V
 }
