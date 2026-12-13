@@ -3216,7 +3216,8 @@
   const val HOLDER_WARNING = "предупреждение"
   const val HOLDER_REJECTED = "отказ"
   const val HOLDER_ENCODED = "закодировано"
-  const val HOLDER_SAVED_JSON = """{"root":[{"id":"saved","route":{"type":"home"}}]}"""
+  const val HOLDER_SAVED_ID = "saved"
+  const val HOLDER_SAVED_JSON = """{"root":[{"id":"$HOLDER_SAVED_ID","route":{"type":"home"}}]}"""
 
   fun makeHolderStartState(): NavigationState {
       return NavigationState(
@@ -3280,7 +3281,7 @@
   }
 
   fun makeHolderSavedState(): NavigationState {
-      return NavigationState(root = listOf(StackEntry(id = "saved", route = TestRoute.Home)))
+      return NavigationState(root = listOf(StackEntry(id = HOLDER_SAVED_ID, route = TestRoute.Home)))
   }
   ```
   `T/holder/NavigationHolderSpec.kt`
@@ -3317,8 +3318,9 @@
       val codec = mockk<NavigationStateCodec> {
           every { encode(nextState) } returns HOLDER_ENCODED
       }
-      val idSupplier = mockk<() -> String>()
-      every { idSupplier() } returns HOLDER_CREATED_ID
+      val idSupplier = mockk<() -> String> {
+          every { this@mockk() } returns HOLDER_CREATED_ID
+      }
       val screens = mockk<Screens>()
       val holder = NavigationHolder(
           screens = screens,
@@ -3361,6 +3363,8 @@
               val result = holder.back()
               then {
                   result shouldBe CommandResult.Executed
+                  holder.state
+                      .value shouldBe makeHolderNextState()
                   confirmVerified(logger)
               }
           }
@@ -3378,6 +3382,8 @@
                   .execute(makeHolderCommand())
               then {
                   result shouldBe CommandResult.Executed
+                  holder.state
+                      .value shouldBe makeHolderNextState()
               }
           }
       }
@@ -3658,9 +3664,11 @@
   const val VIEW_MODEL_STATE_KEY = "io.github.nakulov.strata.navigation.state"
   const val VIEW_MODEL_ITEM_KEY = 7L
   const val VIEW_MODEL_HOME_ID = "home"
+  const val VIEW_MODEL_ITEM_ID = "item"
   const val VIEW_MODEL_TWO_ENTRIES =
-      """{"root":[{"id":"home","route":{"type":"home"}},{"id":"item","route":{"type":"item","id":7}}]}"""
-  const val VIEW_MODEL_ONE_ENTRY = """{"root":[{"id":"home","route":{"type":"home"}}]}"""
+      """{"root":[{"id":"$VIEW_MODEL_HOME_ID","route":{"type":"home"}},""" +
+          """{"id":"$VIEW_MODEL_ITEM_ID","route":{"type":"item","id":7}}]}"""
+  const val VIEW_MODEL_ONE_ENTRY = """{"root":[{"id":"$VIEW_MODEL_HOME_ID","route":{"type":"home"}}]}"""
 
   fun makeViewModelScreens(): Screens {
       return Screens(setOf(screen<TestRoute.Home> { _ -> }, screen<TestRoute.Item> { _ -> }))
@@ -3670,7 +3678,7 @@
       return NavigationState(
           root = listOf(
               StackEntry(id = VIEW_MODEL_HOME_ID, route = TestRoute.Home),
-              StackEntry(id = "item", route = TestRoute.Item(id = VIEW_MODEL_ITEM_KEY)),
+              StackEntry(id = VIEW_MODEL_ITEM_ID, route = TestRoute.Item(id = VIEW_MODEL_ITEM_KEY)),
           ),
       )
   }
@@ -3685,9 +3693,10 @@
   import io.github.nakulov.kotestkit.`when`
   import io.github.nakulov.strata.navigation.TestRoute
   import io.github.nakulov.strata.navigation.command.NavigationCommand
+  import io.kotest.assertions.json.shouldEqualJson
   import io.kotest.core.spec.IsolationMode
   import io.kotest.core.spec.style.BehaviorSpec
-  import io.kotest.matchers.shouldBe
+  import io.kotest.matchers.nulls.shouldNotBeNull
   import kotlinx.coroutines.Dispatchers
   import kotlinx.coroutines.test.UnconfinedTestDispatcher
   import kotlinx.coroutines.test.resetMain
@@ -3717,7 +3726,8 @@
               viewModel.holder
                   .execute(NavigationCommand.Pop())
               then {
-                  handle.get<String>(VIEW_MODEL_STATE_KEY) shouldBe VIEW_MODEL_ONE_ENTRY
+                  handle.get<String>(VIEW_MODEL_STATE_KEY)
+                      .shouldNotBeNull() shouldEqualJson VIEW_MODEL_ONE_ENTRY
               }
           }
       }
@@ -4102,8 +4112,10 @@
   import androidx.navigation3.scene.SceneStrategyScope
   import io.github.nakulov.strata.navigation.Route
 
-  // Исключение KT-TEST-6: своя стратегия показа запоминает, о скольких записях хост её спросил, и отдаёт решение
-  // следующей. Множество, а не счётчик вызовов: хост спрашивает стратегию при каждой перекомпозиции.
+  // Исключение KT-KIT-3, согласовано с пользователем 2026-12-13: ручной фейк вместо mockk — число вызовов стратегии
+  // зависит от перекомпозиций, поэтому mockk с verifySequence (KT-KIT-4) неприменим.
+  // Исключение KT-TEST-6: стратегия запоминает, о скольких записях хост её спросил, и отдаёт решение следующей.
+  // Множество, а не счётчик вызовов: хост спрашивает стратегию при каждой перекомпозиции.
   class PassSceneStrategy : SceneStrategy<Route> {
 
       val requestedSizes: Set<Int>
