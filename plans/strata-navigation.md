@@ -233,7 +233,7 @@
   - [x] Задача 15: `navigationHolder`, `rememberNavigationHolder`, держатель для тестов
   - [x] Приёмка
 - PR 8: хост навигации
-  - [ ] Задача 16: диалог
+  - [x] Задача 16: диалог
   - [ ] Задача 17: `StrataNavHost`
   - [ ] Приёмка
 - PR 9: тестовый артефакт и README
@@ -4118,7 +4118,7 @@
 - Создать: `M/screen/DialogPresentation.kt`
 - Создать: `DT/screen/DialogPresentationSpec.kt` — на десктопе: `DialogProperties` Android в host-тестах не создать без Robolectric
 
-- [ ] 1. Тест: `DT/screen/DialogPresentationSpec.kt`
+- [x] 1. Тест: `DT/screen/DialogPresentationSpec.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation.screen
 
@@ -4138,7 +4138,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код: `M/screen/DialogPresentation.kt`
+- [x] 2. Минимальный код: `M/screen/DialogPresentation.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation.screen
 
@@ -4163,9 +4163,9 @@
           )
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*DialogPresentationSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:updateLegacyAbi`, затем `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*DialogPresentationSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:updateLegacyAbi`, затем `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 17: `StrataNavHost`
 - Создать: `M/host/LocalNavigator.kt`, `M/host/LocalResultReceiver.kt`, `M/host/StrataTransitions.kt`, `M/host/HostSceneStrategy.kt`, `M/host/HostEntryFactory.kt`, `M/host/StrataNavHost.kt`

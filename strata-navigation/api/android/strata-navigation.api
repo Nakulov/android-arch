@@ -177,6 +177,23 @@ public final class io/github/nakulov/strata/navigation/host/RememberNavigationHo
 	public static final fun rememberNavigationHolder (Lio/github/nakulov/strata/navigation/screen/Screens;Lio/github/nakulov/strata/navigation/Route;Lio/github/nakulov/strata/navigation/StrataNavigationLogger;Landroidx/compose/runtime/Composer;II)Lio/github/nakulov/strata/navigation/holder/NavigationHolder;
 }
 
+public final class io/github/nakulov/strata/navigation/screen/DialogPresentation : io/github/nakulov/strata/navigation/screen/Presentation {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (ZZ)V
+	public synthetic fun <init> (ZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Z
+	public final fun copy (ZZ)Lio/github/nakulov/strata/navigation/screen/DialogPresentation;
+	public static synthetic fun copy$default (Lio/github/nakulov/strata/navigation/screen/DialogPresentation;ZZILjava/lang/Object;)Lio/github/nakulov/strata/navigation/screen/DialogPresentation;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getMetadata ()Ljava/util/Map;
+	public fun hashCode ()I
+	public final fun isDismissibleOnBack ()Z
+	public final fun isDismissibleOnClickOutside ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class io/github/nakulov/strata/navigation/screen/FullScreenPresentation : io/github/nakulov/strata/navigation/screen/Presentation {
 	public static final field $stable I
 	public static final field INSTANCE Lio/github/nakulov/strata/navigation/screen/FullScreenPresentation;
