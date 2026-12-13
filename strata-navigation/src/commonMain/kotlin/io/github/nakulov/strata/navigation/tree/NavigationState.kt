@@ -111,7 +111,11 @@ private fun findLocationIn(
         if (entry.id == entryId) {
             EntryLocation(address = address, isTopmost = isTopmost)
         } else {
-            findLocationInContainer(entry, isTopmost, entryId)
+            findLocationInContainer(
+                entry = entry,
+                isEntryTopmost = isTopmost,
+                entryId = entryId,
+            )
         }
     }
 }

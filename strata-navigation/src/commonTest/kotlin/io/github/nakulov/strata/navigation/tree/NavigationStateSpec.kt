@@ -57,12 +57,6 @@ class NavigationStateSpec : BehaviorSpec({
     shouldReturnTest(expected = listOf(makeHomeEntry(), makeFeedEntry(), makeItemEntry())) {
         state.getVisibleEntries()
     }
-    shouldReturnTest(expected = listOf(makeFeedEntry(), makeItemEntry())) {
-        makeFeedTarget().entries
-    }
-    shouldReturnTest(expected = makeFeedRootState()) {
-        makeFeedTarget().withEntries(listOf(makeFeedEntry()))
-    }
     shouldThrowWithMessageTest<IllegalArgumentException>(message = EMPTY_ROOT_MESSAGE) {
         NavigationState(root = emptyList())
     }

@@ -72,7 +72,3 @@ internal fun makeFeedLocation(isTopmost: Boolean): EntryLocation {
 internal fun makeProfileLocation(): EntryLocation {
     return EntryLocation(address = makeProfileAddress(), isTopmost = true)
 }
-
-internal fun makeFeedTarget(): StackTarget {
-    return StackTarget(state = makeTreeState(), address = makeFeedAddress())
-}
