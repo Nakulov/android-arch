@@ -212,10 +212,10 @@
   - [x] Задача 4: реестр `Screens` и сборщик `screen<R>`
   - [x] Приёмка
 - PR 4: команды своего стека
-  - [ ] Задача 5: команды и новая запись
-  - [ ] Задача 6: `Push`, `Replace`, `NewStack`
-  - [ ] Задача 7: `Pop`, `PopTo` и результат
-  - [ ] Приёмка
+  - [x] Задача 5: команды и новая запись
+  - [x] Задача 6: `Push`, `Replace`, `NewStack`
+  - [x] Задача 7: `Pop`, `PopTo` и результат
+  - [x] Приёмка
 - PR 5: команды по дереву и «назад»
   - [ ] Задача 8: `SelectTab`
   - [ ] Задача 9: источник, адресация и `Sequence`
@@ -1642,7 +1642,7 @@
 - Создать: `M/command/NavigationCommand.kt`, `IfExists.kt`, `EntryFactory.kt`, `Reduction.kt`
 - Создать: `T/command/EntryFactorySpec.kt`, `EntryFactorySpecData.kt`
 
-- [ ] 1. Тест: `T/command/EntryFactorySpecData.kt`
+- [x] 1. Тест: `T/command/EntryFactorySpecData.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation.command
 
@@ -1726,7 +1726,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код: `M/command/NavigationCommand.kt`
+- [x] 2. Минимальный код: `M/command/NavigationCommand.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation.command
 
@@ -1869,15 +1869,15 @@
       ) : Reduction
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*EntryFactorySpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:updateLegacyAbi`, затем `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*EntryFactorySpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:updateLegacyAbi`, затем `./gradlew :strata-navigation:check -x koverVerify` — `BUILD SUCCESSFUL`; порог покрытия проверяют задача 7 и «Приёмка»
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 6: `Push`, `Replace`, `NewStack`
 - Создать: `M/command/PushReducer.kt`
 - Создать: `T/command/PushReducerSpec.kt`, `PushReducerSpecData.kt`
 
-- [ ] 1. Тест: `T/command/PushReducerSpecData.kt`
+- [x] 1. Тест: `T/command/PushReducerSpecData.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation.command
 
@@ -2023,7 +2023,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код: `M/command/PushReducer.kt`
+- [x] 2. Минимальный код: `M/command/PushReducer.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation.command
 
@@ -2078,15 +2078,15 @@
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*PushReducerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*PushReducerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:check -x koverVerify` — `BUILD SUCCESSFUL`; порог покрытия проверяют задача 7 и «Приёмка»
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 7: `Pop`, `PopTo` и результат
 - Создать: `M/command/PopReducer.kt`
 - Создать: `T/command/PopReducerSpec.kt`, `PopReducerSpecData.kt`
 
-- [ ] 1. Тест: `T/command/PopReducerSpecData.kt`
+- [x] 1. Тест: `T/command/PopReducerSpecData.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation.command
 
@@ -2275,7 +2275,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код: `M/command/PopReducer.kt`
+- [x] 2. Минимальный код: `M/command/PopReducer.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation.command
 
@@ -2343,15 +2343,15 @@
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*PopReducerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*PopReducerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] Покрытие: порог `coverageMinBound` поднят до замера с округлением вниз
-- [ ] Что даёт этот PR — команды своего стека: `Push` с тремя политиками, `Replace`, `NewStack`, `Pop`/`PopTo` с результатом — проверено
-- [ ] Крайние случаи обработаны: `Pop` в стеке из одной записи, `PopTo` без цели и до пустого стека, `PopTo` с результатом к цели на вершине, необъявленный результат, замена незабранного результата, пустой `NewStack`
+- [x] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] Покрытие: порог `coverageMinBound` поднят до замера с округлением вниз (замер 88,03% — порог 88 уже равен замеру)
+- [x] Что даёт этот PR — команды своего стека: `Push` с тремя политиками, `Replace`, `NewStack`, `Pop`/`PopTo` с результатом — проверено
+- [x] Крайние случаи обработаны: `Pop` в стеке из одной записи, `PopTo` без цели и до пустого стека, `PopTo` с результатом к цели на вершине, необъявленный результат, замена незабранного результата, пустой `NewStack`
 
 ## PR 5: команды по дереву и «назад»
 **Объём:** `M/command/TabReducer.kt`, `CommandReducer.kt`, `BackReducer.kt`, `M/tree/NavigationStateCodec.kt`, тесты (8); ≈ 12 файлов (API не меняется — всё `internal`)
