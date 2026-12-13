@@ -182,7 +182,7 @@
   - [x] Задача 1: сигнал результата в `NavigationResultReceiver`
   - [x] Приёмка
 - PR 2: ViewModel экрана запускает, сохраняет фичи и знает свою видимость
-  - [ ] Задача 2: модуль `strata-screen` и сохранение фич
+  - [x] Задача 2: модуль `strata-screen` и сохранение фич
   - [ ] Задача 3: `StrataViewModel` — подключение и видимость
   - [ ] Приёмка
 - PR 3: News фич доходят до Router и View
@@ -308,8 +308,9 @@
 - Создать: `strata-screen/src/commonMain/kotlin/io/github/nakulov/strata/screen/saving/FeatureStorage.kt`
 - Создать: `strata-screen/src/commonTest/kotlin/io/github/nakulov/strata/screen/fixture/feature/`: `ScreenTestAction.kt`, `ScreenTestActor.kt`, `ScreenTestFeature.kt`, `ScreenTestSaved.kt`, `ScreenTestSaver.kt`
 - Создать: `strata-screen/src/desktopTest/kotlin/io/github/nakulov/strata/screen/saving/FeatureStorageSpec.kt`, `FeatureStorageSpecData.kt`
+- Создать: `strata-screen/api/android/strata-screen.api`, `strata-screen/api/desktop/strata-screen.api` — дамп API (публичного API ещё нет)
 
-- [ ] 1. Тест и фикстуры. `settings.gradle.kts` — после `include(":strata-navigation-test")`:
+- [x] 1. Тест и фикстуры. `settings.gradle.kts` — после `include(":strata-navigation-test")`:
   ```kotlin
   include(":strata-screen")
   ```
@@ -339,6 +340,13 @@
   standards {
       coverageMinBound = 100
   }
+
+  // Временно, до первого спека commonTest (задача 4): у host-тестов Android есть фикстуры, но нет тестов.
+  tasks.withType<Test>()
+      .matching { it.name == "testAndroidHostTest" }
+      .configureEach {
+          failOnNoDiscoveredTests = false
+      }
   ```
   `fixture/feature/ScreenTestAction.kt`:
   ```kotlin
@@ -386,7 +394,11 @@
   ) : Feature<ScreenTestAction, Int, ScreenTestAction, Nothing>(
       initialState = initialCount,
       actor = ScreenTestActor(),
-      reducer = { _, effect -> effect.value },
+      reducer = { _, effect ->
+          when (effect) {
+              is ScreenTestAction.Count -> effect.value
+          }
+      },
       saver = saver,
   )
   ```
@@ -528,7 +540,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код: `saving/FeatureStorage.kt`:
+- [x] 2. Минимальный код: `saving/FeatureStorage.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.saving
 
@@ -585,12 +597,7 @@
       }
 
       private fun createProvider(feature: Feature<*, *, *, *>): SavedStateRegistry.SavedStateProvider {
-          return object : SavedStateRegistry.SavedStateProvider {
-
-              override fun saveState(): SavedState {
-                  return feature.saveState(encoder) ?: savedState()
-              }
-          }
+          return SavedStateRegistry.SavedStateProvider { feature.saveState(encoder) ?: savedState() }
       }
 
       private fun createDecoder(saved: SavedState?): StateDecoder {
@@ -603,9 +610,9 @@
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*FeatureStorageSpec*'` — `BUILD SUCCESSFUL`; упал случай ключей — ⚠️ `qualifiedName` без `kotlin-reflect` не работает: запасной из груминга — имя `saver.serializer.descriptor.serialName` (нужен `Feature.saverName` в ядре — правка ядра, остановиться и спросить)
-- [ ] 4. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*FeatureStorageSpec*'` — `BUILD SUCCESSFUL`; упал случай ключей — ⚠️ `qualifiedName` без `kotlin-reflect` не работает: запасной из груминга — имя `saver.serializer.descriptor.serialName` (нужен `Feature.saverName` в ядре — правка ядра, остановиться и спросить)
+- [ ] 4. Запустить `./gradlew :strata-screen:updateLegacyAbi`, затем `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [ ] 5. Коммит — тест, код и дамп вместе
 
 ### Задача 3: `StrataViewModel` — подключение и видимость
 - Создать: `strata-screen/src/commonMain/kotlin/io/github/nakulov/strata/screen/viewmodel/StrataScreenHostApi.kt`
@@ -613,7 +620,7 @@
 - Создать: `strata-screen/src/commonMain/kotlin/io/github/nakulov/strata/screen/viewmodel/StrataViewModel.kt`
 - Создать: `strata-screen/src/commonTest/kotlin/io/github/nakulov/strata/screen/fixture/viewmodel/ScreenTestEvents.kt`, `TestViewModel.kt`
 - Создать: `strata-screen/src/desktopTest/kotlin/io/github/nakulov/strata/screen/viewmodel/StrataViewModelSpec.kt`, `StrataViewModelSpecData.kt`
-- Создать: `strata-screen/api/android/strata-screen.api`, `strata-screen/api/desktop/strata-screen.api`
+- Изменить: `strata-screen/api/android/strata-screen.api`, `strata-screen/api/desktop/strata-screen.api`
 
 - [ ] 1. Тест. `fixture/viewmodel/ScreenTestEvents.kt`:
   ```kotlin
@@ -886,8 +893,9 @@
 - Создать: `strata-screen/src/commonTest/kotlin/io/github/nakulov/strata/screen/fixture/news/TestRouter.kt`, `ScreenTestResult.kt`
 - Создать: `strata-screen/src/commonTest/kotlin/io/github/nakulov/strata/screen/news/RouterSpec.kt`, `RouterSpecData.kt`
 - Изменить: дамп API `strata-screen`
+- Изменить: `strata-screen/build.gradle.kts` — убрать временный блок `failOnNoDiscoveredTests` из задачи 2 (появился `RouterSpec` в `commonTest`)
 
-- [ ] 1. Тест. `fixture/feature/ScreenTestNavigation.kt`:
+- [ ] 1. Тест. `strata-screen/build.gradle.kts` — убрать блок `tasks.withType<Test>()…failOnNoDiscoveredTests = false` с комментарием «Временно…». `fixture/feature/ScreenTestNavigation.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.fixture.feature
 
