@@ -1,0 +1,186 @@
+# strata-screen
+
+Экран Strata: ViewModel с фичами, View на Compose и Router навигации. Экран не пишет подписку на состояние, связку
+News и обработку жизненного цикла — их делает библиотека.
+
+## ViewModel
+
+```kotlin
+class SearchViewModel(
+    private val search: SearchFeature,
+    private val mapper: SearchViewStateMapper,
+) : StrataViewModel<SearchViewState, SearchEvent, SearchActions, SearchRouter>(
+    features = listOf(search),
+    eventClass = SearchEvent::class,
+), SearchActions {
+
+    override val viewState = viewStateOf(search) { state -> mapper.map(state) }
+
+    override val actions: SearchActions
+        get() = this
+
+    override fun search(query: String) {
+        search.accept(SearchAction.Query(query))
+    }
+
+    override fun onCreate() {
+        search.accept(SearchAction.LoadRecent)
+    }
+
+    override fun onVisible(reason: VisibilityReason) {
+        if (reason == VisibilityReason.ConfigurationChange) return
+        search.accept(SearchAction.Refresh)
+    }
+}
+```
+
+- `features` — фичи экрана: библиотека восстанавливает их после убийства процесса, запускает в `viewModelScope` и
+  сохраняет; фича не из `features` в `viewStateOf` — ошибка при создании.
+- `actions` — действия экрана, которые вызывает View и в которые Router передаёт результат экрана сверху; тип — `ACTIONS` ViewModel. Обычно ViewModel реализует их сама: `override val actions get() = this`.
+- `viewStateOf(f1, …, f8) { s1, …, s8 -> … }` — состояние View из состояний фич.
+- `onCreate()` — один раз за жизнь ViewModel: одноразовая загрузка. `onVisible(reason)` / `onHidden(reason)` —
+  каждый показ и скрытие: обновление и остановка.
+- Причина `VisibilityReason`: `Navigation` — переход по стеку, `AppForeground` — фон (десктоп — свёрнутое окно),
+  `ConfigurationChange` — поворот, тема, язык на Android. `onVisible` получает причину предыдущего скрытия; первый
+  показ — `Navigation`.
+
+Видимость — View в композиции и lifecycle ≥ STARTED. При переходе вперёд `onVisible(B)` приходит раньше
+`onHidden(A)`: A скрывается после конца анимации; при возврате B скрывается сразу, в начале анимации, раньше
+`onVisible(A)`. Экран под диалогом виден — `onHidden` не получает.
+
+Служебные вызовы ViewModel (`connect`, `dispatchVisible`, `dispatchHidden`, `events`) помечены
+`@StrataScreenHostApi`: их вызывает хост экрана — `StrataScreen`, `strata-activity`, `strata-screen-test`; код
+экрана их не вызывает.
+
+## News
+
+- `NavigationNews` — в Router экрана; тип навигации Router — `navigationClass`, другой — ошибка.
+- `ViewNews` — во View, один раз, когда экран виден; пока экран повёрнут, в фоне или скрыт переходом, событие ждёт.
+  При возврате событие может быть давним: устаревающее событие — поле состояния, а не News. Событие, которое
+  должно пережить убийство процесса, — поле состояния и Wish «показано».
+- Остальные — `onNews(news)` ViewModel: связь между фичами. Не переопределён — предупреждение в лог экрана.
+
+## Router
+
+```kotlin
+class SearchRouter(
+    private val navigator: Navigator,
+    logger: StrataScreenLogger,
+) : Router<SearchNavigation, SearchActions>(SearchNavigation::class, logger) {
+
+    override fun onNavigation(news: SearchNavigation) {
+        when (news) {
+            is SearchNews.OpenItem -> navigator.execute(NavigationCommand.Push(route = AppRoute.Item(news.id)))
+        }
+    }
+
+    override fun onResult(result: NavigationResult, actions: SearchActions) {
+        when (result) {
+            is FilterResult -> actions.applyFilter(result.filter)
+            else -> super.onResult(result, actions)
+        }
+    }
+}
+```
+
+Результат экрана сверху (`Pop(result = …)`) Router получает один раз — при показе экрана и, пока экран виден, по
+сигналу записи (закрылся диалог над ним). Необработанный результат — предупреждение в лог. Router не хранит
+Activity и `actions`: после поворота экран создаёт новый.
+
+## View
+
+```kotlin
+class SearchView(
+    private val snackbarHostState: SnackbarHostState,
+) : StrataView<SearchViewState, SearchEvent, SearchActions>() {
+
+    @Composable
+    override fun Content(state: SearchViewState, actions: SearchActions) {
+        // …
+    }
+
+    override suspend fun onEvent(event: SearchEvent) {
+        snackbarHostState.showSnackbar(event.message)
+    }
+}
+```
+
+`onEvent` — `suspend`: следующее событие ждёт завершения предыдущего. Строки и цвета из ресурсов приложения
+разрешаются во View: иначе при смене языка или темы они не обновятся. Превью —
+`SearchView(previewSnackbar).Content(previewState, previewActions)`.
+
+## Экран
+
+```kotlin
+class SearchScreen(
+    private val repository: SearchRepository,
+    snackbarHostState: SnackbarHostState,
+) : StrataScreen<SearchViewState, SearchEvent, SearchActions, SearchRouter, SearchViewModel>(SearchViewModel::class) {
+
+    override val view = SearchView(snackbarHostState)
+
+    override fun createViewModel(): SearchViewModel {
+        return SearchViewModel(SearchFeature(repository), SearchViewStateMapper())
+    }
+
+    override fun createRouter(navigator: Navigator, logger: StrataScreenLogger): SearchRouter {
+        return SearchRouter(navigator, logger)
+    }
+}
+
+val screens = Screens(
+    setOf(
+        screen<AppRoute.Search> { _ ->
+            val searchScreen = remember { SearchScreen(repository, snackbarHostState) }
+            searchScreen.Content()
+        },
+    ),
+)
+```
+
+Экран — в `remember`: при перекомпоновке родителя View с её состоянием не создаётся заново.
+
+## Сохранение
+
+Фича с `Saver` сохраняется в `SavedStateHandle` записи стека: ключ — `strata.feature.<класс>#<номер среди фич
+класса>`; после убийства процесса новая ViewModel восстанавливает фичи до запуска и получает `onCreate()`.
+
+## Лог
+
+Предупреждения экрана — `LocalStrataScreenLogger`, по умолчанию `Log.w` с тегом `Strata` на Android и
+`System.err` на десктопе. Свой лог — в корне рядом со `StrataNavHost`:
+
+```kotlin
+CompositionLocalProvider(LocalStrataScreenLogger provides StrataScreenLogger { message -> appLog.warn(message) }) {
+    StrataNavHost(holder)
+}
+```
+
+## Тесты
+
+`strata-screen-test` — сценарий ViewModel без Compose. Фичи — настоящие, с подменёнными зависимостями
+(репозиторий — мок): ViewModel запускает и сохраняет фичи, фейк `FeatureHandle` из `strata-core-test` для этого
+не подходит.
+
+```kotlin
+val snapshot = runScreenTest(
+    router = SearchRouter(navigator, logger),
+    logger = logger,
+    viewModelSupplier = { SearchViewModel(SearchFeature(repository), SearchViewStateMapper()) },
+) {
+    create()
+    visible()
+    viewModel.search(query = "kotlin")
+}
+snapshot.viewState shouldBe expectedState
+snapshot.events shouldBe listOf(SearchEvent.NotFound)
+navigator.commands shouldBe listOf(NavigationCommand.Push(route = AppRoute.Item(id = 7)))
+```
+
+`navigator` — `RecordingNavigator` из `strata-navigation-test`. ViewModel создаёт `viewModelSupplier`: сценарий
+подменяет `Dispatchers.Main` до её создания. `saveAndRecreate()` — убийство процесса: следующая ViewModel — той же
+фабрикой; на Android `SavedStateHandle` — `Bundle`: в тестах десктопа или с Robolectric. View —
+`Content(state, actions)`, скриншот- и UI-тесты без помощи библиотеки.
+
+На Android причина `AppForeground` считается по запущенным Activity: модуль регистрирует `Initializer`
+`androidx.startup` в своём манифесте.

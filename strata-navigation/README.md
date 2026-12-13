@@ -65,6 +65,10 @@ setContent {
 переходы — `StrataTransitions(forwardFunction, backwardFunction, predictiveBackFunction)`, по умолчанию —
 `StrataTransitions.default`.
 
+Запись видит lifecycle владельца хоста — Activity или окна — в `LocalNavHostLifecycleOwner`: свой `LocalLifecycleOwner`
+записи Navigation 3 останавливает и при переходе, раньше ухода записи из композиции; lifecycle владельца
+останавливается, только когда остановлен он сам. Так `strata-screen` отличает переход от ухода в фон.
+
 ## Команды
 
 Экран берёт `LocalNavigator.current` и выполняет команды на стеке своей записи:
@@ -88,7 +92,8 @@ setContent {
 
 Экран объявляет тип результата при регистрации (`result = ResultType.of<ColorResult>()`; несколько — `sealed`
 родитель) и закрывается `Pop(result = ColorResult.Picked(color))`. Экран под ним забирает результат один раз:
-`LocalResultReceiver.current.takeResult()`. Незабранный результат переживает убийство процесса; новый заменяет
+`LocalResultReceiver.current.takeResult()`. Пока результат не забран, `hasPendingResult` отдаёт `true`: экран под
+диалогом виден и забирает результат по этому сигналу (`strata-screen`). Незабранный результат переживает убийство процесса; новый заменяет
 незабранный с предупреждением в лог.
 
 ## Лог

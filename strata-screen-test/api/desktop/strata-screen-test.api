@@ -1,0 +1,25 @@
+public final class io/github/nakulov/strata/screen/test/RunScreenTestKt {
+	public static final fun runScreenTest (Lio/github/nakulov/strata/screen/news/Router;Lio/github/nakulov/strata/screen/log/StrataScreenLogger;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;)Lio/github/nakulov/strata/screen/test/ScreenSnapshot;
+}
+
+public final class io/github/nakulov/strata/screen/test/ScreenSnapshot {
+	public fun <init> (Ljava/lang/Object;Ljava/util/List;)V
+	public final fun component1 ()Ljava/lang/Object;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/Object;Ljava/util/List;)Lio/github/nakulov/strata/screen/test/ScreenSnapshot;
+	public static synthetic fun copy$default (Lio/github/nakulov/strata/screen/test/ScreenSnapshot;Ljava/lang/Object;Ljava/util/List;ILjava/lang/Object;)Lio/github/nakulov/strata/screen/test/ScreenSnapshot;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEvents ()Ljava/util/List;
+	public final fun getViewState ()Ljava/lang/Object;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/nakulov/strata/screen/test/ScreenTestScope {
+	public final fun create ()V
+	public final fun getViewModel ()Lio/github/nakulov/strata/screen/viewmodel/StrataViewModel;
+	public final fun hidden (Lio/github/nakulov/strata/screen/viewmodel/VisibilityReason;)V
+	public final fun saveAndRecreate ()V
+	public final fun visible ()V
+}
+

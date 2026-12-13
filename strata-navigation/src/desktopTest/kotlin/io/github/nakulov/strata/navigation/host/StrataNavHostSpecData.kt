@@ -67,6 +67,10 @@ fun makeRepeatedItemScreens(events: HostEvents): Screens {
     return makeScreens(events, makeOpenItemCommand(), makeOpenItemCommand())
 }
 
+fun makeHostLifecycleScreens(events: HostEvents): Screens {
+    return Screens(setOf(screen<TestRoute.Home> { _ -> HostLifecycleScreen(events) }))
+}
+
 private fun makeHostFade(): ContentTransform {
     return fadeIn() togetherWith fadeOut()
 }

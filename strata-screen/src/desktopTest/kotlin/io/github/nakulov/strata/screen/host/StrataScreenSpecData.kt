@@ -1,0 +1,77 @@
+package io.github.nakulov.strata.screen.host
+
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.runtime.Composable
+import io.github.nakulov.strata.navigation.StrataNavigationLogger
+import io.github.nakulov.strata.navigation.holder.NavigationHolder
+import io.github.nakulov.strata.navigation.screen.DialogPresentation
+import io.github.nakulov.strata.navigation.screen.ResultType
+import io.github.nakulov.strata.navigation.screen.Screens
+import io.github.nakulov.strata.navigation.screen.screen
+import io.github.nakulov.strata.navigation.test.testNavigationHolder
+import io.github.nakulov.strata.screen.fixture.feature.ScreenTestNews
+import io.github.nakulov.strata.screen.fixture.news.ScreenTestResult
+import io.github.nakulov.strata.screen.fixture.view.ScreenTestRoute
+import io.github.nakulov.strata.screen.fixture.view.TestScreen
+import io.github.nakulov.strata.screen.fixture.viewmodel.ScreenTestEvents
+
+const val SCREEN_INITIAL_COUNT = 4
+const val SCREEN_RESULT_COUNT = 3
+const val SCREEN_FEATURE_KEY = "strata.feature.io.github.nakulov.strata.screen.fixture.feature.ScreenTestFeature#0"
+const val SCREEN_NEXT_TITLE = "Следующий"
+const val SCREEN_PICKER_TITLE = "Выбор"
+
+fun makeTestScreen(events: ScreenTestEvents): TestScreen {
+    return TestScreen(
+        events = events,
+        initialCount = SCREEN_INITIAL_COUNT,
+        newsOnHidden = null,
+    )
+}
+
+fun makeHiddenNewsScreen(events: ScreenTestEvents): TestScreen {
+    return TestScreen(
+        events = events,
+        initialCount = SCREEN_INITIAL_COUNT,
+        newsOnHidden = ScreenTestNews.Shown(count = SCREEN_INITIAL_COUNT),
+    )
+}
+
+fun makeTestHolder(homeScreen: TestScreen, navigationLogger: StrataNavigationLogger): NavigationHolder {
+    return testNavigationHolder(
+        makeScreens { homeScreen.Content() },
+        ScreenTestRoute.Home,
+        navigationLogger,
+    )
+}
+
+fun makeProbedTestHolder(
+    homeScreen: TestScreen,
+    keysConsumer: (Set<String>) -> Unit,
+    navigationLogger: StrataNavigationLogger,
+): NavigationHolder {
+    return testNavigationHolder(
+        makeScreens {
+            homeScreen.Content()
+            SavedStateProbe(keysConsumer)
+        },
+        ScreenTestRoute.Home,
+        navigationLogger,
+    )
+}
+
+// Next — полноэкранный экран с результатом, Picker — диалог с результатом: один механизм забора для обоих.
+private fun makeScreens(homeContent: @Composable () -> Unit): Screens {
+    return Screens(
+        setOf(
+            screen<ScreenTestRoute.Home> { _ -> homeContent() },
+            screen<ScreenTestRoute.Next>(result = ResultType.of<ScreenTestResult>()) { _ ->
+                BasicText(text = SCREEN_NEXT_TITLE)
+            },
+            screen<ScreenTestRoute.Picker>(
+                presentation = DialogPresentation(),
+                result = ResultType.of<ScreenTestResult>(),
+            ) { _ -> BasicText(text = SCREEN_PICKER_TITLE) },
+        ),
+    )
+}

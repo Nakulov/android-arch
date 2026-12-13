@@ -166,11 +166,16 @@ public final class io/github/nakulov/strata/navigation/holder/NavigationHolderPr
 }
 
 public abstract interface class io/github/nakulov/strata/navigation/holder/NavigationResultReceiver {
+	public abstract fun getHasPendingResult ()Lkotlinx/coroutines/flow/Flow;
 	public abstract fun takeResult ()Lio/github/nakulov/strata/navigation/NavigationResult;
 }
 
 public abstract interface class io/github/nakulov/strata/navigation/holder/Navigator {
 	public abstract fun execute (Lio/github/nakulov/strata/navigation/command/NavigationCommand;)Lio/github/nakulov/strata/navigation/command/CommandResult;
+}
+
+public final class io/github/nakulov/strata/navigation/host/LocalNavHostLifecycleOwnerKt {
+	public static final fun getLocalNavHostLifecycleOwner ()Landroidx/compose/runtime/ProvidableCompositionLocal;
 }
 
 public final class io/github/nakulov/strata/navigation/host/LocalNavigatorKt {
