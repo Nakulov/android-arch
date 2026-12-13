@@ -238,7 +238,7 @@
   - [x] Задача 17: `StrataNavHost`
   - [x] Приёмка
 - PR 9: тестовый артефакт и README
-  - [ ] Задача 18: `strata-navigation-test`
+  - [x] Задача 18: `strata-navigation-test`
   - [ ] Задача 19: README модуля
   - [ ] Приёмка
 - PR 10: демо навигации в sample
@@ -4716,7 +4716,7 @@
 - Создать: `NTT/RecordingNavigatorSpec.kt`, `NTT/RecordingNavigatorSpecData.kt`, `NTT/TestNavigationHolderSpec.kt`, `NTT/SampleRoute.kt`
 - Создать: `strata-navigation-test/api/desktop/strata-navigation-test.api`, `api/android/strata-navigation-test.api` — порождённые
 
-- [ ] 1. Сборка: `settings.gradle.kts` — после `include(":strata-navigation")`:
+- [x] 1. Сборка: `settings.gradle.kts` — после `include(":strata-navigation")`:
   ```kotlin
   include(":strata-navigation-test")
   ```
@@ -4734,6 +4734,9 @@
           commonMain.dependencies {
               api(projects.strataNavigation)
           }
+          commonTest.dependencies {
+              implementation(libs.mockk)
+          }
       }
   }
 
@@ -4747,7 +4750,7 @@
       coverageMinBound = 100
   }
   ```
-- [ ] 2. Тест: `NTT/SampleRoute.kt`
+- [x] 2. Тест: `NTT/SampleRoute.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation.test
 
@@ -4836,7 +4839,7 @@
       }
   })
   ```
-- [ ] 3. Минимальный код: `NT/RecordingNavigator.kt`
+- [x] 3. Минимальный код: `NT/RecordingNavigator.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation.test
 
@@ -4891,9 +4894,9 @@
       )
   }
   ```
-- [ ] 4. Запустить `./gradlew :strata-navigation-test:desktopTest` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-navigation-test:updateLegacyAbi`, затем `./gradlew :strata-navigation-test:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — сборка, тест и код вместе
+- [x] 4. Запустить `./gradlew :strata-navigation-test:desktopTest` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-navigation-test:updateLegacyAbi`, затем `./gradlew :strata-navigation-test:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — сборка, тест и код вместе
 
 ### Задача 19: README модуля
 - Создать: `strata-navigation/README.md`
