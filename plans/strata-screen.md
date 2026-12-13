@@ -224,9 +224,9 @@ Lifecycle владельца хоста (`strata-navigation`):
   - [x] Задача 15: `StrataScreen`
   - [x] Приёмка
 - PR 8: ViewModel экрана тестируется без Compose
-  - [ ] Задача 16: `strata-screen-test`
-  - [ ] Задача 17: README модуля
-  - [ ] Приёмка
+  - [x] Задача 16: `strata-screen-test`
+  - [x] Задача 17: README модуля
+  - [x] Приёмка
 - PR 9: демо экрана Strata в sample-android
   - [ ] Задача 18: экран-счётчик
   - [ ] Приёмка
@@ -4345,7 +4345,7 @@ Lifecycle владельца хоста (`strata-navigation`):
 - Создать: `strata-screen-test/src/desktopTest/kotlin/io/github/nakulov/strata/screen/test/fixture/feature/`: `SampleAction.kt`, `SampleActor.kt`, `SampleFeature.kt`, `SampleNews.kt`, `SampleNavigation.kt`, `SampleSaved.kt`, `SampleSaver.kt`
 - Создать: `strata-screen-test/src/desktopTest/kotlin/io/github/nakulov/strata/screen/test/fixture/viewmodel/`: `SampleEvents.kt`, `SampleViewModel.kt`, `SampleRouter.kt`
 
-- [ ] 1. Тест. `settings.gradle.kts` — после `include(":strata-screen")`: `include(":strata-screen-test")`. `strata-screen-test/build.gradle.kts`:
+- [x] 1. Тест. `settings.gradle.kts` — после `include(":strata-screen")`: `include(":strata-screen-test")`. `strata-screen-test/build.gradle.kts`:
   ```kotlin
   plugins {
       alias(libs.plugins.strata.library)
@@ -4635,7 +4635,12 @@ Lifecycle владельца хоста (`strata-navigation`):
               val snapshot = runScreenTest(
                   router = router,
                   logger = logger,
-                  viewModelSupplier = { SampleViewModel(SampleFeature(initialCount = SAMPLE_INITIAL_COUNT), sampleEvents) },
+                  viewModelSupplier = {
+                      SampleViewModel(
+                          SampleFeature(initialCount = SAMPLE_INITIAL_COUNT),
+                          sampleEvents,
+                      )
+                  },
               ) {
                   create()
                   visible()
@@ -4660,7 +4665,12 @@ Lifecycle владельца хоста (`strata-navigation`):
               val snapshot = runScreenTest(
                   router = router,
                   logger = logger,
-                  viewModelSupplier = { SampleViewModel(SampleFeature(initialCount = SAMPLE_INITIAL_COUNT), sampleEvents) },
+                  viewModelSupplier = {
+                      SampleViewModel(
+                          SampleFeature(initialCount = SAMPLE_INITIAL_COUNT),
+                          sampleEvents,
+                      )
+                  },
               ) {
                   create()
                   viewModel.count(value = SAMPLE_COUNT)
@@ -4677,7 +4687,7 @@ Lifecycle владельца хоста (`strata-navigation`):
       }
   })
   ```
-- [ ] 2. Минимальный код. `ScreenSnapshot.kt`:
+- [x] 2. Минимальный код. `ScreenSnapshot.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.test
 
@@ -4856,17 +4866,17 @@ Lifecycle владельца хоста (`strata-navigation`):
       return checkNotNull(snapshot) { NO_SNAPSHOT }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-screen-test:desktopTest --tests '*ScreenTestSpec*'` — `BUILD SUCCESSFUL`; не выводятся типы `STATE`, `EVENT` из `viewModelSupplier` — ⚠️ остановиться и сообщить (вариант — явные аргументы типа в примере README)
-- [ ] 4. Запустить `./gradlew :strata-screen-test:updateLegacyAbi`, затем `./gradlew :strata-screen-test:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Порог `strata-screen-test` — шаг «Порог» из «Технических деталей» (первый замер модуля)
-- [ ] 6. Коммит — тест, код, дамп и порог вместе
+- [x] 3. Запустить `./gradlew :strata-screen-test:desktopTest --tests '*ScreenTestSpec*'` — `BUILD SUCCESSFUL`; не выводятся типы `STATE`, `EVENT` из `viewModelSupplier` — ⚠️ остановиться и сообщить (вариант — явные аргументы типа в примере README)
+- [x] 4. Запустить `./gradlew :strata-screen-test:updateLegacyAbi`, затем `./gradlew :strata-screen-test:check` — `BUILD SUCCESSFUL`
+- [x] 5. Порог `strata-screen-test` — шаг «Порог» из «Технических деталей» (первый замер модуля)
+- [x] 6. Коммит — тест, код, дамп и порог вместе
 
 ### Задача 17: README модуля
 - Создать: `strata-screen/README.md`
 
 Тест: не применим — документация.
 
-- [ ] 1. `strata-screen/README.md`:
+- [x] 1. `strata-screen/README.md`:
   ````markdown
   # strata-screen
 
@@ -5055,13 +5065,13 @@ Lifecycle владельца хоста (`strata-navigation`):
   На Android причина `AppForeground` считается по запущенным Activity: модуль регистрирует `Initializer`
   `androidx.startup` в своём манифесте.
   ````
-- [ ] 2. Коммит — README
+- [x] 2. Коммит — README
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: сценарий ViewModel без Compose — создание, видимость, состояние, события, навигация, убийство процесса
-- [ ] Крайние случаи обработаны: ViewModel создаётся после подмены `Main`; после `saveAndRecreate` состояние — новой ViewModel; scope ViewModel отменён после сценария
-- [ ] Документация: `strata-screen/README.md`
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: сценарий ViewModel без Compose — создание, видимость, состояние, события, навигация, убийство процесса
+- [x] Крайние случаи обработаны: ViewModel создаётся после подмены `Main`; после `saveAndRecreate` состояние — новой ViewModel; scope ViewModel отменён после сценария
+- [x] Документация: `strata-screen/README.md`
 
 ## PR 9: демо экрана Strata в sample-android
 **Объём:** `sample/app-android` — экран-счётчик; ≈ 18 файлов
