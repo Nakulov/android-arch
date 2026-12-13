@@ -228,8 +228,8 @@ Lifecycle владельца хоста (`strata-navigation`):
   - [x] Задача 17: README модуля
   - [x] Приёмка
 - PR 9: демо экрана Strata в sample-android
-  - [ ] Задача 18: экран-счётчик
-  - [ ] Приёмка
+  - [x] Задача 18: экран-счётчик
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - ручная проверка демо на устройстве Android (поворот, фон, Activity поверх, диалог, убийство процесса);
@@ -5085,14 +5085,14 @@ Lifecycle владельца хоста (`strata-navigation`):
 
 Тест: не применим — у `app-android` нет тестов, тестовой инфраструктуры и порога (`sample/app-android/build.gradle.kts`); логику демо (`CounterReducer`, `CounterSaver`, `CounterRouter.onResult`) проверяет ручной сценарий «После завершения» — решение при ревью плана (М2), согласовано пользователем 2026-12-13. Проверка — сборка и `check`.
 
-- [ ] 1. Сборка и маршрут. `build.gradle.kts` — в `dependencies` после `implementation(projects.strataNavigation)`: `implementation(projects.strataScreen)`. `DemoRoute.kt` — в `sealed interface`:
+- [x] 1. Сборка и маршрут. `build.gradle.kts` — в `dependencies` после `implementation(projects.strataNavigation)`: `implementation(projects.strataScreen)`. `DemoRoute.kt` — в `sealed interface`:
   ```kotlin
       @Serializable
       @SerialName("counter")
       data object Counter : DemoRoute
   ```
   `DemoResult.kt:11` — `private val id: Long` → `val id: Long` (Router экрана-счётчика читает выбранный id).
-- [ ] 2. Фича. `counter/CounterState.kt`:
+- [x] 2. Фича. `counter/CounterState.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.counter
 
@@ -5255,7 +5255,7 @@ Lifecycle владельца хоста (`strata-navigation`):
       saver = CounterSaver(),
   )
   ```
-- [ ] 3. Экран. `counter/CounterActions.kt`:
+- [x] 3. Экран. `counter/CounterActions.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.counter
 
@@ -5451,15 +5451,15 @@ Lifecycle владельца хоста (`strata-navigation`):
   }
   ```
   с импортами `androidx.compose.runtime.remember`, `androidx.compose.ui.platform.LocalContext` и `io.github.nakulov.strata.sample.app.android.counter.CounterScreen`.
-- [ ] 4. Запустить `./gradlew :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`; затем `./gradlew :sample:app-android:processDebugMainManifest` и `grep -r StartedActivitiesInitializer sample/app-android/build/intermediates/merged_manifest` — строка `meta-data` есть в манифесте приложения
-- [ ] 5. Запустить `./gradlew :sample:app-android:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — демо
+- [x] 4. Запустить `./gradlew :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`; затем `./gradlew :sample:app-android:processDebugMainManifest` и `grep -r StartedActivitiesInitializer sample/app-android/build/intermediates/merged_manifest` — строка `meta-data` есть в манифесте приложения
+- [x] 5. Запустить `./gradlew :sample:app-android:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — демо
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: приложение собирается, `Initializer` в объединённом манифесте
-- [ ] Крайние случаи обработаны: результат не `DemoResult` — `super.onResult` (предупреждение)
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам (ручная проверка — «После завершения»)
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: приложение собирается, `Initializer` в объединённом манифесте
+- [x] Крайние случаи обработаны: результат не `DemoResult` — `super.onResult` (предупреждение)
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам (ручная проверка — «После завершения»)
 
 ## Открыто
 - Сворачивание окна на десктопе → `onHidden(AppForeground)`: по исходникам закрыто частично — lifecycle окна CMP у свёрнутого и отсоединённого окна `CREATED` (`ComposeContainer.desktop.kt:577–585`), трекер (задача 14) при остановленном хосте берёт причину источника — `AppForeground`; на живом окне не проверено — проверка вручную на десктопном демо в задаче #11 (каталог примеров); не подтвердится — запасной из груминга: состояние окна в источнике видимости десктопа (`LocalAwtWindow`), отдельной задачей — пользователь — до #11

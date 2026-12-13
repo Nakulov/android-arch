@@ -21,4 +21,8 @@ sealed interface DemoRoute : Route {
     @Serializable
     @SerialName("picker")
     data object Picker : DemoRoute
+
+    @Serializable
+    @SerialName("counter")
+    data object Counter : DemoRoute
 }
