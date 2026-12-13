@@ -1,6 +1,6 @@
 plugins {
     alias(libs.plugins.strata.sample.android)
-    alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.strata.serialization)
 }
 
 dependencies {
