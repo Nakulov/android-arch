@@ -4,6 +4,52 @@ public abstract interface class io/github/nakulov/strata/navigation/NavigationRe
 public abstract interface class io/github/nakulov/strata/navigation/Route {
 }
 
+public final class io/github/nakulov/strata/navigation/screen/FullScreenPresentation : io/github/nakulov/strata/navigation/screen/Presentation {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/nakulov/strata/navigation/screen/FullScreenPresentation;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getMetadata ()Ljava/util/Map;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/nakulov/strata/navigation/screen/LambdaScreenFactory : io/github/nakulov/strata/navigation/screen/ScreenFactory {
+	public static final field $stable I
+	public fun <init> (Lkotlin/reflect/KClass;Lkotlinx/serialization/KSerializer;Lio/github/nakulov/strata/navigation/screen/Presentation;Lio/github/nakulov/strata/navigation/screen/ResultType;Lkotlin/jvm/functions/Function3;)V
+	public fun Content (Lio/github/nakulov/strata/navigation/Route;Landroidx/compose/runtime/Composer;I)V
+}
+
+public abstract interface class io/github/nakulov/strata/navigation/screen/Presentation {
+	public abstract fun getMetadata ()Ljava/util/Map;
+}
+
+public final class io/github/nakulov/strata/navigation/screen/ResultType {
+	public static final field $stable I
+	public static final field Companion Lio/github/nakulov/strata/navigation/screen/ResultType$Companion;
+	public fun <init> (Lkotlin/reflect/KClass;Lkotlinx/serialization/KSerializer;)V
+	public final fun getResultClass ()Lkotlin/reflect/KClass;
+	public final fun getSerializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/strata/navigation/screen/ResultType$Companion {
+}
+
+public abstract class io/github/nakulov/strata/navigation/screen/ScreenFactory {
+	public static final field $stable I
+	public fun <init> (Lkotlin/reflect/KClass;Lkotlinx/serialization/KSerializer;Lio/github/nakulov/strata/navigation/screen/Presentation;Lio/github/nakulov/strata/navigation/screen/ResultType;)V
+	public synthetic fun <init> (Lkotlin/reflect/KClass;Lkotlinx/serialization/KSerializer;Lio/github/nakulov/strata/navigation/screen/Presentation;Lio/github/nakulov/strata/navigation/screen/ResultType;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public abstract fun Content (Lio/github/nakulov/strata/navigation/Route;Landroidx/compose/runtime/Composer;I)V
+	public final fun getPresentation ()Lio/github/nakulov/strata/navigation/screen/Presentation;
+	public final fun getResultType ()Lio/github/nakulov/strata/navigation/screen/ResultType;
+	public final fun getRouteClass ()Lkotlin/reflect/KClass;
+	public final fun getRouteSerializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/strata/navigation/screen/Screens {
+	public static final field $stable I
+	public fun <init> (Ljava/util/Set;)V
+}
+
 public final class io/github/nakulov/strata/navigation/tree/EntryContainer {
 	public static final field $stable I
 	public static final field Companion Lio/github/nakulov/strata/navigation/tree/EntryContainer$Companion;
