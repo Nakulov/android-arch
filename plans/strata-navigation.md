@@ -255,8 +255,8 @@
   - [x] Приёмка
 - PR 11: общая сборка библиотек и sample в convention-плагинах
   - [x] Задача 22: плагины `strata.compose` и `strata.serialization`, общее — в `strata.library` и `strata.sample.desktop`
-  - [ ] Задача 23: модули и sample берут общее из плагинов
-  - [ ] Приёмка
+  - [x] Задача 23: модули и sample берут общее из плагинов
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - ручная проверка sample на Android-устройстве и десктопе — раздел «После завершения»;
@@ -5561,7 +5561,7 @@
 
 Тест: не применим — поведение сборки не меняется; проверка — `check` всех модулей и неизменные `.api`.
 
-- [ ] 1. `strata-core/build.gradle.kts` — целиком:
+- [x] 1. `strata-core/build.gradle.kts` — целиком:
   ```kotlin
   plugins {
       alias(libs.plugins.strata.library)
@@ -5584,7 +5584,7 @@
       coverageMinBound = 100
   }
   ```
-- [ ] 2. `strata-core-test/build.gradle.kts` — целиком:
+- [x] 2. `strata-core-test/build.gradle.kts` — целиком:
   ```kotlin
   plugins {
       alias(libs.plugins.strata.library)
@@ -5604,7 +5604,7 @@
       coverageMinBound = 100
   }
   ```
-- [ ] 3. `strata-navigation/build.gradle.kts` — `plugins` целиком, из `commonTest.dependencies` убрать `implementation(libs.mockk)`, блок `detekt { … }` с комментарием удалить; остальное — без изменений:
+- [x] 3. `strata-navigation/build.gradle.kts` — `plugins` целиком, из `commonTest.dependencies` убрать `implementation(libs.mockk)`, блок `detekt { … }` с комментарием удалить; остальное — без изменений:
   ```kotlin
   plugins {
       alias(libs.plugins.strata.library)
@@ -5618,7 +5618,7 @@
               implementation(libs.kotestkit.serialization)
           }
   ```
-- [ ] 4. `strata-navigation-test/build.gradle.kts` — целиком (порог — текущий в файле, не меняется):
+- [x] 4. `strata-navigation-test/build.gradle.kts` — целиком (порог — текущий в файле, не меняется):
   ```kotlin
   plugins {
       alias(libs.plugins.strata.library)
@@ -5641,7 +5641,7 @@
   }
   ```
   Плагин Compose Multiplatform в этом модуле раньше не применялся — теперь применяется вместе с компилятором: код и зависимости модуля не меняются; если `check` покажет разницу (предупреждение, лишняя задача) — ⚠️ в «Прогресс», вопрос пользователю: отдельный плагин только для компилятора.
-- [ ] 5. `sample/app-desktop/build.gradle.kts` — `plugins` и `dependencies` целиком, блок `tasks.withType<Test>` и `detekt { … }` с комментарием удалить; `compose.desktop`, `standards`, `kover` — без изменений:
+- [x] 5. `sample/app-desktop/build.gradle.kts` — `plugins` и `dependencies` целиком, блок `tasks.withType<Test>` и `detekt { … }` с комментарием удалить; `compose.desktop`, `standards`, `kover` — без изменений:
   ```kotlin
   plugins {
       alias(libs.plugins.strata.sample.desktop)
@@ -5658,21 +5658,21 @@
       testImplementation(libs.compose.ui.test)
   }
   ```
-- [ ] 6. `sample/app-android/build.gradle.kts` — `plugins`:
+- [x] 6. `sample/app-android/build.gradle.kts` — `plugins`:
   ```kotlin
   plugins {
       alias(libs.plugins.strata.sample.android)
       alias(libs.plugins.strata.serialization)
   }
   ```
-- [ ] 7. Запустить `./gradlew check` — `BUILD SUCCESSFUL`; пороги покрытия те же, `git status` — изменённых `.api` нет
-- [ ] 8. Коммит
+- [x] 7. Запустить `./gradlew check` — `BUILD SUCCESSFUL`; пороги покрытия те же, `git status` — изменённых `.api` нет
+- [x] 8. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — в `build.gradle.kts` модулей нет повторов: detekt-конфиг, `mockk`, плагины Compose и serialization, `useJUnitPlatform`, `kotestkit` подключают convention-плагины — проверено `grep` по `build.gradle.kts`: `detekt {`, `libs.mockk`, `libs.plugins.kotlin.compose`, `libs.plugins.kotlin.serialization`, `useJUnitPlatform` не встречаются
-- [ ] Крайние случаи обработаны: `strata-core` не получил Compose; пороги покрытия и `.api` не изменились
-- [ ] Критерии цели из «Обзора» — `./gradlew :strata-navigation:check :strata-navigation-test:check :sample:app-desktop:check` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — в `build.gradle.kts` модулей нет повторов: detekt-конфиг, `mockk`, плагины Compose и serialization, `useJUnitPlatform`, `kotestkit` подключают convention-плагины — проверено `grep` по `build.gradle.kts`: `detekt {`, `libs.mockk`, `libs.plugins.kotlin.compose`, `libs.plugins.kotlin.serialization`, `useJUnitPlatform` не встречаются
+- [x] Крайние случаи обработаны: `strata-core` не получил Compose; пороги покрытия и `.api` не изменились
+- [x] Критерии цели из «Обзора» — `./gradlew :strata-navigation:check :strata-navigation-test:check :sample:app-desktop:check` — `BUILD SUCCESSFUL`
 
 ## Открыто
 - Красная проверка прототипа с запасным путём (2, 3, 6, 7, 8, 10) — пользователь: принять запасной путь из «Обзора решения» — до продолжения блока; проверки 1, 5, 9 — возврат в груминг.

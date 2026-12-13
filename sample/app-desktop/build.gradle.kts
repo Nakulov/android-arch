@@ -1,6 +1,6 @@
 plugins {
     alias(libs.plugins.strata.sample.desktop)
-    alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.strata.serialization)
 }
 
 dependencies {
@@ -8,19 +8,9 @@ dependencies {
     implementation(projects.strataNavigation)
     implementation(compose.desktop.currentOs)
     implementation(libs.compose.foundation)
-    testImplementation(libs.kotestkit)
     testImplementation(libs.kotestkit.serialization)
     testImplementation(libs.kotlinx.serialization.json)
     testImplementation(libs.compose.ui.test)
-}
-
-tasks.withType<Test>().configureEach {
-    useJUnitPlatform()
-}
-
-// Исключение для имён @Composable (DemoScreen, DemoApp) — общее для проекта, задача 1.
-detekt {
-    config.from(rootProject.file("detekt-project.yml"))
 }
 
 compose.desktop {

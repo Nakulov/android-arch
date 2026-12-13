@@ -1,8 +1,7 @@
 plugins {
     alias(libs.plugins.strata.library)
-    alias(libs.plugins.kotlin.compose)
-    alias(libs.plugins.compose.multiplatform)
-    alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.strata.compose)
+    alias(libs.plugins.strata.serialization)
 }
 
 kotlin {
@@ -21,7 +20,6 @@ kotlin {
             implementation(libs.savedstate)
         }
         commonTest.dependencies {
-            implementation(libs.mockk)
             implementation(libs.kotestkit.serialization)
         }
         // UI-тесты Compose — только на десктопе: Android host-тестам нужен Robolectric.
@@ -31,11 +29,6 @@ kotlin {
             implementation(compose.desktop.currentOs)
         }
     }
-}
-
-// Тестовые source set'ы KMP (`commonTest`, `desktopTest`) не попадают под маску `**/test/**` стандарта.
-detekt {
-    config.from(rootProject.file("detekt-project.yml"))
 }
 
 // Порог — замер (KT-TEST-7): поднимается каждым блоком, не снижается; в блоке 1 кода модуля нет.
