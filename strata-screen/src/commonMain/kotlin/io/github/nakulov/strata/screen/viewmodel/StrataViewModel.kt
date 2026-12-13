@@ -11,10 +11,12 @@ import io.github.nakulov.strata.screen.news.ViewNews
 import io.github.nakulov.strata.screen.saving.FeatureStorage
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.stateIn
 import kotlin.reflect.KClass
 import kotlin.reflect.safeCast
 
@@ -25,6 +27,8 @@ import kotlin.reflect.safeCast
  * каждом показе и скрытии экрана. [eventClass] — тип событий View: `SearchEvent::class`, без событий —
  * `Nothing::class`. Методы жизненного цикла вызывает только хост экрана.
  */
+// Подавление согласовано в плане: у базы ViewModel одна ответственность, функции — её жизненный цикл и состояние.
+@Suppress("TooManyFunctions")
 @OptIn(StrataScreenHostApi::class)
 public abstract class StrataViewModel<STATE, EVENT : ViewNews, ROUTER : Router<*, *>>(
     private val features: List<Feature<*, *, *, *>>,
@@ -89,6 +93,16 @@ public abstract class StrataViewModel<STATE, EVENT : ViewNews, ROUTER : Router<*
         onHidden(reason)
     }
 
+    internal fun <VS> createViewState(source: StateSource<VS>): StateFlow<VS> {
+        requireFeatures(source.features)
+        return source.flow
+            .stateIn(
+                viewModelScope,
+                SharingStarted.Eagerly,
+                source.getValue(),
+            )
+    }
+
     /** Один раз за жизнь ViewModel, после запуска фич: одноразовая загрузка. */
     protected open fun onCreate() {
         // Экрану без одноразовой загрузки делать нечего.
@@ -133,5 +147,10 @@ public abstract class StrataViewModel<STATE, EVENT : ViewNews, ROUTER : Router<*
         return checkNotNull(eventClass.safeCast(news)) {
             "${this::class.simpleName}: событие $news не типа ${eventClass.simpleName}"
         }
+    }
+
+    private fun requireFeatures(used: List<Feature<*, *, *, *>>) {
+        val missing = used.filterNot { feature -> feature in features }
+        require(missing.isEmpty()) { "${this::class.simpleName}: фичи не в features — $missing" }
     }
 }
