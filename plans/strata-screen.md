@@ -226,7 +226,7 @@ Lifecycle владельца хоста (`strata-navigation`):
 - PR 8: ViewModel экрана тестируется без Compose
   - [x] Задача 16: `strata-screen-test`
   - [x] Задача 17: README модуля
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 9: демо экрана Strata в sample-android
   - [ ] Задача 18: экран-счётчик
   - [ ] Приёмка
@@ -5068,10 +5068,10 @@ Lifecycle владельца хоста (`strata-navigation`):
 - [x] 2. Коммит — README
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: сценарий ViewModel без Compose — создание, видимость, состояние, события, навигация, убийство процесса
-- [ ] Крайние случаи обработаны: ViewModel создаётся после подмены `Main`; после `saveAndRecreate` состояние — новой ViewModel; scope ViewModel отменён после сценария
-- [ ] Документация: `strata-screen/README.md`
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: сценарий ViewModel без Compose — создание, видимость, состояние, события, навигация, убийство процесса
+- [x] Крайние случаи обработаны: ViewModel создаётся после подмены `Main`; после `saveAndRecreate` состояние — новой ViewModel; scope ViewModel отменён после сценария
+- [x] Документация: `strata-screen/README.md`
 
 ## PR 9: демо экрана Strata в sample-android
 **Объём:** `sample/app-android` — экран-счётчик; ≈ 18 файлов
