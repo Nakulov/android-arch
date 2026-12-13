@@ -1,5 +1,8 @@
 package io.github.nakulov.strata.screen.test
 
+import io.github.nakulov.kotestkit.TestOptions
+import io.github.nakulov.kotestkit.shouldThrowTest
+import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
 import io.github.nakulov.strata.navigation.command.NavigationCommand
@@ -16,6 +19,8 @@ import io.kotest.core.spec.style.BehaviorSpec
 import io.kotest.matchers.shouldBe
 import io.mockk.mockk
 import io.mockk.verifySequence
+import kotlinx.coroutines.Dispatchers
+import kotlin.coroutines.EmptyCoroutineContext
 
 class ScreenTestSpec : BehaviorSpec({
     isolationMode = IsolationMode.InstancePerRoot
@@ -52,6 +57,60 @@ class ScreenTestSpec : BehaviorSpec({
                     sampleEvents.onHidden(VisibilityReason.AppForeground)
                 }
                 navigator.commands shouldBe listOf(NavigationCommand.Pop())
+            }
+        }
+    }
+    val viewModelSupplier = {
+        SampleViewModel(
+            SampleFeature(initialCount = SAMPLE_INITIAL_COUNT),
+            sampleEvents,
+        )
+    }
+
+    shouldThrowWithMessageTest<IllegalStateException>(
+        message = SAMPLE_SCENARIO_FAILED,
+        options = TestOptions(name = "сценарий упал: ошибка доходит до теста"),
+    ) {
+        runScreenTest(
+            router = router,
+            logger = logger,
+            viewModelSupplier = viewModelSupplier,
+        ) {
+            error(SAMPLE_SCENARIO_FAILED)
+        }
+    }
+    // Main без подмены бросает: после падения сценария подмена не должна утечь в соседние тесты.
+    shouldThrowTest<IllegalStateException>(options = TestOptions(name = "сценарий упал: Main сброшен")) {
+        runCatching {
+            runScreenTest(
+                router = router,
+                logger = logger,
+                viewModelSupplier = viewModelSupplier,
+            ) {
+                error(SAMPLE_SCENARIO_FAILED)
+            }
+        }
+        Dispatchers.Main.isDispatchNeeded(EmptyCoroutineContext)
+    }
+    given(name = "видимость после убийства процесса") {
+        `when` {
+            runScreenTest(
+                router = router,
+                logger = logger,
+                viewModelSupplier = viewModelSupplier,
+            ) {
+                create()
+                visible()
+                saveAndRecreate()
+                visible()
+            }
+            then {
+                verifySequence {
+                    sampleEvents.onCreate(count = SAMPLE_INITIAL_COUNT)
+                    sampleEvents.onVisible(VisibilityReason.Navigation)
+                    sampleEvents.onCreate(count = SAMPLE_INITIAL_COUNT)
+                    sampleEvents.onVisible(VisibilityReason.Navigation)
+                }
             }
         }
     }

@@ -1,8 +1,9 @@
 package io.github.nakulov.strata.screen.saving
 
 import androidx.lifecycle.SavedStateHandle
+import io.github.nakulov.kotestkit.TestOptions
 import io.github.nakulov.kotestkit.shouldReturnTest
-import io.github.nakulov.kotestkit.shouldThrowExactlyTest
+import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
 import io.github.nakulov.strata.screen.fixture.feature.ScreenTestFeature
@@ -64,7 +65,7 @@ class FeatureStorageSpec : BehaviorSpec({
                 ScreenTestFeature(initialCount = STORAGE_SECOND_COUNT, saver = ScreenTestSaver()),
             ),
         )
-        // qualifiedName без kotlin-reflect на JVM — проверка пункта 6/7 груминга.
+        // Ключ строится из qualifiedName класса: без kotlin-reflect на JVM он доступен, и ключи фич не сливаются.
         shouldReturnTest(expected = setOf(STORAGE_FEATURE_KEY, STORAGE_SECOND_FEATURE_KEY)) {
             SavedStateHandle.createHandle(
                 restoredState = handle.savedStateProvider()
@@ -74,7 +75,16 @@ class FeatureStorageSpec : BehaviorSpec({
                 .keys()
         }
     }
-    shouldThrowExactlyTest<IllegalStateException> {
+    shouldThrowWithMessageTest<IllegalStateException>(
+        message = STORAGE_ANONYMOUS_ERROR,
+        options = TestOptions(name = "register: фича без имени класса"),
+    ) {
         FeatureStorage(SavedStateHandle()).register(listOf(makeAnonymousFeature()))
+    }
+    shouldThrowWithMessageTest<IllegalStateException>(
+        message = STORAGE_ANONYMOUS_ERROR,
+        options = TestOptions(name = "restore: фича без имени класса"),
+    ) {
+        FeatureStorage(SavedStateHandle()).restore(listOf(makeAnonymousFeature()))
     }
 })

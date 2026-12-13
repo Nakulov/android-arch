@@ -155,10 +155,7 @@ public fun <S1, S2, S3, S4, S5, S6, S7, VS> StrataViewModel<*, *, *, *>.viewStat
             StateSource(feature5),
             StateSource(feature6),
         ) { value4, value5, value6 -> Triple(value4, value5, value6) }
-    val source = first.combineWith(
-        second,
-        StateSource(feature7),
-    ) { left, middle, value7 ->
+    val source = first.combineWith(second, StateSource(feature7)) { left, middle, value7 ->
         mapFunction(
             left.first,
             left.second,
@@ -198,10 +195,7 @@ public fun <S1, S2, S3, S4, S5, S6, S7, S8, VS> StrataViewModel<*, *, *, *>.view
         ) { value4, value5, value6 -> Triple(value4, value5, value6) }
     val third = StateSource(feature7)
         .combineWith(StateSource(feature8)) { value7, value8 -> Pair(value7, value8) }
-    val source = first.combineWith(
-        second,
-        third,
-    ) { left, middle, right ->
+    val source = first.combineWith(second, third) { left, middle, right ->
         mapFunction(
             left.first,
             left.second,
