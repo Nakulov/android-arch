@@ -1,0 +1,21 @@
+package io.github.nakulov.strata.screen.fixture.view
+
+import io.github.nakulov.strata.navigation.Route
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+// Без @Serializable: родитель не корень сериализации — Screens сохраняет маршруты полиморфно по классам экранов.
+sealed interface ScreenTestRoute : Route {
+
+    @Serializable
+    @SerialName("home")
+    data object Home : ScreenTestRoute
+
+    @Serializable
+    @SerialName("next")
+    data object Next : ScreenTestRoute
+
+    @Serializable
+    @SerialName("picker")
+    data object Picker : ScreenTestRoute
+}

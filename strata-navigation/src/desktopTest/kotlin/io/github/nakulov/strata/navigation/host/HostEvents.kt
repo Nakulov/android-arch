@@ -1,5 +1,6 @@
 package io.github.nakulov.strata.navigation.host
 
+import androidx.lifecycle.LifecycleOwner
 import io.github.nakulov.strata.navigation.NavigationResult
 import io.github.nakulov.strata.navigation.command.CommandResult
 
@@ -14,4 +15,6 @@ interface HostEvents {
     fun onShown(label: String, count: Int)
 
     fun onViewModelCleared(label: String)
+
+    fun onHostLifecycleOwner(owner: LifecycleOwner?)
 }

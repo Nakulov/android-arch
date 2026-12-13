@@ -4,6 +4,7 @@ import io.github.nakulov.strata.core.Feature
 import io.github.nakulov.strata.screen.fixture.feature.ScreenTestFeature
 import io.github.nakulov.strata.screen.fixture.feature.ScreenTestNews
 import io.github.nakulov.strata.screen.fixture.news.TestRouter
+import io.github.nakulov.strata.screen.fixture.viewmodel.ScreenTestActions
 import kotlinx.coroutines.flow.StateFlow
 
 // Все перегрузки viewStateOf; состояние View — строка из значений фич по порядку: проверяет и значения, и их места.
@@ -20,10 +21,15 @@ class ArityViewModel(
     feature6: ScreenTestFeature,
     feature7: ScreenTestFeature,
     feature8: ScreenTestFeature,
-) : StrataViewModel<String, ScreenTestNews.Shown, TestRouter>(
+) : StrataViewModel<String, ScreenTestNews.Shown, ScreenTestActions, TestRouter>(
     features = registered,
     eventClass = ScreenTestNews.Shown::class,
 ) {
+
+    // Действия не проверяются: тест — про состояние View.
+    override val actions: ScreenTestActions = object : ScreenTestActions {
+        override fun emit(news: ScreenTestNews) = Unit
+    }
 
     override val viewState: StateFlow<String> = viewStateOf(feature1) { value1 -> "$value1" }
     val two: StateFlow<String> = viewStateOf(feature1, feature2) { value1, value2 -> "$value1$value2" }

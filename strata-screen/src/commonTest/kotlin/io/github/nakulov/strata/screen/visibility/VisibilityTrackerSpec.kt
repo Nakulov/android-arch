@@ -18,10 +18,12 @@ class VisibilityTrackerSpec : BehaviorSpec({
         every { getStopReason() } returns VisibilityReason.AppForeground
         every { getLeaveReason() } returns VisibilityReason.Navigation
     }
+    val hostLifecycle = mockk<Lifecycle>()
     val visibleAction = mockk<() -> Unit>(relaxed = true)
     val hiddenConsumer = mockk<(VisibilityReason) -> Unit>(relaxed = true)
     val tracker = VisibilityTracker(
         reasonSource = reasonSource,
+        hostLifecycle = hostLifecycle,
         visibleAction = visibleAction,
         hiddenConsumer = hiddenConsumer,
     )
@@ -34,7 +36,8 @@ class VisibilityTrackerSpec : BehaviorSpec({
             }
         }
     }
-    given(name = "в композиции, lifecycle запущен и остановлен") {
+    given(name = "lifecycle экрана остановлен вместе с хостом") {
+        every { hostLifecycle.currentState } returns Lifecycle.State.CREATED
         `when` {
             tracker.enterComposition()
             tracker.onLifecycleEvent(Lifecycle.Event.ON_START)
@@ -44,6 +47,20 @@ class VisibilityTrackerSpec : BehaviorSpec({
                 verifySequence {
                     visibleAction()
                     hiddenConsumer(VisibilityReason.AppForeground)
+                }
+            }
+        }
+    }
+    given(name = "lifecycle экрана остановлен, хост работает") {
+        every { hostLifecycle.currentState } returns Lifecycle.State.RESUMED
+        `when` {
+            tracker.enterComposition()
+            tracker.onLifecycleEvent(Lifecycle.Event.ON_START)
+            tracker.onLifecycleEvent(Lifecycle.Event.ON_STOP)
+            then {
+                verifySequence {
+                    visibleAction()
+                    hiddenConsumer(VisibilityReason.Navigation)
                 }
             }
         }
@@ -62,6 +79,7 @@ class VisibilityTrackerSpec : BehaviorSpec({
         }
     }
     given(name = "уход из композиции после остановки lifecycle") {
+        every { hostLifecycle.currentState } returns Lifecycle.State.CREATED
         `when` {
             tracker.enterComposition()
             tracker.onLifecycleEvent(Lifecycle.Event.ON_START)

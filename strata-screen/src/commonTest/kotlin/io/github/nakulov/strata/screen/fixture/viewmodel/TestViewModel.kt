@@ -12,13 +12,17 @@ import kotlinx.coroutines.flow.StateFlow
 class TestViewModel(
     private val feature: ScreenTestFeature,
     private val screenEvents: ScreenTestEvents,
-) : StrataViewModel<Int, ScreenTestNews.Shown, TestRouter>(
+    private val newsOnHidden: ScreenTestNews? = null,
+) : StrataViewModel<Int, ScreenTestNews.Shown, ScreenTestActions, TestRouter>(
     features = listOf(feature),
     eventClass = ScreenTestNews.Shown::class,
 ),
     ScreenTestActions {
 
     override val viewState: StateFlow<Int> = feature.state
+
+    override val actions: ScreenTestActions
+        get() = this
 
     override fun emit(news: ScreenTestNews) {
         feature.accept(ScreenTestAction.Emit(news))
@@ -32,7 +36,9 @@ class TestViewModel(
         screenEvents.onVisible(reason)
     }
 
+    // newsOnHidden — News, которую фича выпускает, пока экран скрыт: событие View должно дождаться возврата.
     override fun onHidden(reason: VisibilityReason) {
         screenEvents.onHidden(reason)
+        newsOnHidden?.let { news -> emit(news) }
     }
 }
