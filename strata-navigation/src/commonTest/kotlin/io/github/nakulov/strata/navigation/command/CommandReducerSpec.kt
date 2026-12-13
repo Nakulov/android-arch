@@ -5,6 +5,8 @@ import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
 import io.github.nakulov.kotestkit.withGivens
+import io.github.nakulov.strata.navigation.HOME_ID
+import io.github.nakulov.strata.navigation.ITEM_ID
 import io.github.nakulov.strata.navigation.TestRoute
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
@@ -27,8 +29,8 @@ class CommandReducerSpec : BehaviorSpec({
 
     withGivens(
         nameFn = { case -> "источник: ${case.arg1}" },
-        case(arg1 = COMMAND_MISSING_ID, arg2 = makeSourceRejected(SOURCE_GONE_MESSAGE)),
-        case(arg1 = COMMAND_HOME_ID, arg2 = makeSourceRejected(SOURCE_NOT_ON_TOP_MESSAGE)),
+        case(arg1 = COMMAND_MISSING_ID, arg2 = makeRejected(SOURCE_GONE_MESSAGE)),
+        case(arg1 = HOME_ID, arg2 = makeRejected(SOURCE_NOT_ON_TOP_MESSAGE)),
     ) { entryId, expected ->
         shouldReturnTest(expected) {
             reducer.reduceFrom(
@@ -42,7 +44,7 @@ class CommandReducerSpec : BehaviorSpec({
         every { popReducer.pop(makeCommandFeedTarget(), result = null) } returns makeFirstApplied()
         reducer.reduceFrom(
             state,
-            COMMAND_ITEM_ID,
+            ITEM_ID,
             pop,
         )
     }
@@ -90,12 +92,20 @@ class CommandReducerSpec : BehaviorSpec({
     }
     withGivens(
         nameFn = { case -> "Sequence: отказ на шаге ${case.arg1}" },
-        case(arg1 = 1, arg2 = makeCommandRejected(), arg3 = makeSecondApplied()),
-        case(arg1 = 2, arg2 = makeFirstApplied(), arg3 = makeCommandRejected()),
+        case(
+            arg1 = 1,
+            arg2 = makeRejected(REJECTED_WARNING),
+            arg3 = makeSecondApplied(),
+        ),
+        case(
+            arg1 = 2,
+            arg2 = makeFirstApplied(),
+            arg3 = makeRejected(REJECTED_WARNING),
+        ),
     ) { _, first, second ->
         every { popReducer.pop(makeCommandRootTarget(), result = null) } returns first
         every { popReducer.pop(makeHomeOnlyRootTarget(), result = null) } returns second
-        shouldReturnTest(expected = makeCommandRejected()) {
+        shouldReturnTest(expected = makeRejected(REJECTED_WARNING)) {
             reducer.reduceAt(makeCommandRootTarget(), makeTwoPopsSequence())
         }
     }

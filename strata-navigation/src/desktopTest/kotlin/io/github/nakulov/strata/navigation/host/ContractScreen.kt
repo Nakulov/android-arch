@@ -28,8 +28,5 @@ fun ContractScreen(key: ContractKey, events: ContractEvents) {
         events.onEntered(key.name)
         onDispose { events.onExited(key.name) }
     }
-    BasicText(
-        text = "${key.name}:$counter",
-        modifier = Modifier.clickable { counter += 1 },
-    )
+    BasicText(text = "${key.name}:$counter", modifier = Modifier.clickable { counter += 1 })
 }

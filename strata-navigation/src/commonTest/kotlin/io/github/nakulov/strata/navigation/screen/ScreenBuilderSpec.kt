@@ -5,7 +5,6 @@ import io.github.nakulov.strata.navigation.TestResult
 import io.github.nakulov.strata.navigation.TestRoute
 import io.kotest.core.spec.style.BehaviorSpec
 
-// Данные — из ScreensSpecData: сборщик проверяется на тех же фабриках, что регистрирует реестр.
 class ScreenBuilderSpec : BehaviorSpec({
     val factory = makePickerScreen()
 

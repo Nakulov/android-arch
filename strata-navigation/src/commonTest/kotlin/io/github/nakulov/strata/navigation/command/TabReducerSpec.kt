@@ -21,7 +21,7 @@ class TabReducerSpec : BehaviorSpec({
         }
     }
     shouldThrowWithMessageTest<IllegalStateException>(message = NOT_CONTAINER_MESSAGE) {
-        reducer.selectTab(makeHomeOnlyTabTarget(), TestRoute.Feed)
+        reducer.selectTab(makeHomeOnlyRootTarget(), TestRoute.Feed)
     }
     shouldThrowExactlyTest<IllegalArgumentException> {
         reducer.selectTab(makeTabRootTarget(), TestRoute.Home)

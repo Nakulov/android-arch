@@ -1,11 +1,13 @@
 package io.github.nakulov.strata.navigation.command
 
+import io.github.nakulov.strata.navigation.TABS_ID
 import io.github.nakulov.strata.navigation.TestRoute
+import io.github.nakulov.strata.navigation.makeHomeOnlyState
+import io.github.nakulov.strata.navigation.makeTabState
 import io.github.nakulov.strata.navigation.tree.NavigationState
 import io.github.nakulov.strata.navigation.tree.StackAddress
 import io.github.nakulov.strata.navigation.tree.StackTarget
 
-const val BACK_TABS_ID = "tabs"
 const val BACK_AT_ROOT_MESSAGE = "«Назад» на корне: снимать нечего — решает платформа"
 
 fun makeBackDeepFeedState(): NavigationState {
@@ -20,14 +22,10 @@ fun makeBackFeedRootState(): NavigationState {
     return makeTabState(makeTabFeedRootEntries(), TestRoute.Feed)
 }
 
-fun makeBackHomeOnlyState(): NavigationState {
-    return NavigationState(root = listOf(makeTabHomeEntry()))
-}
-
 internal fun makeBackFeedTarget(): StackTarget {
     return StackTarget(
         state = makeBackDeepFeedState(),
-        address = StackAddress.Tab(containerId = BACK_TABS_ID, tab = TestRoute.Feed),
+        address = StackAddress.Tab(containerId = TABS_ID, tab = TestRoute.Feed),
     )
 }
 
@@ -36,13 +34,9 @@ internal fun makeBackRootTarget(): StackTarget {
 }
 
 internal fun makeBackPopped(): Reduction {
-    return Reduction.Applied(state = makeBackHomeOnlyState())
+    return Reduction.Applied(state = makeHomeOnlyState())
 }
 
 internal fun makeBackStartTabApplied(): Reduction {
     return Reduction.Applied(state = makeBackFeedRootState())
-}
-
-internal fun makeBackAtRootRejected(): Reduction {
-    return Reduction.Rejected(warning = BACK_AT_ROOT_MESSAGE)
 }

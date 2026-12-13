@@ -1,6 +1,12 @@
 package io.github.nakulov.strata.navigation.command
 
+import io.github.nakulov.strata.navigation.FEED_ID
+import io.github.nakulov.strata.navigation.HOME_ID
+import io.github.nakulov.strata.navigation.ITEM_ID
+import io.github.nakulov.strata.navigation.ITEM_KEY
+import io.github.nakulov.strata.navigation.TABS_ID
 import io.github.nakulov.strata.navigation.TestRoute
+import io.github.nakulov.strata.navigation.makeHomeOnlyState
 import io.github.nakulov.strata.navigation.tree.EntryContainer
 import io.github.nakulov.strata.navigation.tree.NavigationState
 import io.github.nakulov.strata.navigation.tree.StackAddress
@@ -8,11 +14,7 @@ import io.github.nakulov.strata.navigation.tree.StackEntry
 import io.github.nakulov.strata.navigation.tree.StackTarget
 import io.github.nakulov.strata.navigation.tree.TabStack
 
-const val COMMAND_HOME_ID = "home"
-const val COMMAND_TABS_ID = "tabs"
-const val COMMAND_ITEM_ID = "item"
 const val COMMAND_MISSING_ID = "missing"
-const val COMMAND_ITEM_KEY = 7L
 const val FIRST_WARNING = "первое"
 const val SECOND_WARNING = "второе"
 const val REJECTED_WARNING = "отказ"
@@ -24,22 +26,22 @@ const val ON_PARENT_AT_ROOT_MESSAGE = "OnParent в корневом стеке: 
 
 fun makeCommandTreeState(): NavigationState {
     val tabs = StackEntry(
-        id = COMMAND_TABS_ID,
+        id = TABS_ID,
         route = TestRoute.Tabs,
         container = EntryContainer(
             tabs = listOf(
                 TabStack(
                     tab = TestRoute.Feed,
                     entries = listOf(
-                        StackEntry(id = "feed", route = TestRoute.Feed),
-                        StackEntry(id = COMMAND_ITEM_ID, route = TestRoute.Item(id = COMMAND_ITEM_KEY)),
+                        StackEntry(id = FEED_ID, route = TestRoute.Feed),
+                        StackEntry(id = ITEM_ID, route = TestRoute.Item(id = ITEM_KEY)),
                     ),
                 ),
             ),
             activeTab = TestRoute.Feed,
         ),
     )
-    return NavigationState(root = listOf(StackEntry(id = COMMAND_HOME_ID, route = TestRoute.Home), tabs))
+    return NavigationState(root = listOf(StackEntry(id = HOME_ID, route = TestRoute.Home), tabs))
 }
 
 internal fun makeCommandRootTarget(): StackTarget {
@@ -49,16 +51,8 @@ internal fun makeCommandRootTarget(): StackTarget {
 internal fun makeCommandFeedTarget(): StackTarget {
     return StackTarget(
         state = makeCommandTreeState(),
-        address = StackAddress.Tab(containerId = COMMAND_TABS_ID, tab = TestRoute.Feed),
+        address = StackAddress.Tab(containerId = TABS_ID, tab = TestRoute.Feed),
     )
-}
-
-fun makeHomeOnlyCommandState(): NavigationState {
-    return NavigationState(root = listOf(StackEntry(id = COMMAND_HOME_ID, route = TestRoute.Home)))
-}
-
-internal fun makeHomeOnlyRootTarget(): StackTarget {
-    return StackTarget(state = makeHomeOnlyCommandState(), address = StackAddress.Root)
 }
 
 fun makePickerOnlyCommandState(): NavigationState {
@@ -66,7 +60,7 @@ fun makePickerOnlyCommandState(): NavigationState {
 }
 
 internal fun makeFirstApplied(): Reduction {
-    return Reduction.Applied(state = makeHomeOnlyCommandState(), warnings = listOf(FIRST_WARNING))
+    return Reduction.Applied(state = makeHomeOnlyState(), warnings = listOf(FIRST_WARNING))
 }
 
 internal fun makeSecondApplied(): Reduction {
@@ -75,14 +69,6 @@ internal fun makeSecondApplied(): Reduction {
 
 internal fun makeSequenceApplied(): Reduction {
     return Reduction.Applied(state = makePickerOnlyCommandState(), warnings = listOf(FIRST_WARNING, SECOND_WARNING))
-}
-
-internal fun makeCommandRejected(): Reduction {
-    return Reduction.Rejected(warning = REJECTED_WARNING)
-}
-
-internal fun makeSourceRejected(warning: String): Reduction {
-    return Reduction.Rejected(warning = warning)
 }
 
 fun makeTwoPopsSequence(): NavigationCommand {
