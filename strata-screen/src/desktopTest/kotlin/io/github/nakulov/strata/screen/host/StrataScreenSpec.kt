@@ -9,7 +9,6 @@ import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
 import io.github.nakulov.strata.navigation.StrataNavigationLogger
 import io.github.nakulov.strata.navigation.command.NavigationCommand
-import io.github.nakulov.strata.navigation.test.testNavigationHolder
 import io.github.nakulov.strata.screen.fixture.feature.ScreenTestNews
 import io.github.nakulov.strata.screen.fixture.news.ScreenTestResult
 import io.github.nakulov.strata.screen.fixture.view.SCREEN_OPEN_LABEL
@@ -48,20 +47,10 @@ class StrataScreenSpec : BehaviorSpec({
     val isShown = mutableStateOf(value = true)
 
     given(name = "экран открыт и снят") {
-        val holder = testNavigationHolder(
-            makeScreenTestScreens(makeTestScreen(events)),
-            ScreenTestRoute.Home,
-            navigationLogger,
-        )
+        val holder = makeTestHolder(makeTestScreen(events), navigationLogger)
         `when` {
             runComposeUiTest {
-                setContent {
-                    TestHost(
-                        holder = holder,
-                        logger = logger,
-                        isShown = isShown.value,
-                    )
-                }
+                setTestHost(holder, logger, isShown)
                 waitForIdle()
                 isShown.value = false
                 waitForIdle()
@@ -76,20 +65,10 @@ class StrataScreenSpec : BehaviorSpec({
         }
     }
     given(name = "News навигации открывает диалог, его результат получает Router") {
-        val holder = testNavigationHolder(
-            makeScreenTestScreens(makeTestScreen(events)),
-            ScreenTestRoute.Home,
-            navigationLogger,
-        )
+        val holder = makeTestHolder(makeTestScreen(events), navigationLogger)
         `when` {
             runComposeUiTest {
-                setContent {
-                    TestHost(
-                        holder = holder,
-                        logger = logger,
-                        isShown = isShown.value,
-                    )
-                }
+                setTestHost(holder, logger, isShown)
                 onNodeWithText(SCREEN_OPEN_LABEL).performClick()
                 waitForIdle()
                 holder.execute(NavigationCommand.Pop(result = ScreenTestResult(count = SCREEN_RESULT_COUNT)))
@@ -98,31 +77,23 @@ class StrataScreenSpec : BehaviorSpec({
                 waitForIdle()
             }
             then {
-                // Экран под диалогом виден: onHidden — только при снятии хоста.
+                // Экран под диалогом виден: onHidden — только при снятии хоста. Результат Router переводит в
+                // действие actions ViewModel экрана, а не в предупреждение по умолчанию.
                 verifySequence {
                     events.onCreate(count = SCREEN_INITIAL_COUNT)
                     events.onVisible(VisibilityReason.Navigation)
+                    events.onEvent(ScreenTestNews.Shown(count = SCREEN_RESULT_COUNT))
                     events.onHidden(VisibilityReason.Navigation)
                 }
-                verifySequence { logger.warn(SCREEN_UNHANDLED_RESULT) }
+                confirmVerified(logger)
             }
         }
     }
     given(name = "результат полноэкранного экрана при возврате") {
-        val holder = testNavigationHolder(
-            makeScreenTestScreens(makeTestScreen(events)),
-            ScreenTestRoute.Home,
-            navigationLogger,
-        )
+        val holder = makeTestHolder(makeTestScreen(events), navigationLogger)
         `when` {
             runComposeUiTest {
-                setContent {
-                    TestHost(
-                        holder = holder,
-                        logger = logger,
-                        isShown = isShown.value,
-                    )
-                }
+                setTestHost(holder, logger, isShown)
                 holder.execute(NavigationCommand.Push(route = ScreenTestRoute.Next))
                 waitForIdle()
                 holder.execute(NavigationCommand.Pop(result = ScreenTestResult(count = SCREEN_RESULT_COUNT)))
@@ -131,32 +102,24 @@ class StrataScreenSpec : BehaviorSpec({
                 waitForIdle()
             }
             then {
+                // Результат ждал, пока экран скрыт: действие — только после второго onVisible.
                 verifySequence {
                     events.onCreate(count = SCREEN_INITIAL_COUNT)
                     events.onVisible(VisibilityReason.Navigation)
                     events.onHidden(VisibilityReason.Navigation)
                     events.onVisible(VisibilityReason.Navigation)
+                    events.onEvent(ScreenTestNews.Shown(count = SCREEN_RESULT_COUNT))
                     events.onHidden(VisibilityReason.Navigation)
                 }
-                verifySequence { logger.warn(SCREEN_UNHANDLED_RESULT) }
+                confirmVerified(logger)
             }
         }
     }
     given(name = "переход на другой экран и возврат назад") {
-        val holder = testNavigationHolder(
-            makeScreenTestScreens(makeTestScreen(events)),
-            ScreenTestRoute.Home,
-            navigationLogger,
-        )
+        val holder = makeTestHolder(makeTestScreen(events), navigationLogger)
         `when` {
             runComposeUiTest {
-                setContent {
-                    TestHost(
-                        holder = holder,
-                        logger = logger,
-                        isShown = isShown.value,
-                    )
-                }
+                setTestHost(holder, logger, isShown)
                 holder.execute(NavigationCommand.Push(route = ScreenTestRoute.Next))
                 waitForIdle()
                 holder.back()
@@ -177,20 +140,10 @@ class StrataScreenSpec : BehaviorSpec({
         }
     }
     given(name = "событие View, пока экран виден") {
-        val holder = testNavigationHolder(
-            makeScreenTestScreens(makeTestScreen(events)),
-            ScreenTestRoute.Home,
-            navigationLogger,
-        )
+        val holder = makeTestHolder(makeTestScreen(events), navigationLogger)
         `when` {
             runComposeUiTest {
-                setContent {
-                    TestHost(
-                        holder = holder,
-                        logger = logger,
-                        isShown = isShown.value,
-                    )
-                }
+                setTestHost(holder, logger, isShown)
                 onNodeWithText(SCREEN_SHOW_LABEL).performClick()
                 waitForIdle()
                 isShown.value = false
@@ -207,20 +160,10 @@ class StrataScreenSpec : BehaviorSpec({
         }
     }
     given(name = "событие View, пришедшее при скрытом экране, показывается после возврата один раз") {
-        val holder = testNavigationHolder(
-            makeScreenTestScreens(makeHiddenNewsScreen(events)),
-            ScreenTestRoute.Home,
-            navigationLogger,
-        )
+        val holder = makeTestHolder(makeHiddenNewsScreen(events), navigationLogger)
         `when` {
             runComposeUiTest {
-                setContent {
-                    TestHost(
-                        holder = holder,
-                        logger = logger,
-                        isShown = isShown.value,
-                    )
-                }
+                setTestHost(holder, logger, isShown)
                 holder.execute(NavigationCommand.Push(route = ScreenTestRoute.Next))
                 waitForIdle()
                 holder.back()
@@ -238,6 +181,22 @@ class StrataScreenSpec : BehaviorSpec({
                     events.onEvent(ScreenTestNews.Shown(count = SCREEN_INITIAL_COUNT))
                     events.onHidden(VisibilityReason.Navigation)
                 }
+            }
+        }
+    }
+    given(name = "хранилище записи с фичами экрана") {
+        val keysConsumer = mockk<(Set<String>) -> Unit>(relaxed = true)
+        val holder = makeProbedTestHolder(makeTestScreen(events), keysConsumer, navigationLogger)
+        `when` {
+            runComposeUiTest {
+                setTestHost(holder, logger, isShown)
+                waitForIdle()
+                isShown.value = false
+                waitForIdle()
+            }
+            then {
+                // Фича зарегистрирована в SavedStateHandle той записи, из чьего хранилища проба его прочитала.
+                verifySequence { keysConsumer(setOf(SCREEN_FEATURE_KEY)) }
             }
         }
     }

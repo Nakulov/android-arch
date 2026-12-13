@@ -25,6 +25,11 @@ class ActivityHideReasonSourceSpec : BehaviorSpec({
             arg3 = VisibilityReason.ConfigurationChange,
         ),
         case(
+            arg1 = true,
+            arg2 = false,
+            arg3 = VisibilityReason.ConfigurationChange,
+        ),
+        case(
             arg1 = false,
             arg2 = true,
             arg3 = VisibilityReason.Navigation,

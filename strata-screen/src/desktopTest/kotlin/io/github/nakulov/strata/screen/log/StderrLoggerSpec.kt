@@ -18,13 +18,15 @@ class StderrLoggerSpec : BehaviorSpec({
         excludeRecords { this@mockk.flush() }
     }
 
+    // Восстановление в afterSpec: упавший warn не оставит подмену System.err другим спекам процесса.
+    val systemErr = System.err
+    afterSpec { System.setErr(systemErr) }
+
     given(name = "лог в System.err") {
-        val systemErr = System.err
         System.setErr(stream)
         `when` {
             StderrLogger()
                 .warn(STDERR_WARNING)
-            System.setErr(systemErr)
             then {
                 verifySequence { stream.println(STDERR_WARNING) }
             }

@@ -78,6 +78,54 @@ class VisibilityTrackerSpec : BehaviorSpec({
             }
         }
     }
+    given(name = "уход из композиции, пока lifecycle не запущен") {
+        `when` {
+            tracker.enterComposition()
+            tracker.leaveComposition()
+            then {
+                confirmVerified(visibleAction, hiddenConsumer)
+            }
+        }
+    }
+    given(name = "остановка lifecycle без предшествующего показа") {
+        `when` {
+            tracker.enterComposition()
+            tracker.onLifecycleEvent(Lifecycle.Event.ON_STOP)
+            then {
+                confirmVerified(visibleAction, hiddenConsumer)
+            }
+        }
+    }
+    given(name = "показ после скрытия") {
+        every { hostLifecycle.currentState } returns Lifecycle.State.RESUMED
+        `when` {
+            tracker.enterComposition()
+            tracker.onLifecycleEvent(Lifecycle.Event.ON_START)
+            tracker.onLifecycleEvent(Lifecycle.Event.ON_STOP)
+            tracker.onLifecycleEvent(Lifecycle.Event.ON_START)
+            then {
+                verifySequence {
+                    visibleAction()
+                    hiddenConsumer(VisibilityReason.Navigation)
+                    visibleAction()
+                }
+            }
+        }
+    }
+    given(name = "повторный ON_START при видимом экране") {
+        `when` {
+            tracker.enterComposition()
+            tracker.onLifecycleEvent(Lifecycle.Event.ON_START)
+            tracker.onLifecycleEvent(Lifecycle.Event.ON_START)
+            then {
+                // Трекер сообщает показ при каждом ON_START видимого экрана; повтор отсекает StrataViewModel.
+                verifySequence {
+                    visibleAction()
+                    visibleAction()
+                }
+            }
+        }
+    }
     given(name = "уход из композиции после остановки lifecycle") {
         every { hostLifecycle.currentState } returns Lifecycle.State.CREATED
         `when` {

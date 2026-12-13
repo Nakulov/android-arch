@@ -11,11 +11,20 @@ const val STORAGE_FEATURE_KEY = "strata.feature.io.github.nakulov.strata.screen.
 const val STORAGE_SECOND_FEATURE_KEY =
     "strata.feature.io.github.nakulov.strata.screen.fixture.feature.ScreenTestFeature#1"
 
+const val STORAGE_ANONYMOUS_FEATURE = "anonymous"
+const val STORAGE_ANONYMOUS_ERROR = "Фича без имени класса не сохраняется: anonymous"
+
 // Анонимная фича — без имени класса: сохранить её нельзя. Тип News — Nothing, от изменений фикстуры не зависит.
+// toString задан: сообщение об ошибке содержит фичу, а хеш объекта в нём не сравнить.
 fun makeAnonymousFeature(): Feature<ScreenTestAction, Int, ScreenTestAction, Nothing> {
     return object : Feature<ScreenTestAction, Int, ScreenTestAction, Nothing>(
         initialState = STORAGE_INITIAL_COUNT,
         actor = ScreenTestActor(),
         reducer = { state, _ -> state },
-    ) {}
+    ) {
+
+        override fun toString(): String {
+            return STORAGE_ANONYMOUS_FEATURE
+        }
+    }
 }

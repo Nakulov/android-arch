@@ -28,7 +28,9 @@ class ArityViewModel(
 
     // Действия не проверяются: тест — про состояние View.
     override val actions: ScreenTestActions = object : ScreenTestActions {
-        override fun emit(news: ScreenTestNews) = Unit
+        override fun emit(news: ScreenTestNews) {
+            // Тест — про состояние View: News действие не выпускает.
+        }
     }
 
     override val viewState: StateFlow<String> = viewStateOf(feature1) { value1 -> "$value1" }
