@@ -1,0 +1,76 @@
+package io.github.nakulov.strata.navigation.command
+
+import io.github.nakulov.strata.navigation.FEED_ID
+import io.github.nakulov.strata.navigation.HOME_ID
+import io.github.nakulov.strata.navigation.ITEM_ID
+import io.github.nakulov.strata.navigation.ITEM_KEY
+import io.github.nakulov.strata.navigation.TABS_ID
+import io.github.nakulov.strata.navigation.TestRoute
+import io.github.nakulov.strata.navigation.makeHomeOnlyState
+import io.github.nakulov.strata.navigation.tree.EntryContainer
+import io.github.nakulov.strata.navigation.tree.NavigationState
+import io.github.nakulov.strata.navigation.tree.StackAddress
+import io.github.nakulov.strata.navigation.tree.StackEntry
+import io.github.nakulov.strata.navigation.tree.StackTarget
+import io.github.nakulov.strata.navigation.tree.TabStack
+
+const val COMMAND_MISSING_ID = "missing"
+const val FIRST_WARNING = "первое"
+const val SECOND_WARNING = "второе"
+const val REJECTED_WARNING = "отказ"
+const val SOURCE_GONE_MESSAGE =
+    "Команда от записи, которой нет в дереве: экран ушёл из стека (двойной тап, запоздалая загрузка)"
+const val SOURCE_NOT_ON_TOP_MESSAGE =
+    "Команда от записи не на вершине своего стека: над экраном открыт другой (диалог, экран)"
+const val ON_PARENT_AT_ROOT_MESSAGE = "OnParent в корневом стеке: у корня нет уровня выше"
+
+fun makeCommandTreeState(): NavigationState {
+    val tabs = StackEntry(
+        id = TABS_ID,
+        route = TestRoute.Tabs,
+        container = EntryContainer(
+            tabs = listOf(
+                TabStack(
+                    tab = TestRoute.Feed,
+                    entries = listOf(
+                        StackEntry(id = FEED_ID, route = TestRoute.Feed),
+                        StackEntry(id = ITEM_ID, route = TestRoute.Item(id = ITEM_KEY)),
+                    ),
+                ),
+            ),
+            activeTab = TestRoute.Feed,
+        ),
+    )
+    return NavigationState(root = listOf(StackEntry(id = HOME_ID, route = TestRoute.Home), tabs))
+}
+
+internal fun makeCommandRootTarget(): StackTarget {
+    return StackTarget(state = makeCommandTreeState(), address = StackAddress.Root)
+}
+
+internal fun makeCommandFeedTarget(): StackTarget {
+    return StackTarget(
+        state = makeCommandTreeState(),
+        address = StackAddress.Tab(containerId = TABS_ID, tab = TestRoute.Feed),
+    )
+}
+
+fun makePickerOnlyCommandState(): NavigationState {
+    return NavigationState(root = listOf(StackEntry(id = "picker", route = TestRoute.Picker)))
+}
+
+internal fun makeFirstApplied(): Reduction {
+    return Reduction.Applied(state = makeHomeOnlyState(), warnings = listOf(FIRST_WARNING))
+}
+
+internal fun makeSecondApplied(): Reduction {
+    return Reduction.Applied(state = makePickerOnlyCommandState(), warnings = listOf(SECOND_WARNING))
+}
+
+internal fun makeSequenceApplied(): Reduction {
+    return Reduction.Applied(state = makePickerOnlyCommandState(), warnings = listOf(FIRST_WARNING, SECOND_WARNING))
+}
+
+fun makeTwoPopsSequence(): NavigationCommand {
+    return NavigationCommand.Sequence(commands = listOf(NavigationCommand.Pop(), NavigationCommand.Pop()))
+}

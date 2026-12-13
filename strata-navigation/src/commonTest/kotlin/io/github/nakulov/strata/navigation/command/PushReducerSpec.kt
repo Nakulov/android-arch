@@ -27,36 +27,36 @@ class PushReducerSpec : BehaviorSpec({
         nameFn = { case -> "${case.arg1}" },
         case(
             arg1 = NavigationCommand.Push(route = TestRoute.Picker),
-            arg2 = makeHomeItemStack(),
-            arg3 = makeHomeItemPickerStack(),
+            arg2 = makePushHomeItemStack(),
+            arg3 = makePushHomeItemPickerStack(),
         ),
         case(
             arg1 = NavigationCommand.Push(route = makePushItemRoute()),
-            arg2 = makeHomeItemStack(),
-            arg3 = makeHomeItemSecondItemStack(),
+            arg2 = makePushHomeItemStack(),
+            arg3 = makePushHomeItemSecondItemStack(),
         ),
         case(
             arg1 = NavigationCommand.Push(route = makePushItemRoute(), ifExists = IfExists.PopTo),
-            arg2 = makeHomeItemPickerStack(),
-            arg3 = makeHomeItemStack(),
+            arg2 = makePushHomeItemPickerStack(),
+            arg3 = makePushHomeItemStack(),
         ),
         case(
             arg1 = NavigationCommand.Push(route = makePushItemRoute(), ifExists = IfExists.MoveToTop),
-            arg2 = makeHomeItemPickerStack(),
-            arg3 = makeHomePickerItemStack(),
+            arg2 = makePushHomeItemPickerStack(),
+            arg3 = makePushHomePickerItemStack(),
         ),
     ) { command, entries, expected ->
-        shouldReturnTest(expected = makePushApplied(expected)) {
-            reducer.push(makePushTarget(entries), command)
+        shouldReturnTest(expected = makeApplied(expected)) {
+            reducer.push(makeRootTarget(entries), command)
         }
     }
-    shouldReturnTest(expected = makePushApplied(makeHomePickerStack())) {
-        reducer.replace(makePushTarget(makeHomeItemStack()), NavigationCommand.Replace(route = TestRoute.Picker))
+    shouldReturnTest(expected = makeApplied(makePushHomePickerStack())) {
+        reducer.replace(makeRootTarget(makePushHomeItemStack()), NavigationCommand.Replace(route = TestRoute.Picker))
     }
-    shouldReturnTest(expected = makePushApplied(makeHomePickerStack())) {
-        reducer.newStack(makePushTarget(makeHomeItemStack()), makeHomePickerNewStack())
+    shouldReturnTest(expected = makeApplied(makePushHomePickerStack())) {
+        reducer.newStack(makeRootTarget(makePushHomeItemStack()), makePushHomePickerNewStack())
     }
     shouldThrowWithMessageTest<IllegalArgumentException>(message = EMPTY_NEW_STACK_MESSAGE) {
-        reducer.newStack(makePushTarget(makeHomeItemStack()), makeEmptyNewStack())
+        reducer.newStack(makeRootTarget(makePushHomeItemStack()), makePushEmptyNewStack())
     }
 })

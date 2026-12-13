@@ -5,7 +5,18 @@ import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.shouldThrowExactlyTest
 import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
 import io.github.nakulov.kotestkit.withGivens
+import io.github.nakulov.strata.navigation.FEED_ID
+import io.github.nakulov.strata.navigation.HOME_ID
+import io.github.nakulov.strata.navigation.ITEM_ID
+import io.github.nakulov.strata.navigation.PROFILE_ID
+import io.github.nakulov.strata.navigation.TABS_ID
 import io.github.nakulov.strata.navigation.TestRoute
+import io.github.nakulov.strata.navigation.makeFeedEntry
+import io.github.nakulov.strata.navigation.makeHomeEntry
+import io.github.nakulov.strata.navigation.makeHomeOnlyState
+import io.github.nakulov.strata.navigation.makeItemEntry
+import io.github.nakulov.strata.navigation.makeProfileEntry
+import io.github.nakulov.strata.navigation.makeTreeState
 import io.kotest.core.spec.style.BehaviorSpec
 
 class NavigationStateSpec : BehaviorSpec({
@@ -45,11 +56,14 @@ class NavigationStateSpec : BehaviorSpec({
     shouldReturnTest(expected = listOf(makeProfileEntry())) {
         state.getStack(makeProfileAddress())
     }
-    shouldReturnTest(expected = makeFeedRootState()) {
-        state.withStack(makeFeedAddress(), listOf(makeFeedEntry()))
-    }
-    shouldReturnTest(expected = makeHomeOnlyState()) {
-        state.withStack(StackAddress.Root, listOf(makeHomeEntry()))
+    withGivens(
+        nameFn = { case -> "замена стека: ${case.arg1}" },
+        case(arg1 = makeFeedAddress(), arg2 = listOf(makeFeedEntry()), arg3 = makeFeedRootState()),
+        case(arg1 = StackAddress.Root, arg2 = listOf(makeHomeEntry()), arg3 = makeHomeOnlyState()),
+    ) { address, entries, expected ->
+        shouldReturnTest(expected) {
+            state.withStack(address, entries)
+        }
     }
     shouldReturnTest(expected = listOf(StackAddress.Root, makeFeedAddress())) {
         state.findActivePath()

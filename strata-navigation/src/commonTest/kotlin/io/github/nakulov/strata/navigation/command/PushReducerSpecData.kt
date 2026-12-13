@@ -1,20 +1,18 @@
 package io.github.nakulov.strata.navigation.command
 
+import io.github.nakulov.strata.navigation.HOME_ID
+import io.github.nakulov.strata.navigation.ITEM_KEY
 import io.github.nakulov.strata.navigation.TestRoute
-import io.github.nakulov.strata.navigation.tree.NavigationState
-import io.github.nakulov.strata.navigation.tree.StackAddress
 import io.github.nakulov.strata.navigation.tree.StackEntry
-import io.github.nakulov.strata.navigation.tree.StackTarget
 
-const val PUSH_ITEM_KEY = 7L
 const val EMPTY_NEW_STACK_MESSAGE = "NewStack без маршрутов: стек не бывает пустым"
 
 fun makePushItemRoute(): TestRoute {
-    return TestRoute.Item(id = PUSH_ITEM_KEY)
+    return TestRoute.Item(id = ITEM_KEY)
 }
 
 fun makePushHomeEntry(): StackEntry {
-    return StackEntry(id = "home", route = TestRoute.Home)
+    return StackEntry(id = HOME_ID, route = TestRoute.Home)
 }
 
 fun makePushItemEntry(): StackEntry {
@@ -29,15 +27,15 @@ fun makePushPickerEntry(): StackEntry {
     return StackEntry(id = "picker", route = TestRoute.Picker)
 }
 
-fun makeHomeItemStack(): List<StackEntry> {
+fun makePushHomeItemStack(): List<StackEntry> {
     return listOf(makePushHomeEntry(), makePushItemEntry())
 }
 
-fun makeHomePickerStack(): List<StackEntry> {
+fun makePushHomePickerStack(): List<StackEntry> {
     return listOf(makePushHomeEntry(), makePushPickerEntry())
 }
 
-fun makeHomeItemPickerStack(): List<StackEntry> {
+fun makePushHomeItemPickerStack(): List<StackEntry> {
     return listOf(
         makePushHomeEntry(),
         makePushItemEntry(),
@@ -45,7 +43,7 @@ fun makeHomeItemPickerStack(): List<StackEntry> {
     )
 }
 
-fun makeHomeItemSecondItemStack(): List<StackEntry> {
+fun makePushHomeItemSecondItemStack(): List<StackEntry> {
     return listOf(
         makePushHomeEntry(),
         makePushItemEntry(),
@@ -53,7 +51,7 @@ fun makeHomeItemSecondItemStack(): List<StackEntry> {
     )
 }
 
-fun makeHomePickerItemStack(): List<StackEntry> {
+fun makePushHomePickerItemStack(): List<StackEntry> {
     return listOf(
         makePushHomeEntry(),
         makePushPickerEntry(),
@@ -61,18 +59,10 @@ fun makeHomePickerItemStack(): List<StackEntry> {
     )
 }
 
-internal fun makePushTarget(entries: List<StackEntry>): StackTarget {
-    return StackTarget(state = NavigationState(root = entries), address = StackAddress.Root)
-}
-
-internal fun makePushApplied(entries: List<StackEntry>): Reduction {
-    return Reduction.Applied(state = NavigationState(root = entries))
-}
-
-fun makeHomePickerNewStack(): NavigationCommand.NewStack {
+fun makePushHomePickerNewStack(): NavigationCommand.NewStack {
     return NavigationCommand.NewStack(routes = listOf(TestRoute.Home, TestRoute.Picker))
 }
 
-fun makeEmptyNewStack(): NavigationCommand.NewStack {
+fun makePushEmptyNewStack(): NavigationCommand.NewStack {
     return NavigationCommand.NewStack(routes = emptyList())
 }

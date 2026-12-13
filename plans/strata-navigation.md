@@ -217,11 +217,11 @@
   - [x] Задача 7: `Pop`, `PopTo` и результат
   - [x] Приёмка
 - PR 5: команды по дереву и «назад»
-  - [ ] Задача 8: `SelectTab`
-  - [ ] Задача 9: источник, адресация и `Sequence`
-  - [ ] Задача 10: «назад» по активному пути
-  - [ ] Задача 11: сериализация дерева
-  - [ ] Приёмка
+  - [x] Задача 8: `SelectTab`
+  - [x] Задача 9: источник, адресация и `Sequence`
+  - [x] Задача 10: «назад» по активному пути
+  - [x] Задача 11: сериализация дерева
+  - [x] Приёмка
 - PR 6: держатель дерева
   - [ ] Задача 12: лог модуля
   - [ ] Задача 13: `NavigationHolder`, `Navigator`, приём результата
@@ -2360,7 +2360,7 @@
 - Создать: `M/command/TabReducer.kt`
 - Создать: `T/command/TabReducerSpec.kt`, `TabReducerSpecData.kt`
 
-- [ ] 1. Тест: `T/command/TabReducerSpecData.kt`
+- [x] 1. Тест: `T/command/TabReducerSpecData.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation.command
 
@@ -2400,7 +2400,10 @@
           container = EntryContainer(
               tabs = listOf(
                   TabStack(tab = TestRoute.Feed, entries = feedEntries),
-                  TabStack(tab = TestRoute.Profile, entries = listOf(StackEntry(id = "profile", route = TestRoute.Profile))),
+                  TabStack(
+                      tab = TestRoute.Profile,
+                      entries = listOf(StackEntry(id = "profile", route = TestRoute.Profile)),
+                  ),
               ),
               activeTab = activeTab,
           ),
@@ -2452,7 +2455,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код: `M/command/TabReducer.kt`
+- [x] 2. Минимальный код: `M/command/TabReducer.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation.command
 
@@ -2481,15 +2484,15 @@
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*TabReducerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*TabReducerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 9: источник, адресация и `Sequence`
 - Создать: `M/command/CommandReducer.kt`
 - Создать: `T/command/CommandReducerSpec.kt`, `CommandReducerSpecData.kt`
 
-- [ ] 1. Тест: `T/command/CommandReducerSpecData.kt`
+- [x] 1. Тест: `T/command/CommandReducerSpecData.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation.command
 
@@ -2687,7 +2690,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код: `M/command/CommandReducer.kt`
+- [x] 2. Минимальный код: `M/command/CommandReducer.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation.command
 
@@ -2753,15 +2756,15 @@
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*CommandReducerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*CommandReducerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 10: «назад» по активному пути
 - Создать: `M/command/BackReducer.kt`
 - Создать: `T/command/BackReducerSpec.kt`, `BackReducerSpecData.kt`
 
-- [ ] 1. Тест: `T/command/BackReducerSpecData.kt`
+- [x] 1. Тест: `T/command/BackReducerSpecData.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation.command
 
@@ -2800,7 +2803,10 @@
           container = EntryContainer(
               tabs = listOf(
                   TabStack(tab = TestRoute.Feed, entries = feedEntries),
-                  TabStack(tab = TestRoute.Profile, entries = listOf(StackEntry(id = "profile", route = TestRoute.Profile))),
+                  TabStack(
+                      tab = TestRoute.Profile,
+                      entries = listOf(StackEntry(id = "profile", route = TestRoute.Profile)),
+                  ),
               ),
               activeTab = activeTab,
           ),
@@ -2864,14 +2870,23 @@
       val popReducer = mockk<PopReducer>()
       val reducer = BackReducer(popReducer)
 
-      shouldReturnTest(expected = makeBackPopped(), options = TestOptions(name = "глубокий стек вкладки — Pop в нём")) {
+      shouldReturnTest(
+          expected = makeBackPopped(),
+          options = TestOptions(name = "глубокий стек вкладки — Pop в нём"),
+      ) {
           every { popReducer.pop(makeBackFeedTarget(), result = null) } returns makeBackPopped()
           reducer.back(makeBackDeepFeedState())
       }
-      shouldReturnTest(expected = makeBackStartTabApplied(), options = TestOptions(name = "корень нестартовой вкладки")) {
+      shouldReturnTest(
+          expected = makeBackStartTabApplied(),
+          options = TestOptions(name = "корень нестартовой вкладки"),
+      ) {
           reducer.back(makeBackProfileState())
       }
-      shouldReturnTest(expected = makeBackPopped(), options = TestOptions(name = "корень стартовой вкладки — уровень выше")) {
+      shouldReturnTest(
+          expected = makeBackPopped(),
+          options = TestOptions(name = "корень стартовой вкладки — уровень выше"),
+      ) {
           every { popReducer.pop(makeBackRootTarget(), result = null) } returns makeBackPopped()
           reducer.back(makeBackFeedRootState())
       }
@@ -2880,7 +2895,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код: `M/command/BackReducer.kt`
+- [x] 2. Минимальный код: `M/command/BackReducer.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation.command
 
@@ -2926,15 +2941,15 @@
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*BackReducerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*BackReducerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 11: сериализация дерева
 - Создать: `M/tree/NavigationStateCodec.kt`
 - Создать: `T/tree/NavigationStateCodecSpec.kt`, `NavigationStateCodecSpecData.kt`
 
-- [ ] 1. Тест: `T/tree/NavigationStateCodecSpecData.kt`
+- [x] 1. Тест: `T/tree/NavigationStateCodecSpecData.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation.tree
 
@@ -2989,7 +3004,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код: `M/tree/NavigationStateCodec.kt`
+- [x] 2. Минимальный код: `M/tree/NavigationStateCodec.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation.tree
 
@@ -3015,15 +3030,15 @@
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationStateCodecSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationStateCodecSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] Покрытие: порог `coverageMinBound` поднят до замера с округлением вниз
-- [ ] Что даёт этот PR — команда от записи проверяется и адресуется по дереву, `Sequence` атомарна, «назад» идёт по активному пути, дерево с результатом сериализуется — проверено
-- [ ] Крайние случаи обработаны: источник ушёл, источник под диалогом, `OnParent` в корне, отказ первого и второго шага `Sequence`, повтор активной вкладки, «назад» на корне
+- [x] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] Покрытие: порог `coverageMinBound` поднят до замера с округлением вниз
+- [x] Что даёт этот PR — команда от записи проверяется и адресуется по дереву, `Sequence` атомарна, «назад» идёт по активному пути, дерево с результатом сериализуется — проверено
+- [x] Крайние случаи обработаны: источник ушёл, источник под диалогом, `OnParent` в корне, отказ первого и второго шага `Sequence`, повтор активной вкладки, «назад» на корне
 
 ## PR 6: держатель дерева
 **Объём:** лог модуля (5), `M/command/CommandResult.kt`, `M/holder/` (3), тесты (4), `.api` (2); ≈ 15 файлов
@@ -3201,7 +3216,8 @@
   const val HOLDER_WARNING = "предупреждение"
   const val HOLDER_REJECTED = "отказ"
   const val HOLDER_ENCODED = "закодировано"
-  const val HOLDER_SAVED_JSON = """{"root":[{"id":"saved","route":{"type":"home"}}]}"""
+  const val HOLDER_SAVED_ID = "saved"
+  const val HOLDER_SAVED_JSON = """{"root":[{"id":"$HOLDER_SAVED_ID","route":{"type":"home"}}]}"""
 
   fun makeHolderStartState(): NavigationState {
       return NavigationState(
@@ -3265,7 +3281,7 @@
   }
 
   fun makeHolderSavedState(): NavigationState {
-      return NavigationState(root = listOf(StackEntry(id = "saved", route = TestRoute.Home)))
+      return NavigationState(root = listOf(StackEntry(id = HOLDER_SAVED_ID, route = TestRoute.Home)))
   }
   ```
   `T/holder/NavigationHolderSpec.kt`
@@ -3302,8 +3318,9 @@
       val codec = mockk<NavigationStateCodec> {
           every { encode(nextState) } returns HOLDER_ENCODED
       }
-      val idSupplier = mockk<() -> String>()
-      every { idSupplier() } returns HOLDER_CREATED_ID
+      val idSupplier = mockk<() -> String> {
+          every { this@mockk() } returns HOLDER_CREATED_ID
+      }
       val screens = mockk<Screens>()
       val holder = NavigationHolder(
           screens = screens,
@@ -3346,6 +3363,8 @@
               val result = holder.back()
               then {
                   result shouldBe CommandResult.Executed
+                  holder.state
+                      .value shouldBe makeHolderNextState()
                   confirmVerified(logger)
               }
           }
@@ -3363,6 +3382,8 @@
                   .execute(makeHolderCommand())
               then {
                   result shouldBe CommandResult.Executed
+                  holder.state
+                      .value shouldBe makeHolderNextState()
               }
           }
       }
@@ -3643,9 +3664,11 @@
   const val VIEW_MODEL_STATE_KEY = "io.github.nakulov.strata.navigation.state"
   const val VIEW_MODEL_ITEM_KEY = 7L
   const val VIEW_MODEL_HOME_ID = "home"
+  const val VIEW_MODEL_ITEM_ID = "item"
   const val VIEW_MODEL_TWO_ENTRIES =
-      """{"root":[{"id":"home","route":{"type":"home"}},{"id":"item","route":{"type":"item","id":7}}]}"""
-  const val VIEW_MODEL_ONE_ENTRY = """{"root":[{"id":"home","route":{"type":"home"}}]}"""
+      """{"root":[{"id":"$VIEW_MODEL_HOME_ID","route":{"type":"home"}},""" +
+          """{"id":"$VIEW_MODEL_ITEM_ID","route":{"type":"item","id":7}}]}"""
+  const val VIEW_MODEL_ONE_ENTRY = """{"root":[{"id":"$VIEW_MODEL_HOME_ID","route":{"type":"home"}}]}"""
 
   fun makeViewModelScreens(): Screens {
       return Screens(setOf(screen<TestRoute.Home> { _ -> }, screen<TestRoute.Item> { _ -> }))
@@ -3655,7 +3678,7 @@
       return NavigationState(
           root = listOf(
               StackEntry(id = VIEW_MODEL_HOME_ID, route = TestRoute.Home),
-              StackEntry(id = "item", route = TestRoute.Item(id = VIEW_MODEL_ITEM_KEY)),
+              StackEntry(id = VIEW_MODEL_ITEM_ID, route = TestRoute.Item(id = VIEW_MODEL_ITEM_KEY)),
           ),
       )
   }
@@ -3670,9 +3693,10 @@
   import io.github.nakulov.kotestkit.`when`
   import io.github.nakulov.strata.navigation.TestRoute
   import io.github.nakulov.strata.navigation.command.NavigationCommand
+  import io.kotest.assertions.json.shouldEqualJson
   import io.kotest.core.spec.IsolationMode
   import io.kotest.core.spec.style.BehaviorSpec
-  import io.kotest.matchers.shouldBe
+  import io.kotest.matchers.nulls.shouldNotBeNull
   import kotlinx.coroutines.Dispatchers
   import kotlinx.coroutines.test.UnconfinedTestDispatcher
   import kotlinx.coroutines.test.resetMain
@@ -3702,7 +3726,8 @@
               viewModel.holder
                   .execute(NavigationCommand.Pop())
               then {
-                  handle.get<String>(VIEW_MODEL_STATE_KEY) shouldBe VIEW_MODEL_ONE_ENTRY
+                  handle.get<String>(VIEW_MODEL_STATE_KEY)
+                      .shouldNotBeNull() shouldEqualJson VIEW_MODEL_ONE_ENTRY
               }
           }
       }
@@ -4087,8 +4112,10 @@
   import androidx.navigation3.scene.SceneStrategyScope
   import io.github.nakulov.strata.navigation.Route
 
-  // Исключение KT-TEST-6: своя стратегия показа запоминает, о скольких записях хост её спросил, и отдаёт решение
-  // следующей. Множество, а не счётчик вызовов: хост спрашивает стратегию при каждой перекомпозиции.
+  // Исключение KT-KIT-3, согласовано с пользователем 2026-12-13: ручной фейк вместо mockk — число вызовов стратегии
+  // зависит от перекомпозиций, поэтому mockk с verifySequence (KT-KIT-4) неприменим.
+  // Исключение KT-TEST-6: стратегия запоминает, о скольких записях хост её спросил, и отдаёт решение следующей.
+  // Множество, а не счётчик вызовов: хост спрашивает стратегию при каждой перекомпозиции.
   class PassSceneStrategy : SceneStrategy<Route> {
 
       val requestedSizes: Set<Int>

@@ -1,6 +1,8 @@
 package io.github.nakulov.strata.navigation.command
 
+import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
+import io.github.nakulov.kotestkit.withGivens
 import io.github.nakulov.strata.navigation.TestRoute
 import io.github.nakulov.strata.navigation.screen.Screens
 import io.kotest.core.spec.IsolationMode
@@ -19,14 +21,18 @@ class EntryFactorySpec : BehaviorSpec({
         every { findTabs(TestRoute.Profile) } returns null
         every { findTabs(TestRoute.Tabs) } returns tabs
     }
-    val idSupplier = mockk<() -> String>()
-    every { idSupplier() } returnsMany ids
+    val idSupplier = mockk<() -> String> {
+        every { this@mockk() } returnsMany ids
+    }
     val factory = EntryFactory(screens, idSupplier)
 
-    shouldReturnTest(expected = makeFactoryHomeEntry()) {
-        factory.createEntry(TestRoute.Home)
-    }
-    shouldReturnTest(expected = makeFactoryTabsEntry()) {
-        factory.createEntry(TestRoute.Tabs)
+    withGivens(
+        nameFn = { case -> "запись маршрута: ${case.arg1}" },
+        case(arg1 = TestRoute.Home, arg2 = makeFactoryHomeEntry()),
+        case(arg1 = TestRoute.Tabs, arg2 = makeFactoryTabsEntry()),
+    ) { route, expected ->
+        shouldReturnTest(expected) {
+            factory.createEntry(route)
+        }
     }
 })

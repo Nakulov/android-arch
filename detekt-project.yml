@@ -3,6 +3,14 @@ ktlint:
     forceMultilineWhenParameterCountGreaterOrEqualThan: '1'
     excludes: ['**/test/**', '**/*Test/**']
 
+standards:
+  BehaviorSpecOnly: # KT-KIT-1; тесты KMP лежат в commonTest, desktopTest
+    includes: ['**/test/**', '**/*Test/**']
+  SpecDataContent: # KT-TEST-2, KT-TEST-3, KT-TEST-5; тесты KMP лежат в commonTest, desktopTest
+    includes: ['**/test/**', '**/*Test/**']
+  StubsInMockBlock: # KT-KIT-13; тесты KMP лежат в commonTest, desktopTest
+    includes: ['**/test/**', '**/*Test/**']
+
 naming:
   FunctionNaming: # KT-NAME-1; функции @Composable — с заглавной по соглашению Compose (StrataNavHost, ContractScreen)
     ignoreAnnotated: ['Composable']

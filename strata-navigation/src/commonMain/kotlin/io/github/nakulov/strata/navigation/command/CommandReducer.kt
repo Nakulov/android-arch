@@ -1,0 +1,63 @@
+package io.github.nakulov.strata.navigation.command
+
+import io.github.nakulov.strata.navigation.tree.NavigationState
+import io.github.nakulov.strata.navigation.tree.StackAddress
+import io.github.nakulov.strata.navigation.tree.StackTarget
+
+private const val SOURCE_GONE =
+    "Команда от записи, которой нет в дереве: экран ушёл из стека (двойной тап, запоздалая загрузка)"
+private const val SOURCE_NOT_ON_TOP =
+    "Команда от записи не на вершине своего стека: над экраном открыт другой (диалог, экран)"
+private const val ON_PARENT_AT_ROOT = "OnParent в корневом стеке: у корня нет уровня выше"
+
+// Адрес определяется от источника один раз: шаги Sequence идут к нему, даже если PopTo снял сам источник.
+// Отказ шага — отказ всей Sequence, дерево не меняется.
+internal class CommandReducer(
+    private val pushReducer: PushReducer,
+    private val popReducer: PopReducer,
+    private val tabReducer: TabReducer,
+) {
+
+    fun reduceFrom(
+        state: NavigationState,
+        entryId: String,
+        command: NavigationCommand,
+    ): Reduction {
+        val location = state.findLocation(entryId)
+        return when {
+            location == null -> Reduction.Rejected(warning = SOURCE_GONE)
+            !location.isTopmost -> Reduction.Rejected(warning = SOURCE_NOT_ON_TOP)
+            else -> reduceAt(StackTarget(state = state, address = location.address), command)
+        }
+    }
+
+    fun reduceAt(target: StackTarget, command: NavigationCommand): Reduction {
+        return when (command) {
+            is NavigationCommand.Push -> pushReducer.push(target, command)
+            is NavigationCommand.Replace -> pushReducer.replace(target, command)
+            is NavigationCommand.NewStack -> pushReducer.newStack(target, command)
+            is NavigationCommand.Pop -> popReducer.pop(target, command.result)
+            is NavigationCommand.PopTo -> popReducer.popTo(target, command)
+            is NavigationCommand.SelectTab -> tabReducer.selectTab(target, command.tab)
+            is NavigationCommand.Sequence -> reduceSequence(target, command)
+            is NavigationCommand.OnParent -> reduceAt(findParent(target), command.command)
+            is NavigationCommand.OnRoot -> reduceAt(target.copy(address = StackAddress.Root), command.command)
+        }
+    }
+
+    private fun reduceSequence(target: StackTarget, sequence: NavigationCommand.Sequence): Reduction {
+        val initial: Reduction = Reduction.Applied(state = target.state)
+        return sequence.commands.fold(initial) { reduction, step ->
+            when (reduction) {
+                is Reduction.Applied -> reduction.then(reduceAt(target.copy(state = reduction.state), step))
+                is Reduction.Rejected -> reduction
+            }
+        }
+    }
+
+    private fun findParent(target: StackTarget): StackTarget {
+        val state = target.state
+        val parent = checkNotNull(state.findParentAddress(target.address)) { ON_PARENT_AT_ROOT }
+        return target.copy(address = parent)
+    }
+}

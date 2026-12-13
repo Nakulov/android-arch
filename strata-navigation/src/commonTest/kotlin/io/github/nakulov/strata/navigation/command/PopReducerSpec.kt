@@ -22,43 +22,54 @@ class PopReducerSpec : BehaviorSpec({
     }
     val reducer = PopReducer(screens)
 
-    shouldReturnTest(expected = makePopRejected(POP_WITHOUT_TARGET_MESSAGE)) {
-        reducer.pop(makePopTarget(makePopHomeStack()), result = null)
-    }
     withGivens(
-        nameFn = { case -> "Pop с результатом: ${case.arg1}" },
-        case(arg1 = null, arg2 = makePopApplied(makePopHomeStack())),
-        case(arg1 = makePopPickedResult(), arg2 = makePopApplied(makePopHomeWithResultStack())),
-    ) { result, expected ->
+        nameFn = { case -> "Pop: ${case.arg1}, результат: ${case.arg2}" },
+        case(
+            arg1 = makePopHomeStack(),
+            arg2 = null,
+            arg3 = makeRejected(POP_WITHOUT_TARGET_MESSAGE),
+        ),
+        case(
+            arg1 = makePopHomePickerStack(),
+            arg2 = null,
+            arg3 = makeApplied(makePopHomeStack()),
+        ),
+        case(
+            arg1 = makePopHomePickerStack(),
+            arg2 = makePopPickedResult(),
+            arg3 = makeApplied(makePopHomeWithResultStack()),
+        ),
+        case(
+            arg1 = makePopHomeWithResultPickerStack(),
+            arg2 = null,
+            arg3 = makeApplied(makePopHomeWithResultStack()),
+        ),
+        case(
+            arg1 = makePopHomeWithResultPickerStack(),
+            arg2 = makePopPickedResult(),
+            arg3 = makePopReplacedApplied(),
+        ),
+    ) { entries, result, expected ->
         shouldReturnTest(expected) {
-            reducer.pop(makePopTarget(makePopHomePickerStack()), result)
-        }
-    }
-    withGivens(
-        nameFn = { case -> "Pop над незабранным результатом: ${case.arg1}" },
-        case(arg1 = null, arg2 = makePopApplied(makePopHomeWithResultStack())),
-        case(arg1 = makePopPickedResult(), arg2 = makePopReplacedApplied()),
-    ) { result, expected ->
-        shouldReturnTest(expected) {
-            reducer.pop(makePopTarget(makePopHomeWithResultPickerStack()), result)
+            reducer.pop(makeRootTarget(entries), result)
         }
     }
     shouldThrowWithMessageTest<IllegalStateException>(message = POP_UNDECLARED_MESSAGE) {
-        reducer.pop(makePopTarget(makePopPickerHomeStack()), makePopPickedResult())
+        reducer.pop(makeRootTarget(makePopPickerHomeStack()), makePopPickedResult())
     }
     withGivens(
         nameFn = { case -> "${case.arg1}" },
         case(
             arg1 = NavigationCommand.PopTo(routeClass = TestRoute.Item::class),
-            arg2 = makePopApplied(makePopHomeItemStack()),
+            arg2 = makeApplied(makePopHomeItemStack()),
         ),
         case(
             arg1 = NavigationCommand.PopTo(routeClass = TestRoute.Item::class, isInclusive = true),
-            arg2 = makePopApplied(makePopHomeStack()),
+            arg2 = makeApplied(makePopHomeStack()),
         ),
         case(
             arg1 = NavigationCommand.PopTo(routeClass = TestRoute.Picker::class),
-            arg2 = makePopApplied(makePopHomeItemPickerStack()),
+            arg2 = makeApplied(makePopHomeItemPickerStack()),
         ),
         case(
             arg1 = makePopToPickerWithResult(),
@@ -66,15 +77,15 @@ class PopReducerSpec : BehaviorSpec({
         ),
         case(
             arg1 = NavigationCommand.PopTo(routeClass = TestRoute.Profile::class),
-            arg2 = makePopRejected(POP_TO_WITHOUT_TARGET_MESSAGE),
+            arg2 = makeRejected(POP_TO_WITHOUT_TARGET_MESSAGE),
         ),
         case(
             arg1 = NavigationCommand.PopTo(routeClass = TestRoute.Home::class, isInclusive = true),
-            arg2 = makePopRejected(POP_TO_EMPTY_STACK_MESSAGE),
+            arg2 = makeRejected(POP_TO_EMPTY_STACK_MESSAGE),
         ),
     ) { command, expected ->
         shouldReturnTest(expected) {
-            reducer.popTo(makePopTarget(makePopHomeItemPickerStack()), command)
+            reducer.popTo(makeRootTarget(makePopHomeItemPickerStack()), command)
         }
     }
 })
