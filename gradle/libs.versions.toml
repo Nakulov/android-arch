@@ -37,6 +37,7 @@ compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", v
 
 # Tests
 kotestkit = { module = "io.github.nakulov:kotestkit", version.ref = "kotestkit" }
+kotestkit-serialization = { module = "io.github.nakulov:kotestkit-serialization", version.ref = "kotestkit" }
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinx-coroutines" }
 mockk = { module = "io.mockk:mockk", version.ref = "mockk" }
 compose-ui-test = { module = "org.jetbrains.compose.ui:ui-test", version.ref = "compose-multiplatform" }

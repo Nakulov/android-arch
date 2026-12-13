@@ -1,0 +1,13 @@
+{
+  "root": [
+    {
+      "id": "home",
+      "route": {"type": "home"},
+      "result": {"type": "picked", "id": 7}
+    },
+    {
+      "id": "picker",
+      "route": {"type": "picker"}
+    }
+  ]
+}

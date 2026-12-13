@@ -7,9 +7,7 @@ import io.github.nakulov.strata.navigation.screen.Screens
 import io.github.nakulov.strata.navigation.screen.screen
 
 const val CODEC_ITEM_KEY = 7L
-const val CODEC_JSON =
-    """{"root":[{"id":"home","route":{"type":"home"},"result":{"type":"picked","id":7}},""" +
-        """{"id":"picker","route":{"type":"picker"}}]}"""
+const val CODEC_RESOURCE = "codec/state.json"
 
 fun makeCodecScreens(): Screens {
     return Screens(

@@ -22,6 +22,7 @@ kotlin {
         }
         commonTest.dependencies {
             implementation(libs.mockk)
+            implementation(libs.kotestkit.serialization)
         }
         // UI-тесты Compose — только на десктопе: Android host-тестам нужен Robolectric.
         getByName(/* name = */ "desktopTest").dependencies {
