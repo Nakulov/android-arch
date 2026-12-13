@@ -22,10 +22,3 @@ kotlin {
 standards {
     coverageMinBound = 93
 }
-
-// Временно, до первого спека commonTest (задача 4): у host-тестов Android есть фикстуры, но нет тестов.
-tasks.withType<Test>()
-    .matching { it.name == "testAndroidHostTest" }
-    .configureEach {
-        failOnNoDiscoveredTests = false
-    }

@@ -186,7 +186,7 @@
   - [x] Задача 3: `StrataViewModel` — подключение и видимость
   - [x] Приёмка
 - PR 3: News фич доходят до Router и View
-  - [ ] Задача 4: маркеры News, лог экрана и `Router`
+  - [x] Задача 4: маркеры News, лог экрана и `Router`
   - [ ] Задача 5: разводка News в `StrataViewModel`
   - [ ] Приёмка
 - PR 4: состояние View собирается из фич
@@ -895,7 +895,7 @@
 - Изменить: дамп API `strata-screen`
 - Изменить: `strata-screen/build.gradle.kts` — убрать временный блок `failOnNoDiscoveredTests` из задачи 2 (появился `RouterSpec` в `commonTest`)
 
-- [ ] 1. Тест. `strata-screen/build.gradle.kts` — убрать блок `tasks.withType<Test>()…failOnNoDiscoveredTests = false` с комментарием «Временно…». `fixture/feature/ScreenTestNavigation.kt`:
+- [x] 1. Тест. `strata-screen/build.gradle.kts` — убрать блок `tasks.withType<Test>()…failOnNoDiscoveredTests = false` с комментарием «Временно…». `fixture/feature/ScreenTestNavigation.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.fixture.feature
 
@@ -1053,7 +1053,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код. `news/NavigationNews.kt`:
+- [x] 2. Минимальный код. `news/NavigationNews.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.news
 
@@ -1124,9 +1124,9 @@
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*RouterSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-screen:updateLegacyAbi`, затем `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест, код и дамп вместе
+- [x] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*RouterSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-screen:updateLegacyAbi`, затем `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест, код и дамп вместе
 
 ### Задача 5: разводка News в `StrataViewModel`
 - Изменить: `strata-screen/src/commonMain/kotlin/io/github/nakulov/strata/screen/viewmodel/StrataViewModel.kt` — типы `EVENT`, `ROUTER`, `connect(handle, router, logger)`, `events`, `onNews`
