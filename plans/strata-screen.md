@@ -188,7 +188,7 @@
 - PR 3: News фич доходят до Router и View
   - [x] Задача 4: маркеры News, лог экрана и `Router`
   - [x] Задача 5: разводка News в `StrataViewModel`
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 4: состояние View собирается из фич
   - [ ] Задача 6: `viewStateOf`
   - [ ] Приёмка
@@ -1557,8 +1557,8 @@
 - [x] 6. Коммит — тест, код, дамп и порог вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `NavigationNews` → Router, `ViewNews` → `events`, прочее → `onNews`
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `NavigationNews` → Router, `ViewNews` → `events`, прочее → `onNews`
 - [ ] Крайние случаи обработаны: News навигации не типа Router и событие не типа View — исключение с понятным текстом; Router заменяется при повторном подключении; результат без обработки — предупреждение
 
 ## PR 4: состояние View собирается из фич
