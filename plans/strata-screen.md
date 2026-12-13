@@ -199,7 +199,7 @@
 - PR 6: платформа сообщает видимость экрана с причиной
   - [x] Задача 9: `VisibilityTracker`
   - [x] Задача 10: причина скрытия на Android
-  - [ ] Задача 11: причина скрытия на десктопе
+  - [x] Задача 11: причина скрытия на десктопе
   - [ ] Задача 12: `VisibilityEffect`
   - [ ] Приёмка
 - PR 7: экран на Compose собирает ViewModel, View и Router
@@ -2838,7 +2838,7 @@
 - Создать: `strata-screen/src/desktopMain/kotlin/io/github/nakulov/strata/screen/visibility/WindowHideReasonSource.kt`
 - Создать: `strata-screen/src/desktopTest/kotlin/io/github/nakulov/strata/screen/visibility/WindowHideReasonSourceSpec.kt`
 
-- [ ] 1. Тест. `WindowHideReasonSourceSpec.kt`:
+- [x] 1. Тест. `WindowHideReasonSourceSpec.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.visibility
 
@@ -2855,7 +2855,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код. `WindowHideReasonSource.kt`:
+- [x] 2. Минимальный код. `WindowHideReasonSource.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.visibility
 
@@ -2869,9 +2869,9 @@
       override fun getLeaveReason(): VisibilityReason = VisibilityReason.Navigation
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*WindowHideReasonSourceSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*WindowHideReasonSourceSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 12: `VisibilityEffect`
 - Изменить: `gradle/libs.versions.toml` — `lifecycle-runtime-compose`
