@@ -171,7 +171,7 @@
   - Android, stop: `isChangingConfigurations` → `ConfigurationChange`; другая Activity запущена → `Navigation`; иначе → `AppForeground`. Leave: `isChangingConfigurations` → `ConfigurationChange`, иначе → `Navigation`.
   - Десктоп: stop → `AppForeground` (окно свёрнуто), leave → `Navigation`.
 - Результат: пока экран виден, `ResultEffect` собирает `receiver.hasPendingResult`, на `true` — `takeResult()` → `router.onResult(result, viewModel)` на Main.
-- События View: `StrataView.Render` читает `events` в `repeatOnLifecycle(STARTED)` на `Dispatchers.Main.immediate`, `onEvent` — `suspend`, по одному.
+- События View: `StrataView.Render` читает `events` в `repeatOnLifecycle(STARTED)` на `Dispatchers.Main.immediate`, `onEvent` — `suspend`, по одному. На десктопе `Dispatchers.Main` нет (`kotlinx-coroutines-swing` не подключаем): спеки, которые рисуют `StrataView` (`StrataViewSpec`, `StrataScreenSpec`), подменяют Main в теле спеки — `Dispatchers.setMain(UnconfinedTestDispatcher())` и `afterSpec { Dispatchers.resetMain() }`, как `ViewStateOfSpec`.
 - Сценарий `runScreenTest`: внутри `runTest` — `Dispatchers.setMain(UnconfinedTestDispatcher(testScheduler))`, затем фабрика ViewModel, сценарий, снимок, отмена `viewModelScope`, `resetMain`; `runTest` на JVM (Android, десктоп) завершается до возврата — снимок готов.
 - Команды проверки (README кодстайла, «Проверка»; задачи KMP-модуля — по `./gradlew :strata-navigation:tasks`): одна спека — `./gradlew :<модуль>:desktopTest --tests '*<Имя>Spec*'` или `./gradlew :<модуль>:testAndroidHostTest --tests '*<Имя>Spec*'`; модуль — `./gradlew :<модуль>:check`; дамп API — `./gradlew :<модуль>:updateLegacyAbi`; замер покрытия — `./gradlew :<модуль>:koverLog`.
 - Шаг «Порог» (последний шаг блока, меняющего модуль): `./gradlew :<модуль>:koverLog` — строка покрытия; `coverageMinBound` в `<модуль>/build.gradle.kts` = замер с округлением вниз, не ниже прежнего; замер ниже прежнего — ⚠️ не хватает тестов, остановиться и сообщить; затем `./gradlew :<модуль>:check` — `BUILD SUCCESSFUL`.
@@ -203,7 +203,7 @@
   - [x] Задача 12: `VisibilityEffect`
   - [x] Приёмка
 - PR 7: экран на Compose собирает ViewModel, View и Router
-  - [ ] Задача 13: `StrataView`
+  - [x] Задача 13: `StrataView`
   - [ ] Задача 14: `StrataScreen`
   - [ ] Приёмка
 - PR 8: ViewModel экрана тестируется без Compose
@@ -3068,7 +3068,7 @@
 - Создать: `strata-screen/src/desktopTest/kotlin/io/github/nakulov/strata/screen/view/StrataViewSpec.kt`, `StrataViewSpecData.kt`
 - Изменить: дамп API `strata-screen`
 
-- [ ] 1. Тест. `build.gradle.kts` — в `commonTest.dependencies` после `implementation(libs.kotlinx.coroutines.test)`: `implementation(libs.compose.foundation)`; в `desktopTest` первой строкой: `implementation(projects.strataNavigationTest)`.
+- [x] 1. Тест. `build.gradle.kts` — в `commonTest.dependencies` после `implementation(libs.kotlinx.coroutines.test)`: `implementation(libs.compose.foundation)`; в `desktopTest` первой строкой: `implementation(projects.strataNavigationTest)`.
   `fixture/viewmodel/ScreenTestEvents.kt` — добавить импорт `io.github.nakulov.strata.screen.fixture.feature.ScreenTestNews` и метод:
   ```kotlin
       fun onEvent(event: ScreenTestNews.Shown)
@@ -3174,12 +3174,21 @@
   import io.kotest.core.spec.style.BehaviorSpec
   import io.mockk.mockk
   import io.mockk.verifySequence
+  import kotlinx.coroutines.Dispatchers
+  import kotlinx.coroutines.ExperimentalCoroutinesApi
   import kotlinx.coroutines.flow.MutableStateFlow
   import kotlinx.coroutines.flow.flowOf
+  import kotlinx.coroutines.test.UnconfinedTestDispatcher
+  import kotlinx.coroutines.test.resetMain
+  import kotlinx.coroutines.test.setMain
 
-  @OptIn(ExperimentalTestApi::class)
+  @OptIn(ExperimentalTestApi::class, ExperimentalCoroutinesApi::class)
   class StrataViewSpec : BehaviorSpec({
       isolationMode = IsolationMode.InstancePerRoot
+
+      // StrataView.collectEvents собирает на Dispatchers.Main.immediate: на десктопе Main нет, подмена — до теста.
+      Dispatchers.setMain(UnconfinedTestDispatcher())
+      afterSpec { Dispatchers.resetMain() }
 
       val events = mockk<ScreenTestEvents>(relaxUnitFun = true)
       val actions = mockk<ScreenTestActions>(relaxUnitFun = true)
@@ -3208,7 +3217,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код. `view/StrataView.kt`:
+- [x] 2. Минимальный код. `view/StrataView.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.view
 
@@ -3272,9 +3281,9 @@
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*StrataViewSpec*'` — `BUILD SUCCESSFUL`; событие не показано — ⚠️ `LocalLifecycleOwner` в `runComposeUiTest` не в STARTED: остановиться и сообщить (как в задаче 12)
-- [ ] 4. Запустить `./gradlew :strata-screen:updateLegacyAbi`, затем `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*StrataViewSpec*'` — `BUILD SUCCESSFUL`; `IllegalStateException` про `Dispatchers.Main` — ⚠️ подмена Main в спеке не сработала: остановиться и сообщить; событие не показано — ⚠️ `LocalLifecycleOwner` в `runComposeUiTest` не в STARTED: остановиться и сообщить (как в задаче 12)
+- [x] 4. Запустить `./gradlew :strata-screen:updateLegacyAbi`, затем `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 14: `StrataScreen`
 - Создать: `strata-screen/src/commonMain/kotlin/io/github/nakulov/strata/screen/host/StrataScreen.kt`, `SavedStateHolder.kt`, `ResultEffect.kt`
@@ -3435,11 +3444,20 @@
   import io.mockk.confirmVerified
   import io.mockk.mockk
   import io.mockk.verifySequence
+  import kotlinx.coroutines.Dispatchers
+  import kotlinx.coroutines.ExperimentalCoroutinesApi
+  import kotlinx.coroutines.test.UnconfinedTestDispatcher
+  import kotlinx.coroutines.test.resetMain
+  import kotlinx.coroutines.test.setMain
 
   // Каждый сценарий заканчивается снятием хоста (isShown = false): последнее onHidden(Navigation) — уход экрана.
-  @OptIn(ExperimentalTestApi::class)
+  @OptIn(ExperimentalTestApi::class, ExperimentalCoroutinesApi::class)
   class StrataScreenSpec : BehaviorSpec({
       isolationMode = IsolationMode.InstancePerRoot
+
+      // Main нужен StrataView (события на Dispatchers.Main.immediate) и viewModelScope; на десктопе его нет — подмена до теста.
+      Dispatchers.setMain(UnconfinedTestDispatcher())
+      afterSpec { Dispatchers.resetMain() }
 
       val events = mockk<ScreenTestEvents>(relaxUnitFun = true)
       val logger = mockk<StrataScreenLogger>(relaxUnitFun = true)
@@ -3792,7 +3810,7 @@
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*StrataScreenSpec*'` — `BUILD SUCCESSFUL`; случаи перехода не дают `onHidden` при `Push(Next)` — ⚠️ Nav3 держит запись в композиции дольше ожидаемого: остановиться, сообщить с выводом
+- [ ] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*StrataScreenSpec*'` — `BUILD SUCCESSFUL`; `IllegalStateException` про `Dispatchers.Main` — ⚠️ подмена Main в спеке не сработала: остановиться и сообщить; случаи перехода не дают `onHidden` при `Push(Next)` — ⚠️ Nav3 держит запись в композиции дольше ожидаемого: остановиться, сообщить с выводом
 - [ ] 4. Запустить `./gradlew :strata-screen:updateLegacyAbi`, затем `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
 - [ ] 5. Порог `strata-screen` — шаг «Порог» из «Технических деталей»
 - [ ] 6. Коммит — тест, код, дамп и порог вместе
