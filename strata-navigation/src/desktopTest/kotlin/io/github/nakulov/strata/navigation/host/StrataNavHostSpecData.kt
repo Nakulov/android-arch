@@ -50,10 +50,7 @@ fun makeHostScreens(events: HostEvents, homeCommand: NavigationCommand): Screens
                     events,
                 )
             },
-            screen<TestRoute.Picker>(
-                presentation = DialogPresentation(),
-                result = ResultType.of<TestResult>(),
-            ) { _ ->
+            screen<TestRoute.Picker>(presentation = DialogPresentation(), result = ResultType.of<TestResult>()) { _ ->
                 RouteTestScreen(
                     HOST_PICKER_LABEL,
                     NavigationCommand.Pop(result = makeHostPickedResult()),

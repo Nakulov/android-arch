@@ -23,10 +23,7 @@ internal class HostEntryFactory(
             contentKey = entry.id,
             metadata = presentation.metadata,
         ) { route ->
-            CompositionLocalProvider(
-                LocalNavigator provides navigator,
-                LocalResultReceiver provides receiver,
-            ) {
+            CompositionLocalProvider(LocalNavigator provides navigator, LocalResultReceiver provides receiver) {
                 factory.RouteContent(route)
             }
         }

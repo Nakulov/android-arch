@@ -96,6 +96,11 @@ class StrataNavHostSpec : BehaviorSpec({
         }
     }
     given(name = "диалог закрыт касанием вне него") {
+        excludeRecords {
+            events.equals(any())
+            events.onResult(any())
+            events.onExecuted(any())
+        }
         `when` {
             runComposeUiTest {
                 setContent { StrataNavHost(pickerHolder) }
@@ -105,13 +110,23 @@ class StrataNavHostSpec : BehaviorSpec({
                     .onFirst()
                     .performTouchInput { click(position = Offset.Zero) }
                 waitForIdle()
-                then {
-                    onNodeWithText(HOST_PICKER_LABEL).assertDoesNotExist()
+                onNodeWithText(HOST_PICKER_LABEL).assertDoesNotExist()
+            }
+            then {
+                verifySequence {
+                    events.onShown(label = HOST_HOME_LABEL, count = HOST_FIRST_SHOW)
+                    events.onShown(label = HOST_PICKER_LABEL, count = HOST_FIRST_SHOW)
+                    events.onViewModelCleared(HOST_PICKER_LABEL)
                 }
             }
         }
     }
     given(name = "диалог закрыт по Esc") {
+        excludeRecords {
+            events.equals(any())
+            events.onResult(any())
+            events.onExecuted(any())
+        }
         `when` {
             runComposeUiTest {
                 setContent {
@@ -122,8 +137,13 @@ class StrataNavHostSpec : BehaviorSpec({
                 waitForIdle()
                 backInput.back()
                 waitForIdle()
-                then {
-                    onNodeWithText(HOST_PICKER_LABEL).assertDoesNotExist()
+                onNodeWithText(HOST_PICKER_LABEL).assertDoesNotExist()
+            }
+            then {
+                verifySequence {
+                    events.onShown(label = HOST_HOME_LABEL, count = HOST_FIRST_SHOW)
+                    events.onShown(label = HOST_PICKER_LABEL, count = HOST_FIRST_SHOW)
+                    events.onViewModelCleared(HOST_PICKER_LABEL)
                 }
             }
         }
@@ -133,10 +153,7 @@ class StrataNavHostSpec : BehaviorSpec({
         `when` {
             runComposeUiTest {
                 setContent {
-                    StrataNavHost(
-                        holder = pickerHolder,
-                        sceneStrategies = listOf(strategy),
-                    )
+                    StrataNavHost(holder = pickerHolder, sceneStrategies = listOf(strategy))
                 }
                 waitForIdle()
             }
