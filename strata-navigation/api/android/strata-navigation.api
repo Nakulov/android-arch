@@ -8,6 +8,9 @@ public abstract interface class io/github/nakulov/strata/navigation/StrataNaviga
 	public abstract fun warn (Ljava/lang/String;)V
 }
 
+public abstract interface annotation class io/github/nakulov/strata/navigation/StrataNavigationTestApi : java/lang/annotation/Annotation {
+}
+
 public final class io/github/nakulov/strata/navigation/command/CommandResult : java/lang/Enum {
 	public static final field Executed Lio/github/nakulov/strata/navigation/command/CommandResult;
 	public static final field NotExecuted Lio/github/nakulov/strata/navigation/command/CommandResult;
@@ -146,11 +149,20 @@ public final class io/github/nakulov/strata/navigation/command/NavigationCommand
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class io/github/nakulov/strata/navigation/holder/DetachedNavigationHolderKt {
+	public static final fun createDetachedNavigationHolder (Lio/github/nakulov/strata/navigation/screen/Screens;Lio/github/nakulov/strata/navigation/Route;Lio/github/nakulov/strata/navigation/StrataNavigationLogger;)Lio/github/nakulov/strata/navigation/holder/NavigationHolder;
+}
+
 public final class io/github/nakulov/strata/navigation/holder/NavigationHolder {
 	public static final field $stable I
 	public final fun back ()Lio/github/nakulov/strata/navigation/command/CommandResult;
 	public final fun execute (Lio/github/nakulov/strata/navigation/command/NavigationCommand;)Lio/github/nakulov/strata/navigation/command/CommandResult;
 	public final fun getState ()Lkotlinx/coroutines/flow/StateFlow;
+}
+
+public final class io/github/nakulov/strata/navigation/holder/NavigationHolderProviderKt {
+	public static final fun navigationHolder (Landroidx/lifecycle/ViewModelStoreOwner;Lio/github/nakulov/strata/navigation/screen/Screens;Lio/github/nakulov/strata/navigation/Route;Lio/github/nakulov/strata/navigation/StrataNavigationLogger;)Lio/github/nakulov/strata/navigation/holder/NavigationHolder;
+	public static synthetic fun navigationHolder$default (Landroidx/lifecycle/ViewModelStoreOwner;Lio/github/nakulov/strata/navigation/screen/Screens;Lio/github/nakulov/strata/navigation/Route;Lio/github/nakulov/strata/navigation/StrataNavigationLogger;ILjava/lang/Object;)Lio/github/nakulov/strata/navigation/holder/NavigationHolder;
 }
 
 public abstract interface class io/github/nakulov/strata/navigation/holder/NavigationResultReceiver {
@@ -159,6 +171,10 @@ public abstract interface class io/github/nakulov/strata/navigation/holder/Navig
 
 public abstract interface class io/github/nakulov/strata/navigation/holder/Navigator {
 	public abstract fun execute (Lio/github/nakulov/strata/navigation/command/NavigationCommand;)Lio/github/nakulov/strata/navigation/command/CommandResult;
+}
+
+public final class io/github/nakulov/strata/navigation/host/RememberNavigationHolderKt {
+	public static final fun rememberNavigationHolder (Lio/github/nakulov/strata/navigation/screen/Screens;Lio/github/nakulov/strata/navigation/Route;Lio/github/nakulov/strata/navigation/StrataNavigationLogger;Landroidx/compose/runtime/Composer;II)Lio/github/nakulov/strata/navigation/holder/NavigationHolder;
 }
 
 public final class io/github/nakulov/strata/navigation/screen/FullScreenPresentation : io/github/nakulov/strata/navigation/screen/Presentation {
