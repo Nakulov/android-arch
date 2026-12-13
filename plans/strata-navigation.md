@@ -224,8 +224,8 @@
   - [x] Приёмка
 - PR 6: держатель дерева
   - [x] Задача 12: лог модуля
-  - [ ] Задача 13: `NavigationHolder`, `Navigator`, приём результата
-  - [ ] Приёмка
+  - [x] Задача 13: `NavigationHolder`, `Navigator`, приём результата
+  - [x] Приёмка
 - PR 7: держатель у владельца
   - [ ] Задача 14: служебная ViewModel
   - [ ] Задача 15: `navigationHolder`, `rememberNavigationHolder`, держатель для тестов
@@ -3194,7 +3194,7 @@
 - Создать: `M/command/CommandResult.kt`, `M/holder/Navigator.kt`, `M/holder/NavigationResultReceiver.kt`, `M/holder/NavigationHolder.kt`
 - Создать: `T/holder/NavigationHolderSpec.kt`, `NavigationHolderSpecData.kt`
 
-- [ ] 1. Тест: `T/holder/NavigationHolderSpecData.kt`
+- [x] 1. Тест: `T/holder/NavigationHolderSpecData.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation.holder
 
@@ -3431,7 +3431,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код: `M/command/CommandResult.kt`
+- [x] 2. Минимальный код: `M/command/CommandResult.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation.command
 
@@ -3499,10 +3499,10 @@
   import io.github.nakulov.strata.navigation.tree.NavigationStateCodec
   import io.github.nakulov.strata.navigation.tree.StackAddress
   import io.github.nakulov.strata.navigation.tree.StackTarget
-  import kotlin.uuid.Uuid
   import kotlinx.coroutines.flow.MutableStateFlow
   import kotlinx.coroutines.flow.StateFlow
   import kotlinx.coroutines.flow.asStateFlow
+  import kotlin.uuid.Uuid
 
   /**
    * Держатель дерева навигации Activity или окна: [state] — дерево только на чтение, [execute] — команда приложения
@@ -3626,6 +3626,7 @@
                   reduction.warnings.forEach { warning -> logger.warn(warning) }
                   CommandResult.Executed
               }
+
               is Reduction.Rejected -> {
                   logger.warn(reduction.warning)
                   CommandResult.NotExecuted
@@ -3634,15 +3635,15 @@
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationHolderSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:updateLegacyAbi`, затем `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationHolderSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:updateLegacyAbi`, затем `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] Покрытие: порог `coverageMinBound` поднят до замера с округлением вниз
-- [ ] Что даёт этот PR — держатель применяет команды приложения и записи, «назад», пишет предупреждения в лог модуля, отдаёт результат записи один раз, создаётся со стартом или из сохранённого дерева — проверено
-- [ ] Крайние случаи обработаны: отказ команды не меняет дерево, повторный `takeResult` — `null`
+- [x] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] Покрытие: порог `coverageMinBound` поднят до замера с округлением вниз (замер строк 94,2% — порог 94)
+- [x] Что даёт этот PR — держатель применяет команды приложения и записи, «назад», пишет предупреждения в лог модуля, отдаёт результат записи один раз, создаётся со стартом или из сохранённого дерева — проверено
+- [x] Крайние случаи обработаны: отказ команды не меняет дерево, повторный `takeResult` — `null`
 
 ## PR 7: держатель у владельца
 **Объём:** `M/holder/` (3), `M/StrataNavigationTestApi.kt`, `M/host/RememberNavigationHolder.kt`, тесты (6), `.api` (2); ≈ 13 файлов
