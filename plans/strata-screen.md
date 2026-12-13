@@ -193,9 +193,9 @@
   - [x] Задача 6: `viewStateOf`
   - [x] Приёмка
 - PR 5: лог экрана задаёт приложение
-  - [ ] Задача 7: лог платформы
-  - [ ] Задача 8: `LocalStrataScreenLogger`
-  - [ ] Приёмка
+  - [x] Задача 7: лог платформы
+  - [x] Задача 8: `LocalStrataScreenLogger`
+  - [x] Приёмка
 - PR 6: платформа сообщает видимость экрана с причиной
   - [ ] Задача 9: `VisibilityTracker`
   - [ ] Задача 10: причина скрытия на Android
@@ -2128,7 +2128,7 @@
 - Создать: `strata-screen/src/androidHostTest/kotlin/io/github/nakulov/strata/screen/log/AndroidLoggerSpec.kt`, `AndroidLoggerSpecData.kt`, `PlatformLoggerSpec.kt`
 - Создать: `strata-screen/src/desktopTest/kotlin/io/github/nakulov/strata/screen/log/StderrLoggerSpec.kt`, `StderrLoggerSpecData.kt`, `PlatformLoggerSpec.kt`
 
-- [ ] 1. Тест. `strata-screen/build.gradle.kts` — в `plugins` после `alias(libs.plugins.strata.library)`: `alias(libs.plugins.strata.compose)`; комментарий плагина сериализации — «Тесты сохраняют @Serializable-модель фичи и маршруты.»; в `sourceSets` после `commonTest.dependencies { … }`:
+- [x] 1. Тест. `strata-screen/build.gradle.kts` — в `plugins` после `alias(libs.plugins.strata.library)`: `alias(libs.plugins.strata.compose)`; комментарий плагина сериализации — «Тесты сохраняют @Serializable-модель фичи и маршруты.»; в `sourceSets` после `commonTest.dependencies { … }`:
   ```kotlin
           // UI-тесты Compose — только на десктопе: Android host-тестам нужен Robolectric.
           getByName(/* name = */ "desktopTest").dependencies {
@@ -2243,7 +2243,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код. `log/PlatformLogger.kt`:
+- [x] 2. Минимальный код. `log/PlatformLogger.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.log
 
@@ -2293,16 +2293,16 @@
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*LoggerSpec*'` и `./gradlew :strata-screen:testAndroidHostTest --tests '*LoggerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*LoggerSpec*'` и `./gradlew :strata-screen:testAndroidHostTest --tests '*LoggerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 8: `LocalStrataScreenLogger`
 - Создать: `strata-screen/src/commonMain/kotlin/io/github/nakulov/strata/screen/log/LocalStrataScreenLogger.kt`
 - Создать: `strata-screen/src/desktopTest/kotlin/io/github/nakulov/strata/screen/log/LoggerName.kt`, `LocalStrataScreenLoggerSpec.kt`, `LocalStrataScreenLoggerSpecData.kt`
 - Изменить: дамп API `strata-screen`
 
-- [ ] 1. Тест. `desktopTest/…/log/LoggerName.kt`:
+- [x] 1. Тест. `desktopTest/…/log/LoggerName.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.log
 
@@ -2328,7 +2328,6 @@
   package io.github.nakulov.strata.screen.log
 
   import androidx.compose.ui.test.ExperimentalTestApi
-  import androidx.compose.ui.test.assertExists
   import androidx.compose.ui.test.onNodeWithText
   import androidx.compose.ui.test.runComposeUiTest
   import io.github.nakulov.kotestkit.then
@@ -2349,7 +2348,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код. `log/LocalStrataScreenLogger.kt`:
+- [x] 2. Минимальный код. `log/LocalStrataScreenLogger.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.log
 
@@ -2365,15 +2364,15 @@
   public val LocalStrataScreenLogger: ProvidableCompositionLocal<StrataScreenLogger> =
       staticCompositionLocalOf { createPlatformLogger() }
   ```
-- [ ] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*LocalStrataScreenLoggerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-screen:updateLegacyAbi`, затем `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Порог `strata-screen` — шаг «Порог» из «Технических деталей»
-- [ ] 6. Коммит — тест, код, дамп и порог вместе
+- [x] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*LocalStrataScreenLoggerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-screen:updateLegacyAbi`, затем `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 5. Порог `strata-screen` — шаг «Порог» из «Технических деталей»
+- [x] 6. Коммит — тест, код, дамп и порог вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: лог по умолчанию — платформы; Android — `Log.w` с тегом `Strata`, десктоп — `System.err`
-- [ ] Крайние случаи обработаны: приложение не задало лог — действует лог платформы
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: лог по умолчанию — платформы; Android — `Log.w` с тегом `Strata`, десктоп — `System.err`
+- [x] Крайние случаи обработаны: приложение не задало лог — действует лог платформы
 
 ## PR 6: платформа сообщает видимость экрана с причиной
 **Объём:** `gradle/libs.versions.toml`, `strata-screen/build.gradle.kts`, `visibility` (common, Android, десктоп), манифест, спеки; ≈ 20 файлов
@@ -3137,7 +3136,6 @@
   package io.github.nakulov.strata.screen.view
 
   import androidx.compose.ui.test.ExperimentalTestApi
-  import androidx.compose.ui.test.assertExists
   import androidx.compose.ui.test.onNodeWithText
   import androidx.compose.ui.test.performClick
   import androidx.compose.ui.test.runComposeUiTest
