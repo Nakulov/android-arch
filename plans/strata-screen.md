@@ -190,8 +190,8 @@
   - [x] Задача 5: разводка News в `StrataViewModel`
   - [x] Приёмка
 - PR 4: состояние View собирается из фич
-  - [ ] Задача 6: `viewStateOf`
-  - [ ] Приёмка
+  - [x] Задача 6: `viewStateOf`
+  - [x] Приёмка
 - PR 5: лог экрана задаёт приложение
   - [ ] Задача 7: лог платформы
   - [ ] Задача 8: `LocalStrataScreenLogger`
@@ -1571,7 +1571,7 @@
 - Создать: `strata-screen/src/desktopTest/kotlin/io/github/nakulov/strata/screen/viewmodel/ArityViewModel.kt`, `ViewStateOfSpec.kt`, `ViewStateOfSpecData.kt`
 - Изменить: дамп API `strata-screen`
 
-- [ ] 1. Тест. `viewmodel/ViewStateOfSpecData.kt`:
+- [x] 1. Тест. `viewmodel/ViewStateOfSpecData.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.viewmodel
 
@@ -1606,6 +1606,8 @@
 
   // Все перегрузки viewStateOf; состояние View — строка из значений фич по порядку: проверяет и значения, и их места.
   // registered — фичи ViewModel, чтобы проверить фичу не из features.
+  // Подавление согласовано в плане: по параметру на каждую фичу и вызовы viewStateOf с их перечислением.
+  @Suppress("LongParameterList", "NamedArguments")
   class ArityViewModel(
       registered: List<Feature<*, *, *, *>>,
       feature1: ScreenTestFeature,
@@ -1791,7 +1793,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код. `viewmodel/StateSource.kt`:
+- [x] 2. Минимальный код. `viewmodel/StateSource.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.viewmodel
 
@@ -1873,6 +1875,11 @@
               )
       }
   ```
+  над объявлением класса, после KDoc:
+  ```kotlin
+  // Подавление согласовано в плане: у базы ViewModel одна ответственность, функции — её жизненный цикл и состояние.
+  @Suppress("TooManyFunctions")
+  ```
   и в конец приватных методов:
   ```kotlin
       private fun requireFeatures(used: List<Feature<*, *, *, *>>) {
@@ -1952,6 +1959,8 @@
   }
 
   /** Состояние View из состояний пяти фич; см. `viewStateOf` для одной. */
+  // Подавление согласовано в плане: параметров столько, сколько фич плюс функция сборки.
+  @Suppress("LongParameterList")
   public fun <S1, S2, S3, S4, S5, VS> StrataViewModel<*, *, *>.viewStateOf(
       feature1: Feature<*, S1, *, *>,
       feature2: Feature<*, S2, *, *>,
@@ -1980,6 +1989,8 @@
   }
 
   /** Состояние View из состояний шести фич; см. `viewStateOf` для одной. */
+  // Подавление согласовано в плане: параметров столько, сколько фич плюс функция сборки.
+  @Suppress("LongParameterList")
   public fun <S1, S2, S3, S4, S5, S6, VS> StrataViewModel<*, *, *>.viewStateOf(
       feature1: Feature<*, S1, *, *>,
       feature2: Feature<*, S2, *, *>,
@@ -2013,6 +2024,8 @@
   }
 
   /** Состояние View из состояний семи фич; см. `viewStateOf` для одной. */
+  // Подавление согласовано в плане: параметров столько, сколько фич плюс функция сборки.
+  @Suppress("LongParameterList")
   public fun <S1, S2, S3, S4, S5, S6, S7, VS> StrataViewModel<*, *, *>.viewStateOf(
       feature1: Feature<*, S1, *, *>,
       feature2: Feature<*, S2, *, *>,
@@ -2051,6 +2064,8 @@
   }
 
   /** Состояние View из состояний восьми фич; см. `viewStateOf` для одной. */
+  // Подавление согласовано в плане: параметров столько, сколько фич плюс функция сборки.
+  @Suppress("LongParameterList")
   public fun <S1, S2, S3, S4, S5, S6, S7, S8, VS> StrataViewModel<*, *, *>.viewStateOf(
       feature1: Feature<*, S1, *, *>,
       feature2: Feature<*, S2, *, *>,
@@ -2092,15 +2107,15 @@
       return createViewState(source)
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*ViewStateOfSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-screen:updateLegacyAbi`, затем `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Порог `strata-screen` — шаг «Порог» из «Технических деталей»
-- [ ] 6. Коммит — тест, код, дамп и порог вместе
+- [x] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*ViewStateOfSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-screen:updateLegacyAbi`, затем `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 5. Порог `strata-screen` — шаг «Порог» из «Технических деталей»
+- [x] 6. Коммит — тест, код, дамп и порог вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `viewStateOf` на 1–8 фич — начальное значение и изменение
-- [ ] Крайние случаи обработаны: фича не из `features` — `IllegalArgumentException`; значения стоят на своих местах
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `viewStateOf` на 1–8 фич — начальное значение и изменение
+- [x] Крайние случаи обработаны: фича не из `features` — `IllegalArgumentException`; значения стоят на своих местах
 
 ## PR 5: лог экрана задаёт приложение
 **Объём:** `strata-screen/build.gradle.kts`, `log` (платформы и `LocalStrataScreenLogger`), спеки; ≈ 18 файлов
