@@ -7,7 +7,7 @@ public enum class CommandResult {
 
     /**
      * Дерево не изменилось: в стеке одна запись, цели `PopTo` нет, экран ушёл из стека или над ним открыт другой;
-     * причина — в `StrataNavigation.logger`. Выход из приложения на `Pop` корня Router решает сам.
+     * причина — в логе держателя (`StrataNavigationLogger`). Выход из приложения на `Pop` корня Router решает сам.
      */
     NotExecuted,
 }

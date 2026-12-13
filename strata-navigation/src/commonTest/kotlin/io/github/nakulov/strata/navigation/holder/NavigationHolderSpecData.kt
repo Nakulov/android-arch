@@ -50,10 +50,6 @@ fun makeHolderResultState(): NavigationState {
     )
 }
 
-fun makeHolderTakenState(): NavigationState {
-    return NavigationState(root = listOf(StackEntry(id = HOLDER_HOME_ID, route = TestRoute.Home)))
-}
-
 fun makeHolderCommand(): NavigationCommand {
     return NavigationCommand.Push(route = TestRoute.Picker)
 }

@@ -2,8 +2,9 @@ package io.github.nakulov.strata.navigation
 
 /**
  * Лог навигации: предупреждения, которые не ошибки, — команда не выполнена, незабранный результат заменён.
- * Приложение перенаправляет его одной строкой:
- * `StrataNavigation.logger = StrataNavigationLogger { message -> Timber.w(message) }`.
+ * Держателю лог передаётся при создании, по умолчанию — лог платформы: Android `Log.w` с тегом `Strata`,
+ * десктоп `System.err`. Приложение направляет его в свой лог одной строкой:
+ * `StrataNavigationLogger { message -> appLog.warn(message) }`.
  */
 public fun interface StrataNavigationLogger {
 

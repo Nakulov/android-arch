@@ -3,13 +3,11 @@ package io.github.nakulov.strata.navigation.holder
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
-import io.github.nakulov.strata.navigation.StrataNavigation
 import io.github.nakulov.strata.navigation.StrataNavigationLogger
 import io.github.nakulov.strata.navigation.TestRoute
 import io.github.nakulov.strata.navigation.command.BackReducer
 import io.github.nakulov.strata.navigation.command.CommandReducer
 import io.github.nakulov.strata.navigation.command.CommandResult
-import io.github.nakulov.strata.navigation.createPlatformLogger
 import io.github.nakulov.strata.navigation.screen.Screens
 import io.github.nakulov.strata.navigation.tree.NavigationStateCodec
 import io.kotest.core.spec.IsolationMode
@@ -40,10 +38,8 @@ class NavigationHolderSpec : BehaviorSpec({
         commandReducer = commandReducer,
         backReducer = backReducer,
         codec = codec,
+        logger = logger,
     )
-    // Лог модуля — глобальный: спека подменяет его и возвращает лог платформы после себя.
-    StrataNavigation.logger = logger
-    afterSpec { StrataNavigation.logger = createPlatformLogger() }
 
     given(name = "команда приложения применена") {
         every { commandReducer.reduceAt(makeHolderRootTarget(), makeHolderCommand()) } returns makeHolderApplied()
@@ -106,6 +102,7 @@ class NavigationHolderSpec : BehaviorSpec({
             commandReducer = commandReducer,
             backReducer = backReducer,
             codec = codec,
+            logger = logger,
         )
         val receiver = resultHolder.createResultReceiver(HOLDER_HOME_ID)
         `when` {
@@ -115,7 +112,7 @@ class NavigationHolderSpec : BehaviorSpec({
                 first shouldBe makeHolderPickedResult()
                 second shouldBe null
                 resultHolder.state
-                    .value shouldBe makeHolderTakenState()
+                    .value shouldBe makeHolderNextState()
             }
         }
     }
@@ -127,6 +124,7 @@ class NavigationHolderSpec : BehaviorSpec({
             screens = makeHolderScreens(),
             start = TestRoute.Home,
             savedText = null,
+            logger = logger,
             idSupplier = idSupplier,
         )
             .state
@@ -137,6 +135,7 @@ class NavigationHolderSpec : BehaviorSpec({
             screens = makeHolderScreens(),
             start = TestRoute.Home,
             savedText = HOLDER_SAVED_JSON,
+            logger = logger,
         )
             .state
             .value

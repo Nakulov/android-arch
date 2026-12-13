@@ -2,7 +2,8 @@ package io.github.nakulov.strata.navigation.holder
 
 import io.github.nakulov.strata.navigation.NavigationResult
 import io.github.nakulov.strata.navigation.Route
-import io.github.nakulov.strata.navigation.StrataNavigation
+import io.github.nakulov.strata.navigation.StrataNavigationLogger
+import io.github.nakulov.strata.navigation.UuidSupplier
 import io.github.nakulov.strata.navigation.command.BackReducer
 import io.github.nakulov.strata.navigation.command.CommandReducer
 import io.github.nakulov.strata.navigation.command.CommandResult
@@ -12,6 +13,7 @@ import io.github.nakulov.strata.navigation.command.PopReducer
 import io.github.nakulov.strata.navigation.command.PushReducer
 import io.github.nakulov.strata.navigation.command.Reduction
 import io.github.nakulov.strata.navigation.command.TabReducer
+import io.github.nakulov.strata.navigation.createPlatformLogger
 import io.github.nakulov.strata.navigation.screen.Screens
 import io.github.nakulov.strata.navigation.tree.NavigationState
 import io.github.nakulov.strata.navigation.tree.NavigationStateCodec
@@ -20,7 +22,7 @@ import io.github.nakulov.strata.navigation.tree.StackTarget
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlin.uuid.Uuid
+import kotlinx.coroutines.flow.update
 
 /**
  * Держатель дерева навигации Activity или окна: [state] — дерево только на чтение, [execute] — команда приложения
@@ -33,6 +35,7 @@ public class NavigationHolder internal constructor(
     private val commandReducer: CommandReducer,
     private val backReducer: BackReducer,
     private val codec: NavigationStateCodec,
+    private val logger: StrataNavigationLogger,
 ) {
 
     internal companion object {
@@ -41,10 +44,8 @@ public class NavigationHolder internal constructor(
             screens: Screens,
             start: Route,
             savedText: String?,
-            idSupplier: () -> String = {
-                Uuid.random()
-                    .toString()
-            },
+            logger: StrataNavigationLogger = createPlatformLogger(),
+            idSupplier: () -> String = UuidSupplier(),
         ): NavigationHolder {
             val entryFactory = EntryFactory(screens, idSupplier)
             val popReducer = PopReducer(screens)
@@ -61,6 +62,7 @@ public class NavigationHolder internal constructor(
                 ),
                 backReducer = BackReducer(popReducer),
                 codec = codec,
+                logger = logger,
             )
         }
     }
@@ -108,13 +110,13 @@ public class NavigationHolder internal constructor(
     }
 
     private fun takeResult(entryId: String): NavigationResult? {
-        var current: NavigationState
-        var result: NavigationResult?
-        do {
-            current = mutableState.value
-            result = current.findEntry(entryId)
+        var result: NavigationResult? = null
+        mutableState.update { current ->
+            val taken = current.findEntry(entryId)
                 ?.result
-        } while (result != null && !mutableState.compareAndSet(current, clearResult(current, entryId)))
+            result = taken
+            if (taken == null) current else clearResult(current, entryId)
+        }
         return result
     }
 
@@ -122,23 +124,21 @@ public class NavigationHolder internal constructor(
         return state.withEntry(entryId) { entry -> entry.copy(result = null) }
     }
 
-    // Чистая функция допускает повтор: при гонке команда применяется заново к новому дереву.
+    // Чистая функция допускает повтор: при гонке update применяет команду заново к новому дереву.
     private fun update(reductionFunction: (NavigationState) -> Reduction): CommandResult {
-        var current: NavigationState
-        var reduction: Reduction
-        do {
-            current = mutableState.value
-            reduction = reductionFunction(current)
-        } while (!isCommitted(current, reduction))
+        lateinit var reduction: Reduction
+        mutableState.update { current ->
+            val reduced = reductionFunction(current)
+            reduction = reduced
+            when (reduced) {
+                is Reduction.Applied -> reduced.state
+                is Reduction.Rejected -> current
+            }
+        }
         return publish(reduction)
     }
 
-    private fun isCommitted(current: NavigationState, reduction: Reduction): Boolean {
-        return reduction !is Reduction.Applied || mutableState.compareAndSet(current, reduction.state)
-    }
-
     private fun publish(reduction: Reduction): CommandResult {
-        val logger = StrataNavigation.logger
         return when (reduction) {
             is Reduction.Applied -> {
                 reduction.warnings.forEach { warning -> logger.warn(warning) }
