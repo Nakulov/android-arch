@@ -217,7 +217,7 @@
   - [x] Задача 7: `Pop`, `PopTo` и результат
   - [x] Приёмка
 - PR 5: команды по дереву и «назад»
-  - [ ] Задача 8: `SelectTab`
+  - [x] Задача 8: `SelectTab`
   - [ ] Задача 9: источник, адресация и `Sequence`
   - [ ] Задача 10: «назад» по активному пути
   - [ ] Задача 11: сериализация дерева
@@ -2360,7 +2360,7 @@
 - Создать: `M/command/TabReducer.kt`
 - Создать: `T/command/TabReducerSpec.kt`, `TabReducerSpecData.kt`
 
-- [ ] 1. Тест: `T/command/TabReducerSpecData.kt`
+- [x] 1. Тест: `T/command/TabReducerSpecData.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation.command
 
@@ -2400,7 +2400,10 @@
           container = EntryContainer(
               tabs = listOf(
                   TabStack(tab = TestRoute.Feed, entries = feedEntries),
-                  TabStack(tab = TestRoute.Profile, entries = listOf(StackEntry(id = "profile", route = TestRoute.Profile))),
+                  TabStack(
+                      tab = TestRoute.Profile,
+                      entries = listOf(StackEntry(id = "profile", route = TestRoute.Profile)),
+                  ),
               ),
               activeTab = activeTab,
           ),
@@ -2452,7 +2455,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код: `M/command/TabReducer.kt`
+- [x] 2. Минимальный код: `M/command/TabReducer.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation.command
 
@@ -2481,9 +2484,9 @@
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*TabReducerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*TabReducerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 9: источник, адресация и `Sequence`
 - Создать: `M/command/CommandReducer.kt`
