@@ -161,6 +161,7 @@
 - План синхронен с фактической работой.
 - Код блоков 1 и 8 написан по API Navigation 3 1.0 (`NavEntry(key, contentKey, metadata)`, `rememberDecoratedNavEntries(entries, entryDecorators)`, `NavDisplay(entries, …, sceneStrategy, transitionSpec, popTransitionSpec, predictivePopTransitionSpec, onBack)`, `DialogSceneStrategy.dialog(properties)`, `SceneStrategy.then`, `SceneStrategyScope<T>.calculateScene(entries)`): сигнатуры 1.2.0 сверяет компиляция блока 1. Расходится — правь вызов по фактической сигнатуре, проверку не меняй; отметь ⚠️ здесь и поправь тот же вызов в блоке 8.
 - ⚠️ Nav3 1.2.0: `NavDisplay(entries, …)` принимает `sceneStrategies: List<SceneStrategy<T>>`, а не `sceneStrategy`; вызов поправлен в блоках 1 и 8 (`sceneStrategies = listOf(…)`).
+- Итог прототипа (блок 1): все шесть проверок `Nav3ContractSpec` зелёные, запасной путь не понадобился; в проверке «переход вперёд» выход верхней записи при снятии композиции учтён в `verifySequence` (маркер `TRANSITION_SETTLED`).
 
 ## Обзор решения
 - Подход и архитектура: из груминга — дерево состояния целиком в #5, UI контейнера — #6 (`groom-5.md`, пункт 1/9). Команда → `CommandReducer` (чистый, без логгера) → `Reduction.Applied(state, warnings)` или `Reduction.Rejected(warning)` → держатель пишет предупреждения в `StrataNavigation.logger`, присваивает дерево `compareAndSet` и возвращает `CommandResult`.
@@ -203,7 +204,7 @@
 - PR 1: сборка модуля и прототип Navigation 3
   - [x] Задача 1: модуль `strata-navigation` в сборке
   - [x] Задача 2: прототип — контракт Navigation 3 на десктопе
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 2: модель дерева навигации
   - [ ] Задача 3: маршрут, результат и дерево
   - [ ] Приёмка
@@ -676,10 +677,10 @@
 - [x] 5. Коммит — тест и обвязка вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — модуль собирается на Android и десктопе, контракт Nav3 зелёный — проверено
-- [ ] Крайние случаи обработаны: равные ключи, диалог поверх диалога, анимация выхода
-- [ ] Итог прототипа — строкой в «Прогресс»: какие проверки зелёные, какие ушли в запасной путь
+- [x] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — модуль собирается на Android и десктопе, контракт Nav3 зелёный — проверено
+- [x] Крайние случаи обработаны: равные ключи, диалог поверх диалога, анимация выхода
+- [x] Итог прототипа — строкой в «Прогресс»: какие проверки зелёные, какие ушли в запасной путь
 
 ## PR 2: модель дерева навигации
 **Объём:** `M/Route.kt`, `M/NavigationResult.kt`, `M/tree/` (7), `T/TestRoute.kt`, `T/tree/` (2), `.api` (2); ≈ 14 файлов
