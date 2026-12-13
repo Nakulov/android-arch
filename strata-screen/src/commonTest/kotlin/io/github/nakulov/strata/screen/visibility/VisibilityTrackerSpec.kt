@@ -112,6 +112,20 @@ class VisibilityTrackerSpec : BehaviorSpec({
             }
         }
     }
+    given(name = "повторный ON_START при видимом экране") {
+        `when` {
+            tracker.enterComposition()
+            tracker.onLifecycleEvent(Lifecycle.Event.ON_START)
+            tracker.onLifecycleEvent(Lifecycle.Event.ON_START)
+            then {
+                // Трекер сообщает показ при каждом ON_START видимого экрана; повтор отсекает StrataViewModel.
+                verifySequence {
+                    visibleAction()
+                    visibleAction()
+                }
+            }
+        }
+    }
     given(name = "уход из композиции после остановки lifecycle") {
         every { hostLifecycle.currentState } returns Lifecycle.State.CREATED
         `when` {
