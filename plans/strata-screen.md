@@ -179,8 +179,8 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: экран узнаёт о результате, пока виден
-  - [ ] Задача 1: сигнал результата в `NavigationResultReceiver`
-  - [ ] Приёмка
+  - [x] Задача 1: сигнал результата в `NavigationResultReceiver`
+  - [x] Приёмка
 - PR 2: ViewModel экрана запускает, сохраняет фичи и знает свою видимость
   - [ ] Задача 2: модуль `strata-screen` и сохранение фич
   - [ ] Задача 3: `StrataViewModel` — подключение и видимость
@@ -228,7 +228,7 @@
 - Изменить: `strata-navigation/README.md:87` — «Результат»
 - Изменить: `strata-navigation/api/android/strata-navigation.api`, `strata-navigation/api/desktop/strata-navigation.api` — дамп
 
-- [ ] 1. Тест: в `NavigationHolderSpec.kt` — импорт `kotlinx.coroutines.flow.first` и случай перед `shouldReturnTest(expected = HOLDER_ENCODED)`:
+- [x] 1. Тест: в `NavigationHolderSpec.kt` — импорт `kotlinx.coroutines.flow.first` и случай перед `shouldReturnTest(expected = HOLDER_ENCODED)`:
   ```kotlin
       given(name = "результат ждёт, пока его не заберут") {
           val resultHolder = NavigationHolder(
@@ -253,7 +253,7 @@
           }
       }
   ```
-- [ ] 2. Минимальный код: `NavigationResultReceiver.kt` целиком:
+- [x] 2. Минимальный код: `NavigationResultReceiver.kt` целиком:
   ```kotlin
   package io.github.nakulov.strata.navigation.holder
 
@@ -290,14 +290,14 @@
       }
   ```
   `README.md:91` — после «`LocalResultReceiver.current.takeResult()`.» добавить предложение: «Пока результат не забран, `hasPendingResult` отдаёт `true`: экран под диалогом виден и забирает результат по этому сигналу (`strata-screen`).»
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationHolderSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — в дампах `getHasPendingResult`; затем `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест, код, README и дамп вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationHolderSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — в дампах `getHasPendingResult`; затем `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест, код, README и дамп вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `hasPendingResult` true до забора, false после
-- [ ] Крайние случаи обработаны: запись без результата — `false`; повтор значения не шлётся (`distinctUntilChanged`)
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `hasPendingResult` true до забора, false после
+- [x] Крайние случаи обработаны: запись без результата — `false`; повтор значения не шлётся (`distinctUntilChanged`)
 
 ## PR 2: ViewModel экрана запускает, сохраняет фичи и знает свою видимость
 **Объём:** `settings.gradle.kts`, модуль `strata-screen` (`viewmodel`, `saving`), фикстуры `fixture/feature`, `fixture/viewmodel`, спеки; ≈ 19 файлов

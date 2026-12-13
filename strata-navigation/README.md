@@ -88,7 +88,8 @@ setContent {
 
 Экран объявляет тип результата при регистрации (`result = ResultType.of<ColorResult>()`; несколько — `sealed`
 родитель) и закрывается `Pop(result = ColorResult.Picked(color))`. Экран под ним забирает результат один раз:
-`LocalResultReceiver.current.takeResult()`. Незабранный результат переживает убийство процесса; новый заменяет
+`LocalResultReceiver.current.takeResult()`. Пока результат не забран, `hasPendingResult` отдаёт `true`: экран под
+диалогом виден и забирает результат по этому сигналу (`strata-screen`). Незабранный результат переживает убийство процесса; новый заменяет
 незабранный с предупреждением в лог.
 
 ## Лог

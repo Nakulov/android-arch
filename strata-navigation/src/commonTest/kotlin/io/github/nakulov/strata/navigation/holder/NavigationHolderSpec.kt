@@ -16,6 +16,7 @@ import io.mockk.confirmVerified
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verifySequence
+import kotlinx.coroutines.flow.first
 
 class NavigationHolderSpec : BehaviorSpec({
     isolationMode = IsolationMode.InstancePerRoot
@@ -151,6 +152,28 @@ class NavigationHolderSpec : BehaviorSpec({
                 second shouldBe null
                 resultHolder.state
                     .value shouldBe makeHolderNextState()
+            }
+        }
+    }
+    given(name = "результат ждёт, пока его не заберут") {
+        val resultHolder = NavigationHolder(
+            screens = screens,
+            initialState = makeHolderResultState(),
+            commandReducer = commandReducer,
+            backReducer = backReducer,
+            codec = codec,
+            logger = logger,
+        )
+        val receiver = resultHolder.createResultReceiver(HOLDER_HOME_ID)
+        `when` {
+            val isPendingBefore = receiver.hasPendingResult
+                .first()
+            receiver.takeResult()
+            val isPendingAfter = receiver.hasPendingResult
+                .first()
+            then {
+                isPendingBefore shouldBe true
+                isPendingAfter shouldBe false
             }
         }
     }

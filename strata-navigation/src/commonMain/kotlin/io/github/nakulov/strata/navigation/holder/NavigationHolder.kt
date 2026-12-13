@@ -12,9 +12,12 @@ import io.github.nakulov.strata.navigation.tree.NavigationState
 import io.github.nakulov.strata.navigation.tree.NavigationStateCodec
 import io.github.nakulov.strata.navigation.tree.StackAddress
 import io.github.nakulov.strata.navigation.tree.StackTarget
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 
 /**
@@ -66,7 +69,18 @@ public class NavigationHolder internal constructor(
     }
 
     internal fun createResultReceiver(entryId: String): NavigationResultReceiver {
-        return NavigationResultReceiver { takeResult(entryId) }
+        return object : NavigationResultReceiver {
+
+            override val hasPendingResult: Flow<Boolean> = state.map { current ->
+                current.findEntry(entryId)
+                    ?.result != null
+            }
+                .distinctUntilChanged()
+
+            override fun takeResult(): NavigationResult? {
+                return this@NavigationHolder.takeResult(entryId)
+            }
+        }
     }
 
     internal fun encodeState(state: NavigationState): String {
