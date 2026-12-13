@@ -220,7 +220,7 @@
   - [x] Задача 8: `SelectTab`
   - [x] Задача 9: источник, адресация и `Sequence`
   - [x] Задача 10: «назад» по активному пути
-  - [ ] Задача 11: сериализация дерева
+  - [x] Задача 11: сериализация дерева
   - [ ] Приёмка
 - PR 6: держатель дерева
   - [ ] Задача 12: лог модуля
@@ -2949,7 +2949,7 @@
 - Создать: `M/tree/NavigationStateCodec.kt`
 - Создать: `T/tree/NavigationStateCodecSpec.kt`, `NavigationStateCodecSpecData.kt`
 
-- [ ] 1. Тест: `T/tree/NavigationStateCodecSpecData.kt`
+- [x] 1. Тест: `T/tree/NavigationStateCodecSpecData.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation.tree
 
@@ -3004,7 +3004,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код: `M/tree/NavigationStateCodec.kt`
+- [x] 2. Минимальный код: `M/tree/NavigationStateCodec.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation.tree
 
@@ -3030,9 +3030,9 @@
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationStateCodecSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationStateCodecSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Приёмка
 - [ ] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
