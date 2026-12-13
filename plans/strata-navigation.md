@@ -254,7 +254,7 @@
   - [x] Задача 21: демо на Android
   - [x] Приёмка
 - PR 11: общая сборка библиотек и sample в convention-плагинах
-  - [ ] Задача 22: плагины `strata.compose` и `strata.serialization`, общее — в `strata.library` и `strata.sample.desktop`
+  - [x] Задача 22: плагины `strata.compose` и `strata.serialization`, общее — в `strata.library` и `strata.sample.desktop`
   - [ ] Задача 23: модули и sample берут общее из плагинов
   - [ ] Приёмка
 
@@ -5412,7 +5412,7 @@
 
 Тест: не применим — сборочная логика без юнит-тестов в проекте; проверка — `check` всех модулей (задача 23).
 
-- [ ] 1. `gradle/libs.versions.toml` — в `[versions]` после `jetbrains-savedstate = "1.4.0"`:
+- [x] 1. `gradle/libs.versions.toml` — в `[versions]` после `jetbrains-savedstate = "1.4.0"`:
   ```toml
   # Версия detekt-gradle-plugin — как в зависимостях standards (сверить: `io.github.nakulov.standards:conventions:1.3.0` тянет `dev.detekt:detekt-gradle-plugin`).
   detekt = "2.0.0-alpha.6"
@@ -5427,7 +5427,7 @@
   strata-serialization = { id = "strata.serialization" }
   ```
   Версия detekt расходится с зависимостью `standards` — сборка падает с двумя версиями плагина на classpath: тогда `compileOnly` берёт ту, что тянет `standards` (`./gradlew :build-logic:convention:dependencies` — искать `detekt-gradle-plugin`), и версия в каталоге поправляется — отметить ⚠️ в «Прогресс».
-- [ ] 2. `build-logic/convention/build.gradle.kts` — в `dependencies` после `compileOnly(libs.kotlin.gradle.plugin)`:
+- [x] 2. `build-logic/convention/build.gradle.kts` — в `dependencies` после `compileOnly(libs.kotlin.gradle.plugin)`:
   ```kotlin
       compileOnly(libs.detekt.gradle.plugin)
   ```
@@ -5444,7 +5444,7 @@
               implementationClass = "io.github.nakulov.strata.buildlogic.StrataSerializationPlugin"
           }
   ```
-- [ ] 3. `build-logic/convention/src/main/kotlin/io/github/nakulov/strata/buildlogic/Detekt.kt`:
+- [x] 3. `build-logic/convention/src/main/kotlin/io/github/nakulov/strata/buildlogic/Detekt.kt`:
   ```kotlin
   package io.github.nakulov.strata.buildlogic
 
@@ -5463,7 +5463,7 @@
   }
   ```
   Тип расширения — `dev.detekt.gradle.extensions.DetektExtension` (detekt 2.x). Пакет другой — поправить `import` по классу из `detekt-gradle-plugin` (⚠️ в «Прогресс», если так).
-- [ ] 4. `build-logic/convention/src/main/kotlin/io/github/nakulov/strata/buildlogic/ComposeCompiler.kt` — целиком:
+- [x] 4. `build-logic/convention/src/main/kotlin/io/github/nakulov/strata/buildlogic/ComposeCompiler.kt` — целиком:
   ```kotlin
   package io.github.nakulov.strata.buildlogic
 
@@ -5480,7 +5480,7 @@
       pluginManager.apply(COMPOSE_MULTIPLATFORM_PLUGIN)
   }
   ```
-- [ ] 5. `StrataComposePlugin.kt` и `StrataSerializationPlugin.kt` в `build-logic/convention/src/main/kotlin/io/github/nakulov/strata/buildlogic/`:
+- [x] 5. `StrataComposePlugin.kt` и `StrataSerializationPlugin.kt` в `build-logic/convention/src/main/kotlin/io/github/nakulov/strata/buildlogic/`:
   ```kotlin
   package io.github.nakulov.strata.buildlogic
 
@@ -5518,12 +5518,12 @@
       }
   }
   ```
-- [ ] 6. `StrataLibraryPlugin.kt` — в `apply` после `target.configureKotlinMultiplatform()`:
+- [x] 6. `StrataLibraryPlugin.kt` — в `apply` после `target.configureKotlinMultiplatform()`:
   ```kotlin
           target.configureDetektProjectConfig()
   ```
   в KDoc после «detekt и порог покрытия стандарта» — «, правила проекта из `detekt-project.yml`»; полный текст: «… контроль публичного API, публикация, detekt с правилами проекта (`detekt-project.yml`) и порог покрытия стандарта. Порог `standards { coverageMinBound }` задаёт модуль.»
-- [ ] 7. `KotlinMultiplatform.kt` — константа после `KOTESTKIT`:
+- [x] 7. `KotlinMultiplatform.kt` — константа после `KOTESTKIT`:
   ```kotlin
   private const val MOCKK = "mockk"
   ```
@@ -5536,7 +5536,7 @@
   ```kotlin
               implementation(mockk)
   ```
-- [ ] 8. `StrataSampleDesktopPlugin.kt` — константы после `STANDARDS_PLUGIN`:
+- [x] 8. `StrataSampleDesktopPlugin.kt` — константы после `STANDARDS_PLUGIN`:
   ```kotlin
   private const val KOTESTKIT = "kotestkit"
   private const val TEST_IMPLEMENTATION = "testImplementation"
@@ -5553,8 +5553,8 @@
               }
   ```
   KDoc: «… Kotlin JVM, Compose Desktop, detekt с правилами проекта, тесты Kotest на JUnit Platform и порог покрытия стандарта; …».
-- [ ] 9. Запустить `./gradlew :build-logic:convention:build` — `BUILD SUCCESSFUL`; `Unresolved reference: DetektExtension` — поправить пакет по шагу 3
-- [ ] 10. Коммит
+- [x] 9. Запустить `./gradlew :build-logic:convention:build` — `BUILD SUCCESSFUL`; `Unresolved reference: DetektExtension` — поправить пакет по шагу 3
+- [x] 10. Коммит
 
 ### Задача 23: модули и sample берут общее из плагинов
 - Изменить: `strata-core/build.gradle.kts`, `strata-core-test/build.gradle.kts`, `strata-navigation/build.gradle.kts`, `strata-navigation-test/build.gradle.kts`, `sample/app-desktop/build.gradle.kts`, `sample/app-android/build.gradle.kts`

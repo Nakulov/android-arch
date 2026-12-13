@@ -12,11 +12,14 @@ mockk = "1.14.13"
 navigation3 = "1.2.0"
 jetbrains-lifecycle = "2.11.0"
 jetbrains-savedstate = "1.4.0"
+# Версия detekt-gradle-plugin — как в зависимостях standards (сверить: `io.github.nakulov.standards:conventions:1.3.0` тянет `dev.detekt:detekt-gradle-plugin`).
+detekt = "2.0.0-alpha.6"
 
 [libraries]
 # Build logic
 android-gradle-plugin = { module = "com.android.tools.build:gradle", version.ref = "agp" }
 kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
+detekt-gradle-plugin = { module = "dev.detekt:detekt-gradle-plugin", version.ref = "detekt" }
 
 # Strata
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
@@ -54,5 +57,7 @@ standards-kotlin = { id = "standards.kotlin", version.ref = "standards" }
 
 # Плагины build-logic: версии нет — их даёт includeBuild("build-logic").
 strata-library = { id = "strata.library" }
+strata-compose = { id = "strata.compose" }
+strata-serialization = { id = "strata.serialization" }
 strata-sample-android = { id = "strata.sample.android" }
 strata-sample-desktop = { id = "strata.sample.desktop" }
