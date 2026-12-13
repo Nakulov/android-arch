@@ -212,7 +212,7 @@
   - [x] Задача 4: реестр `Screens` и сборщик `screen<R>`
   - [x] Приёмка
 - PR 4: команды своего стека
-  - [ ] Задача 5: команды и новая запись
+  - [x] Задача 5: команды и новая запись
   - [ ] Задача 6: `Push`, `Replace`, `NewStack`
   - [ ] Задача 7: `Pop`, `PopTo` и результат
   - [ ] Приёмка
@@ -1642,7 +1642,7 @@
 - Создать: `M/command/NavigationCommand.kt`, `IfExists.kt`, `EntryFactory.kt`, `Reduction.kt`
 - Создать: `T/command/EntryFactorySpec.kt`, `EntryFactorySpecData.kt`
 
-- [ ] 1. Тест: `T/command/EntryFactorySpecData.kt`
+- [x] 1. Тест: `T/command/EntryFactorySpecData.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation.command
 
@@ -1726,7 +1726,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код: `M/command/NavigationCommand.kt`
+- [x] 2. Минимальный код: `M/command/NavigationCommand.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation.command
 
@@ -1869,9 +1869,9 @@
       ) : Reduction
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*EntryFactorySpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:updateLegacyAbi`, затем `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*EntryFactorySpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:updateLegacyAbi`, затем `./gradlew :strata-navigation:check -x koverVerify` — `BUILD SUCCESSFUL`; порог покрытия проверяют задача 7 и «Приёмка»
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 6: `Push`, `Replace`, `NewStack`
 - Создать: `M/command/PushReducer.kt`
@@ -2079,7 +2079,7 @@
   }
   ```
 - [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*PushReducerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [ ] 4. Запустить `./gradlew :strata-navigation:check -x koverVerify` — `BUILD SUCCESSFUL`; порог покрытия проверяют задача 7 и «Приёмка»
 - [ ] 5. Коммит — тест и код вместе
 
 ### Задача 7: `Pop`, `PopTo` и результат
