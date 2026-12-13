@@ -221,7 +221,7 @@ Lifecycle владельца хоста (`strata-navigation`):
 - PR 7: экран на Compose собирает ViewModel, View и Router
   - [x] Задача 13: `StrataView`
   - [x] Задача 14: `LocalNavHostLifecycleOwner` — переход отличается от остановки хоста ➕
-  - [ ] Задача 15: `StrataScreen`
+  - [x] Задача 15: `StrataScreen`
   - [ ] Приёмка
 - PR 8: ViewModel экрана тестируется без Compose
   - [ ] Задача 16: `strata-screen-test`
@@ -3752,7 +3752,7 @@ Lifecycle владельца хоста (`strata-navigation`):
 - Создать: `strata-screen/src/desktopTest/kotlin/io/github/nakulov/strata/screen/host/TestHost.kt`, `StrataScreenSpec.kt`, `StrataScreenSpecData.kt`
 - Изменить: дамп API `strata-screen`
 
-- [ ] 1. Тип действий — у ViewModel (правка слитого `StrataViewModel`: у `StrataScreen` одна граница `VM`, вторая граница-параметр типа не компилируется). Отдельного теста нет: `actions` — абстрактное свойство без логики, его читают `StrataScreenSpec` (View вызывает действия, Router получает их в `onResult`) и `TestViewModel`. `viewmodel/StrataViewModel.kt` — в KDoc класса: `` `Nothing::class`. Методы жизненного цикла вызывает только хост экрана. `` → `` `Nothing::class`. Действия экрана — [actions]. Методы жизненного цикла вызывает только хост экрана. ``; объявление и свойство после `viewState`:
+- [x] 1. Тип действий — у ViewModel (правка слитого `StrataViewModel`: у `StrataScreen` одна граница `VM`, вторая граница-параметр типа не компилируется). Отдельного теста нет: `actions` — абстрактное свойство без логики, его читают `StrataScreenSpec` (View вызывает действия, Router получает их в `onResult`) и `TestViewModel`. `viewmodel/StrataViewModel.kt` — в KDoc класса: `` `Nothing::class`. Методы жизненного цикла вызывает только хост экрана. `` → `` `Nothing::class`. Действия экрана — [actions]. Методы жизненного цикла вызывает только хост экрана. ``; объявление и свойство после `viewState`:
   ```kotlin
   public abstract class StrataViewModel<STATE, EVENT : ViewNews, ACTIONS, ROUTER : Router<*, ACTIONS>>(
       private val features: List<Feature<*, *, *, *>>,
@@ -3795,7 +3795,7 @@ Lifecycle владельца хоста (`strata-navigation`):
 
       override val viewState: StateFlow<String> = viewStateOf(feature1) { value1 -> "$value1" }
   ```
-- [ ] 2. Запустить `./gradlew :strata-screen:compileTestKotlinDesktop`, затем `./gradlew :strata-screen:desktopTest --tests '*StrataViewModelSpec*'` и `--tests '*ViewStateOfSpec*'` — `BUILD SUCCESSFUL`
+- [x] 2. Запустить `./gradlew :strata-screen:compileTestKotlinDesktop`, затем `./gradlew :strata-screen:desktopTest --tests '*StrataViewModelSpec*'` и `--tests '*ViewStateOfSpec*'` — `BUILD SUCCESSFUL`
 - [x] 3. Тест. `fixture/viewmodel/TestViewModel.kt` — параметр конструктора после `screenEvents`: `private val newsOnHidden: ScreenTestNews? = null,`; `onHidden` целиком:
   ```kotlin
       // newsOnHidden — News, которую фича выпускает, пока экран скрыт: событие View должно дождаться возврата.
@@ -4168,7 +4168,7 @@ Lifecycle владельца хоста (`strata-navigation`):
       }
   })
   ```
-- [ ] 4. Минимальный код. `host/SavedStateHolder.kt`:
+- [x] 4. Минимальный код. `host/SavedStateHolder.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.host
 
@@ -4324,10 +4324,10 @@ Lifecycle владельца хоста (`strata-navigation`):
       }
   }
   ```
-- [ ] 5. `StrataScreenSpec.kt` в рабочей папке привести к коду шага 3 (дополнен 2026-12-14): `excludeRecords { logger.equals(any()) }` после `logger` — Compose сравнивает лог как ключ `remember(navigator, logger)` в `StrataScreen`, и без исключения `verifySequence { logger.warn }` и `confirmVerified(logger)` видят вызовы `equals`; комментарий о Main — в две строки (detekt `MaxLineLength`). Запустить `./gradlew :strata-screen:desktopTest --tests '*StrataScreenSpec*'` — `BUILD SUCCESSFUL`, все причины — `Navigation`: Nav3 останавливает запись раньше ухода из композиции, переход от остановки хоста отличает lifecycle хоста из задачи 14 («Технические детали», «Видимость»); `IllegalStateException` про `Dispatchers.Main` — ⚠️ подмена Main в спеке не сработала: остановиться и сообщить; `onHidden(AppForeground)` или `onVisible(AppForeground)` в случаях перехода — ⚠️ запись не видит lifecycle хоста (`LocalNavHostLifecycleOwner` задачи 14 не дошёл до `VisibilityEffect`): остановиться, сообщить с выводом
-- [ ] 6. Запустить `./gradlew :strata-screen:updateLegacyAbi`, затем `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 7. Порог `strata-screen` — шаг «Порог» из «Технических деталей»
-- [ ] 8. Коммит — тест, код, дамп и порог вместе
+- [x] 5. `StrataScreenSpec.kt` в рабочей папке привести к коду шага 3 (дополнен 2026-12-14): `excludeRecords { logger.equals(any()) }` после `logger` — Compose сравнивает лог как ключ `remember(navigator, logger)` в `StrataScreen`, и без исключения `verifySequence { logger.warn }` и `confirmVerified(logger)` видят вызовы `equals`; комментарий о Main — в две строки (detekt `MaxLineLength`). Запустить `./gradlew :strata-screen:desktopTest --tests '*StrataScreenSpec*'` — `BUILD SUCCESSFUL`, все причины — `Navigation`: Nav3 останавливает запись раньше ухода из композиции, переход от остановки хоста отличает lifecycle хоста из задачи 14 («Технические детали», «Видимость»); `IllegalStateException` про `Dispatchers.Main` — ⚠️ подмена Main в спеке не сработала: остановиться и сообщить; `onHidden(AppForeground)` или `onVisible(AppForeground)` в случаях перехода — ⚠️ запись не видит lifecycle хоста (`LocalNavHostLifecycleOwner` задачи 14 не дошёл до `VisibilityEffect`): остановиться, сообщить с выводом
+- [x] 6. Запустить `./gradlew :strata-screen:updateLegacyAbi`, затем `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 7. Порог `strata-screen` — шаг «Порог» из «Технических деталей»
+- [x] 8. Коммит — тест, код, дамп и порог вместе
 
 ### Приёмка
 - [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`

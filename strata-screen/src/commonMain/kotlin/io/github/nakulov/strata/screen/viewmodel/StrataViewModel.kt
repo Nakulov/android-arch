@@ -25,18 +25,24 @@ import kotlin.reflect.safeCast
  * сама — [NavigationNews] в Router экрана, [ViewNews] во View, остальные — в [onNews]. При первом подключении к
  * экрану — восстановление фич, запуск в `viewModelScope`, [onCreate]; дальше — [onVisible] и [onHidden] при
  * каждом показе и скрытии экрана. [eventClass] — тип событий View: `SearchEvent::class`, без событий —
- * `Nothing::class`. Методы жизненного цикла вызывает только хост экрана.
+ * `Nothing::class`. Действия экрана — [actions]. Методы жизненного цикла вызывает только хост экрана.
  */
 // Подавление согласовано в плане: у базы ViewModel одна ответственность, функции — её жизненный цикл и состояние.
 @Suppress("TooManyFunctions")
 @OptIn(StrataScreenHostApi::class)
-public abstract class StrataViewModel<STATE, EVENT : ViewNews, ROUTER : Router<*, *>>(
+public abstract class StrataViewModel<STATE, EVENT : ViewNews, ACTIONS, ROUTER : Router<*, ACTIONS>>(
     private val features: List<Feature<*, *, *, *>>,
     private val eventClass: KClass<EVENT>,
 ) : ViewModel() {
 
     /** Состояние View — `viewStateOf(feature) { state -> … }`. */
     public abstract val viewState: StateFlow<STATE>
+
+    /**
+     * Действия экрана: View вызывает их, Router передаёт в них результат экрана сверху. Обычно ViewModel
+     * реализует [ACTIONS] сама — `override val actions: SearchActions get() = this`.
+     */
+    public abstract val actions: ACTIONS
 
     /** События View по одному разу, по порядку; ждут, пока View их не прочитает. */
     @StrataScreenHostApi
