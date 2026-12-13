@@ -213,7 +213,7 @@
   - [x] Приёмка
 - PR 4: команды своего стека
   - [x] Задача 5: команды и новая запись
-  - [ ] Задача 6: `Push`, `Replace`, `NewStack`
+  - [x] Задача 6: `Push`, `Replace`, `NewStack`
   - [ ] Задача 7: `Pop`, `PopTo` и результат
   - [ ] Приёмка
 - PR 5: команды по дереву и «назад»
@@ -1877,7 +1877,7 @@
 - Создать: `M/command/PushReducer.kt`
 - Создать: `T/command/PushReducerSpec.kt`, `PushReducerSpecData.kt`
 
-- [ ] 1. Тест: `T/command/PushReducerSpecData.kt`
+- [x] 1. Тест: `T/command/PushReducerSpecData.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation.command
 
@@ -2023,7 +2023,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код: `M/command/PushReducer.kt`
+- [x] 2. Минимальный код: `M/command/PushReducer.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation.command
 
@@ -2078,9 +2078,9 @@
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*PushReducerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check -x koverVerify` — `BUILD SUCCESSFUL`; порог покрытия проверяют задача 7 и «Приёмка»
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*PushReducerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:check -x koverVerify` — `BUILD SUCCESSFUL`; порог покрытия проверяют задача 7 и «Приёмка»
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 7: `Pop`, `PopTo` и результат
 - Создать: `M/command/PopReducer.kt`
