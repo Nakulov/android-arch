@@ -12,5 +12,9 @@ class ScreenTestActor : Actor<ScreenTestAction, Int, ScreenTestAction>() {
             strategy = Strategy.Sequential,
             errorFunction = { _ -> null },
         ) { action, _ -> flowOf(action) }
+        on<ScreenTestAction.Emit>(
+            strategy = Strategy.Sequential,
+            errorFunction = { _ -> null },
+        ) { action, _ -> flowOf(action) }
     }
 }

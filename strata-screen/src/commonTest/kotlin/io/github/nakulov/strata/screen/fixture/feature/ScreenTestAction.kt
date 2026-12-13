@@ -8,4 +8,8 @@ sealed interface ScreenTestAction : Action {
     data class Count(
         val value: Int,
     ) : ScreenTestAction, Wish
+
+    data class Emit(
+        val news: ScreenTestNews,
+    ) : ScreenTestAction, Wish
 }

@@ -187,7 +187,7 @@
   - [x] Приёмка
 - PR 3: News фич доходят до Router и View
   - [x] Задача 4: маркеры News, лог экрана и `Router`
-  - [ ] Задача 5: разводка News в `StrataViewModel`
+  - [x] Задача 5: разводка News в `StrataViewModel`
   - [ ] Приёмка
 - PR 4: состояние View собирается из фич
   - [ ] Задача 6: `viewStateOf`
@@ -1137,7 +1137,7 @@
 
 Сигнатура `connect` меняется — шаги нового кода: тест под новую сигнатуру с прежними проверками и случаями разводки, затем код.
 
-- [ ] 1. Тест. Фикстуры — News фичи по действию `Emit`. `fixture/feature/ScreenTestAction.kt` — добавить в `sealed interface`:
+- [x] 1. Тест. Фикстуры — News фичи по действию `Emit`. `fixture/feature/ScreenTestAction.kt` — добавить в `sealed interface`:
   ```kotlin
       data class Emit(
           val news: ScreenTestNews,
@@ -1194,7 +1194,7 @@
 
   class TestViewModel(
       private val feature: ScreenTestFeature,
-      private val events: ScreenTestEvents,
+      private val screenEvents: ScreenTestEvents,
   ) : StrataViewModel<Int, ScreenTestNews.Shown, TestRouter>(
       features = listOf(feature),
       eventClass = ScreenTestNews.Shown::class,
@@ -1208,15 +1208,15 @@
       }
 
       override fun onCreate() {
-          events.onCreate(count = viewState.value)
+          screenEvents.onCreate(count = viewState.value)
       }
 
       override fun onVisible(reason: VisibilityReason) {
-          events.onVisible(reason)
+          screenEvents.onVisible(reason)
       }
 
       override fun onHidden(reason: VisibilityReason) {
-          events.onHidden(reason)
+          screenEvents.onHidden(reason)
       }
   }
   ```
@@ -1411,7 +1411,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код. `viewmodel/StrataViewModel.kt` целиком:
+- [x] 2. Минимальный код. `viewmodel/StrataViewModel.kt` целиком:
   ```kotlin
   package io.github.nakulov.strata.screen.viewmodel
 
@@ -1440,6 +1440,7 @@
    * каждом показе и скрытии экрана. [eventClass] — тип событий View: `SearchEvent::class`, без событий —
    * `Nothing::class`. Методы жизненного цикла вызывает только хост экрана.
    */
+  @OptIn(StrataScreenHostApi::class)
   public abstract class StrataViewModel<STATE, EVENT : ViewNews, ROUTER : Router<*, *>>(
       private val features: List<Feature<*, *, *, *>>,
       private val eventClass: KClass<EVENT>,
@@ -1550,10 +1551,10 @@
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*StrataViewModelSpec*'` — `BUILD SUCCESSFUL`; случай `Foreign` не бросил — ⚠️ ошибка корутины не дошла до `runTest`: остановиться и спросить (вариант — `Thread.setDefaultUncaughtExceptionHandler` в тесте — логика в тесте, нужно согласие)
-- [ ] 4. Запустить `./gradlew :strata-screen:updateLegacyAbi`, затем `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Порог `strata-screen` — шаг «Порог» из «Технических деталей»
-- [ ] 6. Коммит — тест, код, дамп и порог вместе
+- [x] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*StrataViewModelSpec*'` — `BUILD SUCCESSFUL`; случай `Foreign` не бросил — ⚠️ ошибка корутины не дошла до `runTest`: остановиться и спросить (вариант — `Thread.setDefaultUncaughtExceptionHandler` в тесте — логика в тесте, нужно согласие)
+- [x] 4. Запустить `./gradlew :strata-screen:updateLegacyAbi`, затем `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 5. Порог `strata-screen` — шаг «Порог» из «Технических деталей»
+- [x] 6. Коммит — тест, код, дамп и порог вместе
 
 ### Приёмка
 - [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
@@ -3245,11 +3246,11 @@
 - Создать: `strata-screen/src/desktopTest/kotlin/io/github/nakulov/strata/screen/host/TestHost.kt`, `StrataScreenSpec.kt`, `StrataScreenSpecData.kt`
 - Изменить: дамп API `strata-screen`
 
-- [ ] 1. Тест. `fixture/viewmodel/TestViewModel.kt` — параметр конструктора после `events`: `private val newsOnHidden: ScreenTestNews? = null,`; `onHidden` целиком:
+- [ ] 1. Тест. `fixture/viewmodel/TestViewModel.kt` — параметр конструктора после `screenEvents`: `private val newsOnHidden: ScreenTestNews? = null,`; `onHidden` целиком:
   ```kotlin
       // newsOnHidden — News, которую фича выпускает, пока экран скрыт: событие View должно дождаться возврата.
       override fun onHidden(reason: VisibilityReason) {
-          events.onHidden(reason)
+          screenEvents.onHidden(reason)
           newsOnHidden?.let { news -> emit(news) }
       }
   ```
@@ -3282,7 +3283,7 @@
       override fun createViewModel(): TestViewModel {
           return TestViewModel(
               feature = ScreenTestFeature(initialCount = initialCount, saver = ScreenTestSaver()),
-              events = events,
+              screenEvents = events,
               newsOnHidden = newsOnHidden,
           )
       }
@@ -3979,7 +3980,7 @@
 
   class SampleViewModel(
       private val feature: SampleFeature,
-      private val events: SampleEvents,
+      private val screenEvents: SampleEvents,
   ) : StrataViewModel<Int, SampleNews.Shown, SampleRouter>(
       features = listOf(feature),
       eventClass = SampleNews.Shown::class,
@@ -3996,15 +3997,15 @@
       }
 
       override fun onCreate() {
-          events.onCreate(count = viewState.value)
+          screenEvents.onCreate(count = viewState.value)
       }
 
       override fun onVisible(reason: VisibilityReason) {
-          events.onVisible(reason)
+          screenEvents.onVisible(reason)
       }
 
       override fun onHidden(reason: VisibilityReason) {
-          events.onHidden(reason)
+          screenEvents.onHidden(reason)
       }
   }
   ```

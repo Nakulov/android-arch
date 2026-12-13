@@ -18,13 +18,15 @@ public abstract interface annotation class io/github/nakulov/strata/screen/viewm
 }
 
 public abstract class io/github/nakulov/strata/screen/viewmodel/StrataViewModel : androidx/lifecycle/ViewModel {
-	public fun <init> (Ljava/util/List;)V
-	public final fun connect (Landroidx/lifecycle/SavedStateHandle;)V
+	public fun <init> (Ljava/util/List;Lkotlin/reflect/KClass;)V
+	public final fun connect (Landroidx/lifecycle/SavedStateHandle;Lio/github/nakulov/strata/screen/news/Router;Lio/github/nakulov/strata/screen/log/StrataScreenLogger;)V
 	public final fun dispatchHidden (Lio/github/nakulov/strata/screen/viewmodel/VisibilityReason;)V
 	public final fun dispatchVisible ()V
+	public final fun getEvents ()Lkotlinx/coroutines/flow/Flow;
 	public abstract fun getViewState ()Lkotlinx/coroutines/flow/StateFlow;
 	protected fun onCreate ()V
 	protected fun onHidden (Lio/github/nakulov/strata/screen/viewmodel/VisibilityReason;)V
+	protected fun onNews (Ljava/lang/Object;)V
 	protected fun onVisible (Lio/github/nakulov/strata/screen/viewmodel/VisibilityReason;)V
 }
 
