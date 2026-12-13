@@ -1,0 +1,118 @@
+package io.github.nakulov.strata.navigation.holder
+
+import io.github.nakulov.kotestkit.shouldReturnTest
+import io.github.nakulov.kotestkit.then
+import io.github.nakulov.kotestkit.`when`
+import io.github.nakulov.strata.navigation.StrataNavigationLogger
+import io.github.nakulov.strata.navigation.command.BackReducer
+import io.github.nakulov.strata.navigation.command.CommandReducer
+import io.github.nakulov.strata.navigation.command.CommandResult
+import io.github.nakulov.strata.navigation.screen.Screens
+import io.github.nakulov.strata.navigation.tree.NavigationStateCodec
+import io.kotest.core.spec.IsolationMode
+import io.kotest.core.spec.style.BehaviorSpec
+import io.kotest.matchers.shouldBe
+import io.mockk.confirmVerified
+import io.mockk.every
+import io.mockk.mockk
+import io.mockk.verifySequence
+
+class NavigationHolderSpec : BehaviorSpec({
+    isolationMode = IsolationMode.InstancePerRoot
+
+    val logger = mockk<StrataNavigationLogger>(relaxUnitFun = true)
+    val commandReducer = mockk<CommandReducer>()
+    val backReducer = mockk<BackReducer>()
+    val nextState = makeHolderNextState()
+    val codec = mockk<NavigationStateCodec> {
+        every { encode(nextState) } returns HOLDER_ENCODED
+    }
+    val screens = mockk<Screens>()
+    val holder = NavigationHolder(
+        screens = screens,
+        initialState = makeHolderStartState(),
+        commandReducer = commandReducer,
+        backReducer = backReducer,
+        codec = codec,
+        logger = logger,
+    )
+
+    given(name = "команда приложения применена") {
+        every { commandReducer.reduceAt(makeHolderRootTarget(), makeHolderCommand()) } returns makeHolderApplied()
+        `when` {
+            val result = holder.execute(makeHolderCommand())
+            then {
+                result shouldBe CommandResult.Executed
+                holder.state
+                    .value shouldBe makeHolderNextState()
+                verifySequence { logger.warn(HOLDER_WARNING) }
+            }
+        }
+    }
+    given(name = "команда приложения отклонена") {
+        every { commandReducer.reduceAt(makeHolderRootTarget(), makeHolderCommand()) } returns makeHolderRejected()
+        `when` {
+            val result = holder.execute(makeHolderCommand())
+            then {
+                result shouldBe CommandResult.NotExecuted
+                holder.state
+                    .value shouldBe makeHolderStartState()
+                verifySequence { logger.warn(HOLDER_REJECTED) }
+            }
+        }
+    }
+    given(name = "«назад»") {
+        every { backReducer.back(makeHolderStartState()) } returns makeHolderBackApplied()
+        `when` {
+            val result = holder.back()
+            then {
+                result shouldBe CommandResult.Executed
+                holder.state
+                    .value shouldBe makeHolderNextState()
+                confirmVerified(logger)
+            }
+        }
+    }
+    given(name = "команда от записи") {
+        every {
+            commandReducer.reduceFrom(
+                makeHolderStartState(),
+                HOLDER_TOP_ID,
+                makeHolderCommand(),
+            )
+        } returns makeHolderBackApplied()
+        `when` {
+            val result = holder.createNavigator(HOLDER_TOP_ID)
+                .execute(makeHolderCommand())
+            then {
+                result shouldBe CommandResult.Executed
+                holder.state
+                    .value shouldBe makeHolderNextState()
+            }
+        }
+    }
+    given(name = "результат записи забирают дважды") {
+        val resultHolder = NavigationHolder(
+            screens = screens,
+            initialState = makeHolderResultState(),
+            commandReducer = commandReducer,
+            backReducer = backReducer,
+            codec = codec,
+            logger = logger,
+        )
+        val receiver = resultHolder.createResultReceiver(HOLDER_HOME_ID)
+        `when` {
+            val first = receiver.takeResult()
+            val second = receiver.takeResult()
+            then {
+                first shouldBe makeHolderPickedResult()
+                second shouldBe null
+                resultHolder.state
+                    .value shouldBe makeHolderNextState()
+            }
+        }
+    }
+    shouldReturnTest(expected = HOLDER_ENCODED) {
+        holder.encodeState(nextState)
+    }
+})

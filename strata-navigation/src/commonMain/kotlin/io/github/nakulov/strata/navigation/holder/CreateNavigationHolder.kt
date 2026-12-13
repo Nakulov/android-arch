@@ -1,0 +1,41 @@
+package io.github.nakulov.strata.navigation.holder
+
+import io.github.nakulov.strata.navigation.Route
+import io.github.nakulov.strata.navigation.StrataNavigationLogger
+import io.github.nakulov.strata.navigation.UuidSupplier
+import io.github.nakulov.strata.navigation.command.BackReducer
+import io.github.nakulov.strata.navigation.command.CommandReducer
+import io.github.nakulov.strata.navigation.command.EntryFactory
+import io.github.nakulov.strata.navigation.command.PopReducer
+import io.github.nakulov.strata.navigation.command.PushReducer
+import io.github.nakulov.strata.navigation.command.TabReducer
+import io.github.nakulov.strata.navigation.createPlatformLogger
+import io.github.nakulov.strata.navigation.screen.Screens
+import io.github.nakulov.strata.navigation.tree.NavigationState
+import io.github.nakulov.strata.navigation.tree.NavigationStateCodec
+
+internal fun createNavigationHolder(
+    screens: Screens,
+    start: Route,
+    savedText: String?,
+    logger: StrataNavigationLogger = createPlatformLogger(),
+    idSupplier: () -> String = UuidSupplier(),
+): NavigationHolder {
+    val entryFactory = EntryFactory(screens, idSupplier)
+    val popReducer = PopReducer(screens)
+    val codec = NavigationStateCodec(screens.serializersModule)
+    val initialState = savedText?.let { text -> codec.decode(text) }
+        ?: NavigationState(root = listOf(entryFactory.createEntry(start)))
+    return NavigationHolder(
+        screens = screens,
+        initialState = initialState,
+        commandReducer = CommandReducer(
+            pushReducer = PushReducer(entryFactory),
+            popReducer = popReducer,
+            tabReducer = TabReducer(),
+        ),
+        backReducer = BackReducer(popReducer),
+        codec = codec,
+        logger = logger,
+    )
+}

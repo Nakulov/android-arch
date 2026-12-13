@@ -4,6 +4,18 @@ public abstract interface class io/github/nakulov/strata/navigation/NavigationRe
 public abstract interface class io/github/nakulov/strata/navigation/Route {
 }
 
+public abstract interface class io/github/nakulov/strata/navigation/StrataNavigationLogger {
+	public abstract fun warn (Ljava/lang/String;)V
+}
+
+public final class io/github/nakulov/strata/navigation/command/CommandResult : java/lang/Enum {
+	public static final field Executed Lio/github/nakulov/strata/navigation/command/CommandResult;
+	public static final field NotExecuted Lio/github/nakulov/strata/navigation/command/CommandResult;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/nakulov/strata/navigation/command/CommandResult;
+	public static fun values ()[Lio/github/nakulov/strata/navigation/command/CommandResult;
+}
+
 public final class io/github/nakulov/strata/navigation/command/IfExists : java/lang/Enum {
 	public static final field Add Lio/github/nakulov/strata/navigation/command/IfExists;
 	public static final field MoveToTop Lio/github/nakulov/strata/navigation/command/IfExists;
@@ -132,6 +144,21 @@ public final class io/github/nakulov/strata/navigation/command/NavigationCommand
 	public final fun getCommands ()Ljava/util/List;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/nakulov/strata/navigation/holder/NavigationHolder {
+	public static final field $stable I
+	public final fun back ()Lio/github/nakulov/strata/navigation/command/CommandResult;
+	public final fun execute (Lio/github/nakulov/strata/navigation/command/NavigationCommand;)Lio/github/nakulov/strata/navigation/command/CommandResult;
+	public final fun getState ()Lkotlinx/coroutines/flow/StateFlow;
+}
+
+public abstract interface class io/github/nakulov/strata/navigation/holder/NavigationResultReceiver {
+	public abstract fun takeResult ()Lio/github/nakulov/strata/navigation/NavigationResult;
+}
+
+public abstract interface class io/github/nakulov/strata/navigation/holder/Navigator {
+	public abstract fun execute (Lio/github/nakulov/strata/navigation/command/NavigationCommand;)Lio/github/nakulov/strata/navigation/command/CommandResult;
 }
 
 public final class io/github/nakulov/strata/navigation/screen/FullScreenPresentation : io/github/nakulov/strata/navigation/screen/Presentation {
