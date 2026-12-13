@@ -163,6 +163,7 @@
 - Код блоков 1 и 8 написан по API Navigation 3 1.0 (`NavEntry(key, contentKey, metadata)`, `rememberDecoratedNavEntries(entries, entryDecorators)`, `NavDisplay(entries, …, sceneStrategy, transitionSpec, popTransitionSpec, predictivePopTransitionSpec, onBack)`, `DialogSceneStrategy.dialog(properties)`, `SceneStrategy.then`, `SceneStrategyScope<T>.calculateScene(entries)`): сигнатуры 1.2.0 сверяет компиляция блока 1. Расходится — правь вызов по фактической сигнатуре, проверку не меняй; отметь ⚠️ здесь и поправь тот же вызов в блоке 8.
 - ⚠️ Nav3 1.2.0: `NavDisplay(entries, …)` принимает `sceneStrategies: List<SceneStrategy<T>>`, а не `sceneStrategy`; вызов поправлен в блоках 1 и 8 (`sceneStrategies = listOf(…)`).
 - ⚠️ Задача 17, шаг 3: `StrataNavHostSpec` — 2 из 5 сценариев красные: «Esc над полноэкранной записью» (`StrataNavHostSpec.kt:89`) и «диалог закрыт по Esc» (`:123`); остальные три зелёные. Причина: `runComposeUiTest` не передаёт Esc в диспетчер «назад». Решение пользователя — другой способ Esc: тест отправляет «назад» напрямую через `HostBackInput` (`NavigationEventInput`, добавленный в диспетчер композиции); сценарии те же и зелёные.
+- ⚠️ Задача 20, шаг 5: `:sample:app-desktop:check` — `koverVerify` падает, строки 96.4286% при пороге 100. Не покрыто 2 строки: `DemoRoute.kt:7` (`DemoRoute$Companion.<init>` — сгенерированный сериализатор sealed-интерфейса) и `DemoResult.kt:11` (`getId`). Тест `DemoAppSpec` не сериализует дерево и не читает `DemoResult.id`. Решение пользователя: дописать тест — `DemoAppSpec` читает `DemoResult.id` и гоняет `DemoRoute` по кругу кодирование → декодирование; порог не снижен, исключений Kover нет; `check` зелёный, покрытие 100%. Закрыто.
 - Итог прототипа (блок 1): все шесть проверок `Nav3ContractSpec` зелёные, запасной путь не понадобился; в проверке «переход вперёд» выход верхней записи при снятии композиции учтён в `verifySequence` (маркер `TRANSITION_SETTLED`).
 
 ## Обзор решения
@@ -242,7 +243,7 @@
   - [x] Задача 19: README модуля
   - [x] Приёмка
 - PR 10: демо навигации в sample
-  - [ ] Задача 20: демо на десктопе
+  - [x] Задача 20: демо на десктопе
   - [ ] Задача 21: демо на Android
   - [ ] Приёмка
 
@@ -5038,7 +5039,7 @@
 - Создать: `SD/DemoRoute.kt`, `SD/DemoResult.kt`, `SD/DemoScreen.kt`, `SD/DemoScreens.kt`, `SD/DemoApp.kt`
 - Создать: `SDT/DemoAppSpec.kt`
 
-- [ ] 1. Сборка: `sample/app-desktop/build.gradle.kts` — `plugins` и `dependencies` целиком, после них — блок тестов:
+- [x] 1. Сборка: `sample/app-desktop/build.gradle.kts` — `plugins` и `dependencies` целиком, после них — блок тестов:
   ```kotlin
   plugins {
       alias(libs.plugins.strata.sample.desktop)
@@ -5051,6 +5052,7 @@
       implementation(compose.desktop.currentOs)
       implementation(libs.compose.foundation)
       testImplementation(libs.kotestkit)
+      testImplementation(libs.kotlinx.serialization.json)
       testImplementation(libs.compose.ui.test)
   }
 
@@ -5064,7 +5066,7 @@
   }
   ```
   блоки `compose.desktop`, `standards`, `kover` — без изменений; комментарий над `standards` — «Порог — замер (KT-TEST-7): поднимается, не снижается.»
-- [ ] 2. Тест: `SDT/DemoAppSpec.kt`
+- [x] 2. Тест: `SDT/DemoAppSpec.kt`
   ```kotlin
   package io.github.nakulov.strata.sample.app.desktop
 
@@ -5072,9 +5074,13 @@
   import androidx.compose.ui.test.onNodeWithText
   import androidx.compose.ui.test.performClick
   import androidx.compose.ui.test.runComposeUiTest
+  import io.github.nakulov.kotestkit.TestOptions
+  import io.github.nakulov.kotestkit.shouldReturnTest
   import io.github.nakulov.kotestkit.then
   import io.github.nakulov.kotestkit.`when`
   import io.kotest.core.spec.style.BehaviorSpec
+  import kotlinx.serialization.json.Json
+  import kotlinx.serialization.serializer
 
   private const val OPEN_ITEM = "Открыть элемент 1"
   private const val ITEM_TITLE = "Элемент 1"
@@ -5083,6 +5089,8 @@
   private const val PICK = "Выбрать 42"
   private const val TAKE_RESULT = "Забрать результат"
   private const val TAKEN_RESULT = "Результат: DemoResult(id=42)"
+  private const val ITEM_ID = 1L
+  private const val PICKED_ID = 42L
 
   @OptIn(ExperimentalTestApi::class)
   class DemoAppSpec : BehaviorSpec({
@@ -5104,9 +5112,22 @@
               }
           }
       }
+
+      shouldReturnTest(expected = PICKED_ID, options = TestOptions(name = "результат хранит id")) {
+          DemoResult(id = PICKED_ID).id
+      }
+
+      shouldReturnTest(
+          expected = DemoRoute.Item(id = ITEM_ID),
+          options = TestOptions(name = "маршрут — круг сериализации"),
+      ) {
+          val serializer = serializer<DemoRoute>()
+          Json.decodeFromString(serializer, Json.encodeToString(serializer, DemoRoute.Item(id = ITEM_ID)))
+      }
   })
   ```
-- [ ] 3. Минимальный код: `SD/DemoRoute.kt`
+  Два последних теста закрывают строки, которых не касается тест окна: `DemoResult.id` и сериализатор `DemoRoute` (решение пользователя по шагу 5).
+- [x] 3. Минимальный код: `SD/DemoRoute.kt`
   ```kotlin
   package io.github.nakulov.strata.sample.app.desktop
 
@@ -5294,9 +5315,9 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :sample:app-desktop:test --tests '*DemoAppSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :sample:app-desktop:check` — `BUILD SUCCESSFUL`; покрытие ниже 100 — ⚠️ в «Прогресс», вопрос пользователю: порог не снижается (KT-TEST-7)
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :sample:app-desktop:test --tests '*DemoAppSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :sample:app-desktop:check` — `BUILD SUCCESSFUL`; покрытие ниже 100 — ⚠️ в «Прогресс», вопрос пользователю: порог не снижается (KT-TEST-7)
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 21: демо на Android
 Путь: `SA/` — `sample/app-android/src/main/kotlin/io/github/nakulov/strata/sample/app/android/`.

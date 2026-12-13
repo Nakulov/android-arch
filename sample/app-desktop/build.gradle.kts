@@ -1,11 +1,25 @@
 plugins {
     alias(libs.plugins.strata.sample.desktop)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 dependencies {
     implementation(projects.strataCore)
+    implementation(projects.strataNavigation)
     implementation(compose.desktop.currentOs)
     implementation(libs.compose.foundation)
+    testImplementation(libs.kotestkit)
+    testImplementation(libs.kotlinx.serialization.json)
+    testImplementation(libs.compose.ui.test)
+}
+
+tasks.withType<Test>().configureEach {
+    useJUnitPlatform()
+}
+
+// Исключение для имён @Composable (DemoScreen, DemoApp) — общее для проекта, задача 1.
+detekt {
+    config.from(rootProject.file("detekt-project.yml"))
 }
 
 compose.desktop {
@@ -14,7 +28,7 @@ compose.desktop {
     }
 }
 
-// Кроме точки входа кода нет: замерять нечего, порог — 100 (KT-TEST-7).
+// Порог — замер (KT-TEST-7): поднимается, не снижается.
 standards {
     coverageMinBound = 100
 }
