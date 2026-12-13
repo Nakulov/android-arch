@@ -225,7 +225,7 @@ Lifecycle владельца хоста (`strata-navigation`):
   - [x] Приёмка
 - PR 8: ViewModel экрана тестируется без Compose
   - [x] Задача 16: `strata-screen-test`
-  - [ ] Задача 17: README модуля
+  - [x] Задача 17: README модуля
   - [ ] Приёмка
 - PR 9: демо экрана Strata в sample-android
   - [ ] Задача 18: экран-счётчик
@@ -4876,7 +4876,7 @@ Lifecycle владельца хоста (`strata-navigation`):
 
 Тест: не применим — документация.
 
-- [ ] 1. `strata-screen/README.md`:
+- [x] 1. `strata-screen/README.md`:
   ````markdown
   # strata-screen
 
@@ -5065,7 +5065,7 @@ Lifecycle владельца хоста (`strata-navigation`):
   На Android причина `AppForeground` считается по запущенным Activity: модуль регистрирует `Initializer`
   `androidx.startup` в своём манифесте.
   ````
-- [ ] 2. Коммит — README
+- [x] 2. Коммит — README
 
 ### Приёмка
 - [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
