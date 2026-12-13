@@ -238,9 +238,9 @@
   - [x] Задача 17: `StrataNavHost`
   - [x] Приёмка
 - PR 9: тестовый артефакт и README
-  - [ ] Задача 18: `strata-navigation-test`
-  - [ ] Задача 19: README модуля
-  - [ ] Приёмка
+  - [x] Задача 18: `strata-navigation-test`
+  - [x] Задача 19: README модуля
+  - [x] Приёмка
 - PR 10: демо навигации в sample
   - [ ] Задача 20: демо на десктопе
   - [ ] Задача 21: демо на Android
@@ -4716,7 +4716,7 @@
 - Создать: `NTT/RecordingNavigatorSpec.kt`, `NTT/RecordingNavigatorSpecData.kt`, `NTT/TestNavigationHolderSpec.kt`, `NTT/SampleRoute.kt`
 - Создать: `strata-navigation-test/api/desktop/strata-navigation-test.api`, `api/android/strata-navigation-test.api` — порождённые
 
-- [ ] 1. Сборка: `settings.gradle.kts` — после `include(":strata-navigation")`:
+- [x] 1. Сборка: `settings.gradle.kts` — после `include(":strata-navigation")`:
   ```kotlin
   include(":strata-navigation-test")
   ```
@@ -4734,6 +4734,9 @@
           commonMain.dependencies {
               api(projects.strataNavigation)
           }
+          commonTest.dependencies {
+              implementation(libs.mockk)
+          }
       }
   }
 
@@ -4747,7 +4750,7 @@
       coverageMinBound = 100
   }
   ```
-- [ ] 2. Тест: `NTT/SampleRoute.kt`
+- [x] 2. Тест: `NTT/SampleRoute.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation.test
 
@@ -4836,7 +4839,7 @@
       }
   })
   ```
-- [ ] 3. Минимальный код: `NT/RecordingNavigator.kt`
+- [x] 3. Минимальный код: `NT/RecordingNavigator.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation.test
 
@@ -4891,16 +4894,16 @@
       )
   }
   ```
-- [ ] 4. Запустить `./gradlew :strata-navigation-test:desktopTest` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-navigation-test:updateLegacyAbi`, затем `./gradlew :strata-navigation-test:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — сборка, тест и код вместе
+- [x] 4. Запустить `./gradlew :strata-navigation-test:desktopTest` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-navigation-test:updateLegacyAbi`, затем `./gradlew :strata-navigation-test:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — сборка, тест и код вместе
 
 ### Задача 19: README модуля
 - Создать: `strata-navigation/README.md`
 
 Тест: не применим — документация без логики; проверка — код примеров совпадает с API задач 3–18.
 
-- [ ] 1. `strata-navigation/README.md`:
+- [x] 1. `strata-navigation/README.md`:
   ````markdown
   # strata-navigation
 
@@ -5014,14 +5017,14 @@
   - `RecordingNavigator(resultFunction = …)` — записывает команды экрана: `LocalNavigator provides navigator`;
   - `testNavigationHolder(screens, start, logger)` — держатель без Activity для `StrataNavHost` в UI-тесте; `logger` — мок `StrataNavigationLogger`.
   ````
-- [ ] 2. Сверить имена в примерах с кодом задач 3–18: `grep -rn "fun navigationHolder\|fun rememberNavigationHolder\|fun StrataNavHost\|fun testNavigationHolder\|class RecordingNavigator" strata-navigation strata-navigation-test` — по одной строке на имя
-- [ ] 3. Коммит
+- [x] 2. Сверить имена в примерах с кодом задач 3–18: `grep -rn "fun navigationHolder\|fun rememberNavigationHolder\|fun StrataNavHost\|fun testNavigationHolder\|class RecordingNavigator" strata-navigation strata-navigation-test` — по одной строке на имя
+- [x] 3. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-navigation-test:check :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — тест экрана подставляет `RecordingNavigator`, UI-тест берёт `testNavigationHolder` без opt-in — проверено
-- [ ] Крайние случаи обработаны: `RecordingNavigator` отвечает заданным результатом
-- [ ] Документация: `strata-navigation/README.md`
+- [x] Запустить `./gradlew :strata-navigation-test:check :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — тест экрана подставляет `RecordingNavigator`, UI-тест берёт `testNavigationHolder` без opt-in — проверено
+- [x] Крайние случаи обработаны: `RecordingNavigator` отвечает заданным результатом
+- [x] Документация: `strata-navigation/README.md`
 
 ## PR 10: демо навигации в sample
 **Объём:** `sample/app-desktop/` (сборка, 6 файлов кода, тест), `sample/app-android/` (сборка, 5 файлов кода); ≈ 14 файлов — у каждой платформы `Main`/`MainActivity` и `DemoRoute`, `DemoResult`, `DemoScreen`, `DemoScreens`, у десктопа ещё `DemoApp`
