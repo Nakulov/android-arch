@@ -1,5 +1,6 @@
 package io.github.nakulov.strata.navigation.host
 
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.click
@@ -9,6 +10,8 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.runComposeUiTest
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
 import io.github.nakulov.strata.navigation.StrataNavigationLogger
@@ -236,6 +239,28 @@ class StrataNavHostSpec : BehaviorSpec({
             }
             then {
                 strategy.requestedSizes shouldBe makeOneEntryRequests()
+            }
+        }
+    }
+    given(name = "запись видит lifecycle владельца хоста, а не свой") {
+        val hostOwner = mockk<LifecycleOwner>(relaxed = true)
+        val lifecycleHolder = createDetachedNavigationHolder(
+            makeHostLifecycleScreens(events),
+            TestRoute.Home,
+            logger,
+        )
+        excludeRecords { events.equals(any()) }
+        `when` {
+            runComposeUiTest {
+                setContent {
+                    CompositionLocalProvider(LocalLifecycleOwner provides hostOwner) {
+                        StrataNavHost(lifecycleHolder)
+                    }
+                }
+                waitForIdle()
+            }
+            then {
+                verifySequence { events.onHostLifecycleOwner(hostOwner) }
             }
         }
     }

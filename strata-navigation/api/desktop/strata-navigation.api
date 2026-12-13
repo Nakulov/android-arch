@@ -174,6 +174,10 @@ public abstract interface class io/github/nakulov/strata/navigation/holder/Navig
 	public abstract fun execute (Lio/github/nakulov/strata/navigation/command/NavigationCommand;)Lio/github/nakulov/strata/navigation/command/CommandResult;
 }
 
+public final class io/github/nakulov/strata/navigation/host/LocalNavHostLifecycleOwnerKt {
+	public static final fun getLocalNavHostLifecycleOwner ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+}
+
 public final class io/github/nakulov/strata/navigation/host/LocalNavigatorKt {
 	public static final fun getLocalNavigator ()Landroidx/compose/runtime/ProvidableCompositionLocal;
 }

@@ -65,6 +65,10 @@ setContent {
 переходы — `StrataTransitions(forwardFunction, backwardFunction, predictiveBackFunction)`, по умолчанию —
 `StrataTransitions.default`.
 
+Запись видит lifecycle владельца хоста — Activity или окна — в `LocalNavHostLifecycleOwner`: свой `LocalLifecycleOwner`
+записи Navigation 3 останавливает и при переходе, раньше ухода записи из композиции; lifecycle владельца
+останавливается, только когда остановлен он сам. Так `strata-screen` отличает переход от ухода в фон.
+
 ## Команды
 
 Экран берёт `LocalNavigator.current` и выполняет команды на стеке своей записи:

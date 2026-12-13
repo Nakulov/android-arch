@@ -4,8 +4,11 @@ import androidx.lifecycle.Lifecycle
 import io.github.nakulov.strata.screen.viewmodel.VisibilityReason
 
 // Экран виден, пока View в композиции и lifecycle ≥ STARTED; трекер сообщает только переходы.
+// hostLifecycle — lifecycle владельца хоста (Activity, окно): Navigation 3 останавливает lifecycle записи и при
+// переходе, раньше ухода из композиции; хост при этом работает.
 internal class VisibilityTracker(
     private val reasonSource: HideReasonSource,
+    private val hostLifecycle: Lifecycle,
     private val visibleAction: () -> Unit,
     private val hiddenConsumer: (VisibilityReason) -> Unit,
 ) {
@@ -44,9 +47,15 @@ internal class VisibilityTracker(
 
     private fun stop() {
         if (isVisible()) {
-            hiddenConsumer(reasonSource.getStopReason())
+            hiddenConsumer(getStopReason())
         }
         isStarted = false
+    }
+
+    // LifecycleRegistry хоста меняет состояние до рассылки событий: остановка хоста видна уже на ON_STOP записи.
+    private fun getStopReason(): VisibilityReason {
+        val isHostStarted = hostLifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
+        return if (isHostStarted) VisibilityReason.Navigation else reasonSource.getStopReason()
     }
 
     private fun showIfVisible() {

@@ -1,14 +1,14 @@
 # Слой экрана strata-screen
 
 **Цель:** модуль `strata-screen` — база ViewModel, View и экрана на MVI Strata: фичи, связка News, жизненный цикл с причиной, сохранение фич — и тестовый артефакт `strata-screen-test`.
-**Архитектура:** `StrataViewModel` не знает Compose и записи стека: подключение, видимость и события ей передаёт хост экрана через служебные вызовы `@StrataScreenHostApi` — `StrataScreen` (композиция, lifecycle, `LocalNavigator`, `LocalResultReceiver`), позже `strata-activity` (#35) и сценарий `strata-screen-test`. Причина скрытия — платформенная абстракция `HideReasonSource`: Android — смена конфигурации и свой счёт запущенных Activity, десктоп — окно. Фичи сохраняются в `SavedStateHandle` записи по ключу «класс + номер».
+**Архитектура:** `StrataViewModel` не знает Compose и записи стека: подключение, видимость и события ей передаёт хост экрана через служебные вызовы `@StrataScreenHostApi` — `StrataScreen` (композиция, lifecycle, `LocalNavigator`, `LocalResultReceiver`), позже `strata-activity` (#35) и сценарий `strata-screen-test`. Скрытие при работающем хосте навигации (`LocalNavHostLifecycleOwner` из `StrataNavHost`) — переход, `Navigation`; причину остановки хоста даёт платформенная абстракция `HideReasonSource`: Android — смена конфигурации и свой счёт запущенных Activity, десктоп — окно. Фичи сохраняются в `SavedStateHandle` записи по ключу «класс + номер».
 **Стек:** Kotlin Multiplatform (Android, десктоп), Compose Multiplatform 1.13, lifecycle KMP 2.11 (ViewModel, SavedStateHandle, runtime-compose), savedstate 1.4 (kotlinx.serialization), androidx.startup 1.1.1, Kotest + KotestKit, mockk, kotlinx-coroutines-test.
 
 ---
 
 ## Ограничения
 - Не трогать: `strata-core` — нужное API есть (`Feature.kt:64–87`: `start`, `saveState`, `restoreState`); правка — только по необходимости, с пометкой в плане (решение пользователя, этап 2).
-- `strata-navigation` — только сигнал результата (блок 1): `NavigationResultReceiver`, `NavigationHolder.createResultReceiver`, README, дампы API (`groom-4.md:26`).
+- `strata-navigation` — только сигнал результата (блок 1): `NavigationResultReceiver`, `NavigationHolder.createResultReceiver`, README, дампы API (`groom-4.md:26`); и lifecycle владельца хоста (задача 14, решение пользователя 2026-12-14): `LocalNavHostLifecycleOwner`, `StrataNavHost`, `build.gradle.kts`, README, дампы API.
 - Файлы — по пакетам, не плоско, и в коде, и в тестах (жёсткое, решение пользователя; для тестов — ревью плана, 2026-12-13): код — `viewmodel`, `saving`, `news`, `log`, `visibility`, `view`, `host`; фикстуры — `fixture/<зона>`; данные спеки — `<Имя>SpecData.kt` рядом со спекой.
 - Порог покрытия — замер в каждом блоке, не снижается (KT-TEST-7); бейзлайн detekt не пополняется.
 - Системные вызовы (`Log`, `System.err`) — только за обёртками; в тестах — мок обёртки.
@@ -51,6 +51,15 @@
 - Изменить: `strata-navigation/README.md:87` — раздел «Результат»
 - Изменить: `strata-navigation/api/android/strata-navigation.api`, `api/desktop/strata-navigation.api` — дамп API
 
+Lifecycle владельца хоста (`strata-navigation`):
+- Создать: `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/host/LocalNavHostLifecycleOwner.kt` — lifecycle владельца `StrataNavHost` для записей
+- Изменить: `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/host/StrataNavHost.kt:43` — отдаёт `LocalNavHostLifecycleOwner` записям
+- Изменить: `strata-navigation/build.gradle.kts:16` — `api(libs.lifecycle.runtime.compose)`
+- Изменить: `strata-navigation/README.md:64` — абзац о lifecycle владельца хоста
+- Изменить: `strata-navigation/src/desktopTest/kotlin/io/github/nakulov/strata/navigation/host/StrataNavHostSpec.kt`, `StrataNavHostSpecData.kt`, `HostEvents.kt` — случай lifecycle хоста
+- Создать: `strata-navigation/src/desktopTest/kotlin/io/github/nakulov/strata/navigation/host/HostLifecycleScreen.kt` — экран теста: какой lifecycle хоста видит запись
+- Изменить: `strata-navigation/api/android/strata-navigation.api`, `api/desktop/strata-navigation.api` — дамп API
+
 Сборка:
 - Изменить: `settings.gradle.kts:68` — модули `strata-screen`, `strata-screen-test`
 - Изменить: `gradle/libs.versions.toml` — `androidx-startup-runtime`, `lifecycle-runtime-compose`
@@ -58,7 +67,7 @@
 - Создать: `strata-screen/api/android/strata-screen.api`, `strata-screen/api/desktop/strata-screen.api` — дамп API
 
 Отвечает за ViewModel (`viewmodel`):
-- Создать: `…/screen/viewmodel/StrataViewModel.kt` — база ViewModel; вход хоста: `connect(handle, router, logger)`, `dispatchVisible()`, `dispatchHidden(reason)`, `events`
+- Создать: `…/screen/viewmodel/StrataViewModel.kt` — база ViewModel; вход хоста: `connect(handle, router, logger)`, `dispatchVisible()`, `dispatchHidden(reason)`, `events`; `actions` — действия экрана (тип `ACTIONS`), объявляет ViewModel
 - Создать: `…/screen/viewmodel/StrataScreenHostApi.kt` — opt-in служебных вызовов хоста экрана
 - Создать: `…/screen/viewmodel/VisibilityReason.kt` — причина видимости
 - Создать: `…/screen/viewmodel/ViewStateOf.kt` — `viewStateOf` на 1–8 фич
@@ -77,9 +86,9 @@
 - Создать: `…/screen/log/PlatformLogger.kt` (common, `expect`), `androidMain/…/log/PlatformLogger.android.kt`, `androidMain/…/log/AndroidLogger.kt`, `desktopMain/…/log/PlatformLogger.desktop.kt`, `desktopMain/…/log/StderrLogger.kt` — лог платформы за обёрткой
 
 Отвечает за видимость (`visibility`):
-- Создать: `…/screen/visibility/VisibilityTracker.kt` — «в композиции и lifecycle ≥ STARTED» → переходы
-- Создать: `…/screen/visibility/HideReasonSource.kt` — причина скрытия платформы
-- Создать: `…/screen/visibility/VisibilityEffect.kt` — композиция + lifecycle → трекер
+- Создать: `…/screen/visibility/VisibilityTracker.kt` — «в композиции и lifecycle ≥ STARTED» → переходы; остановка при работающем хосте — `Navigation`
+- Создать: `…/screen/visibility/HideReasonSource.kt` — причина остановки хоста на платформе
+- Создать: `…/screen/visibility/VisibilityEffect.kt` — композиция + lifecycle записи и хоста (`LocalNavHostLifecycleOwner`) → трекер
 - Создать: `…/screen/visibility/RememberHideReasonSource.kt` (`expect`), `androidMain/…/visibility/RememberHideReasonSource.android.kt`, `desktopMain/…/visibility/RememberHideReasonSource.desktop.kt`
 - Создать: `androidMain/…/visibility/ActivityHideReasonSource.kt` — причина на Android
 - Создать: `androidMain/…/visibility/StartedActivities.kt` — счёт запущенных Activity
@@ -143,6 +152,8 @@
   - **Router — фабрика `createRouter(navigator, logger)`**, а не свойство `router`: `Navigator` записи и лог есть только в композиции; Router получает лог конструктором (`groom-4.md:28` — «Router получает тот же лог»).
   - **Router не отключается**, а заменяется при каждом подключении: между поворотом и новым подключением News не теряются; Router держит только `Navigator` (держатель живёт в ViewModel Activity) — README: Router не хранит Activity.
   - **`StrataViewModel(features, eventClass)`** — тип событий View проверяется `eventClass.safeCast` без слепого `as` (как Router — `navigationClass`); без событий — `Nothing::class` (уточнение при плане).
+  - **`StrataViewModel<STATE, EVENT, ACTIONS, ROUTER>` с `abstract val actions: ACTIONS`** — тип действий экрана объявляет ViewModel, а не `StrataScreen` второй границей `VM : ACTIONS` — изменено при реализации задачи 15 (решение пользователя 2026-12-14): Kotlin не допускает у параметра типа вторую границу, если первая — параметр типа (`BOUNDS_NOT_ALLOWED_IF_BOUNDED_BY_TYPE_PARAMETER`). `ROUTER : Router<*, ACTIONS>` связывает Router с действиями в самой ViewModel; `StrataScreen` передаёт `viewModel.actions` во View и в `Router.onResult` без приведений и лямбд. ViewModel обычно реализует действия сама — `override val actions get() = this`.
+  - **Переход отличается от остановки хоста по lifecycle хоста** (`LocalNavHostLifecycleOwner` из `StrataNavHost`), а не порядком «уход из композиции раньше `ON_STOP`» — изменено при реализации задачи 15 (решение пользователя 2026-12-14, ➕ задача 14): Nav3 останавливает запись раньше её ухода из композиции («Технические детали», «Видимость»), и по прежнему правилу переход давал `AppForeground`. Правило «навигация или хост» общее, в `VisibilityTracker`; платформенные источники отвечают только «почему остановился хост» и не меняются; lifecycle владельца отдаёт `strata-navigation`: она сама подменяет `LocalLifecycleOwner` записей.
   - **В тестах ViewModel фичи настоящие**, с подменёнными зависимостями (репозиторий — мок), а не фейки `strata-core-test` (`groom-4.md`, пункт 7/7) — изменено при плане (ревью, В7): ViewModel запускает и сохраняет фичи — это API `Feature` (`start`, `saveState`, `restoreState`), а фейк — `FeatureHandle`; README модуля говорит это явно.
   - **`strata-screen-test` — `runScreenTest(router, logger, viewModelSupplier) { … }` со снимком `ScreenSnapshot`** вместо `viewModel.test(fakeRouter) { … }` (`groom-4.md`, пункт 6/7) — изменено при плане (ревью, К1 и М4, решение пользователя 2026-12-13): ViewModel с `viewStateOf` запускает сбор в `viewModelScope` уже в конструкторе — она должна создаваться после подмены `Dispatchers.Main`, поэтому сценарий получает фабрику; снимок в конце сценария даёт проверки в `then`. `saveAndRecreate()` создаёт следующую ViewModel той же фабрикой.
   - **`SavedStateHandle` — отдельная служебная ViewModel записи** (`SavedStateHolder`): ViewModel экрана создаёт пользователь, `createSavedStateHandle()` вызывается только внутри фабрики ViewModel.
@@ -161,16 +172,21 @@
   - `@Suppress("UNCHECKED_CAST")` в `viewStateOf` через `combine(List)` — подавление там, где типы выражаются;
   - `SavedStateHandle` в фабрике ViewModel через отдельный `attachStorage` — второй служебный вызов в API ViewModel;
   - `viewModel.test(…)` с готовой ViewModel и описанием «`setMain` до создания» в KDoc — ошибка остаётся возможной (ревью, К1);
-  - отдельный маркер `@StrataScreenTestApi` рядом с `@StrataScreenHostApi` — тестовому артефакту нужны те же вызовы, что и хосту.
+  - отдельный маркер `@StrataScreenTestApi` рядом с `@StrataScreenHostApi` — тестовому артефакту нужны те же вызовы, что и хосту;
+  - `VM : ACTIONS` второй границей `StrataScreen` — не компилируется (`BOUNDS_NOT_ALLOWED_IF_BOUNDED_BY_TYPE_PARAMETER`); лямбда `actionsOf: (VM) -> ACTIONS` и приведение `viewModel as ACTIONS` — связь, которую тип должен держать сам;
+  - каждый источник сам проверяет хост — Android: lifecycle Activity, десктоп: `LocalAwtWindow` свёрнуто или не показано (запасной из «Открыто»; В2, 2026-12-14) — правило «навигация или хост» дублируется по платформам; `LocalAwtWindow` — `@ExperimentalComposeUiApi`, в тестах `null`, сворачивание не проверить; lifecycle окна CMP уже даёт то же (`ComposeContainer.desktop.kt:577–585`);
+  - отложить решение о причине до ухода из композиции или следующего кадра (В3, 2026-12-14) — опора на порядок внутри Compose; при `back()` запись в композиции всю анимацию выхода, `onHidden` опоздал бы на её длину.
 
 ## Технические детали
 - Ключ фичи в `SavedStateHandle`: `strata.feature.<qualifiedName>#<номер среди фич этого класса>`, например `strata.feature.io.github.nakulov.strata.screen.fixture.feature.ScreenTestFeature#0`.
 - Порядок первого подключения: `FeatureStorage.restore` → `Feature.start(viewModelScope)` + сбор `news` → `FeatureStorage.register` → `onCreate()`.
 - Разводка News: `NavigationNews` → `Router.dispatch` (тип — `navigationClass`, иначе `IllegalStateException`), `ViewNews` → `Channel(UNLIMITED)` событий View (тип — `eventClass`, иначе `IllegalStateException`), прочее → `onNews(news)` (по умолчанию — предупреждение в лог).
-- Видимость: виден = в композиции и lifecycle ≥ STARTED. Скрытие: `ON_STOP` → `getStopReason()`; уход из композиции → `getLeaveReason()`.
-  - Android, stop: `isChangingConfigurations` → `ConfigurationChange`; другая Activity запущена → `Navigation`; иначе → `AppForeground`. Leave: `isChangingConfigurations` → `ConfigurationChange`, иначе → `Navigation`.
-  - Десктоп: stop → `AppForeground` (окно свёрнуто), leave → `Navigation`.
-- Результат: пока экран виден, `ResultEffect` собирает `receiver.hasPendingResult`, на `true` — `takeResult()` → `router.onResult(result, viewModel)` на Main.
+- Видимость: виден = в композиции и lifecycle записи ≥ STARTED. Скрытие: `ON_STOP` записи при lifecycle хоста ≥ STARTED → `Navigation`; `ON_STOP` при остановленном хосте → `getStopReason()`; уход из композиции → `getLeaveReason()`. Lifecycle хоста — `LocalNavHostLifecycleOwner` (владелец `StrataNavHost`: Activity, окно); вне `StrataNavHost` — lifecycle самого экрана.
+  - Порядок Nav3 (`navigation3-ui` 1.2.0, `lifecycle-runtime-compose` 2.11.0; эксперимент на десктопе 2026-12-14): запись получает `ON_STOP` раньше, чем уходит из композиции. `Push` и снятие хоста: `onDispose` владельца сцены (`RememberLifecycleOwner.kt:97–103`, `ON_DESTROY` вручную) доходит до записи через наблюдатель родителя (`:84–86`) в том же проходе `dispatchRememberObservers`, раньше `onDispose` эффектов записи; скрытие — в конце анимации, пока она идёт, сцена ограничена STARTED (`NavDisplay.kt:831–835`). `back()` / `Pop`: сразу, в начале анимации — запись вне стека ограничена `CREATED` (`BackStackAwareLifecycleNavEntryDecorator.kt:44–46`, `RememberLifecycleOwner.kt:108–109`). Под `StrataNavHost` `getLeaveReason()` не вызывается.
+  - Остановка хоста видна уже на `ON_STOP` записи: `LifecycleRegistry.moveToState` меняет состояние до рассылки событий (`LifecycleRegistry.kt:172`, `:180`); цепочка — Activity или окно → сцена → запись.
+  - Android, stop при остановленном хосте: `isChangingConfigurations` → `ConfigurationChange`; другая Activity запущена → `Navigation`; иначе → `AppForeground`. Leave: `isChangingConfigurations` → `ConfigurationChange`, иначе → `Navigation`.
+  - Десктоп: stop при остановленном хосте → `AppForeground` (lifecycle окна CMP свёрнутого или отсоединённого окна — `CREATED`, `ComposeContainer.desktop.kt:577–585`), leave → `Navigation`.
+- Результат: пока экран виден, `ResultEffect` собирает `receiver.hasPendingResult`, на `true` — `takeResult()` → `router.onResult(result, viewModel.actions)` на Main.
 - События View: `StrataView.Render` читает `events` в `repeatOnLifecycle(STARTED)` на `Dispatchers.Main.immediate`, `onEvent` — `suspend`, по одному. На десктопе `Dispatchers.Main` нет (`kotlinx-coroutines-swing` не подключаем): спеки, которые рисуют `StrataView` (`StrataViewSpec`, `StrataScreenSpec`), подменяют Main в теле спеки — `Dispatchers.setMain(UnconfinedTestDispatcher())` и `afterSpec { Dispatchers.resetMain() }`, как `ViewStateOfSpec`.
 - Сценарий `runScreenTest`: внутри `runTest` — `Dispatchers.setMain(UnconfinedTestDispatcher(testScheduler))`, затем фабрика ViewModel, сценарий, снимок, отмена `viewModelScope`, `resetMain`; `runTest` на JVM (Android, десктоп) завершается до возврата — снимок готов.
 - Команды проверки (README кодстайла, «Проверка»; задачи KMP-модуля — по `./gradlew :strata-navigation:tasks`): одна спека — `./gradlew :<модуль>:desktopTest --tests '*<Имя>Spec*'` или `./gradlew :<модуль>:testAndroidHostTest --tests '*<Имя>Spec*'`; модуль — `./gradlew :<модуль>:check`; дамп API — `./gradlew :<модуль>:updateLegacyAbi`; замер покрытия — `./gradlew :<модуль>:koverLog`.
@@ -204,14 +220,15 @@
   - [x] Приёмка
 - PR 7: экран на Compose собирает ViewModel, View и Router
   - [x] Задача 13: `StrataView`
-  - [ ] Задача 14: `StrataScreen`
+  - [x] Задача 14: `LocalNavHostLifecycleOwner` — переход отличается от остановки хоста ➕
+  - [ ] Задача 15: `StrataScreen`
   - [ ] Приёмка
 - PR 8: ViewModel экрана тестируется без Compose
-  - [ ] Задача 15: `strata-screen-test`
-  - [ ] Задача 16: README модуля
+  - [ ] Задача 16: `strata-screen-test`
+  - [ ] Задача 17: README модуля
   - [ ] Приёмка
 - PR 9: демо экрана Strata в sample-android
-  - [ ] Задача 17: экран-счётчик
+  - [ ] Задача 18: экран-счётчик
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -3058,7 +3075,7 @@
 - [x] Крайние случаи обработаны: своя Activity ещё в счёте на `ON_STOP`; уход из композиции после остановки lifecycle — одно скрытие
 
 ## PR 7: экран на Compose собирает ViewModel, View и Router
-**Объём:** `strata-screen/build.gradle.kts`, `view`, `host`, фикстуры `fixture/view`, `fixture/viewmodel`, UI-спеки; ≈ 18 файлов
+**Объём:** `strata-navigation` — lifecycle владельца хоста (`host`, сборка, README, дампы, спека хоста); `strata-screen/build.gradle.kts`, `visibility`, `view`, `host`, фикстуры `fixture/view`, `fixture/viewmodel`, UI-спеки; ≈ 33 файла
 
 ### Задача 13: `StrataView`
 - Изменить: `strata-screen/build.gradle.kts` — `commonTest` Compose, `desktopTest` держатель навигации
@@ -3285,14 +3302,501 @@
 - [x] 4. Запустить `./gradlew :strata-screen:updateLegacyAbi`, затем `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
 - [x] 5. Коммит — тест и код вместе
 
-### Задача 14: `StrataScreen`
+### Задача 14: `LocalNavHostLifecycleOwner` — переход отличается от остановки хоста ➕
+- Изменить: `strata-navigation/build.gradle.kts:16` — `api(libs.lifecycle.runtime.compose)`
+- Создать: `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/host/LocalNavHostLifecycleOwner.kt`
+- Изменить: `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/host/StrataNavHost.kt:43` — `LocalNavHostLifecycleOwner` записям
+- Изменить: `strata-navigation/README.md:64` — абзац о lifecycle владельца хоста
+- Изменить: `strata-navigation/src/desktopTest/kotlin/io/github/nakulov/strata/navigation/host/HostEvents.kt`, `StrataNavHostSpec.kt`, `StrataNavHostSpecData.kt` — случай lifecycle хоста
+- Создать: `strata-navigation/src/desktopTest/kotlin/io/github/nakulov/strata/navigation/host/HostLifecycleScreen.kt`
+- Изменить: `strata-navigation/api/android/strata-navigation.api`, `strata-navigation/api/desktop/strata-navigation.api` — дамп
+- Изменить: `strata-screen/src/commonMain/kotlin/io/github/nakulov/strata/screen/visibility/VisibilityTracker.kt` — `hostLifecycle`, причина остановки
+- Изменить: `strata-screen/src/commonMain/kotlin/io/github/nakulov/strata/screen/visibility/VisibilityEffect.kt` — lifecycle хоста из `LocalNavHostLifecycleOwner`
+- Изменить: `strata-screen/src/commonMain/kotlin/io/github/nakulov/strata/screen/visibility/HideReasonSource.kt:8` — комментарий `getStopReason`
+- Изменить: `strata-screen/src/commonTest/kotlin/io/github/nakulov/strata/screen/visibility/VisibilityTrackerSpec.kt`, `strata-screen/src/desktopTest/kotlin/io/github/nakulov/strata/screen/visibility/VisibilityEffectSpec.kt` — случаи хоста
+
+- [x] 1. Тест. Задача добавлена при реализации задачи 15 (решение пользователя 2026-12-14, вариант В1): Nav3 останавливает lifecycle записи раньше её ухода из композиции, и переход давал `AppForeground` («Технические детали», «Видимость»). Правка слитых файлов задач 9 и 12 и `strata-navigation` (блок 6, PR #51).
+  `strata-navigation/src/desktopTest/…/host/HostEvents.kt` — импорт `androidx.lifecycle.LifecycleOwner` первым; метод после `onViewModelCleared`:
+  ```kotlin
+
+      fun onHostLifecycleOwner(owner: LifecycleOwner?)
+  ```
+  `strata-navigation/src/desktopTest/…/host/HostLifecycleScreen.kt`:
+  ```kotlin
+  package io.github.nakulov.strata.navigation.host
+
+  import androidx.compose.runtime.Composable
+  import androidx.compose.runtime.LaunchedEffect
+
+  // Экран теста хоста: сообщает, чей lifecycle запись видит как lifecycle владельца хоста.
+  @Composable
+  fun HostLifecycleScreen(events: HostEvents) {
+      val hostLifecycleOwner = LocalNavHostLifecycleOwner.current
+      LaunchedEffect(hostLifecycleOwner) {
+          events.onHostLifecycleOwner(hostLifecycleOwner)
+      }
+  }
+  ```
+  `strata-navigation/src/desktopTest/…/host/StrataNavHostSpecData.kt` — после `makeRepeatedItemScreens`:
+  ```kotlin
+  fun makeHostLifecycleScreens(events: HostEvents): Screens {
+      return Screens(setOf(screen<TestRoute.Home> { _ -> HostLifecycleScreen(events) }))
+  }
+  ```
+  `strata-navigation/src/desktopTest/…/host/StrataNavHostSpec.kt` — импорты `androidx.compose.runtime.CompositionLocalProvider` (перед `androidx.compose.ui.geometry.Offset`), `androidx.lifecycle.LifecycleOwner`, `androidx.lifecycle.compose.LocalLifecycleOwner` (после `androidx.compose.ui.test.runComposeUiTest`); случай последним в спеке:
+  ```kotlin
+      given(name = "запись видит lifecycle владельца хоста, а не свой") {
+          val hostOwner = mockk<LifecycleOwner>(relaxed = true)
+          val lifecycleHolder = createDetachedNavigationHolder(
+              makeHostLifecycleScreens(events),
+              TestRoute.Home,
+              logger,
+          )
+          excludeRecords { events.equals(any()) }
+          `when` {
+              runComposeUiTest {
+                  setContent {
+                      CompositionLocalProvider(LocalLifecycleOwner provides hostOwner) {
+                          StrataNavHost(lifecycleHolder)
+                      }
+                  }
+                  waitForIdle()
+              }
+              then {
+                  verifySequence { events.onHostLifecycleOwner(hostOwner) }
+              }
+          }
+      }
+  ```
+  `strata-screen/src/commonTest/…/visibility/VisibilityTrackerSpec.kt` — целиком:
+  ```kotlin
+  package io.github.nakulov.strata.screen.visibility
+
+  import androidx.lifecycle.Lifecycle
+  import io.github.nakulov.kotestkit.then
+  import io.github.nakulov.kotestkit.`when`
+  import io.github.nakulov.strata.screen.viewmodel.VisibilityReason
+  import io.kotest.core.spec.IsolationMode
+  import io.kotest.core.spec.style.BehaviorSpec
+  import io.mockk.confirmVerified
+  import io.mockk.every
+  import io.mockk.mockk
+  import io.mockk.verifySequence
+
+  class VisibilityTrackerSpec : BehaviorSpec({
+      isolationMode = IsolationMode.InstancePerRoot
+
+      val reasonSource = mockk<HideReasonSource> {
+          every { getStopReason() } returns VisibilityReason.AppForeground
+          every { getLeaveReason() } returns VisibilityReason.Navigation
+      }
+      val hostLifecycle = mockk<Lifecycle>()
+      val visibleAction = mockk<() -> Unit>(relaxed = true)
+      val hiddenConsumer = mockk<(VisibilityReason) -> Unit>(relaxed = true)
+      val tracker = VisibilityTracker(
+          reasonSource = reasonSource,
+          hostLifecycle = hostLifecycle,
+          visibleAction = visibleAction,
+          hiddenConsumer = hiddenConsumer,
+      )
+
+      given(name = "в композиции, lifecycle ещё не запущен") {
+          `when` {
+              tracker.enterComposition()
+              then {
+                  confirmVerified(visibleAction, hiddenConsumer)
+              }
+          }
+      }
+      given(name = "lifecycle экрана остановлен вместе с хостом") {
+          every { hostLifecycle.currentState } returns Lifecycle.State.CREATED
+          `when` {
+              tracker.enterComposition()
+              tracker.onLifecycleEvent(Lifecycle.Event.ON_START)
+              tracker.onLifecycleEvent(Lifecycle.Event.ON_RESUME)
+              tracker.onLifecycleEvent(Lifecycle.Event.ON_STOP)
+              then {
+                  verifySequence {
+                      visibleAction()
+                      hiddenConsumer(VisibilityReason.AppForeground)
+                  }
+              }
+          }
+      }
+      given(name = "lifecycle экрана остановлен, хост работает") {
+          every { hostLifecycle.currentState } returns Lifecycle.State.RESUMED
+          `when` {
+              tracker.enterComposition()
+              tracker.onLifecycleEvent(Lifecycle.Event.ON_START)
+              tracker.onLifecycleEvent(Lifecycle.Event.ON_STOP)
+              then {
+                  verifySequence {
+                      visibleAction()
+                      hiddenConsumer(VisibilityReason.Navigation)
+                  }
+              }
+          }
+      }
+      given(name = "уход из композиции видимого экрана") {
+          `when` {
+              tracker.onLifecycleEvent(Lifecycle.Event.ON_START)
+              tracker.enterComposition()
+              tracker.leaveComposition()
+              then {
+                  verifySequence {
+                      visibleAction()
+                      hiddenConsumer(VisibilityReason.Navigation)
+                  }
+              }
+          }
+      }
+      given(name = "уход из композиции после остановки lifecycle") {
+          every { hostLifecycle.currentState } returns Lifecycle.State.CREATED
+          `when` {
+              tracker.enterComposition()
+              tracker.onLifecycleEvent(Lifecycle.Event.ON_START)
+              tracker.onLifecycleEvent(Lifecycle.Event.ON_STOP)
+              tracker.leaveComposition()
+              then {
+                  verifySequence {
+                      visibleAction()
+                      hiddenConsumer(VisibilityReason.AppForeground)
+                  }
+              }
+          }
+      }
+  })
+  ```
+  `strata-screen/src/desktopTest/…/visibility/VisibilityEffectSpec.kt` — целиком:
+  ```kotlin
+  package io.github.nakulov.strata.screen.visibility
+
+  import androidx.compose.runtime.CompositionLocalProvider
+  import androidx.compose.runtime.mutableStateOf
+  import androidx.compose.ui.test.ExperimentalTestApi
+  import androidx.compose.ui.test.runComposeUiTest
+  import androidx.lifecycle.Lifecycle
+  import androidx.lifecycle.LifecycleOwner
+  import androidx.lifecycle.LifecycleRegistry
+  import androidx.lifecycle.compose.LocalLifecycleOwner
+  import io.github.nakulov.kotestkit.then
+  import io.github.nakulov.kotestkit.`when`
+  import io.github.nakulov.strata.navigation.host.LocalNavHostLifecycleOwner
+  import io.github.nakulov.strata.screen.viewmodel.VisibilityReason
+  import io.kotest.core.spec.IsolationMode
+  import io.kotest.core.spec.style.BehaviorSpec
+  import io.mockk.every
+  import io.mockk.excludeRecords
+  import io.mockk.mockk
+  import io.mockk.verifySequence
+
+  @OptIn(ExperimentalTestApi::class)
+  class VisibilityEffectSpec : BehaviorSpec({
+      isolationMode = IsolationMode.InstancePerRoot
+
+      val visibleAction = mockk<() -> Unit>(relaxed = true)
+      val hiddenConsumer = mockk<(VisibilityReason) -> Unit>(relaxed = true)
+      excludeRecords {
+          visibleAction.equals(any())
+          hiddenConsumer.equals(any())
+      }
+      val isShown = mutableStateOf(value = true)
+      val hostLifecycle = mockk<Lifecycle> {
+          every { currentState } returns Lifecycle.State.RESUMED
+      }
+      val hostOwner = mockk<LifecycleOwner> {
+          every { lifecycle } returns hostLifecycle
+      }
+      val screenOwner = mockk<LifecycleOwner>()
+      val screenLifecycle = LifecycleRegistry.createUnsafe(screenOwner)
+
+      given(name = "экран показан и снят из композиции") {
+          `when` {
+              runComposeUiTest {
+                  setContent {
+                      VisibilityHost(
+                          isShown = isShown.value,
+                          visibleAction = visibleAction,
+                          hiddenConsumer = hiddenConsumer,
+                      )
+                  }
+                  waitForIdle()
+                  isShown.value = false
+                  waitForIdle()
+              }
+              then {
+                  verifySequence {
+                      visibleAction()
+                      hiddenConsumer(VisibilityReason.Navigation)
+                  }
+              }
+          }
+      }
+      given(name = "в хосте навигации lifecycle экрана остановлен, хост работает") {
+          every { screenOwner.lifecycle } returns screenLifecycle
+          screenLifecycle.currentState = Lifecycle.State.RESUMED
+          `when` {
+              runComposeUiTest {
+                  setContent {
+                      CompositionLocalProvider(
+                          LocalNavHostLifecycleOwner provides hostOwner,
+                          LocalLifecycleOwner provides screenOwner,
+                      ) {
+                          VisibilityHost(
+                              isShown = isShown.value,
+                              visibleAction = visibleAction,
+                              hiddenConsumer = hiddenConsumer,
+                          )
+                      }
+                  }
+                  waitForIdle()
+                  runOnIdle { screenLifecycle.currentState = Lifecycle.State.CREATED }
+                  waitForIdle()
+              }
+              then {
+                  verifySequence {
+                      visibleAction()
+                      hiddenConsumer(VisibilityReason.Navigation)
+                  }
+              }
+          }
+      }
+      given(name = "вне хоста навигации lifecycle экрана остановлен") {
+          every { screenOwner.lifecycle } returns screenLifecycle
+          screenLifecycle.currentState = Lifecycle.State.RESUMED
+          `when` {
+              runComposeUiTest {
+                  setContent {
+                      CompositionLocalProvider(LocalLifecycleOwner provides screenOwner) {
+                          VisibilityHost(
+                              isShown = isShown.value,
+                              visibleAction = visibleAction,
+                              hiddenConsumer = hiddenConsumer,
+                          )
+                      }
+                  }
+                  waitForIdle()
+                  runOnIdle { screenLifecycle.currentState = Lifecycle.State.CREATED }
+                  waitForIdle()
+              }
+              then {
+                  verifySequence {
+                      visibleAction()
+                      hiddenConsumer(VisibilityReason.AppForeground)
+                  }
+              }
+          }
+      }
+  })
+  ```
+- [x] 2. Минимальный код. `strata-navigation/build.gradle.kts` — в `commonMain.dependencies` после `api(libs.lifecycle.viewmodel.compose)`: `api(libs.lifecycle.runtime.compose)` (`LocalLifecycleOwner` в коде, `LifecycleOwner` в публичном API; у `navigation3-ui` эта библиотека только во время выполнения).
+  `strata-navigation/src/commonMain/…/host/LocalNavHostLifecycleOwner.kt`:
+  ```kotlin
+  package io.github.nakulov.strata.navigation.host
+
+  import androidx.compose.runtime.ProvidableCompositionLocal
+  import androidx.compose.runtime.staticCompositionLocalOf
+  import androidx.lifecycle.LifecycleOwner
+
+  /**
+   * Lifecycle владельца `StrataNavHost` — Activity или окна. `LocalLifecycleOwner` записи Navigation 3 останавливает и
+   * при переходах; этот останавливается, только когда остановлен сам владелец. Вне `StrataNavHost` — `null`.
+   */
+  public val LocalNavHostLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner?> =
+      staticCompositionLocalOf { null }
+  ```
+  `strata-navigation/src/commonMain/…/host/StrataNavHost.kt` — импорты `androidx.compose.runtime.CompositionLocalProvider` (после `androidx.compose.runtime.Composable`), `androidx.lifecycle.compose.LocalLifecycleOwner` (после `androidx.compose.ui.Modifier`); в KDoc `` [sceneStrategies] — свои стратегии показа после диалога, [transitions] — переходы. `` → `` [sceneStrategies] — свои стратегии показа после диалога, [transitions] — переходы. Записи видят lifecycle `` + новая строка KDoc `` * владельца хоста — [LocalNavHostLifecycleOwner]. ``; вызов `NavDisplay(…)` (`:43–51`) заменить:
+  ```kotlin
+      val hostLifecycleOwner = LocalLifecycleOwner.current
+      CompositionLocalProvider(LocalNavHostLifecycleOwner provides hostLifecycleOwner) {
+          NavDisplay(
+              entries = decoratedEntries,
+              modifier = modifier,
+              sceneStrategies = listOf(sceneStrategy),
+              transitionSpec = transitions.forwardFunction,
+              popTransitionSpec = transitions.backwardFunction,
+              predictivePopTransitionSpec = transitions.predictiveBackFunction,
+              onBack = { holder.back() },
+          )
+      }
+  ```
+  `strata-navigation/README.md` — после абзаца `` `StrataNavHost(holder, modifier, sceneStrategies, transitions)` … `StrataTransitions.default`. `` (`:64–66`) пустая строка и абзац:
+  ```markdown
+  Запись видит lifecycle владельца хоста — Activity или окна — в `LocalNavHostLifecycleOwner`: свой `LocalLifecycleOwner`
+  записи Navigation 3 останавливает и при переходе, раньше ухода записи из композиции; lifecycle владельца
+  останавливается, только когда остановлен он сам. Так `strata-screen` отличает переход от ухода в фон.
+  ```
+  `strata-screen/src/commonMain/…/visibility/VisibilityTracker.kt` — целиком:
+  ```kotlin
+  package io.github.nakulov.strata.screen.visibility
+
+  import androidx.lifecycle.Lifecycle
+  import io.github.nakulov.strata.screen.viewmodel.VisibilityReason
+
+  // Экран виден, пока View в композиции и lifecycle ≥ STARTED; трекер сообщает только переходы.
+  // hostLifecycle — lifecycle владельца хоста (Activity, окно): Navigation 3 останавливает lifecycle записи и при
+  // переходе, раньше ухода из композиции; хост при этом работает.
+  internal class VisibilityTracker(
+      private val reasonSource: HideReasonSource,
+      private val hostLifecycle: Lifecycle,
+      private val visibleAction: () -> Unit,
+      private val hiddenConsumer: (VisibilityReason) -> Unit,
+  ) {
+
+      private var isInComposition = false
+      private var isStarted = false
+
+      fun enterComposition() {
+          isInComposition = true
+          showIfVisible()
+      }
+
+      fun leaveComposition() {
+          if (isVisible()) {
+              hiddenConsumer(reasonSource.getLeaveReason())
+          }
+          isInComposition = false
+      }
+
+      fun onLifecycleEvent(event: Lifecycle.Event) {
+          when (event) {
+              Lifecycle.Event.ON_START -> start()
+
+              Lifecycle.Event.ON_STOP -> stop()
+
+              else -> {
+                  // Видимость меняют только ON_START и ON_STOP.
+              }
+          }
+      }
+
+      private fun start() {
+          isStarted = true
+          showIfVisible()
+      }
+
+      private fun stop() {
+          if (isVisible()) {
+              hiddenConsumer(getStopReason())
+          }
+          isStarted = false
+      }
+
+      // LifecycleRegistry хоста меняет состояние до рассылки событий: остановка хоста видна уже на ON_STOP записи.
+      private fun getStopReason(): VisibilityReason {
+          val isHostStarted = hostLifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
+          return if (isHostStarted) VisibilityReason.Navigation else reasonSource.getStopReason()
+      }
+
+      private fun showIfVisible() {
+          if (isVisible()) {
+              visibleAction()
+          }
+      }
+
+      private fun isVisible(): Boolean = isInComposition && isStarted
+  }
+  ```
+  `strata-screen/src/commonMain/…/visibility/VisibilityEffect.kt` — целиком:
+  ```kotlin
+  package io.github.nakulov.strata.screen.visibility
+
+  import androidx.compose.runtime.Composable
+  import androidx.compose.runtime.DisposableEffect
+  import androidx.compose.runtime.getValue
+  import androidx.compose.runtime.rememberUpdatedState
+  import androidx.lifecycle.LifecycleEventObserver
+  import androidx.lifecycle.compose.LocalLifecycleOwner
+  import io.github.nakulov.strata.navigation.host.LocalNavHostLifecycleOwner
+  import io.github.nakulov.strata.screen.viewmodel.VisibilityReason
+
+  // Видимость экрана из композиции и lifecycle: вход и уход View, ON_START и ON_STOP — в VisibilityTracker.
+  // Вне StrataNavHost lifecycle экрана и есть lifecycle хоста.
+  @Composable
+  internal fun VisibilityEffect(visibleAction: () -> Unit, hiddenConsumer: (VisibilityReason) -> Unit) {
+      val lifecycle = LocalLifecycleOwner.current.lifecycle
+      val hostLifecycle = LocalNavHostLifecycleOwner.current?.lifecycle ?: lifecycle
+      val reasonSource = rememberHideReasonSource()
+      val currentVisibleAction by rememberUpdatedState(visibleAction)
+      val currentHiddenConsumer by rememberUpdatedState(hiddenConsumer)
+      DisposableEffect(lifecycle, hostLifecycle, reasonSource) {
+          val tracker = VisibilityTracker(
+              reasonSource = reasonSource,
+              hostLifecycle = hostLifecycle,
+              visibleAction = { currentVisibleAction() },
+              hiddenConsumer = { reason -> currentHiddenConsumer(reason) },
+          )
+          val observer = LifecycleEventObserver { _, event -> tracker.onLifecycleEvent(event) }
+          tracker.enterComposition()
+          lifecycle.addObserver(observer)
+          onDispose {
+              lifecycle.removeObserver(observer)
+              tracker.leaveComposition()
+          }
+      }
+  }
+  ```
+  `strata-screen/src/commonMain/…/visibility/HideReasonSource.kt:8` — `// lifecycle экрана опустился ниже STARTED.` → `// Хост экрана — Activity или окно — остановлен, lifecycle экрана опустился ниже STARTED вместе с ним.`
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StrataNavHostSpec*'` — `BUILD SUCCESSFUL`; `onHostLifecycleOwner(null)` — ⚠️ локал не дошёл до записи: остановиться, сообщить с выводом. Затем `./gradlew :strata-screen:desktopTest --tests '*VisibilityTrackerSpec*' --tests '*VisibilityEffectSpec*'` — `BUILD SUCCESSFUL`; `hidden(AppForeground)` в случае «в хосте навигации…» — ⚠️ `VisibilityEffect` не берёт lifecycle хоста из локала: остановиться и сообщить
+- [x] 4. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — в обоих дампах `LocalNavHostLifecycleOwnerKt.getLocalNavHostLifecycleOwner`; затем `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL` (строки detekt «There were 3 compiler errors found during analysis» в `detektMainDesktop` / `detektMainAndroid` были и до задачи — не ошибка); `./gradlew :strata-screen:check --continue` — падают только `StrataScreenSpec` и detekt `MaxLineLength` в её файле: это незакоммиченная задача 15 (её шаг 5), не ⚠️; любое другое падение — ⚠️ остановиться и сообщить. Дамп `strata-screen` не трогать: API модуля не меняется (`VisibilityEffect`, `VisibilityTracker` — `internal`), а `updateLegacyAbi` записал бы в дамп незакоммиченный API задачи 15
+- [x] 5. Порог `strata-navigation` — шаг «Порог» из «Технических деталей»
+- [x] 6. Коммит — тест, код, README, дамп и порог вместе; только файлы задачи 14: незакоммиченные файлы задачи 15 в коммит не входят
+
+### Задача 15: `StrataScreen`
+- Изменить: `strata-screen/src/commonMain/kotlin/io/github/nakulov/strata/screen/viewmodel/StrataViewModel.kt` — параметр типа `ACTIONS`, `abstract val actions`
+- Изменить: `strata-screen/src/commonMain/kotlin/io/github/nakulov/strata/screen/viewmodel/ViewStateOf.kt` — приёмник `StrataViewModel<*, *, *, *>`
+- Изменить: `strata-screen/src/desktopTest/kotlin/io/github/nakulov/strata/screen/viewmodel/ArityViewModel.kt` — `ACTIONS`, `actions`
 - Создать: `strata-screen/src/commonMain/kotlin/io/github/nakulov/strata/screen/host/StrataScreen.kt`, `SavedStateHolder.kt`, `ResultEffect.kt`
 - Создать: `strata-screen/src/commonTest/kotlin/io/github/nakulov/strata/screen/fixture/view/TestScreen.kt`
-- Изменить: `strata-screen/src/commonTest/kotlin/io/github/nakulov/strata/screen/fixture/viewmodel/TestViewModel.kt` — `newsOnHidden`
+- Изменить: `strata-screen/src/commonTest/kotlin/io/github/nakulov/strata/screen/fixture/viewmodel/TestViewModel.kt` — `ACTIONS`, `actions`, `newsOnHidden`
 - Создать: `strata-screen/src/desktopTest/kotlin/io/github/nakulov/strata/screen/host/TestHost.kt`, `StrataScreenSpec.kt`, `StrataScreenSpecData.kt`
 - Изменить: дамп API `strata-screen`
 
-- [ ] 1. Тест. `fixture/viewmodel/TestViewModel.kt` — параметр конструктора после `screenEvents`: `private val newsOnHidden: ScreenTestNews? = null,`; `onHidden` целиком:
+- [ ] 1. Тип действий — у ViewModel (правка слитого `StrataViewModel`: у `StrataScreen` одна граница `VM`, вторая граница-параметр типа не компилируется). Отдельного теста нет: `actions` — абстрактное свойство без логики, его читают `StrataScreenSpec` (View вызывает действия, Router получает их в `onResult`) и `TestViewModel`. `viewmodel/StrataViewModel.kt` — в KDoc класса: `` `Nothing::class`. Методы жизненного цикла вызывает только хост экрана. `` → `` `Nothing::class`. Действия экрана — [actions]. Методы жизненного цикла вызывает только хост экрана. ``; объявление и свойство после `viewState`:
+  ```kotlin
+  public abstract class StrataViewModel<STATE, EVENT : ViewNews, ACTIONS, ROUTER : Router<*, ACTIONS>>(
+      private val features: List<Feature<*, *, *, *>>,
+      private val eventClass: KClass<EVENT>,
+  ) : ViewModel() {
+
+      /** Состояние View — `viewStateOf(feature) { state -> … }`. */
+      public abstract val viewState: StateFlow<STATE>
+
+      /**
+       * Действия экрана: View вызывает их, Router передаёт в них результат экрана сверху. Обычно ViewModel
+       * реализует [ACTIONS] сама — `override val actions: SearchActions get() = this`.
+       */
+      public abstract val actions: ACTIONS
+  ```
+  `viewmodel/ViewStateOf.kt` — во всех восьми перегрузках приёмник `StrataViewModel<*, *, *>.` → `StrataViewModel<*, *, *, *>.`. `fixture/viewmodel/TestViewModel.kt` — объявление и свойство после `viewState`:
+  ```kotlin
+  ) : StrataViewModel<Int, ScreenTestNews.Shown, ScreenTestActions, TestRouter>(
+      features = listOf(feature),
+      eventClass = ScreenTestNews.Shown::class,
+  ),
+      ScreenTestActions {
+
+      override val viewState: StateFlow<Int> = feature.state
+
+      override val actions: ScreenTestActions
+          get() = this
+  ```
+  `desktopTest/…/viewmodel/ArityViewModel.kt` — импорт `io.github.nakulov.strata.screen.fixture.viewmodel.ScreenTestActions` после импорта `TestRouter`; объявление и свойство перед `viewState`:
+  ```kotlin
+  ) : StrataViewModel<String, ScreenTestNews.Shown, ScreenTestActions, TestRouter>(
+      features = registered,
+      eventClass = ScreenTestNews.Shown::class,
+  ) {
+
+      // Действия не проверяются: тест — про состояние View.
+      override val actions: ScreenTestActions = object : ScreenTestActions {
+          override fun emit(news: ScreenTestNews) = Unit
+      }
+
+      override val viewState: StateFlow<String> = viewStateOf(feature1) { value1 -> "$value1" }
+  ```
+- [ ] 2. Запустить `./gradlew :strata-screen:compileTestKotlinDesktop`, затем `./gradlew :strata-screen:desktopTest --tests '*StrataViewModelSpec*'` и `--tests '*ViewStateOfSpec*'` — `BUILD SUCCESSFUL`
+- [x] 3. Тест. `fixture/viewmodel/TestViewModel.kt` — параметр конструктора после `screenEvents`: `private val newsOnHidden: ScreenTestNews? = null,`; `onHidden` целиком:
   ```kotlin
       // newsOnHidden — News, которую фича выпускает, пока экран скрыт: событие View должно дождаться возврата.
       override fun onHidden(reason: VisibilityReason) {
@@ -3442,6 +3946,7 @@
   import io.kotest.core.spec.IsolationMode
   import io.kotest.core.spec.style.BehaviorSpec
   import io.mockk.confirmVerified
+  import io.mockk.excludeRecords
   import io.mockk.mockk
   import io.mockk.verifySequence
   import kotlinx.coroutines.Dispatchers
@@ -3455,12 +3960,15 @@
   class StrataScreenSpec : BehaviorSpec({
       isolationMode = IsolationMode.InstancePerRoot
 
-      // Main нужен StrataView (события на Dispatchers.Main.immediate) и viewModelScope; на десктопе его нет — подмена до теста.
+      // Main нужен StrataView (события на Dispatchers.Main.immediate) и viewModelScope; на десктопе его нет —
+      // подмена до теста.
       Dispatchers.setMain(UnconfinedTestDispatcher())
       afterSpec { Dispatchers.resetMain() }
 
       val events = mockk<ScreenTestEvents>(relaxUnitFun = true)
       val logger = mockk<StrataScreenLogger>(relaxUnitFun = true)
+      // Лог — ключ remember в StrataScreen: Compose сравнивает его equals, это не вызов лога.
+      excludeRecords { logger.equals(any()) }
       val navigationLogger = mockk<StrataNavigationLogger>(relaxUnitFun = true)
       val isShown = mutableStateOf(value = true)
 
@@ -3660,7 +4168,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код. `host/SavedStateHolder.kt`:
+- [ ] 4. Минимальный код. `host/SavedStateHolder.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.host
 
@@ -3737,9 +4245,15 @@
    * обычная фабрика, экран — в `remember`: `screen<SearchRoute> { _ -> remember { SearchScreen(deps) }.Content() }`.
    * [viewModelClass] — ключ ViewModel в хранилище записи: `SearchViewModel::class`.
    */
-  public abstract class StrataScreen<STATE, EVENT : ViewNews, ACTIONS, ROUTER : Router<*, ACTIONS>, VM>(
+  public abstract class StrataScreen<
+      STATE,
+      EVENT : ViewNews,
+      ACTIONS,
+      ROUTER : Router<*, ACTIONS>,
+      VM : StrataViewModel<STATE, EVENT, ACTIONS, ROUTER>,
+      >(
       private val viewModelClass: KClass<VM>,
-  ) where VM : StrataViewModel<STATE, EVENT, ROUTER>, VM : ACTIONS {
+  ) {
 
       public abstract val view: StrataView<STATE, EVENT, ACTIONS>
 
@@ -3769,12 +4283,12 @@
           ResultEffect(
               isVisible = isVisible,
               receiver = LocalResultReceiver.current,
-              resultConsumer = { result -> router.onResult(result, screenViewModel) },
+              resultConsumer = { result -> router.onResult(result, screenViewModel.actions) },
           )
           view.Render(
               viewState = screenViewModel.viewState,
               events = screenViewModel.events,
-              actions = screenViewModel,
+              actions = screenViewModel.actions,
           )
       }
 
@@ -3810,20 +4324,20 @@
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*StrataScreenSpec*'` — `BUILD SUCCESSFUL`; `IllegalStateException` про `Dispatchers.Main` — ⚠️ подмена Main в спеке не сработала: остановиться и сообщить; случаи перехода не дают `onHidden` при `Push(Next)` — ⚠️ Nav3 держит запись в композиции дольше ожидаемого: остановиться, сообщить с выводом
-- [ ] 4. Запустить `./gradlew :strata-screen:updateLegacyAbi`, затем `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Порог `strata-screen` — шаг «Порог» из «Технических деталей»
-- [ ] 6. Коммит — тест, код, дамп и порог вместе
+- [ ] 5. `StrataScreenSpec.kt` в рабочей папке привести к коду шага 3 (дополнен 2026-12-14): `excludeRecords { logger.equals(any()) }` после `logger` — Compose сравнивает лог как ключ `remember(navigator, logger)` в `StrataScreen`, и без исключения `verifySequence { logger.warn }` и `confirmVerified(logger)` видят вызовы `equals`; комментарий о Main — в две строки (detekt `MaxLineLength`). Запустить `./gradlew :strata-screen:desktopTest --tests '*StrataScreenSpec*'` — `BUILD SUCCESSFUL`, все причины — `Navigation`: Nav3 останавливает запись раньше ухода из композиции, переход от остановки хоста отличает lifecycle хоста из задачи 14 («Технические детали», «Видимость»); `IllegalStateException` про `Dispatchers.Main` — ⚠️ подмена Main в спеке не сработала: остановиться и сообщить; `onHidden(AppForeground)` или `onVisible(AppForeground)` в случаях перехода — ⚠️ запись не видит lifecycle хоста (`LocalNavHostLifecycleOwner` задачи 14 не дошёл до `VisibilityEffect`): остановиться, сообщить с выводом
+- [ ] 6. Запустить `./gradlew :strata-screen:updateLegacyAbi`, затем `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [ ] 7. Порог `strata-screen` — шаг «Порог» из «Технических деталей»
+- [ ] 8. Коммит — тест, код, дамп и порог вместе
 
 ### Приёмка
 - [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
 - [ ] Что даёт этот PR — проверено: `onCreate` → `onVisible`, событие View, News навигации → команда, результат диалога и полноэкранного экрана → `Router.onResult`, уход и возврат
-- [ ] Крайние случаи обработаны: экран под диалогом без `onHidden`; событие при скрытом экране — после возврата один раз; результат забирается и без `onVisible`
+- [ ] Крайние случаи обработаны: экран под диалогом без `onHidden`; событие при скрытом экране — после возврата один раз; результат забирается и без `onVisible`; переход по стеку — `Navigation`, хотя Nav3 останавливает запись раньше ухода из композиции; вне хоста навигации остановка экрана — причина платформы
 
 ## PR 8: ViewModel экрана тестируется без Compose
 **Объём:** `settings.gradle.kts`, модуль `strata-screen-test`, `strata-screen/README.md`; ≈ 20 файлов
 
-### Задача 15: `strata-screen-test`
+### Задача 16: `strata-screen-test`
 - Изменить: `settings.gradle.kts` — `include(":strata-screen-test")`
 - Создать: `strata-screen-test/build.gradle.kts`, `api/android/strata-screen-test.api`, `api/desktop/strata-screen-test.api`
 - Создать: `strata-screen-test/src/commonMain/kotlin/io/github/nakulov/strata/screen/test/RunScreenTest.kt`, `ScreenTestScope.kt`, `ScreenSnapshot.kt`
@@ -4036,10 +4550,13 @@
   class SampleViewModel(
       private val feature: SampleFeature,
       private val screenEvents: SampleEvents,
-  ) : StrataViewModel<Int, SampleNews.Shown, SampleRouter>(
+  ) : StrataViewModel<Int, SampleNews.Shown, SampleViewModel, SampleRouter>(
       features = listOf(feature),
       eventClass = SampleNews.Shown::class,
   ) {
+
+      override val actions: SampleViewModel
+          get() = this
 
       override val viewState: StateFlow<Int> = viewStateOf(feature) { count -> count }
 
@@ -4194,7 +4711,13 @@
    * новая.
    */
   @OptIn(ExperimentalCoroutinesApi::class, StrataScreenHostApi::class)
-  public class ScreenTestScope<STATE, EVENT : ViewNews, ROUTER : Router<*, *>, VM : StrataViewModel<STATE, EVENT, ROUTER>>
+  public class ScreenTestScope<
+      STATE,
+      EVENT : ViewNews,
+      ACTIONS,
+      ROUTER : Router<*, ACTIONS>,
+      VM : StrataViewModel<STATE, EVENT, ACTIONS, ROUTER>,
+      >
   internal constructor(
       private val router: ROUTER,
       private val logger: StrataScreenLogger,
@@ -4300,11 +4823,17 @@
    * ```
    */
   @OptIn(ExperimentalCoroutinesApi::class)
-  public fun <STATE, EVENT : ViewNews, ROUTER : Router<*, *>, VM : StrataViewModel<STATE, EVENT, ROUTER>> runScreenTest(
+  public fun <
+      STATE,
+      EVENT : ViewNews,
+      ACTIONS,
+      ROUTER : Router<*, ACTIONS>,
+      VM : StrataViewModel<STATE, EVENT, ACTIONS, ROUTER>,
+      > runScreenTest(
       router: ROUTER,
       logger: StrataScreenLogger,
       viewModelSupplier: () -> VM,
-      scenarioConsumer: ScreenTestScope<STATE, EVENT, ROUTER, VM>.() -> Unit,
+      scenarioConsumer: ScreenTestScope<STATE, EVENT, ACTIONS, ROUTER, VM>.() -> Unit,
   ): ScreenSnapshot<STATE, EVENT> {
       var snapshot: ScreenSnapshot<STATE, EVENT>? = null
       // runTest на JVM (Android, десктоп) завершается до возврата: снимок готов к return.
@@ -4332,7 +4861,7 @@
 - [ ] 5. Порог `strata-screen-test` — шаг «Порог» из «Технических деталей» (первый замер модуля)
 - [ ] 6. Коммит — тест, код, дамп и порог вместе
 
-### Задача 16: README модуля
+### Задача 17: README модуля
 - Создать: `strata-screen/README.md`
 
 Тест: не применим — документация.
@@ -4350,12 +4879,15 @@
   class SearchViewModel(
       private val search: SearchFeature,
       private val mapper: SearchViewStateMapper,
-  ) : StrataViewModel<SearchViewState, SearchEvent, SearchRouter>(
+  ) : StrataViewModel<SearchViewState, SearchEvent, SearchActions, SearchRouter>(
       features = listOf(search),
       eventClass = SearchEvent::class,
   ), SearchActions {
 
       override val viewState = viewStateOf(search) { state -> mapper.map(state) }
+
+      override val actions: SearchActions
+          get() = this
 
       override fun search(query: String) {
           search.accept(SearchAction.Query(query))
@@ -4374,6 +4906,7 @@
 
   - `features` — фичи экрана: библиотека восстанавливает их после убийства процесса, запускает в `viewModelScope` и
     сохраняет; фича не из `features` в `viewStateOf` — ошибка при создании.
+  - `actions` — действия экрана, которые вызывает View и в которые Router передаёт результат экрана сверху; тип — `ACTIONS` ViewModel. Обычно ViewModel реализует их сама: `override val actions get() = this`.
   - `viewStateOf(f1, …, f8) { s1, …, s8 -> … }` — состояние View из состояний фич.
   - `onCreate()` — один раз за жизнь ViewModel: одноразовая загрузка. `onVisible(reason)` / `onHidden(reason)` —
     каждый показ и скрытие: обновление и остановка.
@@ -4381,8 +4914,9 @@
     `ConfigurationChange` — поворот, тема, язык на Android. `onVisible` получает причину предыдущего скрытия; первый
     показ — `Navigation`.
 
-  Видимость — View в композиции и lifecycle ≥ STARTED. При анимации перехода `onVisible(B)` приходит раньше
-  `onHidden(A)`: A скрывается после конца анимации. Экран под диалогом виден — `onHidden` не получает.
+  Видимость — View в композиции и lifecycle ≥ STARTED. При переходе вперёд `onVisible(B)` приходит раньше
+  `onHidden(A)`: A скрывается после конца анимации; при возврате B скрывается сразу, в начале анимации, раньше
+  `onVisible(A)`. Экран под диалогом виден — `onHidden` не получает.
 
   Служебные вызовы ViewModel (`connect`, `dispatchVisible`, `dispatchHidden`, `events`) помечены
   `@StrataScreenHostApi`: их вызывает хост экрана — `StrataScreen`, `strata-activity`, `strata-screen-test`; код
@@ -4532,7 +5066,7 @@
 ## PR 9: демо экрана Strata в sample-android
 **Объём:** `sample/app-android` — экран-счётчик; ≈ 18 файлов
 
-### Задача 17: экран-счётчик
+### Задача 18: экран-счётчик
 - Изменить: `sample/app-android/build.gradle.kts` — `strata-screen`
 - Изменить: `sample/app-android/src/main/kotlin/io/github/nakulov/strata/sample/app/android/DemoRoute.kt` — `Counter`
 - Изменить: `sample/app-android/src/main/kotlin/io/github/nakulov/strata/sample/app/android/DemoResult.kt` — `id` публичный
@@ -4739,13 +5273,16 @@
   // Журнал видимости — для ручной проверки причин onCreate / onVisible / onHidden на устройстве.
   class CounterViewModel(
       private val feature: CounterFeature,
-  ) : StrataViewModel<CounterState, CounterNews.Saved, CounterRouter>(
+  ) : StrataViewModel<CounterState, CounterNews.Saved, CounterActions, CounterRouter>(
       features = listOf(feature),
       eventClass = CounterNews.Saved::class,
   ),
       CounterActions {
 
       override val viewState: StateFlow<CounterState> = viewStateOf(feature) { state -> state }
+
+      override val actions: CounterActions
+          get() = this
 
       override fun increment() {
           feature.accept(CounterAction.Increment)
@@ -4915,7 +5452,8 @@
 - [ ] Последний блок: критерии цели из «Обзора» — по пунктам (ручная проверка — «После завершения»)
 
 ## Открыто
-- Сворачивание окна на десктопе → `onHidden(AppForeground)`: lifecycle окна CMP при сворачивании до STOPPED — предполагаю, проверка вручную на десктопном демо в задаче #11 (каталог примеров); не подтвердится — запасной из груминга: состояние окна в источнике видимости десктопа, отдельной задачей — пользователь — до #11
+- Сворачивание окна на десктопе → `onHidden(AppForeground)`: по исходникам закрыто частично — lifecycle окна CMP у свёрнутого и отсоединённого окна `CREATED` (`ComposeContainer.desktop.kt:577–585`), трекер (задача 14) при остановленном хосте берёт причину источника — `AppForeground`; на живом окне не проверено — проверка вручную на десктопном демо в задаче #11 (каталог примеров); не подтвердится — запасной из груминга: состояние окна в источнике видимости десктопа (`LocalAwtWindow`), отдельной задачей — пользователь — до #11
+- Хост навигации во Fragment: lifecycle хоста — `viewLifecycleOwner` Fragment; Fragment остановлен при работающей Activity (замена Fragment) → источник Android: смены конфигурации нет, другой Activity нет → `AppForeground` вместо `Navigation` — предполагаю по коду `ActivityHideReasonSource`, не проверено — пользователь — до #35 (`strata-activity`) или до первого хоста во Fragment
 
 ## После завершения
 - Ручная проверка на устройстве Android (sample-android, «Экран Strata: счётчик»), журнал видимости на экране:

@@ -14,6 +14,7 @@ kotlin {
             api(libs.compose.animation)
             api(libs.navigation3.ui)
             api(libs.lifecycle.viewmodel.compose)
+            api(libs.lifecycle.runtime.compose)
             implementation(libs.kotlinx.serialization.json)
             implementation(libs.lifecycle.viewmodel.savedstate)
             implementation(libs.lifecycle.viewmodel.navigation3)
