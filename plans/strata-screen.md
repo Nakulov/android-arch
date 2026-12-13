@@ -611,8 +611,8 @@
   }
   ```
 - [x] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*FeatureStorageSpec*'` — `BUILD SUCCESSFUL`; упал случай ключей — ⚠️ `qualifiedName` без `kotlin-reflect` не работает: запасной из груминга — имя `saver.serializer.descriptor.serialName` (нужен `Feature.saverName` в ядре — правка ядра, остановиться и спросить)
-- [ ] 4. Запустить `./gradlew :strata-screen:updateLegacyAbi`, затем `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест, код и дамп вместе
+- [x] 4. Запустить `./gradlew :strata-screen:updateLegacyAbi`, затем `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест, код и дамп вместе
 
 ### Задача 3: `StrataViewModel` — подключение и видимость
 - Создать: `strata-screen/src/commonMain/kotlin/io/github/nakulov/strata/screen/viewmodel/StrataScreenHostApi.kt`
