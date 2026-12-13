@@ -39,5 +39,5 @@ detekt {
 
 // Порог — замер (KT-TEST-7): поднимается каждым блоком, не снижается; в блоке 1 кода модуля нет.
 standards {
-    coverageMinBound = 0
+    coverageMinBound = 87
 }

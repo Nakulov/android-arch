@@ -206,8 +206,8 @@
   - [x] Задача 2: прототип — контракт Navigation 3 на десктопе
   - [x] Приёмка
 - PR 2: модель дерева навигации
-  - [ ] Задача 3: маршрут, результат и дерево
-  - [ ] Приёмка
+  - [x] Задача 3: маршрут, результат и дерево
+  - [x] Приёмка
 - PR 3: регистрация экранов
   - [ ] Задача 4: реестр `Screens` и сборщик `screen<R>`
   - [ ] Приёмка
@@ -690,7 +690,7 @@
 - Создать: `M/tree/StackEntry.kt`, `EntryContainer.kt`, `TabStack.kt`, `NavigationState.kt`, `StackAddress.kt`, `EntryLocation.kt`, `StackTarget.kt`
 - Создать: `T/TestRoute.kt`, `T/tree/NavigationStateSpec.kt`, `NavigationStateSpecData.kt`
 
-- [ ] 1. Тест: `T/TestRoute.kt`
+- [x] 1. Тест: `T/TestRoute.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation
 
@@ -785,27 +785,27 @@
       return NavigationState(root = listOf(makeHomeEntry()))
   }
 
-  fun makeFeedAddress(): StackAddress {
+  internal fun makeFeedAddress(): StackAddress {
       return StackAddress.Tab(containerId = TABS_ID, tab = TestRoute.Feed)
   }
 
-  fun makeProfileAddress(): StackAddress {
+  internal fun makeProfileAddress(): StackAddress {
       return StackAddress.Tab(containerId = TABS_ID, tab = TestRoute.Profile)
   }
 
-  fun makeRootLocation(isTopmost: Boolean): EntryLocation {
+  internal fun makeRootLocation(isTopmost: Boolean): EntryLocation {
       return EntryLocation(address = StackAddress.Root, isTopmost = isTopmost)
   }
 
-  fun makeFeedLocation(isTopmost: Boolean): EntryLocation {
+  internal fun makeFeedLocation(isTopmost: Boolean): EntryLocation {
       return EntryLocation(address = makeFeedAddress(), isTopmost = isTopmost)
   }
 
-  fun makeProfileLocation(): EntryLocation {
+  internal fun makeProfileLocation(): EntryLocation {
       return EntryLocation(address = makeProfileAddress(), isTopmost = true)
   }
 
-  fun makeFeedTarget(): StackTarget {
+  internal fun makeFeedTarget(): StackTarget {
       return StackTarget(state = makeTreeState(), address = makeFeedAddress())
   }
   ```
@@ -887,7 +887,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код: `M/Route.kt`
+- [x] 2. Минимальный код: `M/Route.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation
 
@@ -1078,6 +1078,7 @@
       internal fun findParentAddress(address: StackAddress): StackAddress? {
           return when (address) {
               is StackAddress.Root -> null
+
               is StackAddress.Tab -> findLocation(address.containerId)
                   ?.address
           }
@@ -1086,6 +1087,7 @@
       internal fun getStack(address: StackAddress): List<StackEntry> {
           return when (address) {
               is StackAddress.Root -> root
+
               is StackAddress.Tab -> requireContainer(address.containerId)
                   .requireTab(address.tab)
                   .entries
@@ -1095,6 +1097,7 @@
       internal fun withStack(address: StackAddress, entries: List<StackEntry>): NavigationState {
           return when (address) {
               is StackAddress.Root -> copy(root = entries)
+
               is StackAddress.Tab -> {
                   val container = requireContainer(address.containerId)
                       .withTabEntries(address.tab, entries)
@@ -1120,122 +1123,122 @@
               ?.container
           return checkNotNull(container) { STACK_GONE }
       }
+  }
 
-      private fun findEntryIn(entries: List<StackEntry>, entryId: String): StackEntry? {
-          return entries.firstNotNullOfOrNull { entry ->
-              if (entry.id == entryId) {
-                  entry
-              } else {
-                  findEntryInContainer(entry.container, entryId)
-              }
-          }
-      }
-
-      private fun findEntryInContainer(container: EntryContainer?, entryId: String): StackEntry? {
-          return container?.tabs
-              ?.firstNotNullOfOrNull { tab -> findEntryIn(tab.entries, entryId) }
-      }
-
-      private fun findLocationIn(
-          entries: List<StackEntry>,
-          address: StackAddress,
-          isStackTopmost: Boolean,
-          entryId: String,
-      ): EntryLocation? {
-          val topId = entries.last()
-              .id
-          return entries.firstNotNullOfOrNull { entry ->
-              val isTopmost = isStackTopmost && entry.id == topId
-              if (entry.id == entryId) {
-                  EntryLocation(address = address, isTopmost = isTopmost)
-              } else {
-                  findLocationInContainer(entry, isTopmost, entryId)
-              }
-          }
-      }
-
-      private fun findLocationInContainer(
-          entry: StackEntry,
-          isEntryTopmost: Boolean,
-          entryId: String,
-      ): EntryLocation? {
-          val container = entry.container ?: return null
-          val tabs = container.tabs
-          return tabs.firstNotNullOfOrNull { tab ->
-              findLocationIn(
-                  entries = tab.entries,
-                  address = StackAddress.Tab(containerId = entry.id, tab = tab.tab),
-                  isStackTopmost = isEntryTopmost,
-                  entryId = entryId,
-              )
-          }
-      }
-
-      private fun transformIn(
-          entries: List<StackEntry>,
-          entryId: String,
-          transformFunction: (StackEntry) -> StackEntry,
-      ): List<StackEntry> {
-          return entries.map { entry ->
-              if (entry.id == entryId) {
-                  transformFunction(entry)
-              } else {
-                  val container = entry.container
-                      ?.let { value ->
-                          transformInContainer(
-                              value,
-                              entryId,
-                              transformFunction,
-                          )
-                      }
-                  entry.copy(container = container)
-              }
-          }
-      }
-
-      private fun transformInContainer(
-          container: EntryContainer,
-          entryId: String,
-          transformFunction: (StackEntry) -> StackEntry,
-      ): EntryContainer {
-          val tabs = container.tabs
-          return container.copy(
-              tabs = tabs.map { tab ->
-                  tab.copy(
-                      entries = transformIn(
-                          tab.entries,
-                          entryId,
-                          transformFunction,
-                      ),
-                  )
-              },
-          )
-      }
-
-      private fun findActiveTabs(top: StackEntry): List<StackAddress> {
-          val container = top.container ?: return emptyList()
-          val tab = StackAddress.Tab(containerId = top.id, tab = container.activeTab)
-          val activeEntries = container.getActiveEntries()
-          return listOf(tab) + findActiveTabs(activeEntries.last())
-      }
-
-      private fun flattenVisible(entries: List<StackEntry>): List<StackEntry> {
-          return entries.flatMap { entry ->
-              val container = entry.container
-              container?.let { value -> flattenVisible(value.getActiveEntries()) } ?: listOf(entry)
+  private fun findEntryIn(entries: List<StackEntry>, entryId: String): StackEntry? {
+      return entries.firstNotNullOfOrNull { entry ->
+          if (entry.id == entryId) {
+              entry
+          } else {
+              findEntryInContainer(entry.container, entryId)
           }
       }
   }
+
+  private fun findEntryInContainer(container: EntryContainer?, entryId: String): StackEntry? {
+      return container?.tabs
+          ?.firstNotNullOfOrNull { tab -> findEntryIn(tab.entries, entryId) }
+  }
+
+  private fun findLocationIn(
+      entries: List<StackEntry>,
+      address: StackAddress,
+      isStackTopmost: Boolean,
+      entryId: String,
+  ): EntryLocation? {
+      val topId = entries.last()
+          .id
+      return entries.firstNotNullOfOrNull { entry ->
+          val isTopmost = isStackTopmost && entry.id == topId
+          if (entry.id == entryId) {
+              EntryLocation(address = address, isTopmost = isTopmost)
+          } else {
+              findLocationInContainer(entry, isTopmost, entryId)
+          }
+      }
+  }
+
+  private fun findLocationInContainer(
+      entry: StackEntry,
+      isEntryTopmost: Boolean,
+      entryId: String,
+  ): EntryLocation? {
+      val container = entry.container ?: return null
+      val tabs = container.tabs
+      return tabs.firstNotNullOfOrNull { tab ->
+          findLocationIn(
+              entries = tab.entries,
+              address = StackAddress.Tab(containerId = entry.id, tab = tab.tab),
+              isStackTopmost = isEntryTopmost,
+              entryId = entryId,
+          )
+      }
+  }
+
+  private fun transformIn(
+      entries: List<StackEntry>,
+      entryId: String,
+      transformFunction: (StackEntry) -> StackEntry,
+  ): List<StackEntry> {
+      return entries.map { entry ->
+          if (entry.id == entryId) {
+              transformFunction(entry)
+          } else {
+              val container = entry.container
+                  ?.let { value ->
+                      transformInContainer(
+                          value,
+                          entryId,
+                          transformFunction,
+                      )
+                  }
+              entry.copy(container = container)
+          }
+      }
+  }
+
+  private fun transformInContainer(
+      container: EntryContainer,
+      entryId: String,
+      transformFunction: (StackEntry) -> StackEntry,
+  ): EntryContainer {
+      val tabs = container.tabs
+      return container.copy(
+          tabs = tabs.map { tab ->
+              tab.copy(
+                  entries = transformIn(
+                      tab.entries,
+                      entryId,
+                      transformFunction,
+                  ),
+              )
+          },
+      )
+  }
+
+  private fun findActiveTabs(top: StackEntry): List<StackAddress> {
+      val container = top.container ?: return emptyList()
+      val tab = StackAddress.Tab(containerId = top.id, tab = container.activeTab)
+      val activeEntries = container.getActiveEntries()
+      return listOf(tab) + findActiveTabs(activeEntries.last())
+  }
+
+  private fun flattenVisible(entries: List<StackEntry>): List<StackEntry> {
+      return entries.flatMap { entry ->
+          val container = entry.container
+          container?.let { value -> flattenVisible(value.getActiveEntries()) } ?: listOf(entry)
+      }
+  }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationStateSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:updateLegacyAbi`, затем `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationStateSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:updateLegacyAbi`, затем `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] Покрытие: отчёт `strata-navigation/build/reports/kover/html` — порог `coverageMinBound` поднят до замера с округлением вниз (KT-TEST-7)
-- [ ] Что даёт этот PR — дерево с вкладками: поиск записи, вершина по пути, правка стека по адресу, активный путь, плоский список — проверено
-- [ ] Крайние случаи обработаны: пустой корень, фоновая вкладка, исчезнувший контейнер, неизвестная вкладка
+- [x] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] Покрытие: отчёт `strata-navigation/build/reports/kover/html` — порог `coverageMinBound` поднят до замера с округлением вниз (KT-TEST-7)
+- [x] Что даёт этот PR — дерево с вкладками: поиск записи, вершина по пути, правка стека по адресу, активный путь, плоский список — проверено
+- [x] Крайние случаи обработаны: пустой корень, фоновая вкладка, исчезнувший контейнер, неизвестная вкладка
 
 ## PR 3: регистрация экранов
 **Объём:** `M/screen/` (7), `T/TestResult.kt`, `T/ForeignResult.kt`, `T/screen/` (3), `.api` (2); ≈ 14 файлов
@@ -1939,11 +1942,11 @@
       )
   }
 
-  fun makePushTarget(entries: List<StackEntry>): StackTarget {
+  internal fun makePushTarget(entries: List<StackEntry>): StackTarget {
       return StackTarget(state = NavigationState(root = entries), address = StackAddress.Root)
   }
 
-  fun makePushApplied(entries: List<StackEntry>): Reduction {
+  internal fun makePushApplied(entries: List<StackEntry>): Reduction {
       return Reduction.Applied(state = NavigationState(root = entries))
   }
 
@@ -2159,22 +2162,22 @@
       return listOf(makePopPickerEntry(), makePopHomeEntry())
   }
 
-  fun makePopTarget(entries: List<StackEntry>): StackTarget {
+  internal fun makePopTarget(entries: List<StackEntry>): StackTarget {
       return StackTarget(state = NavigationState(root = entries), address = StackAddress.Root)
   }
 
-  fun makePopApplied(entries: List<StackEntry>): Reduction {
+  internal fun makePopApplied(entries: List<StackEntry>): Reduction {
       return Reduction.Applied(state = NavigationState(root = entries))
   }
 
-  fun makePopReplacedApplied(): Reduction {
+  internal fun makePopReplacedApplied(): Reduction {
       return Reduction.Applied(
           state = NavigationState(root = makePopHomeWithResultStack()),
           warnings = listOf(RESULT_REPLACED_MESSAGE),
       )
   }
 
-  fun makePopDroppedApplied(): Reduction {
+  internal fun makePopDroppedApplied(): Reduction {
       return Reduction.Applied(
           state = NavigationState(root = makePopHomeItemPickerStack()),
           warnings = listOf(RESULT_DROPPED_MESSAGE),
@@ -2185,7 +2188,7 @@
       return NavigationCommand.PopTo(routeClass = TestRoute.Picker::class, result = makePopPickedResult())
   }
 
-  fun makePopRejected(warning: String): Reduction {
+  internal fun makePopRejected(warning: String): Reduction {
       return Reduction.Rejected(warning = warning)
   }
   ```
@@ -2405,15 +2408,15 @@
       return NavigationState(root = listOf(makeTabHomeEntry(), tabs))
   }
 
-  fun makeTabRootTarget(): StackTarget {
+  internal fun makeTabRootTarget(): StackTarget {
       return StackTarget(state = makeTabState(makeTabFeedEntries(), TestRoute.Feed), address = StackAddress.Root)
   }
 
-  fun makeTabApplied(feedEntries: List<StackEntry>, activeTab: TestRoute): Reduction {
+  internal fun makeTabApplied(feedEntries: List<StackEntry>, activeTab: TestRoute): Reduction {
       return Reduction.Applied(state = makeTabState(feedEntries, activeTab))
   }
 
-  fun makeHomeOnlyTabTarget(): StackTarget {
+  internal fun makeHomeOnlyTabTarget(): StackTarget {
       return StackTarget(state = NavigationState(root = listOf(makeTabHomeEntry())), address = StackAddress.Root)
   }
   ```
@@ -2532,11 +2535,11 @@
       return NavigationState(root = listOf(StackEntry(id = COMMAND_HOME_ID, route = TestRoute.Home), tabs))
   }
 
-  fun makeCommandRootTarget(): StackTarget {
+  internal fun makeCommandRootTarget(): StackTarget {
       return StackTarget(state = makeCommandTreeState(), address = StackAddress.Root)
   }
 
-  fun makeCommandFeedTarget(): StackTarget {
+  internal fun makeCommandFeedTarget(): StackTarget {
       return StackTarget(
           state = makeCommandTreeState(),
           address = StackAddress.Tab(containerId = COMMAND_TABS_ID, tab = TestRoute.Feed),
@@ -2547,7 +2550,7 @@
       return NavigationState(root = listOf(StackEntry(id = COMMAND_HOME_ID, route = TestRoute.Home)))
   }
 
-  fun makeHomeOnlyRootTarget(): StackTarget {
+  internal fun makeHomeOnlyRootTarget(): StackTarget {
       return StackTarget(state = makeHomeOnlyCommandState(), address = StackAddress.Root)
   }
 
@@ -2555,23 +2558,23 @@
       return NavigationState(root = listOf(StackEntry(id = "picker", route = TestRoute.Picker)))
   }
 
-  fun makeFirstApplied(): Reduction {
+  internal fun makeFirstApplied(): Reduction {
       return Reduction.Applied(state = makeHomeOnlyCommandState(), warnings = listOf(FIRST_WARNING))
   }
 
-  fun makeSecondApplied(): Reduction {
+  internal fun makeSecondApplied(): Reduction {
       return Reduction.Applied(state = makePickerOnlyCommandState(), warnings = listOf(SECOND_WARNING))
   }
 
-  fun makeSequenceApplied(): Reduction {
+  internal fun makeSequenceApplied(): Reduction {
       return Reduction.Applied(state = makePickerOnlyCommandState(), warnings = listOf(FIRST_WARNING, SECOND_WARNING))
   }
 
-  fun makeCommandRejected(): Reduction {
+  internal fun makeCommandRejected(): Reduction {
       return Reduction.Rejected(warning = REJECTED_WARNING)
   }
 
-  fun makeSourceRejected(warning: String): Reduction {
+  internal fun makeSourceRejected(warning: String): Reduction {
       return Reduction.Rejected(warning = warning)
   }
 
@@ -2821,26 +2824,26 @@
       return NavigationState(root = listOf(makeBackHomeEntry()))
   }
 
-  fun makeBackFeedTarget(): StackTarget {
+  internal fun makeBackFeedTarget(): StackTarget {
       return StackTarget(
           state = makeBackDeepFeedState(),
           address = StackAddress.Tab(containerId = BACK_TABS_ID, tab = TestRoute.Feed),
       )
   }
 
-  fun makeBackRootTarget(): StackTarget {
+  internal fun makeBackRootTarget(): StackTarget {
       return StackTarget(state = makeBackFeedRootState(), address = StackAddress.Root)
   }
 
-  fun makeBackPopped(): Reduction {
+  internal fun makeBackPopped(): Reduction {
       return Reduction.Applied(state = makeBackHomeOnlyState())
   }
 
-  fun makeBackStartTabApplied(): Reduction {
+  internal fun makeBackStartTabApplied(): Reduction {
       return Reduction.Applied(state = makeBackFeedRootState())
   }
 
-  fun makeBackAtRootRejected(): Reduction {
+  internal fun makeBackAtRootRejected(): Reduction {
       return Reduction.Rejected(warning = BACK_AT_ROOT_MESSAGE)
   }
   ```
@@ -3237,19 +3240,19 @@
       return NavigationCommand.Push(route = TestRoute.Picker)
   }
 
-  fun makeHolderRootTarget(): StackTarget {
+  internal fun makeHolderRootTarget(): StackTarget {
       return StackTarget(state = makeHolderStartState(), address = StackAddress.Root)
   }
 
-  fun makeHolderApplied(): Reduction {
+  internal fun makeHolderApplied(): Reduction {
       return Reduction.Applied(state = makeHolderNextState(), warnings = listOf(HOLDER_WARNING))
   }
 
-  fun makeHolderRejected(): Reduction {
+  internal fun makeHolderRejected(): Reduction {
       return Reduction.Rejected(warning = HOLDER_REJECTED)
   }
 
-  fun makeHolderBackApplied(): Reduction {
+  internal fun makeHolderBackApplied(): Reduction {
       return Reduction.Applied(state = makeHolderNextState())
   }
 

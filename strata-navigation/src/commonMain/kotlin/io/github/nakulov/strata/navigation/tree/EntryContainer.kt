@@ -1,0 +1,39 @@
+package io.github.nakulov.strata.navigation.tree
+
+import io.github.nakulov.strata.navigation.Route
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+private const val UNKNOWN_TAB = "Вкладки нет в контейнере: "
+
+/** Стеки вкладок записи-контейнера: первая вкладка — стартовая, [activeTab] — показана. */
+@Serializable
+public data class EntryContainer(
+    @SerialName("tabs")
+    public val tabs: List<TabStack>,
+    @SerialName("active_tab")
+    public val activeTab: Route,
+) {
+
+    internal fun requireTab(tab: Route): TabStack {
+        return requireNotNull(tabs.firstOrNull { stack -> stack.tab == tab }) { UNKNOWN_TAB + tab }
+    }
+
+    internal fun getActiveEntries(): List<StackEntry> {
+        return requireTab(activeTab)
+            .entries
+    }
+
+    internal fun withTabEntries(tab: Route, entries: List<StackEntry>): EntryContainer {
+        requireTab(tab)
+        return copy(
+            tabs = tabs.map { stack ->
+                if (stack.tab == tab) {
+                    stack.copy(entries = entries)
+                } else {
+                    stack
+                }
+            },
+        )
+    }
+}
