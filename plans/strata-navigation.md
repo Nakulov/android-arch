@@ -218,7 +218,7 @@
   - [x] Приёмка
 - PR 5: команды по дереву и «назад»
   - [x] Задача 8: `SelectTab`
-  - [ ] Задача 9: источник, адресация и `Sequence`
+  - [x] Задача 9: источник, адресация и `Sequence`
   - [ ] Задача 10: «назад» по активному пути
   - [ ] Задача 11: сериализация дерева
   - [ ] Приёмка
@@ -2492,7 +2492,7 @@
 - Создать: `M/command/CommandReducer.kt`
 - Создать: `T/command/CommandReducerSpec.kt`, `CommandReducerSpecData.kt`
 
-- [ ] 1. Тест: `T/command/CommandReducerSpecData.kt`
+- [x] 1. Тест: `T/command/CommandReducerSpecData.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation.command
 
@@ -2690,7 +2690,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код: `M/command/CommandReducer.kt`
+- [x] 2. Минимальный код: `M/command/CommandReducer.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation.command
 
@@ -2756,9 +2756,9 @@
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*CommandReducerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*CommandReducerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 10: «назад» по активному пути
 - Создать: `M/command/BackReducer.kt`
