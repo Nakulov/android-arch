@@ -11,7 +11,12 @@ kotlin {
             api(projects.strataCore)
             api(projects.strataNavigation)
             api(libs.lifecycle.viewmodel.savedstate)
+            api(libs.lifecycle.runtime.compose)
             api(libs.savedstate)
+        }
+        androidMain.dependencies {
+            implementation(libs.androidx.startup.runtime)
+            implementation(libs.androidx.activity.compose)
         }
         commonTest.dependencies {
             implementation(libs.kotlinx.coroutines.test)
@@ -28,4 +33,19 @@ kotlin {
 // Порог — замер (KT-TEST-7): поднимается каждым блоком, не снижается.
 standards {
     coverageMinBound = 99
+}
+
+kover {
+    reports {
+        filters {
+            excludes {
+                // Склейка Android: @Composable берёт LocalActivity, в host-тестах без Activity его не вызвать;
+                // логику проверяет ActivityHideReasonSourceSpec.
+                classes(
+                    "io.github.nakulov.strata.screen.visibility.RememberHideReasonSource_androidKt",
+                    "io.github.nakulov.strata.screen.visibility.RememberHideReasonSource_androidKt\$*",
+                )
+            }
+        }
+    }
 }

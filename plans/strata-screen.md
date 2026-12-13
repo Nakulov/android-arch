@@ -197,11 +197,11 @@
   - [x] Задача 8: `LocalStrataScreenLogger`
   - [x] Приёмка
 - PR 6: платформа сообщает видимость экрана с причиной
-  - [ ] Задача 9: `VisibilityTracker`
-  - [ ] Задача 10: причина скрытия на Android
-  - [ ] Задача 11: причина скрытия на десктопе
-  - [ ] Задача 12: `VisibilityEffect`
-  - [ ] Приёмка
+  - [x] Задача 9: `VisibilityTracker`
+  - [x] Задача 10: причина скрытия на Android
+  - [x] Задача 11: причина скрытия на десктопе
+  - [x] Задача 12: `VisibilityEffect`
+  - [x] Приёмка
 - PR 7: экран на Compose собирает ViewModel, View и Router
   - [ ] Задача 13: `StrataView`
   - [ ] Задача 14: `StrataScreen`
@@ -2381,7 +2381,7 @@
 - Создать: `strata-screen/src/commonMain/kotlin/io/github/nakulov/strata/screen/visibility/HideReasonSource.kt`, `VisibilityTracker.kt`
 - Создать: `strata-screen/src/commonTest/kotlin/io/github/nakulov/strata/screen/visibility/VisibilityTrackerSpec.kt`
 
-- [ ] 1. Тест. `visibility/VisibilityTrackerSpec.kt`:
+- [x] 1. Тест. `visibility/VisibilityTrackerSpec.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.visibility
 
@@ -2403,8 +2403,8 @@
           every { getStopReason() } returns VisibilityReason.AppForeground
           every { getLeaveReason() } returns VisibilityReason.Navigation
       }
-      val visibleAction = mockk<() -> Unit>(relaxUnitFun = true)
-      val hiddenConsumer = mockk<(VisibilityReason) -> Unit>(relaxUnitFun = true)
+      val visibleAction = mockk<() -> Unit>(relaxed = true)
+      val hiddenConsumer = mockk<(VisibilityReason) -> Unit>(relaxed = true)
       val tracker = VisibilityTracker(
           reasonSource = reasonSource,
           visibleAction = visibleAction,
@@ -2462,7 +2462,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код. `visibility/HideReasonSource.kt`:
+- [x] 2. Минимальный код. `visibility/HideReasonSource.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.visibility
 
@@ -2510,7 +2510,9 @@
       fun onLifecycleEvent(event: Lifecycle.Event) {
           when (event) {
               Lifecycle.Event.ON_START -> start()
+
               Lifecycle.Event.ON_STOP -> stop()
+
               else -> {
                   // Видимость меняют только ON_START и ON_STOP.
               }
@@ -2538,9 +2540,9 @@
       private fun isVisible(): Boolean = isInComposition && isStarted
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*VisibilityTrackerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*VisibilityTrackerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 10: причина скрытия на Android
 - Изменить: `gradle/libs.versions.toml` — `androidx-startup`
@@ -2549,7 +2551,7 @@
 - Создать: `strata-screen/src/androidMain/AndroidManifest.xml`
 - Создать: `strata-screen/src/androidHostTest/kotlin/io/github/nakulov/strata/screen/visibility/StartedActivitiesSpec.kt`, `StartedActivitiesInitializerSpec.kt`, `ActivityHideReasonSourceSpec.kt`
 
-- [ ] 1. Тест. `libs.versions.toml` — в `[versions]` после `androidx-activity`: `androidx-startup = "1.1.1"`; в `[libraries]` после `savedstate`: `androidx-startup-runtime = { module = "androidx.startup:startup-runtime", version.ref = "androidx-startup" }`. `build.gradle.kts` — в `sourceSets` после `commonMain.dependencies { … }`:
+- [x] 1. Тест. `libs.versions.toml` — в `[versions]` после `androidx-activity`: `androidx-startup = "1.1.1"`; в `[libraries]` после `savedstate`: `androidx-startup-runtime = { module = "androidx.startup:startup-runtime", version.ref = "androidx-startup" }`. `build.gradle.kts` — в `sourceSets` после `commonMain.dependencies { … }`:
   ```kotlin
           androidMain.dependencies {
               implementation(libs.androidx.startup.runtime)
@@ -2705,7 +2707,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код. `StartedActivities.kt`:
+- [x] 2. Минимальный код. `StartedActivities.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.visibility
 
@@ -2828,15 +2830,15 @@
       </application>
   </manifest>
   ```
-- [ ] 3. Запустить `./gradlew :strata-screen:testAndroidHostTest --tests '*StartedActivities*'` и `./gradlew :strata-screen:testAndroidHostTest --tests '*ActivityHideReasonSourceSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-screen:processAndroidMainManifest`, затем `grep -r StartedActivitiesInitializer strata-screen/build/intermediates` — строка `meta-data` найдена; `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-screen:testAndroidHostTest --tests '*StartedActivities*'` и `./gradlew :strata-screen:testAndroidHostTest --tests '*ActivityHideReasonSourceSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-screen:processAndroidMainManifest`, затем `grep -r StartedActivitiesInitializer strata-screen/build/intermediates` — строка `meta-data` найдена; `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 11: причина скрытия на десктопе
 - Создать: `strata-screen/src/desktopMain/kotlin/io/github/nakulov/strata/screen/visibility/WindowHideReasonSource.kt`
 - Создать: `strata-screen/src/desktopTest/kotlin/io/github/nakulov/strata/screen/visibility/WindowHideReasonSourceSpec.kt`
 
-- [ ] 1. Тест. `WindowHideReasonSourceSpec.kt`:
+- [x] 1. Тест. `WindowHideReasonSourceSpec.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.visibility
 
@@ -2853,7 +2855,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код. `WindowHideReasonSource.kt`:
+- [x] 2. Минимальный код. `WindowHideReasonSource.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.visibility
 
@@ -2867,9 +2869,9 @@
       override fun getLeaveReason(): VisibilityReason = VisibilityReason.Navigation
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*WindowHideReasonSourceSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*WindowHideReasonSourceSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 12: `VisibilityEffect`
 - Изменить: `gradle/libs.versions.toml` — `lifecycle-runtime-compose`
@@ -2879,7 +2881,24 @@
 - Создать: `strata-screen/src/desktopMain/kotlin/io/github/nakulov/strata/screen/visibility/RememberHideReasonSource.desktop.kt`
 - Создать: `strata-screen/src/desktopTest/kotlin/io/github/nakulov/strata/screen/visibility/VisibilityHost.kt`, `VisibilityEffectSpec.kt`
 
-- [ ] 1. Тест. `libs.versions.toml` — в `[libraries]` после `lifecycle-viewmodel-navigation3`: `lifecycle-runtime-compose = { module = "org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose", version.ref = "jetbrains-lifecycle" }`. `build.gradle.kts` — в `commonMain.dependencies` после `api(libs.lifecycle.viewmodel.savedstate)`: `api(libs.lifecycle.runtime.compose)`; в `androidMain.dependencies` после `implementation(libs.androidx.startup.runtime)`: `implementation(libs.androidx.activity.compose)`.
+- [x] 1. Тест. `libs.versions.toml` — в `[libraries]` после `lifecycle-viewmodel-navigation3`: `lifecycle-runtime-compose = { module = "org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose", version.ref = "jetbrains-lifecycle" }`. `build.gradle.kts` — в `commonMain.dependencies` после `api(libs.lifecycle.viewmodel.savedstate)`: `api(libs.lifecycle.runtime.compose)`; в `androidMain.dependencies` после `implementation(libs.androidx.startup.runtime)`: `implementation(libs.androidx.activity.compose)`.
+  `build.gradle.kts` — после блока `standards { … }`:
+  ```kotlin
+  kover {
+      reports {
+          filters {
+              excludes {
+                  // Склейка Android: @Composable берёт LocalActivity, в host-тестах без Activity его не вызвать;
+                  // логику проверяет ActivityHideReasonSourceSpec.
+                  classes(
+                      "io.github.nakulov.strata.screen.visibility.RememberHideReasonSource_androidKt",
+                      "io.github.nakulov.strata.screen.visibility.RememberHideReasonSource_androidKt\$*",
+                  )
+              }
+          }
+      }
+  }
+  ```
   `desktopTest/…/visibility/VisibilityHost.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.visibility
@@ -2910,6 +2929,7 @@
   import io.github.nakulov.strata.screen.viewmodel.VisibilityReason
   import io.kotest.core.spec.IsolationMode
   import io.kotest.core.spec.style.BehaviorSpec
+  import io.mockk.excludeRecords
   import io.mockk.mockk
   import io.mockk.verifySequence
 
@@ -2917,8 +2937,12 @@
   class VisibilityEffectSpec : BehaviorSpec({
       isolationMode = IsolationMode.InstancePerRoot
 
-      val visibleAction = mockk<() -> Unit>(relaxUnitFun = true)
-      val hiddenConsumer = mockk<(VisibilityReason) -> Unit>(relaxUnitFun = true)
+      val visibleAction = mockk<() -> Unit>(relaxed = true)
+      val hiddenConsumer = mockk<(VisibilityReason) -> Unit>(relaxed = true)
+      excludeRecords {
+          visibleAction.equals(any())
+          hiddenConsumer.equals(any())
+      }
       val isShown = mutableStateOf(value = true)
 
       given(name = "экран показан и снят из композиции") {
@@ -2945,7 +2969,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код. `visibility/RememberHideReasonSource.kt`:
+- [x] 2. Минимальный код. `visibility/RememberHideReasonSource.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.visibility
 
@@ -3023,15 +3047,15 @@
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*VisibilityEffectSpec*'` — `BUILD SUCCESSFUL`; `visibleAction` не вызван — ⚠️ `runComposeUiTest` не даёт `LocalLifecycleOwner` в STARTED: остановиться, сообщить с выводом (вариант — `LocalLifecycleOwner provides` тестового владельца в `VisibilityHost`)
-- [ ] 4. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Порог `strata-screen` — шаг «Порог» из «Технических деталей»
-- [ ] 6. Коммит — тест, код и порог вместе
+- [x] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*VisibilityEffectSpec*'` — `BUILD SUCCESSFUL`; `visibleAction` не вызван — ⚠️ `runComposeUiTest` не даёт `LocalLifecycleOwner` в STARTED: остановиться, сообщить с выводом (вариант — `LocalLifecycleOwner provides` тестового владельца в `VisibilityHost`)
+- [x] 4. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 5. Порог `strata-screen` — шаг «Порог» из «Технических деталей»
+- [x] 6. Коммит — тест, код и порог вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: причины по правилам «Технических деталей» на Android и десктопе; видимость из композиции и lifecycle
-- [ ] Крайние случаи обработаны: своя Activity ещё в счёте на `ON_STOP`; уход из композиции после остановки lifecycle — одно скрытие
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: причины по правилам «Технических деталей» на Android и десктопе; видимость из композиции и lifecycle
+- [x] Крайние случаи обработаны: своя Activity ещё в счёте на `ON_STOP`; уход из композиции после остановки lifecycle — одно скрытие
 
 ## PR 7: экран на Compose собирает ViewModel, View и Router
 **Объём:** `strata-screen/build.gradle.kts`, `view`, `host`, фикстуры `fixture/view`, `fixture/viewmodel`, UI-спеки; ≈ 18 файлов
