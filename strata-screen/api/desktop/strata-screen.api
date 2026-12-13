@@ -6,6 +6,7 @@ public abstract interface class io/github/nakulov/strata/screen/news/NavigationN
 }
 
 public abstract class io/github/nakulov/strata/screen/news/Router {
+	public static final field $stable I
 	public fun <init> (Lkotlin/reflect/KClass;Lio/github/nakulov/strata/screen/log/StrataScreenLogger;)V
 	public abstract fun onNavigation (Lio/github/nakulov/strata/screen/news/NavigationNews;)V
 	public fun onResult (Lio/github/nakulov/strata/navigation/NavigationResult;Ljava/lang/Object;)V
@@ -18,6 +19,7 @@ public abstract interface annotation class io/github/nakulov/strata/screen/viewm
 }
 
 public abstract class io/github/nakulov/strata/screen/viewmodel/StrataViewModel : androidx/lifecycle/ViewModel {
+	public static final field $stable I
 	public fun <init> (Ljava/util/List;Lkotlin/reflect/KClass;)V
 	public final fun connect (Landroidx/lifecycle/SavedStateHandle;Lio/github/nakulov/strata/screen/news/Router;Lio/github/nakulov/strata/screen/log/StrataScreenLogger;)V
 	public final fun dispatchHidden (Lio/github/nakulov/strata/screen/viewmodel/VisibilityReason;)V

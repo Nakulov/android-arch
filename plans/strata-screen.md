@@ -193,7 +193,7 @@
   - [x] Задача 6: `viewStateOf`
   - [x] Приёмка
 - PR 5: лог экрана задаёт приложение
-  - [ ] Задача 7: лог платформы
+  - [x] Задача 7: лог платформы
   - [ ] Задача 8: `LocalStrataScreenLogger`
   - [ ] Приёмка
 - PR 6: платформа сообщает видимость экрана с причиной
@@ -2128,7 +2128,7 @@
 - Создать: `strata-screen/src/androidHostTest/kotlin/io/github/nakulov/strata/screen/log/AndroidLoggerSpec.kt`, `AndroidLoggerSpecData.kt`, `PlatformLoggerSpec.kt`
 - Создать: `strata-screen/src/desktopTest/kotlin/io/github/nakulov/strata/screen/log/StderrLoggerSpec.kt`, `StderrLoggerSpecData.kt`, `PlatformLoggerSpec.kt`
 
-- [ ] 1. Тест. `strata-screen/build.gradle.kts` — в `plugins` после `alias(libs.plugins.strata.library)`: `alias(libs.plugins.strata.compose)`; комментарий плагина сериализации — «Тесты сохраняют @Serializable-модель фичи и маршруты.»; в `sourceSets` после `commonTest.dependencies { … }`:
+- [x] 1. Тест. `strata-screen/build.gradle.kts` — в `plugins` после `alias(libs.plugins.strata.library)`: `alias(libs.plugins.strata.compose)`; комментарий плагина сериализации — «Тесты сохраняют @Serializable-модель фичи и маршруты.»; в `sourceSets` после `commonTest.dependencies { … }`:
   ```kotlin
           // UI-тесты Compose — только на десктопе: Android host-тестам нужен Robolectric.
           getByName(/* name = */ "desktopTest").dependencies {
@@ -2243,7 +2243,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код. `log/PlatformLogger.kt`:
+- [x] 2. Минимальный код. `log/PlatformLogger.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.log
 
@@ -2293,9 +2293,9 @@
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*LoggerSpec*'` и `./gradlew :strata-screen:testAndroidHostTest --tests '*LoggerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*LoggerSpec*'` и `./gradlew :strata-screen:testAndroidHostTest --tests '*LoggerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 8: `LocalStrataScreenLogger`
 - Создать: `strata-screen/src/commonMain/kotlin/io/github/nakulov/strata/screen/log/LocalStrataScreenLogger.kt`
