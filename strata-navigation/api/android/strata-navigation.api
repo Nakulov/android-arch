@@ -1,0 +1,133 @@
+public abstract interface class io/github/nakulov/strata/navigation/NavigationResult {
+}
+
+public abstract interface class io/github/nakulov/strata/navigation/Route {
+}
+
+public final class io/github/nakulov/strata/navigation/tree/EntryContainer {
+	public static final field $stable I
+	public static final field Companion Lio/github/nakulov/strata/navigation/tree/EntryContainer$Companion;
+	public fun <init> (Ljava/util/List;Lio/github/nakulov/strata/navigation/Route;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Lio/github/nakulov/strata/navigation/Route;
+	public final fun copy (Ljava/util/List;Lio/github/nakulov/strata/navigation/Route;)Lio/github/nakulov/strata/navigation/tree/EntryContainer;
+	public static synthetic fun copy$default (Lio/github/nakulov/strata/navigation/tree/EntryContainer;Ljava/util/List;Lio/github/nakulov/strata/navigation/Route;ILjava/lang/Object;)Lio/github/nakulov/strata/navigation/tree/EntryContainer;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getActiveTab ()Lio/github/nakulov/strata/navigation/Route;
+	public final fun getTabs ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/nakulov/strata/navigation/tree/EntryContainer$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/nakulov/strata/navigation/tree/EntryContainer$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/strata/navigation/tree/EntryContainer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/strata/navigation/tree/EntryContainer;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/strata/navigation/tree/EntryContainer$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/strata/navigation/tree/NavigationState {
+	public static final field $stable I
+	public static final field Companion Lio/github/nakulov/strata/navigation/tree/NavigationState$Companion;
+	public fun <init> (Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Lio/github/nakulov/strata/navigation/tree/NavigationState;
+	public static synthetic fun copy$default (Lio/github/nakulov/strata/navigation/tree/NavigationState;Ljava/util/List;ILjava/lang/Object;)Lio/github/nakulov/strata/navigation/tree/NavigationState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getRoot ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/nakulov/strata/navigation/tree/NavigationState$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/nakulov/strata/navigation/tree/NavigationState$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/strata/navigation/tree/NavigationState;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/strata/navigation/tree/NavigationState;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/strata/navigation/tree/NavigationState$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/strata/navigation/tree/StackEntry {
+	public static final field $stable I
+	public static final field Companion Lio/github/nakulov/strata/navigation/tree/StackEntry$Companion;
+	public fun <init> (Ljava/lang/String;Lio/github/nakulov/strata/navigation/Route;Lio/github/nakulov/strata/navigation/tree/EntryContainer;Lio/github/nakulov/strata/navigation/NavigationResult;)V
+	public synthetic fun <init> (Ljava/lang/String;Lio/github/nakulov/strata/navigation/Route;Lio/github/nakulov/strata/navigation/tree/EntryContainer;Lio/github/nakulov/strata/navigation/NavigationResult;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lio/github/nakulov/strata/navigation/Route;
+	public final fun component3 ()Lio/github/nakulov/strata/navigation/tree/EntryContainer;
+	public final fun component4 ()Lio/github/nakulov/strata/navigation/NavigationResult;
+	public final fun copy (Ljava/lang/String;Lio/github/nakulov/strata/navigation/Route;Lio/github/nakulov/strata/navigation/tree/EntryContainer;Lio/github/nakulov/strata/navigation/NavigationResult;)Lio/github/nakulov/strata/navigation/tree/StackEntry;
+	public static synthetic fun copy$default (Lio/github/nakulov/strata/navigation/tree/StackEntry;Ljava/lang/String;Lio/github/nakulov/strata/navigation/Route;Lio/github/nakulov/strata/navigation/tree/EntryContainer;Lio/github/nakulov/strata/navigation/NavigationResult;ILjava/lang/Object;)Lio/github/nakulov/strata/navigation/tree/StackEntry;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getContainer ()Lio/github/nakulov/strata/navigation/tree/EntryContainer;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getResult ()Lio/github/nakulov/strata/navigation/NavigationResult;
+	public final fun getRoute ()Lio/github/nakulov/strata/navigation/Route;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/nakulov/strata/navigation/tree/StackEntry$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/nakulov/strata/navigation/tree/StackEntry$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/strata/navigation/tree/StackEntry;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/strata/navigation/tree/StackEntry;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/strata/navigation/tree/StackEntry$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/strata/navigation/tree/TabStack {
+	public static final field $stable I
+	public static final field Companion Lio/github/nakulov/strata/navigation/tree/TabStack$Companion;
+	public fun <init> (Lio/github/nakulov/strata/navigation/Route;Ljava/util/List;)V
+	public final fun component1 ()Lio/github/nakulov/strata/navigation/Route;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Lio/github/nakulov/strata/navigation/Route;Ljava/util/List;)Lio/github/nakulov/strata/navigation/tree/TabStack;
+	public static synthetic fun copy$default (Lio/github/nakulov/strata/navigation/tree/TabStack;Lio/github/nakulov/strata/navigation/Route;Ljava/util/List;ILjava/lang/Object;)Lio/github/nakulov/strata/navigation/tree/TabStack;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEntries ()Ljava/util/List;
+	public final fun getTab ()Lio/github/nakulov/strata/navigation/Route;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/nakulov/strata/navigation/tree/TabStack$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/nakulov/strata/navigation/tree/TabStack$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/nakulov/strata/navigation/tree/TabStack;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/nakulov/strata/navigation/tree/TabStack;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/nakulov/strata/navigation/tree/TabStack$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
