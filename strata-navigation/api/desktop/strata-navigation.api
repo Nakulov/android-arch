@@ -173,8 +173,33 @@ public abstract interface class io/github/nakulov/strata/navigation/holder/Navig
 	public abstract fun execute (Lio/github/nakulov/strata/navigation/command/NavigationCommand;)Lio/github/nakulov/strata/navigation/command/CommandResult;
 }
 
+public final class io/github/nakulov/strata/navigation/host/LocalNavigatorKt {
+	public static final fun getLocalNavigator ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+}
+
+public final class io/github/nakulov/strata/navigation/host/LocalResultReceiverKt {
+	public static final fun getLocalResultReceiver ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+}
+
 public final class io/github/nakulov/strata/navigation/host/RememberNavigationHolderKt {
 	public static final fun rememberNavigationHolder (Lio/github/nakulov/strata/navigation/screen/Screens;Lio/github/nakulov/strata/navigation/Route;Lio/github/nakulov/strata/navigation/StrataNavigationLogger;Landroidx/compose/runtime/Composer;II)Lio/github/nakulov/strata/navigation/holder/NavigationHolder;
+}
+
+public final class io/github/nakulov/strata/navigation/host/StrataNavHostKt {
+	public static final fun StrataNavHost (Lio/github/nakulov/strata/navigation/holder/NavigationHolder;Landroidx/compose/ui/Modifier;Ljava/util/List;Lio/github/nakulov/strata/navigation/host/StrataTransitions;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class io/github/nakulov/strata/navigation/host/StrataTransitions {
+	public static final field $stable I
+	public static final field Companion Lio/github/nakulov/strata/navigation/host/StrataTransitions$Companion;
+	public fun <init> (Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;)V
+	public final fun getBackwardFunction ()Lkotlin/jvm/functions/Function1;
+	public final fun getForwardFunction ()Lkotlin/jvm/functions/Function1;
+	public final fun getPredictiveBackFunction ()Lkotlin/jvm/functions/Function2;
+}
+
+public final class io/github/nakulov/strata/navigation/host/StrataTransitions$Companion {
+	public final fun getDefault ()Lio/github/nakulov/strata/navigation/host/StrataTransitions;
 }
 
 public final class io/github/nakulov/strata/navigation/screen/DialogPresentation : io/github/nakulov/strata/navigation/screen/Presentation {

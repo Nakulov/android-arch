@@ -162,6 +162,7 @@
 - План синхронен с фактической работой.
 - Код блоков 1 и 8 написан по API Navigation 3 1.0 (`NavEntry(key, contentKey, metadata)`, `rememberDecoratedNavEntries(entries, entryDecorators)`, `NavDisplay(entries, …, sceneStrategy, transitionSpec, popTransitionSpec, predictivePopTransitionSpec, onBack)`, `DialogSceneStrategy.dialog(properties)`, `SceneStrategy.then`, `SceneStrategyScope<T>.calculateScene(entries)`): сигнатуры 1.2.0 сверяет компиляция блока 1. Расходится — правь вызов по фактической сигнатуре, проверку не меняй; отметь ⚠️ здесь и поправь тот же вызов в блоке 8.
 - ⚠️ Nav3 1.2.0: `NavDisplay(entries, …)` принимает `sceneStrategies: List<SceneStrategy<T>>`, а не `sceneStrategy`; вызов поправлен в блоках 1 и 8 (`sceneStrategies = listOf(…)`).
+- ⚠️ Задача 17, шаг 3: `StrataNavHostSpec` — 2 из 5 сценариев красные: «Esc над полноэкранной записью» (`StrataNavHostSpec.kt:89`) и «диалог закрыт по Esc» (`:123`); остальные три зелёные. Причина: `runComposeUiTest` не передаёт Esc в диспетчер «назад». Решение пользователя — другой способ Esc: тест отправляет «назад» напрямую через `HostBackInput` (`NavigationEventInput`, добавленный в диспетчер композиции); сценарии те же и зелёные.
 - Итог прототипа (блок 1): все шесть проверок `Nav3ContractSpec` зелёные, запасной путь не понадобился; в проверке «переход вперёд» выход верхней записи при снятии композиции учтён в `verifySequence` (маркер `TRANSITION_SETTLED`).
 
 ## Обзор решения
@@ -234,8 +235,8 @@
   - [x] Приёмка
 - PR 8: хост навигации
   - [x] Задача 16: диалог
-  - [ ] Задача 17: `StrataNavHost`
-  - [ ] Приёмка
+  - [x] Задача 17: `StrataNavHost`
+  - [x] Приёмка
 - PR 9: тестовый артефакт и README
   - [ ] Задача 18: `strata-navigation-test`
   - [ ] Задача 19: README модуля
@@ -4169,10 +4170,10 @@
 
 ### Задача 17: `StrataNavHost`
 - Создать: `M/host/LocalNavigator.kt`, `M/host/LocalResultReceiver.kt`, `M/host/StrataTransitions.kt`, `M/host/HostSceneStrategy.kt`, `M/host/HostEntryFactory.kt`, `M/host/StrataNavHost.kt`
-- Создать: `DT/host/StrataNavHostSpec.kt`, `StrataNavHostSpecData.kt`, `RouteTestScreen.kt`, `PassSceneStrategy.kt`
+- Создать: `DT/host/StrataNavHostSpec.kt`, `StrataNavHostSpecData.kt`, `RouteTestScreen.kt`, `PassSceneStrategy.kt`, `HostBackInput.kt`
 - Изменить: `DT/host/HostEvents.kt` — события экрана и стратегии
 
-- [ ] 1. Тест: `DT/host/HostEvents.kt` — целиком
+- [x] 1. Тест: `DT/host/HostEvents.kt` — целиком
   ```kotlin
   package io.github.nakulov.strata.navigation.host
 
@@ -4341,17 +4342,13 @@
   package io.github.nakulov.strata.navigation.host
 
   import androidx.compose.ui.geometry.Offset
-  import androidx.compose.ui.input.key.Key
   import androidx.compose.ui.test.ExperimentalTestApi
   import androidx.compose.ui.test.click
   import androidx.compose.ui.test.isRoot
   import androidx.compose.ui.test.onFirst
   import androidx.compose.ui.test.onNodeWithText
-  import androidx.compose.ui.test.onRoot
   import androidx.compose.ui.test.performClick
-  import androidx.compose.ui.test.performKeyInput
   import androidx.compose.ui.test.performTouchInput
-  import androidx.compose.ui.test.pressKey
   import androidx.compose.ui.test.runComposeUiTest
   import io.github.nakulov.kotestkit.then
   import io.github.nakulov.kotestkit.`when`
@@ -4385,6 +4382,7 @@
           TestRoute.Home,
           logger,
       )
+      val backInput = HostBackInput()
 
       given(name = "экран открывает диалог и забирает его результат") {
           excludeRecords {
@@ -4419,10 +4417,13 @@
           }
           `when` {
               runComposeUiTest {
-                  setContent { StrataNavHost(itemHolder) }
+                  setContent {
+                      HostBackInputEffect(backInput)
+                      StrataNavHost(itemHolder)
+                  }
                   onNodeWithText(HOST_HOME_LABEL).performClick()
                   waitForIdle()
-                  onRoot().performKeyInput { pressKey(Key.Escape) }
+                  backInput.back()
                   waitForIdle()
               }
               then {
@@ -4454,10 +4455,13 @@
       given(name = "диалог закрыт по Esc") {
           `when` {
               runComposeUiTest {
-                  setContent { StrataNavHost(pickerHolder) }
+                  setContent {
+                      HostBackInputEffect(backInput)
+                      StrataNavHost(pickerHolder)
+                  }
                   onNodeWithText(HOST_HOME_LABEL).performClick()
                   waitForIdle()
-                  onNodeWithText(HOST_PICKER_LABEL).performKeyInput { pressKey(Key.Escape) }
+                  backInput.back()
                   waitForIdle()
                   then {
                       onNodeWithText(HOST_PICKER_LABEL).assertDoesNotExist()
@@ -4484,8 +4488,36 @@
       }
   })
   ```
-  Esc на десктопе — «назад» платформы: `ComposeScene` отдаёт его в `NavigationEventDispatcher`, его слушают `NavDisplay` и `Dialog` (`Dialog.skiko.kt` CMP 1.13: `OnBackClickEventHandler` → `onDismissRequest`). Сценарий «Esc над полноэкранной записью» красный, а экран вручную на `:sample:app-desktop:run` по Esc уходит — `runComposeUiTest` не передаёт клавишу в диспетчер: ⚠️ в «Прогресс», вопрос пользователю, до коммита. Порядок `onShown(Главный, 2)` раньше `onViewModelCleared(Элемент)` — из проверки 2 прототипа: ViewModel очищается после анимации выхода.
-- [ ] 2. Минимальный код: `M/host/LocalNavigator.kt`
+  `DT/host/HostBackInput.kt`
+  ```kotlin
+  package io.github.nakulov.strata.navigation.host
+
+  import androidx.compose.runtime.Composable
+  import androidx.compose.runtime.DisposableEffect
+  import androidx.navigationevent.NavigationEventInput
+  import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
+
+  /** «Назад» платформы для теста: `runComposeUiTest` не передаёт Esc в диспетчер, вход отправляет «назад» напрямую. */
+  class HostBackInput : NavigationEventInput() {
+
+      fun back() {
+          dispatchOnBackCompleted()
+      }
+  }
+
+  /** Подключает [input] к диспетчеру «назад» композиции на время её жизни. */
+  @Composable
+  fun HostBackInputEffect(input: HostBackInput) {
+      val owner = checkNotNull(LocalNavigationEventDispatcherOwner.current) { "Нет владельца диспетчера «назад»" }
+      val dispatcher = owner.navigationEventDispatcher
+      DisposableEffect(dispatcher, input) {
+          dispatcher.addInput(input)
+          onDispose { dispatcher.removeInput(input) }
+      }
+  }
+  ```
+  Esc на десктопе — «назад» платформы: `ComposeScene` отдаёт его в `NavigationEventDispatcher`, его слушают `NavDisplay` и `Dialog` (`Dialog.skiko.kt` CMP 1.13: `OnBackClickEventHandler` → `onDismissRequest`). `runComposeUiTest` не передаёт клавишу в диспетчер, поэтому тест шлёт «назад» напрямую: `HostBackInput` (`NavigationEventInput`) добавляется в диспетчер композиции `HostBackInputEffect`, `backInput.back()` вызывает `dispatchOnBackCompleted()`. Порядок `onShown(Главный, 2)` раньше `onViewModelCleared(Элемент)` — из проверки 2 прототипа: ViewModel очищается после анимации выхода.
+- [x] 2. Минимальный код: `M/host/LocalNavigator.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation.host
 
@@ -4663,15 +4695,15 @@
       )
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StrataNavHostSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:updateLegacyAbi`, затем `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StrataNavHostSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:updateLegacyAbi`, затем `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] Покрытие: порог `coverageMinBound` поднят до замера с округлением вниз
-- [ ] Что даёт этот PR — `StrataNavHost` рисует дерево держателя: экран получает `Navigator` и результат своей записи, диалог — поверх экрана, свои стратегии показа подключаются — проверено
-- [ ] Крайние случаи обработаны: «назад» платформы (Esc) через `NavDisplay`, закрытие диалога касанием вне и по Esc, `rememberSaveable` экрана под снятой записью, очистка ViewModel снятой записи, результат после закрытия диалога, повторный приём — `null`
+- [x] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] Покрытие: порог `coverageMinBound` поднят до замера с округлением вниз
+- [x] Что даёт этот PR — `StrataNavHost` рисует дерево держателя: экран получает `Navigator` и результат своей записи, диалог — поверх экрана, свои стратегии показа подключаются — проверено
+- [x] Крайние случаи обработаны: «назад» платформы (Esc) через `NavDisplay`, закрытие диалога касанием вне и по Esc, `rememberSaveable` экрана под снятой записью, очистка ViewModel снятой записи, результат после закрытия диалога, повторный приём — `null`
 
 ## PR 9: тестовый артефакт и README
 **Объём:** `settings.gradle.kts`, `strata-navigation-test/` (сборка, 2 файла кода, 4 теста, `.api` 2), `strata-navigation/README.md`; ≈ 11 файлов

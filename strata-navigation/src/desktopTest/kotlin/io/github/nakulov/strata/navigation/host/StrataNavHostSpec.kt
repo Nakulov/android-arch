@@ -1,0 +1,148 @@
+package io.github.nakulov.strata.navigation.host
+
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.click
+import androidx.compose.ui.test.isRoot
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.runComposeUiTest
+import io.github.nakulov.kotestkit.then
+import io.github.nakulov.kotestkit.`when`
+import io.github.nakulov.strata.navigation.StrataNavigationLogger
+import io.github.nakulov.strata.navigation.StrataNavigationTestApi
+import io.github.nakulov.strata.navigation.TestRoute
+import io.github.nakulov.strata.navigation.command.CommandResult
+import io.github.nakulov.strata.navigation.holder.createDetachedNavigationHolder
+import io.kotest.core.spec.IsolationMode
+import io.kotest.core.spec.style.BehaviorSpec
+import io.kotest.matchers.shouldBe
+import io.mockk.excludeRecords
+import io.mockk.mockk
+import io.mockk.verifySequence
+
+@OptIn(ExperimentalTestApi::class, StrataNavigationTestApi::class)
+class StrataNavHostSpec : BehaviorSpec({
+    isolationMode = IsolationMode.InstancePerRoot
+
+    val events = mockk<HostEvents>(relaxUnitFun = true)
+    val pickerScreens = makeHostScreens(events, makeOpenPickerCommand())
+    val itemScreens = makeHostScreens(events, makeOpenItemCommand())
+    val logger = mockk<StrataNavigationLogger>(relaxUnitFun = true)
+    val pickerHolder = createDetachedNavigationHolder(
+        pickerScreens,
+        TestRoute.Home,
+        logger,
+    )
+    val itemHolder = createDetachedNavigationHolder(
+        itemScreens,
+        TestRoute.Home,
+        logger,
+    )
+    val backInput = HostBackInput()
+
+    given(name = "экран открывает диалог и забирает его результат") {
+        excludeRecords {
+            events.equals(any())
+            events.onShown(any(), any())
+            events.onViewModelCleared(any())
+        }
+        `when` {
+            runComposeUiTest {
+                setContent { StrataNavHost(pickerHolder) }
+                onNodeWithText(HOST_HOME_LABEL).performClick()
+                onNodeWithText(HOST_PICKER_LABEL).performClick()
+                onNodeWithText(HOST_HOME_LABEL).performClick()
+            }
+            then {
+                verifySequence {
+                    events.onResult(result = null)
+                    events.onExecuted(CommandResult.Executed)
+                    events.onResult(result = null)
+                    events.onExecuted(CommandResult.Executed)
+                    events.onResult(makeHostPickedResult())
+                    events.onExecuted(CommandResult.Executed)
+                }
+            }
+        }
+    }
+    given(name = "Esc над полноэкранной записью — «назад» NavDisplay") {
+        excludeRecords {
+            events.equals(any())
+            events.onResult(any())
+            events.onExecuted(any())
+        }
+        `when` {
+            runComposeUiTest {
+                setContent {
+                    HostBackInputEffect(backInput)
+                    StrataNavHost(itemHolder)
+                }
+                onNodeWithText(HOST_HOME_LABEL).performClick()
+                waitForIdle()
+                backInput.back()
+                waitForIdle()
+            }
+            then {
+                verifySequence {
+                    events.onShown(label = HOST_HOME_LABEL, count = HOST_FIRST_SHOW)
+                    events.onShown(label = HOST_ITEM_LABEL, count = HOST_FIRST_SHOW)
+                    events.onShown(label = HOST_HOME_LABEL, count = HOST_SECOND_SHOW)
+                    events.onViewModelCleared(HOST_ITEM_LABEL)
+                }
+            }
+        }
+    }
+    given(name = "диалог закрыт касанием вне него") {
+        `when` {
+            runComposeUiTest {
+                setContent { StrataNavHost(pickerHolder) }
+                onNodeWithText(HOST_HOME_LABEL).performClick()
+                waitForIdle()
+                onAllNodes(isRoot())
+                    .onFirst()
+                    .performTouchInput { click(position = Offset.Zero) }
+                waitForIdle()
+                then {
+                    onNodeWithText(HOST_PICKER_LABEL).assertDoesNotExist()
+                }
+            }
+        }
+    }
+    given(name = "диалог закрыт по Esc") {
+        `when` {
+            runComposeUiTest {
+                setContent {
+                    HostBackInputEffect(backInput)
+                    StrataNavHost(pickerHolder)
+                }
+                onNodeWithText(HOST_HOME_LABEL).performClick()
+                waitForIdle()
+                backInput.back()
+                waitForIdle()
+                then {
+                    onNodeWithText(HOST_PICKER_LABEL).assertDoesNotExist()
+                }
+            }
+        }
+    }
+    given(name = "своя стратегия показа") {
+        val strategy = PassSceneStrategy()
+        `when` {
+            runComposeUiTest {
+                setContent {
+                    StrataNavHost(
+                        holder = pickerHolder,
+                        sceneStrategies = listOf(strategy),
+                    )
+                }
+                waitForIdle()
+            }
+            then {
+                strategy.requestedSizes shouldBe makeOneEntryRequests()
+            }
+        }
+    }
+})
