@@ -24,7 +24,7 @@ internal fun createNavigationHolder(
     val entryFactory = EntryFactory(screens, idSupplier)
     val popReducer = PopReducer(screens)
     val codec = NavigationStateCodec(screens.serializersModule)
-    val initialState = savedText?.let { text -> codec.decode(text) }
+    val initialState = savedText?.let { text -> codec.decodeOrNull(text, logger) }
         ?: NavigationState(root = listOf(entryFactory.createEntry(start)))
     return NavigationHolder(
         screens = screens,
@@ -38,4 +38,15 @@ internal fun createNavigationHolder(
         codec = codec,
         logger = logger,
     )
+}
+
+// После обновления приложения маршрута сохранённого дерева может не быть в Screens: падать при каждом запуске
+// хуже, чем начать со стартового экрана.
+private fun NavigationStateCodec.decodeOrNull(text: String, logger: StrataNavigationLogger): NavigationState? {
+    return try {
+        decode(text)
+    } catch (error: IllegalArgumentException) {
+        logger.warn(message = "Сохранённое дерево навигации не прочитано, начинаем со стартового экрана: $error")
+        null
+    }
 }

@@ -133,7 +133,7 @@
 - Создать: `M/screen/DialogPresentation.kt` — диалог
 - Создать: `M/host/LocalNavigator.kt`, `M/host/LocalResultReceiver.kt` — `Navigator` и приём результата записи в композиции
 - Создать: `M/host/StrataTransitions.kt` — переходы хоста
-- Создать: `M/host/HostSceneStrategy.kt` — порядок стратегий показа; вход: `createSceneStrategy(strategies)`
+- Создать: `M/host/CreateSceneStrategy.kt` — порядок стратегий показа; вход: `createSceneStrategy(strategies)`
 - Создать: `M/host/HostEntryFactory.kt` — запись дерева → `NavEntry`; вход: `createNavEntry(entry)`
 - Создать: `M/host/StrataNavHost.kt` — хост; вход: `StrataNavHost(holder, modifier, sceneStrategies, transitions)`
 - Создать: `DT/host/StrataNavHostSpec.kt`, `StrataNavHostSpecData.kt`, `RouteTestScreen.kt`, `PassSceneStrategy.kt`, `DT/screen/DialogPresentationSpec.kt`
@@ -181,6 +181,8 @@
   - фейк `RecordingNavigator(resultFunction = …)` — **изменено при плане** (груминг: `result = …`): параметр функционального типа — суффикс `Function` (KT-NAME-11);
   - ключ записи Nav3 — `Route`, `contentKey` — id записи: равные `Item(7)` — разные записи со своими ViewModel (`groom-1.md`, ViewModel в бэкстеке);
   - дерево сохраняется строкой JSON в `SavedStateHandle` служебной ViewModel; запись — сбор `holder.state` в `viewModelScope` (последнее значение `StateFlow` всегда пишется последним);
+  - сохранённое дерево, которое не читается (маршрута нет в `Screens` после обновления, повреждённая строка), не роняет создание держателя: `createNavigationHolder` пишет предупреждение в `logger` и начинает со стартового экрана (правка по ревью PR #48, В1);
+  - `ScreenFactory.tabs` — заготовка под контейнер (#6): `internal open`, в #5 всегда `null`, переопределяется регистрацией контейнера; ветка контейнера (`Screens.findTabs`, `EntryFactory`, `TabReducer`, `BackReducer`) в #5 достижима только из тестов (правка по ревью PR #48, СМ2);
   - Compose в модуле — плагины в `strata-navigation/build.gradle.kts` (`kotlin-compose`, `compose-multiplatform`), `StrataLibraryPlugin` не меняется — Compose нужен одному модулю из двух;
   - спека прототипа `Nav3ContractSpec` проверяет поведение Navigation 3, файла кода у неё нет — отклонение от KT-TEST-1 с причиной: это контракт, на который опирается хост, и сигнал при обновлении Nav3; проверка 11 (`sealed`-результат) — в `ScreensSpec`, у кода, который на неё опирается;
   - демо в двух sample повторяет один код (маршруты, экраны) — общего модуля примеров нет, каталог примеров — задача #11;
@@ -4170,8 +4172,8 @@
 - [x] 5. Коммит — тест и код вместе
 
 ### Задача 17: `StrataNavHost`
-- Создать: `M/host/LocalNavigator.kt`, `M/host/LocalResultReceiver.kt`, `M/host/StrataTransitions.kt`, `M/host/HostSceneStrategy.kt`, `M/host/HostEntryFactory.kt`, `M/host/StrataNavHost.kt`
-- Создать: `DT/host/StrataNavHostSpec.kt`, `StrataNavHostSpecData.kt`, `RouteTestScreen.kt`, `PassSceneStrategy.kt`, `HostBackInput.kt`
+- Создать: `M/host/LocalNavigator.kt`, `M/host/LocalResultReceiver.kt`, `M/host/StrataTransitions.kt`, `M/host/CreateSceneStrategy.kt`, `M/host/HostEntryFactory.kt`, `M/host/StrataNavHost.kt`
+- Создать: `DT/host/StrataNavHostSpec.kt`, `StrataNavHostSpecData.kt`, `RouteTestScreen.kt`, `PassSceneStrategy.kt`, `HostBackInput.kt`, `HostBackInputEffect.kt`
 - Изменить: `DT/host/HostEvents.kt` — события экрана и стратегии
 
 - [x] 1. Тест: `DT/host/HostEvents.kt` — целиком
@@ -4493,10 +4495,7 @@
   ```kotlin
   package io.github.nakulov.strata.navigation.host
 
-  import androidx.compose.runtime.Composable
-  import androidx.compose.runtime.DisposableEffect
   import androidx.navigationevent.NavigationEventInput
-  import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 
   /** «Назад» платформы для теста: `runComposeUiTest` не передаёт Esc в диспетчер, вход отправляет «назад» напрямую. */
   class HostBackInput : NavigationEventInput() {
@@ -4505,6 +4504,14 @@
           dispatchOnBackCompleted()
       }
   }
+  ```
+  `DT/host/HostBackInputEffect.kt`
+  ```kotlin
+  package io.github.nakulov.strata.navigation.host
+
+  import androidx.compose.runtime.Composable
+  import androidx.compose.runtime.DisposableEffect
+  import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 
   /** Подключает [input] к диспетчеру «назад» композиции на время её жизни. */
   @Composable
@@ -4589,7 +4596,7 @@
       }
   }
   ```
-  `M/host/HostSceneStrategy.kt`
+  `M/host/CreateSceneStrategy.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation.host
 

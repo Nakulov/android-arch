@@ -29,7 +29,10 @@ public class Screens(
             .filterValues { sameRoute -> sameRoute.size > 1 }
             .keys
         require(duplicates.isEmpty()) {
-            DUPLICATE_ROUTES + duplicates.joinToString { routeClass -> routeClass.simpleName.orEmpty() }
+            DUPLICATE_ROUTES + duplicates.joinToString { routeClass ->
+                routeClass.simpleName
+                    .orEmpty()
+            }
         }
         factoryByRoute = factories.associateBy { factory -> factory.routeClass }
         serializersModule = createSerializersModule(factories)

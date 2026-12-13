@@ -47,7 +47,8 @@ internal class CommandReducer(
 
     private fun reduceSequence(target: StackTarget, sequence: NavigationCommand.Sequence): Reduction {
         val initial: Reduction = Reduction.Applied(state = target.state)
-        return sequence.commands.fold(initial) { reduction, step ->
+        val commands = sequence.commands
+        return commands.fold(initial) { reduction, step ->
             when (reduction) {
                 is Reduction.Applied -> reduction.then(reduceAt(target.copy(state = reduction.state), step))
                 is Reduction.Rejected -> reduction

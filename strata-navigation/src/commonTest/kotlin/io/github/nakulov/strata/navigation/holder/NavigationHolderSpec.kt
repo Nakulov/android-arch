@@ -73,6 +73,48 @@ class NavigationHolderSpec : BehaviorSpec({
             }
         }
     }
+    given(name = "«назад» отклонено") {
+        every { backReducer.back(makeHolderStartState()) } returns makeHolderRejected()
+        `when` {
+            val result = holder.back()
+            then {
+                result shouldBe CommandResult.NotExecuted
+                holder.state
+                    .value shouldBe makeHolderStartState()
+                verifySequence { logger.warn(HOLDER_REJECTED) }
+            }
+        }
+    }
+    given(name = "команда от записи отклонена") {
+        every {
+            commandReducer.reduceFrom(
+                makeHolderStartState(),
+                HOLDER_TOP_ID,
+                makeHolderCommand(),
+            )
+        } returns makeHolderRejected()
+        `when` {
+            val result = holder.createNavigator(HOLDER_TOP_ID)
+                .execute(makeHolderCommand())
+            then {
+                result shouldBe CommandResult.NotExecuted
+                holder.state
+                    .value shouldBe makeHolderStartState()
+                verifySequence { logger.warn(HOLDER_REJECTED) }
+            }
+        }
+    }
+    given(name = "результат записи, которой нет в дереве") {
+        val receiver = holder.createResultReceiver(HOLDER_MISSING_ID)
+        `when` {
+            val result = receiver.takeResult()
+            then {
+                result shouldBe null
+                holder.state
+                    .value shouldBe makeHolderStartState()
+            }
+        }
+    }
     given(name = "команда от записи") {
         every {
             commandReducer.reduceFrom(

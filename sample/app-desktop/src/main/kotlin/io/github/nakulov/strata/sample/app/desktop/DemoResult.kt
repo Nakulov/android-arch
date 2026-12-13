@@ -8,5 +8,5 @@ import kotlinx.serialization.Serializable
 @SerialName("picked")
 data class DemoResult(
     @SerialName("id")
-    val id: Long,
+    private val id: Long,
 ) : NavigationResult

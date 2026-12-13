@@ -1,0 +1,13 @@
+package io.github.nakulov.strata.sample.app.desktop
+
+const val OPEN_ITEM = "Открыть элемент 1"
+const val ITEM_TITLE = "Элемент 1"
+const val BACK = "Назад"
+const val OPEN_PICKER = "Выбрать в диалоге"
+const val PICK = "Выбрать 42"
+const val TAKE_RESULT = "Забрать результат"
+const val TAKEN_RESULT = "Результат: DemoResult(id=42)"
+const val ITEM_ID = 1L
+const val PICKED_ID = 42L
+const val ITEM_ROUTE_RESOURCE = "demo/item_route.json"
+const val PICKED_RESULT_RESOURCE = "demo/picked_result.json"

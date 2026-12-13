@@ -3,7 +3,6 @@ package io.github.nakulov.strata.navigation.command
 import io.github.nakulov.strata.navigation.tree.StackEntry
 import io.github.nakulov.strata.navigation.tree.StackTarget
 
-private const val NOT_FOUND = -1
 private const val EMPTY_NEW_STACK = "NewStack без маршрутов: стек не бывает пустым"
 
 // Команды, которые кладут записи; новая запись — всегда из EntryFactory, со своим id и ViewModel.
@@ -14,7 +13,7 @@ internal class PushReducer(
     fun push(target: StackTarget, command: NavigationCommand.Push): Reduction {
         val entries = target.entries
         val index = entries.indexOfLast { entry -> entry.route == command.route }
-        val pushed = if (index == NOT_FOUND) {
+        val pushed = if (index == PopReducer.NOT_FOUND) {
             entries + entryFactory.createEntry(command.route)
         } else {
             pushExisting(
@@ -33,8 +32,9 @@ internal class PushReducer(
     }
 
     fun newStack(target: StackTarget, command: NavigationCommand.NewStack): Reduction {
-        require(command.routes.isNotEmpty()) { EMPTY_NEW_STACK }
-        val entries = command.routes.map { route -> entryFactory.createEntry(route) }
+        val routes = command.routes
+        require(routes.isNotEmpty()) { EMPTY_NEW_STACK }
+        val entries = routes.map { route -> entryFactory.createEntry(route) }
         return Reduction.Applied(state = target.withEntries(entries))
     }
 

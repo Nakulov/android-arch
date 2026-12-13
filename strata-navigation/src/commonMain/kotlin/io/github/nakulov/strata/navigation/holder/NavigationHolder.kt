@@ -105,7 +105,8 @@ public class NavigationHolder internal constructor(
     private fun publish(reduction: Reduction): CommandResult {
         return when (reduction) {
             is Reduction.Applied -> {
-                reduction.warnings.forEach { warning -> logger.warn(warning) }
+                val warnings = reduction.warnings
+                warnings.forEach { warning -> logger.warn(warning) }
                 CommandResult.Executed
             }
 

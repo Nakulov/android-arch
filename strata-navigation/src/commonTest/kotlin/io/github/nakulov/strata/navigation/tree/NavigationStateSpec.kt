@@ -1,5 +1,6 @@
 package io.github.nakulov.strata.navigation.tree
 
+import io.github.nakulov.kotestkit.TestOptions
 import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.shouldThrowExactlyTest
@@ -11,6 +12,7 @@ import io.github.nakulov.strata.navigation.ITEM_ID
 import io.github.nakulov.strata.navigation.PROFILE_ID
 import io.github.nakulov.strata.navigation.TABS_ID
 import io.github.nakulov.strata.navigation.TestRoute
+import io.github.nakulov.strata.navigation.makeCoveredTreeState
 import io.github.nakulov.strata.navigation.makeFeedEntry
 import io.github.nakulov.strata.navigation.makeHomeEntry
 import io.github.nakulov.strata.navigation.makeHomeOnlyState
@@ -43,6 +45,12 @@ class NavigationStateSpec : BehaviorSpec({
         shouldReturnTest(expected) {
             state.findLocation(entryId)
         }
+    }
+    shouldReturnTest(
+        expected = makeFeedLocation(isTopmost = false),
+        options = TestOptions(name = "запись вкладки под экраном корня — не на вершине"),
+    ) {
+        makeCoveredTreeState().findLocation(ITEM_ID)
     }
     withGivens(
         nameFn = { case -> "уровень выше: ${case.arg1}" },

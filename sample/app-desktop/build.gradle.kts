@@ -9,6 +9,7 @@ dependencies {
     implementation(compose.desktop.currentOs)
     implementation(libs.compose.foundation)
     testImplementation(libs.kotestkit)
+    testImplementation(libs.kotestkit.serialization)
     testImplementation(libs.kotlinx.serialization.json)
     testImplementation(libs.compose.ui.test)
 }

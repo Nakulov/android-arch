@@ -27,11 +27,11 @@ public class StrataTransitions(
             backwardFunction = { createFade() },
             predictiveBackFunction = { _ -> createFade() },
         )
-    }
-}
 
-private fun createFade(): ContentTransform {
-    val enter = fadeIn(animationSpec = tween(durationMillis = FADE_MILLIS))
-    val exit = fadeOut(animationSpec = tween(durationMillis = FADE_MILLIS))
-    return enter togetherWith exit
+        private fun createFade(): ContentTransform {
+            val enter = fadeIn(animationSpec = tween(durationMillis = FADE_MILLIS))
+            val exit = fadeOut(animationSpec = tween(durationMillis = FADE_MILLIS))
+            return enter togetherWith exit
+        }
+    }
 }
