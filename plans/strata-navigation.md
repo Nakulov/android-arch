@@ -209,8 +209,8 @@
   - [x] Задача 3: маршрут, результат и дерево
   - [x] Приёмка
 - PR 3: регистрация экранов
-  - [ ] Задача 4: реестр `Screens` и сборщик `screen<R>`
-  - [ ] Приёмка
+  - [x] Задача 4: реестр `Screens` и сборщик `screen<R>`
+  - [x] Приёмка
 - PR 4: команды своего стека
   - [ ] Задача 5: команды и новая запись
   - [ ] Задача 6: `Push`, `Replace`, `NewStack`
@@ -1249,7 +1249,7 @@
 - Создать: `T/TestResult.kt`, `T/ForeignResult.kt`
 - Создать: `T/screen/ScreensSpec.kt`, `ScreensSpecData.kt`, `ScreenBuilderSpec.kt`
 
-- [ ] 1. Тест: `T/TestResult.kt`
+- [x] 1. Тест: `T/TestResult.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation
 
@@ -1398,7 +1398,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код: `M/screen/Presentation.kt`
+- [x] 2. Минимальный код: `M/screen/Presentation.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation.screen
 
@@ -1427,12 +1427,12 @@
   package io.github.nakulov.strata.navigation.screen
 
   import io.github.nakulov.strata.navigation.NavigationResult
-  import kotlin.reflect.KClass
   import kotlinx.serialization.ExperimentalSerializationApi
   import kotlinx.serialization.KSerializer
   import kotlinx.serialization.descriptors.PolymorphicKind
   import kotlinx.serialization.modules.PolymorphicModuleBuilder
   import kotlinx.serialization.serializer
+  import kotlin.reflect.KClass
 
   /**
    * Тип результата экрана: `screen<Picker>(result = ResultType.of<PickerResult>())`; несколько результатов —
@@ -1466,9 +1466,9 @@
 
   import androidx.compose.runtime.Composable
   import io.github.nakulov.strata.navigation.Route
-  import kotlin.reflect.KClass
   import kotlinx.serialization.KSerializer
   import kotlinx.serialization.modules.PolymorphicModuleBuilder
+  import kotlin.reflect.KClass
 
   /**
    * Экран в реестре [Screens]: класс маршрута и его сериализатор (дерево переживает убийство процесса), вид показа и
@@ -1508,8 +1508,8 @@
 
   import androidx.compose.runtime.Composable
   import io.github.nakulov.strata.navigation.Route
-  import kotlin.reflect.KClass
   import kotlinx.serialization.KSerializer
+  import kotlin.reflect.KClass
 
   // @PublishedApi — её создаёт inline-сборщик screen<R> { … } в коде приложения.
   @PublishedApi
@@ -1564,9 +1564,9 @@
 
   import io.github.nakulov.strata.navigation.NavigationResult
   import io.github.nakulov.strata.navigation.Route
-  import kotlin.reflect.KClass
   import kotlinx.serialization.modules.SerializersModule
   import kotlinx.serialization.modules.polymorphic
+  import kotlin.reflect.KClass
 
   private const val DUPLICATE_ROUTES = "Маршрут зарегистрирован в Screens дважды: "
   private const val UNREGISTERED_ROUTE = "Экран не зарегистрирован в Screens: "
@@ -1625,15 +1625,15 @@
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ScreensSpec*' --tests '*ScreenBuilderSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:updateLegacyAbi`, затем `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ScreensSpec*' --tests '*ScreenBuilderSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:updateLegacyAbi`, затем `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] Покрытие: порог `coverageMinBound` поднят до замера с округлением вниз; `Content` и `RouteContent` покрывает хост в блоке 8
-- [ ] Что даёт этот PR — реестр ловит повтор, незарегистрированный экран и необъявленный результат, собирает полиморфизм маршрутов и результатов — проверено
-- [ ] Крайние случаи обработаны: два экрана с одним типом результата регистрируют его один раз (`distinctBy`)
+- [x] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] Покрытие: порог `coverageMinBound` поднят до замера с округлением вниз; `Content` и `RouteContent` покрывает хост в блоке 8
+- [x] Что даёт этот PR — реестр ловит повтор, незарегистрированный экран и необъявленный результат, собирает полиморфизм маршрутов и результатов — проверено
+- [x] Крайние случаи обработаны: два экрана с одним типом результата регистрируют его один раз (`distinctBy`)
 
 ## PR 4: команды своего стека
 **Объём:** `M/command/` (6), `T/command/` (6), `.api` (2); ≈ 14 файлов
