@@ -229,7 +229,7 @@
   - [x] Задача 13: `NavigationHolder`, `Navigator`, приём результата
   - [x] Приёмка
 - PR 7: держатель у владельца
-  - [ ] Задача 14: служебная ViewModel
+  - [x] Задача 14: служебная ViewModel
   - [ ] Задача 15: `navigationHolder`, `rememberNavigationHolder`, держатель для тестов
   - [ ] Приёмка
 - PR 8: хост навигации
@@ -3751,7 +3751,7 @@
 - Создать: `M/holder/NavigationHolderViewModel.kt`
 - Создать: `DT/holder/NavigationHolderViewModelSpec.kt`, `NavigationHolderViewModelSpecData.kt` — на десктопе: `SavedStateHandle` на Android работает через `Bundle`, а в host-тестах Android API не подменён
 
-- [ ] 1. Тест: `DT/holder/NavigationHolderViewModelSpecData.kt`
+- [x] 1. Тест: `DT/holder/NavigationHolderViewModelSpecData.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation.holder
 
@@ -3836,7 +3836,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код: `M/holder/NavigationHolderViewModel.kt`
+- [x] 2. Минимальный код: `M/holder/NavigationHolderViewModel.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation.holder
 
@@ -3875,9 +3875,9 @@
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationHolderViewModelSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationHolderViewModelSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 15: `navigationHolder`, `rememberNavigationHolder`, держатель для тестов
 Проверка 7 прототипа: `LocalViewModelStoreOwner` с `SavedStateRegistry` есть в композиции десктопа (`runComposeUiTest`); окно `Window` — ручная проверка sample. Красная — запасной путь из груминга: владелец окна создаётся в `navigationHolder`, ⚠️ в «Прогресс», вопрос пользователю.
