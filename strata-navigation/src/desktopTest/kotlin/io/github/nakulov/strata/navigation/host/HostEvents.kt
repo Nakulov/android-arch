@@ -14,8 +14,4 @@ interface HostEvents {
     fun onShown(label: String, count: Int)
 
     fun onViewModelCleared(label: String)
-
-    fun onForward()
-
-    fun onBackward()
 }

@@ -22,7 +22,6 @@ import io.kotest.matchers.shouldBe
 import io.mockk.confirmVerified
 import io.mockk.excludeRecords
 import io.mockk.mockk
-import io.mockk.verify
 import io.mockk.verifySequence
 
 @OptIn(ExperimentalTestApi::class, StrataNavigationTestApi::class)
@@ -209,18 +208,12 @@ class StrataNavHostSpec : BehaviorSpec({
         }
     }
     given(name = "свои переходы") {
-        excludeRecords {
-            events.equals(any())
-            events.onResult(any())
-            events.onExecuted(any())
-            events.onShown(any(), any())
-            events.onViewModelCleared(any())
-        }
+        val calledTransitions = mutableSetOf<String>()
         `when` {
             runComposeUiTest {
                 setContent {
                     HostBackInputEffect(backInput)
-                    StrataNavHost(holder = itemHolder, transitions = makeHostTransitions(events))
+                    StrataNavHost(holder = itemHolder, transitions = makeHostTransitions(calledTransitions))
                 }
                 onNodeWithText(HOST_HOME_LABEL).performClick()
                 waitForIdle()
@@ -228,10 +221,7 @@ class StrataNavHostSpec : BehaviorSpec({
                 waitForIdle()
             }
             then {
-                // Исключение KT-KIT-4: Nav3 спрашивает функцию перехода при каждой перекомпозиции, число вызовов
-                // не стабильно (как у PassSceneStrategy) — проверяем, что вызваны обе.
-                verify(atLeast = 1) { events.onForward() }
-                verify(atLeast = 1) { events.onBackward() }
+                calledTransitions shouldBe makeCalledTransitions()
             }
         }
     }

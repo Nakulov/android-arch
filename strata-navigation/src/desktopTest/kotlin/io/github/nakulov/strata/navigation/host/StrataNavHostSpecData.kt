@@ -19,6 +19,8 @@ const val HOST_ITEM_KEY = 7L
 const val HOST_FIRST_SHOW = 1
 const val HOST_SECOND_SHOW = 2
 const val HOST_ONE_ENTRY = 1
+const val HOST_FORWARD = "forward"
+const val HOST_BACKWARD = "backward"
 
 fun makeHostPickedResult(): TestResult {
     return TestResult.Picked(id = HOST_ITEM_KEY)
@@ -36,14 +38,19 @@ fun makeOneEntryRequests(): Set<Int> {
     return setOf(HOST_ONE_ENTRY)
 }
 
-fun makeHostTransitions(events: HostEvents): StrataTransitions {
+fun makeCalledTransitions(): Set<String> {
+    return setOf(HOST_FORWARD, HOST_BACKWARD)
+}
+
+// Переходы запоминают, какие из них спросил Nav3: множество, а не счётчик — число вызовов зависит от перекомпозиций.
+fun makeHostTransitions(calledTransitions: MutableSet<String>): StrataTransitions {
     return StrataTransitions(
         forwardFunction = {
-            events.onForward()
+            calledTransitions += HOST_FORWARD
             makeHostFade()
         },
         backwardFunction = {
-            events.onBackward()
+            calledTransitions += HOST_BACKWARD
             makeHostFade()
         },
         predictiveBackFunction = { _ -> makeHostFade() },
