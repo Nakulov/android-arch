@@ -7,7 +7,7 @@
 ---
 
 ## Ограничения
-- Не трогать: `strata-core/**` — навигация не зависит от MVI (`groom-1.md:61-89`, пункт 5/9 #1); зависимости `strata-navigation` на `strata-core` нет.
+- Не трогать: `strata-core/**` — навигация не зависит от MVI (`groom-1.md:61-89`, пункт 5/9 #1); зависимости `strata-navigation` на `strata-core` нет. Исключение — только `strata-core/build.gradle.kts` в PR 11 (решение пользователя по ревью PR #48, П4: общая сборка в convention-плагинах).
 - Material3 не подключается: bottom sheet и две панели — `strata-navigation-material3` (#9).
 - Тип Navigation 3 в публичном API — только `SceneStrategy` в параметре `StrataNavHost` (для автора своей стратегии); остальной API — свои типы.
 - debug-флага нет: `OnParent` в корне — исключение всегда (`groom-3.md:50`).
@@ -133,7 +133,7 @@
 - Создать: `M/screen/DialogPresentation.kt` — диалог
 - Создать: `M/host/LocalNavigator.kt`, `M/host/LocalResultReceiver.kt` — `Navigator` и приём результата записи в композиции
 - Создать: `M/host/StrataTransitions.kt` — переходы хоста
-- Создать: `M/host/HostSceneStrategy.kt` — порядок стратегий показа; вход: `createSceneStrategy(strategies)`
+- Создать: `M/host/CreateSceneStrategy.kt` — порядок стратегий показа; вход: `createSceneStrategy(strategies)`
 - Создать: `M/host/HostEntryFactory.kt` — запись дерева → `NavEntry`; вход: `createNavEntry(entry)`
 - Создать: `M/host/StrataNavHost.kt` — хост; вход: `StrataNavHost(holder, modifier, sceneStrategies, transitions)`
 - Создать: `DT/host/StrataNavHostSpec.kt`, `StrataNavHostSpecData.kt`, `RouteTestScreen.kt`, `PassSceneStrategy.kt`, `DT/screen/DialogPresentationSpec.kt`
@@ -163,6 +163,7 @@
 - Код блоков 1 и 8 написан по API Navigation 3 1.0 (`NavEntry(key, contentKey, metadata)`, `rememberDecoratedNavEntries(entries, entryDecorators)`, `NavDisplay(entries, …, sceneStrategy, transitionSpec, popTransitionSpec, predictivePopTransitionSpec, onBack)`, `DialogSceneStrategy.dialog(properties)`, `SceneStrategy.then`, `SceneStrategyScope<T>.calculateScene(entries)`): сигнатуры 1.2.0 сверяет компиляция блока 1. Расходится — правь вызов по фактической сигнатуре, проверку не меняй; отметь ⚠️ здесь и поправь тот же вызов в блоке 8.
 - ⚠️ Nav3 1.2.0: `NavDisplay(entries, …)` принимает `sceneStrategies: List<SceneStrategy<T>>`, а не `sceneStrategy`; вызов поправлен в блоках 1 и 8 (`sceneStrategies = listOf(…)`).
 - ⚠️ Задача 17, шаг 3: `StrataNavHostSpec` — 2 из 5 сценариев красные: «Esc над полноэкранной записью» (`StrataNavHostSpec.kt:89`) и «диалог закрыт по Esc» (`:123`); остальные три зелёные. Причина: `runComposeUiTest` не передаёт Esc в диспетчер «назад». Решение пользователя — другой способ Esc: тест отправляет «назад» напрямую через `HostBackInput` (`NavigationEventInput`, добавленный в диспетчер композиции); сценарии те же и зелёные.
+- ⚠️ Задача 20, шаг 5: `:sample:app-desktop:check` — `koverVerify` падает, строки 96.4286% при пороге 100. Не покрыто 2 строки: `DemoRoute.kt:7` (`DemoRoute$Companion.<init>` — сгенерированный сериализатор sealed-интерфейса) и `DemoResult.kt:11` (`getId`). Тест `DemoAppSpec` не сериализует дерево и не читает `DemoResult.id`. Решение пользователя: дописать тест — `DemoAppSpec` читает `DemoResult.id` и гоняет `DemoRoute` по кругу кодирование → декодирование; порог не снижен, исключений Kover нет; `check` зелёный, покрытие 100%. Закрыто.
 - Итог прототипа (блок 1): все шесть проверок `Nav3ContractSpec` зелёные, запасной путь не понадобился; в проверке «переход вперёд» выход верхней записи при снятии композиции учтён в `verifySequence` (маркер `TRANSITION_SETTLED`).
 
 ## Обзор решения
@@ -180,7 +181,14 @@
   - фейк `RecordingNavigator(resultFunction = …)` — **изменено при плане** (груминг: `result = …`): параметр функционального типа — суффикс `Function` (KT-NAME-11);
   - ключ записи Nav3 — `Route`, `contentKey` — id записи: равные `Item(7)` — разные записи со своими ViewModel (`groom-1.md`, ViewModel в бэкстеке);
   - дерево сохраняется строкой JSON в `SavedStateHandle` служебной ViewModel; запись — сбор `holder.state` в `viewModelScope` (последнее значение `StateFlow` всегда пишется последним);
-  - Compose в модуле — плагины в `strata-navigation/build.gradle.kts` (`kotlin-compose`, `compose-multiplatform`), `StrataLibraryPlugin` не меняется — Compose нужен одному модулю из двух;
+  - сохранённое дерево, которое не читается (маршрута нет в `Screens` после обновления, повреждённая строка), не роняет создание держателя: `createNavigationHolder` пишет предупреждение в `logger` и начинает со стартового экрана (правка по ревью PR #48, В1);
+  - `ScreenFactory.tabs` — заготовка под контейнер (#6): `internal open`, в #5 всегда `null`, переопределяется регистрацией контейнера; ветка контейнера (`Screens.findTabs`, `EntryFactory`, `TabReducer`, `BackReducer`) в #5 достижима только из тестов (правка по ревью PR #48, СМ2);
+  - Compose в модуле — плагины в `strata-navigation/build.gradle.kts` (`kotlin-compose`, `compose-multiplatform`), `StrataLibraryPlugin` не меняется — Compose нужен одному модулю из двух; **изменено правкой по ревью PR #48 (П4, PR 11)**: Compose и serialization — отдельные плагины-фичи `strata.compose`, `strata.serialization`, подключаются модулем по необходимости; `strata.library` по-прежнему без Compose и serialization;
+  - общая сборка в convention-плагинах (правка по ревью PR #48, П4, PR 11): повторы из `build.gradle.kts` модулей уходят в `build-logic/convention`; разбивка — по ответственности плагина:
+    - `strata.library` (общее для всех библиотек): конфиг detekt проекта (`detekt-project.yml`) и `mockk` в `commonTest` — как уже там `kotestkit`; `strata-core`, `strata-core-test`, `strata-navigation`, `strata-navigation-test` используют `mockk` во всех четырёх;
+    - `strata.compose` и `strata.serialization` — отдельные плагины-фичи, а не расширение `strata.library`: `strata-core` не использует Compose, общий плагин втянул бы Compose во все библиотеки (независимость частей); модуль подключает нужные одной строкой `alias(libs.plugins.strata.compose)`;
+    - `strata.sample.desktop`: конфиг detekt, `useJUnitPlatform`, `kotestkit` в `testImplementation` — плагин уже ведёт тесты и порог покрытия приложения; `strata.sample.android` — без тестов и без detekt (нет плагина стандарта), не меняется;
+    - остаётся в модуле то, что зависит от модуля: зависимости `implementation`/`api`, `compose.desktop`, `kover` с исключениями, порог `standards { coverageMinBound }`;
   - спека прототипа `Nav3ContractSpec` проверяет поведение Navigation 3, файла кода у неё нет — отклонение от KT-TEST-1 с причиной: это контракт, на который опирается хост, и сигнал при обновлении Nav3; проверка 11 (`sealed`-результат) — в `ScreensSpec`, у кода, который на неё опирается;
   - демо в двух sample повторяет один код (маршруты, экраны) — общего модуля примеров нет, каталог примеров — задача #11;
   - id новой записи — параметр `idSupplier: () -> String` у `EntryFactory` и `createNavigationHolder` (по умолчанию `UuidSupplier()` — класс-обёртка над `Uuid.random()`, стабилен с Kotlin 2.4 — сверено по исходникам stdlib 2.5): отдельный интерфейс ради одной лямбды не нужен (ревью плана, П1); системные вызовы (`Uuid.random()`, `Log.w`, `System.err`) — только за своими обёртками, обёртка тестируется один раз, остальной код и тесты берут её мок (правка по ревью PR #43);
@@ -242,8 +250,12 @@
   - [x] Задача 19: README модуля
   - [x] Приёмка
 - PR 10: демо навигации в sample
-  - [ ] Задача 20: демо на десктопе
-  - [ ] Задача 21: демо на Android
+  - [x] Задача 20: демо на десктопе
+  - [x] Задача 21: демо на Android
+  - [x] Приёмка
+- PR 11: общая сборка библиотек и sample в convention-плагинах
+  - [ ] Задача 22: плагины `strata.compose` и `strata.serialization`, общее — в `strata.library` и `strata.sample.desktop`
+  - [ ] Задача 23: модули и sample берут общее из плагинов
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -4169,8 +4181,8 @@
 - [x] 5. Коммит — тест и код вместе
 
 ### Задача 17: `StrataNavHost`
-- Создать: `M/host/LocalNavigator.kt`, `M/host/LocalResultReceiver.kt`, `M/host/StrataTransitions.kt`, `M/host/HostSceneStrategy.kt`, `M/host/HostEntryFactory.kt`, `M/host/StrataNavHost.kt`
-- Создать: `DT/host/StrataNavHostSpec.kt`, `StrataNavHostSpecData.kt`, `RouteTestScreen.kt`, `PassSceneStrategy.kt`, `HostBackInput.kt`
+- Создать: `M/host/LocalNavigator.kt`, `M/host/LocalResultReceiver.kt`, `M/host/StrataTransitions.kt`, `M/host/CreateSceneStrategy.kt`, `M/host/HostEntryFactory.kt`, `M/host/StrataNavHost.kt`
+- Создать: `DT/host/StrataNavHostSpec.kt`, `StrataNavHostSpecData.kt`, `RouteTestScreen.kt`, `PassSceneStrategy.kt`, `HostBackInput.kt`, `HostBackInputEffect.kt`
 - Изменить: `DT/host/HostEvents.kt` — события экрана и стратегии
 
 - [x] 1. Тест: `DT/host/HostEvents.kt` — целиком
@@ -4492,10 +4504,7 @@
   ```kotlin
   package io.github.nakulov.strata.navigation.host
 
-  import androidx.compose.runtime.Composable
-  import androidx.compose.runtime.DisposableEffect
   import androidx.navigationevent.NavigationEventInput
-  import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 
   /** «Назад» платформы для теста: `runComposeUiTest` не передаёт Esc в диспетчер, вход отправляет «назад» напрямую. */
   class HostBackInput : NavigationEventInput() {
@@ -4504,6 +4513,14 @@
           dispatchOnBackCompleted()
       }
   }
+  ```
+  `DT/host/HostBackInputEffect.kt`
+  ```kotlin
+  package io.github.nakulov.strata.navigation.host
+
+  import androidx.compose.runtime.Composable
+  import androidx.compose.runtime.DisposableEffect
+  import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 
   /** Подключает [input] к диспетчеру «назад» композиции на время её жизни. */
   @Composable
@@ -4588,7 +4605,7 @@
       }
   }
   ```
-  `M/host/HostSceneStrategy.kt`
+  `M/host/CreateSceneStrategy.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation.host
 
@@ -5038,7 +5055,7 @@
 - Создать: `SD/DemoRoute.kt`, `SD/DemoResult.kt`, `SD/DemoScreen.kt`, `SD/DemoScreens.kt`, `SD/DemoApp.kt`
 - Создать: `SDT/DemoAppSpec.kt`
 
-- [ ] 1. Сборка: `sample/app-desktop/build.gradle.kts` — `plugins` и `dependencies` целиком, после них — блок тестов:
+- [x] 1. Сборка: `sample/app-desktop/build.gradle.kts` — `plugins` и `dependencies` целиком, после них — блок тестов:
   ```kotlin
   plugins {
       alias(libs.plugins.strata.sample.desktop)
@@ -5051,6 +5068,7 @@
       implementation(compose.desktop.currentOs)
       implementation(libs.compose.foundation)
       testImplementation(libs.kotestkit)
+      testImplementation(libs.kotlinx.serialization.json)
       testImplementation(libs.compose.ui.test)
   }
 
@@ -5064,7 +5082,7 @@
   }
   ```
   блоки `compose.desktop`, `standards`, `kover` — без изменений; комментарий над `standards` — «Порог — замер (KT-TEST-7): поднимается, не снижается.»
-- [ ] 2. Тест: `SDT/DemoAppSpec.kt`
+- [x] 2. Тест: `SDT/DemoAppSpec.kt`
   ```kotlin
   package io.github.nakulov.strata.sample.app.desktop
 
@@ -5072,9 +5090,13 @@
   import androidx.compose.ui.test.onNodeWithText
   import androidx.compose.ui.test.performClick
   import androidx.compose.ui.test.runComposeUiTest
+  import io.github.nakulov.kotestkit.TestOptions
+  import io.github.nakulov.kotestkit.shouldReturnTest
   import io.github.nakulov.kotestkit.then
   import io.github.nakulov.kotestkit.`when`
   import io.kotest.core.spec.style.BehaviorSpec
+  import kotlinx.serialization.json.Json
+  import kotlinx.serialization.serializer
 
   private const val OPEN_ITEM = "Открыть элемент 1"
   private const val ITEM_TITLE = "Элемент 1"
@@ -5083,6 +5105,8 @@
   private const val PICK = "Выбрать 42"
   private const val TAKE_RESULT = "Забрать результат"
   private const val TAKEN_RESULT = "Результат: DemoResult(id=42)"
+  private const val ITEM_ID = 1L
+  private const val PICKED_ID = 42L
 
   @OptIn(ExperimentalTestApi::class)
   class DemoAppSpec : BehaviorSpec({
@@ -5104,9 +5128,22 @@
               }
           }
       }
+
+      shouldReturnTest(expected = PICKED_ID, options = TestOptions(name = "результат хранит id")) {
+          DemoResult(id = PICKED_ID).id
+      }
+
+      shouldReturnTest(
+          expected = DemoRoute.Item(id = ITEM_ID),
+          options = TestOptions(name = "маршрут — круг сериализации"),
+      ) {
+          val serializer = serializer<DemoRoute>()
+          Json.decodeFromString(serializer, Json.encodeToString(serializer, DemoRoute.Item(id = ITEM_ID)))
+      }
   })
   ```
-- [ ] 3. Минимальный код: `SD/DemoRoute.kt`
+  Два последних теста закрывают строки, которых не касается тест окна: `DemoResult.id` и сериализатор `DemoRoute` (решение пользователя по шагу 5).
+- [x] 3. Минимальный код: `SD/DemoRoute.kt`
   ```kotlin
   package io.github.nakulov.strata.sample.app.desktop
 
@@ -5294,9 +5331,9 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :sample:app-desktop:test --tests '*DemoAppSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :sample:app-desktop:check` — `BUILD SUCCESSFUL`; покрытие ниже 100 — ⚠️ в «Прогресс», вопрос пользователю: порог не снижается (KT-TEST-7)
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :sample:app-desktop:test --tests '*DemoAppSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :sample:app-desktop:check` — `BUILD SUCCESSFUL`; покрытие ниже 100 — ⚠️ в «Прогресс», вопрос пользователю: порог не снижается (KT-TEST-7)
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 21: демо на Android
 Путь: `SA/` — `sample/app-android/src/main/kotlin/io/github/nakulov/strata/sample/app/android/`.
@@ -5306,7 +5343,7 @@
 
 Тест: не применим — у Android sample нет тестов и плагина стандарта (`sample/app-android/build.gradle.kts`); тот же код проверен на десктопе в задаче 20, на устройстве — «После завершения».
 
-- [ ] 1. `sample/app-android/build.gradle.kts` — целиком:
+- [x] 1. `sample/app-android/build.gradle.kts` — целиком:
   ```kotlin
   plugins {
       alias(libs.plugins.strata.sample.android)
@@ -5320,8 +5357,8 @@
       implementation(libs.compose.foundation)
   }
   ```
-- [ ] 2. `SA/DemoRoute.kt`, `SA/DemoResult.kt`, `SA/DemoScreen.kt`, `SA/DemoScreens.kt` — код задачи 20 (`SD/` того же имени), первая строка — `package io.github.nakulov.strata.sample.app.android`
-- [ ] 3. `SA/MainActivity.kt` — целиком:
+- [x] 2. `SA/DemoRoute.kt`, `SA/DemoResult.kt`, `SA/DemoScreen.kt`, `SA/DemoScreens.kt` — код задачи 20 (`SD/` того же имени), первая строка — `package io.github.nakulov.strata.sample.app.android`
+- [x] 3. `SA/MainActivity.kt` — целиком:
   ```kotlin
   package io.github.nakulov.strata.sample.app.android
 
@@ -5345,14 +5382,297 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит
+- [x] 4. Запустить `./gradlew :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит
+
+### Приёмка
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — демо навигации открывается на Android и десктопе: экран, диалог с результатом, «назад» — проверено на десктопе тестом, на устройстве — «После завершения»
+- [x] Крайние случаи обработаны: результат забирается один раз, «Назад» экрана — `Pop`
+- [x] Критерии цели из «Обзора» — по пунктам (последний блок)
+
+## PR 11: общая сборка библиотек и sample в convention-плагинах
+**Объём:** `build-logic/convention` (3 новых файла: `Detekt.kt` и два плагина; `StrataLibraryPlugin.kt`, `KotlinMultiplatform.kt`, `StrataSampleDesktopPlugin.kt`, `ComposeCompiler.kt`, `build.gradle.kts`), `gradle/libs.versions.toml`, шесть `build.gradle.kts` (`strata-core`, `strata-core-test`, `strata-navigation`, `strata-navigation-test`, `sample/app-desktop`, `sample/app-android`); 15 файлов — предел ограничения. Правка по ревью PR #48 (П4): «почему все билд-градлы засраны повторяющимися зависимостями».
+
+Повторы, найденные в `build.gradle.kts` (проверено по файлам ветки):
+- `detekt { config.from(rootProject.file("detekt-project.yml")) }` с одним комментарием — в `strata-core`, `strata-core-test`, `strata-navigation`, `strata-navigation-test`, `sample/app-desktop`;
+- `commonTest.dependencies { implementation(libs.mockk) }` — во всех четырёх библиотеках;
+- плагины Compose (`kotlin-compose`, `compose-multiplatform`) и `kotlin-serialization` — вручную в `strata-navigation`, `strata-navigation-test`, оба sample;
+- `tasks.withType<Test> { useJUnitPlatform() }` и `testImplementation(libs.kotestkit)` — в `sample/app-desktop` (в библиотеках это уже в `strata.library`).
+
+Поведение сборки не меняется: ни зависимости, ни пороги покрытия, ни публичное API. Порог `standards { coverageMinBound }`, `kover`, `compose.desktop` и зависимости `implementation`/`api` остаются в модулях — они зависят от модуля.
+
+### Задача 22: плагины `strata.compose` и `strata.serialization`, общее — в `strata.library` и `strata.sample.desktop`
+- Изменить: `gradle/libs.versions.toml` — версия detekt, библиотека плагина detekt, плагины `strata-compose`, `strata-serialization`
+- Изменить: `build-logic/convention/build.gradle.kts` — `compileOnly` detekt, регистрация двух плагинов
+- Создать: `build-logic/convention/src/main/kotlin/io/github/nakulov/strata/buildlogic/Detekt.kt` — конфиг detekt проекта
+- Создать: `build-logic/convention/src/main/kotlin/io/github/nakulov/strata/buildlogic/StrataComposePlugin.kt`, `StrataSerializationPlugin.kt`
+- Изменить: `build-logic/convention/src/main/kotlin/io/github/nakulov/strata/buildlogic/ComposeCompiler.kt` — добавить подключение Compose Multiplatform
+- Изменить: `build-logic/convention/src/main/kotlin/io/github/nakulov/strata/buildlogic/StrataLibraryPlugin.kt`, `KotlinMultiplatform.kt`, `StrataSampleDesktopPlugin.kt`
+
+Тест: не применим — сборочная логика без юнит-тестов в проекте; проверка — `check` всех модулей (задача 23).
+
+- [ ] 1. `gradle/libs.versions.toml` — в `[versions]` после `jetbrains-savedstate = "1.4.0"`:
+  ```toml
+  # Версия detekt-gradle-plugin — как в зависимостях standards (сверить: `io.github.nakulov.standards:conventions:1.3.0` тянет `dev.detekt:detekt-gradle-plugin`).
+  detekt = "2.0.0-alpha.6"
+  ```
+  в `[libraries]` в группу `# Build logic` после `kotlin-gradle-plugin`:
+  ```toml
+  detekt-gradle-plugin = { module = "dev.detekt:detekt-gradle-plugin", version.ref = "detekt" }
+  ```
+  в `[plugins]` в блок плагинов build-logic после `strata-library`:
+  ```toml
+  strata-compose = { id = "strata.compose" }
+  strata-serialization = { id = "strata.serialization" }
+  ```
+  Версия detekt расходится с зависимостью `standards` — сборка падает с двумя версиями плагина на classpath: тогда `compileOnly` берёт ту, что тянет `standards` (`./gradlew :build-logic:convention:dependencies` — искать `detekt-gradle-plugin`), и версия в каталоге поправляется — отметить ⚠️ в «Прогресс».
+- [ ] 2. `build-logic/convention/build.gradle.kts` — в `dependencies` после `compileOnly(libs.kotlin.gradle.plugin)`:
+  ```kotlin
+      compileOnly(libs.detekt.gradle.plugin)
+  ```
+  в `gradlePlugin.plugins` после `strataLibrary`:
+  ```kotlin
+          register(/* name = */ "strataCompose") {
+              id = libs.plugins.strata.compose.get()
+                  .pluginId
+              implementationClass = "io.github.nakulov.strata.buildlogic.StrataComposePlugin"
+          }
+          register(/* name = */ "strataSerialization") {
+              id = libs.plugins.strata.serialization.get()
+                  .pluginId
+              implementationClass = "io.github.nakulov.strata.buildlogic.StrataSerializationPlugin"
+          }
+  ```
+- [ ] 3. `build-logic/convention/src/main/kotlin/io/github/nakulov/strata/buildlogic/Detekt.kt`:
+  ```kotlin
+  package io.github.nakulov.strata.buildlogic
+
+  import dev.detekt.gradle.extensions.DetektExtension
+  import org.gradle.api.Project
+  import org.gradle.kotlin.dsl.configure
+
+  private const val PROJECT_CONFIG = "detekt-project.yml"
+
+  // Правила проекта поверх стандарта: имена @Composable с заглавной и тестовые source set'ы KMP
+  // (`commonTest`, `desktopTest`), которые не попадают под маску `**/test/**` стандарта. Плагин `standards.kotlin` уже применён.
+  internal fun Project.configureDetektProjectConfig() {
+      extensions.configure<DetektExtension> {
+          config.from(rootProject.file(PROJECT_CONFIG))
+      }
+  }
+  ```
+  Тип расширения — `dev.detekt.gradle.extensions.DetektExtension` (detekt 2.x). Пакет другой — поправить `import` по классу из `detekt-gradle-plugin` (⚠️ в «Прогресс», если так).
+- [ ] 4. `build-logic/convention/src/main/kotlin/io/github/nakulov/strata/buildlogic/ComposeCompiler.kt` — целиком:
+  ```kotlin
+  package io.github.nakulov.strata.buildlogic
+
+  import org.gradle.api.Project
+
+  private const val COMPOSE_COMPILER_PLUGIN = "org.jetbrains.kotlin.plugin.compose"
+  private const val COMPOSE_MULTIPLATFORM_PLUGIN = "org.jetbrains.compose"
+
+  internal fun Project.applyComposeCompiler() {
+      pluginManager.apply(COMPOSE_COMPILER_PLUGIN)
+  }
+
+  internal fun Project.applyComposeMultiplatform() {
+      pluginManager.apply(COMPOSE_MULTIPLATFORM_PLUGIN)
+  }
+  ```
+- [ ] 5. `StrataComposePlugin.kt` и `StrataSerializationPlugin.kt` в `build-logic/convention/src/main/kotlin/io/github/nakulov/strata/buildlogic/`:
+  ```kotlin
+  package io.github.nakulov.strata.buildlogic
+
+  import org.gradle.api.Plugin
+  import org.gradle.api.Project
+
+  /**
+   * Compose в библиотечном модуле: компилятор Compose и Compose Multiplatform. Подключается модулем, которому нужен Compose, —
+   * `strata.library` Compose не включает.
+   */
+  class StrataComposePlugin : Plugin<Project> {
+
+      override fun apply(target: Project) {
+          target.applyComposeCompiler()
+          target.applyComposeMultiplatform()
+      }
+  }
+  ```
+  ```kotlin
+  package io.github.nakulov.strata.buildlogic
+
+  import org.gradle.api.Plugin
+  import org.gradle.api.Project
+
+  private const val SERIALIZATION_PLUGIN = "org.jetbrains.kotlin.plugin.serialization"
+
+  /**
+   * Плагин компилятора kotlinx.serialization (`@Serializable`). Зависимости библиотек сериализации модуль объявляет сам.
+   */
+  class StrataSerializationPlugin : Plugin<Project> {
+
+      override fun apply(target: Project) {
+          target.pluginManager
+              .apply(SERIALIZATION_PLUGIN)
+      }
+  }
+  ```
+- [ ] 6. `StrataLibraryPlugin.kt` — в `apply` после `target.configureKotlinMultiplatform()`:
+  ```kotlin
+          target.configureDetektProjectConfig()
+  ```
+  в KDoc после «detekt и порог покрытия стандарта» — «, правила проекта из `detekt-project.yml`»; полный текст: «… контроль публичного API, публикация, detekt с правилами проекта (`detekt-project.yml`) и порог покрытия стандарта. Порог `standards { coverageMinBound }` задаёт модуль.»
+- [ ] 7. `KotlinMultiplatform.kt` — константа после `KOTESTKIT`:
+  ```kotlin
+  private const val MOCKK = "mockk"
+  ```
+  в `configureKotlinMultiplatform` после `val kotestkit = …`:
+  ```kotlin
+      val mockk = libs.findLibrary(MOCKK)
+          .get()
+  ```
+  в `sourceSets.getByName(COMMON_TEST).dependencies` после `implementation(kotestkit)`:
+  ```kotlin
+              implementation(mockk)
+  ```
+- [ ] 8. `StrataSampleDesktopPlugin.kt` — константы после `STANDARDS_PLUGIN`:
+  ```kotlin
+  private const val KOTESTKIT = "kotestkit"
+  private const val TEST_IMPLEMENTATION = "testImplementation"
+  ```
+  импорты `org.gradle.api.tasks.testing.Test` и `org.gradle.kotlin.dsl.withType`; в `apply` после `target.applyComposeCompiler()`:
+  ```kotlin
+          target.configureDetektProjectConfig()
+          target.dependencies
+              .add(TEST_IMPLEMENTATION, target.libs.findLibrary(KOTESTKIT).get())
+          target.tasks
+              .withType<Test>()
+              .configureEach {
+                  useJUnitPlatform()
+              }
+  ```
+  KDoc: «… Kotlin JVM, Compose Desktop, detekt с правилами проекта, тесты Kotest на JUnit Platform и порог покрытия стандарта; …».
+- [ ] 9. Запустить `./gradlew :build-logic:convention:build` — `BUILD SUCCESSFUL`; `Unresolved reference: DetektExtension` — поправить пакет по шагу 3
+- [ ] 10. Коммит
+
+### Задача 23: модули и sample берут общее из плагинов
+- Изменить: `strata-core/build.gradle.kts`, `strata-core-test/build.gradle.kts`, `strata-navigation/build.gradle.kts`, `strata-navigation-test/build.gradle.kts`, `sample/app-desktop/build.gradle.kts`, `sample/app-android/build.gradle.kts`
+
+Тест: не применим — поведение сборки не меняется; проверка — `check` всех модулей и неизменные `.api`.
+
+- [ ] 1. `strata-core/build.gradle.kts` — целиком:
+  ```kotlin
+  plugins {
+      alias(libs.plugins.strata.library)
+  }
+
+  kotlin {
+      sourceSets {
+          commonMain.dependencies {
+              api(libs.kotlinx.coroutines.core)
+              api(libs.kotlinx.serialization.core)
+          }
+          commonTest.dependencies {
+              implementation(libs.kotlinx.coroutines.test)
+          }
+      }
+  }
+
+  // Порог — замер (KT-TEST-7): поднимается, не снижается.
+  standards {
+      coverageMinBound = 100
+  }
+  ```
+- [ ] 2. `strata-core-test/build.gradle.kts` — целиком:
+  ```kotlin
+  plugins {
+      alias(libs.plugins.strata.library)
+  }
+
+  kotlin {
+      sourceSets {
+          commonMain.dependencies {
+              api(projects.strataCore)
+              api(libs.kotlinx.coroutines.test)
+          }
+      }
+  }
+
+  // Порог — замер (KT-TEST-7): поднимается, не снижается.
+  standards {
+      coverageMinBound = 100
+  }
+  ```
+- [ ] 3. `strata-navigation/build.gradle.kts` — `plugins` целиком, из `commonTest.dependencies` убрать `implementation(libs.mockk)`, блок `detekt { … }` с комментарием удалить; остальное — без изменений:
+  ```kotlin
+  plugins {
+      alias(libs.plugins.strata.library)
+      alias(libs.plugins.strata.compose)
+      alias(libs.plugins.strata.serialization)
+  }
+  ```
+  `commonTest.dependencies` после правки:
+  ```kotlin
+          commonTest.dependencies {
+              implementation(libs.kotestkit.serialization)
+          }
+  ```
+- [ ] 4. `strata-navigation-test/build.gradle.kts` — целиком (порог — текущий в файле, не меняется):
+  ```kotlin
+  plugins {
+      alias(libs.plugins.strata.library)
+      // Тесты объявляют экраны (@Composable-лямбды) и маршруты (@Serializable).
+      alias(libs.plugins.strata.compose)
+      alias(libs.plugins.strata.serialization)
+  }
+
+  kotlin {
+      sourceSets {
+          commonMain.dependencies {
+              api(projects.strataNavigation)
+          }
+      }
+  }
+
+  // Порог — замер (KT-TEST-7): поднимается, не снижается.
+  standards {
+      coverageMinBound = 100
+  }
+  ```
+  Плагин Compose Multiplatform в этом модуле раньше не применялся — теперь применяется вместе с компилятором: код и зависимости модуля не меняются; если `check` покажет разницу (предупреждение, лишняя задача) — ⚠️ в «Прогресс», вопрос пользователю: отдельный плагин только для компилятора.
+- [ ] 5. `sample/app-desktop/build.gradle.kts` — `plugins` и `dependencies` целиком, блок `tasks.withType<Test>` и `detekt { … }` с комментарием удалить; `compose.desktop`, `standards`, `kover` — без изменений:
+  ```kotlin
+  plugins {
+      alias(libs.plugins.strata.sample.desktop)
+      alias(libs.plugins.strata.serialization)
+  }
+
+  dependencies {
+      implementation(projects.strataCore)
+      implementation(projects.strataNavigation)
+      implementation(compose.desktop.currentOs)
+      implementation(libs.compose.foundation)
+      testImplementation(libs.kotestkit.serialization)
+      testImplementation(libs.kotlinx.serialization.json)
+      testImplementation(libs.compose.ui.test)
+  }
+  ```
+- [ ] 6. `sample/app-android/build.gradle.kts` — `plugins`:
+  ```kotlin
+  plugins {
+      alias(libs.plugins.strata.sample.android)
+      alias(libs.plugins.strata.serialization)
+  }
+  ```
+- [ ] 7. Запустить `./gradlew check` — `BUILD SUCCESSFUL`; пороги покрытия те же, `git status` — изменённых `.api` нет
+- [ ] 8. Коммит
 
 ### Приёмка
 - [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — демо навигации открывается на Android и десктопе: экран, диалог с результатом, «назад» — проверено на десктопе тестом, на устройстве — «После завершения»
-- [ ] Крайние случаи обработаны: результат забирается один раз, «Назад» экрана — `Pop`
-- [ ] Критерии цели из «Обзора» — по пунктам (последний блок)
+- [ ] Что даёт этот PR — в `build.gradle.kts` модулей нет повторов: detekt-конфиг, `mockk`, плагины Compose и serialization, `useJUnitPlatform`, `kotestkit` подключают convention-плагины — проверено `grep` по `build.gradle.kts`: `detekt {`, `libs.mockk`, `libs.plugins.kotlin.compose`, `libs.plugins.kotlin.serialization`, `useJUnitPlatform` не встречаются
+- [ ] Крайние случаи обработаны: `strata-core` не получил Compose; пороги покрытия и `.api` не изменились
+- [ ] Критерии цели из «Обзора» — `./gradlew :strata-navigation:check :strata-navigation-test:check :sample:app-desktop:check` — `BUILD SUCCESSFUL`
 
 ## Открыто
 - Красная проверка прототипа с запасным путём (2, 3, 6, 7, 8, 10) — пользователь: принять запасной путь из «Обзора решения» — до продолжения блока; проверки 1, 5, 9 — возврат в груминг.

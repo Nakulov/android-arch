@@ -18,7 +18,7 @@ public abstract class ScreenFactory<R : Route>(
     public val resultType: ResultType<*>? = null,
 ) {
 
-    // Вкладки задаёт регистрация контейнера (#6); обычный экран — не контейнер.
+    // Вкладки задаёт регистрация контейнера; обычный экран — не контейнер.
     internal open val tabs: List<Route>?
         get() = null
 

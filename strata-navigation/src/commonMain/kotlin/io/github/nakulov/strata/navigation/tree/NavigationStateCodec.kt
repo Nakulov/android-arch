@@ -11,8 +11,8 @@ internal class NavigationStateCodec(
     serializersModule: SerializersModule,
 ) {
 
-    // internal: тест формата проверяет именно этот Json, а не копию его настроек.
-    internal val json = Json { this.serializersModule = serializersModule }
+    // Открыт тесту формата: он проверяет именно этот Json, а не копию его настроек.
+    val json = Json { this.serializersModule = serializersModule }
 
     fun encode(state: NavigationState): String {
         return json.encodeToString(STATE_SERIALIZER, state)

@@ -19,6 +19,7 @@ import io.github.nakulov.strata.navigation.holder.createDetachedNavigationHolder
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.kotest.matchers.shouldBe
+import io.mockk.confirmVerified
 import io.mockk.excludeRecords
 import io.mockk.mockk
 import io.mockk.verifySequence
@@ -145,6 +146,82 @@ class StrataNavHostSpec : BehaviorSpec({
                     events.onShown(label = HOST_PICKER_LABEL, count = HOST_FIRST_SHOW)
                     events.onViewModelCleared(HOST_PICKER_LABEL)
                 }
+            }
+        }
+    }
+    given(name = "«назад» на корне уходит платформе, а не держателю") {
+        excludeRecords {
+            events.equals(any())
+            events.onResult(any())
+            events.onExecuted(any())
+            events.onViewModelCleared(any())
+        }
+        `when` {
+            runComposeUiTest {
+                setContent {
+                    HostBackInputEffect(backInput)
+                    StrataNavHost(itemHolder)
+                }
+                waitForIdle()
+                backInput.back()
+                waitForIdle()
+            }
+            then {
+                verifySequence { events.onShown(label = HOST_HOME_LABEL, count = HOST_FIRST_SHOW) }
+                confirmVerified(logger)
+            }
+        }
+    }
+    given(name = "два равных маршрута подряд — отдельные ViewModel и состояние") {
+        val repeatedHolder = createDetachedNavigationHolder(
+            makeRepeatedItemScreens(events),
+            TestRoute.Home,
+            logger,
+        )
+        excludeRecords {
+            events.equals(any())
+            events.onResult(any())
+            events.onExecuted(any())
+        }
+        `when` {
+            runComposeUiTest {
+                setContent {
+                    HostBackInputEffect(backInput)
+                    StrataNavHost(repeatedHolder)
+                }
+                onNodeWithText(HOST_HOME_LABEL).performClick()
+                waitForIdle()
+                onNodeWithText(HOST_ITEM_LABEL).performClick()
+                waitForIdle()
+                backInput.back()
+                waitForIdle()
+            }
+            then {
+                verifySequence {
+                    events.onShown(label = HOST_HOME_LABEL, count = HOST_FIRST_SHOW)
+                    events.onShown(label = HOST_ITEM_LABEL, count = HOST_FIRST_SHOW)
+                    events.onShown(label = HOST_ITEM_LABEL, count = HOST_FIRST_SHOW)
+                    events.onShown(label = HOST_ITEM_LABEL, count = HOST_SECOND_SHOW)
+                    events.onViewModelCleared(HOST_ITEM_LABEL)
+                }
+            }
+        }
+    }
+    given(name = "свои переходы") {
+        val calledTransitions = mutableSetOf<String>()
+        `when` {
+            runComposeUiTest {
+                setContent {
+                    HostBackInputEffect(backInput)
+                    StrataNavHost(holder = itemHolder, transitions = makeHostTransitions(calledTransitions))
+                }
+                onNodeWithText(HOST_HOME_LABEL).performClick()
+                waitForIdle()
+                backInput.back()
+                waitForIdle()
+            }
+            then {
+                calledTransitions shouldBe makeCalledTransitions()
             }
         }
     }

@@ -4,7 +4,6 @@ import io.github.nakulov.strata.navigation.NavigationResult
 import io.github.nakulov.strata.navigation.screen.Screens
 import io.github.nakulov.strata.navigation.tree.StackTarget
 
-private const val NOT_FOUND = -1
 private const val POP_WITHOUT_TARGET = "Pop без цели: в стеке одна запись — решает Router по CommandResult.NotExecuted"
 private const val POP_TO_WITHOUT_TARGET = "PopTo без цели: записи этого класса в стеке нет"
 private const val POP_TO_EMPTY_STACK = "PopTo с isInclusive снял бы весь стек"
@@ -16,6 +15,12 @@ private const val RESULT_DROPPED = "PopTo с результатом: цель у
 internal class PopReducer(
     private val screens: Screens,
 ) {
+
+    companion object {
+
+        // Результат indexOf* для записи, которой нет в стеке; общий для редьюсеров стека.
+        const val NOT_FOUND = -1
+    }
 
     fun pop(target: StackTarget, result: NavigationResult?): Reduction {
         val entries = target.entries
@@ -32,7 +37,8 @@ internal class PopReducer(
 
     fun popTo(target: StackTarget, command: NavigationCommand.PopTo): Reduction {
         val entries = target.entries
-        val index = entries.indexOfLast { entry -> command.routeClass.isInstance(entry.route) }
+        val routeClass = command.routeClass
+        val index = entries.indexOfLast { entry -> routeClass.isInstance(entry.route) }
         val keptCount = if (command.isInclusive) index else index + 1
         return when {
             index == NOT_FOUND -> Reduction.Rejected(warning = POP_TO_WITHOUT_TARGET)

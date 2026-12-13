@@ -55,12 +55,23 @@ internal fun makeCommandFeedTarget(): StackTarget {
     )
 }
 
+internal fun makeHomeOnlyFeedTarget(): StackTarget {
+    return StackTarget(
+        state = makeHomeOnlyState(),
+        address = StackAddress.Tab(containerId = TABS_ID, tab = TestRoute.Feed),
+    )
+}
+
 fun makePickerOnlyCommandState(): NavigationState {
     return NavigationState(root = listOf(StackEntry(id = "picker", route = TestRoute.Picker)))
 }
 
 internal fun makeFirstApplied(): Reduction {
     return Reduction.Applied(state = makeHomeOnlyState(), warnings = listOf(FIRST_WARNING))
+}
+
+internal fun makeTreeApplied(): Reduction {
+    return Reduction.Applied(state = makeCommandTreeState(), warnings = listOf(FIRST_WARNING))
 }
 
 internal fun makeSecondApplied(): Reduction {
@@ -73,4 +84,22 @@ internal fun makeSequenceApplied(): Reduction {
 
 fun makeTwoPopsSequence(): NavigationCommand {
     return NavigationCommand.Sequence(commands = listOf(NavigationCommand.Pop(), NavigationCommand.Pop()))
+}
+
+fun makeOnRootThenPopSequence(): NavigationCommand {
+    return NavigationCommand.Sequence(
+        commands = listOf(
+            NavigationCommand.OnRoot(command = NavigationCommand.Pop()),
+            NavigationCommand.Pop(),
+        ),
+    )
+}
+
+fun makePopThenOnParentSequence(): NavigationCommand {
+    return NavigationCommand.Sequence(
+        commands = listOf(
+            NavigationCommand.Pop(),
+            NavigationCommand.OnParent(command = NavigationCommand.Pop()),
+        ),
+    )
 }

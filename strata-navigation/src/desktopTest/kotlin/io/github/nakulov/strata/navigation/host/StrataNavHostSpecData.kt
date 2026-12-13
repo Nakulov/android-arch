@@ -1,5 +1,9 @@
 package io.github.nakulov.strata.navigation.host
 
+import androidx.compose.animation.ContentTransform
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import io.github.nakulov.strata.navigation.TestResult
 import io.github.nakulov.strata.navigation.TestRoute
 import io.github.nakulov.strata.navigation.command.NavigationCommand
@@ -15,6 +19,8 @@ const val HOST_ITEM_KEY = 7L
 const val HOST_FIRST_SHOW = 1
 const val HOST_SECOND_SHOW = 2
 const val HOST_ONE_ENTRY = 1
+const val HOST_FORWARD = "forward"
+const val HOST_BACKWARD = "backward"
 
 fun makeHostPickedResult(): TestResult {
     return TestResult.Picked(id = HOST_ITEM_KEY)
@@ -32,8 +38,44 @@ fun makeOneEntryRequests(): Set<Int> {
     return setOf(HOST_ONE_ENTRY)
 }
 
+fun makeCalledTransitions(): Set<String> {
+    return setOf(HOST_FORWARD, HOST_BACKWARD)
+}
+
+// Переходы запоминают, какие из них спросил Nav3: множество, а не счётчик — число вызовов зависит от перекомпозиций.
+fun makeHostTransitions(calledTransitions: MutableSet<String>): StrataTransitions {
+    return StrataTransitions(
+        forwardFunction = {
+            calledTransitions += HOST_FORWARD
+            makeHostFade()
+        },
+        backwardFunction = {
+            calledTransitions += HOST_BACKWARD
+            makeHostFade()
+        },
+        predictiveBackFunction = { _ -> makeHostFade() },
+    )
+}
+
 // homeCommand — что открывает главный экран: диалог выбора или полноэкранный элемент.
 fun makeHostScreens(events: HostEvents, homeCommand: NavigationCommand): Screens {
+    return makeScreens(events, homeCommand, NavigationCommand.Pop())
+}
+
+// Главный экран открывает элемент, элемент открывает такой же элемент: два равных маршрута подряд.
+fun makeRepeatedItemScreens(events: HostEvents): Screens {
+    return makeScreens(events, makeOpenItemCommand(), makeOpenItemCommand())
+}
+
+private fun makeHostFade(): ContentTransform {
+    return fadeIn() togetherWith fadeOut()
+}
+
+private fun makeScreens(
+    events: HostEvents,
+    homeCommand: NavigationCommand,
+    itemCommand: NavigationCommand,
+): Screens {
     return Screens(
         setOf(
             screen<TestRoute.Home> { _ ->
@@ -46,7 +88,7 @@ fun makeHostScreens(events: HostEvents, homeCommand: NavigationCommand): Screens
             screen<TestRoute.Item> { _ ->
                 RouteTestScreen(
                     HOST_ITEM_LABEL,
-                    NavigationCommand.Pop(),
+                    itemCommand,
                     events,
                 )
             },

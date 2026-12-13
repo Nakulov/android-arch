@@ -11,6 +11,7 @@ import io.github.nakulov.strata.navigation.tree.StackTarget
 
 const val HOLDER_HOME_ID = "home"
 const val HOLDER_TOP_ID = "item"
+const val HOLDER_MISSING_ID = "missing"
 const val HOLDER_ITEM_KEY = 7L
 const val HOLDER_WARNING = "предупреждение"
 const val HOLDER_REJECTED = "отказ"

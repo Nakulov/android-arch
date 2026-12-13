@@ -11,6 +11,7 @@ const val TABS_ID = "tabs"
 const val FEED_ID = "feed"
 const val ITEM_ID = "item"
 const val PROFILE_ID = "profile"
+const val PICKER_ID = "picker"
 const val ITEM_KEY = 7L
 
 fun makeHomeEntry(): StackEntry {
@@ -29,8 +30,36 @@ fun makeProfileEntry(): StackEntry {
     return StackEntry(id = PROFILE_ID, route = TestRoute.Profile)
 }
 
+fun makePickerEntry(): StackEntry {
+    return StackEntry(id = PICKER_ID, route = TestRoute.Picker)
+}
+
 fun makeTabState(feedEntries: List<StackEntry>, activeTab: TestRoute): NavigationState {
-    val tabs = StackEntry(
+    return NavigationState(root = listOf(makeHomeEntry(), makeTabsEntry(feedEntries, activeTab)))
+}
+
+fun makeTreeState(): NavigationState {
+    return makeTabState(listOf(makeFeedEntry(), makeItemEntry()), TestRoute.Feed)
+}
+
+// Над записью-контейнером открыт экран корня: записи вкладок не на вершине.
+fun makeCoveredTreeState(): NavigationState {
+    val feedEntries = listOf(makeFeedEntry(), makeItemEntry())
+    return NavigationState(
+        root = listOf(
+            makeHomeEntry(),
+            makeTabsEntry(feedEntries, TestRoute.Feed),
+            makePickerEntry(),
+        ),
+    )
+}
+
+fun makeHomeOnlyState(): NavigationState {
+    return NavigationState(root = listOf(makeHomeEntry()))
+}
+
+private fun makeTabsEntry(feedEntries: List<StackEntry>, activeTab: TestRoute): StackEntry {
+    return StackEntry(
         id = TABS_ID,
         route = TestRoute.Tabs,
         container = EntryContainer(
@@ -41,13 +70,4 @@ fun makeTabState(feedEntries: List<StackEntry>, activeTab: TestRoute): Navigatio
             activeTab = activeTab,
         ),
     )
-    return NavigationState(root = listOf(makeHomeEntry(), tabs))
-}
-
-fun makeTreeState(): NavigationState {
-    return makeTabState(listOf(makeFeedEntry(), makeItemEntry()), TestRoute.Feed)
-}
-
-fun makeHomeOnlyState(): NavigationState {
-    return NavigationState(root = listOf(makeHomeEntry()))
 }

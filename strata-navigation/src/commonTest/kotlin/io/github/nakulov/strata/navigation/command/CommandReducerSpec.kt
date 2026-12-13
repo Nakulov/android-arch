@@ -8,6 +8,7 @@ import io.github.nakulov.kotestkit.withGivens
 import io.github.nakulov.strata.navigation.HOME_ID
 import io.github.nakulov.strata.navigation.ITEM_ID
 import io.github.nakulov.strata.navigation.TestRoute
+import io.github.nakulov.strata.navigation.makeCoveredTreeState
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.mockk.every
@@ -89,6 +90,51 @@ class CommandReducerSpec : BehaviorSpec({
         every { popReducer.pop(makeCommandRootTarget(), result = null) } returns makeFirstApplied()
         every { popReducer.pop(makeHomeOnlyRootTarget(), result = null) } returns makeSecondApplied()
         reducer.reduceAt(makeCommandRootTarget(), makeTwoPopsSequence())
+    }
+    shouldReturnTest(expected = makeSequenceApplied(), options = TestOptions(name = "Sequence на вкладке")) {
+        every { popReducer.pop(makeCommandFeedTarget(), result = null) } returns makeFirstApplied()
+        every { popReducer.pop(makeHomeOnlyFeedTarget(), result = null) } returns makeSecondApplied()
+        reducer.reduceAt(makeCommandFeedTarget(), makeTwoPopsSequence())
+    }
+    shouldReturnTest(
+        expected = makeSequenceApplied(),
+        options = TestOptions(name = "Sequence: PopTo источника, следующий шаг — по адресу"),
+    ) {
+        val popTo = NavigationCommand.PopTo(routeClass = TestRoute.Feed::class)
+        val push = NavigationCommand.Push(route = TestRoute.Picker)
+        every { popReducer.popTo(makeCommandFeedTarget(), popTo) } returns makeFirstApplied()
+        every { pushReducer.push(makeHomeOnlyFeedTarget(), push) } returns makeSecondApplied()
+        reducer.reduceFrom(
+            state,
+            ITEM_ID,
+            NavigationCommand.Sequence(commands = listOf(popTo, push)),
+        )
+    }
+    shouldReturnTest(
+        expected = makeSequenceApplied(),
+        options = TestOptions(name = "Sequence: OnRoot не сдвигает адрес следующего шага"),
+    ) {
+        every { popReducer.pop(makeCommandRootTarget(), result = null) } returns makeFirstApplied()
+        every { popReducer.pop(makeHomeOnlyFeedTarget(), result = null) } returns makeSecondApplied()
+        reducer.reduceAt(makeCommandFeedTarget(), makeOnRootThenPopSequence())
+    }
+    shouldReturnTest(
+        expected = makeSequenceApplied(),
+        options = TestOptions(name = "Sequence: OnParent от адреса вкладки"),
+    ) {
+        every { popReducer.pop(makeCommandFeedTarget(), result = null) } returns makeTreeApplied()
+        every { popReducer.pop(makeCommandRootTarget(), result = null) } returns makeSecondApplied()
+        reducer.reduceAt(makeCommandFeedTarget(), makePopThenOnParentSequence())
+    }
+    shouldReturnTest(
+        expected = makeRejected(SOURCE_NOT_ON_TOP_MESSAGE),
+        options = TestOptions(name = "источник во вкладке под экраном корня"),
+    ) {
+        reducer.reduceFrom(
+            makeCoveredTreeState(),
+            ITEM_ID,
+            pop,
+        )
     }
     withGivens(
         nameFn = { case -> "Sequence: отказ на шаге ${case.arg1}" },

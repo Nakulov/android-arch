@@ -26,7 +26,8 @@ public class ResultType<T : NavigationResult>(
 
     @OptIn(ExperimentalSerializationApi::class)
     internal fun registerIn(builder: PolymorphicModuleBuilder<NavigationResult>) {
-        if (serializer.descriptor.kind == PolymorphicKind.SEALED) {
+        val descriptor = serializer.descriptor
+        if (descriptor.kind == PolymorphicKind.SEALED) {
             builder.subclassesOfSealed(serializer)
         } else {
             builder.subclass(resultClass, serializer)
