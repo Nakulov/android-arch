@@ -1,0 +1,33 @@
+package io.github.nakulov.strata.navigation.tree
+
+import io.github.nakulov.strata.navigation.TABS_ID
+import io.github.nakulov.strata.navigation.TestRoute
+import io.github.nakulov.strata.navigation.makeFeedEntry
+import io.github.nakulov.strata.navigation.makeTabState
+
+const val MISSING_ID = "missing"
+const val EMPTY_ROOT_MESSAGE = "Корневой стек пуст: в дереве всегда есть экран"
+
+fun makeFeedRootState(): NavigationState {
+    return makeTabState(listOf(makeFeedEntry()), TestRoute.Feed)
+}
+
+internal fun makeFeedAddress(): StackAddress {
+    return StackAddress.Tab(containerId = TABS_ID, tab = TestRoute.Feed)
+}
+
+internal fun makeProfileAddress(): StackAddress {
+    return StackAddress.Tab(containerId = TABS_ID, tab = TestRoute.Profile)
+}
+
+internal fun makeRootLocation(isTopmost: Boolean): EntryLocation {
+    return EntryLocation(address = StackAddress.Root, isTopmost = isTopmost)
+}
+
+internal fun makeFeedLocation(isTopmost: Boolean): EntryLocation {
+    return EntryLocation(address = makeFeedAddress(), isTopmost = isTopmost)
+}
+
+internal fun makeProfileLocation(): EntryLocation {
+    return EntryLocation(address = makeProfileAddress(), isTopmost = true)
+}

@@ -1,0 +1,39 @@
+{
+  "root": [
+    {
+      "id": "home",
+      "route": {"type": "home"}
+    },
+    {
+      "id": "tabs",
+      "route": {"type": "tabs"},
+      "container": {
+        "tabs": [
+          {
+            "tab": {"type": "feed"},
+            "entries": [
+              {
+                "id": "feed",
+                "route": {"type": "feed"}
+              },
+              {
+                "id": "item",
+                "route": {"type": "item", "id": 7}
+              }
+            ]
+          },
+          {
+            "tab": {"type": "profile"},
+            "entries": [
+              {
+                "id": "profile",
+                "route": {"type": "profile"}
+              }
+            ]
+          }
+        ],
+        "active_tab": {"type": "feed"}
+      }
+    }
+  ]
+}

@@ -9,7 +9,7 @@ private const val STANDARDS_PLUGIN = "standards.kotlin"
 
 /**
  * Плагин библиотечного модуля `strata-*`: KMP-цели Android и десктоп, контроль публичного API, публикация,
- * detekt и порог покрытия стандарта. Порог `standards { coverageMinBound }` задаёт модуль.
+ * detekt с правилами проекта (`detekt-project.yml`) и порог покрытия стандарта. Порог `standards { coverageMinBound }` задаёт модуль.
  */
 class StrataLibraryPlugin : Plugin<Project> {
 
@@ -21,6 +21,7 @@ class StrataLibraryPlugin : Plugin<Project> {
         target.pluginManager
             .apply(STANDARDS_PLUGIN)
         target.configureKotlinMultiplatform()
+        target.configureDetektProjectConfig()
         target.configurePublicApi()
         target.configurePublishing()
     }

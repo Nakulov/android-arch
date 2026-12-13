@@ -1,11 +1,16 @@
 plugins {
     alias(libs.plugins.strata.sample.desktop)
+    alias(libs.plugins.strata.serialization)
 }
 
 dependencies {
     implementation(projects.strataCore)
+    implementation(projects.strataNavigation)
     implementation(compose.desktop.currentOs)
     implementation(libs.compose.foundation)
+    testImplementation(libs.kotestkit.serialization)
+    testImplementation(libs.kotlinx.serialization.json)
+    testImplementation(libs.compose.ui.test)
 }
 
 compose.desktop {
@@ -14,7 +19,7 @@ compose.desktop {
     }
 }
 
-// Кроме точки входа кода нет: замерять нечего, порог — 100 (KT-TEST-7).
+// Порог — замер (KT-TEST-7): поднимается, не снижается.
 standards {
     coverageMinBound = 100
 }

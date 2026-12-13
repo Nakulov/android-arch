@@ -1,0 +1,84 @@
+package io.github.nakulov.strata.navigation.tree
+
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+private const val EMPTY_ROOT = "Корневой стек пуст: в дереве всегда есть экран"
+private const val STACK_GONE = "Стека команды нет в дереве: контейнер снят раньше в той же Sequence"
+
+/**
+ * Дерево навигации: корневой стек [root], у записи-контейнера — стеки вкладок. Верх стека — последняя запись.
+ * Дерево меняет только держатель — командами.
+ */
+@Serializable
+public data class NavigationState(
+    @SerialName("root")
+    public val root: List<StackEntry>,
+) {
+
+    init {
+        require(root.isNotEmpty()) { EMPTY_ROOT }
+    }
+
+    internal fun findEntry(entryId: String): StackEntry? {
+        return EntryTreeWalker.findEntryIn(root, entryId)
+    }
+
+    internal fun findLocation(entryId: String): EntryLocation? {
+        return EntryTreeWalker.findLocationIn(
+            entries = root,
+            address = StackAddress.Root,
+            isStackTopmost = true,
+            entryId = entryId,
+        )
+    }
+
+    internal fun findParentAddress(address: StackAddress): StackAddress? {
+        return when (address) {
+            is StackAddress.Root -> null
+
+            is StackAddress.Tab -> findLocation(address.containerId)
+                ?.address
+        }
+    }
+
+    internal fun getStack(address: StackAddress): List<StackEntry> {
+        return when (address) {
+            is StackAddress.Root -> root
+
+            is StackAddress.Tab -> requireContainer(address.containerId)
+                .requireTab(address.tab)
+                .entries
+        }
+    }
+
+    internal fun withStack(address: StackAddress, entries: List<StackEntry>): NavigationState {
+        return when (address) {
+            is StackAddress.Root -> copy(root = entries)
+
+            is StackAddress.Tab -> {
+                val container = requireContainer(address.containerId)
+                    .withTabEntries(address.tab, entries)
+                withEntry(address.containerId) { entry -> entry.copy(container = container) }
+            }
+        }
+    }
+
+    internal fun withEntry(entryId: String, transformFunction: (StackEntry) -> StackEntry): NavigationState {
+        return copy(root = EntryTreeWalker.transformIn(root, entryId, transformFunction))
+    }
+
+    internal fun findActivePath(): List<StackAddress> {
+        return listOf(StackAddress.Root) + EntryTreeWalker.findActiveTabs(root.last())
+    }
+
+    internal fun getVisibleEntries(): List<StackEntry> {
+        return EntryTreeWalker.flattenVisible(root)
+    }
+
+    private fun requireContainer(entryId: String): EntryContainer {
+        val container = findEntry(entryId)
+            ?.container
+        return checkNotNull(container) { STACK_GONE }
+    }
+}

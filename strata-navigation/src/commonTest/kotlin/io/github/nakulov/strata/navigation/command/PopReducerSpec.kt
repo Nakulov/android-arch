@@ -1,0 +1,91 @@
+package io.github.nakulov.strata.navigation.command
+
+import io.github.nakulov.kotestkit.case
+import io.github.nakulov.kotestkit.shouldReturnTest
+import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
+import io.github.nakulov.kotestkit.withGivens
+import io.github.nakulov.strata.navigation.TestRoute
+import io.github.nakulov.strata.navigation.screen.Screens
+import io.kotest.core.spec.IsolationMode
+import io.kotest.core.spec.style.BehaviorSpec
+import io.mockk.every
+import io.mockk.justRun
+import io.mockk.mockk
+
+class PopReducerSpec : BehaviorSpec({
+    isolationMode = IsolationMode.InstancePerRoot
+
+    val picked = makePopPickedResult()
+    val screens = mockk<Screens> {
+        justRun { requireDeclaredResult(TestRoute.Picker, picked) }
+        every { requireDeclaredResult(TestRoute.Home, picked) } throws IllegalStateException(POP_UNDECLARED_MESSAGE)
+    }
+    val reducer = PopReducer(screens)
+
+    withGivens(
+        nameFn = { case -> "Pop: ${case.arg1}, результат: ${case.arg2}" },
+        case(
+            arg1 = makePopHomeStack(),
+            arg2 = null,
+            arg3 = makeRejected(POP_WITHOUT_TARGET_MESSAGE),
+        ),
+        case(
+            arg1 = makePopHomePickerStack(),
+            arg2 = null,
+            arg3 = makeApplied(makePopHomeStack()),
+        ),
+        case(
+            arg1 = makePopHomePickerStack(),
+            arg2 = makePopPickedResult(),
+            arg3 = makeApplied(makePopHomeWithResultStack()),
+        ),
+        case(
+            arg1 = makePopHomeWithResultPickerStack(),
+            arg2 = null,
+            arg3 = makeApplied(makePopHomeWithResultStack()),
+        ),
+        case(
+            arg1 = makePopHomeWithResultPickerStack(),
+            arg2 = makePopPickedResult(),
+            arg3 = makePopReplacedApplied(),
+        ),
+    ) { entries, result, expected ->
+        shouldReturnTest(expected) {
+            reducer.pop(makeRootTarget(entries), result)
+        }
+    }
+    shouldThrowWithMessageTest<IllegalStateException>(message = POP_UNDECLARED_MESSAGE) {
+        reducer.pop(makeRootTarget(makePopPickerHomeStack()), makePopPickedResult())
+    }
+    withGivens(
+        nameFn = { case -> "${case.arg1}" },
+        case(
+            arg1 = NavigationCommand.PopTo(routeClass = TestRoute.Item::class),
+            arg2 = makeApplied(makePopHomeItemStack()),
+        ),
+        case(
+            arg1 = NavigationCommand.PopTo(routeClass = TestRoute.Item::class, isInclusive = true),
+            arg2 = makeApplied(makePopHomeStack()),
+        ),
+        case(
+            arg1 = NavigationCommand.PopTo(routeClass = TestRoute.Picker::class),
+            arg2 = makeApplied(makePopHomeItemPickerStack()),
+        ),
+        case(
+            arg1 = makePopToPickerWithResult(),
+            arg2 = makePopDroppedApplied(),
+        ),
+        case(
+            arg1 = NavigationCommand.PopTo(routeClass = TestRoute.Profile::class),
+            arg2 = makeRejected(POP_TO_WITHOUT_TARGET_MESSAGE),
+        ),
+        case(
+            arg1 = NavigationCommand.PopTo(routeClass = TestRoute.Home::class, isInclusive = true),
+            arg2 = makeRejected(POP_TO_EMPTY_STACK_MESSAGE),
+        ),
+    ) { command, expected ->
+        shouldReturnTest(expected) {
+            reducer.popTo(makeRootTarget(makePopHomeItemPickerStack()), command)
+        }
+    }
+})

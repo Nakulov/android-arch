@@ -1,0 +1,13 @@
+public final class io/github/nakulov/strata/navigation/test/RecordingNavigator : io/github/nakulov/strata/navigation/holder/Navigator {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Lkotlin/jvm/functions/Function1;)V
+	public synthetic fun <init> (Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun execute (Lio/github/nakulov/strata/navigation/command/NavigationCommand;)Lio/github/nakulov/strata/navigation/command/CommandResult;
+	public final fun getCommands ()Ljava/util/List;
+}
+
+public final class io/github/nakulov/strata/navigation/test/TestNavigationHolderKt {
+	public static final fun testNavigationHolder (Lio/github/nakulov/strata/navigation/screen/Screens;Lio/github/nakulov/strata/navigation/Route;Lio/github/nakulov/strata/navigation/StrataNavigationLogger;)Lio/github/nakulov/strata/navigation/holder/NavigationHolder;
+}
+
