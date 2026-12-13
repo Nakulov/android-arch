@@ -1,17 +1,25 @@
 package io.github.nakulov.strata.screen.fixture.feature
 
 import io.github.nakulov.strata.core.Feature
+import io.github.nakulov.strata.core.Reaction
 import io.github.nakulov.strata.core.Saver
 
 class ScreenTestFeature(
     initialCount: Int,
     saver: Saver<Int, *>? = null,
-) : Feature<ScreenTestAction, Int, ScreenTestAction, Nothing>(
+) : Feature<ScreenTestAction, Int, ScreenTestAction, ScreenTestNews>(
     initialState = initialCount,
     actor = ScreenTestActor(),
-    reducer = { _, effect ->
+    reducer = { state, effect ->
         when (effect) {
             is ScreenTestAction.Count -> effect.value
+            is ScreenTestAction.Emit -> state
+        }
+    },
+    postProcessor = { _, effect ->
+        when (effect) {
+            is ScreenTestAction.Count -> emptyList()
+            is ScreenTestAction.Emit -> listOf(Reaction.Out(effect.news))
         }
     },
     saver = saver,

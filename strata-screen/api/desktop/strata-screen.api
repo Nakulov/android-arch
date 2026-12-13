@@ -1,14 +1,32 @@
+public abstract interface class io/github/nakulov/strata/screen/log/StrataScreenLogger {
+	public abstract fun warn (Ljava/lang/String;)V
+}
+
+public abstract interface class io/github/nakulov/strata/screen/news/NavigationNews {
+}
+
+public abstract class io/github/nakulov/strata/screen/news/Router {
+	public fun <init> (Lkotlin/reflect/KClass;Lio/github/nakulov/strata/screen/log/StrataScreenLogger;)V
+	public abstract fun onNavigation (Lio/github/nakulov/strata/screen/news/NavigationNews;)V
+	public fun onResult (Lio/github/nakulov/strata/navigation/NavigationResult;Ljava/lang/Object;)V
+}
+
+public abstract interface class io/github/nakulov/strata/screen/news/ViewNews {
+}
+
 public abstract interface annotation class io/github/nakulov/strata/screen/viewmodel/StrataScreenHostApi : java/lang/annotation/Annotation {
 }
 
 public abstract class io/github/nakulov/strata/screen/viewmodel/StrataViewModel : androidx/lifecycle/ViewModel {
-	public fun <init> (Ljava/util/List;)V
-	public final fun connect (Landroidx/lifecycle/SavedStateHandle;)V
+	public fun <init> (Ljava/util/List;Lkotlin/reflect/KClass;)V
+	public final fun connect (Landroidx/lifecycle/SavedStateHandle;Lio/github/nakulov/strata/screen/news/Router;Lio/github/nakulov/strata/screen/log/StrataScreenLogger;)V
 	public final fun dispatchHidden (Lio/github/nakulov/strata/screen/viewmodel/VisibilityReason;)V
 	public final fun dispatchVisible ()V
+	public final fun getEvents ()Lkotlinx/coroutines/flow/Flow;
 	public abstract fun getViewState ()Lkotlinx/coroutines/flow/StateFlow;
 	protected fun onCreate ()V
 	protected fun onHidden (Lio/github/nakulov/strata/screen/viewmodel/VisibilityReason;)V
+	protected fun onNews (Ljava/lang/Object;)V
 	protected fun onVisible (Lio/github/nakulov/strata/screen/viewmodel/VisibilityReason;)V
 }
 
