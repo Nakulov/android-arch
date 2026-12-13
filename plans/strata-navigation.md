@@ -230,8 +230,8 @@
   - [x] Приёмка
 - PR 7: держатель у владельца
   - [x] Задача 14: служебная ViewModel
-  - [ ] Задача 15: `navigationHolder`, `rememberNavigationHolder`, держатель для тестов
-  - [ ] Приёмка
+  - [x] Задача 15: `navigationHolder`, `rememberNavigationHolder`, держатель для тестов
+  - [x] Приёмка
 - PR 8: хост навигации
   - [ ] Задача 16: диалог
   - [ ] Задача 17: `StrataNavHost`
@@ -3884,7 +3884,7 @@
 - Создать: `M/holder/NavigationHolderProvider.kt`, `M/holder/DetachedNavigationHolder.kt`, `M/StrataNavigationTestApi.kt`, `M/host/RememberNavigationHolder.kt`
 - Создать: `T/holder/DetachedNavigationHolderSpec.kt`, `DT/host/HostEvents.kt`, `DT/host/RememberNavigationHolderSpec.kt`, `RememberNavigationHolderSpecData.kt`
 
-- [ ] 1. Тест: `T/holder/DetachedNavigationHolderSpec.kt`
+- [x] 1. Тест: `T/holder/DetachedNavigationHolderSpec.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation.holder
 
@@ -3981,7 +3981,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код: `M/StrataNavigationTestApi.kt`
+- [x] 2. Минимальный код: `M/StrataNavigationTestApi.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation
 
@@ -4093,23 +4093,23 @@
       val owner = checkNotNull(LocalViewModelStoreOwner.current) { NO_OWNER }
       return remember(owner) {
           navigationHolder(
-              owner,
-              screens,
-              start,
-              logger,
+              owner = owner,
+              screens = screens,
+              start = start,
+              logger = logger,
           )
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*DetachedNavigationHolderSpec*' --tests '*RememberNavigationHolderSpec*'` — `BUILD SUCCESSFUL`; `Нет LocalViewModelStoreOwner` — проверка 7 красная, см. описание задачи
-- [ ] 4. Запустить `./gradlew :strata-navigation:updateLegacyAbi`, затем `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*DetachedNavigationHolderSpec*' --tests '*RememberNavigationHolderSpec*'` — `BUILD SUCCESSFUL`; `Нет LocalViewModelStoreOwner` — проверка 7 красная, см. описание задачи
+- [x] 4. Запустить `./gradlew :strata-navigation:updateLegacyAbi`, затем `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] Покрытие: порог `coverageMinBound` поднят до замера с округлением вниз
-- [ ] Что даёт этот PR — держатель живёт у владельца и восстанавливает дерево из `SavedStateHandle`, создаётся вне и внутри композиции, для тестов — без владельца за opt-in — проверено
-- [ ] Крайние случаи обработаны: восстановление из сохранённой строки, запись дерева после команды
+- [x] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] Покрытие: порог `coverageMinBound` поднят до замера с округлением вниз (замер строк 94,8% — порог 94 уже равен замеру)
+- [x] Что даёт этот PR — держатель живёт у владельца и восстанавливает дерево из `SavedStateHandle`, создаётся вне и внутри композиции, для тестов — без владельца за opt-in — проверено
+- [x] Крайние случаи обработаны: восстановление из сохранённой строки, запись дерева после команды
 
 ## PR 8: хост навигации
 **Объём:** `M/screen/DialogPresentation.kt`, `M/host/` (6), тесты (6, из них `HostEvents.kt` — изменить), `.api` (2); ≈ 15 файлов
