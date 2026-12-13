@@ -197,7 +197,7 @@
   - [x] Задача 8: `LocalStrataScreenLogger`
   - [x] Приёмка
 - PR 6: платформа сообщает видимость экрана с причиной
-  - [ ] Задача 9: `VisibilityTracker`
+  - [x] Задача 9: `VisibilityTracker`
   - [ ] Задача 10: причина скрытия на Android
   - [ ] Задача 11: причина скрытия на десктопе
   - [ ] Задача 12: `VisibilityEffect`
@@ -2381,7 +2381,7 @@
 - Создать: `strata-screen/src/commonMain/kotlin/io/github/nakulov/strata/screen/visibility/HideReasonSource.kt`, `VisibilityTracker.kt`
 - Создать: `strata-screen/src/commonTest/kotlin/io/github/nakulov/strata/screen/visibility/VisibilityTrackerSpec.kt`
 
-- [ ] 1. Тест. `visibility/VisibilityTrackerSpec.kt`:
+- [x] 1. Тест. `visibility/VisibilityTrackerSpec.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.visibility
 
@@ -2403,8 +2403,8 @@
           every { getStopReason() } returns VisibilityReason.AppForeground
           every { getLeaveReason() } returns VisibilityReason.Navigation
       }
-      val visibleAction = mockk<() -> Unit>(relaxUnitFun = true)
-      val hiddenConsumer = mockk<(VisibilityReason) -> Unit>(relaxUnitFun = true)
+      val visibleAction = mockk<() -> Unit>(relaxed = true)
+      val hiddenConsumer = mockk<(VisibilityReason) -> Unit>(relaxed = true)
       val tracker = VisibilityTracker(
           reasonSource = reasonSource,
           visibleAction = visibleAction,
@@ -2462,7 +2462,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код. `visibility/HideReasonSource.kt`:
+- [x] 2. Минимальный код. `visibility/HideReasonSource.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.visibility
 
@@ -2510,7 +2510,9 @@
       fun onLifecycleEvent(event: Lifecycle.Event) {
           when (event) {
               Lifecycle.Event.ON_START -> start()
+
               Lifecycle.Event.ON_STOP -> stop()
+
               else -> {
                   // Видимость меняют только ON_START и ON_STOP.
               }
@@ -2538,9 +2540,9 @@
       private fun isVisible(): Boolean = isInComposition && isStarted
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*VisibilityTrackerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*VisibilityTrackerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 10: причина скрытия на Android
 - Изменить: `gradle/libs.versions.toml` — `androidx-startup`
@@ -2917,8 +2919,8 @@
   class VisibilityEffectSpec : BehaviorSpec({
       isolationMode = IsolationMode.InstancePerRoot
 
-      val visibleAction = mockk<() -> Unit>(relaxUnitFun = true)
-      val hiddenConsumer = mockk<(VisibilityReason) -> Unit>(relaxUnitFun = true)
+      val visibleAction = mockk<() -> Unit>(relaxed = true)
+      val hiddenConsumer = mockk<(VisibilityReason) -> Unit>(relaxed = true)
       val isShown = mutableStateOf(value = true)
 
       given(name = "экран показан и снят из композиции") {
