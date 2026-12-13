@@ -64,5 +64,6 @@ rootProject.name = "strata"
 
 include(":strata-core")
 include(":strata-core-test")
+include(":strata-navigation")
 include(":sample:app-android")
 include(":sample:app-desktop")

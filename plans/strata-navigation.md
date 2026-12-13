@@ -200,7 +200,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: сборка модуля и прототип Navigation 3
-  - [ ] Задача 1: модуль `strata-navigation` в сборке
+  - [x] Задача 1: модуль `strata-navigation` в сборке
   - [ ] Задача 2: прототип — контракт Navigation 3 на десктопе
   - [ ] Приёмка
 - PR 2: модель дерева навигации
@@ -258,14 +258,14 @@
 
 Тест: не применим — без логики; проверка — сборка и `check` модуля.
 
-- [ ] 1. `detekt-project.yml` — в конец файла:
+- [x] 1. `detekt-project.yml` — в конец файла:
   ```yaml
   naming:
     FunctionNaming: # KT-NAME-1; функции @Composable — с заглавной по соглашению Compose (StrataNavHost, ContractScreen)
       ignoreAnnotated: ['Composable']
   ```
   `TopLevelPropertyNaming` не меняется: его шаблон по умолчанию `[A-Za-z][_A-Za-z0-9]*` принимает `LocalNavigator`, стандарт правило не переопределяет (`gradle-plugin/conventions/src/main/resources/standards/detekt.yml` плагина).
-- [ ] 2. `gradle/libs.versions.toml` — в `[versions]` после `mockk = "1.14.13"`:
+- [x] 2. `gradle/libs.versions.toml` — в `[versions]` после `mockk = "1.14.13"`:
   ```toml
   navigation3 = "1.2.0"
   jetbrains-lifecycle = "2.11.0"
@@ -291,15 +291,15 @@
   ```toml
   kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
   ```
-- [ ] 3. `build.gradle.kts` — после `alias(libs.plugins.kotlin.compose) apply false`:
+- [x] 3. `build.gradle.kts` — после `alias(libs.plugins.kotlin.compose) apply false`:
   ```kotlin
       alias(libs.plugins.kotlin.serialization) apply false
   ```
-- [ ] 4. `settings.gradle.kts` — после `include(":strata-core-test")`:
+- [x] 4. `settings.gradle.kts` — после `include(":strata-core-test")`:
   ```kotlin
   include(":strata-navigation")
   ```
-- [ ] 5. `strata-navigation/build.gradle.kts`:
+- [x] 5. `strata-navigation/build.gradle.kts`:
   ```kotlin
   plugins {
       alias(libs.plugins.strata.library)
@@ -345,9 +345,9 @@
       coverageMinBound = 0
   }
   ```
-- [ ] 6. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`, появились `strata-navigation/api/desktop/strata-navigation.api` и `api/android/strata-navigation.api`
-- [ ] 7. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`; падение `Could not resolve org.jetbrains.androidx.navigation3:navigation3-ui:1.2.0` — проверка 1 прототипа красная: стоп, возврат в груминг
-- [ ] 8. Коммит
+- [x] 6. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`, появились `strata-navigation/api/desktop/strata-navigation.api` и `api/android/strata-navigation.api`
+- [x] 7. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`; падение `Could not resolve org.jetbrains.androidx.navigation3:navigation3-ui:1.2.0` — проверка 1 прототипа красная: стоп, возврат в груминг
+- [x] 8. Коммит
 
 ### Задача 2: прототип — контракт Navigation 3 на десктопе
 Проверки 2, 3, 5, 6, 8, 9, 10 из `groom-5.md`, пункт 6/9 и 7/9; хост прототипа собран как будущий `StrataNavHost`: ключ записи — имя (как `Route`), `contentKey` — id.
