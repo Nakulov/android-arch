@@ -244,8 +244,8 @@
   - [x] Приёмка
 - PR 10: демо навигации в sample
   - [x] Задача 20: демо на десктопе
-  - [ ] Задача 21: демо на Android
-  - [ ] Приёмка
+  - [x] Задача 21: демо на Android
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - ручная проверка sample на Android-устройстве и десктопе — раздел «После завершения»;
@@ -5327,7 +5327,7 @@
 
 Тест: не применим — у Android sample нет тестов и плагина стандарта (`sample/app-android/build.gradle.kts`); тот же код проверен на десктопе в задаче 20, на устройстве — «После завершения».
 
-- [ ] 1. `sample/app-android/build.gradle.kts` — целиком:
+- [x] 1. `sample/app-android/build.gradle.kts` — целиком:
   ```kotlin
   plugins {
       alias(libs.plugins.strata.sample.android)
@@ -5341,8 +5341,8 @@
       implementation(libs.compose.foundation)
   }
   ```
-- [ ] 2. `SA/DemoRoute.kt`, `SA/DemoResult.kt`, `SA/DemoScreen.kt`, `SA/DemoScreens.kt` — код задачи 20 (`SD/` того же имени), первая строка — `package io.github.nakulov.strata.sample.app.android`
-- [ ] 3. `SA/MainActivity.kt` — целиком:
+- [x] 2. `SA/DemoRoute.kt`, `SA/DemoResult.kt`, `SA/DemoScreen.kt`, `SA/DemoScreens.kt` — код задачи 20 (`SD/` того же имени), первая строка — `package io.github.nakulov.strata.sample.app.android`
+- [x] 3. `SA/MainActivity.kt` — целиком:
   ```kotlin
   package io.github.nakulov.strata.sample.app.android
 
@@ -5366,14 +5366,14 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит
+- [x] 4. Запустить `./gradlew :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — демо навигации открывается на Android и десктопе: экран, диалог с результатом, «назад» — проверено на десктопе тестом, на устройстве — «После завершения»
-- [ ] Крайние случаи обработаны: результат забирается один раз, «Назад» экрана — `Pop`
-- [ ] Критерии цели из «Обзора» — по пунктам (последний блок)
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — демо навигации открывается на Android и десктопе: экран, диалог с результатом, «назад» — проверено на десктопе тестом, на устройстве — «После завершения»
+- [x] Крайние случаи обработаны: результат забирается один раз, «Назад» экрана — `Pop`
+- [x] Критерии цели из «Обзора» — по пунктам (последний блок)
 
 ## Открыто
 - Красная проверка прототипа с запасным путём (2, 3, 6, 7, 8, 10) — пользователь: принять запасной путь из «Обзора решения» — до продолжения блока; проверки 1, 5, 9 — возврат в груминг.
