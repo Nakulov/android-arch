@@ -183,7 +183,7 @@
   - [x] Приёмка
 - PR 2: ViewModel экрана запускает, сохраняет фичи и знает свою видимость
   - [x] Задача 2: модуль `strata-screen` и сохранение фич
-  - [ ] Задача 3: `StrataViewModel` — подключение и видимость
+  - [x] Задача 3: `StrataViewModel` — подключение и видимость
   - [ ] Приёмка
 - PR 3: News фич доходят до Router и View
   - [ ] Задача 4: маркеры News, лог экрана и `Router`
@@ -622,7 +622,7 @@
 - Создать: `strata-screen/src/desktopTest/kotlin/io/github/nakulov/strata/screen/viewmodel/StrataViewModelSpec.kt`, `StrataViewModelSpecData.kt`
 - Изменить: `strata-screen/api/android/strata-screen.api`, `strata-screen/api/desktop/strata-screen.api`
 
-- [ ] 1. Тест. `fixture/viewmodel/ScreenTestEvents.kt`:
+- [x] 1. Тест. `fixture/viewmodel/ScreenTestEvents.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.fixture.viewmodel
 
@@ -766,7 +766,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код. `viewmodel/StrataScreenHostApi.kt`:
+- [x] 2. Минимальный код. `viewmodel/StrataScreenHostApi.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.viewmodel
 
@@ -872,10 +872,10 @@
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*StrataViewModelSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-screen:updateLegacyAbi`, затем `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Порог `strata-screen` — шаг «Порог» из «Технических деталей» (первый замер модуля)
-- [ ] 6. Коммит — тест, код, дамп и порог вместе
+- [x] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*StrataViewModelSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-screen:updateLegacyAbi`, затем `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 5. Порог `strata-screen` — шаг «Порог» из «Технических деталей» (первый замер модуля)
+- [x] 6. Коммит — тест, код, дамп и порог вместе
 
 ### Приёмка
 - [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
