@@ -13,6 +13,9 @@ kotlin {
             api(libs.lifecycle.viewmodel.savedstate)
             api(libs.savedstate)
         }
+        androidMain.dependencies {
+            implementation(libs.androidx.startup.runtime)
+        }
         commonTest.dependencies {
             implementation(libs.kotlinx.coroutines.test)
         }

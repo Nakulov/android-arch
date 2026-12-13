@@ -198,7 +198,7 @@
   - [x] Приёмка
 - PR 6: платформа сообщает видимость экрана с причиной
   - [x] Задача 9: `VisibilityTracker`
-  - [ ] Задача 10: причина скрытия на Android
+  - [x] Задача 10: причина скрытия на Android
   - [ ] Задача 11: причина скрытия на десктопе
   - [ ] Задача 12: `VisibilityEffect`
   - [ ] Приёмка
@@ -2551,7 +2551,7 @@
 - Создать: `strata-screen/src/androidMain/AndroidManifest.xml`
 - Создать: `strata-screen/src/androidHostTest/kotlin/io/github/nakulov/strata/screen/visibility/StartedActivitiesSpec.kt`, `StartedActivitiesInitializerSpec.kt`, `ActivityHideReasonSourceSpec.kt`
 
-- [ ] 1. Тест. `libs.versions.toml` — в `[versions]` после `androidx-activity`: `androidx-startup = "1.1.1"`; в `[libraries]` после `savedstate`: `androidx-startup-runtime = { module = "androidx.startup:startup-runtime", version.ref = "androidx-startup" }`. `build.gradle.kts` — в `sourceSets` после `commonMain.dependencies { … }`:
+- [x] 1. Тест. `libs.versions.toml` — в `[versions]` после `androidx-activity`: `androidx-startup = "1.1.1"`; в `[libraries]` после `savedstate`: `androidx-startup-runtime = { module = "androidx.startup:startup-runtime", version.ref = "androidx-startup" }`. `build.gradle.kts` — в `sourceSets` после `commonMain.dependencies { … }`:
   ```kotlin
           androidMain.dependencies {
               implementation(libs.androidx.startup.runtime)
@@ -2707,7 +2707,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код. `StartedActivities.kt`:
+- [x] 2. Минимальный код. `StartedActivities.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.visibility
 
@@ -2830,9 +2830,9 @@
       </application>
   </manifest>
   ```
-- [ ] 3. Запустить `./gradlew :strata-screen:testAndroidHostTest --tests '*StartedActivities*'` и `./gradlew :strata-screen:testAndroidHostTest --tests '*ActivityHideReasonSourceSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-screen:processAndroidMainManifest`, затем `grep -r StartedActivitiesInitializer strata-screen/build/intermediates` — строка `meta-data` найдена; `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-screen:testAndroidHostTest --tests '*StartedActivities*'` и `./gradlew :strata-screen:testAndroidHostTest --tests '*ActivityHideReasonSourceSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-screen:processAndroidMainManifest`, затем `grep -r StartedActivitiesInitializer strata-screen/build/intermediates` — строка `meta-data` найдена; `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 11: причина скрытия на десктопе
 - Создать: `strata-screen/src/desktopMain/kotlin/io/github/nakulov/strata/screen/visibility/WindowHideReasonSource.kt`
