@@ -114,7 +114,8 @@
 - Создать: `M/command/CommandResult.kt` — выполнена ли команда
 - Создать: `M/holder/Navigator.kt` — команды экрана
 - Создать: `M/holder/NavigationResultReceiver.kt` — результат записи
-- Создать: `M/holder/NavigationHolder.kt` — держатель дерева; вход: `state`, `execute(command)`, `back()`, `createNavigator(entryId)`, `createResultReceiver(entryId)`, `encodeState(state)`, `NavigationHolder.create(screens, start, savedText, logger, idSupplier)`
+- Создать: `M/holder/NavigationHolder.kt` — держатель дерева; вход: `state`, `execute(command)`, `back()`, `createNavigator(entryId)`, `createResultReceiver(entryId)`, `encodeState(state)`
+- Создать: `M/holder/CreateNavigationHolder.kt` — `internal fun createNavigationHolder(screens, start, savedText, logger, idSupplier)`: сборка графа (`EntryFactory`, решатели, кодек, начальное дерево из сохранённой строки) — отдельная ответственность, не фабрика класса (правка по ревью PR #43)
 - Создать: `M/StrataNavigationLogger.kt`, `M/PlatformLogger.kt`, `M/UuidSupplier.kt`, `AM/AndroidLogger.kt`, `AM/PlatformLogger.android.kt`, `DM/StderrLogger.kt`, `DM/PlatformLogger.desktop.kt` — лог модуля и обёртки над системными вызовами (`Log.w`, `System.err`, `Uuid.random()`)
 - Создать: `T/holder/NavigationHolderSpec.kt`, `NavigationHolderSpecData.kt`, `T/UuidSupplierSpec.kt`, `UuidSupplierSpecData.kt`, `AHT/AndroidLoggerSpec.kt`, `AHT/PlatformLoggerSpec.kt`, `DT/StderrLoggerSpec.kt`, `DT/PlatformLoggerSpec.kt`
 - Изменить: `strata-navigation/api/*` — порождённые
@@ -181,8 +182,8 @@
   - Compose в модуле — плагины в `strata-navigation/build.gradle.kts` (`kotlin-compose`, `compose-multiplatform`), `StrataLibraryPlugin` не меняется — Compose нужен одному модулю из двух;
   - спека прототипа `Nav3ContractSpec` проверяет поведение Navigation 3, файла кода у неё нет — отклонение от KT-TEST-1 с причиной: это контракт, на который опирается хост, и сигнал при обновлении Nav3; проверка 11 (`sealed`-результат) — в `ScreensSpec`, у кода, который на неё опирается;
   - демо в двух sample повторяет один код (маршруты, экраны) — общего модуля примеров нет, каталог примеров — задача #11;
-  - id новой записи — параметр `idSupplier: () -> String` у `EntryFactory` и `NavigationHolder.create` (по умолчанию `UuidSupplier()` — класс-обёртка над `Uuid.random()`, стабилен с Kotlin 2.4 — сверено по исходникам stdlib 2.5): отдельный интерфейс ради одной лямбды не нужен (ревью плана, П1); системные вызовы (`Uuid.random()`, `Log.w`, `System.err`) — только за своими обёртками, обёртка тестируется один раз, остальной код и тесты берут её мок (правка по ревью PR #43);
-  - лог — параметр держателя `logger: StrataNavigationLogger` (у `NavigationHolder.create`, `navigationHolder`, `rememberNavigationHolder`, `testNavigationHolder`), по умолчанию лог платформы; глобального `StrataNavigation.logger` нет — изменяемое глобальное состояние и `@Volatile` не нужны (правка по ревью PR #43);
+  - id новой записи — параметр `idSupplier: () -> String` у `EntryFactory` и `createNavigationHolder` (по умолчанию `UuidSupplier()` — класс-обёртка над `Uuid.random()`, стабилен с Kotlin 2.4 — сверено по исходникам stdlib 2.5): отдельный интерфейс ради одной лямбды не нужен (ревью плана, П1); системные вызовы (`Uuid.random()`, `Log.w`, `System.err`) — только за своими обёртками, обёртка тестируется один раз, остальной код и тесты берут её мок (правка по ревью PR #43);
+  - лог — параметр держателя `logger: StrataNavigationLogger` (у `createNavigationHolder`, `navigationHolder`, `rememberNavigationHolder`, `testNavigationHolder`), по умолчанию лог платформы; глобального `StrataNavigation.logger` нет — изменяемое глобальное состояние и `@Volatile` не нужны (правка по ревью PR #43);
   - имена `@Composable` с заглавной — исключение `FunctionNaming.ignoreAnnotated: ['Composable']` в `detekt-project.yml`, а не подавления в коде (решение пользователя 2026-12-13);
   - приведение `route as R` в `ScreenFactory.RouteContent` — `@Suppress("UNCHECKED_CAST")` на выражении с комментарием (KT-DOC-7: согласуется утверждением плана): фабрика выбрана реестром по `routeClass`, другого способа вызвать `Content(route: R)` у `ScreenFactory<*>` в common нет.
 - Как вписывается в систему: модуль без зависимости на `strata-core`; `strata-screen` (#4) берёт `LocalNavigator`, `LocalResultReceiver`; `strata-navigation-test` нужен `strata-screen-test`.
@@ -3259,8 +3260,8 @@
 - [x] 5. Коммит — тест и код вместе
 
 ### Задача 13: `NavigationHolder`, `Navigator`, приём результата
-- Создать: `M/command/CommandResult.kt`, `M/holder/Navigator.kt`, `M/holder/NavigationResultReceiver.kt`, `M/holder/NavigationHolder.kt`
-- Создать: `T/holder/NavigationHolderSpec.kt`, `NavigationHolderSpecData.kt`
+- Создать: `M/command/CommandResult.kt`, `M/holder/Navigator.kt`, `M/holder/NavigationResultReceiver.kt`, `M/holder/NavigationHolder.kt`, `M/holder/CreateNavigationHolder.kt`
+- Создать: `T/holder/NavigationHolderSpec.kt`, `NavigationHolderSpecData.kt`, `CreateNavigationHolderSpec.kt`, `CreateNavigationHolderSpecData.kt`
 
 - [x] 1. Тест: `T/holder/NavigationHolderSpecData.kt`
   ```kotlin
@@ -3270,8 +3271,6 @@
   import io.github.nakulov.strata.navigation.TestRoute
   import io.github.nakulov.strata.navigation.command.NavigationCommand
   import io.github.nakulov.strata.navigation.command.Reduction
-  import io.github.nakulov.strata.navigation.screen.Screens
-  import io.github.nakulov.strata.navigation.screen.screen
   import io.github.nakulov.strata.navigation.tree.NavigationState
   import io.github.nakulov.strata.navigation.tree.StackAddress
   import io.github.nakulov.strata.navigation.tree.StackEntry
@@ -3279,13 +3278,10 @@
 
   const val HOLDER_HOME_ID = "home"
   const val HOLDER_TOP_ID = "item"
-  const val HOLDER_CREATED_ID = "created"
   const val HOLDER_ITEM_KEY = 7L
   const val HOLDER_WARNING = "предупреждение"
   const val HOLDER_REJECTED = "отказ"
   const val HOLDER_ENCODED = "закодировано"
-  const val HOLDER_SAVED_ID = "saved"
-  const val HOLDER_SAVED_JSON = """{"root":[{"id":"$HOLDER_SAVED_ID","route":{"type":"home"}}]}"""
 
   fun makeHolderStartState(): NavigationState {
       return NavigationState(
@@ -3335,18 +3331,6 @@
   internal fun makeHolderBackApplied(): Reduction {
       return Reduction.Applied(state = makeHolderNextState())
   }
-
-  fun makeHolderScreens(): Screens {
-      return Screens(setOf(screen<TestRoute.Home> { _ -> }))
-  }
-
-  fun makeHolderCreatedState(): NavigationState {
-      return NavigationState(root = listOf(StackEntry(id = HOLDER_CREATED_ID, route = TestRoute.Home)))
-  }
-
-  fun makeHolderSavedState(): NavigationState {
-      return NavigationState(root = listOf(StackEntry(id = HOLDER_SAVED_ID, route = TestRoute.Home)))
-  }
   ```
   `T/holder/NavigationHolderSpec.kt`
   ```kotlin
@@ -3356,7 +3340,6 @@
   import io.github.nakulov.kotestkit.then
   import io.github.nakulov.kotestkit.`when`
   import io.github.nakulov.strata.navigation.StrataNavigationLogger
-  import io.github.nakulov.strata.navigation.TestRoute
   import io.github.nakulov.strata.navigation.command.BackReducer
   import io.github.nakulov.strata.navigation.command.CommandReducer
   import io.github.nakulov.strata.navigation.command.CommandResult
@@ -3379,9 +3362,6 @@
       val nextState = makeHolderNextState()
       val codec = mockk<NavigationStateCodec> {
           every { encode(nextState) } returns HOLDER_ENCODED
-      }
-      val idSupplier = mockk<() -> String> {
-          every { this@mockk() } returns HOLDER_CREATED_ID
       }
       val screens = mockk<Screens>()
       val holder = NavigationHolder(
@@ -3471,9 +3451,57 @@
       shouldReturnTest(expected = HOLDER_ENCODED) {
           holder.encodeState(nextState)
       }
-      shouldReturnTest(expected = makeHolderCreatedState()) {
-          NavigationHolder.create(
-              screens = makeHolderScreens(),
+  })
+  ```
+  `T/holder/CreateNavigationHolderSpecData.kt`
+  ```kotlin
+  package io.github.nakulov.strata.navigation.holder
+
+  import io.github.nakulov.strata.navigation.TestRoute
+  import io.github.nakulov.strata.navigation.screen.Screens
+  import io.github.nakulov.strata.navigation.screen.screen
+  import io.github.nakulov.strata.navigation.tree.NavigationState
+  import io.github.nakulov.strata.navigation.tree.StackEntry
+
+  const val CREATE_HOLDER_CREATED_ID = "created"
+  const val CREATE_HOLDER_SAVED_ID = "saved"
+  const val CREATE_HOLDER_SAVED_JSON = """{"root":[{"id":"$CREATE_HOLDER_SAVED_ID","route":{"type":"home"}}]}"""
+
+  fun makeCreateHolderScreens(): Screens {
+      return Screens(setOf(screen<TestRoute.Home> { _ -> }))
+  }
+
+  fun makeCreateHolderCreatedState(): NavigationState {
+      return NavigationState(root = listOf(StackEntry(id = CREATE_HOLDER_CREATED_ID, route = TestRoute.Home)))
+  }
+
+  fun makeCreateHolderSavedState(): NavigationState {
+      return NavigationState(root = listOf(StackEntry(id = CREATE_HOLDER_SAVED_ID, route = TestRoute.Home)))
+  }
+  ```
+  `T/holder/CreateNavigationHolderSpec.kt`
+  ```kotlin
+  package io.github.nakulov.strata.navigation.holder
+
+  import io.github.nakulov.kotestkit.shouldReturnTest
+  import io.github.nakulov.strata.navigation.StrataNavigationLogger
+  import io.github.nakulov.strata.navigation.TestRoute
+  import io.kotest.core.spec.IsolationMode
+  import io.kotest.core.spec.style.BehaviorSpec
+  import io.mockk.every
+  import io.mockk.mockk
+
+  class CreateNavigationHolderSpec : BehaviorSpec({
+      isolationMode = IsolationMode.InstancePerRoot
+
+      val logger = mockk<StrataNavigationLogger>(relaxUnitFun = true)
+      val idSupplier = mockk<() -> String> {
+          every { this@mockk() } returns CREATE_HOLDER_CREATED_ID
+      }
+
+      shouldReturnTest(expected = makeCreateHolderCreatedState()) {
+          createNavigationHolder(
+              screens = makeCreateHolderScreens(),
               start = TestRoute.Home,
               savedText = null,
               logger = logger,
@@ -3482,11 +3510,11 @@
               .state
               .value
       }
-      shouldReturnTest(expected = makeHolderSavedState()) {
-          NavigationHolder.create(
-              screens = makeHolderScreens(),
+      shouldReturnTest(expected = makeCreateHolderSavedState()) {
+          createNavigationHolder(
+              screens = makeCreateHolderScreens(),
               start = TestRoute.Home,
-              savedText = HOLDER_SAVED_JSON,
+              savedText = CREATE_HOLDER_SAVED_JSON,
               logger = logger,
           )
               .state
@@ -3546,19 +3574,12 @@
   package io.github.nakulov.strata.navigation.holder
 
   import io.github.nakulov.strata.navigation.NavigationResult
-  import io.github.nakulov.strata.navigation.Route
   import io.github.nakulov.strata.navigation.StrataNavigationLogger
-  import io.github.nakulov.strata.navigation.UuidSupplier
   import io.github.nakulov.strata.navigation.command.BackReducer
   import io.github.nakulov.strata.navigation.command.CommandReducer
   import io.github.nakulov.strata.navigation.command.CommandResult
-  import io.github.nakulov.strata.navigation.command.EntryFactory
   import io.github.nakulov.strata.navigation.command.NavigationCommand
-  import io.github.nakulov.strata.navigation.command.PopReducer
-  import io.github.nakulov.strata.navigation.command.PushReducer
   import io.github.nakulov.strata.navigation.command.Reduction
-  import io.github.nakulov.strata.navigation.command.TabReducer
-  import io.github.nakulov.strata.navigation.createPlatformLogger
   import io.github.nakulov.strata.navigation.screen.Screens
   import io.github.nakulov.strata.navigation.tree.NavigationState
   import io.github.nakulov.strata.navigation.tree.NavigationStateCodec
@@ -3582,35 +3603,6 @@
       private val codec: NavigationStateCodec,
       private val logger: StrataNavigationLogger,
   ) {
-
-      internal companion object {
-
-          fun create(
-              screens: Screens,
-              start: Route,
-              savedText: String?,
-              logger: StrataNavigationLogger = createPlatformLogger(),
-              idSupplier: () -> String = UuidSupplier(),
-          ): NavigationHolder {
-              val entryFactory = EntryFactory(screens, idSupplier)
-              val popReducer = PopReducer(screens)
-              val codec = NavigationStateCodec(screens.serializersModule)
-              val initialState = savedText?.let { text -> codec.decode(text) }
-                  ?: NavigationState(root = listOf(entryFactory.createEntry(start)))
-              return NavigationHolder(
-                  screens = screens,
-                  initialState = initialState,
-                  commandReducer = CommandReducer(
-                      pushReducer = PushReducer(entryFactory),
-                      popReducer = popReducer,
-                      tabReducer = TabReducer(),
-                  ),
-                  backReducer = BackReducer(popReducer),
-                  codec = codec,
-                  logger = logger,
-              )
-          }
-      }
 
       /** Дерево навигации; меняется только командами. */
       public val state: StateFlow<NavigationState>
@@ -3698,7 +3690,51 @@
       }
   }
   ```
-- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationHolderSpec*'` — `BUILD SUCCESSFUL`
+  `M/holder/CreateNavigationHolder.kt`
+  ```kotlin
+  package io.github.nakulov.strata.navigation.holder
+
+  import io.github.nakulov.strata.navigation.Route
+  import io.github.nakulov.strata.navigation.StrataNavigationLogger
+  import io.github.nakulov.strata.navigation.UuidSupplier
+  import io.github.nakulov.strata.navigation.command.BackReducer
+  import io.github.nakulov.strata.navigation.command.CommandReducer
+  import io.github.nakulov.strata.navigation.command.EntryFactory
+  import io.github.nakulov.strata.navigation.command.PopReducer
+  import io.github.nakulov.strata.navigation.command.PushReducer
+  import io.github.nakulov.strata.navigation.command.TabReducer
+  import io.github.nakulov.strata.navigation.createPlatformLogger
+  import io.github.nakulov.strata.navigation.screen.Screens
+  import io.github.nakulov.strata.navigation.tree.NavigationState
+  import io.github.nakulov.strata.navigation.tree.NavigationStateCodec
+
+  internal fun createNavigationHolder(
+      screens: Screens,
+      start: Route,
+      savedText: String?,
+      logger: StrataNavigationLogger = createPlatformLogger(),
+      idSupplier: () -> String = UuidSupplier(),
+  ): NavigationHolder {
+      val entryFactory = EntryFactory(screens, idSupplier)
+      val popReducer = PopReducer(screens)
+      val codec = NavigationStateCodec(screens.serializersModule)
+      val initialState = savedText?.let { text -> codec.decode(text) }
+          ?: NavigationState(root = listOf(entryFactory.createEntry(start)))
+      return NavigationHolder(
+          screens = screens,
+          initialState = initialState,
+          commandReducer = CommandReducer(
+              pushReducer = PushReducer(entryFactory),
+              popReducer = popReducer,
+              tabReducer = TabReducer(),
+          ),
+          backReducer = BackReducer(popReducer),
+          codec = codec,
+          logger = logger,
+      )
+  }
+  ```
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationHolderSpec*' --tests '*CreateNavigationHolderSpec*'` — `BUILD SUCCESSFUL`
 - [x] 4. Запустить `./gradlew :strata-navigation:updateLegacyAbi`, затем `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
 - [x] 5. Коммит — тест и код вместе
 
@@ -3824,7 +3860,7 @@
       logger: StrataNavigationLogger,
   ) : ViewModel() {
 
-      val holder: NavigationHolder = NavigationHolder.create(
+      val holder: NavigationHolder = createNavigationHolder(
           screens = screens,
           start = start,
           savedText = handle.get<String>(STATE_KEY),
@@ -3980,7 +4016,7 @@
       start: Route,
       logger: StrataNavigationLogger,
   ): NavigationHolder {
-      return NavigationHolder.create(
+      return createNavigationHolder(
           screens = screens,
           start = start,
           savedText = null,

@@ -4,7 +4,6 @@ import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
 import io.github.nakulov.strata.navigation.StrataNavigationLogger
-import io.github.nakulov.strata.navigation.TestRoute
 import io.github.nakulov.strata.navigation.command.BackReducer
 import io.github.nakulov.strata.navigation.command.CommandReducer
 import io.github.nakulov.strata.navigation.command.CommandResult
@@ -27,9 +26,6 @@ class NavigationHolderSpec : BehaviorSpec({
     val nextState = makeHolderNextState()
     val codec = mockk<NavigationStateCodec> {
         every { encode(nextState) } returns HOLDER_ENCODED
-    }
-    val idSupplier = mockk<() -> String> {
-        every { this@mockk() } returns HOLDER_CREATED_ID
     }
     val screens = mockk<Screens>()
     val holder = NavigationHolder(
@@ -118,26 +114,5 @@ class NavigationHolderSpec : BehaviorSpec({
     }
     shouldReturnTest(expected = HOLDER_ENCODED) {
         holder.encodeState(nextState)
-    }
-    shouldReturnTest(expected = makeHolderCreatedState()) {
-        NavigationHolder.create(
-            screens = makeHolderScreens(),
-            start = TestRoute.Home,
-            savedText = null,
-            logger = logger,
-            idSupplier = idSupplier,
-        )
-            .state
-            .value
-    }
-    shouldReturnTest(expected = makeHolderSavedState()) {
-        NavigationHolder.create(
-            screens = makeHolderScreens(),
-            start = TestRoute.Home,
-            savedText = HOLDER_SAVED_JSON,
-            logger = logger,
-        )
-            .state
-            .value
     }
 })
