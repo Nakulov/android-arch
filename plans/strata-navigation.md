@@ -223,7 +223,7 @@
   - [x] Задача 11: сериализация дерева
   - [x] Приёмка
 - PR 6: держатель дерева
-  - [ ] Задача 12: лог модуля
+  - [x] Задача 12: лог модуля
   - [ ] Задача 13: `NavigationHolder`, `Navigator`, приём результата
   - [ ] Приёмка
 - PR 7: держатель у владельца
@@ -3047,7 +3047,7 @@
 - Создать: `M/StrataNavigationLogger.kt`, `M/StrataNavigation.kt`, `M/PlatformLogger.kt`, `AM/PlatformLogger.android.kt`, `DM/PlatformLogger.desktop.kt`
 - Создать: `AHT/PlatformLoggerSpec.kt`, `DT/PlatformLoggerSpec.kt`
 
-- [ ] 1. Тест: `AHT/PlatformLoggerSpec.kt`
+- [x] 1. Тест: `AHT/PlatformLoggerSpec.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation
 
@@ -3121,7 +3121,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код: `M/StrataNavigationLogger.kt`
+- [x] 2. Минимальный код: `M/StrataNavigationLogger.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation
 
@@ -3186,9 +3186,9 @@
       return StrataNavigationLogger { message -> stream.println(message) }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*PlatformLoggerSpec*'` и `./gradlew :strata-navigation:testAndroidHostTest --tests '*PlatformLoggerSpec*'` — `BUILD SUCCESSFUL` (имя Android-задачи — по `./gradlew :strata-navigation:tasks --group verification`, если отличается)
-- [ ] 4. Запустить `./gradlew :strata-navigation:updateLegacyAbi`, затем `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*PlatformLoggerSpec*'` и `./gradlew :strata-navigation:testAndroidHostTest --tests '*PlatformLoggerSpec*'` — `BUILD SUCCESSFUL` (имя Android-задачи — по `./gradlew :strata-navigation:tasks --group verification`, если отличается)
+- [x] 4. Запустить `./gradlew :strata-navigation:updateLegacyAbi`, затем `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 13: `NavigationHolder`, `Navigator`, приём результата
 - Создать: `M/command/CommandResult.kt`, `M/holder/Navigator.kt`, `M/holder/NavigationResultReceiver.kt`, `M/holder/NavigationHolder.kt`

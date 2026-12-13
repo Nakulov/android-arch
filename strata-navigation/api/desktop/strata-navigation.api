@@ -4,6 +4,17 @@ public abstract interface class io/github/nakulov/strata/navigation/NavigationRe
 public abstract interface class io/github/nakulov/strata/navigation/Route {
 }
 
+public final class io/github/nakulov/strata/navigation/StrataNavigation {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/nakulov/strata/navigation/StrataNavigation;
+	public final fun getLogger ()Lio/github/nakulov/strata/navigation/StrataNavigationLogger;
+	public final fun setLogger (Lio/github/nakulov/strata/navigation/StrataNavigationLogger;)V
+}
+
+public abstract interface class io/github/nakulov/strata/navigation/StrataNavigationLogger {
+	public abstract fun warn (Ljava/lang/String;)V
+}
+
 public final class io/github/nakulov/strata/navigation/command/IfExists : java/lang/Enum {
 	public static final field Add Lio/github/nakulov/strata/navigation/command/IfExists;
 	public static final field MoveToTop Lio/github/nakulov/strata/navigation/command/IfExists;
