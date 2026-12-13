@@ -219,7 +219,7 @@
 - PR 5: команды по дереву и «назад»
   - [x] Задача 8: `SelectTab`
   - [x] Задача 9: источник, адресация и `Sequence`
-  - [ ] Задача 10: «назад» по активному пути
+  - [x] Задача 10: «назад» по активному пути
   - [ ] Задача 11: сериализация дерева
   - [ ] Приёмка
 - PR 6: держатель дерева
@@ -2764,7 +2764,7 @@
 - Создать: `M/command/BackReducer.kt`
 - Создать: `T/command/BackReducerSpec.kt`, `BackReducerSpecData.kt`
 
-- [ ] 1. Тест: `T/command/BackReducerSpecData.kt`
+- [x] 1. Тест: `T/command/BackReducerSpecData.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation.command
 
@@ -2803,7 +2803,10 @@
           container = EntryContainer(
               tabs = listOf(
                   TabStack(tab = TestRoute.Feed, entries = feedEntries),
-                  TabStack(tab = TestRoute.Profile, entries = listOf(StackEntry(id = "profile", route = TestRoute.Profile))),
+                  TabStack(
+                      tab = TestRoute.Profile,
+                      entries = listOf(StackEntry(id = "profile", route = TestRoute.Profile)),
+                  ),
               ),
               activeTab = activeTab,
           ),
@@ -2867,14 +2870,23 @@
       val popReducer = mockk<PopReducer>()
       val reducer = BackReducer(popReducer)
 
-      shouldReturnTest(expected = makeBackPopped(), options = TestOptions(name = "глубокий стек вкладки — Pop в нём")) {
+      shouldReturnTest(
+          expected = makeBackPopped(),
+          options = TestOptions(name = "глубокий стек вкладки — Pop в нём"),
+      ) {
           every { popReducer.pop(makeBackFeedTarget(), result = null) } returns makeBackPopped()
           reducer.back(makeBackDeepFeedState())
       }
-      shouldReturnTest(expected = makeBackStartTabApplied(), options = TestOptions(name = "корень нестартовой вкладки")) {
+      shouldReturnTest(
+          expected = makeBackStartTabApplied(),
+          options = TestOptions(name = "корень нестартовой вкладки"),
+      ) {
           reducer.back(makeBackProfileState())
       }
-      shouldReturnTest(expected = makeBackPopped(), options = TestOptions(name = "корень стартовой вкладки — уровень выше")) {
+      shouldReturnTest(
+          expected = makeBackPopped(),
+          options = TestOptions(name = "корень стартовой вкладки — уровень выше"),
+      ) {
           every { popReducer.pop(makeBackRootTarget(), result = null) } returns makeBackPopped()
           reducer.back(makeBackFeedRootState())
       }
@@ -2883,7 +2895,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код: `M/command/BackReducer.kt`
+- [x] 2. Минимальный код: `M/command/BackReducer.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation.command
 
@@ -2929,9 +2941,9 @@
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*BackReducerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*BackReducerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 11: сериализация дерева
 - Создать: `M/tree/NavigationStateCodec.kt`
