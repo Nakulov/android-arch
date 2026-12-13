@@ -201,7 +201,7 @@
   - [x] Задача 10: причина скрытия на Android
   - [x] Задача 11: причина скрытия на десктопе
   - [x] Задача 12: `VisibilityEffect`
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 7: экран на Compose собирает ViewModel, View и Router
   - [ ] Задача 13: `StrataView`
   - [ ] Задача 14: `StrataScreen`
@@ -3053,9 +3053,9 @@
 - [x] 6. Коммит — тест, код и порог вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: причины по правилам «Технических деталей» на Android и десктопе; видимость из композиции и lifecycle
-- [ ] Крайние случаи обработаны: своя Activity ещё в счёте на `ON_STOP`; уход из композиции после остановки lifecycle — одно скрытие
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: причины по правилам «Технических деталей» на Android и десктопе; видимость из композиции и lifecycle
+- [x] Крайние случаи обработаны: своя Activity ещё в счёте на `ON_STOP`; уход из композиции после остановки lifecycle — одно скрытие
 
 ## PR 7: экран на Compose собирает ViewModel, View и Router
 **Объём:** `strata-screen/build.gradle.kts`, `view`, `host`, фикстуры `fixture/view`, `fixture/viewmodel`, UI-спеки; ≈ 18 файлов
