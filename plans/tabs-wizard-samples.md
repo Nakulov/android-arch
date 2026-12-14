@@ -160,7 +160,7 @@
   - [x] Приёмка
 - PR 6: примеры на главном экране демо
   - [x] Задача 7: подключение к `app-desktop`
-  - [ ] Задача 8: подключение к `app-android`
+  - [x] Задача 8: подключение к `app-android`
   - [ ] Задача 9: стандарты 1.4.0
   - [ ] Приёмка
 
@@ -1661,12 +1661,12 @@ private fun createHomeScreen(): ScreenFactory<DemoRoute.Home> {
 
 Тест: не применим — у `app-android` нет тестов, Compose UI на Android проверяется вручную («После завершения»); поведение пунктов проверяет `DemoAppSpec` десктопа (задача 7).
 
-- [ ] 1. `sample/app-android/build.gradle.kts` — в `dependencies` после `implementation(projects.strataScreen)`:
+- [x] 1. `sample/app-android/build.gradle.kts` — в `dependencies` после `implementation(projects.strataScreen)`:
 ```kotlin
     implementation(projects.sample.tabs)
     implementation(projects.sample.wizard)
 ```
-- [ ] 2. `DemoScreens.kt` (Android) — импорты и константы, как в задаче 7; `createDemoScreens` и `createHomeScreen` заменить:
+- [x] 2. `DemoScreens.kt` (Android) — импорты и константы, как в задаче 7; `createDemoScreens` и `createHomeScreen` заменить:
 ```kotlin
 fun createDemoScreens(): Screens {
     // Тип — явно: фабрики демо и примеров — одно множество ScreenFactory<*>.
@@ -1694,8 +1694,8 @@ private fun createHomeScreen(): ScreenFactory<DemoRoute.Home> {
     }
 }
 ```
-- [ ] 3. Запустить `./gradlew :sample:app-android:check` — `BUILD SUCCESSFUL`.
-- [ ] 4. Коммит — «Примеры на главном экране Android».
+- [x] 3. Запустить `./gradlew :sample:app-android:check` — `BUILD SUCCESSFUL`.
+- [x] 4. Коммит — «Примеры на главном экране Android».
 
 ### Задача 9: стандарты 1.4.0
 - Изменить: `gradle/libs.versions.toml:9` — версия `standards`

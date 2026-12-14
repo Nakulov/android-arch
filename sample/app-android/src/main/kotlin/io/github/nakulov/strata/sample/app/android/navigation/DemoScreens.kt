@@ -9,6 +9,10 @@ import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import io.github.nakulov.strata.navigation.screen.Screens
 import io.github.nakulov.strata.navigation.screen.screen
 import io.github.nakulov.strata.sample.app.android.counter.CounterScreen
+import io.github.nakulov.strata.sample.tabs.TabsRoute
+import io.github.nakulov.strata.sample.tabs.createTabsScreens
+import io.github.nakulov.strata.sample.wizard.WizardRoute
+import io.github.nakulov.strata.sample.wizard.createWizardScreens
 
 private const val ITEM_ID = 1L
 private const val PICKED_ID = 42L
@@ -20,16 +24,18 @@ private const val OPEN_PICKER = "Выбрать в диалоге"
 private const val BACK = "Назад"
 private const val PICK = "Выбрать "
 private const val OPEN_COUNTER = "Экран Strata: счётчик"
+private const val OPEN_TABS_SAMPLE = "Пример: вкладки"
+private const val OPEN_WIZARD_SAMPLE = "Пример: мастер"
 
 fun createDemoScreens(): Screens {
-    return Screens(
-        setOf(
-            createHomeScreen(),
-            createItemScreen(),
-            createPickerScreen(),
-            createCounterScreen(),
-        ),
+    // Тип — явно: фабрики демо и примеров — одно множество ScreenFactory<*>.
+    val demoScreens: Set<ScreenFactory<*>> = setOf(
+        createHomeScreen(),
+        createItemScreen(),
+        createPickerScreen(),
+        createCounterScreen(),
     )
+    return Screens(demoScreens + createTabsScreens() + createWizardScreens())
 }
 
 private fun createHomeScreen(): ScreenFactory<DemoRoute.Home> {
@@ -40,6 +46,8 @@ private fun createHomeScreen(): ScreenFactory<DemoRoute.Home> {
                 OPEN_ITEM + ITEM_ID to NavigationCommand.Push(route = DemoRoute.Item(id = ITEM_ID)),
                 OPEN_PICKER to NavigationCommand.Push(route = DemoRoute.Picker),
                 OPEN_COUNTER to NavigationCommand.Push(route = DemoRoute.Counter),
+                OPEN_TABS_SAMPLE to NavigationCommand.Push(route = TabsRoute.Container),
+                OPEN_WIZARD_SAMPLE to NavigationCommand.Push(route = WizardRoute.Container),
             ),
         )
     }
