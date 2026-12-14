@@ -6,14 +6,14 @@ kotestkit = "2.3.1"
 compose-multiplatform = "1.13.0"
 androidx-activity = "1.13.0"
 androidx-startup = "1.1.1"
-standards = "1.3.0"
+standards = "1.4.0"
 kotlinx-coroutines = "1.11.0"
 kotlinx-serialization = "1.13.0"
 mockk = "1.14.13"
 navigation3 = "1.2.0"
 jetbrains-lifecycle = "2.11.0"
 jetbrains-savedstate = "1.4.0"
-# Версия detekt-gradle-plugin — как в зависимостях standards (сверить: `io.github.nakulov.standards:conventions:1.3.0` тянет `dev.detekt:detekt-gradle-plugin`).
+# Версия detekt-gradle-plugin — как в зависимостях standards (сверить: `io.github.nakulov.standards:conventions:1.4.0` тянет `dev.detekt:detekt-gradle-plugin`).
 detekt = "2.0.0-alpha.6"
 
 [libraries]

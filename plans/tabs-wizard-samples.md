@@ -159,10 +159,10 @@
   - [x] Задача 6: оболочка, шаги и фабрики мастера
   - [x] Приёмка
 - PR 6: примеры на главном экране демо
-  - [ ] Задача 7: подключение к `app-desktop`
-  - [ ] Задача 8: подключение к `app-android`
-  - [ ] Задача 9: стандарты 1.4.0
-  - [ ] Приёмка
+  - [x] Задача 7: подключение к `app-desktop`
+  - [x] Задача 8: подключение к `app-android`
+  - [x] Задача 9: стандарты 1.4.0
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - ручная проверка на Android и десктопе — раздел «После завершения»;
@@ -1573,7 +1573,7 @@ private fun createContainer(): ScreenFactory<WizardRoute.Container> {
 
 Изменение поведения.
 
-- [ ] 1. Падающий тест. `DemoAppSpecData.kt` — дописать:
+- [x] 1. Падающий тест. `DemoAppSpecData.kt` — дописать:
 ```kotlin
 const val OPEN_TABS_SAMPLE = "Пример: вкладки"
 const val FIRST_TAB = "Первая"
@@ -1608,8 +1608,8 @@ const val FIRST_STEP = "Шаг 1"
         }
     }
 ```
-- [ ] 2. Запустить `./gradlew :sample:app-desktop:test --tests '*DemoAppSpec*'` — падает: `Failed to inject touch input. Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Пример: вкладки' …)`. Упал иначе (в том числе на компиляции) — разобраться до кода.
-- [ ] 3. Минимальный код. `sample/app-desktop/build.gradle.kts` — в `dependencies` после `implementation(projects.strataNavigation)`:
+- [x] 2. Запустить `./gradlew :sample:app-desktop:test --tests '*DemoAppSpec*'` — падает: `Failed to inject touch input. Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Пример: вкладки' …)`. Упал иначе (в том числе на компиляции) — разобраться до кода.
+- [x] 3. Минимальный код. `sample/app-desktop/build.gradle.kts` — в `dependencies` после `implementation(projects.strataNavigation)`:
 ```kotlin
     implementation(projects.sample.tabs)
     implementation(projects.sample.wizard)
@@ -1651,9 +1651,9 @@ private fun createHomeScreen(): ScreenFactory<DemoRoute.Home> {
     }
 }
 ```
-- [ ] 4. Запустить `./gradlew :sample:app-desktop:test --tests '*DemoAppSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить `./gradlew :sample:app-desktop:check` — `BUILD SUCCESSFUL` (порог 100 держится).
-- [ ] 6. Коммит — тест и код вместе: «Примеры на главном экране десктопа».
+- [x] 4. Запустить `./gradlew :sample:app-desktop:test --tests '*DemoAppSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Запустить `./gradlew :sample:app-desktop:check` — `BUILD SUCCESSFUL` (порог 100 держится).
+- [x] 6. Коммит — тест и код вместе: «Примеры на главном экране десктопа».
 
 ### Задача 8: подключение к `app-android`
 - Изменить: `sample/app-android/build.gradle.kts:9` — зависимости на примеры
@@ -1661,12 +1661,12 @@ private fun createHomeScreen(): ScreenFactory<DemoRoute.Home> {
 
 Тест: не применим — у `app-android` нет тестов, Compose UI на Android проверяется вручную («После завершения»); поведение пунктов проверяет `DemoAppSpec` десктопа (задача 7).
 
-- [ ] 1. `sample/app-android/build.gradle.kts` — в `dependencies` после `implementation(projects.strataScreen)`:
+- [x] 1. `sample/app-android/build.gradle.kts` — в `dependencies` после `implementation(projects.strataScreen)`:
 ```kotlin
     implementation(projects.sample.tabs)
     implementation(projects.sample.wizard)
 ```
-- [ ] 2. `DemoScreens.kt` (Android) — импорты и константы, как в задаче 7; `createDemoScreens` и `createHomeScreen` заменить:
+- [x] 2. `DemoScreens.kt` (Android) — импорты и константы, как в задаче 7; `createDemoScreens` и `createHomeScreen` заменить:
 ```kotlin
 fun createDemoScreens(): Screens {
     // Тип — явно: фабрики демо и примеров — одно множество ScreenFactory<*>.
@@ -1694,8 +1694,8 @@ private fun createHomeScreen(): ScreenFactory<DemoRoute.Home> {
     }
 }
 ```
-- [ ] 3. Запустить `./gradlew :sample:app-android:check` — `BUILD SUCCESSFUL`.
-- [ ] 4. Коммит — «Примеры на главном экране Android».
+- [x] 3. Запустить `./gradlew :sample:app-android:check` — `BUILD SUCCESSFUL`.
+- [x] 4. Коммит — «Примеры на главном экране Android».
 
 ### Задача 9: стандарты 1.4.0
 - Изменить: `gradle/libs.versions.toml:9` — версия `standards`
@@ -1703,17 +1703,17 @@ private fun createHomeScreen(): ScreenFactory<DemoRoute.Home> {
 
 Тест: не применим — меняется только версия сборки; проверяет `./gradlew check`.
 
-- [ ] 1. `gradle/libs.versions.toml` — `standards = "1.4.0"`; в комментарии над `detekt` — `conventions:1.4.0`.
-- [ ] 2. Сверить `detekt`: версия `dev.detekt:detekt-gradle-plugin` в выводе `./gradlew -p build-logic dependencies --configuration runtimeClasspath`. Отличается от `detekt` в `libs.versions.toml` — поставить её.
-- [ ] 3. Запустить `./gradlew check` — `BUILD SUCCESSFUL`. Упал на новых правилах стандартов — исправить код по правилу, в бейзлайн не добавлять.
-- [ ] 4. Коммит — «Стандарты 1.4.0».
+- [x] 1. `gradle/libs.versions.toml` — `standards = "1.4.0"`; в комментарии над `detekt` — `conventions:1.4.0`.
+- [x] 2. Сверить `detekt`: версия `dev.detekt:detekt-gradle-plugin` в выводе `./gradlew -p build-logic dependencies --configuration runtimeClasspath`. Отличается от `detekt` в `libs.versions.toml` — поставить её.
+- [x] 3. Запустить `./gradlew check` — `BUILD SUCCESSFUL`. Упал на новых правилах стандартов — исправить код по правилу, в бейзлайн не добавлять.
+- [x] 4. Коммит — «Стандарты 1.4.0».
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — оба приложения открывают примеры с главного экрана
-- [ ] Крайние случаи обработаны: `@SerialName` маршрутов примеров не совпадают с маршрутами демо (`Screens` создаётся без ошибки — `DemoAppSpec`)
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам
-- [ ] Запустить `./gradlew check -Pstrata.useArtifacts` после `./gradlew publishToMavenLocal` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — оба приложения открывают примеры с главного экрана
+- [x] Крайние случаи обработаны: `@SerialName` маршрутов примеров не совпадают с маршрутами демо (`Screens` создаётся без ошибки — `DemoAppSpec`)
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам
+- [x] Запустить `./gradlew check -Pstrata.useArtifacts` после `./gradlew publishToMavenLocal` — `BUILD SUCCESSFUL`
 
 ## Открыто
 - Нет.
