@@ -150,8 +150,8 @@
   - [x] Задача 3: модуль `:sample:tabs`
   - [x] Приёмка
 - PR 3: общая фича мастера
-  - [ ] Задача 4: модуль `:sample:wizard` с общей фичей
-  - [ ] Приёмка
+  - [x] Задача 4: модуль `:sample:wizard` с общей фичей
+  - [x] Приёмка
 - PR 4: ViewModel мастера ведёт шаги
   - [ ] Задача 5: ViewModel и Router оболочки
   - [ ] Приёмка
@@ -706,7 +706,7 @@ internal fun NoteDialog() {
 
 Новый код. Пути кода — `sample/wizard/src/commonMain/kotlin/io/github/nakulov/strata/sample/wizard/`.
 
-- [ ] 1. Тест `WizardFeatureSpec.kt`:
+- [x] 1. Тест `WizardFeatureSpec.kt`:
 ```kotlin
 package io.github.nakulov.strata.sample.wizard
 
@@ -717,15 +717,20 @@ import io.github.nakulov.strata.core.test.test
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.kotest.matchers.shouldBe
+import io.mockk.justRun
 import io.mockk.mockk
 import io.mockk.verifySequence
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class WizardFeatureSpec : BehaviorSpec({
     isolationMode = IsolationMode.InstancePerRoot
 
-    val newsConsumer = mockk<(List<WizardNavigation>) -> Unit>(relaxUnitFun = true)
+    val newsConsumer = mockk<(List<WizardNavigation>) -> Unit> {
+        justRun { this@mockk(any()) }
+    }
     val feature = WizardFeature()
 
     given(name = "шаг отметил") {
@@ -777,7 +782,7 @@ class WizardFeatureSpec : BehaviorSpec({
     }
 })
 ```
-- [ ] 2. Минимальный код. `settings.gradle.kts` — после `include(":sample:tabs")`:
+- [x] 2. Минимальный код. `settings.gradle.kts` — после `include(":sample:tabs")`:
 ```kotlin
 include(":sample:wizard")
 ```
@@ -850,7 +855,8 @@ internal sealed interface WizardAction : Action {
 
     data class Open(
         val step: WizardRoute,
-    ) : WizardAction, Wish
+    ) : WizardAction,
+        Wish
 
     data object Finish : WizardAction, Wish
 }
@@ -922,25 +928,26 @@ import io.github.nakulov.strata.core.processor.Reaction
 
 // Общая фича шагов мастера: живёт во ViewModel оболочки, шаги видят её как FeatureHandle; переход и завершение —
 // News в Router оболочки.
-internal class WizardFeature : Feature<WizardAction, WizardState, WizardAction, WizardNavigation>(
-    initialState = WizardState(marks = 0),
-    actor = WizardActor(),
-    reducer = { state, effect ->
-        when (effect) {
-            is WizardAction.Mark -> state.copy(marks = state.marks + 1)
-            is WizardAction.Open -> state
-            is WizardAction.Finish -> state
-        }
-    },
-    postProcessor = { state, effect ->
-        when (effect) {
-            is WizardAction.Open -> listOf(Reaction.Out(news = WizardNavigation.OpenStep(step = effect.step)))
-            is WizardAction.Finish -> listOf(Reaction.Out(news = WizardNavigation.Finished(marks = state.marks)))
-            is WizardAction.Mark -> emptyList()
-        }
-    },
-    saver = WizardSaver(),
-)
+internal class WizardFeature :
+    Feature<WizardAction, WizardState, WizardAction, WizardNavigation>(
+        initialState = WizardState(marks = 0),
+        actor = WizardActor(),
+        reducer = { state, effect ->
+            when (effect) {
+                is WizardAction.Mark -> state.copy(marks = state.marks + 1)
+                is WizardAction.Open -> state
+                is WizardAction.Finish -> state
+            }
+        },
+        postProcessor = { state, effect ->
+            when (effect) {
+                is WizardAction.Open -> listOf(Reaction.Out(news = WizardNavigation.OpenStep(step = effect.step)))
+                is WizardAction.Finish -> listOf(Reaction.Out(news = WizardNavigation.Finished(marks = state.marks)))
+                is WizardAction.Mark -> emptyList()
+            }
+        },
+        saver = WizardSaver(),
+    )
 ```
 `WizardSaver.kt`:
 ```kotlin
@@ -961,14 +968,14 @@ internal class WizardSaver : Saver<WizardState, WizardState>(serializer<WizardSt
     }
 }
 ```
-- [ ] 3. Запустить `./gradlew :sample:wizard:desktopTest --tests '*WizardFeatureSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 4. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`. Падает `koverVerify` с `lines covered percentage is <N>` — `coverageMinBound = <N>` с округлением вниз, прогон снова.
-- [ ] 5. Коммит — тест и код вместе: «Общая фича мастера».
+- [x] 3. Запустить `./gradlew :sample:wizard:desktopTest --tests '*WizardFeatureSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 4. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`. Падает `koverVerify` с `lines covered percentage is <N>` — `coverageMinBound = <N>` с округлением вниз, прогон снова.
+- [x] 5. Коммит — тест и код вместе: «Общая фича мастера».
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — общая фича отмечает, переводит к шагу и завершает мастер
-- [ ] Крайние случаи обработаны: завершение отдаёт накопленный счёт
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — общая фича отмечает, переводит к шагу и завершает мастер
+- [x] Крайние случаи обработаны: завершение отдаёт накопленный счёт
 
 ## PR 4: ViewModel мастера ведёт шаги
 **Объём:** `sample/wizard/` — сборка, 3 файла кода, 1 тест; ≈ 5 файлов
