@@ -114,8 +114,8 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: регистрация контейнера сборщиком `container<R>`
   - [x] Задача 1: вкладки — функция маршрута в `ScreenFactory`
-  - [ ] Задача 2: сборщик `container<R>` и область оболочки
-  - [ ] Приёмка
+  - [x] Задача 2: сборщик `container<R>` и область оболочки
+  - [x] Приёмка
 - PR 2: путь контейнеров записи в дереве
   - [ ] Задача 3: `NavigationState.getContainerPath`
   - [ ] Приёмка
@@ -180,8 +180,9 @@
 - Изменить: `commonTest/…/screen/ScreenSpecData.kt` — данные контейнеров и области
 - Изменить: `commonTest/…/TestRoute.kt` — `Flow(itemId)`
 - Изменить: `desktopTest/…/host/StrataNavHostSpecData.kt:106-121` — `container<TestRoute.Tabs>`
+- Изменить: `strata-navigation/api/**/*.api` — ABI-дамп
 
-- [ ] 1. Тест: `TestRoute.kt` — после `Profile`
+- [x] 1. Тест: `TestRoute.kt` — после `Profile`
   ```kotlin
       @Serializable
       @SerialName("flow")
@@ -190,7 +191,7 @@
           val itemId: Long,
       ) : TestRoute
   ```
-  `ScreenSpecData.kt` — комментарий стр. 8 → «Общие данные ScreensSpec, ScreenBuilderSpec и ContainerBuilderSpec: сборщики проверяются на тех же фабриках, что регистрирует реестр.»; в конец файла (импорты `io.github.nakulov.strata.navigation.ITEM_KEY`, `io.github.nakulov.strata.navigation.Route`):
+  `ScreenSpecData.kt` — комментарий стр. 8 → двумя строками (до 120 символов): «// Общие данные ScreensSpec, ScreenBuilderSpec и ContainerBuilderSpec: сборщики проверяются на тех же фабриках,» и «// что регистрирует реестр.»; в конец файла (импорты `io.github.nakulov.strata.navigation.ITEM_KEY`, `io.github.nakulov.strata.navigation.Route`):
   ```kotlin
   const val INVALID_TABS_MESSAGE = "Вкладки контейнера пусты или повторяются: Tabs"
 
@@ -222,7 +223,8 @@
       return container<TestRoute.Tabs>(tabsFunction = { _ -> listOf(TestRoute.Feed, TestRoute.Feed) }) { _, _ -> }
   }
 
-  const val NO_CONTAINER_SCOPE_MESSAGE = "Нет области контейнера: оболочку рисует StrataNavHost — контейнер вызван вне хоста"
+  const val NO_CONTAINER_SCOPE_MESSAGE =
+      "Нет области контейнера: оболочку рисует StrataNavHost — контейнер вызван вне хоста"
   const val CONTAINER_SLOT = "slot"
 
   // Оболочка рисует слот активной вкладки из области, которую дал хост.
@@ -258,8 +260,8 @@
   import io.github.nakulov.kotestkit.shouldReturnTest
   import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
   import io.github.nakulov.kotestkit.then
-  import io.github.nakulov.kotestkit.withGivens
   import io.github.nakulov.kotestkit.`when`
+  import io.github.nakulov.kotestkit.withGivens
   import io.github.nakulov.strata.navigation.TestResult
   import io.github.nakulov.strata.navigation.TestRoute
   import io.kotest.core.spec.style.BehaviorSpec
@@ -328,7 +330,7 @@
   }
   ```
   и в `makeHostTabsScreens` (стр. 87) `makeHostTabsFactory()` → `makeHostTabsContainer()`. Приватная функция — после публичных, рядом с `makeSelectTabCommand`.
-- [ ] 2. Минимальный код: `ContainerScope.kt`
+- [x] 2. Минимальный код: `ContainerScope.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation.screen
 
@@ -360,7 +362,8 @@
   import androidx.compose.runtime.ProvidableCompositionLocal
   import androidx.compose.runtime.compositionLocalOf
 
-  private const val NO_CONTAINER_SCOPE = "Нет области контейнера: оболочку рисует StrataNavHost — контейнер вызван вне хоста"
+  private const val NO_CONTAINER_SCOPE =
+      "Нет области контейнера: оболочку рисует StrataNavHost — контейнер вызван вне хоста"
 
   // Область даёт хост вокруг записи-контейнера; меняется с активной вкладкой — поэтому не static.
   internal val LocalContainerScope: ProvidableCompositionLocal<ContainerScope> = compositionLocalOf {
@@ -433,14 +436,15 @@
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ContainerBuilderSpec*' --tests '*StrataNavHostSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе: «Сборщик container<R> и область оболочки контейнера»
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ContainerBuilderSpec*' --tests '*StrataNavHostSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:updateKotlinAbi`
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Сборщик container<R> и область оболочки контейнера»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `container<R>` регистрирует контейнер, вкладки — от маршрута
-- [ ] Крайние случаи обработаны: пустые и повторяющиеся вкладки — ошибка с именем маршрута; контейнер вне хоста — ошибка `NO_CONTAINER_SCOPE` (тесты `ContainerBuilderSpec`)
+- [x] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `container<R>` регистрирует контейнер, вкладки — от маршрута
+- [x] Крайние случаи обработаны: пустые и повторяющиеся вкладки — ошибка с именем маршрута; контейнер вне хоста — ошибка `NO_CONTAINER_SCOPE` (тесты `ContainerBuilderSpec`)
 
 ## PR 2: путь контейнеров записи в дереве
 **Объём:** `EntryTreeWalker.kt`, `NavigationState.kt`, `NavigationStateSpec.kt`; ≈ 3 файла

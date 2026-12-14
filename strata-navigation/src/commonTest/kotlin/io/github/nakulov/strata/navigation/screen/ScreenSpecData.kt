@@ -1,15 +1,74 @@
 package io.github.nakulov.strata.navigation.screen
 
+import io.github.nakulov.strata.navigation.ITEM_KEY
+import io.github.nakulov.strata.navigation.Route
+import io.github.nakulov.strata.navigation.TABS_ID
 import io.github.nakulov.strata.navigation.TestResult
 import io.github.nakulov.strata.navigation.TestRoute
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.serializer
 
-// Общие данные ScreensSpec и ScreenBuilderSpec: сборщик проверяется на тех же фабриках, что регистрирует реестр.
+// Общие данные ScreensSpec, ScreenBuilderSpec и ContainerBuilderSpec: сборщики проверяются на тех же фабриках,
+// что регистрирует реестр.
 fun makePickerScreen(): ScreenFactory<TestRoute.Picker> {
     return screen<TestRoute.Picker>(result = ResultType.of<TestResult>()) { _ -> }
 }
 
 fun makePickerRouteSerializer(): KSerializer<TestRoute.Picker> {
     return serializer<TestRoute.Picker>()
+}
+
+const val INVALID_TABS_MESSAGE = "Вкладки контейнера пусты или повторяются: Tabs"
+
+// Мастер: первый шаг получает поле маршрута контейнера.
+fun makeFlowContainer(): ScreenFactory<TestRoute.Flow> {
+    return container<TestRoute.Flow>(
+        tabsFunction = { route -> listOf(TestRoute.Item(id = route.itemId)) },
+        result = ResultType.of<TestResult>(),
+    ) { _, _ -> }
+}
+
+fun makeFlowRoute(): TestRoute.Flow {
+    return TestRoute.Flow(itemId = ITEM_KEY)
+}
+
+fun makeFlowTabs(): List<Route> {
+    return listOf(TestRoute.Item(id = ITEM_KEY))
+}
+
+fun makeFlowRouteSerializer(): KSerializer<TestRoute.Flow> {
+    return serializer<TestRoute.Flow>()
+}
+
+fun makeEmptyTabsContainer(): ScreenFactory<TestRoute.Tabs> {
+    return container<TestRoute.Tabs>(tabsFunction = { _ -> emptyList() }) { _, _ -> }
+}
+
+fun makeRepeatedTabsContainer(): ScreenFactory<TestRoute.Tabs> {
+    return container<TestRoute.Tabs>(tabsFunction = { _ -> listOf(TestRoute.Feed, TestRoute.Feed) }) { _, _ -> }
+}
+
+const val NO_CONTAINER_SCOPE_MESSAGE =
+    "Нет области контейнера: оболочку рисует StrataNavHost — контейнер вызван вне хоста"
+const val CONTAINER_SLOT = "slot"
+
+// Оболочка рисует слот активной вкладки из области, которую дал хост.
+fun makeSlotContainer(): ScreenFactory<TestRoute.Tabs> {
+    return container<TestRoute.Tabs>(tabsFunction = { _ -> listOf(TestRoute.Feed) }) { _, scope ->
+        scope.Content()
+    }
+}
+
+// Область, как её даёт хост; слот отмечает, что его нарисовали.
+fun makeSlotScope(shownSlots: MutableSet<String>): ContainerScope {
+    return ContainerScope(
+        containerId = TABS_ID,
+        tabs = listOf(TestRoute.Feed),
+        activeTab = TestRoute.Feed,
+        contentAction = { shownSlots += CONTAINER_SLOT },
+    )
+}
+
+fun makeShownSlots(): Set<String> {
+    return setOf(CONTAINER_SLOT)
 }
