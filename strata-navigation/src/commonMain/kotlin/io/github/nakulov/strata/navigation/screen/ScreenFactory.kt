@@ -18,9 +18,10 @@ public abstract class ScreenFactory<R : Route>(
     public val resultType: ResultType<*>? = null,
 ) {
 
-    // Вкладки задаёт регистрация контейнера; обычный экран — не контейнер.
-    internal open val tabs: List<Route>?
-        get() = null
+    // Вкладки задаёт регистрация контейнера от его маршрута; обычный экран — не контейнер.
+    internal open fun findTabs(route: R): List<Route>? {
+        return null
+    }
 
     @Composable
     public abstract fun Content(route: R)
@@ -31,6 +32,13 @@ public abstract class ScreenFactory<R : Route>(
         // подавление согласовано планом #5 (KT-DOC-7).
         @Suppress("UNCHECKED_CAST")
         Content(route as R)
+    }
+
+    internal fun findRouteTabs(route: Route): List<Route>? {
+        // Как в RouteContent: фабрика взята по классу маршрута (Screens.requireFactory) — приведение к R проверено
+        // реестром; подавление согласовано планом #68 (KT-DOC-7).
+        @Suppress("UNCHECKED_CAST")
+        return findTabs(route as R)
     }
 
     internal fun registerRoute(builder: PolymorphicModuleBuilder<Route>) {

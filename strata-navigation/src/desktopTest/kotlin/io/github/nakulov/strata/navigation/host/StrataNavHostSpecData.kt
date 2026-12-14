@@ -7,8 +7,6 @@ import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
-import androidx.compose.runtime.Composable
-import io.github.nakulov.strata.navigation.Route
 import io.github.nakulov.strata.navigation.TestResult
 import io.github.nakulov.strata.navigation.TestRoute
 import io.github.nakulov.strata.navigation.command.NavigationCommand
@@ -16,8 +14,8 @@ import io.github.nakulov.strata.navigation.screen.DialogPresentation
 import io.github.nakulov.strata.navigation.screen.ResultType
 import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import io.github.nakulov.strata.navigation.screen.Screens
+import io.github.nakulov.strata.navigation.screen.container
 import io.github.nakulov.strata.navigation.screen.screen
-import kotlinx.serialization.serializer
 
 const val HOST_HOME_LABEL = "Главный"
 const val HOST_ITEM_LABEL = "Элемент"
@@ -84,7 +82,7 @@ fun makeHostLifecycleScreens(events: HostEvents): Screens {
 fun makeHostTabsScreens(events: HostEvents): Screens {
     return Screens(
         setOf(
-            makeHostTabsFactory(),
+            makeHostTabsContainer(),
             screen<TestRoute.Feed> { _ ->
                 RouteTestScreen(
                     HOST_FEED_LABEL,
@@ -103,25 +101,14 @@ fun makeHostTabsScreens(events: HostEvents): Screens {
     )
 }
 
-// Регистрации container<R> ещё нет — контейнер задаёт фабрика-наследник со своими вкладками.
-fun makeHostTabsFactory(): ScreenFactory<TestRoute.Tabs> {
-    return object : ScreenFactory<TestRoute.Tabs>(
-        routeClass = TestRoute.Tabs::class,
-        routeSerializer = serializer<TestRoute.Tabs>(),
-    ) {
-
-        override val tabs: List<Route>
-            get() = listOf(TestRoute.Feed, TestRoute.Profile)
-
-        @Composable
-        override fun Content(route: TestRoute.Tabs) {
-            // Оболочки контейнера ещё нет: хост показывает записи активной вкладки, а не запись-контейнер.
-        }
-    }
-}
-
 private fun makeSelectTabCommand(tab: TestRoute): NavigationCommand {
     return NavigationCommand.OnParent(command = NavigationCommand.SelectTab(tab = tab))
+}
+
+private fun makeHostTabsContainer(): ScreenFactory<TestRoute.Tabs> {
+    return container<TestRoute.Tabs>(tabsFunction = { _ -> listOf(TestRoute.Feed, TestRoute.Profile) }) { _, scope ->
+        scope.Content()
+    }
 }
 
 private fun makeHostFade(): ContentTransform {

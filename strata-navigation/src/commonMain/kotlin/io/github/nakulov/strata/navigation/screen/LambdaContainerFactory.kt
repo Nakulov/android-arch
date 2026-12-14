@@ -1,0 +1,35 @@
+package io.github.nakulov.strata.navigation.screen
+
+import androidx.compose.runtime.Composable
+import io.github.nakulov.strata.navigation.Route
+import kotlinx.serialization.KSerializer
+import kotlin.reflect.KClass
+
+private const val INVALID_TABS = "Вкладки контейнера пусты или повторяются: "
+
+// @PublishedApi — её создаёт inline-сборщик container<R> { … } в коде приложения. Пустые вкладки уронили бы выбор
+// стартовой, повторы — выбор стека вкладки: ошибка — сразу с именем маршрута.
+@PublishedApi
+internal class LambdaContainerFactory<R : Route>(
+    routeClass: KClass<R>,
+    routeSerializer: KSerializer<R>,
+    resultType: ResultType<*>?,
+    private val tabsFunction: (R) -> List<Route>,
+    private val contentConsumer: @Composable (R, ContainerScope) -> Unit,
+) : ScreenFactory<R>(
+    routeClass = routeClass,
+    routeSerializer = routeSerializer,
+    resultType = resultType,
+) {
+
+    override fun findTabs(route: R): List<Route> {
+        val tabs = tabsFunction(route)
+        require(tabs.isNotEmpty() && tabs.distinct() == tabs) { INVALID_TABS + routeClass.simpleName }
+        return tabs
+    }
+
+    @Composable
+    override fun Content(route: R) {
+        contentConsumer(route, LocalContainerScope.current)
+    }
+}
