@@ -112,7 +112,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: системный вызов ядра за обёрткой
   - [x] Задача 1: обёртка `StderrLogger` ядра
-  - [ ] Задача 2: обёртка `AndroidLogger` ядра
+  - [x] Задача 2: обёртка `AndroidLogger` ядра
   - [ ] Задача 3: комментарий Android API в convention-плагине
   - [ ] Приёмка
 - PR 2: логгер ядра приходит параметром `start`
@@ -201,7 +201,7 @@
 
 Рефакторинг без изменения поведения — как новый код.
 
-- [ ] 1. Тест: фабрика лога Android — `AndroidLogger`; файл `strata-core/src/androidHostTest/kotlin/io/github/nakulov/strata/core/log/PlatformLoggerSpec.kt` целиком:
+- [x] 1. Тест: фабрика лога Android — `AndroidLogger`; файл `strata-core/src/androidHostTest/kotlin/io/github/nakulov/strata/core/log/PlatformLoggerSpec.kt` целиком:
   ```kotlin
   package io.github.nakulov.strata.core.log
 
@@ -214,7 +214,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код.
+- [x] 2. Минимальный код.
   `strata-core/src/androidMain/kotlin/io/github/nakulov/strata/core/log/AndroidLogger.kt`:
   ```kotlin
   package io.github.nakulov.strata.core.log
@@ -246,9 +246,9 @@
                       "io.github.nakulov.strata.core.log.AndroidLogger",
                   )
   ```
-- [ ] 3. Запустить `./gradlew :strata-core:testAndroidHostTest --tests '*PlatformLoggerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-core:testAndroidHostTest --tests '*PlatformLoggerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 3: комментарий Android API в convention-плагине
 - Изменить: `build-logic/convention/src/main/kotlin/strata.library.gradle.kts:31` — комментарий над `isReturnDefaultValues = false`

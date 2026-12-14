@@ -25,7 +25,10 @@ kover {
             excludes {
                 // Обёртка системного вызова без логики — тест проверял бы JDK/Android.
                 // Появилась логика — исключение снимается, нужен тест.
-                classes("io.github.nakulov.strata.core.log.StderrLogger")
+                classes(
+                    "io.github.nakulov.strata.core.log.StderrLogger",
+                    "io.github.nakulov.strata.core.log.AndroidLogger",
+                )
             }
         }
     }
