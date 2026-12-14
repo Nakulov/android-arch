@@ -96,9 +96,9 @@ PR 2 ≈ 5 файлов вместо ≈ 6 в «Объёме изменений�
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: все записи дерева живут
-  - [ ] Задача 1: обход всех записей дерева
-  - [ ] Задача 2: хост декорирует все записи дерева
-  - [ ] Приёмка
+  - [x] Задача 1: обход всех записей дерева
+  - [x] Задача 2: хост декорирует все записи дерева
+  - [x] Приёмка
 - PR 2: «назад» по дереву на корне контейнера
   - [ ] Задача 3: держатель отвечает, можно ли «назад»
   - [ ] Задача 4: хост обрабатывает «назад» на корне контейнера
@@ -116,7 +116,7 @@ PR 2 ≈ 5 файлов вместо ≈ 6 в «Объёме изменений�
 - Изменить: `strata-navigation/src/commonTest/kotlin/io/github/nakulov/strata/navigation/NavigationSpecData.kt` — `makeTreeTabsEntry()`
 - Изменить: `strata-navigation/src/commonTest/kotlin/io/github/nakulov/strata/navigation/tree/NavigationStateSpec.kt` — случай всех записей
 
-- [ ] 1. Тест: все записи дерева «главная + вкладки» в прямом порядке — главная, контейнер, лента, элемент, профиль.
+- [x] 1. Тест: все записи дерева «главная + вкладки» в прямом порядке — главная, контейнер, лента, элемент, профиль.
   В `NavigationSpecData.kt` — после `makeTreeState()`:
   ```kotlin
   fun makeTreeTabsEntry(): StackEntry {
@@ -137,7 +137,7 @@ PR 2 ≈ 5 файлов вместо ≈ 6 в «Объёме изменений�
       state.getAllEntries()
   }
   ```
-- [ ] 2. Минимальный код: обход и функция дерева.
+- [x] 2. Минимальный код: обход и функция дерева.
   В `EntryTreeWalker.kt` — после `flattenVisible`:
   ```kotlin
   fun flattenAll(entries: List<StackEntry>): List<StackEntry> {
@@ -156,9 +156,9 @@ PR 2 ≈ 5 файлов вместо ≈ 6 в «Объёме изменений�
       return EntryTreeWalker.flattenAll(root)
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationStateSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе: «Обход всех записей дерева навигации»
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationStateSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе: «Обход всех записей дерева навигации»
 
 ### Задача 2: хост декорирует все записи дерева
 - Создать: `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/host/RememberTreeNavEntries.kt` — декорирование записей дерева
@@ -166,7 +166,7 @@ PR 2 ≈ 5 файлов вместо ≈ 6 в «Объёме изменений�
 - Изменить: `strata-navigation/src/desktopTest/kotlin/io/github/nakulov/strata/navigation/host/StrataNavHostSpecData.kt` — экраны с контейнером вкладок
 - Изменить: `strata-navigation/src/desktopTest/kotlin/io/github/nakulov/strata/navigation/host/StrataNavHostSpec.kt` — случай фоновой вкладки
 
-- [ ] 1. Падающий тест: Лента → Профиль → Лента — лента показана второй раз со счётчиком 2, ViewModel ленты не очищена.
+- [x] 1. Падающий тест: Лента → Профиль → Лента — лента показана второй раз со счётчиком 2, ViewModel ленты не очищена.
   В `StrataNavHostSpecData.kt` — константы после `HOST_BACKWARD`:
   ```kotlin
   const val HOST_FEED_LABEL = "Лента"
@@ -252,8 +252,8 @@ PR 2 ≈ 5 файлов вместо ≈ 6 в «Объёме изменений�
       }
   }
   ```
-- [ ] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StrataNavHostSpec*'` — падает новый случай: `Verification failed: calls are not exactly matching verification sequence`. Вместо `onShown(Лента, 2)` записаны `onViewModelCleared(Лента)` и `onShown(Лента, 1)`: фоновая вкладка уходит из списка декораторов.
-- [ ] 3. Минимальный код: декорирование всего дерева и выбор видимых.
+- [x] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StrataNavHostSpec*'` — падает новый случай: `Verification failed: calls are not exactly matching verification sequence`. Вместо `onShown(Лента, 2)` записаны `onViewModelCleared(Лента)` и `onShown(Лента, 1)`: фоновая вкладка уходит из списка декораторов.
+- [x] 3. Минимальный код: декорирование всего дерева и выбор видимых.
   Новый файл `RememberTreeNavEntries.kt`:
   ```kotlin
   package io.github.nakulov.strata.navigation.host
@@ -331,14 +331,14 @@ PR 2 ≈ 5 файлов вместо ≈ 6 в «Объёме изменений�
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StrataNavHostSpec*'` — `BUILD SUCCESSFUL`, включая «Esc над полноэкранной записью — «назад» NavDisplay» (ViewModel ушедшей записи очищается). Упал этот случай — ⚠️, переход на запасной вариант только с согласия пользователя.
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Хост декорирует все записи дерева: фоновая вкладка сохраняет состояние»
+- [x] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StrataNavHostSpec*'` — `BUILD SUCCESSFUL`, включая «Esc над полноэкранной записью — «назад» NavDisplay» (ViewModel ушедшей записи очищается). Упал этот случай — ⚠️, переход на запасной вариант только с согласия пользователя.
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Хост декорирует все записи дерева: фоновая вкладка сохраняет состояние»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: случай «вкладки переключены туда и обратно» зелёный
-- [ ] Крайние случаи обработаны: запись, ушедшая из дерева, очищается («Esc над полноэкранной записью», «диалог закрыт по Esc»); два равных маршрута — отдельные состояния
+- [x] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: случай «вкладки переключены туда и обратно» зелёный
+- [x] Крайние случаи обработаны: запись, ушедшая из дерева, очищается («Esc над полноэкранной записью», «диалог закрыт по Esc»); два равных маршрута — отдельные состояния
 
 ## PR 2: «назад» по дереву на корне контейнера
 **Объём:** `holder/NavigationHolder.kt`, `NavigationHolderSpec.kt`, `host/StrataNavHost.kt`, `StrataNavHostSpec.kt`, `README.md`; ≈ 5 файлов (`StrataNavHost.kt` и `StrataNavHostSpec.kt` — повторно после PR 1)

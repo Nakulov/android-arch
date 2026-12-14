@@ -72,6 +72,16 @@ internal object EntryTreeWalker {
         }
     }
 
+    fun flattenAll(entries: List<StackEntry>): List<StackEntry> {
+        return entries.flatMap { entry ->
+            val tabs = entry.container
+                ?.tabs
+                .orEmpty()
+            val tabEntries = tabs.flatMap { tab -> flattenAll(tab.entries) }
+            listOf(entry) + tabEntries
+        }
+    }
+
     private fun findEntryInContainer(container: EntryContainer?, entryId: String): StackEntry? {
         return container?.tabs
             ?.firstNotNullOfOrNull { tab -> findEntryIn(tab.entries, entryId) }

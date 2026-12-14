@@ -42,6 +42,10 @@ fun makeTreeState(): NavigationState {
     return makeTabState(listOf(makeFeedEntry(), makeItemEntry()), TestRoute.Feed)
 }
 
+fun makeTreeTabsEntry(): StackEntry {
+    return makeTabsEntry(listOf(makeFeedEntry(), makeItemEntry()), TestRoute.Feed)
+}
+
 // Над записью-контейнером открыт экран корня: записи вкладок не на вершине.
 fun makeCoveredTreeState(): NavigationState {
     val feedEntries = listOf(makeFeedEntry(), makeItemEntry())
