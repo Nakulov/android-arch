@@ -118,7 +118,7 @@
 - PR 2: логгер ядра приходит параметром `start`
   - [x] Задача 4: `Feature.start` принимает логгер, `StrataCore` удалён
   - [x] Задача 5: README ядра — раздел «Лог»
-  - [ ] Задача 6: `StrataViewModel` передаёт фичам лог экрана
+  - [x] Задача 6: `StrataViewModel` передаёт фичам лог экрана
   - [ ] Приёмка
 - PR 3: обёртки screen и navigation без тестов
   - [ ] Задача 7: обёртки strata-screen — вне покрытия
@@ -378,7 +378,7 @@
 
 Изменение поведения: тест компилируется на старом коде (`start(scope)` с логгером по умолчанию).
 
-- [ ] 1. Падающий тест.
+- [x] 1. Падающий тест.
   `StrataViewModelSpecData.kt` — после `VIEW_MODEL_FOREIGN_EVENT`:
   ```kotlin
   const val VIEW_MODEL_CANCELLED_ACCEPT = "ScreenTestFeature: accept после отмены scope — Count(value=7)"
@@ -402,8 +402,8 @@
       }
   ```
   Импорты (по алфавиту): `androidx.lifecycle.viewModelScope`, `kotlinx.coroutines.cancel`.
-- [ ] 2. Запустить `./gradlew :strata-screen:desktopTest --tests '*StrataViewModelSpec*'` — падает: `Verification failed` … `warn(eq(ScreenTestFeature: accept после отмены scope — Count(value=7)))` … `was not called` (предупреждение ушло в `System.err` по умолчанию)
-- [ ] 3. Минимальный код: `StrataViewModel.kt`.
+- [x] 2. Запустить `./gradlew :strata-screen:desktopTest --tests '*StrataViewModelSpec*'` — падает: `Verification failed` … `warn(eq(ScreenTestFeature: accept после отмены scope — Count(value=7)))` … `was not called` (предупреждение ушло в `System.err` по умолчанию)
+- [x] 3. Минимальный код: `StrataViewModel.kt`.
   - импорт (по алфавиту): `io.github.nakulov.strata.core.log.StrataCoreLogger`
   - KDoc `connect` (строки 64-67):
     ```kotlin
@@ -421,9 +421,9 @@
                 .launchIn(viewModelScope)
         }
     ```
-- [ ] 4. Запустить `./gradlew :strata-screen:desktopTest --tests '*StrataViewModelSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :strata-screen:desktopTest --tests '*StrataViewModelSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
 - [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
