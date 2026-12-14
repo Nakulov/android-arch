@@ -118,7 +118,7 @@ PR 4 — `requireViewModel`:
   - [x] Приёмка
 - PR 4: ViewModel контейнера достаётся без создания
   - [x] Задача 7: `requireViewModel`
-  - [ ] Задача 8: README — контейнер с общей фичей
+  - [x] Задача 8: README — контейнер с общей фичей
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -903,7 +903,7 @@ PR 4 — `requireViewModel`:
 - Изменить: `strata-screen/README.md:141` — раздел после «Экран — в `remember`…»
 
 Тест: не применим — документация.
-- [ ] 1. Раздел:
+- [x] 1. Раздел:
   ````markdown
 
   ### Контейнер с общей фичей
@@ -923,7 +923,7 @@ PR 4 — `requireViewModel`:
   `requireViewModel` только достаёт: создаёт ViewModel один владелец — оболочка, у неё маршрут контейнера. Не
   создана — `IllegalStateException` при первом открытии шага.
   ````
-- [ ] 2. Коммит: «README: контейнер с общей фичей и requireViewModel»
+- [x] 2. Коммит: «README: контейнер с общей фичей и requireViewModel»
 
 ### Приёмка
 - [ ] Запустить `./gradlew :strata-navigation:check :strata-screen:check` — `BUILD SUCCESSFUL`
