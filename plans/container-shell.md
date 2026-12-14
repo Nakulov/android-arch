@@ -120,7 +120,7 @@
   - [x] Задача 3: `NavigationState.getContainerPath`
   - [x] Приёмка
 - PR 3: оболочка контейнера вокруг сцен
-  - [ ] Задача 4: декоратор сцены с оболочками контейнеров
+  - [x] Задача 4: декоратор сцены с оболочками контейнеров
   - [ ] Приёмка
 - PR 4: панель оболочки на месте при переходах
   - [ ] Задача 5: опыт и `Modifier.containerPanel`
@@ -524,7 +524,7 @@
 
 Изменение поведения хоста: тест компилируется на старом коде (`container<R>` и `ContainerScope` — из PR 1).
 
-- [ ] 1. Падающий тест: `ContainerTestShell.kt`
+- [x] 1. Падающий тест: `ContainerTestShell.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation.host
 
@@ -740,8 +740,8 @@
           }
       }
   ```
-- [ ] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StrataNavHostSpec*'` — падает на проверке: `AssertionError: Failed: assertExists. Reason: Expected exactly '1' node but could not find any node that satisfies: ((Text + EditableText contains 'Лента' …) && (HasAnyAncestor …'outer-shell'))` — оболочка не рисуется; упало на компиляции или иначе — разобраться до кода
-- [ ] 3. Минимальный код: `ContainerShell.kt`
+- [x] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StrataNavHostSpec*'` — падает на проверке: `AssertionError: Failed: assertExists. Reason: Expected exactly '1' node but could not find any node that satisfies: ((Text + EditableText contains 'Лента' …) && (HasAnyAncestor …'outer-shell'))` — оболочка не рисуется; упало на компиляции или иначе — разобраться до кода
+- [x] 3. Минимальный код: `ContainerShell.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation.host
 
@@ -925,9 +925,9 @@
               sceneDecoratorStrategies = listOf(sceneDecorator),
   ```
   KDoc хоста (стр. 18-24) — дополнить: «Экран вкладки контейнера — внутри оболочки контейнера, вложенный — в оболочке каждого; диалог — поверх, без оболочки.»
-- [ ] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StrataNavHostSpec*'` — `BUILD SUCCESSFUL`, прежние сценарии вкладок — тоже зелёные
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Оболочка контейнера вокруг экранов вкладок»
+- [x] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StrataNavHostSpec*'` — `BUILD SUCCESSFUL`, прежние сценарии вкладок — тоже зелёные
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Оболочка контейнера вокруг экранов вкладок»
 
 ### Приёмка
 - [ ] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`

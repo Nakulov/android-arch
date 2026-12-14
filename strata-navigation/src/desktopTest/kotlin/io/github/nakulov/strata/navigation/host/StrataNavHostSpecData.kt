@@ -28,6 +28,12 @@ const val HOST_FORWARD = "forward"
 const val HOST_BACKWARD = "backward"
 const val HOST_FEED_LABEL = "Лента"
 const val HOST_PROFILE_LABEL = "Профиль"
+const val HOST_OUTER_SHELL_TAG = "outer-shell"
+const val HOST_INNER_SHELL_TAG = "inner-shell"
+
+// Подпись вкладки в ContainerTestShell — имя маршрута-объекта.
+const val HOST_FEED_TAB = "Feed"
+const val HOST_PROFILE_TAB = "Profile"
 
 fun makeHostPickedResult(): TestResult {
     return TestResult.Picked(id = HOST_ITEM_KEY)
@@ -99,6 +105,85 @@ fun makeHostTabsScreens(events: HostEvents): Screens {
             },
         ),
     )
+}
+
+// Вкладки в оболочке: лента открывает вложенный контейнер, профиль — диалог; оболочка по клику выбирает профиль.
+fun makeHostShellScreens(events: HostEvents): Screens {
+    return Screens(
+        setOf(
+            makeOuterShellContainer(),
+            makeInnerShellContainer(),
+            makeShellFeedScreen(events),
+            makeShellProfileScreen(events),
+            makeShellItemScreen(events),
+            makeShellPickerScreen(events),
+        ),
+    )
+}
+
+private fun makeOuterShellContainer(): ScreenFactory<TestRoute.Tabs> {
+    return container<TestRoute.Tabs>(tabsFunction = { _ -> listOf(TestRoute.Feed, TestRoute.Profile) }) { _, scope ->
+        ContainerTestShell(
+            scope,
+            HOST_OUTER_SHELL_TAG,
+            NavigationCommand.SelectTab(tab = TestRoute.Profile),
+        )
+    }
+}
+
+private fun makeInnerShellContainer(): ScreenFactory<TestRoute.Flow> {
+    return container<TestRoute.Flow>(
+        tabsFunction = { route ->
+            listOf(TestRoute.Item(id = route.itemId))
+        },
+    ) { _, scope ->
+        ContainerTestShell(
+            scope,
+            HOST_INNER_SHELL_TAG,
+            NavigationCommand.SelectTab(tab = TestRoute.Item(id = HOST_ITEM_KEY)),
+        )
+    }
+}
+
+private fun makeShellFeedScreen(events: HostEvents): ScreenFactory<TestRoute.Feed> {
+    return screen<TestRoute.Feed> { _ ->
+        RouteTestScreen(
+            HOST_FEED_LABEL,
+            NavigationCommand.Push(route = TestRoute.Flow(itemId = HOST_ITEM_KEY)),
+            events,
+        )
+    }
+}
+
+private fun makeShellProfileScreen(events: HostEvents): ScreenFactory<TestRoute.Profile> {
+    return screen<TestRoute.Profile> { _ ->
+        RouteTestScreen(
+            HOST_PROFILE_LABEL,
+            makeOpenPickerCommand(),
+            events,
+        )
+    }
+}
+
+// Элемент открывает такой же элемент: переход внутри вкладки вложенного контейнера.
+private fun makeShellItemScreen(events: HostEvents): ScreenFactory<TestRoute.Item> {
+    return screen<TestRoute.Item> { _ ->
+        RouteTestScreen(
+            HOST_ITEM_LABEL,
+            makeOpenItemCommand(),
+            events,
+        )
+    }
+}
+
+private fun makeShellPickerScreen(events: HostEvents): ScreenFactory<TestRoute.Picker> {
+    return screen<TestRoute.Picker>(presentation = DialogPresentation(), result = ResultType.of<TestResult>()) { _ ->
+        RouteTestScreen(
+            HOST_PICKER_LABEL,
+            NavigationCommand.Pop(result = makeHostPickedResult()),
+            events,
+        )
+    }
 }
 
 private fun makeSelectTabCommand(tab: TestRoute): NavigationCommand {
