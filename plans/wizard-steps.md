@@ -115,7 +115,7 @@ PR 4 — `requireViewModel`:
 - PR 3: шаг получает хранилище контейнера
   - [x] Задача 5: `screen<R> { route, parent -> }`
   - [x] Задача 6: README — шаг мастера
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 4: ViewModel контейнера достаётся без создания
   - [ ] Задача 7: `requireViewModel`
   - [ ] Задача 8: README — контейнер с общей фичей
@@ -795,10 +795,10 @@ PR 4 — `requireViewModel`:
 - [x] 2. Коммит: «README: шаг мастера получает хранилище контейнера»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: шаг и шаг-диалог получают ViewModel оболочки (UI-тест)
-- [ ] Крайние случаи обработаны: шаг-диалог без оболочки; `screen<R> { route -> }` не изменился (все прежние UI-тесты зелёные)
-- [ ] Документация: `strata-navigation/README.md` — шаг мастера
+- [x] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: шаг и шаг-диалог получают ViewModel оболочки (UI-тест)
+- [x] Крайние случаи обработаны: шаг-диалог без оболочки; `screen<R> { route -> }` не изменился (все прежние UI-тесты зелёные)
+- [x] Документация: `strata-navigation/README.md` — шаг мастера
 
 ## PR 4: ViewModel контейнера достаётся без создания
 **Объём:** `RequireViewModel.kt` — новый; `RequireViewModelSpec.kt`, `RequireViewModelSpecData.kt`, `ContainerTestViewModel.kt` — тест; `strata-screen/README.md` — контейнер с общей фичей; ≈ 5 файлов
