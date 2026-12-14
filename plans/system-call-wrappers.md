@@ -114,7 +114,7 @@
   - [x] Задача 1: обёртка `StderrLogger` ядра
   - [x] Задача 2: обёртка `AndroidLogger` ядра
   - [x] Задача 3: комментарий Android API в convention-плагине
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 2: логгер ядра приходит параметром `start`
   - [ ] Задача 4: `Feature.start` принимает логгер, `StrataCore` удалён
   - [ ] Задача 5: README ядра — раздел «Лог»
@@ -264,9 +264,9 @@
 - [x] 3. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `grep -rnE 'setErr|mockkStatic|createStreamLogger' strata-core/src` — пусто
-- [ ] Крайние случаи обработаны: порог `strata-core` (`coverageMinBound = 100`) не снижен, исключены только две обёртки
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `grep -rnE 'setErr|mockkStatic|createStreamLogger' strata-core/src` — пусто
+- [x] Крайние случаи обработаны: порог `strata-core` (`coverageMinBound = 100`) не снижен, исключены только две обёртки
 
 ## PR 2: логгер ядра приходит параметром `start`
 **Объём:** `StrataCore` удалён, `Feature.start` с логгером, дамп ABI, README ядра, адаптер лога в `StrataViewModel` и его спека; ≈ 10 файлов
