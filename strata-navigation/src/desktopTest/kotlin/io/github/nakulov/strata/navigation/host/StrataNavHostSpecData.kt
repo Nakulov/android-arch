@@ -175,6 +175,31 @@ fun makeHostParentScreens(events: HostEvents): Screens {
     )
 }
 
+// Мастер: элемент — полноэкранный шаг, открывает выбор — шаг-диалог в том же стеке; оба берут ViewModel оболочки.
+fun makeHostWizardScreens(events: HostEvents): Screens {
+    return Screens(
+        setOf(
+            makeInnerParentContainer(),
+            screen<TestRoute.Item> { _, parent ->
+                StepTestScreen(
+                    label = HOST_ITEM_LABEL,
+                    parent = parent,
+                    command = makeOpenPickerCommand(),
+                    events = events,
+                )
+            },
+            screen<TestRoute.Picker>(presentation = DialogPresentation()) { _, parent ->
+                StepTestScreen(
+                    label = HOST_PICKER_LABEL,
+                    parent = parent,
+                    command = NavigationCommand.Pop(),
+                    events = events,
+                )
+            },
+        ),
+    )
+}
+
 // Оболочка создаёт ViewModel в хранилище записи-контейнера раньше слота, как StrataScreen контейнера.
 private fun makeOuterParentContainer(): ScreenFactory<TestRoute.Tabs> {
     return container<TestRoute.Tabs>(tabsFunction = { _ -> listOf(TestRoute.Feed) }) { _, scope ->

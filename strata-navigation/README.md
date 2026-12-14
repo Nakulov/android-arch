@@ -93,6 +93,15 @@ Router контейнера → `SelectTab(tab)`. Вкладки и активн
 `rememberSaveable`: во время перехода оболочка рисуется в двух сценах сразу. Состояние оболочки — из дерева или
 ViewModel контейнера.
 
+Шаг мастера получает хранилище ViewModel ближайшего контейнера вторым параметром — `parent`, и шаг-диалог тоже:
+
+```kotlin
+screen<AppRoute.EditStep> { route, parent -> EditStepScreen(route, parent) }
+```
+
+Общую ViewModel мастера создаёт оболочка контейнера в хранилище записи-контейнера; шаг её только достаёт —
+`requireViewModel` из `strata-screen`. Экран не в контейнере — ошибка при обращении к `parent`.
+
 ## Держатель и хост
 
 ```kotlin
