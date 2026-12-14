@@ -113,7 +113,7 @@ PR 4 — `requireViewModel`:
   - [x] Задача 4: хост пишет и раздаёт хранилища контейнеров
   - [x] Приёмка
 - PR 3: шаг получает хранилище контейнера
-  - [ ] Задача 5: `screen<R> { route, parent -> }`
+  - [x] Задача 5: `screen<R> { route, parent -> }`
   - [ ] Задача 6: README — шаг мастера
   - [ ] Приёмка
 - PR 4: ViewModel контейнера достаётся без создания
@@ -642,7 +642,7 @@ PR 4 — `requireViewModel`:
 - Изменить: `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/screen/LambdaScreenFactory.kt` — целиком
 - Изменить: `strata-navigation/src/desktopTest/kotlin/io/github/nakulov/strata/navigation/host/StrataNavHostSpec.kt`, `StrataNavHostSpecData.kt` — сценарий мастера
 
-- [ ] 1. Тест. `StepTestScreen`, `ShellTestViewModel`, `makeInnerParentContainer()` и `HostEvents.onParentViewModel` — из задачи 4.
+- [x] 1. Тест. `StepTestScreen`, `ShellTestViewModel`, `makeInnerParentContainer()` и `HostEvents.onParentViewModel` — из задачи 4.
   `StrataNavHostSpecData.kt` — функция после `makeHostParentScreens`:
   ```kotlin
   // Мастер: элемент — полноэкранный шаг, открывает выбор — шаг-диалог в том же стеке; оба берут ViewModel оболочки.
@@ -698,7 +698,7 @@ PR 4 — `requireViewModel`:
       }
   }
   ```
-- [ ] 2. Минимальный код.
+- [x] 2. Минимальный код.
   `ScreenBuilder.kt` — целиком:
   ```kotlin
   package io.github.nakulov.strata.navigation.screen
@@ -772,9 +772,9 @@ PR 4 — `requireViewModel`:
   }
   ```
   Компиляция `screen<R> { _ -> }` и `screen<R> { _, parent -> }` рядом (`StrataNavHostSpecData.kt`) — проверка открытого вопроса. `Overload resolution ambiguity` — ⚠️ стоп, вопрос пользователю об отдельном имени.
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StrataNavHostSpec*'` — `BUILD SUCCESSFUL`; падение «Хранилище контейнера не найдено» у шага-диалога — ⚠️ стоп (см. «Запасной»)
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе: «Шаг контейнера получает хранилище контейнера: screen { route, parent -> }»
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StrataNavHostSpec*'` — `BUILD SUCCESSFUL`; падение «Хранилище контейнера не найдено» у шага-диалога — ⚠️ стоп (см. «Запасной»)
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе: «Шаг контейнера получает хранилище контейнера: screen { route, parent -> }»
 
 ### Задача 6: README — шаг мастера
 - Изменить: `strata-navigation/README.md:94` — абзац после «Состояние оболочки — из дерева или ViewModel контейнера.»

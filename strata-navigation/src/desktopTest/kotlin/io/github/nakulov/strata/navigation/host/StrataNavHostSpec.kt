@@ -388,6 +388,31 @@ class StrataNavHostSpec : BehaviorSpec({
             }
         }
     }
+    given(name = "шаг и шаг-диалог мастера получают ViewModel оболочки контейнера") {
+        val wizardHolder = createDetachedNavigationHolder(
+            makeHostWizardScreens(events),
+            TestRoute.Flow(itemId = HOST_ITEM_KEY),
+            logger,
+        )
+        excludeRecords {
+            events.equals(any())
+            events.onExecuted(any())
+        }
+        `when` {
+            runComposeUiTest {
+                setContent { StrataNavHost(wizardHolder) }
+                onNodeWithText(HOST_ITEM_LABEL).performClick()
+                waitForIdle()
+                onNodeWithText(HOST_PICKER_LABEL).assertExists()
+            }
+            then {
+                verifySequence {
+                    events.onParentViewModel(label = HOST_ITEM_LABEL, parentLabel = HOST_INNER_SHELL_LABEL)
+                    events.onParentViewModel(label = HOST_PICKER_LABEL, parentLabel = HOST_INNER_SHELL_LABEL)
+                }
+            }
+        }
+    }
     given(name = "смена вкладки — уходящий экран посреди перехода в оболочке") {
         excludeRecords {
             events.equals(any())
