@@ -10,7 +10,6 @@ import io.github.nakulov.strata.core.fixture.INITIAL_STATE
 import io.github.nakulov.strata.core.fixture.SECOND_ID
 import io.github.nakulov.strata.core.fixture.TestAction
 import io.github.nakulov.strata.core.fixture.TestFeature
-import io.github.nakulov.strata.core.log.StrataCore
 import io.github.nakulov.strata.core.log.StrataCoreLogger
 import io.github.nakulov.strata.core.processor.PostProcessor
 import io.github.nakulov.strata.core.processor.PreProcessor
@@ -26,7 +25,6 @@ import io.mockk.confirmVerified
 import io.mockk.every
 import io.mockk.justRun
 import io.mockk.mockk
-import io.mockk.mockkObject
 import io.mockk.verifySequence
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.cancel
@@ -120,20 +118,17 @@ class FeatureSpec : BehaviorSpec({
     given(name = "accept после отмены scope") {
         val feature = TestFeature(actor)
         val scope = TestScope()
-        feature.start(scope)
+        feature.start(scope, logger)
         scope.cancel()
         scope.advanceUntilIdle()
-        mockkObject(StrataCore) {
-            every { StrataCore.logger } returns logger
-            `when` {
-                feature.accept(TestAction.Load(id = FIRST_ID))
-                scope.advanceUntilIdle()
-                then {
-                    feature.state
-                        .value shouldBe INITIAL_STATE
-                    confirmVerified(loadFunction)
-                    verifySequence { logger.warn(message = "TestFeature: accept после отмены scope — Load(id=1)") }
-                }
+        `when` {
+            feature.accept(TestAction.Load(id = FIRST_ID))
+            scope.advanceUntilIdle()
+            then {
+                feature.state
+                    .value shouldBe INITIAL_STATE
+                confirmVerified(loadFunction)
+                verifySequence { logger.warn(message = "TestFeature: accept после отмены scope — Load(id=1)") }
             }
         }
     }

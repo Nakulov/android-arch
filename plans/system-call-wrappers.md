@@ -116,7 +116,7 @@
   - [x] Задача 3: комментарий Android API в convention-плагине
   - [x] Приёмка
 - PR 2: логгер ядра приходит параметром `start`
-  - [ ] Задача 4: `Feature.start` принимает логгер, `StrataCore` удалён
+  - [x] Задача 4: `Feature.start` принимает логгер, `StrataCore` удалён
   - [ ] Задача 5: README ядра — раздел «Лог»
   - [ ] Задача 6: `StrataViewModel` передаёт фичам лог экрана
   - [ ] Приёмка
@@ -280,7 +280,7 @@
 
 Рефакторинг под новую сигнатуру — как новый код: `start(scope, logger)` не компилируется на старом коде; проверки прежние.
 
-- [ ] 1. Тест: `FeatureSpec.kt` — случай «accept после отмены scope» получает логгер через `start`; строки 120-137 заменяются на:
+- [x] 1. Тест: `FeatureSpec.kt` — случай «accept после отмены scope» получает логгер через `start`; строки 120-137 заменяются на:
   ```kotlin
       given(name = "accept после отмены scope") {
           val feature = TestFeature(actor)
@@ -301,7 +301,7 @@
       }
   ```
   Импорты удаляются: `io.github.nakulov.strata.core.log.StrataCore` (строка 13), `io.mockk.mockkObject` (строка 29); `every` остаётся — нужен другим случаям.
-- [ ] 2. Минимальный код.
+- [x] 2. Минимальный код.
   Удалить `strata-core/src/commonMain/kotlin/io/github/nakulov/strata/core/log/StrataCore.kt` (`git rm`).
   `Feature.kt`:
   - строка 5: `import io.github.nakulov.strata.core.log.StrataCore` → две строки (по алфавиту):
@@ -346,10 +346,10 @@
    * Владелец передаёт его в `Feature.start(scope, logger)`; экран Strata передаёт лог экрана сам.
    */
   ```
-- [ ] 3. Обновить дамп ABI: `./gradlew :strata-core:updateLegacyAbi` — `BUILD SUCCESSFUL`; в `git diff strata-core/api` — удалён класс `io/github/nakulov/strata/core/log/StrataCore`, вместо `start (Lkotlinx/coroutines/CoroutineScope;)V` — `start (Lkotlinx/coroutines/CoroutineScope;Lio/github/nakulov/strata/core/log/StrataCoreLogger;)V` и `start$default`
-- [ ] 4. Запустить `./gradlew :strata-core:desktopTest --tests '*FeatureSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и дамп вместе
+- [x] 3. Обновить дамп ABI: `./gradlew :strata-core:updateLegacyAbi` — `BUILD SUCCESSFUL`; в `git diff strata-core/api` — удалён класс `io/github/nakulov/strata/core/log/StrataCore`, вместо `start (Lkotlinx/coroutines/CoroutineScope;)V` — `start (Lkotlinx/coroutines/CoroutineScope;Lio/github/nakulov/strata/core/log/StrataCoreLogger;)V` и `start$default`
+- [x] 4. Запустить `./gradlew :strata-core:desktopTest --tests '*FeatureSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и дамп вместе
 
 ### Задача 5: README ядра — раздел «Лог»
 - Изменить: `strata-core/README.md:119-126` — лог передаётся в `start`

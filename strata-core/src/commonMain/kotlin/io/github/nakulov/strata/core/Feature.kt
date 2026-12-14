@@ -2,7 +2,8 @@ package io.github.nakulov.strata.core
 
 import io.github.nakulov.strata.core.action.Action
 import io.github.nakulov.strata.core.actor.Actor
-import io.github.nakulov.strata.core.log.StrataCore
+import io.github.nakulov.strata.core.log.StrataCoreLogger
+import io.github.nakulov.strata.core.log.createPlatformLogger
 import io.github.nakulov.strata.core.processor.PostProcessor
 import io.github.nakulov.strata.core.processor.PreProcessor
 import io.github.nakulov.strata.core.processor.Reaction
@@ -23,7 +24,7 @@ import kotlinx.coroutines.launch
  * Feature<…>(initialState = …, actor = actor, reducer = SearchReducer)` — все члены базы `final`.
  * Действия принимаются с любого потока, по порядку и без потерь; обработчики [Actor] запускаются в scope владельца;
  * каждый Effect проходит [PreProcessor] → [Reducer] → [PostProcessor] в одной корутине. Жизнь фичи — scope
- * владельца: [start] запускает, отмена scope завершает, после неё действия игнорируются с предупреждением в [StrataCore.logger].
+ * владельца: [start] запускает, отмена scope завершает, после неё действия игнорируются с предупреждением в лог из [start].
  */
 // abstract — чтобы у каждой фичи был свой именованный тип: DI, конструктор ViewModel, debug-сообщения.
 @Suppress("AbstractClassCanBeConcreteClass")
@@ -50,6 +51,7 @@ public abstract class Feature<ACTION : Action, STATE, EFFECT : Any, NEWS : Any>(
 
     private var isStarted = false
     private lateinit var actionConsumer: (ACTION, STATE) -> Unit
+    private lateinit var logger: StrataCoreLogger
 
     // state и news объявлены выше приватных полей (KT-CLASS-5), а строятся из них — присваиваются после
     // инициализации полей; один экземпляр на фичу, чтобы подписчики Compose не перезапускались.
@@ -61,18 +63,19 @@ public abstract class Feature<ACTION : Action, STATE, EFFECT : Any, NEWS : Any>(
     final override fun receive(action: ACTION) {
         val result = tasks.trySend { actionConsumer(action, mutableState.value) }
         if (result.isClosed) {
-            StrataCore.logger
-                .warn(message = "${this::class.simpleName}: accept после отмены scope — $action")
+            logger.warn(message = "${this::class.simpleName}: accept после отмены scope — $action")
         }
     }
 
     /**
      * Запускает фичу в scope владельца: экран — `viewModelScope`, тест — `backgroundScope`. Действия, принятые до
-     * запуска, ждут в очереди. Повторный запуск — [IllegalStateException].
+     * запуска, ждут в очереди. Повторный запуск — [IllegalStateException]. [logger] получает предупреждения фичи;
+     * по умолчанию — лог платформы: Android `Log.w` с тегом `Strata`, десктоп `System.err`.
      */
-    public fun start(scope: CoroutineScope) {
+    public fun start(scope: CoroutineScope, logger: StrataCoreLogger = createPlatformLogger()) {
         check(!isStarted) { "Фича уже запущена: ${this::class.simpleName}" }
         isStarted = true
+        this.logger = logger
         actionConsumer = actor.createActionConsumer(scope, ::sendEffect)
         scope.launch { runTasks() }
             .invokeOnCompletion { tasks.close() }

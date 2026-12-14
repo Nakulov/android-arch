@@ -2,7 +2,7 @@ package io.github.nakulov.strata.core.log
 
 /**
  * Лог ядра: предупреждения, которые не ошибки, — например `accept` после отмены scope фичи (сигнал утечки).
- * Приложение перенаправляет его одной строкой: `StrataCore.logger = StrataCoreLogger { message -> Timber.w(message) }`.
+ * Владелец передаёт его в `Feature.start(scope, logger)`; экран Strata передаёт лог экрана сам.
  */
 public fun interface StrataCoreLogger {
 
