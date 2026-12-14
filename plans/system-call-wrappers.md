@@ -121,10 +121,10 @@
   - [x] Задача 6: `StrataViewModel` передаёт фичам лог экрана
   - [x] Приёмка
 - PR 3: обёртки screen и navigation без тестов
-  - [ ] Задача 7: обёртки strata-screen — вне покрытия
-  - [ ] Задача 8: обёртки лога strata-navigation — вне покрытия
-  - [ ] Задача 9: `UuidSupplier` — вне покрытия
-  - [ ] Приёмка
+  - [x] Задача 7: обёртки strata-screen — вне покрытия
+  - [x] Задача 8: обёртки лога strata-navigation — вне покрытия
+  - [x] Задача 9: `UuidSupplier` — вне покрытия
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Ручная проверка sample на десктопе — сценарий в «После завершения».
@@ -441,8 +441,8 @@
 
 Тест: не применим — удаляются тесты обёрток; проверка — порог kover в `check`.
 
-- [ ] 1. Удалить четыре файла: `git rm` с путями выше
-- [ ] 2. `strata-screen/build.gradle.kts` — в блоке `excludes` после `classes(…RememberHideReasonSource_androidKt…)`:
+- [x] 1. Удалить четыре файла: `git rm` с путями выше
+- [x] 2. `strata-screen/build.gradle.kts` — в блоке `excludes` после `classes(…RememberHideReasonSource_androidKt…)`:
   ```kotlin
                   // Обёртка системного вызова без логики — тест проверял бы JDK/Android.
                   // Появилась логика — исключение снимается, нужен тест.
@@ -451,8 +451,8 @@
                       "io.github.nakulov.strata.screen.log.AndroidLogger",
                   )
   ```
-- [ ] 3. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL` (порог `coverageMinBound = 99` не снижен)
-- [ ] 4. Коммит
+- [x] 3. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL` (порог `coverageMinBound = 99` не снижен)
+- [x] 4. Коммит
 
 ### Задача 8: обёртки лога strata-navigation — вне покрытия
 - Удалить: `strata-navigation/src/desktopTest/kotlin/io/github/nakulov/strata/navigation/log/StderrLoggerSpec.kt`
@@ -461,8 +461,8 @@
 
 Тест: не применим — удаляются тесты обёрток; проверка — порог kover в `check`.
 
-- [ ] 1. Удалить два файла: `git rm` с путями выше
-- [ ] 2. `strata-navigation/build.gradle.kts` — после блока `standards { … }` в конце файла:
+- [x] 1. Удалить два файла: `git rm` с путями выше
+- [x] 2. `strata-navigation/build.gradle.kts` — после блока `standards { … }` в конце файла:
   ```kotlin
 
   kover {
@@ -480,8 +480,8 @@
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL` (порог `coverageMinBound = 96` не снижен)
-- [ ] 4. Коммит
+- [x] 3. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL` (порог `coverageMinBound = 96` не снижен)
+- [x] 4. Коммит
 
 ### Задача 9: `UuidSupplier` — вне покрытия
 - Удалить: `strata-navigation/src/commonTest/kotlin/io/github/nakulov/strata/navigation/UuidSupplierSpec.kt`, `UuidSupplierSpecData.kt` — проверяют библиотеку, не наш код
@@ -489,19 +489,19 @@
 
 Тест: не применим — удаляется тест обёртки; проверка — порог kover в `check`.
 
-- [ ] 1. Удалить два файла: `git rm` с путями выше
-- [ ] 2. `strata-navigation/build.gradle.kts` — в `classes(…)` задачи 8 третьей строкой:
+- [x] 1. Удалить два файла: `git rm` с путями выше
+- [x] 2. `strata-navigation/build.gradle.kts` — в `classes(…)` задачи 8 третьей строкой:
   ```kotlin
                       "io.github.nakulov.strata.navigation.UuidSupplier",
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит
+- [x] 3. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: у каждой обёртки (`StderrLogger`, `AndroidLogger` в core/screen/navigation, `UuidSupplier`) — исключение kover с комментарием-причиной
-- [ ] Крайние случаи обработаны: пороги `strata-core = 100`, `strata-screen = 99`, `strata-navigation = 96` не снижены
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам:
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: у каждой обёртки (`StderrLogger`, `AndroidLogger` в core/screen/navigation, `UuidSupplier`) — исключение kover с комментарием-причиной
+- [x] Крайние случаи обработаны: пороги `strata-core = 100`, `strata-screen = 99`, `strata-navigation = 96` не снижены
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам:
   - `grep -rnE 'setErr|mockkStatic|mockkObject' strata-core/src strata-screen/src strata-navigation/src` — пусто;
   - `StrataCore` удалён, логгер — параметр `Feature.start`, экран передаёт свой лог (PR 2);
   - `./gradlew check` зелёный.
