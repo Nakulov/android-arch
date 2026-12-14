@@ -110,8 +110,9 @@ fun makeHostTabsFactory(): ScreenFactory<TestRoute.Tabs> {
         routeSerializer = serializer<TestRoute.Tabs>(),
     ) {
 
-        override val tabs: List<Route>
-            get() = listOf(TestRoute.Feed, TestRoute.Profile)
+        override fun findTabs(route: TestRoute.Tabs): List<Route> {
+            return listOf(TestRoute.Feed, TestRoute.Profile)
+        }
 
         @Composable
         override fun Content(route: TestRoute.Tabs) {

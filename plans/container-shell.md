@@ -113,7 +113,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: регистрация контейнера сборщиком `container<R>`
-  - [ ] Задача 1: вкладки — функция маршрута в `ScreenFactory`
+  - [x] Задача 1: вкладки — функция маршрута в `ScreenFactory`
   - [ ] Задача 2: сборщик `container<R>` и область оболочки
   - [ ] Приёмка
 - PR 2: путь контейнеров записи в дереве
@@ -140,13 +140,13 @@
 
 Рефакторинг без изменения поведения: прежние проверки (`ScreensSpec.kt:25-27` — `findTabs(Home)` → `null`, `EntryFactorySpec`, вкладки в `StrataNavHostSpec`) под новую сигнатуру.
 
-- [ ] 1. Тест под новую сигнатуру: `StrataNavHostSpecData.kt:113-114` — свойство → функция маршрута
+- [x] 1. Тест под новую сигнатуру: `StrataNavHostSpecData.kt:113-114` — свойство → функция маршрута
   ```kotlin
           override fun findTabs(route: TestRoute.Tabs): List<Route> {
               return listOf(TestRoute.Feed, TestRoute.Profile)
           }
   ```
-- [ ] 2. Минимальный код: `ScreenFactory.kt` — вместо стр. 21-23 и после `RouteContent`
+- [x] 2. Минимальный код: `ScreenFactory.kt` — вместо стр. 21-23 и после `RouteContent`
   ```kotlin
       // Вкладки задаёт регистрация контейнера от его маршрута; обычный экран — не контейнер.
       internal open fun findTabs(route: R): List<Route>? {
@@ -167,9 +167,9 @@
           return requireFactory(route).findRouteTabs(route)
       }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ScreensSpec*' --tests '*EntryFactorySpec*' --tests '*StrataNavHostSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе: «Вкладки контейнера — функция его маршрута»
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ScreensSpec*' --tests '*EntryFactorySpec*' --tests '*StrataNavHostSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе: «Вкладки контейнера — функция его маршрута»
 
 ### Задача 2: сборщик `container<R>` и область оболочки
 - Создать: `commonMain/…/screen/ContainerScope.kt` — область оболочки
