@@ -117,7 +117,7 @@ PR 4 — `requireViewModel`:
   - [x] Задача 6: README — шаг мастера
   - [x] Приёмка
 - PR 4: ViewModel контейнера достаётся без создания
-  - [ ] Задача 7: `requireViewModel`
+  - [x] Задача 7: `requireViewModel`
   - [ ] Задача 8: README — контейнер с общей фичей
   - [ ] Приёмка
 
@@ -808,7 +808,7 @@ PR 4 — `requireViewModel`:
 - Создать: `strata-screen/src/commonTest/kotlin/io/github/nakulov/strata/screen/viewmodel/RequireViewModelSpec.kt`, `RequireViewModelSpecData.kt`
 - Создать: `strata-screen/src/commonTest/kotlin/io/github/nakulov/strata/screen/fixture/viewmodel/ContainerTestViewModel.kt`
 
-- [ ] 1. Тест.
+- [x] 1. Тест.
   `ContainerTestViewModel.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.fixture.viewmodel
@@ -861,7 +861,7 @@ PR 4 — `requireViewModel`:
       }
   })
   ```
-- [ ] 2. Минимальный код: `RequireViewModel.kt`
+- [x] 2. Минимальный код: `RequireViewModel.kt`
   ```kotlin
   package io.github.nakulov.strata.screen.viewmodel
 
@@ -895,9 +895,9 @@ PR 4 — `requireViewModel`:
           .get(viewModelClass)
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*RequireViewModelSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе: «requireViewModel — ViewModel контейнера без создания»
+- [x] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*RequireViewModelSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе: «requireViewModel — ViewModel контейнера без создания»
 
 ### Задача 8: README — контейнер с общей фичей
 - Изменить: `strata-screen/README.md:141` — раздел после «Экран — в `remember`…»
