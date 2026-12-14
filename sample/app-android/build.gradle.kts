@@ -7,6 +7,8 @@ dependencies {
     implementation(projects.strataCore)
     implementation(projects.strataNavigation)
     implementation(projects.strataScreen)
+    implementation(projects.sample.tabs)
+    implementation(projects.sample.wizard)
     implementation(libs.androidx.activity.compose)
     implementation(libs.compose.foundation)
 }

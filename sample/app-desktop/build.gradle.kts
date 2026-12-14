@@ -6,6 +6,8 @@ plugins {
 dependencies {
     implementation(projects.strataCore)
     implementation(projects.strataNavigation)
+    implementation(projects.sample.tabs)
+    implementation(projects.sample.wizard)
     implementation(compose.desktop.currentOs)
     implementation(libs.kotlinx.coroutines.swing)
     implementation(libs.compose.foundation)

@@ -32,6 +32,32 @@ class DemoAppSpec : BehaviorSpec({
         }
     }
 
+    given(name = "пункт «Пример: вкладки»") {
+        `when` {
+            runComposeUiTest {
+                setContent { DemoApp() }
+                onNodeWithText(OPEN_TABS_SAMPLE).performClick()
+                waitForIdle()
+                then {
+                    onNodeWithText(FIRST_TAB).assertExists()
+                }
+            }
+        }
+    }
+
+    given(name = "пункт «Пример: мастер»") {
+        `when` {
+            runComposeUiTest {
+                setContent { DemoApp() }
+                onNodeWithText(OPEN_WIZARD_SAMPLE).performClick()
+                waitForIdle()
+                then {
+                    onNodeWithText(FIRST_STEP).assertExists()
+                }
+            }
+        }
+    }
+
     // Маршрут и результат попадают в сохранённое дерево: образец ловит смену формата.
     withJson {
         shouldDecodeTest(resource = ITEM_ROUTE_RESOURCE, expected = DemoRoute.Item(id = ITEM_ID))
