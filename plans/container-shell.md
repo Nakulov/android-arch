@@ -126,7 +126,7 @@
   - [x] Приёмка
 - PR 4: панель оболочки на месте при переходах
   - [x] Задача 5: опыт и `Modifier.containerPanel`
-  - [ ] Задача 6: README — контейнер, оболочка, панель
+  - [x] Задача 6: README — контейнер, оболочка, панель
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -1230,7 +1230,7 @@
 
 Тест: не применим — текст документации; проверки языка не применимы.
 
-- [ ] 1. Текст: после стр. 46
+- [x] 1. Текст: после стр. 46
   ````markdown
   ### Контейнер
 
@@ -1280,8 +1280,8 @@
   `rememberSaveable`: во время перехода оболочка рисуется в двух сценах сразу. Состояние оболочки — из дерева или
   ViewModel контейнера.
   ````
-- [ ] 2. Проверка: примеры README — по API задач 1-5 (`container`, `ContainerScope.tabs/activeTab/Content`, `containerPanel`, `SelectTab(tab = …)`), `grep -n "container<\|containerPanel" strata-navigation/README.md` — 3 строки примеров и 1 текста
-- [ ] 3. Коммит: «README: контейнер, оболочка и панель»
+- [x] 2. Проверка: примеры README — по API задач 1-5 (`container`, `ContainerScope.tabs/activeTab/Content`, `containerPanel`, `SelectTab(tab = …)`), `grep -n "container<\|containerPanel" strata-navigation/README.md` — 3 строки примеров и 1 текста
+- [x] 3. Коммит: «README: контейнер, оболочка и панель»
 
 ### Приёмка
 - [ ] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`

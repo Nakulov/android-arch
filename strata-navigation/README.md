@@ -45,6 +45,54 @@ val screens = Screens(
 
 Экрану с зависимостями — наследник `ScreenFactory<R>`; через DI — множество фабрик в `Screens`.
 
+### Контейнер
+
+Контейнер — экран со стеками вкладок и общим UI вокруг них — оболочкой. Вкладки — функция маршрута контейнера:
+вкладки и первый шаг мастера получают поля его маршрута; первая вкладка — стартовая. `result` — тип результата для
+`Pop(result = …)`, снимающего контейнер:
+
+```kotlin
+container<AppRoute.Tabs>(tabsFunction = { _ -> listOf(AppRoute.List, AppRoute.Settings) }) { _, scope ->
+    TabsShell(scope)
+}
+container<AppRoute.EditFlow>(
+    tabsFunction = { route -> listOf(AppRoute.EditStep(id = route.itemId)) },
+    result = ResultType.of<EditResult>(),
+) { _, scope -> scope.Content() }
+```
+
+Оболочку хост рисует вокруг экрана вкладки: `scope.tabs` — вкладки, `scope.activeTab` — показанная,
+`scope.Content()` — её экран; всё — из дерева навигации. Экран вкладки анимируется переходом, а панель, помеченная
+`Modifier.containerPanel(scope)`, стоит на месте. Диалог из вкладки — поверх, без оболочки; вложенный контейнер —
+оболочка в оболочке.
+
+```kotlin
+@Composable
+fun TabsShell(scope: ContainerScope) {
+    val navigator = LocalNavigator.current
+    Column {
+        Box(modifier = Modifier.weight(1f)) {
+            scope.Content()
+        }
+        Row(modifier = Modifier.containerPanel(scope)) {
+            scope.tabs.forEach { tab ->
+                TabButton(
+                    isSelected = tab == scope.activeTab,
+                    onClickAction = { navigator.execute(NavigationCommand.SelectTab(tab = tab)) },
+                )
+            }
+        }
+    }
+}
+```
+
+Оболочка без логики — простой composable, как выше: Navigator записи-контейнера выбирает вкладку в своём стеке,
+повторный тап по активной — корень вкладки. Оболочка со своей логикой — `StrataScreen`: тап → действие → News →
+Router контейнера → `SelectTab(tab)`. Вкладки и активная вкладка идут в её View из `scope`, мимо `ViewState`, —
+осознанное исключение: источник правды — дерево, подсветка не отстаёт от экрана. У записи-контейнера нет
+`rememberSaveable`: во время перехода оболочка рисуется в двух сценах сразу. Состояние оболочки — из дерева или
+ViewModel контейнера.
+
 ## Держатель и хост
 
 ```kotlin
