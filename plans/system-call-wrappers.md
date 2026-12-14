@@ -111,10 +111,10 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: системный вызов ядра за обёрткой
-  - [ ] Задача 1: обёртка `StderrLogger` ядра
-  - [ ] Задача 2: обёртка `AndroidLogger` ядра
-  - [ ] Задача 3: комментарий Android API в convention-плагине
-  - [ ] Приёмка
+  - [x] Задача 1: обёртка `StderrLogger` ядра
+  - [x] Задача 2: обёртка `AndroidLogger` ядра
+  - [x] Задача 3: комментарий Android API в convention-плагине
+  - [x] Приёмка
 - PR 2: логгер ядра приходит параметром `start`
   - [ ] Задача 4: `Feature.start` принимает логгер, `StrataCore` удалён
   - [ ] Задача 5: README ядра — раздел «Лог»
@@ -140,7 +140,7 @@
 
 Рефакторинг без изменения поведения — как новый код: тест под новую форму не компилируется без `StderrLogger`.
 
-- [ ] 1. Тест: фабрика лога десктопа — `StderrLogger`; файл `strata-core/src/desktopTest/kotlin/io/github/nakulov/strata/core/log/PlatformLoggerSpec.kt` целиком:
+- [x] 1. Тест: фабрика лога десктопа — `StderrLogger`; файл `strata-core/src/desktopTest/kotlin/io/github/nakulov/strata/core/log/PlatformLoggerSpec.kt` целиком:
   ```kotlin
   package io.github.nakulov.strata.core.log
 
@@ -153,7 +153,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код: обёртка, фабрика, исключение kover.
+- [x] 2. Минимальный код: обёртка, фабрика, исключение kover.
   `strata-core/src/desktopMain/kotlin/io/github/nakulov/strata/core/log/StderrLogger.kt`:
   ```kotlin
   package io.github.nakulov.strata.core.log
@@ -189,9 +189,9 @@
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-core:desktopTest --tests '*PlatformLoggerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL` (Android-спека ядра ещё старая — меняется в задаче 2)
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-core:desktopTest --tests '*PlatformLoggerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL` (Android-спека ядра ещё старая — меняется в задаче 2)
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 2: обёртка `AndroidLogger` ядра
 - Создать: `strata-core/src/androidMain/kotlin/io/github/nakulov/strata/core/log/AndroidLogger.kt` — обёртка над `android.util.Log`
@@ -201,7 +201,7 @@
 
 Рефакторинг без изменения поведения — как новый код.
 
-- [ ] 1. Тест: фабрика лога Android — `AndroidLogger`; файл `strata-core/src/androidHostTest/kotlin/io/github/nakulov/strata/core/log/PlatformLoggerSpec.kt` целиком:
+- [x] 1. Тест: фабрика лога Android — `AndroidLogger`; файл `strata-core/src/androidHostTest/kotlin/io/github/nakulov/strata/core/log/PlatformLoggerSpec.kt` целиком:
   ```kotlin
   package io.github.nakulov.strata.core.log
 
@@ -214,7 +214,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код.
+- [x] 2. Минимальный код.
   `strata-core/src/androidMain/kotlin/io/github/nakulov/strata/core/log/AndroidLogger.kt`:
   ```kotlin
   package io.github.nakulov.strata.core.log
@@ -246,27 +246,27 @@
                       "io.github.nakulov.strata.core.log.AndroidLogger",
                   )
   ```
-- [ ] 3. Запустить `./gradlew :strata-core:testAndroidHostTest --tests '*PlatformLoggerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-core:testAndroidHostTest --tests '*PlatformLoggerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 3: комментарий Android API в convention-плагине
 - Изменить: `build-logic/convention/src/main/kotlin/strata.library.gradle.kts:31` — комментарий над `isReturnDefaultValues = false`
 
 Тест: не применим — меняется только комментарий; проверки языка не применимы; проверка — convention-плагин собирается.
 
-- [ ] 1. Заменить строку 31 `// Неподменённый вызов Android API в тесте падает: заглушка — только явная (mockkStatic).` текстом из груминга; одной строкой он длиннее 120 (`max_line_length`), поэтому в две:
+- [x] 1. Заменить строку 31 `// Неподменённый вызов Android API в тесте падает: заглушка — только явная (mockkStatic).` текстом из груминга; одной строкой он длиннее 120 (`max_line_length`), поэтому в две:
   ```kotlin
               // Неподменённый вызов Android API в тесте падает: Android API — только за internal-обёрткой,
               // тест мокает обёртку.
   ```
-- [ ] 2. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL` (собирает convention-плагин)
-- [ ] 3. Коммит
+- [x] 2. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL` (собирает convention-плагин)
+- [x] 3. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `grep -rnE 'setErr|mockkStatic|createStreamLogger' strata-core/src` — пусто
-- [ ] Крайние случаи обработаны: порог `strata-core` (`coverageMinBound = 100`) не снижен, исключены только две обёртки
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `grep -rnE 'setErr|mockkStatic|createStreamLogger' strata-core/src` — пусто
+- [x] Крайние случаи обработаны: порог `strata-core` (`coverageMinBound = 100`) не снижен, исключены только две обёртки
 
 ## PR 2: логгер ядра приходит параметром `start`
 **Объём:** `StrataCore` удалён, `Feature.start` с логгером, дамп ABI, README ядра, адаптер лога в `StrataViewModel` и его спека; ≈ 10 файлов
