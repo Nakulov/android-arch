@@ -7,6 +7,7 @@ dependencies {
     implementation(projects.strataCore)
     implementation(projects.strataNavigation)
     implementation(compose.desktop.currentOs)
+    implementation(libs.kotlinx.coroutines.swing)
     implementation(libs.compose.foundation)
     testImplementation(libs.kotestkit.serialization)
     testImplementation(libs.kotlinx.serialization.json)
