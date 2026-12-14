@@ -1,7 +1,7 @@
 package io.github.nakulov.strata.core.test
 
-import io.github.nakulov.strata.core.Action
 import io.github.nakulov.strata.core.Feature
+import io.github.nakulov.strata.core.action.Action
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job

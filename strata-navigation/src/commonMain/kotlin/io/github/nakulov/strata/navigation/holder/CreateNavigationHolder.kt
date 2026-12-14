@@ -1,7 +1,6 @@
 package io.github.nakulov.strata.navigation.holder
 
 import io.github.nakulov.strata.navigation.Route
-import io.github.nakulov.strata.navigation.StrataNavigationLogger
 import io.github.nakulov.strata.navigation.UuidSupplier
 import io.github.nakulov.strata.navigation.command.BackReducer
 import io.github.nakulov.strata.navigation.command.CommandReducer
@@ -9,7 +8,8 @@ import io.github.nakulov.strata.navigation.command.EntryFactory
 import io.github.nakulov.strata.navigation.command.PopReducer
 import io.github.nakulov.strata.navigation.command.PushReducer
 import io.github.nakulov.strata.navigation.command.TabReducer
-import io.github.nakulov.strata.navigation.createPlatformLogger
+import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
+import io.github.nakulov.strata.navigation.log.createPlatformLogger
 import io.github.nakulov.strata.navigation.screen.Screens
 import io.github.nakulov.strata.navigation.tree.NavigationState
 import io.github.nakulov.strata.navigation.tree.NavigationStateCodec

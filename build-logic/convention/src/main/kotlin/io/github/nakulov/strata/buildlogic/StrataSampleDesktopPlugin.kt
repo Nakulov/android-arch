@@ -1,5 +1,10 @@
 package io.github.nakulov.strata.buildlogic
 
+import io.github.nakulov.strata.buildlogic.config.StrataBuild
+import io.github.nakulov.strata.buildlogic.config.libs
+import io.github.nakulov.strata.buildlogic.kotlin.applyComposeCompiler
+import io.github.nakulov.strata.buildlogic.publishing.substituteStrataArtifacts
+import io.github.nakulov.strata.buildlogic.quality.configureDetektProjectConfig
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.api.tasks.testing.Test

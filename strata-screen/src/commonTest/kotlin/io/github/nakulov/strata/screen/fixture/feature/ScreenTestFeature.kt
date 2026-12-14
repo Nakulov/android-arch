@@ -1,8 +1,8 @@
 package io.github.nakulov.strata.screen.fixture.feature
 
 import io.github.nakulov.strata.core.Feature
-import io.github.nakulov.strata.core.Reaction
-import io.github.nakulov.strata.core.Saver
+import io.github.nakulov.strata.core.processor.Reaction
+import io.github.nakulov.strata.core.saving.Saver
 
 class ScreenTestFeature(
     initialCount: Int,

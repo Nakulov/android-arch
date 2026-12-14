@@ -7,6 +7,8 @@ import androidx.compose.ui.test.runComposeUiTest
 import io.github.nakulov.kotestkit.serialization.withJson
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
+import io.github.nakulov.strata.sample.app.desktop.navigation.DemoResult
+import io.github.nakulov.strata.sample.app.desktop.navigation.DemoRoute
 import io.kotest.core.spec.style.BehaviorSpec
 
 @OptIn(ExperimentalTestApi::class)

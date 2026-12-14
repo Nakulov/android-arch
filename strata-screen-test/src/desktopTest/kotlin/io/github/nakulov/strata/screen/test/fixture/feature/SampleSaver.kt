@@ -1,6 +1,6 @@
 package io.github.nakulov.strata.screen.test.fixture.feature
 
-import io.github.nakulov.strata.core.Saver
+import io.github.nakulov.strata.core.saving.Saver
 import kotlinx.serialization.serializer
 
 class SampleSaver : Saver<Int, SampleSaved>(serializer<SampleSaved>()) {

@@ -1,5 +1,9 @@
 package io.github.nakulov.strata.buildlogic
 
+import io.github.nakulov.strata.buildlogic.kotlin.configureKotlinMultiplatform
+import io.github.nakulov.strata.buildlogic.publishing.configurePublishing
+import io.github.nakulov.strata.buildlogic.quality.configureDetektProjectConfig
+import io.github.nakulov.strata.buildlogic.quality.configurePublicApi
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 
