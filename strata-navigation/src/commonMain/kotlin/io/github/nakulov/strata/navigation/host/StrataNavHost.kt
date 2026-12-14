@@ -7,19 +7,20 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
-import androidx.navigation3.runtime.rememberDecoratedNavEntries
-import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.scene.SceneStrategy
 import androidx.navigation3.ui.NavDisplay
+import androidx.navigationevent.NavigationEventInfo
+import androidx.navigationevent.compose.NavigationBackHandler
+import androidx.navigationevent.compose.rememberNavigationEventState
 import io.github.nakulov.strata.navigation.Route
 import io.github.nakulov.strata.navigation.holder.NavigationHolder
 
 /**
- * Рисует дерево навигации [holder]: видимые записи — через Navigation 3, у каждой — свои ViewModel и
- * `rememberSaveable`. «Назад» и predictive back — `holder.back()`; на корне «назад» уходит платформе.
- * [sceneStrategies] — свои стратегии показа после диалога, [transitions] — переходы. Записи видят lifecycle
- * владельца хоста — [LocalNavHostLifecycleOwner].
+ * Рисует дерево навигации [holder] через Navigation 3: у каждой записи дерева — свои ViewModel и `rememberSaveable`,
+ * запись фоновой вкладки хранит их, пока она в дереве. «Назад» и predictive back — `holder.back()`; на корне
+ * контейнера с нестартовой вкладкой «назад» возвращает на стартовую, на корне без контейнера — уходит платформе.
+ * [sceneStrategies] — свои стратегии показа после диалога, [transitions] — переходы. Записи видят lifecycle владельца
+ * хоста — [LocalNavHostLifecycleOwner].
  */
 @Composable
 public fun StrataNavHost(
@@ -31,22 +32,22 @@ public fun StrataNavHost(
     val state by holder.state
         .collectAsState()
     val entryFactory = remember(holder) { HostEntryFactory(holder) }
+    val treeEntries = rememberTreeNavEntries(state, entryFactory)
+    val entriesById = treeEntries.associateBy { entry -> entry.contentKey }
     val visibleEntries = state.getVisibleEntries()
-    val navEntries = remember(visibleEntries) {
-        visibleEntries.map { entry -> entryFactory.createNavEntry(entry) }
-    }
+        .map { entry -> entriesById.getValue(entry.id) }
     val sceneStrategy = remember(sceneStrategies) { createSceneStrategy(sceneStrategies) }
-    val decoratedEntries = rememberDecoratedNavEntries(
-        entries = navEntries,
-        entryDecorators = listOf(
-            rememberSaveableStateHolderNavEntryDecorator(),
-            rememberViewModelStoreNavEntryDecorator(),
-        ),
+    // NavDisplay включает свой «назад», только когда видимых записей больше одной; на корне контейнера видима одна,
+    // и «назад» на стартовую вкладку решает дерево — без предпросмотра жеста.
+    NavigationBackHandler(
+        state = rememberNavigationEventState(currentInfo = NavigationEventInfo.None),
+        isBackEnabled = visibleEntries.size == 1 && holder.canGoBack(state),
+        onBackCompleted = { holder.back() },
     )
     val hostLifecycleOwner = LocalLifecycleOwner.current
     CompositionLocalProvider(LocalNavHostLifecycleOwner provides hostLifecycleOwner) {
         NavDisplay(
-            entries = decoratedEntries,
+            entries = visibleEntries,
             modifier = modifier,
             sceneStrategies = listOf(sceneStrategy),
             transitionSpec = transitions.forwardFunction,

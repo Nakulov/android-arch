@@ -76,6 +76,10 @@ public data class NavigationState(
         return EntryTreeWalker.flattenVisible(root)
     }
 
+    internal fun getAllEntries(): List<StackEntry> {
+        return EntryTreeWalker.flattenAll(root)
+    }
+
     private fun requireContainer(entryId: String): EntryContainer {
         val container = findEntry(entryId)
             ?.container

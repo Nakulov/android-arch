@@ -56,6 +56,11 @@ public class NavigationHolder internal constructor(
         return update { current -> backReducer.back(current) }
     }
 
+    // Хост спрашивает на каждой рекомпозиции: дерево не меняется, отказ не пишется в лог.
+    internal fun canGoBack(state: NavigationState): Boolean {
+        return backReducer.back(state) is Reduction.Applied
+    }
+
     internal fun createNavigator(entryId: String): Navigator {
         return Navigator { command ->
             update { current ->

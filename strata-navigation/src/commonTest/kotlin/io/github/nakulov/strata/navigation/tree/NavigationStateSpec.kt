@@ -16,9 +16,14 @@ import io.github.nakulov.strata.navigation.makeCoveredTreeState
 import io.github.nakulov.strata.navigation.makeFeedEntry
 import io.github.nakulov.strata.navigation.makeHomeEntry
 import io.github.nakulov.strata.navigation.makeHomeOnlyState
+import io.github.nakulov.strata.navigation.makeInnerFeedEntry
+import io.github.nakulov.strata.navigation.makeInnerTabsEntry
 import io.github.nakulov.strata.navigation.makeItemEntry
+import io.github.nakulov.strata.navigation.makeNestedTabsEntry
+import io.github.nakulov.strata.navigation.makeNestedTreeState
 import io.github.nakulov.strata.navigation.makeProfileEntry
 import io.github.nakulov.strata.navigation.makeTreeState
+import io.github.nakulov.strata.navigation.makeTreeTabsEntry
 import io.kotest.core.spec.style.BehaviorSpec
 
 class NavigationStateSpec : BehaviorSpec({
@@ -78,6 +83,31 @@ class NavigationStateSpec : BehaviorSpec({
     }
     shouldReturnTest(expected = listOf(makeHomeEntry(), makeFeedEntry(), makeItemEntry())) {
         state.getVisibleEntries()
+    }
+    shouldReturnTest(
+        expected = listOf(
+            makeHomeEntry(),
+            makeTreeTabsEntry(),
+            makeFeedEntry(),
+            makeItemEntry(),
+            makeProfileEntry(),
+        ),
+    ) {
+        state.getAllEntries()
+    }
+    shouldReturnTest(
+        expected = listOf(
+            makeHomeEntry(),
+            makeNestedTabsEntry(),
+            makeFeedEntry(),
+            makeItemEntry(),
+            makeProfileEntry(),
+            makeInnerTabsEntry(),
+            makeInnerFeedEntry(),
+        ),
+        options = TestOptions(name = "все записи — и вложенного контейнера"),
+    ) {
+        makeNestedTreeState().getAllEntries()
     }
     shouldThrowWithMessageTest<IllegalArgumentException>(message = EMPTY_ROOT_MESSAGE) {
         NavigationState(root = emptyList())
