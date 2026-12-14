@@ -156,7 +156,7 @@
   - [x] Задача 5: ViewModel и Router оболочки
   - [x] Приёмка
 - PR 5: мастер на экране
-  - [ ] Задача 6: оболочка, шаги и фабрики мастера
+  - [x] Задача 6: оболочка, шаги и фабрики мастера
   - [ ] Приёмка
 - PR 6: примеры на главном экране демо
   - [ ] Задача 7: подключение к `app-desktop`
@@ -1177,7 +1177,7 @@ internal class WizardRouter(
 
 Новый код.
 
-- [ ] 1. Тест. `HostTestRoute.kt`:
+- [x] 1. Тест. `HostTestRoute.kt`:
 ```kotlin
 package io.github.nakulov.strata.sample.wizard
 
@@ -1337,7 +1337,7 @@ class WizardScreensSpec : BehaviorSpec({
     }
 })
 ```
-- [ ] 2. Минимальный код. `sample/wizard/build.gradle.kts` — в `commonMain` строка `implementation(libs.compose.foundation)`, блок `desktopTest`:
+- [x] 2. Минимальный код. `sample/wizard/build.gradle.kts` — в `commonMain` строка `implementation(libs.compose.foundation)`, блок `desktopTest`:
 ```kotlin
         // UI-тесты Compose — только на десктопе: Android host-тестам нужен Robolectric.
         getByName(/* name = */ "desktopTest").dependencies {
@@ -1390,9 +1390,10 @@ import io.github.nakulov.strata.screen.log.StrataScreenLogger
 import io.github.nakulov.strata.screen.view.StrataView
 
 // Экран оболочки мастера: создаёт WizardViewModel в хранилище записи-контейнера, Router ведёт шаги.
-internal class WizardShellScreen : StrataScreen<WizardState, Nothing, Unit, WizardRouter, WizardViewModel>(
-    viewModelClass = WizardViewModel::class,
-) {
+internal class WizardShellScreen :
+    StrataScreen<WizardState, Nothing, Unit, WizardRouter, WizardViewModel>(
+        viewModelClass = WizardViewModel::class,
+    ) {
 
     override val view: StrataView<WizardState, Nothing, Unit> = WizardShellView()
 
@@ -1465,8 +1466,9 @@ private const val MARK_SUFFIX = " · отметить"
 private const val NEXT_SUFFIX = " · далее"
 private const val FINISH_SUFFIX = " · готово"
 
-// Шаг мастера: общую фичу берёт у ViewModel оболочки из parent как FeatureHandle, своей ViewModel нет. next — шаг
-// после этого; null — шаг последний и завершает мастер. Тексты — с заголовком шага: шаг под диалогом остаётся на экране.
+// Шаг мастера: общую фичу берёт у ViewModel оболочки из parent как FeatureHandle, своей ViewModel нет.
+// next — шаг после этого; null — шаг последний и завершает мастер.
+// Тексты — с заголовком шага: шаг под диалогом остаётся на экране.
 @Composable
 internal fun WizardStep(
     title: String,
@@ -1551,9 +1553,9 @@ private fun createContainer(): ScreenFactory<WizardRoute.Container> {
     ) { _, scope -> WizardShell(scope) }
 }
 ```
-- [ ] 3. Запустить `./gradlew :sample:wizard:desktopTest --tests '*WizardScreensSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 4. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`; порог — замер, как в задаче 4, только вверх.
-- [ ] 5. Коммит — тест и код вместе: «Мастер на экране: оболочка, шаги, фабрики».
+- [x] 3. Запустить `./gradlew :sample:wizard:desktopTest --tests '*WizardScreensSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 4. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`; порог — замер, как в задаче 4, только вверх.
+- [x] 5. Коммит — тест и код вместе: «Мастер на экране: оболочка, шаги, фабрики».
 
 ### Приёмка
 - [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
