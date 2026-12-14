@@ -36,6 +36,10 @@ public abstract class io/github/nakulov/strata/screen/view/StrataView {
 	public fun onEvent (Lio/github/nakulov/strata/screen/news/ViewNews;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
+public final class io/github/nakulov/strata/screen/viewmodel/RequireViewModelKt {
+	public static final fun requireViewModel (Landroidx/lifecycle/ViewModelStoreOwner;Lkotlin/reflect/KClass;)Landroidx/lifecycle/ViewModel;
+}
+
 public abstract interface annotation class io/github/nakulov/strata/screen/viewmodel/StrataScreenHostApi : java/lang/annotation/Annotation {
 }
 

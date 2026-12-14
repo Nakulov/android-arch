@@ -140,6 +140,23 @@ val screens = Screens(
 
 Экран — в `remember`: при перекомпоновке родителя View с её состоянием не создаётся заново.
 
+### Контейнер с общей фичей
+
+Мастер — контейнер с общей фичей шагов. Оболочка контейнера — `StrataScreen`, даже без видимого UI: она создаёт
+ViewModel с общей фичей в хранилище записи-контейнера, её Router ведёт шаги — `OnChild(Push(step))`, завершает —
+`Pop(result = …)`. Шаг достаёт эту ViewModel из `parent` и передаёт своей ViewModel `FeatureHandle` общей фичи:
+
+```kotlin
+screen<AppRoute.EditStep> { route, parent ->
+    val edit = remember(parent) { parent.requireViewModel<EditViewModel>() }
+    val stepScreen = remember { EditStepScreen(route, edit.handle) }
+    stepScreen.Content()
+}
+```
+
+`requireViewModel` только достаёт: создаёт ViewModel один владелец — оболочка, у неё маршрут контейнера. Не
+создана — `IllegalStateException` при первом открытии шага.
+
 ## Сохранение
 
 Фича с `Saver` сохраняется в `SavedStateHandle` записи стека: ключ — `strata.feature.<класс>#<номер среди фич

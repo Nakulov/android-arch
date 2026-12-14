@@ -117,9 +117,9 @@ PR 4 — `requireViewModel`:
   - [x] Задача 6: README — шаг мастера
   - [x] Приёмка
 - PR 4: ViewModel контейнера достаётся без создания
-  - [ ] Задача 7: `requireViewModel`
-  - [ ] Задача 8: README — контейнер с общей фичей
-  - [ ] Приёмка
+  - [x] Задача 7: `requireViewModel`
+  - [x] Задача 8: README — контейнер с общей фичей
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - ручная проверка на примере «мастер» — подзадача «Примеры» эпика #6
@@ -808,7 +808,7 @@ PR 4 — `requireViewModel`:
 - Создать: `strata-screen/src/commonTest/kotlin/io/github/nakulov/strata/screen/viewmodel/RequireViewModelSpec.kt`, `RequireViewModelSpecData.kt`
 - Создать: `strata-screen/src/commonTest/kotlin/io/github/nakulov/strata/screen/fixture/viewmodel/ContainerTestViewModel.kt`
 
-- [ ] 1. Тест.
+- [x] 1. Тест.
   `ContainerTestViewModel.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.fixture.viewmodel
@@ -861,7 +861,7 @@ PR 4 — `requireViewModel`:
       }
   })
   ```
-- [ ] 2. Минимальный код: `RequireViewModel.kt`
+- [x] 2. Минимальный код: `RequireViewModel.kt`
   ```kotlin
   package io.github.nakulov.strata.screen.viewmodel
 
@@ -895,15 +895,15 @@ PR 4 — `requireViewModel`:
           .get(viewModelClass)
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*RequireViewModelSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе: «requireViewModel — ViewModel контейнера без создания»
+- [x] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*RequireViewModelSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе: «requireViewModel — ViewModel контейнера без создания»
 
 ### Задача 8: README — контейнер с общей фичей
 - Изменить: `strata-screen/README.md:141` — раздел после «Экран — в `remember`…»
 
 Тест: не применим — документация.
-- [ ] 1. Раздел:
+- [x] 1. Раздел:
   ````markdown
 
   ### Контейнер с общей фичей
@@ -923,14 +923,14 @@ PR 4 — `requireViewModel`:
   `requireViewModel` только достаёт: создаёт ViewModel один владелец — оболочка, у неё маршрут контейнера. Не
   создана — `IllegalStateException` при первом открытии шага.
   ````
-- [ ] 2. Коммит: «README: контейнер с общей фичей и requireViewModel»
+- [x] 2. Коммит: «README: контейнер с общей фичей и requireViewModel»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-navigation:check :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: созданная ViewModel — та же, не созданная — ошибка с сообщением
-- [ ] Крайние случаи обработаны: ViewModel нет — фабрика не создаёт, а бросает
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам
-- [ ] Документация: `strata-screen/README.md` — контейнер с общей фичей
+- [x] Запустить `./gradlew :strata-navigation:check :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: созданная ViewModel — та же, не созданная — ошибка с сообщением
+- [x] Крайние случаи обработаны: ViewModel нет — фабрика не создаёт, а бросает
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам
+- [x] Документация: `strata-screen/README.md` — контейнер с общей фичей
 
 ## Открыто
 - Различает ли компилятор перегрузки `screen<R> { route -> }` и `screen<R> { route, parent -> }` по числу параметров лямбды — ассистент компиляцией в задаче 5; не различает — пользователь решает об отдельном имени — до коммита задачи 5.
