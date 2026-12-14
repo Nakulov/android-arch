@@ -63,3 +63,4 @@ strata-compose = { id = "strata.compose" }
 strata-serialization = { id = "strata.serialization" }
 strata-sample-android = { id = "strata.sample.android" }
 strata-sample-desktop = { id = "strata.sample.desktop" }
+strata-sample-library = { id = "strata.sample.library" }
