@@ -116,10 +116,10 @@
   - [x] Задача 3: комментарий Android API в convention-плагине
   - [x] Приёмка
 - PR 2: логгер ядра приходит параметром `start`
-  - [ ] Задача 4: `Feature.start` принимает логгер, `StrataCore` удалён
-  - [ ] Задача 5: README ядра — раздел «Лог»
-  - [ ] Задача 6: `StrataViewModel` передаёт фичам лог экрана
-  - [ ] Приёмка
+  - [x] Задача 4: `Feature.start` принимает логгер, `StrataCore` удалён
+  - [x] Задача 5: README ядра — раздел «Лог»
+  - [x] Задача 6: `StrataViewModel` передаёт фичам лог экрана
+  - [x] Приёмка
 - PR 3: обёртки screen и navigation без тестов
   - [ ] Задача 7: обёртки strata-screen — вне покрытия
   - [ ] Задача 8: обёртки лога strata-navigation — вне покрытия
@@ -280,7 +280,7 @@
 
 Рефакторинг под новую сигнатуру — как новый код: `start(scope, logger)` не компилируется на старом коде; проверки прежние.
 
-- [ ] 1. Тест: `FeatureSpec.kt` — случай «accept после отмены scope» получает логгер через `start`; строки 120-137 заменяются на:
+- [x] 1. Тест: `FeatureSpec.kt` — случай «accept после отмены scope» получает логгер через `start`; строки 120-137 заменяются на:
   ```kotlin
       given(name = "accept после отмены scope") {
           val feature = TestFeature(actor)
@@ -301,7 +301,7 @@
       }
   ```
   Импорты удаляются: `io.github.nakulov.strata.core.log.StrataCore` (строка 13), `io.mockk.mockkObject` (строка 29); `every` остаётся — нужен другим случаям.
-- [ ] 2. Минимальный код.
+- [x] 2. Минимальный код.
   Удалить `strata-core/src/commonMain/kotlin/io/github/nakulov/strata/core/log/StrataCore.kt` (`git rm`).
   `Feature.kt`:
   - строка 5: `import io.github.nakulov.strata.core.log.StrataCore` → две строки (по алфавиту):
@@ -346,17 +346,17 @@
    * Владелец передаёт его в `Feature.start(scope, logger)`; экран Strata передаёт лог экрана сам.
    */
   ```
-- [ ] 3. Обновить дамп ABI: `./gradlew :strata-core:updateLegacyAbi` — `BUILD SUCCESSFUL`; в `git diff strata-core/api` — удалён класс `io/github/nakulov/strata/core/log/StrataCore`, вместо `start (Lkotlinx/coroutines/CoroutineScope;)V` — `start (Lkotlinx/coroutines/CoroutineScope;Lio/github/nakulov/strata/core/log/StrataCoreLogger;)V` и `start$default`
-- [ ] 4. Запустить `./gradlew :strata-core:desktopTest --tests '*FeatureSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и дамп вместе
+- [x] 3. Обновить дамп ABI: `./gradlew :strata-core:updateLegacyAbi` — `BUILD SUCCESSFUL`; в `git diff strata-core/api` — удалён класс `io/github/nakulov/strata/core/log/StrataCore`, вместо `start (Lkotlinx/coroutines/CoroutineScope;)V` — `start (Lkotlinx/coroutines/CoroutineScope;Lio/github/nakulov/strata/core/log/StrataCoreLogger;)V` и `start$default`
+- [x] 4. Запустить `./gradlew :strata-core:desktopTest --tests '*FeatureSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и дамп вместе
 
 ### Задача 5: README ядра — раздел «Лог»
 - Изменить: `strata-core/README.md:119-126` — лог передаётся в `start`
 
 Тест: не применим — документация.
 
-- [ ] 1. Раздел «Лог» (строки 119-126) заменяется на:
+- [x] 1. Раздел «Лог» (строки 119-126) заменяется на:
   ````markdown
   ## Лог
 
@@ -368,8 +368,8 @@
   feature.start(scope, StrataCoreLogger { message -> Timber.w(message) })
   ```
   ````
-- [ ] 2. Проверить: `grep -rn 'StrataCore\.' strata-core/README.md` — пусто
-- [ ] 3. Коммит
+- [x] 2. Проверить: `grep -rn 'StrataCore\.' strata-core/README.md` — пусто
+- [x] 3. Коммит
 
 ### Задача 6: `StrataViewModel` передаёт фичам лог экрана
 - Изменить: `strata-screen/src/commonMain/kotlin/io/github/nakulov/strata/screen/viewmodel/StrataViewModel.kt:64-67,132-137` — KDoc `connect`, адаптер в `start`
@@ -378,7 +378,7 @@
 
 Изменение поведения: тест компилируется на старом коде (`start(scope)` с логгером по умолчанию).
 
-- [ ] 1. Падающий тест.
+- [x] 1. Падающий тест.
   `StrataViewModelSpecData.kt` — после `VIEW_MODEL_FOREIGN_EVENT`:
   ```kotlin
   const val VIEW_MODEL_CANCELLED_ACCEPT = "ScreenTestFeature: accept после отмены scope — Count(value=7)"
@@ -402,8 +402,8 @@
       }
   ```
   Импорты (по алфавиту): `androidx.lifecycle.viewModelScope`, `kotlinx.coroutines.cancel`.
-- [ ] 2. Запустить `./gradlew :strata-screen:desktopTest --tests '*StrataViewModelSpec*'` — падает: `Verification failed` … `warn(eq(ScreenTestFeature: accept после отмены scope — Count(value=7)))` … `was not called` (предупреждение ушло в `System.err` по умолчанию)
-- [ ] 3. Минимальный код: `StrataViewModel.kt`.
+- [x] 2. Запустить `./gradlew :strata-screen:desktopTest --tests '*StrataViewModelSpec*'` — падает: `Verification failed` … `warn(eq(ScreenTestFeature: accept после отмены scope — Count(value=7)))` … `was not called` (предупреждение ушло в `System.err` по умолчанию)
+- [x] 3. Минимальный код: `StrataViewModel.kt`.
   - импорт (по алфавиту): `io.github.nakulov.strata.core.log.StrataCoreLogger`
   - KDoc `connect` (строки 64-67):
     ```kotlin
@@ -421,15 +421,15 @@
                 .launchIn(viewModelScope)
         }
     ```
-- [ ] 4. Запустить `./gradlew :strata-screen:desktopTest --tests '*StrataViewModelSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :strata-screen:desktopTest --tests '*StrataViewModelSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `grep -rnE 'StrataCore\b|mockkObject' strata-core strata-screen --include=*.kt --include=*.md` — пусто
-- [ ] Крайние случаи обработаны: `start(scope)` без логгера компилируется (`strata-core-test/.../FeatureTest.kt:37`), повторный `start` — прежний `IllegalStateException`
-- [ ] Документация: `strata-core/README.md` — раздел «Лог» (задача 5)
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `grep -rnE 'StrataCore\b|mockkObject' strata-core strata-screen --include=*.kt --include=*.md` — пусто
+- [x] Крайние случаи обработаны: `start(scope)` без логгера компилируется (`strata-core-test/.../FeatureTest.kt:37`), повторный `start` — прежний `IllegalStateException`
+- [x] Документация: `strata-core/README.md` — раздел «Лог» (задача 5)
 
 ## PR 3: обёртки screen и navigation без тестов
 **Объём:** спеки обёрток strata-screen и strata-navigation удалены, обёртки исключены из kover; ≈ 10 файлов

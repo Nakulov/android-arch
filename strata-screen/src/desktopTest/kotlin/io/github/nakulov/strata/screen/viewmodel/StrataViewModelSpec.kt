@@ -1,6 +1,7 @@
 package io.github.nakulov.strata.screen.viewmodel
 
 import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.viewModelScope
 import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
@@ -25,6 +26,7 @@ import io.mockk.mockk
 import io.mockk.verifySequence
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -164,6 +166,21 @@ class StrataViewModelSpec : BehaviorSpec({
             then {
                 verifySequence { nextNavigator.execute(NavigationCommand.Pop()) }
                 confirmVerified(navigator)
+            }
+        }
+    }
+    given(name = "accept после отмены viewModelScope") {
+        viewModel.connect(
+            handle = SavedStateHandle(),
+            router = router,
+            logger = logger,
+        )
+        viewModel.viewModelScope
+            .cancel()
+        `when` {
+            feature.accept(ScreenTestAction.Count(value = VIEW_MODEL_SAVED_COUNT))
+            then {
+                verifySequence { logger.warn(VIEW_MODEL_CANCELLED_ACCEPT) }
             }
         }
     }

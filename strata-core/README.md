@@ -118,12 +118,14 @@ object SearchSaver : Saver<SearchState, SearchSaved>(serializer<SearchSaved>()) 
 
 ## Лог
 
-Ядро пишет предупреждения в `StrataCore.logger`; по умолчанию — `Log.w` с тегом `Strata` на Android,
-`System.err` на десктопе. Перенаправление — одной строкой:
+`start` приложение не вызывает: фичу запускают модули библиотеки. Предупреждения ядра идут так:
 
-```kotlin
-StrataCore.logger = StrataCoreLogger { message -> Timber.w(message) }
-```
+- фича на экране — в лог экрана: `StrataViewModel` из `strata-screen` запускает фичу с ним;
+- без экрана (например, в тесте `strata-core-test`) — в лог платформы: `Log.w` с тегом `Strata` на Android,
+  `System.err` на десктопе.
+
+Перенаправить предупреждения ядра в свой лог — подменить лог экрана `LocalStrataScreenLogger`; как — в разделе «Лог»
+`strata-screen/README.md`.
 
 ## Тесты
 
