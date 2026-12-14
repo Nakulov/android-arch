@@ -75,8 +75,9 @@
 - Создать: `commonMain/…/host/ContainerPanel.kt` — публичный `Modifier.containerPanel(scope)`
 - Создать: `desktopTest/…/host/ContainerPanelSpec.kt` — `containerPanel` вне хоста — ошибка
 - Изменить: `commonMain/…/host/StrataNavHost.kt` — `SharedTransitionScope` вокруг `NavDisplay`
+- Изменить: `commonMain/…/host/ContainerShellScene.kt`, `CreateContainerSceneDecorator.kt` — уходящая сцена дорисовывает оболочки, с которыми её создали
 - Изменить: `desktopTest/…/host/ContainerTestShell.kt` — панель с тегом
-- Изменить: `desktopTest/…/host/StrataNavHostSpec.kt`, `StrataNavHostSpecData.kt` — панели внешней и вложенной оболочек на месте посреди перехода
+- Изменить: `desktopTest/…/host/StrataNavHostSpec.kt`, `StrataNavHostSpecData.kt` — панели внешней и вложенной оболочек на месте посреди перехода, уходящий экран при смене вкладки — в оболочке
 - Изменить: `strata-navigation/README.md:46` — раздел «Контейнер» (README целиком в PR 4 — решение пользователя 2026-12-14: README для PR 1 не влезал в лимит; PR 1-3 сливаются в long-ветку, в `dev` всё попадает вместе)
 
 ## Прогресс
@@ -92,6 +93,7 @@
   - `ContainerScope` — класс с `internal constructor`; слот — лямбда `contentAction` в конструкторе: область создаёт оболочка, внутри которой известен слот (решение 3);
   - декоратор — функция `createContainerSceneDecorator` с SAM-лямбдой `SceneDecoratorStrategy { scene -> … }`, как `createSceneStrategy` — переопределение расширения-члена внутри класса нарушало бы KT-FUN-1 (изменено при плане: файл `ContainerSceneDecorator.kt` → `CreateContainerSceneDecorator.kt`, плюс `ContainerShellScene.kt` по KT-NAME-3);
   - оболочки декоратор и сцена читают из `State` карты «`contentKey` записи → оболочки» при отрисовке — `NavDisplay` пересчитывает сцены только по записям и стратегиям (`SceneState.kt`: `remember(sceneStrategies, decoratedEntries)`), декоратор в ключ не входит; так активная вкладка в оболочке всегда из текущего дерева (изменено при плане: карта у хоста — `State`, а не значение);
+  - карта оболочек — только по видимым записям; сцена хранит оболочки, с которыми её создал декоратор (`shownShells`), и рисует их, когда её записи в карте нет: после смены вкладки запись старой вкладки становится фоновой, а её сцена ещё уходит. Уходящая сцена — объект `transition.currentState` `NavDisplay`, посреди перехода он не пересоздаётся. Без этого с первого кадра смены вкладки старый экран теряет оболочку (содержимое прыгает вверх), панель остаётся без пары общего элемента и въезжает со слайдом. Карта по всем записям отклонена: она строит оболочки каждой записи дерева, а нужны они только уходящей сцене (изменено при выполнении, решение пользователя 2026-12-14);
   - своей проверки `OverlayScene` в декораторе нет — Nav3 оверлеи не декорирует (`SceneState.kt`, `provideScene`); диалог из вкладки — без оболочки штатно (решение 4, изменено при плане);
   - `permitTransformDuringDeferredTransition = false` — по KDoc `false` держит элемент на месте в отложенной фазе (изменено при плане, решение пользователя 2026-12-14: в решении 6 было `true`; отложенную фазу — predictive back — подтверждает ручная проверка в «Примерах»);
   - оболочки сцены — по её последней записи: сцена из нескольких записей (своя `sceneStrategies`, например две панели) получает оболочки последней — записи одной сцены по смыслу лежат в одном контейнере, а оболочка вокруг части сцены разорвала бы её раскладку; своих многопанельных сцен в Strata нет;
@@ -106,7 +108,7 @@
 - Отклонено (из груминга #68): статичный список вкладок; активная вкладка через `StateFlow` от Navigator; своя анимация содержимого в слоте; панель вне `NavDisplay`; вся оболочка — общий элемент. При плане: проверка вкладок «вкладки от маршрута» на `TestRoute.Item` — `Item` — экран, а не контейнер, тест читается как подмена; `getContainerPath` в PR 1 — PR над лимитом и с двумя целями.
 
 ## Технические детали
-- Структуры данных и изменения: `ContainerScope(containerId: String, tabs: List<Route>, activeTab: Route, contentAction: @Composable () -> Unit)`; `TreeNavEntries(visibleEntries: List<NavEntry<Route>>, shellsByContentKey: Map<Any, List<ContainerShell>>)`; `ContainerShell(entry: NavEntry<Route>, containerId: String, container: EntryContainer)`; `ContainerShellScene(scene, contentKey, shellsState)` — `data class`, ключ, записи, `previousEntries` и метаданные — исходной сцены.
+- Структуры данных и изменения: `ContainerScope(containerId: String, tabs: List<Route>, activeTab: Route, contentAction: @Composable () -> Unit)`; `TreeNavEntries(visibleEntries: List<NavEntry<Route>>, shellsByContentKey: Map<Any, List<ContainerShell>>)`; `ContainerShell(entry: NavEntry<Route>, containerId: String, container: EntryContainer)`; `ContainerShellScene(scene, contentKey, shellsState, shownShells)` — `data class`, ключ, записи, `previousEntries` и метаданные — исходной сцены; `shownShells` — оболочки при создании сцены, на случай если её записи уже нет в карте.
 - Параметры и форматы: ключ панели — `"strata-container-panel:" + containerId`; сообщение о вкладках — `"Вкладки контейнера пусты или повторяются: <Имя маршрута>"`.
 - Поток обработки: `Push(Tabs)` → `EntryFactory` → `Screens.findTabs` → `LambdaContainerFactory.findTabs(route)` → стеки вкладок. Хост: `rememberTreeNavEntries` → видимые записи + карта оболочек (`getContainerPath` по каждой видимой записи) → `NavDisplay` → стратегия сцены → декоратор: у последней записи сцены есть оболочки — `ContainerShellScene` → при отрисовке `ShellsContent`: внешняя оболочка `entry.Content()` под `LocalContainerScope`, `scope.Content()` — следующая оболочка или `scene.content()`.
 
@@ -123,7 +125,7 @@
   - [x] Задача 4: декоратор сцены с оболочками контейнеров
   - [x] Приёмка
 - PR 4: панель оболочки на месте при переходах
-  - [ ] Задача 5: опыт и `Modifier.containerPanel`
+  - [x] Задача 5: опыт и `Modifier.containerPanel`
   - [ ] Задача 6: README — контейнер, оболочка, панель
   - [ ] Приёмка
 
@@ -935,18 +937,20 @@
 - [x] Крайние случаи обработаны: диалог из вкладки — без оболочки; экран вне контейнера — сцена без изменений (прежние сценарии `StrataNavHostSpec`)
 
 ## PR 4: панель оболочки на месте при переходах
-**Объём:** `ContainerPanelTransition.kt`, `LocalContainerPanelTransition.kt`, `ContainerPanel.kt`, `ContainerPanelSpec.kt`, `StrataNavHost.kt`, `ContainerTestShell.kt`, `StrataNavHostSpec.kt`, `StrataNavHostSpecData.kt`, `README.md`; ≈ 9 файлов
+**Объём:** `ContainerPanelTransition.kt`, `LocalContainerPanelTransition.kt`, `ContainerPanel.kt`, `ContainerPanelSpec.kt`, `StrataNavHost.kt`, `ContainerShellScene.kt`, `CreateContainerSceneDecorator.kt`, `ContainerTestShell.kt`, `StrataNavHostSpec.kt`, `StrataNavHostSpecData.kt`, `api/*.api`, `README.md`; ≈ 13 файлов
 
 ### Задача 5: опыт и `Modifier.containerPanel`
 - Создать: `commonMain/…/host/ContainerPanelTransition.kt`, `LocalContainerPanelTransition.kt`, `ContainerPanel.kt`
 - Создать: `desktopTest/…/host/ContainerPanelSpec.kt` — ошибка вне хоста
 - Изменить: `commonMain/…/host/StrataNavHost.kt` — `SharedTransitionScope` вокруг `NavDisplay`
+- Изменить: `commonMain/…/host/ContainerShellScene.kt`, `CreateContainerSceneDecorator.kt` — оболочки, с которыми сцену создали
 - Изменить: `desktopTest/…/host/ContainerTestShell.kt` — подпись вкладки — панель
-- Изменить: `desktopTest/…/host/StrataNavHostSpec.kt`, `StrataNavHostSpecData.kt` — панель посреди перехода
+- Изменить: `desktopTest/…/host/StrataNavHostSpec.kt`, `StrataNavHostSpecData.kt` — панель и уходящий экран посреди перехода
+- Изменить: `strata-navigation/api/desktop/strata-navigation.api`, `api/android/strata-navigation.api` — `containerPanel` (`updateKotlinAbi`)
 
-Задача — и опыт решения 7: шаг 4 зелёный — флаг держит панель при смене вкладки и переходе внутри вкладки. Predictive back на desktop не проверить (`HostBackInput` — Esc без хода жеста) — ручная проверка в подзадаче «Примеры» эпика #6.
+Задача — и опыт решения 7: шаг 7 зелёный — флаг держит панель при смене вкладки и переходе внутри вкладки. Predictive back на desktop не проверить (`HostBackInput` — Esc без хода жеста) — ручная проверка в подзадаче «Примеры» эпика #6. Шаги 4–6 добавлены при выполнении: при смене вкладки уходящая сцена рисовалась без оболочки, и опыт с панелью падал не из-за флага (решение пользователя 2026-12-14, «Обзор решения»).
 
-- [ ] 1. Падающий тест: `StrataNavHostSpecData.kt` (импорты `slideInHorizontally`, `slideOutHorizontally`, `tween`, `IntOffset`):
+- [x] 1. Падающий тест: `StrataNavHostSpecData.kt` (импорты `slideInHorizontally`, `slideOutHorizontally`, `tween`, `IntOffset`):
   ```kotlin
   const val HOST_SLIDE_MILLIS = 400
   const val HOST_HALF_SLIDE_MILLIS = 200L
@@ -1066,8 +1070,8 @@
   })
   ```
   На шаге 1 `containerPanel` ещё нет — `ContainerPanelSpec` создаётся на шаге 3 вместе с кодом (новый код, красного шага нет).
-- [ ] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StrataNavHostSpec*'` — падает на проверке: `AssertionError: Actual left is …dp, expected 0.0.dp` — панель уехала со сценой; упало иначе — разобраться до кода
-- [ ] 3. Минимальный код: `ContainerPanelTransition.kt`
+- [x] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StrataNavHostSpec*'` — падает на проверке: `AssertionError: Actual left is …dp, expected 0.0.dp` — панель уехала со сценой; упало иначе — разобраться до кода
+- [x] 3. Минимальный код: `ContainerPanelTransition.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation.host
 
@@ -1152,9 +1156,74 @@
       }
   ```
   `ContainerTestShell.kt` — `Modifier` → `Modifier.containerPanel(scope)` (шаг 1).
-- [ ] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StrataNavHostSpec*' --tests '*ContainerPanelSpec*'` — `BUILD SUCCESSFUL`. Это и есть опыт: падает на `assertLeftPositionInRootIsEqualTo` — панель не держится в CMP 1.13.0 → ⚠️ стоп и вопрос пользователю: Compose до alpha (alpha навязывается потребителям, запись в README) или своя анимация в слоте; Compose молча не поднимать. Падает на `onFirst`/`onLast` из-за скрытой копии общего элемента — ⚠️ стоп: форма проверки — вопрос пользователю, код не менять.
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Панель оболочки контейнера стоит на месте при переходах»
+- [x] 4. Попутно — находки detekt от шага 1, иначе шаг 9 красный: `StrataNavHostSpec.kt` — импорт `assertLeftPositionInRootIsEqualTo` по алфавиту, после `ExperimentalTestApi` (`ImportOrdering`); `StrataNavHostSpecData.kt` — у `ContainerTestShell(…)` в `makeOuterShellContainer` и `makeInnerShellContainer` четыре аргумента, все с именами (KT-FUN-5), например:
+  ```kotlin
+          ContainerTestShell(
+              scope = scope,
+              tag = HOST_OUTER_SHELL_TAG,
+              tabCommand = NavigationCommand.SelectTab(tab = TestRoute.Profile),
+              panelTag = HOST_OUTER_PANEL_TAG,
+          )
+  ```
+  Падающий тест: `StrataNavHostSpec.kt` — сценарий после «диалог из вкладки», перед `withGivens` панели (импорты уже есть):
+  ```kotlin
+      given(name = "смена вкладки — уходящий экран посреди перехода в оболочке") {
+          excludeRecords {
+              events.equals(any())
+              events.onResult(any())
+              events.onExecuted(any())
+              events.onShown(any(), any())
+          }
+          `when` {
+              runComposeUiTest {
+                  setContent { StrataNavHost(holder = shellHolder, transitions = makeHostSlideTransitions()) }
+                  waitForIdle()
+                  mainClock.autoAdvance = false
+                  onNodeWithText(HOST_FEED_TAB).performClick()
+                  mainClock.advanceTimeBy(HOST_HALF_SLIDE_MILLIS)
+                  onNode(hasText(HOST_FEED_LABEL) and hasAnyAncestor(hasTestTag(HOST_OUTER_SHELL_TAG))).assertExists()
+              }
+              then {
+                  confirmVerified(events)
+              }
+          }
+      }
+  ```
+- [x] 5. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StrataNavHostSpec*'` — падает на проверке: `AssertionError: Failed: assertExists. Reason: Expected exactly '1' node but could not find any node that satisfies: ((Text + InputText + EditableText contains 'Лента' …) && (hasAnyAncestorThat(TestTag = 'outer-shell')))` — уходящий экран посреди перехода без оболочки. С той же причиной падает «панель оболочки на месте посреди перехода: смена вкладки» (`Actual left is 19.0.dp, expected 0.0.dp`). Упало иначе — разобраться до кода
+- [x] 6. Минимальный код: `ContainerShellScene.kt` — комментарий, параметры и `content` (стр. 9-26):
+  ```kotlin
+  // Сцена в оболочках контейнеров. Ключ, записи и метаданные — исходной сцены: NavDisplay анимирует переходы как без
+  // оболочек. Оболочки читаются из State при отрисовке — активная вкладка в них всегда из текущего дерева. Карта — по
+  // видимым записям: после смены вкладки записи уходящей сцены в ней нет, и сцена дорисовывает оболочки, с которыми её
+  // создали, — иначе посреди перехода экран теряет оболочку, а панель — пару общего элемента.
+  internal data class ContainerShellScene(
+      private val scene: Scene<Route>,
+      private val contentKey: Any,
+      private val shellsState: State<Map<Any, List<ContainerShell>>>,
+      private val shownShells: List<ContainerShell>,
+  ) : Scene<Route> {
+
+      override val key: Any = scene.key
+      override val entries: List<NavEntry<Route>> = scene.entries
+      override val previousEntries: List<NavEntry<Route>> = scene.previousEntries
+      override val metadata: Map<String, Any> = scene.metadata
+      override val content: @Composable () -> Unit = {
+          ShellsContent(shellsState.value[contentKey] ?: shownShells)
+      }
+  ```
+  `ShellsContent` не меняется. `CreateContainerSceneDecorator.kt` — оболочки, которые декоратор уже прочитал, идут в сцену (стр. 21-25):
+  ```kotlin
+              ContainerShellScene(
+                  scene = scene,
+                  contentKey = contentKey,
+                  shellsState = shellsState,
+                  shownShells = shells,
+              )
+  ```
+- [x] 7. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StrataNavHostSpec*' --tests '*ContainerPanelSpec*'` — `BUILD SUCCESSFUL`, сценарий шага 4 — тоже зелёный. Это и есть опыт: падает на `assertLeftPositionInRootIsEqualTo` — панель не держится в CMP 1.13.0 → ⚠️ стоп и вопрос пользователю: Compose до alpha (alpha навязывается потребителям, запись в README) или своя анимация в слоте; Compose молча не поднимать. Падает на `onFirst`/`onLast` из-за скрытой копии общего элемента — ⚠️ стоп: форма проверки — вопрос пользователю, код не менять.
+- [x] 8. Запустить `./gradlew :strata-navigation:updateKotlinAbi` — в ABI `containerPanel`
+- [x] 9. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 10. Коммит — тест и код вместе: «Панель оболочки контейнера стоит на месте при переходах»
 
 ### Задача 6: README — контейнер, оболочка, панель
 - Изменить: `strata-navigation/README.md:46` — после абзаца «Экрану с зависимостями…» — подраздел «Контейнер»
@@ -1217,12 +1286,12 @@
 ### Приёмка
 - [ ] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
 - [ ] Что даёт этот PR — проверено: панель на месте при смене вкладки и переходе внутри вкладки
-- [ ] Крайние случаи обработаны: вложенный контейнер — панели обеих оболочек на месте (сценарий «переход во вложенном контейнере», ключ по id контейнера); `containerPanel` вне хоста — ошибка `NO_PANEL_TRANSITION` (`ContainerPanelSpec`)
+- [ ] Крайние случаи обработаны: вложенный контейнер — панели обеих оболочек на месте (сценарий «переход во вложенном контейнере», ключ по id контейнера); уходящий экран при смене вкладки — в своей оболочке посреди перехода, хотя его запись уже фоновая (сценарий «смена вкладки — уходящий экран посреди перехода в оболочке», `shownShells`); `containerPanel` вне хоста — ошибка `NO_PANEL_TRANSITION` (`ContainerPanelSpec`)
 - [ ] Последний блок: критерии цели из «Обзора» — по пунктам
 - [ ] Документация: README `strata-navigation` — раздел «Контейнер»
 
 ## Открыто
-- Держит ли `permitTransformDuringDeferredTransition = false` панель в CMP 1.13.0 — опыт, задача 5 шаг 4 — при «нет» решает пользователь
+- Держит ли `permitTransformDuringDeferredTransition = false` панель в CMP 1.13.0 — опыт, задача 5 шаг 7 — при «нет» решает пользователь
 - Predictive back с панелью — ручная проверка на устройстве — подзадача «Примеры» эпика #6
 
 ## После завершения

@@ -22,6 +22,7 @@ internal fun createContainerSceneDecorator(
                 scene = scene,
                 contentKey = contentKey,
                 shellsState = shellsState,
+                shownShells = shells,
             )
         }
     }

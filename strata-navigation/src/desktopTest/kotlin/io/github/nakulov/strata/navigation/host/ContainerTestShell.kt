@@ -16,12 +16,15 @@ fun ContainerTestShell(
     scope: ContainerScope,
     tag: String,
     tabCommand: NavigationCommand,
+    panelTag: String,
 ) {
     val navigator = LocalNavigator.current
     Column(modifier = Modifier.testTag(tag)) {
         BasicText(
             text = scope.activeTab.toString(),
-            modifier = Modifier.clickable { navigator.execute(tabCommand) },
+            modifier = Modifier.containerPanel(scope)
+                .testTag(panelTag)
+                .clickable { navigator.execute(tabCommand) },
         )
         scope.Content()
     }

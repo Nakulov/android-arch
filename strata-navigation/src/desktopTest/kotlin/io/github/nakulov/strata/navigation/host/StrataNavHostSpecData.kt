@@ -4,9 +4,13 @@
 package io.github.nakulov.strata.navigation.host
 
 import androidx.compose.animation.ContentTransform
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
+import androidx.compose.ui.unit.IntOffset
 import io.github.nakulov.strata.navigation.TestResult
 import io.github.nakulov.strata.navigation.TestRoute
 import io.github.nakulov.strata.navigation.command.NavigationCommand
@@ -30,6 +34,10 @@ const val HOST_FEED_LABEL = "Лента"
 const val HOST_PROFILE_LABEL = "Профиль"
 const val HOST_OUTER_SHELL_TAG = "outer-shell"
 const val HOST_INNER_SHELL_TAG = "inner-shell"
+const val HOST_SLIDE_MILLIS = 400
+const val HOST_HALF_SLIDE_MILLIS = 200L
+const val HOST_OUTER_PANEL_TAG = "outer-panel"
+const val HOST_INNER_PANEL_TAG = "inner-panel"
 
 // Подпись вкладки в ContainerTestShell — имя маршрута-объекта.
 const val HOST_FEED_TAB = "Feed"
@@ -68,6 +76,22 @@ fun makeHostTransitions(calledTransitions: MutableSet<String>): StrataTransition
         },
         predictiveBackFunction = { _ -> makeHostFade() },
     )
+}
+
+// Сдвиг вбок: посреди перехода оболочки старой и новой сцены смещены — панель без общего элемента уехала бы с ними.
+fun makeHostSlideTransitions(): StrataTransitions {
+    return StrataTransitions(
+        forwardFunction = { makeHostSlide() },
+        backwardFunction = { makeHostSlide() },
+        predictiveBackFunction = { _ -> makeHostSlide() },
+    )
+}
+
+private fun makeHostSlide(): ContentTransform {
+    val spec = tween<IntOffset>(durationMillis = HOST_SLIDE_MILLIS)
+    val enter = slideInHorizontally(animationSpec = spec, initialOffsetX = { fullWidth -> fullWidth })
+    val exit = slideOutHorizontally(animationSpec = spec, targetOffsetX = { fullWidth -> -fullWidth })
+    return enter togetherWith exit
 }
 
 // homeCommand — что открывает главный экран: диалог выбора или полноэкранный элемент.
@@ -124,9 +148,10 @@ fun makeHostShellScreens(events: HostEvents): Screens {
 private fun makeOuterShellContainer(): ScreenFactory<TestRoute.Tabs> {
     return container<TestRoute.Tabs>(tabsFunction = { _ -> listOf(TestRoute.Feed, TestRoute.Profile) }) { _, scope ->
         ContainerTestShell(
-            scope,
-            HOST_OUTER_SHELL_TAG,
-            NavigationCommand.SelectTab(tab = TestRoute.Profile),
+            scope = scope,
+            tag = HOST_OUTER_SHELL_TAG,
+            tabCommand = NavigationCommand.SelectTab(tab = TestRoute.Profile),
+            panelTag = HOST_OUTER_PANEL_TAG,
         )
     }
 }
@@ -138,9 +163,10 @@ private fun makeInnerShellContainer(): ScreenFactory<TestRoute.Flow> {
         },
     ) { _, scope ->
         ContainerTestShell(
-            scope,
-            HOST_INNER_SHELL_TAG,
-            NavigationCommand.SelectTab(tab = TestRoute.Item(id = HOST_ITEM_KEY)),
+            scope = scope,
+            tag = HOST_INNER_SHELL_TAG,
+            tabCommand = NavigationCommand.SelectTab(tab = TestRoute.Item(id = HOST_ITEM_KEY)),
+            panelTag = HOST_INNER_PANEL_TAG,
         )
     }
 }

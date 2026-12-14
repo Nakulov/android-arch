@@ -1,5 +1,6 @@
 package io.github.nakulov.strata.navigation.host
 
+import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
@@ -49,16 +50,24 @@ public fun StrataNavHost(
         onBackCompleted = { holder.back() },
     )
     val hostLifecycleOwner = LocalLifecycleOwner.current
-    CompositionLocalProvider(LocalNavHostLifecycleOwner provides hostLifecycleOwner) {
-        NavDisplay(
-            entries = visibleEntries,
-            modifier = modifier,
-            sceneStrategies = listOf(sceneStrategy),
-            sceneDecoratorStrategies = listOf(sceneDecorator),
-            transitionSpec = transitions.forwardFunction,
-            popTransitionSpec = transitions.backwardFunction,
-            predictivePopTransitionSpec = transitions.predictiveBackFunction,
-            onBack = { holder.back() },
-        )
+    // SharedTransitionScope без своего layout: модификатор хоста остаётся у NavDisplay. В NavDisplay область не
+    // передаётся — иначе Nav3 обернёт каждую запись в sharedElement, а общий элемент нужен только панели.
+    SharedTransitionScope { rootModifier ->
+        val panelTransition = remember(this) { ContainerPanelTransition(this) }
+        CompositionLocalProvider(
+            LocalNavHostLifecycleOwner provides hostLifecycleOwner,
+            LocalContainerPanelTransition provides panelTransition,
+        ) {
+            NavDisplay(
+                entries = visibleEntries,
+                modifier = modifier.then(rootModifier),
+                sceneStrategies = listOf(sceneStrategy),
+                sceneDecoratorStrategies = listOf(sceneDecorator),
+                transitionSpec = transitions.forwardFunction,
+                popTransitionSpec = transitions.backwardFunction,
+                predictivePopTransitionSpec = transitions.predictiveBackFunction,
+                onBack = { holder.back() },
+            )
+        }
     }
 }
