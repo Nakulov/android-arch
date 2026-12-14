@@ -28,7 +28,8 @@ kotlin {
         minSdk = StrataBuild.ANDROID_MIN_SDK
         // commonTest идёт и на Android JVM: код androidMain выполняется в тестах и входит в порог покрытия.
         withHostTest {
-            // Неподменённый вызов Android API в тесте падает: заглушка — только явная (mockkStatic).
+            // Неподменённый вызов Android API в тесте падает: Android API — только за internal-обёрткой,
+            // тест мокает обёртку.
             isReturnDefaultValues = false
         }
     }

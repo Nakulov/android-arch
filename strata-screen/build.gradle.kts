@@ -46,6 +46,12 @@ kover {
                     "io.github.nakulov.strata.screen.visibility.RememberHideReasonSource_androidKt",
                     "io.github.nakulov.strata.screen.visibility.RememberHideReasonSource_androidKt\$*",
                 )
+                // Обёртка системного вызова без логики — тест проверял бы JDK/Android.
+                // Появилась логика — исключение снимается, нужен тест.
+                classes(
+                    "io.github.nakulov.strata.screen.log.StderrLogger",
+                    "io.github.nakulov.strata.screen.log.AndroidLogger",
+                )
             }
         }
     }

@@ -4,6 +4,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.nakulov.strata.core.Feature
+import io.github.nakulov.strata.core.log.StrataCoreLogger
 import io.github.nakulov.strata.screen.log.StrataScreenLogger
 import io.github.nakulov.strata.screen.news.NavigationNews
 import io.github.nakulov.strata.screen.news.Router
@@ -63,7 +64,7 @@ public abstract class StrataViewModel<STATE, EVENT : ViewNews, ACTIONS, ROUTER :
 
     /**
      * Подключение экрана: Router — при каждом (после поворота экран создаёт новый), хранилище и лог — при первом:
-     * восстановление фич, запуск, [onCreate].
+     * восстановление фич, запуск с логом экрана, [onCreate].
      */
     @StrataScreenHostApi
     public fun connect(
@@ -130,7 +131,7 @@ public abstract class StrataViewModel<STATE, EVENT : ViewNews, ACTIONS, ROUTER :
     }
 
     private fun start(feature: Feature<*, *, *, *>) {
-        feature.start(viewModelScope)
+        feature.start(viewModelScope, StrataCoreLogger { message -> logger.warn(message) })
         feature.news
             .onEach { news -> deliver(news) }
             .launchIn(viewModelScope)

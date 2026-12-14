@@ -36,3 +36,19 @@ kotlin {
 standards {
     coverageMinBound = 96
 }
+
+kover {
+    reports {
+        filters {
+            excludes {
+                // Обёртка системного вызова без логики — тест проверял бы JDK/Android.
+                // Появилась логика — исключение снимается, нужен тест.
+                classes(
+                    "io.github.nakulov.strata.navigation.log.StderrLogger",
+                    "io.github.nakulov.strata.navigation.log.AndroidLogger",
+                    "io.github.nakulov.strata.navigation.UuidSupplier",
+                )
+            }
+        }
+    }
+}

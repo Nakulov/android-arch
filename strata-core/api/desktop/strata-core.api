@@ -6,7 +6,8 @@ public abstract class io/github/nakulov/strata/core/Feature : io/github/nakulov/
 	protected final fun receive (Lio/github/nakulov/strata/core/action/Action;)V
 	public final fun restoreState (Lio/github/nakulov/strata/core/saving/StateDecoder;)V
 	public final fun saveState (Lio/github/nakulov/strata/core/saving/StateEncoder;)Ljava/lang/Object;
-	public final fun start (Lkotlinx/coroutines/CoroutineScope;)V
+	public final fun start (Lkotlinx/coroutines/CoroutineScope;Lio/github/nakulov/strata/core/log/StrataCoreLogger;)V
+	public static synthetic fun start$default (Lio/github/nakulov/strata/core/Feature;Lkotlinx/coroutines/CoroutineScope;Lio/github/nakulov/strata/core/log/StrataCoreLogger;ILjava/lang/Object;)V
 }
 
 public abstract class io/github/nakulov/strata/core/FeatureHandle {
@@ -55,12 +56,6 @@ public final class io/github/nakulov/strata/core/actor/Strategy : java/lang/Enum
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Lio/github/nakulov/strata/core/actor/Strategy;
 	public static fun values ()[Lio/github/nakulov/strata/core/actor/Strategy;
-}
-
-public final class io/github/nakulov/strata/core/log/StrataCore {
-	public static final field INSTANCE Lio/github/nakulov/strata/core/log/StrataCore;
-	public final fun getLogger ()Lio/github/nakulov/strata/core/log/StrataCoreLogger;
-	public final fun setLogger (Lio/github/nakulov/strata/core/log/StrataCoreLogger;)V
 }
 
 public abstract interface class io/github/nakulov/strata/core/log/StrataCoreLogger {
