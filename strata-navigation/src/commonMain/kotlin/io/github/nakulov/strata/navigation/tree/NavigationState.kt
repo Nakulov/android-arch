@@ -80,6 +80,12 @@ public data class NavigationState(
         return EntryTreeWalker.flattenAll(root)
     }
 
+    // Записи-контейнеры, в стеках которых лежит запись, — от внешнего к внутреннему; записи нет в дереве — пусто.
+    internal fun getContainerPath(entryId: String): List<StackEntry> {
+        return EntryTreeWalker.findContainerPathIn(root, entryId)
+            .orEmpty()
+    }
+
     private fun requireContainer(entryId: String): EntryContainer {
         val container = findEntry(entryId)
             ?.container

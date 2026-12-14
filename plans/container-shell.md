@@ -117,8 +117,8 @@
   - [x] Задача 2: сборщик `container<R>` и область оболочки
   - [x] Приёмка
 - PR 2: путь контейнеров записи в дереве
-  - [ ] Задача 3: `NavigationState.getContainerPath`
-  - [ ] Приёмка
+  - [x] Задача 3: `NavigationState.getContainerPath`
+  - [x] Приёмка
 - PR 3: оболочка контейнера вокруг сцен
   - [ ] Задача 4: декоратор сцены с оболочками контейнеров
   - [ ] Приёмка
@@ -454,7 +454,7 @@
 - Изменить: `commonMain/…/tree/NavigationState.kt:79-81` — `getContainerPath` после `getAllEntries`
 - Изменить: `commonTest/…/tree/NavigationStateSpec.kt` — случаи пути
 
-- [ ] 1. Тест: `NavigationStateSpec.kt` — после теста `getAllEntries` вложенного контейнера (стр. 111); импорты `INNER_FEED_ID`, `makeInnerTabsEntry` уже есть, добавить нет
+- [x] 1. Тест: `NavigationStateSpec.kt` — после теста `getAllEntries` вложенного контейнера (стр. 111); импорты `INNER_FEED_ID`, `makeInnerTabsEntry` уже есть, добавить нет
   ```kotlin
       withGivens(
           nameFn = { case -> "путь контейнеров: ${case.arg1}" },
@@ -475,7 +475,7 @@
       }
   ```
   (импорт `io.github.nakulov.strata.navigation.INNER_FEED_ID` добавить.)
-- [ ] 2. Минимальный код: `EntryTreeWalker.kt` — после `findEntryIn` (стр. 15)
+- [x] 2. Минимальный код: `EntryTreeWalker.kt` — после `findEntryIn` (стр. 15)
   ```kotlin
       fun findContainerPathIn(entries: List<StackEntry>, entryId: String): List<StackEntry>? {
           return entries.firstNotNullOfOrNull { entry ->
@@ -503,14 +503,14 @@
               .orEmpty()
       }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationStateSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе: «Путь контейнеров записи в дереве навигации»
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationStateSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе: «Путь контейнеров записи в дереве навигации»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: путь — от внешнего контейнера к вложенному
-- [ ] Крайние случаи обработаны: запись корня, сама запись-контейнер, отсутствующая запись — пустой путь
+- [x] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: путь — от внешнего контейнера к вложенному
+- [x] Крайние случаи обработаны: запись корня, сама запись-контейнер, отсутствующая запись — пустой путь
 
 ## PR 3: оболочка контейнера вокруг сцен
 **Объём:** `ContainerShell.kt`, `ContainerShellScene.kt`, `CreateContainerSceneDecorator.kt`, `TreeNavEntries.kt`, `RememberTreeNavEntries.kt`, `StrataNavHost.kt`, `ContainerTestShell.kt`, `StrataNavHostSpec.kt`, `StrataNavHostSpecData.kt`; ≈ 9 файлов

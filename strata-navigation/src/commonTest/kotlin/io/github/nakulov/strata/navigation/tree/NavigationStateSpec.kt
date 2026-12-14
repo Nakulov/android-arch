@@ -8,6 +8,7 @@ import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
 import io.github.nakulov.kotestkit.withGivens
 import io.github.nakulov.strata.navigation.FEED_ID
 import io.github.nakulov.strata.navigation.HOME_ID
+import io.github.nakulov.strata.navigation.INNER_FEED_ID
 import io.github.nakulov.strata.navigation.ITEM_ID
 import io.github.nakulov.strata.navigation.PROFILE_ID
 import io.github.nakulov.strata.navigation.TABS_ID
@@ -108,6 +109,23 @@ class NavigationStateSpec : BehaviorSpec({
         options = TestOptions(name = "все записи — и вложенного контейнера"),
     ) {
         makeNestedTreeState().getAllEntries()
+    }
+    withGivens(
+        nameFn = { case -> "путь контейнеров: ${case.arg1}" },
+        case(arg1 = HOME_ID, arg2 = emptyList<StackEntry>()),
+        case(arg1 = TABS_ID, arg2 = emptyList<StackEntry>()),
+        case(arg1 = ITEM_ID, arg2 = listOf(makeTreeTabsEntry())),
+        case(arg1 = MISSING_ID, arg2 = emptyList<StackEntry>()),
+    ) { entryId, expected ->
+        shouldReturnTest(expected) {
+            state.getContainerPath(entryId)
+        }
+    }
+    shouldReturnTest(
+        expected = listOf(makeNestedTabsEntry(), makeInnerTabsEntry()),
+        options = TestOptions(name = "путь контейнеров — от внешнего к вложенному"),
+    ) {
+        makeNestedTreeState().getContainerPath(INNER_FEED_ID)
     }
     shouldThrowWithMessageTest<IllegalArgumentException>(message = EMPTY_ROOT_MESSAGE) {
         NavigationState(root = emptyList())

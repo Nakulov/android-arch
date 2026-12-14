@@ -14,6 +14,16 @@ internal object EntryTreeWalker {
         }
     }
 
+    fun findContainerPathIn(entries: List<StackEntry>, entryId: String): List<StackEntry>? {
+        return entries.firstNotNullOfOrNull { entry ->
+            if (entry.id == entryId) {
+                emptyList()
+            } else {
+                findContainerPathInTabs(entry, entryId)
+            }
+        }
+    }
+
     fun findLocationIn(
         entries: List<StackEntry>,
         address: StackAddress,
@@ -85,6 +95,12 @@ internal object EntryTreeWalker {
     private fun findEntryInContainer(container: EntryContainer?, entryId: String): StackEntry? {
         return container?.tabs
             ?.firstNotNullOfOrNull { tab -> findEntryIn(tab.entries, entryId) }
+    }
+
+    private fun findContainerPathInTabs(entry: StackEntry, entryId: String): List<StackEntry>? {
+        val tabs = entry.container?.tabs ?: return null
+        val innerPath = tabs.firstNotNullOfOrNull { tab -> findContainerPathIn(tab.entries, entryId) }
+        return innerPath?.let { path -> listOf(entry) + path }
     }
 
     private fun findLocationInContainer(
