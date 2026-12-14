@@ -121,7 +121,7 @@
   - [x] Приёмка
 - PR 3: оболочка контейнера вокруг сцен
   - [x] Задача 4: декоратор сцены с оболочками контейнеров
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 4: панель оболочки на месте при переходах
   - [ ] Задача 5: опыт и `Modifier.containerPanel`
   - [ ] Задача 6: README — контейнер, оболочка, панель
@@ -930,9 +930,9 @@
 - [x] 6. Коммит — тест и код вместе: «Оболочка контейнера вокруг экранов вкладок»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: экран вкладки — в оболочке, вложенный — в двух
-- [ ] Крайние случаи обработаны: диалог из вкладки — без оболочки; экран вне контейнера — сцена без изменений (прежние сценарии `StrataNavHostSpec`)
+- [x] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: экран вкладки — в оболочке, вложенный — в двух
+- [x] Крайние случаи обработаны: диалог из вкладки — без оболочки; экран вне контейнера — сцена без изменений (прежние сценарии `StrataNavHostSpec`)
 
 ## PR 4: панель оболочки на месте при переходах
 **Объём:** `ContainerPanelTransition.kt`, `LocalContainerPanelTransition.kt`, `ContainerPanel.kt`, `ContainerPanelSpec.kt`, `StrataNavHost.kt`, `ContainerTestShell.kt`, `StrataNavHostSpec.kt`, `StrataNavHostSpecData.kt`, `README.md`; ≈ 9 файлов
