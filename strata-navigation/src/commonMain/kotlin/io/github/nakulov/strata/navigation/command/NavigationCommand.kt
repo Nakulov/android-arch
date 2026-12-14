@@ -6,7 +6,8 @@ import kotlin.reflect.KClass
 
 /**
  * Команда навигации — данные без логики: Router отдаёт её `Navigator.execute`, тест Router сравнивает команды через
- * `equals`. Применяется к стеку записи, от которой пришла; [OnParent] и [OnRoot] — к стеку выше и к корню.
+ * `equals`. Применяется к стеку записи, от которой пришла; [OnParent] и [OnRoot] — к стеку выше и к корню,
+ * [OnChild] — к активному стеку контейнера на вершине.
  */
 public sealed interface NavigationCommand {
 
@@ -53,6 +54,14 @@ public sealed interface NavigationCommand {
 
     /** [command] — корневому стеку. */
     public data class OnRoot(
+        public val command: NavigationCommand,
+    ) : NavigationCommand
+
+    /**
+     * [command] — активному стеку контейнера на вершине стека: Router мастера кладёт шаг `OnChild(Push(step))`.
+     * Адрес — от дерева на этом шаге `Sequence`: после `SelectTab` — выбранная вкладка. Не контейнер — ошибка.
+     */
+    public data class OnChild(
         public val command: NavigationCommand,
     ) : NavigationCommand
 

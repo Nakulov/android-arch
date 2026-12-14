@@ -105,9 +105,9 @@ PR 4 — `requireViewModel`:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: команда стеку шагов контейнера
-  - [ ] Задача 1: `OnChild` — активный стек контейнера на вершине
-  - [ ] Задача 2: README — `OnChild` и мастер
-  - [ ] Приёмка
+  - [x] Задача 1: `OnChild` — активный стек контейнера на вершине
+  - [x] Задача 2: README — `OnChild` и мастер
+  - [x] Приёмка
 - PR 2: хост знает хранилище ближайшего контейнера записи
   - [ ] Задача 3: реестр хранилищ контейнеров
   - [ ] Задача 4: хост пишет и раздаёт хранилища контейнеров
@@ -132,7 +132,7 @@ PR 4 — `requireViewModel`:
 - Изменить: `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/command/CommandReducer.kt:11,43,59` — адрес
 - Изменить: `strata-navigation/src/commonTest/kotlin/io/github/nakulov/strata/navigation/command/CommandReducerSpec.kt`, `CommandReducerSpecData.kt` — случаи
 
-- [ ] 1. Тест: `OnChild` — активный стек; `Sequence` после `SelectTab` — выбранная вкладка; не контейнер — ошибка.
+- [x] 1. Тест: `OnChild` — активный стек; `Sequence` после `SelectTab` — выбранная вкладка; не контейнер — ошибка.
   `CommandReducerSpecData.kt` — импорты общих данных `io.github.nakulov.strata.navigation.makeFeedEntry`, `io.github.nakulov.strata.navigation.makeProfileEntry`; в конец констант:
   ```kotlin
   const val ON_CHILD_NOT_CONTAINER_MESSAGE =
@@ -199,7 +199,7 @@ PR 4 — `requireViewModel`:
   }
   ```
   `makeCommandRootTarget()` — корень `[Home, Tabs]`, на вершине контейнер `TABS_ID` с активной `Feed`; `makeCommandFeedTarget()` — на вершине `Item`, не контейнер.
-- [ ] 2. Минимальный код.
+- [x] 2. Минимальный код.
   `NavigationCommand.kt` — KDoc интерфейса (строки 7-10):
   ```kotlin
   /**
@@ -237,31 +237,31 @@ PR 4 — `requireViewModel`:
           return target.copy(address = StackAddress.Tab(containerId = top.id, tab = container.activeTab))
       }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*CommandReducerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе: «OnChild — команда активному стеку контейнера на вершине»
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*CommandReducerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе: «OnChild — команда активному стеку контейнера на вершине»
 
 ### Задача 2: README — `OnChild` и мастер
 - Изменить: `strata-navigation/README.md:136-137` — строка таблицы и абзац
 
 Тест: не применим — документация.
-- [ ] 1. Строка таблицы после `OnParent`/`OnRoot` (строка 136):
+- [x] 1. Строка таблицы после `OnParent`/`OnRoot` (строка 136):
   ```markdown
   | `OnChild(command)`                        | команда активному стеку контейнера на вершине                    |
   ```
-- [ ] 2. Абзац после таблицы, перед «`execute` возвращает…» (строка 139):
+- [x] 2. Абзац после таблицы, перед «`execute` возвращает…» (строка 139):
   ```markdown
   Мастер — контейнер с одним стеком шагов: Router контейнера кладёт шаг `OnChild(Push(step))` и завершает мастер
   `Pop(result = …)` — контейнер на вершине своего стека, `OnParent` не нужен. Выбор вкладки и шаг в ней —
   `Sequence(SelectTab(tab), OnChild(Push(route)))`. На вершине не контейнер — ошибка, как у `SelectTab`.
   ```
-- [ ] 3. Коммит: «README: OnChild и шаги мастера»
+- [x] 3. Коммит: «README: OnChild и шаги мастера»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `OnChild` адресует активный стек контейнера на вершине
-- [ ] Крайние случаи обработаны: не контейнер — ошибка; в `Sequence` — адрес от дерева шага
-- [ ] Документация: `strata-navigation/README.md` — таблица команд
+- [x] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `OnChild` адресует активный стек контейнера на вершине
+- [x] Крайние случаи обработаны: не контейнер — ошибка; в `Sequence` — адрес от дерева шага
+- [x] Документация: `strata-navigation/README.md` — таблица команд
 
 ## PR 2: хост знает хранилище ближайшего контейнера записи
 **Объём:** `ContainerOwners.kt` + спека и данные — реестр; `LocalParentStoreOwner.kt` — хранилище в композиции; `HostEntryFactory.kt`, `RememberTreeNavEntries.kt`, `StrataNavHost.kt` — запись и чтение; `StrataNavHostSpec.kt`, `StrataNavHostSpecData.kt`, `HostEvents.kt`, `StepTestScreen.kt`, `ShellTestViewModel.kt` — UI-тест; ≈ 12 файлов — сверх лимита 10 по решению пользователя
