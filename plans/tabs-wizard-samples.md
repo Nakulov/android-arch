@@ -145,7 +145,7 @@
 - PR 1: общая сборка KMP-модуля и плагин модулей-примеров
   - [x] Задача 1: скрипт `strata.multiplatform`, `strata.library` на нём
   - [x] Задача 2: плагин `strata.sample.library`
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 2: пример «вкладки»
   - [ ] Задача 3: модуль `:sample:tabs`
   - [ ] Приёмка
@@ -305,9 +305,9 @@ strata-sample-library = { id = "strata.sample.library" }
 - [x] 4. Коммит — «Плагин модулей-примеров strata.sample.library».
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — `strata-*` собираются на `strata.multiplatform`, плагин примеров компилируется
-- [ ] Крайние случаи обработаны: `publishToMavenLocal` проходит
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — `strata-*` собираются на `strata.multiplatform`, плагин примеров компилируется
+- [x] Крайние случаи обработаны: `publishToMavenLocal` проходит
 
 ## PR 2: пример «вкладки»
 **Объём:** `settings.gradle.kts`, `sample/tabs/` — 6 файлов кода и сборки, 2 теста; ≈ 9 файлов
