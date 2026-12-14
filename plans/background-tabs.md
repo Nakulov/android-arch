@@ -96,7 +96,7 @@ PR 2 ≈ 5 файлов вместо ≈ 6 в «Объёме изменений�
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: все записи дерева живут
-  - [ ] Задача 1: обход всех записей дерева
+  - [x] Задача 1: обход всех записей дерева
   - [ ] Задача 2: хост декорирует все записи дерева
   - [ ] Приёмка
 - PR 2: «назад» по дереву на корне контейнера
@@ -116,7 +116,7 @@ PR 2 ≈ 5 файлов вместо ≈ 6 в «Объёме изменений�
 - Изменить: `strata-navigation/src/commonTest/kotlin/io/github/nakulov/strata/navigation/NavigationSpecData.kt` — `makeTreeTabsEntry()`
 - Изменить: `strata-navigation/src/commonTest/kotlin/io/github/nakulov/strata/navigation/tree/NavigationStateSpec.kt` — случай всех записей
 
-- [ ] 1. Тест: все записи дерева «главная + вкладки» в прямом порядке — главная, контейнер, лента, элемент, профиль.
+- [x] 1. Тест: все записи дерева «главная + вкладки» в прямом порядке — главная, контейнер, лента, элемент, профиль.
   В `NavigationSpecData.kt` — после `makeTreeState()`:
   ```kotlin
   fun makeTreeTabsEntry(): StackEntry {
@@ -137,7 +137,7 @@ PR 2 ≈ 5 файлов вместо ≈ 6 в «Объёме изменений�
       state.getAllEntries()
   }
   ```
-- [ ] 2. Минимальный код: обход и функция дерева.
+- [x] 2. Минимальный код: обход и функция дерева.
   В `EntryTreeWalker.kt` — после `flattenVisible`:
   ```kotlin
   fun flattenAll(entries: List<StackEntry>): List<StackEntry> {
@@ -156,9 +156,9 @@ PR 2 ≈ 5 файлов вместо ≈ 6 в «Объёме изменений�
       return EntryTreeWalker.flattenAll(root)
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationStateSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе: «Обход всех записей дерева навигации»
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationStateSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе: «Обход всех записей дерева навигации»
 
 ### Задача 2: хост декорирует все записи дерева
 - Создать: `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/host/RememberTreeNavEntries.kt` — декорирование записей дерева

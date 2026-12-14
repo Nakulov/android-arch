@@ -19,6 +19,7 @@ import io.github.nakulov.strata.navigation.makeHomeOnlyState
 import io.github.nakulov.strata.navigation.makeItemEntry
 import io.github.nakulov.strata.navigation.makeProfileEntry
 import io.github.nakulov.strata.navigation.makeTreeState
+import io.github.nakulov.strata.navigation.makeTreeTabsEntry
 import io.kotest.core.spec.style.BehaviorSpec
 
 class NavigationStateSpec : BehaviorSpec({
@@ -78,6 +79,17 @@ class NavigationStateSpec : BehaviorSpec({
     }
     shouldReturnTest(expected = listOf(makeHomeEntry(), makeFeedEntry(), makeItemEntry())) {
         state.getVisibleEntries()
+    }
+    shouldReturnTest(
+        expected = listOf(
+            makeHomeEntry(),
+            makeTreeTabsEntry(),
+            makeFeedEntry(),
+            makeItemEntry(),
+            makeProfileEntry(),
+        ),
+    ) {
+        state.getAllEntries()
     }
     shouldThrowWithMessageTest<IllegalArgumentException>(message = EMPTY_ROOT_MESSAGE) {
         NavigationState(root = emptyList())
