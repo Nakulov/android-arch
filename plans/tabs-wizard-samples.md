@@ -157,7 +157,7 @@
   - [x] Приёмка
 - PR 5: мастер на экране
   - [x] Задача 6: оболочка, шаги и фабрики мастера
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 6: примеры на главном экране демо
   - [ ] Задача 7: подключение к `app-desktop`
   - [ ] Задача 8: подключение к `app-android`
@@ -1558,10 +1558,10 @@ private fun createContainer(): ScreenFactory<WizardRoute.Container> {
 - [x] 5. Коммит — тест и код вместе: «Мастер на экране: оболочка, шаги, фабрики».
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — пример «мастер» собирается на Android и десктопе, UI-тест зелёный
-- [ ] Крайние случаи обработаны: шаг-диалог видит ViewModel контейнера, завершение снимает мастер с результатом
-- [ ] Запустить `./gradlew check -Pstrata.useArtifacts` после `./gradlew publishToMavenLocal` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — пример «мастер» собирается на Android и десктопе, UI-тест зелёный
+- [x] Крайние случаи обработаны: шаг-диалог видит ViewModel контейнера, завершение снимает мастер с результатом
+- [x] Запустить `./gradlew check -Pstrata.useArtifacts` после `./gradlew publishToMavenLocal` — `BUILD SUCCESSFUL`
 
 ## PR 6: примеры на главном экране демо
 **Объём:** `sample/app-desktop/` — 4 файла, `sample/app-android/` — 2 файла, `gradle/libs.versions.toml`; ≈ 7 файлов
