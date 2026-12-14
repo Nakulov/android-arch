@@ -161,7 +161,7 @@
 - PR 6: примеры на главном экране демо
   - [x] Задача 7: подключение к `app-desktop`
   - [x] Задача 8: подключение к `app-android`
-  - [ ] Задача 9: стандарты 1.4.0
+  - [x] Задача 9: стандарты 1.4.0
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -1703,10 +1703,10 @@ private fun createHomeScreen(): ScreenFactory<DemoRoute.Home> {
 
 Тест: не применим — меняется только версия сборки; проверяет `./gradlew check`.
 
-- [ ] 1. `gradle/libs.versions.toml` — `standards = "1.4.0"`; в комментарии над `detekt` — `conventions:1.4.0`.
-- [ ] 2. Сверить `detekt`: версия `dev.detekt:detekt-gradle-plugin` в выводе `./gradlew -p build-logic dependencies --configuration runtimeClasspath`. Отличается от `detekt` в `libs.versions.toml` — поставить её.
-- [ ] 3. Запустить `./gradlew check` — `BUILD SUCCESSFUL`. Упал на новых правилах стандартов — исправить код по правилу, в бейзлайн не добавлять.
-- [ ] 4. Коммит — «Стандарты 1.4.0».
+- [x] 1. `gradle/libs.versions.toml` — `standards = "1.4.0"`; в комментарии над `detekt` — `conventions:1.4.0`.
+- [x] 2. Сверить `detekt`: версия `dev.detekt:detekt-gradle-plugin` в выводе `./gradlew -p build-logic dependencies --configuration runtimeClasspath`. Отличается от `detekt` в `libs.versions.toml` — поставить её.
+- [x] 3. Запустить `./gradlew check` — `BUILD SUCCESSFUL`. Упал на новых правилах стандартов — исправить код по правилу, в бейзлайн не добавлять.
+- [x] 4. Коммит — «Стандарты 1.4.0».
 
 ### Приёмка
 - [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
