@@ -120,7 +120,7 @@ sample — навигация демо отдельно от точки вход
   - [x] Задача 3: обработка действий → `core.actor`
   - [x] Задача 4: реакции на Effect → `core.processor`
   - [x] Задача 5: сохранение состояния → `core.saving`
-  - [ ] Задача 6: лог ядра → `core.log`
+  - [x] Задача 6: лог ядра → `core.log`
   - [ ] Задача 7: лог навигации → `navigation.log`
   - [ ] Задача 8: хелперы build-logic по зонам
   - [ ] Задача 9: навигация демо в sample → `navigation`
@@ -265,14 +265,14 @@ sample — навигация демо отдельно от точки вход
 - Изменить (импорты): `CM/Feature.kt`, `CT/FeatureSpec.kt`
 - Изменить: `strata-core/api/{android,desktop}/strata-core.api`
 
-- [ ] 1. Перенос: `mkdir -p` пяти папок `log` (commonMain, androidMain, desktopMain, desktopTest, androidHostTest), затем `git mv` семи файлов. В каждом `package P.core` → `package P.core.log`. Expect и оба actual переезжают вместе: им нужен общий пакет.
-- [ ] 2. Импорты:
+- [x] 1. Перенос: `mkdir -p` пяти папок `log` (commonMain, androidMain, desktopMain, desktopTest, androidHostTest), затем `git mv` семи файлов. В каждом `package P.core` → `package P.core.log`. Expect и оба actual переезжают вместе: им нужен общий пакет.
+- [x] 2. Импорты:
   - `CM/Feature.kt`: +`P.core.log.StrataCore`
   - `CT/FeatureSpec.kt`: +`P.core.log.StrataCore`, `P.core.log.StrataCoreLogger`
-- [ ] 3. Дамп API: `./gradlew :strata-core:updateLegacyAbi` — `BUILD SUCCESSFUL`; проверка как в задаче 2, шаг 3: обычные `+`/`-` — только смена пути `StrataCore`, `StrataCoreLogger` на `…/core/log/…`
-- [ ] 4. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL` (в том числе обе `PlatformLoggerSpec`)
-- [ ] 5. Проверки языка — входят в `check` шага 4
-- [ ] 6. Коммит «Лог ядра — в пакет core.log»
+- [x] 3. Дамп API: `./gradlew :strata-core:updateLegacyAbi` — `BUILD SUCCESSFUL`; проверка как в задаче 2, шаг 3: обычные `+`/`-` — только смена пути `StrataCore`, `StrataCoreLogger` на `…/core/log/…`
+- [x] 4. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL` (в том числе обе `PlatformLoggerSpec`)
+- [x] 5. Проверки языка — входят в `check` шага 4
+- [x] 6. Коммит «Лог ядра — в пакет core.log»
 
 ### Задача 7: лог навигации → `navigation.log`
 Сокращение `N` = `strata-navigation/src/<sourceSet>/kotlin/io/github/nakulov/strata/navigation`.

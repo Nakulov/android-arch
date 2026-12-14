@@ -23,16 +23,6 @@ public abstract interface class io/github/nakulov/strata/core/Reducer {
 	public abstract fun reduce (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 }
 
-public final class io/github/nakulov/strata/core/StrataCore {
-	public static final field INSTANCE Lio/github/nakulov/strata/core/StrataCore;
-	public final fun getLogger ()Lio/github/nakulov/strata/core/StrataCoreLogger;
-	public final fun setLogger (Lio/github/nakulov/strata/core/StrataCoreLogger;)V
-}
-
-public abstract interface class io/github/nakulov/strata/core/StrataCoreLogger {
-	public abstract fun warn (Ljava/lang/String;)V
-}
-
 public abstract interface annotation class io/github/nakulov/strata/core/StrataTestApi : java/lang/annotation/Annotation {
 }
 
@@ -65,6 +55,16 @@ public final class io/github/nakulov/strata/core/actor/Strategy : java/lang/Enum
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Lio/github/nakulov/strata/core/actor/Strategy;
 	public static fun values ()[Lio/github/nakulov/strata/core/actor/Strategy;
+}
+
+public final class io/github/nakulov/strata/core/log/StrataCore {
+	public static final field INSTANCE Lio/github/nakulov/strata/core/log/StrataCore;
+	public final fun getLogger ()Lio/github/nakulov/strata/core/log/StrataCoreLogger;
+	public final fun setLogger (Lio/github/nakulov/strata/core/log/StrataCoreLogger;)V
+}
+
+public abstract interface class io/github/nakulov/strata/core/log/StrataCoreLogger {
+	public abstract fun warn (Ljava/lang/String;)V
 }
 
 public abstract interface class io/github/nakulov/strata/core/processor/PostProcessor {

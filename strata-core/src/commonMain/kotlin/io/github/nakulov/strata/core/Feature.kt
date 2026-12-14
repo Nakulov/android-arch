@@ -2,6 +2,7 @@ package io.github.nakulov.strata.core
 
 import io.github.nakulov.strata.core.action.Action
 import io.github.nakulov.strata.core.actor.Actor
+import io.github.nakulov.strata.core.log.StrataCore
 import io.github.nakulov.strata.core.processor.PostProcessor
 import io.github.nakulov.strata.core.processor.PreProcessor
 import io.github.nakulov.strata.core.processor.Reaction
