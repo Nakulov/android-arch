@@ -147,8 +147,8 @@
   - [x] Задача 2: плагин `strata.sample.library`
   - [x] Приёмка
 - PR 2: пример «вкладки»
-  - [ ] Задача 3: модуль `:sample:tabs`
-  - [ ] Приёмка
+  - [x] Задача 3: модуль `:sample:tabs`
+  - [x] Приёмка
 - PR 3: общая фича мастера
   - [ ] Задача 4: модуль `:sample:wizard` с общей фичей
   - [ ] Приёмка
@@ -319,7 +319,7 @@ strata-sample-library = { id = "strata.sample.library" }
 
 Новый код. Пути кода — `sample/tabs/src/commonMain/kotlin/io/github/nakulov/strata/sample/tabs/`.
 
-- [ ] 1. Тест. `TabsScreensSpecData.kt`:
+- [x] 1. Тест. `TabsScreensSpecData.kt`:
 ```kotlin
 package io.github.nakulov.strata.sample.tabs
 
@@ -441,7 +441,7 @@ class TabsScreensSpec : BehaviorSpec({
     }
 })
 ```
-- [ ] 2. Минимальный код. `settings.gradle.kts` — после строки 72:
+- [x] 2. Минимальный код. `settings.gradle.kts` — после строки 72:
 ```kotlin
 include(":sample:tabs")
 ```
@@ -686,15 +686,15 @@ internal fun NoteDialog() {
     }
 }
 ```
-- [ ] 3. Запустить `./gradlew :sample:tabs:desktopTest --tests '*TabsScreensSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 4. Запустить `./gradlew :sample:tabs:check` — `BUILD SUCCESSFUL`. Падает `koverVerify` с `lines covered percentage is <N>` — `coverageMinBound = <N>` с округлением вниз, прогон снова.
-- [ ] 5. Коммит — тест и код вместе: «Пример «вкладки»».
+- [x] 3. Запустить `./gradlew :sample:tabs:desktopTest --tests '*TabsScreensSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 4. Запустить `./gradlew :sample:tabs:check` — `BUILD SUCCESSFUL`. Падает `koverVerify` с `lines covered percentage is <N>` — `coverageMinBound = <N>` с округлением вниз, прогон снова.
+- [x] 5. Коммит — тест и код вместе: «Пример «вкладки»».
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — пример «вкладки» собирается на Android и десктопе, UI-тест зелёный
-- [ ] Крайние случаи обработаны: повторный тап, «назад» с нестартовой вкладки, закрытие диалога
-- [ ] Запустить `./gradlew check -Pstrata.useArtifacts` после `./gradlew publishToMavenLocal` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — пример «вкладки» собирается на Android и десктопе, UI-тест зелёный
+- [x] Крайние случаи обработаны: повторный тап, «назад» с нестартовой вкладки, закрытие диалога
+- [x] Запустить `./gradlew check -Pstrata.useArtifacts` после `./gradlew publishToMavenLocal` — `BUILD SUCCESSFUL`
 
 ## PR 3: общая фича мастера
 **Объём:** `settings.gradle.kts`, `sample/wizard/` — 8 файлов кода и сборки, 1 тест; ≈ 10 файлов
