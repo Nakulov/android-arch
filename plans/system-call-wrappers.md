@@ -121,7 +121,7 @@
   - [x] Задача 6: `StrataViewModel` передаёт фичам лог экрана
   - [x] Приёмка
 - PR 3: обёртки screen и navigation без тестов
-  - [ ] Задача 7: обёртки strata-screen — вне покрытия
+  - [x] Задача 7: обёртки strata-screen — вне покрытия
   - [ ] Задача 8: обёртки лога strata-navigation — вне покрытия
   - [ ] Задача 9: `UuidSupplier` — вне покрытия
   - [ ] Приёмка
@@ -441,8 +441,8 @@
 
 Тест: не применим — удаляются тесты обёрток; проверка — порог kover в `check`.
 
-- [ ] 1. Удалить четыре файла: `git rm` с путями выше
-- [ ] 2. `strata-screen/build.gradle.kts` — в блоке `excludes` после `classes(…RememberHideReasonSource_androidKt…)`:
+- [x] 1. Удалить четыре файла: `git rm` с путями выше
+- [x] 2. `strata-screen/build.gradle.kts` — в блоке `excludes` после `classes(…RememberHideReasonSource_androidKt…)`:
   ```kotlin
                   // Обёртка системного вызова без логики — тест проверял бы JDK/Android.
                   // Появилась логика — исключение снимается, нужен тест.
@@ -451,8 +451,8 @@
                       "io.github.nakulov.strata.screen.log.AndroidLogger",
                   )
   ```
-- [ ] 3. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL` (порог `coverageMinBound = 99` не снижен)
-- [ ] 4. Коммит
+- [x] 3. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL` (порог `coverageMinBound = 99` не снижен)
+- [x] 4. Коммит
 
 ### Задача 8: обёртки лога strata-navigation — вне покрытия
 - Удалить: `strata-navigation/src/desktopTest/kotlin/io/github/nakulov/strata/navigation/log/StderrLoggerSpec.kt`
