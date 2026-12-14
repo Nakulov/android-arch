@@ -3,6 +3,8 @@ package io.github.nakulov.strata.core
 import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.withGivens
+import io.github.nakulov.strata.core.fixture.FIRST_ID
+import io.github.nakulov.strata.core.fixture.INITIAL_STATE
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.mockk.every

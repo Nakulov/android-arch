@@ -5,6 +5,10 @@ import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
 import io.github.nakulov.kotestkit.withGivens
+import io.github.nakulov.strata.core.fixture.FIRST_ID
+import io.github.nakulov.strata.core.fixture.INITIAL_STATE
+import io.github.nakulov.strata.core.fixture.SECOND_ID
+import io.github.nakulov.strata.core.fixture.TestAction
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.mockk.confirmVerified

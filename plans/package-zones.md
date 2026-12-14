@@ -115,7 +115,7 @@ sample — навигация демо отдельно от точки вход
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: пакеты репозитория разложены по зонам ответственности
-  - [ ] Задача 1: фикстуры тестов ядра → `core.fixture`
+  - [x] Задача 1: фикстуры тестов ядра → `core.fixture`
   - [ ] Задача 2: маркеры действий → `core.action`
   - [ ] Задача 3: обработка действий → `core.actor`
   - [ ] Задача 4: реакции на Effect → `core.processor`
@@ -143,12 +143,12 @@ sample — навигация демо отдельно от точки вход
 - Изменить (перенос): `CT/{TestAction,TestFeature,RecordingFeatureHandle,CoreSpecData}.kt` → `CT/fixture/`
 - Изменить (импорты): `CT/{ActorSpec,ActorSpecData,FeatureHandleSpec,FeatureSpec,FeatureSpecData,ReactionSpec,SaverSpec}.kt`
 
-- [ ] 1. Перенос: `mkdir -p strata-core/src/commonTest/kotlin/io/github/nakulov/strata/core/fixture`, затем `git mv` каждого из четырёх файлов в эту папку. В каждом `package P.core` → `package P.core.fixture`. Импорты:
+- [x] 1. Перенос: `mkdir -p strata-core/src/commonTest/kotlin/io/github/nakulov/strata/core/fixture`, затем `git mv` каждого из четырёх файлов в эту папку. В каждом `package P.core` → `package P.core.fixture`. Импорты:
   - `CT/fixture/TestAction.kt`: +`P.core.Action`, `P.core.Internal`, `P.core.Wish`
   - `CT/fixture/TestFeature.kt`: +`P.core.Actor`, `P.core.Feature`, `P.core.PostProcessor`, `P.core.PreProcessor`, `P.core.Saver`
   - `CT/fixture/RecordingFeatureHandle.kt`: +`P.core.FeatureHandle`, `P.core.StrataTestApi`
   - `CT/fixture/CoreSpecData.kt`: импортов нет — `Wish` и `Internal` упоминаются только в строке `AMBIGUOUS_MESSAGE`
-- [ ] 2. Импорты оставшихся спек:
+- [x] 2. Импорты оставшихся спек:
   - `CT/ActorSpec.kt`: +`P.core.fixture.FIRST_ID`, `P.core.fixture.INITIAL_STATE`, `P.core.fixture.SECOND_ID`, `P.core.fixture.TestAction`
   - `CT/ActorSpecData.kt`: +`P.core.fixture.TestAction`
   - `CT/FeatureHandleSpec.kt`: +`P.core.fixture.AMBIGUOUS_MESSAGE`, `P.core.fixture.FIRST_ID`, `P.core.fixture.RecordingFeatureHandle`, `P.core.fixture.TestAction`
@@ -156,9 +156,9 @@ sample — навигация демо отдельно от точки вход
   - `CT/FeatureSpecData.kt`: +`P.core.fixture.TestAction`
   - `CT/ReactionSpec.kt`: +`P.core.fixture.AMBIGUOUS_MESSAGE`, `P.core.fixture.TestAction`
   - `CT/SaverSpec.kt`: +`P.core.fixture.FIRST_ID`, `P.core.fixture.INITIAL_STATE`
-- [ ] 3. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL` (падение: `Unresolved reference: <имя>` — см. «Правила правки файла»)
-- [ ] 4. Проверки языка уже входят в `check` шага 3 (detekt, порог покрытия)
-- [ ] 5. Коммит «Фикстуры тестов ядра — в пакет core.fixture»
+- [x] 3. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL` (падение: `Unresolved reference: <имя>` — см. «Правила правки файла»)
+- [x] 4. Проверки языка уже входят в `check` шага 3 (detekt, порог покрытия)
+- [x] 5. Коммит «Фикстуры тестов ядра — в пакет core.fixture»
 
 ### Задача 2: маркеры действий → `core.action`
 - Изменить (перенос): `CM/{Action,Wish,Internal}.kt` → `CM/action/`

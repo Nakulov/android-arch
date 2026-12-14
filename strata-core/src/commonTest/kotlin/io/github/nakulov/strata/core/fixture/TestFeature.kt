@@ -1,4 +1,10 @@
-package io.github.nakulov.strata.core
+package io.github.nakulov.strata.core.fixture
+
+import io.github.nakulov.strata.core.Actor
+import io.github.nakulov.strata.core.Feature
+import io.github.nakulov.strata.core.PostProcessor
+import io.github.nakulov.strata.core.PreProcessor
+import io.github.nakulov.strata.core.Saver
 
 class TestFeature(
     actor: Actor<TestAction, Int, Int>,

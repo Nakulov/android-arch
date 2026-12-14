@@ -1,5 +1,6 @@
 package io.github.nakulov.strata.core
 
+import io.github.nakulov.strata.core.fixture.TestAction
 import kotlinx.coroutines.flow.Flow
 
 const val RELOADED_EFFECT = 10

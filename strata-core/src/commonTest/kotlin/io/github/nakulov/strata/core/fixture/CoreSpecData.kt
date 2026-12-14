@@ -1,4 +1,4 @@
-package io.github.nakulov.strata.core
+package io.github.nakulov.strata.core.fixture
 
 const val INITIAL_STATE = 0
 const val FIRST_ID = 1

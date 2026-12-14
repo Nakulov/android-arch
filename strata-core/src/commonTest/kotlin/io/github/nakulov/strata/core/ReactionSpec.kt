@@ -2,6 +2,8 @@ package io.github.nakulov.strata.core
 
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
+import io.github.nakulov.strata.core.fixture.AMBIGUOUS_MESSAGE
+import io.github.nakulov.strata.core.fixture.TestAction
 import io.kotest.core.spec.style.BehaviorSpec
 
 private const val NEWS_TEXT = "новость"
