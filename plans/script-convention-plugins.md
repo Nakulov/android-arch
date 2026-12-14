@@ -83,7 +83,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: convention-плагины — скрипты `*.gradle.kts`
-  - [ ] Задача 1: Плагины на classpath из build-logic
+  - [x] Задача 1: Плагины на classpath из build-logic
   - [ ] Задача 2: strata.compose и strata.serialization скриптами
   - [ ] Задача 3: strata.library скриптом с типизированным каталогом
   - [ ] Задача 4: Плагины приложений sample скриптами
@@ -101,8 +101,8 @@
 - Удалить: `build.gradle.kts`
 - Изменить: `gradle/libs.versions.toml:21-22` — удалить записи, которые заменили маркеры
 
-- [ ] 1. Тест: не применим — поведение сборки без Gradle TestKit (вне задачи); проверка — сборка шага 3: классы плагинов подключают чужие плагины по id уже с classpath `build-logic`.
-- [ ] 2. Код.
+- [x] 1. Тест: не применим — поведение сборки без Gradle TestKit (вне задачи); проверка — сборка шага 3: классы плагинов подключают чужие плагины по id уже с classpath `build-logic`.
+- [x] 2. Код.
   `build-logic/settings.gradle.kts` — блок `repositories` (строки 2–6) целиком:
   ```kotlin
       repositories {
@@ -154,9 +154,9 @@
   # Build logic
   detekt-gradle-plugin = { module = "dev.detekt:detekt-gradle-plugin", version.ref = "detekt" }
   ```
-- [ ] 3. Запустить `./gradlew build` — `BUILD SUCCESSFUL`; падение `Plugin [id: '…'] was not found` — маркер не на classpath `build-logic`.
-- [ ] 4. Проверки языка: `./gradlew build` шага 3 включает `check` всех модулей (detekt, покрытие); `build-logic` под detekt стандарта не входит — `standards.kotlin` в нём не применён.
-- [ ] 5. Коммит: «Плагины сборки на classpath из build-logic»
+- [x] 3. Запустить `./gradlew build` — `BUILD SUCCESSFUL`; падение `Plugin [id: '…'] was not found` — маркер не на classpath `build-logic`.
+- [x] 4. Проверки языка: `./gradlew build` шага 3 включает `check` всех модулей (detekt, покрытие); `build-logic` под detekt стандарта не входит — `standards.kotlin` в нём не применён.
+- [x] 5. Коммит: «Плагины сборки на classpath из build-logic»
 
 ### Задача 2: strata.compose и strata.serialization скриптами
 - Создать: `build-logic/convention/src/main/kotlin/strata.compose.gradle.kts` — Compose в библиотечном модуле
