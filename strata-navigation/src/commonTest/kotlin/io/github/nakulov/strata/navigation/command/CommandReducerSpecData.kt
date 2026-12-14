@@ -6,7 +6,9 @@ import io.github.nakulov.strata.navigation.ITEM_ID
 import io.github.nakulov.strata.navigation.ITEM_KEY
 import io.github.nakulov.strata.navigation.TABS_ID
 import io.github.nakulov.strata.navigation.TestRoute
+import io.github.nakulov.strata.navigation.makeFeedEntry
 import io.github.nakulov.strata.navigation.makeHomeOnlyState
+import io.github.nakulov.strata.navigation.makeProfileEntry
 import io.github.nakulov.strata.navigation.tree.EntryContainer
 import io.github.nakulov.strata.navigation.tree.NavigationState
 import io.github.nakulov.strata.navigation.tree.StackAddress
@@ -23,6 +25,8 @@ const val SOURCE_GONE_MESSAGE =
 const val SOURCE_NOT_ON_TOP_MESSAGE =
     "Команда от записи не на вершине своего стека: над экраном открыт другой (диалог, экран)"
 const val ON_PARENT_AT_ROOT_MESSAGE = "OnParent в корневом стеке: у корня нет уровня выше"
+const val ON_CHILD_NOT_CONTAINER_MESSAGE =
+    "OnChild: на вершине стека не контейнер — стек шагов адресует Router контейнера"
 
 fun makeCommandTreeState(): NavigationState {
     val tabs = StackEntry(
@@ -100,6 +104,42 @@ fun makePopThenOnParentSequence(): NavigationCommand {
         commands = listOf(
             NavigationCommand.Pop(),
             NavigationCommand.OnParent(command = NavigationCommand.Pop()),
+        ),
+    )
+}
+
+// Контейнер с лентой и профилем, активен профиль: дерево после SelectTab(Profile).
+fun makeProfileTreeState(): NavigationState {
+    val tabs = StackEntry(
+        id = TABS_ID,
+        route = TestRoute.Tabs,
+        container = EntryContainer(
+            tabs = listOf(
+                TabStack(tab = TestRoute.Feed, entries = listOf(makeFeedEntry())),
+                TabStack(tab = TestRoute.Profile, entries = listOf(makeProfileEntry())),
+            ),
+            activeTab = TestRoute.Profile,
+        ),
+    )
+    return NavigationState(root = listOf(tabs))
+}
+
+internal fun makeProfileApplied(): Reduction {
+    return Reduction.Applied(state = makeProfileTreeState(), warnings = listOf(FIRST_WARNING))
+}
+
+internal fun makeCommandProfileTarget(): StackTarget {
+    return StackTarget(
+        state = makeProfileTreeState(),
+        address = StackAddress.Tab(containerId = TABS_ID, tab = TestRoute.Profile),
+    )
+}
+
+fun makeSelectProfileThenStepSequence(): NavigationCommand {
+    return NavigationCommand.Sequence(
+        commands = listOf(
+            NavigationCommand.SelectTab(tab = TestRoute.Profile),
+            NavigationCommand.OnChild(command = NavigationCommand.Push(route = TestRoute.Picker)),
         ),
     )
 }

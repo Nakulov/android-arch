@@ -105,7 +105,7 @@ PR 4 — `requireViewModel`:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: команда стеку шагов контейнера
-  - [ ] Задача 1: `OnChild` — активный стек контейнера на вершине
+  - [x] Задача 1: `OnChild` — активный стек контейнера на вершине
   - [ ] Задача 2: README — `OnChild` и мастер
   - [ ] Приёмка
 - PR 2: хост знает хранилище ближайшего контейнера записи
@@ -132,7 +132,7 @@ PR 4 — `requireViewModel`:
 - Изменить: `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/command/CommandReducer.kt:11,43,59` — адрес
 - Изменить: `strata-navigation/src/commonTest/kotlin/io/github/nakulov/strata/navigation/command/CommandReducerSpec.kt`, `CommandReducerSpecData.kt` — случаи
 
-- [ ] 1. Тест: `OnChild` — активный стек; `Sequence` после `SelectTab` — выбранная вкладка; не контейнер — ошибка.
+- [x] 1. Тест: `OnChild` — активный стек; `Sequence` после `SelectTab` — выбранная вкладка; не контейнер — ошибка.
   `CommandReducerSpecData.kt` — импорты общих данных `io.github.nakulov.strata.navigation.makeFeedEntry`, `io.github.nakulov.strata.navigation.makeProfileEntry`; в конец констант:
   ```kotlin
   const val ON_CHILD_NOT_CONTAINER_MESSAGE =
@@ -199,7 +199,7 @@ PR 4 — `requireViewModel`:
   }
   ```
   `makeCommandRootTarget()` — корень `[Home, Tabs]`, на вершине контейнер `TABS_ID` с активной `Feed`; `makeCommandFeedTarget()` — на вершине `Item`, не контейнер.
-- [ ] 2. Минимальный код.
+- [x] 2. Минимальный код.
   `NavigationCommand.kt` — KDoc интерфейса (строки 7-10):
   ```kotlin
   /**
@@ -237,9 +237,9 @@ PR 4 — `requireViewModel`:
           return target.copy(address = StackAddress.Tab(containerId = top.id, tab = container.activeTab))
       }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*CommandReducerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе: «OnChild — команда активному стеку контейнера на вершине»
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*CommandReducerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе: «OnChild — команда активному стеку контейнера на вершине»
 
 ### Задача 2: README — `OnChild` и мастер
 - Изменить: `strata-navigation/README.md:136-137` — строка таблицы и абзац
