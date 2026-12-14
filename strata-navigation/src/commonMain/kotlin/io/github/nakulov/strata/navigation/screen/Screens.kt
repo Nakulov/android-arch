@@ -43,7 +43,7 @@ public class Screens(
     }
 
     internal fun findTabs(route: Route): List<Route>? {
-        return requireFactory(route).tabs
+        return requireFactory(route).findRouteTabs(route)
     }
 
     internal fun requireDeclaredResult(route: Route, result: NavigationResult) {

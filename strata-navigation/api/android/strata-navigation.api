@@ -170,6 +170,10 @@ public abstract interface class io/github/nakulov/strata/navigation/holder/Navig
 	public abstract fun execute (Lio/github/nakulov/strata/navigation/command/NavigationCommand;)Lio/github/nakulov/strata/navigation/command/CommandResult;
 }
 
+public final class io/github/nakulov/strata/navigation/host/ContainerPanelKt {
+	public static final fun containerPanel (Landroidx/compose/ui/Modifier;Lio/github/nakulov/strata/navigation/screen/ContainerScope;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/Modifier;
+}
+
 public final class io/github/nakulov/strata/navigation/host/LocalNavHostLifecycleOwnerKt {
 	public static final fun getLocalNavHostLifecycleOwner ()Landroidx/compose/runtime/ProvidableCompositionLocal;
 }
@@ -207,6 +211,13 @@ public abstract interface class io/github/nakulov/strata/navigation/log/StrataNa
 	public abstract fun warn (Ljava/lang/String;)V
 }
 
+public final class io/github/nakulov/strata/navigation/screen/ContainerScope {
+	public static final field $stable I
+	public final fun Content (Landroidx/compose/runtime/Composer;I)V
+	public final fun getActiveTab ()Lio/github/nakulov/strata/navigation/Route;
+	public final fun getTabs ()Ljava/util/List;
+}
+
 public final class io/github/nakulov/strata/navigation/screen/DialogPresentation : io/github/nakulov/strata/navigation/screen/Presentation {
 	public static final field $stable I
 	public fun <init> ()V
@@ -231,6 +242,12 @@ public final class io/github/nakulov/strata/navigation/screen/FullScreenPresenta
 	public fun getMetadata ()Ljava/util/Map;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/nakulov/strata/navigation/screen/LambdaContainerFactory : io/github/nakulov/strata/navigation/screen/ScreenFactory {
+	public static final field $stable I
+	public fun <init> (Lkotlin/reflect/KClass;Lkotlinx/serialization/KSerializer;Lio/github/nakulov/strata/navigation/screen/ResultType;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function4;)V
+	public fun Content (Lio/github/nakulov/strata/navigation/Route;Landroidx/compose/runtime/Composer;I)V
 }
 
 public final class io/github/nakulov/strata/navigation/screen/LambdaScreenFactory : io/github/nakulov/strata/navigation/screen/ScreenFactory {

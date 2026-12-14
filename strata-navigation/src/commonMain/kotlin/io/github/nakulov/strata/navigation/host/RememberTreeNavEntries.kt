@@ -8,13 +8,14 @@ import androidx.navigation3.runtime.rememberDecoratedNavEntries
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import io.github.nakulov.strata.navigation.Route
 import io.github.nakulov.strata.navigation.tree.NavigationState
+import io.github.nakulov.strata.navigation.tree.StackEntry
 
 // Декораторы Nav3 очищают ViewModel и rememberSaveable записи, ушедшей из их списка, — поэтому в список идут все
 // записи дерева, а не только видимые: фоновая вкладка живёт, пока она в дереве. Записям-контейнерам — только
 // ViewModel: оболочка контейнера при переходе рисуется в двух сценах сразу, а SaveableStateProvider по одному
 // ключу дважды падает.
 @Composable
-internal fun rememberTreeNavEntries(state: NavigationState, entryFactory: HostEntryFactory): List<NavEntry<Route>> {
+internal fun rememberTreeNavEntries(state: NavigationState, entryFactory: HostEntryFactory): TreeNavEntries {
     val allEntries = state.getAllEntries()
     val screenEntries = remember(allEntries) {
         allEntries.filter { entry -> entry.container == null }
@@ -33,5 +34,28 @@ internal fun rememberTreeNavEntries(state: NavigationState, entryFactory: HostEn
         entries = containerEntries,
         entryDecorators = listOf(viewModelDecorator),
     )
-    return decoratedScreens + decoratedContainers
+    val entriesByContentKey = (decoratedScreens + decoratedContainers).associateBy { entry -> entry.contentKey }
+    val visibleEntries = state.getVisibleEntries()
+    return TreeNavEntries(
+        visibleEntries = visibleEntries.map { entry -> entriesByContentKey.getValue(entry.id) },
+        shellsByContentKey = visibleEntries.associate { entry ->
+            entry.id to createShells(state.getContainerPath(entry.id), entriesByContentKey)
+        },
+    )
+}
+
+// В пути только записи-контейнеры: let лишь сужает тип container.
+private fun createShells(
+    containerPath: List<StackEntry>,
+    entriesByContentKey: Map<Any, NavEntry<Route>>,
+): List<ContainerShell> {
+    return containerPath.mapNotNull { containerEntry ->
+        containerEntry.container?.let { container ->
+            ContainerShell(
+                entry = entriesByContentKey.getValue(containerEntry.id),
+                containerId = containerEntry.id,
+                container = container,
+            )
+        }
+    }
 }

@@ -4,11 +4,13 @@
 package io.github.nakulov.strata.navigation.host
 
 import androidx.compose.animation.ContentTransform
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
-import androidx.compose.runtime.Composable
-import io.github.nakulov.strata.navigation.Route
+import androidx.compose.ui.unit.IntOffset
 import io.github.nakulov.strata.navigation.TestResult
 import io.github.nakulov.strata.navigation.TestRoute
 import io.github.nakulov.strata.navigation.command.NavigationCommand
@@ -16,8 +18,8 @@ import io.github.nakulov.strata.navigation.screen.DialogPresentation
 import io.github.nakulov.strata.navigation.screen.ResultType
 import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import io.github.nakulov.strata.navigation.screen.Screens
+import io.github.nakulov.strata.navigation.screen.container
 import io.github.nakulov.strata.navigation.screen.screen
-import kotlinx.serialization.serializer
 
 const val HOST_HOME_LABEL = "Главный"
 const val HOST_ITEM_LABEL = "Элемент"
@@ -30,6 +32,16 @@ const val HOST_FORWARD = "forward"
 const val HOST_BACKWARD = "backward"
 const val HOST_FEED_LABEL = "Лента"
 const val HOST_PROFILE_LABEL = "Профиль"
+const val HOST_OUTER_SHELL_TAG = "outer-shell"
+const val HOST_INNER_SHELL_TAG = "inner-shell"
+const val HOST_SLIDE_MILLIS = 400
+const val HOST_HALF_SLIDE_MILLIS = 200L
+const val HOST_OUTER_PANEL_TAG = "outer-panel"
+const val HOST_INNER_PANEL_TAG = "inner-panel"
+
+// Подпись вкладки в ContainerTestShell — имя маршрута-объекта.
+const val HOST_FEED_TAB = "Feed"
+const val HOST_PROFILE_TAB = "Profile"
 
 fun makeHostPickedResult(): TestResult {
     return TestResult.Picked(id = HOST_ITEM_KEY)
@@ -66,6 +78,22 @@ fun makeHostTransitions(calledTransitions: MutableSet<String>): StrataTransition
     )
 }
 
+// Сдвиг вбок: посреди перехода оболочки старой и новой сцены смещены — панель без общего элемента уехала бы с ними.
+fun makeHostSlideTransitions(): StrataTransitions {
+    return StrataTransitions(
+        forwardFunction = { makeHostSlide() },
+        backwardFunction = { makeHostSlide() },
+        predictiveBackFunction = { _ -> makeHostSlide() },
+    )
+}
+
+private fun makeHostSlide(): ContentTransform {
+    val spec = tween<IntOffset>(durationMillis = HOST_SLIDE_MILLIS)
+    val enter = slideInHorizontally(animationSpec = spec, initialOffsetX = { fullWidth -> fullWidth })
+    val exit = slideOutHorizontally(animationSpec = spec, targetOffsetX = { fullWidth -> -fullWidth })
+    return enter togetherWith exit
+}
+
 // homeCommand — что открывает главный экран: диалог выбора или полноэкранный элемент.
 fun makeHostScreens(events: HostEvents, homeCommand: NavigationCommand): Screens {
     return makeScreens(events, homeCommand, NavigationCommand.Pop())
@@ -84,7 +112,7 @@ fun makeHostLifecycleScreens(events: HostEvents): Screens {
 fun makeHostTabsScreens(events: HostEvents): Screens {
     return Screens(
         setOf(
-            makeHostTabsFactory(),
+            makeHostTabsContainer(),
             screen<TestRoute.Feed> { _ ->
                 RouteTestScreen(
                     HOST_FEED_LABEL,
@@ -103,25 +131,95 @@ fun makeHostTabsScreens(events: HostEvents): Screens {
     )
 }
 
-// Регистрации container<R> ещё нет — контейнер задаёт фабрика-наследник со своими вкладками.
-fun makeHostTabsFactory(): ScreenFactory<TestRoute.Tabs> {
-    return object : ScreenFactory<TestRoute.Tabs>(
-        routeClass = TestRoute.Tabs::class,
-        routeSerializer = serializer<TestRoute.Tabs>(),
-    ) {
+// Вкладки в оболочке: лента открывает вложенный контейнер, профиль — диалог; оболочка по клику выбирает профиль.
+fun makeHostShellScreens(events: HostEvents): Screens {
+    return Screens(
+        setOf(
+            makeOuterShellContainer(),
+            makeInnerShellContainer(),
+            makeShellFeedScreen(events),
+            makeShellProfileScreen(events),
+            makeShellItemScreen(events),
+            makeShellPickerScreen(events),
+        ),
+    )
+}
 
-        override val tabs: List<Route>
-            get() = listOf(TestRoute.Feed, TestRoute.Profile)
+private fun makeOuterShellContainer(): ScreenFactory<TestRoute.Tabs> {
+    return container<TestRoute.Tabs>(tabsFunction = { _ -> listOf(TestRoute.Feed, TestRoute.Profile) }) { _, scope ->
+        ContainerTestShell(
+            scope = scope,
+            tag = HOST_OUTER_SHELL_TAG,
+            tabCommand = NavigationCommand.SelectTab(tab = TestRoute.Profile),
+            panelTag = HOST_OUTER_PANEL_TAG,
+        )
+    }
+}
 
-        @Composable
-        override fun Content(route: TestRoute.Tabs) {
-            // Оболочки контейнера ещё нет: хост показывает записи активной вкладки, а не запись-контейнер.
-        }
+private fun makeInnerShellContainer(): ScreenFactory<TestRoute.Flow> {
+    return container<TestRoute.Flow>(
+        tabsFunction = { route ->
+            listOf(TestRoute.Item(id = route.itemId))
+        },
+    ) { _, scope ->
+        ContainerTestShell(
+            scope = scope,
+            tag = HOST_INNER_SHELL_TAG,
+            tabCommand = NavigationCommand.SelectTab(tab = TestRoute.Item(id = HOST_ITEM_KEY)),
+            panelTag = HOST_INNER_PANEL_TAG,
+        )
+    }
+}
+
+private fun makeShellFeedScreen(events: HostEvents): ScreenFactory<TestRoute.Feed> {
+    return screen<TestRoute.Feed> { _ ->
+        RouteTestScreen(
+            HOST_FEED_LABEL,
+            NavigationCommand.Push(route = TestRoute.Flow(itemId = HOST_ITEM_KEY)),
+            events,
+        )
+    }
+}
+
+private fun makeShellProfileScreen(events: HostEvents): ScreenFactory<TestRoute.Profile> {
+    return screen<TestRoute.Profile> { _ ->
+        RouteTestScreen(
+            HOST_PROFILE_LABEL,
+            makeOpenPickerCommand(),
+            events,
+        )
+    }
+}
+
+// Элемент открывает такой же элемент: переход внутри вкладки вложенного контейнера.
+private fun makeShellItemScreen(events: HostEvents): ScreenFactory<TestRoute.Item> {
+    return screen<TestRoute.Item> { _ ->
+        RouteTestScreen(
+            HOST_ITEM_LABEL,
+            makeOpenItemCommand(),
+            events,
+        )
+    }
+}
+
+private fun makeShellPickerScreen(events: HostEvents): ScreenFactory<TestRoute.Picker> {
+    return screen<TestRoute.Picker>(presentation = DialogPresentation(), result = ResultType.of<TestResult>()) { _ ->
+        RouteTestScreen(
+            HOST_PICKER_LABEL,
+            NavigationCommand.Pop(result = makeHostPickedResult()),
+            events,
+        )
     }
 }
 
 private fun makeSelectTabCommand(tab: TestRoute): NavigationCommand {
     return NavigationCommand.OnParent(command = NavigationCommand.SelectTab(tab = tab))
+}
+
+private fun makeHostTabsContainer(): ScreenFactory<TestRoute.Tabs> {
+    return container<TestRoute.Tabs>(tabsFunction = { _ -> listOf(TestRoute.Feed, TestRoute.Profile) }) { _, scope ->
+        scope.Content()
+    }
 }
 
 private fun makeHostFade(): ContentTransform {

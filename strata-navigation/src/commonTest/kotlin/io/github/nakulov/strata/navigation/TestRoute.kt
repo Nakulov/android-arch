@@ -32,4 +32,11 @@ sealed interface TestRoute : Route {
     @Serializable
     @SerialName("profile")
     data object Profile : TestRoute
+
+    @Serializable
+    @SerialName("flow")
+    data class Flow(
+        @SerialName("item_id")
+        val itemId: Long,
+    ) : TestRoute
 }

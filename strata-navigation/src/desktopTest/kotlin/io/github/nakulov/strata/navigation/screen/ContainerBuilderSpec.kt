@@ -1,0 +1,69 @@
+package io.github.nakulov.strata.navigation.screen
+
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.runComposeUiTest
+import io.github.nakulov.kotestkit.case
+import io.github.nakulov.kotestkit.shouldReturnTest
+import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
+import io.github.nakulov.kotestkit.then
+import io.github.nakulov.kotestkit.`when`
+import io.github.nakulov.kotestkit.withGivens
+import io.github.nakulov.strata.navigation.TestResult
+import io.github.nakulov.strata.navigation.TestRoute
+import io.kotest.core.spec.style.BehaviorSpec
+import io.kotest.matchers.shouldBe
+
+@OptIn(ExperimentalTestApi::class)
+class ContainerBuilderSpec : BehaviorSpec({
+    val factory = makeFlowContainer()
+
+    shouldReturnTest(expected = TestRoute.Flow::class) {
+        factory.routeClass
+    }
+    shouldReturnTest(expected = makeFlowRouteSerializer()) {
+        factory.routeSerializer
+    }
+    shouldReturnTest(expected = FullScreenPresentation) {
+        factory.presentation
+    }
+    shouldReturnTest(expected = TestResult::class) {
+        factory.resultType
+            ?.resultClass
+    }
+    shouldReturnTest(expected = makeFlowTabs()) {
+        factory.findTabs(makeFlowRoute())
+    }
+    withGivens(
+        nameFn = { case -> "неверные вкладки: ${case.arg1}" },
+        case(arg1 = "пустые", arg2 = makeEmptyTabsContainer()),
+        case(arg1 = "с повтором", arg2 = makeRepeatedTabsContainer()),
+    ) { _, invalidFactory ->
+        shouldThrowWithMessageTest<IllegalArgumentException>(message = INVALID_TABS_MESSAGE) {
+            invalidFactory.findTabs(TestRoute.Tabs)
+        }
+    }
+    given(name = "контейнер получает область от хоста и рисует её слот") {
+        val shownSlots = mutableSetOf<String>()
+        val scope = makeSlotScope(shownSlots)
+        `when` {
+            runComposeUiTest {
+                setContent {
+                    CompositionLocalProvider(LocalContainerScope provides scope) {
+                        makeSlotContainer().Content(TestRoute.Tabs)
+                    }
+                }
+                waitForIdle()
+            }
+            then {
+                shownSlots shouldBe makeShownSlots()
+            }
+        }
+    }
+    shouldThrowWithMessageTest<IllegalStateException>(message = NO_CONTAINER_SCOPE_MESSAGE) {
+        runComposeUiTest {
+            setContent { makeSlotContainer().Content(TestRoute.Tabs) }
+            waitForIdle()
+        }
+    }
+})
