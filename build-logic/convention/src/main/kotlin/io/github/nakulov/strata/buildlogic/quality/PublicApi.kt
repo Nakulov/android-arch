@@ -1,4 +1,4 @@
-package io.github.nakulov.strata.buildlogic
+package io.github.nakulov.strata.buildlogic.quality
 
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.configure

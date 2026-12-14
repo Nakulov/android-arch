@@ -1,4 +1,4 @@
-package io.github.nakulov.strata.buildlogic
+package io.github.nakulov.strata.buildlogic.config
 
 internal object StrataBuild {
 

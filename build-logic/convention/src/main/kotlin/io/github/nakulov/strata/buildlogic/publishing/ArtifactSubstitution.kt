@@ -1,5 +1,6 @@
-package io.github.nakulov.strata.buildlogic
+package io.github.nakulov.strata.buildlogic.publishing
 
+import io.github.nakulov.strata.buildlogic.config.StrataBuild
 import org.gradle.api.Project
 import org.gradle.api.artifacts.DependencySubstitutions
 

@@ -1,4 +1,4 @@
-package io.github.nakulov.strata.buildlogic
+package io.github.nakulov.strata.buildlogic.quality
 
 import dev.detekt.gradle.extensions.DetektExtension
 import org.gradle.api.Project

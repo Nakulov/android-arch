@@ -1,6 +1,9 @@
-package io.github.nakulov.strata.buildlogic
+package io.github.nakulov.strata.buildlogic.kotlin
 
 import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget
+import io.github.nakulov.strata.buildlogic.config.StrataBuild
+import io.github.nakulov.strata.buildlogic.config.createNamespace
+import io.github.nakulov.strata.buildlogic.config.libs
 import org.gradle.api.Project
 import org.gradle.api.tasks.testing.Test
 import org.gradle.kotlin.dsl.configure

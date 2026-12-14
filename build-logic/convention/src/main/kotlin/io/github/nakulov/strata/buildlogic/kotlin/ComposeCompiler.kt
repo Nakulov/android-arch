@@ -1,4 +1,4 @@
-package io.github.nakulov.strata.buildlogic
+package io.github.nakulov.strata.buildlogic.kotlin
 
 import org.gradle.api.Project
 

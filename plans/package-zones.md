@@ -122,7 +122,7 @@ sample — навигация демо отдельно от точки вход
   - [x] Задача 5: сохранение состояния → `core.saving`
   - [x] Задача 6: лог ядра → `core.log`
   - [x] Задача 7: лог навигации → `navigation.log`
-  - [ ] Задача 8: хелперы build-logic по зонам
+  - [x] Задача 8: хелперы build-logic по зонам
   - [ ] Задача 9: навигация демо в sample → `navigation`
   - [ ] Приёмка
 
@@ -304,18 +304,18 @@ sample — навигация демо отдельно от точки вход
 - Изменить (перенос): `BL/{StrataBuild,Libs,Namespace}.kt` → `BL/config/`; `BL/{KotlinMultiplatform,ComposeCompiler}.kt` → `BL/kotlin/`; `BL/{Detekt,PublicApi}.kt` → `BL/quality/`; `BL/{Publishing,ArtifactSubstitution}.kt` → `BL/publishing/`
 - Изменить (импорты): `BL/Strata{Library,Compose,SampleAndroid,SampleDesktop}Plugin.kt`; `StrataSerializationPlugin.kt` не меняется
 
-- [ ] 1. Перенос: `mkdir -p` папок `BL/config`, `BL/kotlin`, `BL/quality`, `BL/publishing`, затем `git mv` девяти файлов. `package P.buildlogic` → `package P.buildlogic.<зона>`. Импорты перенесённых файлов:
+- [x] 1. Перенос: `mkdir -p` папок `BL/config`, `BL/kotlin`, `BL/quality`, `BL/publishing`, затем `git mv` девяти файлов. `package P.buildlogic` → `package P.buildlogic.<зона>`. Импорты перенесённых файлов:
   - `BL/publishing/ArtifactSubstitution.kt`, `BL/publishing/Publishing.kt`: +`P.buildlogic.config.StrataBuild`
   - `BL/kotlin/KotlinMultiplatform.kt`: +`P.buildlogic.config.StrataBuild`, `P.buildlogic.config.createNamespace`, `P.buildlogic.config.libs`
-- [ ] 2. Импорты плагинов (корень `BL`):
+- [x] 2. Импорты плагинов (корень `BL`):
   - `StrataComposePlugin.kt`: +`P.buildlogic.kotlin.applyComposeCompiler`, `P.buildlogic.kotlin.applyComposeMultiplatform`
   - `StrataLibraryPlugin.kt`: +`P.buildlogic.kotlin.configureKotlinMultiplatform`, `P.buildlogic.publishing.configurePublishing`, `P.buildlogic.quality.configureDetektProjectConfig`, `P.buildlogic.quality.configurePublicApi`
   - `StrataSampleAndroidPlugin.kt`: +`P.buildlogic.config.StrataBuild`, `P.buildlogic.config.createNamespace`, `P.buildlogic.kotlin.applyComposeCompiler`, `P.buildlogic.publishing.substituteStrataArtifacts`
   - `StrataSampleDesktopPlugin.kt`: +`P.buildlogic.config.StrataBuild`, `P.buildlogic.config.libs`, `P.buildlogic.kotlin.applyComposeCompiler`, `P.buildlogic.publishing.substituteStrataArtifacts`, `P.buildlogic.quality.configureDetektProjectConfig`
-- [ ] 3. Запустить `./gradlew -p build-logic :convention:build` — `BUILD SUCCESSFUL` (падение: `Unresolved reference`)
-- [ ] 4. Запустить `./gradlew build` — `BUILD SUCCESSFUL`: все пять плагинов применяются к модулям. Отдельного detekt и тестов у build-logic нет (`build-logic/convention/build.gradle.kts`).
-- [ ] 5. Запустить `git -C /Users/nakulov/projects/android-arch diff --exit-code -- build-logic/convention/build.gradle.kts` — пустой вывод, код 0
-- [ ] 6. Коммит «Хелперы build-logic — по пакетам config, kotlin, quality, publishing»
+- [x] 3. Запустить `./gradlew -p build-logic :convention:build` — `BUILD SUCCESSFUL` (падение: `Unresolved reference`)
+- [x] 4. Запустить `./gradlew build` — `BUILD SUCCESSFUL`: все пять плагинов применяются к модулям. Отдельного detekt и тестов у build-logic нет (`build-logic/convention/build.gradle.kts`).
+- [x] 5. Запустить `git -C /Users/nakulov/projects/android-arch diff --exit-code -- build-logic/convention/build.gradle.kts` — пустой вывод, код 0
+- [x] 6. Коммит «Хелперы build-logic — по пакетам config, kotlin, quality, publishing»
 
 ### Задача 9: навигация демо в sample → `navigation`
 Сокращения:
