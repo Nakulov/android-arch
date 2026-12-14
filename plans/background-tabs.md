@@ -97,7 +97,7 @@ PR 2 ≈ 5 файлов вместо ≈ 6 в «Объёме изменений�
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: все записи дерева живут
   - [x] Задача 1: обход всех записей дерева
-  - [ ] Задача 2: хост декорирует все записи дерева
+  - [x] Задача 2: хост декорирует все записи дерева
   - [ ] Приёмка
 - PR 2: «назад» по дереву на корне контейнера
   - [ ] Задача 3: держатель отвечает, можно ли «назад»
@@ -166,7 +166,7 @@ PR 2 ≈ 5 файлов вместо ≈ 6 в «Объёме изменений�
 - Изменить: `strata-navigation/src/desktopTest/kotlin/io/github/nakulov/strata/navigation/host/StrataNavHostSpecData.kt` — экраны с контейнером вкладок
 - Изменить: `strata-navigation/src/desktopTest/kotlin/io/github/nakulov/strata/navigation/host/StrataNavHostSpec.kt` — случай фоновой вкладки
 
-- [ ] 1. Падающий тест: Лента → Профиль → Лента — лента показана второй раз со счётчиком 2, ViewModel ленты не очищена.
+- [x] 1. Падающий тест: Лента → Профиль → Лента — лента показана второй раз со счётчиком 2, ViewModel ленты не очищена.
   В `StrataNavHostSpecData.kt` — константы после `HOST_BACKWARD`:
   ```kotlin
   const val HOST_FEED_LABEL = "Лента"
@@ -252,8 +252,8 @@ PR 2 ≈ 5 файлов вместо ≈ 6 в «Объёме изменений�
       }
   }
   ```
-- [ ] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StrataNavHostSpec*'` — падает новый случай: `Verification failed: calls are not exactly matching verification sequence`. Вместо `onShown(Лента, 2)` записаны `onViewModelCleared(Лента)` и `onShown(Лента, 1)`: фоновая вкладка уходит из списка декораторов.
-- [ ] 3. Минимальный код: декорирование всего дерева и выбор видимых.
+- [x] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StrataNavHostSpec*'` — падает новый случай: `Verification failed: calls are not exactly matching verification sequence`. Вместо `onShown(Лента, 2)` записаны `onViewModelCleared(Лента)` и `onShown(Лента, 1)`: фоновая вкладка уходит из списка декораторов.
+- [x] 3. Минимальный код: декорирование всего дерева и выбор видимых.
   Новый файл `RememberTreeNavEntries.kt`:
   ```kotlin
   package io.github.nakulov.strata.navigation.host
@@ -331,9 +331,9 @@ PR 2 ≈ 5 файлов вместо ≈ 6 в «Объёме изменений�
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StrataNavHostSpec*'` — `BUILD SUCCESSFUL`, включая «Esc над полноэкранной записью — «назад» NavDisplay» (ViewModel ушедшей записи очищается). Упал этот случай — ⚠️, переход на запасной вариант только с согласия пользователя.
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Хост декорирует все записи дерева: фоновая вкладка сохраняет состояние»
+- [x] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StrataNavHostSpec*'` — `BUILD SUCCESSFUL`, включая «Esc над полноэкранной записью — «назад» NavDisplay» (ViewModel ушедшей записи очищается). Упал этот случай — ⚠️, переход на запасной вариант только с согласия пользователя.
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Хост декорирует все записи дерева: фоновая вкладка сохраняет состояние»
 
 ### Приёмка
 - [ ] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`

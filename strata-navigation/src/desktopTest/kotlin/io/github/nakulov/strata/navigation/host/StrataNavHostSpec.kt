@@ -27,6 +27,7 @@ import io.mockk.excludeRecords
 import io.mockk.mockk
 import io.mockk.verifySequence
 
+@Suppress("LargeClass")
 @OptIn(ExperimentalTestApi::class, StrataNavigationTestApi::class)
 class StrataNavHostSpec : BehaviorSpec({
     isolationMode = IsolationMode.InstancePerRoot
@@ -43,6 +44,11 @@ class StrataNavHostSpec : BehaviorSpec({
     val itemHolder = createDetachedNavigationHolder(
         itemScreens,
         TestRoute.Home,
+        logger,
+    )
+    val tabsHolder = createDetachedNavigationHolder(
+        makeHostTabsScreens(events),
+        TestRoute.Tabs,
         logger,
     )
     val backInput = HostBackInput()
@@ -172,6 +178,29 @@ class StrataNavHostSpec : BehaviorSpec({
             then {
                 verifySequence { events.onShown(label = HOST_HOME_LABEL, count = HOST_FIRST_SHOW) }
                 confirmVerified(logger)
+            }
+        }
+    }
+    given(name = "вкладки переключены туда и обратно — фоновая вкладка сохраняет ViewModel и состояние") {
+        excludeRecords {
+            events.equals(any())
+            events.onResult(any())
+            events.onExecuted(any())
+        }
+        `when` {
+            runComposeUiTest {
+                setContent { StrataNavHost(tabsHolder) }
+                onNodeWithText(HOST_FEED_LABEL).performClick()
+                waitForIdle()
+                onNodeWithText(HOST_PROFILE_LABEL).performClick()
+                waitForIdle()
+            }
+            then {
+                verifySequence {
+                    events.onShown(label = HOST_FEED_LABEL, count = HOST_FIRST_SHOW)
+                    events.onShown(label = HOST_PROFILE_LABEL, count = HOST_FIRST_SHOW)
+                    events.onShown(label = HOST_FEED_LABEL, count = HOST_SECOND_SHOW)
+                }
             }
         }
     }
