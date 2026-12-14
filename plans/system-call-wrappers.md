@@ -122,7 +122,7 @@
   - [x] Приёмка
 - PR 3: обёртки screen и navigation без тестов
   - [x] Задача 7: обёртки strata-screen — вне покрытия
-  - [ ] Задача 8: обёртки лога strata-navigation — вне покрытия
+  - [x] Задача 8: обёртки лога strata-navigation — вне покрытия
   - [ ] Задача 9: `UuidSupplier` — вне покрытия
   - [ ] Приёмка
 
@@ -461,8 +461,8 @@
 
 Тест: не применим — удаляются тесты обёрток; проверка — порог kover в `check`.
 
-- [ ] 1. Удалить два файла: `git rm` с путями выше
-- [ ] 2. `strata-navigation/build.gradle.kts` — после блока `standards { … }` в конце файла:
+- [x] 1. Удалить два файла: `git rm` с путями выше
+- [x] 2. `strata-navigation/build.gradle.kts` — после блока `standards { … }` в конце файла:
   ```kotlin
 
   kover {
@@ -480,8 +480,8 @@
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL` (порог `coverageMinBound = 96` не снижен)
-- [ ] 4. Коммит
+- [x] 3. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL` (порог `coverageMinBound = 96` не снижен)
+- [x] 4. Коммит
 
 ### Задача 9: `UuidSupplier` — вне покрытия
 - Удалить: `strata-navigation/src/commonTest/kotlin/io/github/nakulov/strata/navigation/UuidSupplierSpec.kt`, `UuidSupplierSpecData.kt` — проверяют библиотеку, не наш код
