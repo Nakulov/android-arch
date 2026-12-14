@@ -124,7 +124,7 @@
   - [x] Задача 7: обёртки strata-screen — вне покрытия
   - [x] Задача 8: обёртки лога strata-navigation — вне покрытия
   - [x] Задача 9: `UuidSupplier` — вне покрытия
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Ручная проверка sample на десктопе — сценарий в «После завершения».
@@ -498,10 +498,10 @@
 - [x] 4. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: у каждой обёртки (`StderrLogger`, `AndroidLogger` в core/screen/navigation, `UuidSupplier`) — исключение kover с комментарием-причиной
-- [ ] Крайние случаи обработаны: пороги `strata-core = 100`, `strata-screen = 99`, `strata-navigation = 96` не снижены
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам:
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: у каждой обёртки (`StderrLogger`, `AndroidLogger` в core/screen/navigation, `UuidSupplier`) — исключение kover с комментарием-причиной
+- [x] Крайние случаи обработаны: пороги `strata-core = 100`, `strata-screen = 99`, `strata-navigation = 96` не снижены
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам:
   - `grep -rnE 'setErr|mockkStatic|mockkObject' strata-core/src strata-screen/src strata-navigation/src` — пусто;
   - `StrataCore` удалён, логгер — параметр `Feature.start`, экран передаёт свой лог (PR 2);
   - `./gradlew check` зелёный.
