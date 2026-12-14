@@ -153,7 +153,7 @@
   - [x] Задача 4: модуль `:sample:wizard` с общей фичей
   - [x] Приёмка
 - PR 4: ViewModel мастера ведёт шаги
-  - [ ] Задача 5: ViewModel и Router оболочки
+  - [x] Задача 5: ViewModel и Router оболочки
   - [ ] Приёмка
 - PR 5: мастер на экране
   - [ ] Задача 6: оболочка, шаги и фабрики мастера
@@ -987,7 +987,7 @@ internal class WizardSaver : Saver<WizardState, WizardState>(serializer<WizardSt
 
 Новый код.
 
-- [ ] 1. Тест `WizardViewModelSpec.kt`:
+- [x] 1. Тест `WizardViewModelSpec.kt`:
 ```kotlin
 package io.github.nakulov.strata.sample.wizard
 
@@ -1071,7 +1071,7 @@ class WizardViewModelSpec : BehaviorSpec({
     }
 })
 ```
-- [ ] 2. Минимальный код. `sample/wizard/build.gradle.kts` — блок `desktopTest`:
+- [x] 2. Минимальный код. `sample/wizard/build.gradle.kts` — блок `desktopTest`:
 ```kotlin
         getByName(/* name = */ "desktopTest").dependencies {
             implementation(projects.strataCoreTest)
@@ -1157,9 +1157,9 @@ internal class WizardRouter(
     }
 }
 ```
-- [ ] 3. Запустить `./gradlew :sample:wizard:desktopTest --tests '*WizardViewModelSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 4. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`; порог — замер, как в задаче 4, только вверх.
-- [ ] 5. Коммит — тест и код вместе: «ViewModel и Router оболочки мастера».
+- [x] 3. Запустить `./gradlew :sample:wizard:desktopTest --tests '*WizardViewModelSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 4. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`; порог — замер, как в задаче 4, только вверх.
+- [x] 5. Коммит — тест и код вместе: «ViewModel и Router оболочки мастера».
 
 ### Приёмка
 - [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
