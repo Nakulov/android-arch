@@ -86,6 +86,25 @@ class CommandReducerSpec : BehaviorSpec({
     shouldThrowWithMessageTest<IllegalStateException>(message = ON_PARENT_AT_ROOT_MESSAGE) {
         reducer.reduceAt(makeCommandRootTarget(), NavigationCommand.OnParent(command = NavigationCommand.Pop()))
     }
+    shouldReturnTest(
+        expected = makeFirstApplied(),
+        options = TestOptions(name = "OnChild — активный стек контейнера"),
+    ) {
+        every { popReducer.pop(makeCommandFeedTarget(), result = null) } returns makeFirstApplied()
+        reducer.reduceAt(makeCommandRootTarget(), NavigationCommand.OnChild(command = NavigationCommand.Pop()))
+    }
+    shouldThrowWithMessageTest<IllegalStateException>(message = ON_CHILD_NOT_CONTAINER_MESSAGE) {
+        reducer.reduceAt(makeCommandFeedTarget(), NavigationCommand.OnChild(command = NavigationCommand.Pop()))
+    }
+    shouldReturnTest(
+        expected = makeSequenceApplied(),
+        options = TestOptions(name = "Sequence: OnChild после SelectTab — в выбранную вкладку"),
+    ) {
+        val push = NavigationCommand.Push(route = TestRoute.Picker)
+        every { tabReducer.selectTab(makeCommandRootTarget(), TestRoute.Profile) } returns makeProfileApplied()
+        every { pushReducer.push(makeCommandProfileTarget(), push) } returns makeSecondApplied()
+        reducer.reduceAt(makeCommandRootTarget(), makeSelectProfileThenStepSequence())
+    }
     shouldReturnTest(expected = makeSequenceApplied(), options = TestOptions(name = "Sequence: шаги по очереди")) {
         every { popReducer.pop(makeCommandRootTarget(), result = null) } returns makeFirstApplied()
         every { popReducer.pop(makeHomeOnlyRootTarget(), result = null) } returns makeSecondApplied()

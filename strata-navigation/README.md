@@ -93,6 +93,15 @@ Router контейнера → `SelectTab(tab)`. Вкладки и активн
 `rememberSaveable`: во время перехода оболочка рисуется в двух сценах сразу. Состояние оболочки — из дерева или
 ViewModel контейнера.
 
+Шаг мастера получает хранилище ViewModel ближайшего контейнера вторым параметром — `parent`, и шаг-диалог тоже:
+
+```kotlin
+screen<AppRoute.EditStep> { route, parent -> EditStepScreen(route, parent) }
+```
+
+Общую ViewModel мастера создаёт оболочка контейнера в хранилище записи-контейнера; шаг её только достаёт —
+`requireViewModel` из `strata-screen`. Экран не в контейнере — ошибка при обращении к `parent`.
+
 ## Держатель и хост
 
 ```kotlin
@@ -134,7 +143,12 @@ setContent {
 | `NewStack(routes)`                        | заменить стек                                                    |
 | `Sequence(commands)`                      | несколько команд как одна: отказ шага — отказ всей               |
 | `OnParent(command)`, `OnRoot(command)`    | команда стеку уровнем выше или корню                             |
+| `OnChild(command)`                        | команда активному стеку контейнера на вершине                    |
 | `SelectTab(tab)`                          | вкладка контейнера                                               |
+
+Мастер — контейнер с одним стеком шагов: Router контейнера кладёт шаг `OnChild(Push(step))` и завершает мастер
+`Pop(result = …)` — контейнер на вершине своего стека, `OnParent` не нужен. Выбор вкладки и шаг в ней —
+`Sequence(SelectTab(tab), OnChild(Push(route)))`. На вершине не контейнер — ошибка, как у `SelectTab`.
 
 `execute` возвращает `CommandResult`: `NotExecuted` — дерево не изменилось (в стеке одна запись, цели нет, экран
 ушёл из стека или над ним открыт другой); причина — в логе держателя (`StrataNavigationLogger`). Выход из

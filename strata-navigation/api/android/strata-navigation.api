@@ -39,6 +39,18 @@ public final class io/github/nakulov/strata/navigation/command/NavigationCommand
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class io/github/nakulov/strata/navigation/command/NavigationCommand$OnChild : io/github/nakulov/strata/navigation/command/NavigationCommand {
+	public static final field $stable I
+	public fun <init> (Lio/github/nakulov/strata/navigation/command/NavigationCommand;)V
+	public final fun component1 ()Lio/github/nakulov/strata/navigation/command/NavigationCommand;
+	public final fun copy (Lio/github/nakulov/strata/navigation/command/NavigationCommand;)Lio/github/nakulov/strata/navigation/command/NavigationCommand$OnChild;
+	public static synthetic fun copy$default (Lio/github/nakulov/strata/navigation/command/NavigationCommand$OnChild;Lio/github/nakulov/strata/navigation/command/NavigationCommand;ILjava/lang/Object;)Lio/github/nakulov/strata/navigation/command/NavigationCommand$OnChild;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCommand ()Lio/github/nakulov/strata/navigation/command/NavigationCommand;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class io/github/nakulov/strata/navigation/command/NavigationCommand$OnParent : io/github/nakulov/strata/navigation/command/NavigationCommand {
 	public static final field $stable I
 	public fun <init> (Lio/github/nakulov/strata/navigation/command/NavigationCommand;)V
@@ -252,7 +264,7 @@ public final class io/github/nakulov/strata/navigation/screen/LambdaContainerFac
 
 public final class io/github/nakulov/strata/navigation/screen/LambdaScreenFactory : io/github/nakulov/strata/navigation/screen/ScreenFactory {
 	public static final field $stable I
-	public fun <init> (Lkotlin/reflect/KClass;Lkotlinx/serialization/KSerializer;Lio/github/nakulov/strata/navigation/screen/Presentation;Lio/github/nakulov/strata/navigation/screen/ResultType;Lkotlin/jvm/functions/Function3;)V
+	public fun <init> (Lkotlin/reflect/KClass;Lkotlinx/serialization/KSerializer;Lio/github/nakulov/strata/navigation/screen/Presentation;Lio/github/nakulov/strata/navigation/screen/ResultType;Lkotlin/jvm/functions/Function4;)V
 	public fun Content (Lio/github/nakulov/strata/navigation/Route;Landroidx/compose/runtime/Composer;I)V
 }
 

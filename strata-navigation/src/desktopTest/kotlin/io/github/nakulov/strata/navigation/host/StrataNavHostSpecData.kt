@@ -11,10 +11,12 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.ui.unit.IntOffset
+import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.nakulov.strata.navigation.TestResult
 import io.github.nakulov.strata.navigation.TestRoute
 import io.github.nakulov.strata.navigation.command.NavigationCommand
 import io.github.nakulov.strata.navigation.screen.DialogPresentation
+import io.github.nakulov.strata.navigation.screen.LocalParentStoreOwner
 import io.github.nakulov.strata.navigation.screen.ResultType
 import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import io.github.nakulov.strata.navigation.screen.Screens
@@ -38,6 +40,8 @@ const val HOST_SLIDE_MILLIS = 400
 const val HOST_HALF_SLIDE_MILLIS = 200L
 const val HOST_OUTER_PANEL_TAG = "outer-panel"
 const val HOST_INNER_PANEL_TAG = "inner-panel"
+const val HOST_OUTER_SHELL_LABEL = "Внешний"
+const val HOST_INNER_SHELL_LABEL = "Внутренний"
 
 // Подпись вкладки в ContainerTestShell — имя маршрута-объекта.
 const val HOST_FEED_TAB = "Feed"
@@ -143,6 +147,76 @@ fun makeHostShellScreens(events: HostEvents): Screens {
             makeShellPickerScreen(events),
         ),
     )
+}
+
+// Лента во внешнем контейнере открывает вложенный, элемент — во вложенном; хранилище контейнера — из хоста.
+fun makeHostParentScreens(events: HostEvents): Screens {
+    return Screens(
+        setOf(
+            makeOuterParentContainer(),
+            makeInnerParentContainer(),
+            screen<TestRoute.Feed> { _ ->
+                StepTestScreen(
+                    label = HOST_FEED_LABEL,
+                    parent = LocalParentStoreOwner.current,
+                    command = NavigationCommand.Push(route = TestRoute.Flow(itemId = HOST_ITEM_KEY)),
+                    events = events,
+                )
+            },
+            screen<TestRoute.Item> { _ ->
+                StepTestScreen(
+                    label = HOST_ITEM_LABEL,
+                    parent = LocalParentStoreOwner.current,
+                    command = NavigationCommand.Pop(),
+                    events = events,
+                )
+            },
+        ),
+    )
+}
+
+// Мастер: элемент — полноэкранный шаг, открывает выбор — шаг-диалог в том же стеке; оба берут ViewModel оболочки.
+fun makeHostWizardScreens(events: HostEvents): Screens {
+    return Screens(
+        setOf(
+            makeInnerParentContainer(),
+            screen<TestRoute.Item> { _, parent ->
+                StepTestScreen(
+                    label = HOST_ITEM_LABEL,
+                    parent = parent,
+                    command = makeOpenPickerCommand(),
+                    events = events,
+                )
+            },
+            screen<TestRoute.Picker>(presentation = DialogPresentation()) { _, parent ->
+                StepTestScreen(
+                    label = HOST_PICKER_LABEL,
+                    parent = parent,
+                    command = NavigationCommand.Pop(),
+                    events = events,
+                )
+            },
+        ),
+    )
+}
+
+// Оболочка создаёт ViewModel в хранилище записи-контейнера раньше слота, как StrataScreen контейнера.
+private fun makeOuterParentContainer(): ScreenFactory<TestRoute.Tabs> {
+    return container<TestRoute.Tabs>(tabsFunction = { _ -> listOf(TestRoute.Feed) }) { _, scope ->
+        viewModel { ShellTestViewModel(label = HOST_OUTER_SHELL_LABEL) }
+        scope.Content()
+    }
+}
+
+private fun makeInnerParentContainer(): ScreenFactory<TestRoute.Flow> {
+    return container<TestRoute.Flow>(
+        tabsFunction = { route ->
+            listOf(TestRoute.Item(id = route.itemId))
+        },
+    ) { _, scope ->
+        viewModel { ShellTestViewModel(label = HOST_INNER_SHELL_LABEL) }
+        scope.Content()
+    }
 }
 
 private fun makeOuterShellContainer(): ScreenFactory<TestRoute.Tabs> {

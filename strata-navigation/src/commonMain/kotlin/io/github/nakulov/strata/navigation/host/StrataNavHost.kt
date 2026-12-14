@@ -3,6 +3,7 @@ package io.github.nakulov.strata.navigation.host
 import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -34,8 +35,11 @@ public fun StrataNavHost(
 ) {
     val state by holder.state
         .collectAsState()
-    val entryFactory = remember(holder) { HostEntryFactory(holder) }
+    val containerOwners = remember(holder) { ContainerOwners() }
+    val entryFactory = remember(holder) { HostEntryFactory(holder, containerOwners) }
     val treeEntries = rememberTreeNavEntries(state, entryFactory)
+    // Не onDispose контента контейнера: оболочка при переходе рисуется в двух сценах, уход одной — не уход контейнера.
+    SideEffect { containerOwners.retainIn(state) }
     val visibleEntries = treeEntries.visibleEntries
     // Декоратор один на хост: NavDisplay не пересчитывает сцены по смене декоратора, поэтому оболочки он читает из
     // State при отрисовке.

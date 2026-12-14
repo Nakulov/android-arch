@@ -9,6 +9,8 @@ private const val SOURCE_GONE =
 private const val SOURCE_NOT_ON_TOP =
     "Команда от записи не на вершине своего стека: над экраном открыт другой (диалог, экран)"
 private const val ON_PARENT_AT_ROOT = "OnParent в корневом стеке: у корня нет уровня выше"
+private const val ON_CHILD_NOT_CONTAINER =
+    "OnChild: на вершине стека не контейнер — стек шагов адресует Router контейнера"
 
 // Адрес определяется от источника один раз: шаги Sequence идут к нему, даже если PopTo снял сам источник.
 // Отказ шага — отказ всей Sequence, дерево не меняется.
@@ -42,6 +44,7 @@ internal class CommandReducer(
             is NavigationCommand.Sequence -> reduceSequence(target, command)
             is NavigationCommand.OnParent -> reduceAt(findParent(target), command.command)
             is NavigationCommand.OnRoot -> reduceAt(target.copy(address = StackAddress.Root), command.command)
+            is NavigationCommand.OnChild -> reduceAt(findChild(target), command.command)
         }
     }
 
@@ -60,5 +63,11 @@ internal class CommandReducer(
         val state = target.state
         val parent = checkNotNull(state.findParentAddress(target.address)) { ON_PARENT_AT_ROOT }
         return target.copy(address = parent)
+    }
+
+    private fun findChild(target: StackTarget): StackTarget {
+        val top = target.entries.last()
+        val container = checkNotNull(top.container) { ON_CHILD_NOT_CONTAINER }
+        return target.copy(address = StackAddress.Tab(containerId = top.id, tab = container.activeTab))
     }
 }

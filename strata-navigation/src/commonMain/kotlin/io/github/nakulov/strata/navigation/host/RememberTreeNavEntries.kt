@@ -19,11 +19,11 @@ internal fun rememberTreeNavEntries(state: NavigationState, entryFactory: HostEn
     val allEntries = state.getAllEntries()
     val screenEntries = remember(allEntries) {
         allEntries.filter { entry -> entry.container == null }
-            .map { entry -> entryFactory.createNavEntry(entry) }
+            .map { entry -> entryFactory.createNavEntry(entry, state) }
     }
     val containerEntries = remember(allEntries) {
         allEntries.filter { entry -> entry.container != null }
-            .map { entry -> entryFactory.createNavEntry(entry) }
+            .map { entry -> entryFactory.createNavEntry(entry, state) }
     }
     val viewModelDecorator = rememberViewModelStoreNavEntryDecorator<Route>()
     val decoratedScreens = rememberDecoratedNavEntries(
