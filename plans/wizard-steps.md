@@ -109,7 +109,7 @@ PR 4 — `requireViewModel`:
   - [x] Задача 2: README — `OnChild` и мастер
   - [x] Приёмка
 - PR 2: хост знает хранилище ближайшего контейнера записи
-  - [ ] Задача 3: реестр хранилищ контейнеров
+  - [x] Задача 3: реестр хранилищ контейнеров
   - [ ] Задача 4: хост пишет и раздаёт хранилища контейнеров
   - [ ] Приёмка
 - PR 3: шаг получает хранилище контейнера
@@ -270,7 +270,7 @@ PR 4 — `requireViewModel`:
 - Создать: `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/host/ContainerOwners.kt` — реестр
 - Создать: `strata-navigation/src/commonTest/kotlin/io/github/nakulov/strata/navigation/host/ContainerOwnersSpec.kt`, `ContainerOwnersSpecData.kt` — случаи
 
-- [ ] 1. Тест.
+- [x] 1. Тест.
   `ContainerOwnersSpecData.kt`:
   ```kotlin
   package io.github.nakulov.strata.navigation.host
@@ -342,7 +342,7 @@ PR 4 — `requireViewModel`:
       }
   })
   ```
-- [ ] 2. Минимальный код: `ContainerOwners.kt`
+- [x] 2. Минимальный код: `ContainerOwners.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation.host
 
@@ -385,9 +385,9 @@ PR 4 — `requireViewModel`:
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ContainerOwnersSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе: «Реестр хранилищ ViewModel контейнеров»
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ContainerOwnersSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе: «Реестр хранилищ ViewModel контейнеров»
 
 ### Задача 4: хост пишет и раздаёт хранилища контейнеров
 - Создать: `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/screen/LocalParentStoreOwner.kt`
