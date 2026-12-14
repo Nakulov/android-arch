@@ -1,3 +1,4 @@
+// Файл данных одной спеки: фабрики экранов, команд и ожиданий — по функции на сценарий, дробить файл нечем.
 @file:Suppress("TooManyFunctions")
 
 package io.github.nakulov.strata.navigation.host
