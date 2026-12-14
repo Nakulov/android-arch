@@ -118,13 +118,14 @@ object SearchSaver : Saver<SearchState, SearchSaved>(serializer<SearchSaved>()) 
 
 ## Лог
 
-Фича пишет предупреждения в лог, который получила в `start`; по умолчанию — `Log.w` с тегом `Strata` на Android,
-`System.err` на десктопе. Экран Strata передаёт фичам лог экрана (`LocalStrataScreenLogger`). Фича вне экрана —
-лог вторым аргументом:
+`start` приложение не вызывает: фичу запускают модули библиотеки. Предупреждения ядра идут так:
 
-```kotlin
-feature.start(scope, StrataCoreLogger { message -> Timber.w(message) })
-```
+- фича на экране — в лог экрана: `StrataViewModel` из `strata-screen` запускает фичу с ним;
+- без экрана (например, в тесте `strata-core-test`) — в лог платформы: `Log.w` с тегом `Strata` на Android,
+  `System.err` на десктопе.
+
+Перенаправить предупреждения ядра в свой лог — подменить лог экрана `LocalStrataScreenLogger`; как — в разделе «Лог»
+`strata-screen/README.md`.
 
 ## Тесты
 
