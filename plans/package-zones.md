@@ -118,7 +118,7 @@ sample — навигация демо отдельно от точки вход
   - [x] Задача 1: фикстуры тестов ядра → `core.fixture`
   - [x] Задача 2: маркеры действий → `core.action`
   - [x] Задача 3: обработка действий → `core.actor`
-  - [ ] Задача 4: реакции на Effect → `core.processor`
+  - [x] Задача 4: реакции на Effect → `core.processor`
   - [ ] Задача 5: сохранение состояния → `core.saving`
   - [ ] Задача 6: лог ядра → `core.log`
   - [ ] Задача 7: лог навигации → `navigation.log`
@@ -207,8 +207,8 @@ sample — навигация демо отдельно от точки вход
 - Изменить (импорты): список в шаге 3
 - Изменить: `strata-core/api/{android,desktop}/strata-core.api`
 
-- [ ] 1. Перенос: `mkdir -p` для `strata-core/src/commonMain/kotlin/io/github/nakulov/strata/core/processor` и `strata-core/src/commonTest/kotlin/io/github/nakulov/strata/core/processor`, затем `git mv` четырёх файлов. В каждом `package P.core` → `package P.core.processor`.
-- [ ] 2. KDoc в `CM/action/Action.kt`, строки 3–6 целиком:
+- [x] 1. Перенос: `mkdir -p` для `strata-core/src/commonMain/kotlin/io/github/nakulov/strata/core/processor` и `strata-core/src/commonTest/kotlin/io/github/nakulov/strata/core/processor`, затем `git mv` четырёх файлов. В каждом `package P.core` → `package P.core.processor`.
+- [x] 2. KDoc в `CM/action/Action.kt`, строки 3–6 целиком:
   ```kotlin
   /**
    * Действие фичи. Тип действий фичи — `sealed interface`, наследник [Action]; каждое действие помечено ровно одним
@@ -223,7 +223,7 @@ sample — навигация демо отдельно от точки вход
    * [io.github.nakulov.strata.core.processor.Reaction.Next], снаружи его не отправить.
    */
   ```
-- [ ] 3. Импорты:
+- [x] 3. Импорты:
   - `CM/Feature.kt`: +`P.core.processor.PostProcessor`, `P.core.processor.PreProcessor`, `P.core.processor.Reaction`
   - `CT/FeatureSpec.kt`: +`P.core.processor.PostProcessor`, `P.core.processor.PreProcessor`, `P.core.processor.Reaction`
   - `CT/fixture/TestFeature.kt`: −`P.core.PostProcessor`, `P.core.PreProcessor`; +`P.core.processor.PostProcessor`, `P.core.processor.PreProcessor`
@@ -231,9 +231,9 @@ sample — навигация демо отдельно от точки вход
   - `strata-screen/src/commonTest/kotlin/io/github/nakulov/strata/screen/fixture/feature/ScreenTestFeature.kt`: то же
   - `strata-screen-test/src/desktopTest/kotlin/io/github/nakulov/strata/screen/test/fixture/feature/SampleFeature.kt`: то же
   - `sample/app-android/src/main/kotlin/io/github/nakulov/strata/sample/app/android/counter/CounterFeature.kt`: то же
-- [ ] 4. Дамп API: `./gradlew :strata-core:updateLegacyAbi` — `BUILD SUCCESSFUL`; проверка как в задаче 2, шаг 3: обычные `+`/`-` — только смена пути `PreProcessor`, `PostProcessor`, `Reaction*` на `…/core/processor/…`
-- [ ] 5. Запустить `./gradlew :strata-core:check :strata-core-test:check :strata-screen:check :strata-screen-test:check :sample:app-android:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит «Реакции на Effect — в пакет core.processor»
+- [x] 4. Дамп API: `./gradlew :strata-core:updateLegacyAbi` — `BUILD SUCCESSFUL`; проверка как в задаче 2, шаг 3: обычные `+`/`-` — только смена пути `PreProcessor`, `PostProcessor`, `Reaction*` на `…/core/processor/…`
+- [x] 5. Запустить `./gradlew :strata-core:check :strata-core-test:check :strata-screen:check :strata-screen-test:check :sample:app-android:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит «Реакции на Effect — в пакет core.processor»
 
 ### Задача 5: сохранение состояния → `core.saving`
 - Изменить (перенос): `CM/{Saver,StateEncoder,StateDecoder}.kt` → `CM/saving/`; `CT/{SaverSpec,SaverSpecData}.kt` → `CT/saving/`

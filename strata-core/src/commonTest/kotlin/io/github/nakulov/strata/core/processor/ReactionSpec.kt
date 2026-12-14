@@ -1,4 +1,4 @@
-package io.github.nakulov.strata.core
+package io.github.nakulov.strata.core.processor
 
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.shouldThrowWithMessageTest

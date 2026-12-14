@@ -10,6 +10,9 @@ import io.github.nakulov.strata.core.fixture.INITIAL_STATE
 import io.github.nakulov.strata.core.fixture.SECOND_ID
 import io.github.nakulov.strata.core.fixture.TestAction
 import io.github.nakulov.strata.core.fixture.TestFeature
+import io.github.nakulov.strata.core.processor.PostProcessor
+import io.github.nakulov.strata.core.processor.PreProcessor
+import io.github.nakulov.strata.core.processor.Reaction
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.kotest.matchers.shouldBe

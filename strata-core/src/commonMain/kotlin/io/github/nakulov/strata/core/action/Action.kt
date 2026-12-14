@@ -2,7 +2,8 @@ package io.github.nakulov.strata.core.action
 
 /**
  * Действие фичи. Тип действий фичи — `sealed interface`, наследник [Action]; каждое действие помечено ровно одним
- * маркером: [Wish] приходит снаружи через `accept`, [Internal] порождает Processor через [Reaction.Next].
+ * маркером: [Wish] приходит снаружи через `accept`, [Internal] порождает Processor через
+ * [io.github.nakulov.strata.core.processor.Reaction.Next].
  */
 public interface Action
 

@@ -1,8 +1,8 @@
 package io.github.nakulov.strata.core.test
 
 import io.github.nakulov.strata.core.Feature
-import io.github.nakulov.strata.core.Reaction
 import io.github.nakulov.strata.core.actor.Actor
+import io.github.nakulov.strata.core.processor.Reaction
 
 class StepFeature(
     actor: Actor<StepAction, Int, Int>,

@@ -1,7 +1,7 @@
 package io.github.nakulov.strata.sample.app.android.counter
 
 import io.github.nakulov.strata.core.Feature
-import io.github.nakulov.strata.core.Reaction
+import io.github.nakulov.strata.core.processor.Reaction
 
 class CounterFeature : Feature<CounterAction, CounterState, CounterAction, CounterNews>(
     initialState = CounterState(count = 0, visibilityLog = emptyList()),
