@@ -159,7 +159,7 @@
   - [x] Задача 6: оболочка, шаги и фабрики мастера
   - [x] Приёмка
 - PR 6: примеры на главном экране демо
-  - [ ] Задача 7: подключение к `app-desktop`
+  - [x] Задача 7: подключение к `app-desktop`
   - [ ] Задача 8: подключение к `app-android`
   - [ ] Задача 9: стандарты 1.4.0
   - [ ] Приёмка
@@ -1573,7 +1573,7 @@ private fun createContainer(): ScreenFactory<WizardRoute.Container> {
 
 Изменение поведения.
 
-- [ ] 1. Падающий тест. `DemoAppSpecData.kt` — дописать:
+- [x] 1. Падающий тест. `DemoAppSpecData.kt` — дописать:
 ```kotlin
 const val OPEN_TABS_SAMPLE = "Пример: вкладки"
 const val FIRST_TAB = "Первая"
@@ -1608,8 +1608,8 @@ const val FIRST_STEP = "Шаг 1"
         }
     }
 ```
-- [ ] 2. Запустить `./gradlew :sample:app-desktop:test --tests '*DemoAppSpec*'` — падает: `Failed to inject touch input. Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Пример: вкладки' …)`. Упал иначе (в том числе на компиляции) — разобраться до кода.
-- [ ] 3. Минимальный код. `sample/app-desktop/build.gradle.kts` — в `dependencies` после `implementation(projects.strataNavigation)`:
+- [x] 2. Запустить `./gradlew :sample:app-desktop:test --tests '*DemoAppSpec*'` — падает: `Failed to inject touch input. Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Пример: вкладки' …)`. Упал иначе (в том числе на компиляции) — разобраться до кода.
+- [x] 3. Минимальный код. `sample/app-desktop/build.gradle.kts` — в `dependencies` после `implementation(projects.strataNavigation)`:
 ```kotlin
     implementation(projects.sample.tabs)
     implementation(projects.sample.wizard)
@@ -1651,9 +1651,9 @@ private fun createHomeScreen(): ScreenFactory<DemoRoute.Home> {
     }
 }
 ```
-- [ ] 4. Запустить `./gradlew :sample:app-desktop:test --tests '*DemoAppSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить `./gradlew :sample:app-desktop:check` — `BUILD SUCCESSFUL` (порог 100 держится).
-- [ ] 6. Коммит — тест и код вместе: «Примеры на главном экране десктопа».
+- [x] 4. Запустить `./gradlew :sample:app-desktop:test --tests '*DemoAppSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Запустить `./gradlew :sample:app-desktop:check` — `BUILD SUCCESSFUL` (порог 100 держится).
+- [x] 6. Коммит — тест и код вместе: «Примеры на главном экране десктопа».
 
 ### Задача 8: подключение к `app-android`
 - Изменить: `sample/app-android/build.gradle.kts:9` — зависимости на примеры

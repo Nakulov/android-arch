@@ -7,6 +7,10 @@ const val OPEN_PICKER = "Выбрать в диалоге"
 const val PICK = "Выбрать 42"
 const val TAKE_RESULT = "Забрать результат"
 const val TAKEN_RESULT = "Результат: DemoResult(id=42)"
+const val OPEN_TABS_SAMPLE = "Пример: вкладки"
+const val FIRST_TAB = "Первая"
+const val OPEN_WIZARD_SAMPLE = "Пример: мастер"
+const val FIRST_STEP = "Шаг 1"
 const val ITEM_ID = 1L
 const val PICKED_ID = 42L
 const val ITEM_ROUTE_RESOURCE = "demo/item_route.json"
