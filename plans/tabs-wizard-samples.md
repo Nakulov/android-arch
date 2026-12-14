@@ -148,7 +148,7 @@
   - [x] Приёмка
 - PR 2: пример «вкладки»
   - [x] Задача 3: модуль `:sample:tabs`
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 3: общая фича мастера
   - [ ] Задача 4: модуль `:sample:wizard` с общей фичей
   - [ ] Приёмка
@@ -691,10 +691,10 @@ internal fun NoteDialog() {
 - [x] 5. Коммит — тест и код вместе: «Пример «вкладки»».
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — пример «вкладки» собирается на Android и десктопе, UI-тест зелёный
-- [ ] Крайние случаи обработаны: повторный тап, «назад» с нестартовой вкладки, закрытие диалога
-- [ ] Запустить `./gradlew check -Pstrata.useArtifacts` после `./gradlew publishToMavenLocal` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — пример «вкладки» собирается на Android и десктопе, UI-тест зелёный
+- [x] Крайние случаи обработаны: повторный тап, «назад» с нестартовой вкладки, закрытие диалога
+- [x] Запустить `./gradlew check -Pstrata.useArtifacts` после `./gradlew publishToMavenLocal` — `BUILD SUCCESSFUL`
 
 ## PR 3: общая фича мастера
 **Объём:** `settings.gradle.kts`, `sample/wizard/` — 8 файлов кода и сборки, 1 тест; ≈ 10 файлов
