@@ -117,7 +117,7 @@
   - [x] Приёмка
 - PR 2: логгер ядра приходит параметром `start`
   - [x] Задача 4: `Feature.start` принимает логгер, `StrataCore` удалён
-  - [ ] Задача 5: README ядра — раздел «Лог»
+  - [x] Задача 5: README ядра — раздел «Лог»
   - [ ] Задача 6: `StrataViewModel` передаёт фичам лог экрана
   - [ ] Приёмка
 - PR 3: обёртки screen и navigation без тестов
@@ -356,7 +356,7 @@
 
 Тест: не применим — документация.
 
-- [ ] 1. Раздел «Лог» (строки 119-126) заменяется на:
+- [x] 1. Раздел «Лог» (строки 119-126) заменяется на:
   ````markdown
   ## Лог
 
@@ -368,8 +368,8 @@
   feature.start(scope, StrataCoreLogger { message -> Timber.w(message) })
   ```
   ````
-- [ ] 2. Проверить: `grep -rn 'StrataCore\.' strata-core/README.md` — пусто
-- [ ] 3. Коммит
+- [x] 2. Проверить: `grep -rn 'StrataCore\.' strata-core/README.md` — пусто
+- [x] 3. Коммит
 
 ### Задача 6: `StrataViewModel` передаёт фичам лог экрана
 - Изменить: `strata-screen/src/commonMain/kotlin/io/github/nakulov/strata/screen/viewmodel/StrataViewModel.kt:64-67,132-137` — KDoc `connect`, адаптер в `start`
