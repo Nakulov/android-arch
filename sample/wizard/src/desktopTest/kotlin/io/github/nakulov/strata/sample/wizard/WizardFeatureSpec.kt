@@ -51,6 +51,23 @@ class WizardFeatureSpec : BehaviorSpec({
             }
             then {
                 verifySequence { newsConsumer(listOf(WizardNavigation.OpenStep(step = WizardRoute.Second))) }
+                feature.state
+                    .value shouldBe WizardState(marks = 0)
+            }
+        }
+    }
+
+    given(name = "мастер завершён без отметок") {
+        `when` {
+            runTest {
+                feature.test(this) { news ->
+                    accept(WizardAction.Finish)
+                    advanceUntilIdle()
+                    newsConsumer(news)
+                }
+            }
+            then {
+                verifySequence { newsConsumer(listOf(WizardNavigation.Finished(marks = 0))) }
             }
         }
     }

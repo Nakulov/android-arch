@@ -57,6 +57,24 @@ class TabsScreensSpec : BehaviorSpec({
         }
     }
 
+    given(name = "переход вглубь в двух вкладках") {
+        `when` {
+            runComposeUiTest {
+                setContent { StrataNavHost(holder) }
+                onNodeWithText(DEEPER_TEXT).performClick()
+                onNodeWithText(SECOND_TAB_TEXT).performClick()
+                onNodeWithText(SECOND_ROOT_TEXT).assertExists()
+                onNodeWithText(DEEPER_TEXT).performClick()
+                onNodeWithText(FIRST_TAB_TEXT).performClick()
+                waitForIdle()
+                then {
+                    onNodeWithText(FIRST_DEEPER_TEXT).assertExists()
+                    onNodeWithText(SECOND_DEEPER_TEXT).assertDoesNotExist()
+                }
+            }
+        }
+    }
+
     given(name = "«назад» на корне нестартовой вкладки") {
         `when` {
             runComposeUiTest {
@@ -80,6 +98,7 @@ class TabsScreensSpec : BehaviorSpec({
                 waitForIdle()
                 then {
                     onNodeWithText(NOTE_TEXT).assertExists()
+                    onNodeWithText(FIRST_ROOT_TEXT).assertExists()
                     onNodeWithText(SECOND_TAB_TEXT).assertExists()
                 }
             }

@@ -8,15 +8,13 @@ import kotlinx.coroutines.flow.flowOf
 internal class WizardActor : Actor<WizardAction, WizardState, WizardAction>() {
 
     init {
-        on<WizardAction.Mark>(
-            strategy = Strategy.Sequential,
-            errorFunction = { _ -> null },
-        ) { action, _ -> flowOf(action) }
-        on<WizardAction.Open>(
-            strategy = Strategy.Sequential,
-            errorFunction = { _ -> null },
-        ) { action, _ -> flowOf(action) }
-        on<WizardAction.Finish>(
+        passThrough<WizardAction.Mark>()
+        passThrough<WizardAction.Open>()
+        passThrough<WizardAction.Finish>()
+    }
+
+    private inline fun <reified A : WizardAction> passThrough() {
+        on<A>(
             strategy = Strategy.Sequential,
             errorFunction = { _ -> null },
         ) { action, _ -> flowOf(action) }
