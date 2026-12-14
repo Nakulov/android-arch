@@ -4,6 +4,9 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.click
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
@@ -49,6 +52,11 @@ class StrataNavHostSpec : BehaviorSpec({
     )
     val tabsHolder = createDetachedNavigationHolder(
         makeHostTabsScreens(events),
+        TestRoute.Tabs,
+        logger,
+    )
+    val shellHolder = createDetachedNavigationHolder(
+        makeHostShellScreens(events),
         TestRoute.Tabs,
         logger,
     )
@@ -255,6 +263,97 @@ class StrataNavHostSpec : BehaviorSpec({
                     events.onShown(label = HOST_FEED_LABEL, count = HOST_SECOND_SHOW)
                 }
                 confirmVerified(logger)
+            }
+        }
+    }
+    given(name = "экран вкладки — внутри оболочки контейнера") {
+        excludeRecords {
+            events.equals(any())
+            events.onResult(any())
+            events.onExecuted(any())
+        }
+        `when` {
+            runComposeUiTest {
+                setContent { StrataNavHost(shellHolder) }
+                waitForIdle()
+                onNode(hasText(HOST_FEED_LABEL) and hasAnyAncestor(hasTestTag(HOST_OUTER_SHELL_TAG))).assertExists()
+            }
+            then {
+                verifySequence { events.onShown(label = HOST_FEED_LABEL, count = HOST_FIRST_SHOW) }
+            }
+        }
+    }
+    given(name = "вкладка выбрана из оболочки — оболочка показывает новую активную вкладку") {
+        excludeRecords {
+            events.equals(any())
+            events.onResult(any())
+            events.onExecuted(any())
+        }
+        `when` {
+            runComposeUiTest {
+                setContent { StrataNavHost(shellHolder) }
+                onNodeWithText(HOST_FEED_TAB).performClick()
+                waitForIdle()
+                onNode(hasText(HOST_PROFILE_TAB) and hasAnyAncestor(hasTestTag(HOST_OUTER_SHELL_TAG))).assertExists()
+                onNode(hasText(HOST_PROFILE_LABEL) and hasAnyAncestor(hasTestTag(HOST_OUTER_SHELL_TAG))).assertExists()
+            }
+            then {
+                verifySequence {
+                    events.onShown(label = HOST_FEED_LABEL, count = HOST_FIRST_SHOW)
+                    events.onShown(label = HOST_PROFILE_LABEL, count = HOST_FIRST_SHOW)
+                }
+            }
+        }
+    }
+    given(name = "переход внутри вкладки во вложенный контейнер — экран в двух оболочках") {
+        excludeRecords {
+            events.equals(any())
+            events.onResult(any())
+            events.onExecuted(any())
+        }
+        `when` {
+            runComposeUiTest {
+                setContent { StrataNavHost(shellHolder) }
+                onNodeWithText(HOST_FEED_LABEL).performClick()
+                waitForIdle()
+                onNode(
+                    hasText(HOST_ITEM_LABEL) and
+                        hasAnyAncestor(hasTestTag(HOST_OUTER_SHELL_TAG)) and
+                        hasAnyAncestor(hasTestTag(HOST_INNER_SHELL_TAG)),
+                ).assertExists()
+            }
+            then {
+                verifySequence {
+                    events.onShown(label = HOST_FEED_LABEL, count = HOST_FIRST_SHOW)
+                    events.onShown(label = HOST_ITEM_LABEL, count = HOST_FIRST_SHOW)
+                }
+            }
+        }
+    }
+    given(name = "диалог из вкладки — поверх, без оболочки") {
+        excludeRecords {
+            events.equals(any())
+            events.onResult(any())
+            events.onExecuted(any())
+        }
+        `when` {
+            runComposeUiTest {
+                setContent { StrataNavHost(shellHolder) }
+                onNodeWithText(HOST_FEED_TAB).performClick()
+                waitForIdle()
+                onNodeWithText(HOST_PROFILE_LABEL).performClick()
+                waitForIdle()
+                onNode(hasText(HOST_PROFILE_LABEL) and hasAnyAncestor(hasTestTag(HOST_OUTER_SHELL_TAG))).assertExists()
+                onNodeWithText(HOST_PICKER_LABEL).assertExists()
+                onNode(hasText(HOST_PICKER_LABEL) and hasAnyAncestor(hasTestTag(HOST_OUTER_SHELL_TAG)))
+                    .assertDoesNotExist()
+            }
+            then {
+                verifySequence {
+                    events.onShown(label = HOST_FEED_LABEL, count = HOST_FIRST_SHOW)
+                    events.onShown(label = HOST_PROFILE_LABEL, count = HOST_FIRST_SHOW)
+                    events.onShown(label = HOST_PICKER_LABEL, count = HOST_FIRST_SHOW)
+                }
             }
         }
     }

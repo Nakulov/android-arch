@@ -5,6 +5,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.navigation3.scene.SceneStrategy
@@ -20,7 +21,8 @@ import io.github.nakulov.strata.navigation.holder.NavigationHolder
  * запись фоновой вкладки хранит их, пока она в дереве. «Назад» и predictive back — `holder.back()`; на корне
  * контейнера с нестартовой вкладкой «назад» возвращает на стартовую, на корне без контейнера — уходит платформе.
  * [sceneStrategies] — свои стратегии показа после диалога, [transitions] — переходы. Записи видят lifecycle владельца
- * хоста — [LocalNavHostLifecycleOwner].
+ * хоста — [LocalNavHostLifecycleOwner]. Экран вкладки контейнера — внутри оболочки контейнера, вложенный — в оболочке
+ * каждого; диалог — поверх, без оболочки.
  */
 @Composable
 public fun StrataNavHost(
@@ -33,9 +35,11 @@ public fun StrataNavHost(
         .collectAsState()
     val entryFactory = remember(holder) { HostEntryFactory(holder) }
     val treeEntries = rememberTreeNavEntries(state, entryFactory)
-    val entriesById = treeEntries.associateBy { entry -> entry.contentKey }
-    val visibleEntries = state.getVisibleEntries()
-        .map { entry -> entriesById.getValue(entry.id) }
+    val visibleEntries = treeEntries.visibleEntries
+    // Декоратор один на хост: NavDisplay не пересчитывает сцены по смене декоратора, поэтому оболочки он читает из
+    // State при отрисовке.
+    val shellsState = rememberUpdatedState(treeEntries.shellsByContentKey)
+    val sceneDecorator = remember(shellsState) { createContainerSceneDecorator(shellsState) }
     val sceneStrategy = remember(sceneStrategies) { createSceneStrategy(sceneStrategies) }
     // NavDisplay включает свой «назад», только когда видимых записей больше одной; на корне контейнера видима одна,
     // и «назад» на стартовую вкладку решает дерево — без предпросмотра жеста.
@@ -50,6 +54,7 @@ public fun StrataNavHost(
             entries = visibleEntries,
             modifier = modifier,
             sceneStrategies = listOf(sceneStrategy),
+            sceneDecoratorStrategies = listOf(sceneDecorator),
             transitionSpec = transitions.forwardFunction,
             popTransitionSpec = transitions.backwardFunction,
             predictivePopTransitionSpec = transitions.predictiveBackFunction,
