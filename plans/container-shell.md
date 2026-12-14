@@ -118,7 +118,7 @@
   - [x] Приёмка
 - PR 2: путь контейнеров записи в дереве
   - [x] Задача 3: `NavigationState.getContainerPath`
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 3: оболочка контейнера вокруг сцен
   - [ ] Задача 4: декоратор сцены с оболочками контейнеров
   - [ ] Приёмка
@@ -508,9 +508,9 @@
 - [x] 5. Коммит — тест и код вместе: «Путь контейнеров записи в дереве навигации»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: путь — от внешнего контейнера к вложенному
-- [ ] Крайние случаи обработаны: запись корня, сама запись-контейнер, отсутствующая запись — пустой путь
+- [x] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: путь — от внешнего контейнера к вложенному
+- [x] Крайние случаи обработаны: запись корня, сама запись-контейнер, отсутствующая запись — пустой путь
 
 ## PR 3: оболочка контейнера вокруг сцен
 **Объём:** `ContainerShell.kt`, `ContainerShellScene.kt`, `CreateContainerSceneDecorator.kt`, `TreeNavEntries.kt`, `RememberTreeNavEntries.kt`, `StrataNavHost.kt`, `ContainerTestShell.kt`, `StrataNavHostSpec.kt`, `StrataNavHostSpecData.kt`; ≈ 9 файлов
