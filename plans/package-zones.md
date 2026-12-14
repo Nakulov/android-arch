@@ -124,7 +124,7 @@ sample — навигация демо отдельно от точки вход
   - [x] Задача 7: лог навигации → `navigation.log`
   - [x] Задача 8: хелперы build-logic по зонам
   - [x] Задача 9: навигация демо в sample → `navigation`
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Ручная проверка структуры по `find` (раздел «После завершения»).
@@ -337,12 +337,12 @@ sample — навигация демо отдельно от точки вход
 - [x] 5. Коммит «Навигация демо в sample — в пакет navigation»
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `git -C /Users/nakulov/projects/android-arch diff --stat origin/dev` показывает переносы (`=>`), а не удаление и создание
-- [ ] Крайние случаи:
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `git -C /Users/nakulov/projects/android-arch diff --stat origin/dev` показывает переносы (`=>`), а не удаление и создание
+- [x] Крайние случаи:
   - `implementationClass` не изменился (задача 8, шаг 5);
   - дамп API — `git -C /Users/nakulov/projects/android-arch diff --color-moved=zebra origin/dev -- strata-core/api strata-navigation/api strata-navigation-test/api`: блоки классов перемещены, обычные `+`/`-` — только строки со сменой пути пакета; классов и членов не прибавилось и не убыло
-- [ ] Критерии цели из «Обзора» — по пунктам: сборка, тесты и detekt (`./gradlew build`), плоских пакетов нет (`find` из «После завершения»), `implementationClass` и дампы API (пункт выше)
+- [x] Критерии цели из «Обзора» — по пунктам: сборка, тесты и detekt (`./gradlew build`), плоских пакетов нет (`find` из «После завершения»), `implementationClass` и дампы API (пункт выше)
 
 ## Открыто
 - Нет.
