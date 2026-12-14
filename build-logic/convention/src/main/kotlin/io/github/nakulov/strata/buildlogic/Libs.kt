@@ -1,12 +1,9 @@
 package io.github.nakulov.strata.buildlogic
 
+import org.gradle.accessors.dm.LibrariesForLibs
 import org.gradle.api.Project
-import org.gradle.api.artifacts.VersionCatalog
-import org.gradle.api.artifacts.VersionCatalogsExtension
-import org.gradle.kotlin.dsl.getByType
+import org.gradle.kotlin.dsl.the
 
-private const val CATALOG_NAME = "libs"
-
-internal val Project.libs: VersionCatalog
-    get() = extensions.getByType<VersionCatalogsExtension>()
-        .named(CATALOG_NAME)
+// Скриптовым плагинам Gradle не генерирует accessor `libs`, как build.gradle.kts модуля: каталог — по его типу.
+internal val Project.libs: LibrariesForLibs
+    get() = the<LibrariesForLibs>()

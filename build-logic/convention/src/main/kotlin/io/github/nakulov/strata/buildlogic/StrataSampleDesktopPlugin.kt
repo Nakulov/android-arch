@@ -10,7 +10,6 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
 private const val KOTLIN_JVM_PLUGIN = "org.jetbrains.kotlin.jvm"
 private const val COMPOSE_MULTIPLATFORM_PLUGIN = "org.jetbrains.compose"
 private const val STANDARDS_PLUGIN = "standards.kotlin"
-private const val KOTESTKIT = "kotestkit"
 private const val TEST_IMPLEMENTATION = "testImplementation"
 
 /**
@@ -29,7 +28,7 @@ class StrataSampleDesktopPlugin : Plugin<Project> {
         target.applyComposeCompiler()
         target.configureDetektProjectConfig()
         target.dependencies
-            .add(TEST_IMPLEMENTATION, target.libs.findLibrary(KOTESTKIT).get())
+            .add(TEST_IMPLEMENTATION, target.libs.kotestkit)
         target.tasks
             .withType<Test>()
             .configureEach {

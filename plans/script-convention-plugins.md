@@ -85,7 +85,7 @@
 - PR 1: convention-плагины — скрипты `*.gradle.kts`
   - [x] Задача 1: Плагины на classpath из build-logic
   - [x] Задача 2: strata.compose и strata.serialization скриптами
-  - [ ] Задача 3: strata.library скриптом с типизированным каталогом
+  - [x] Задача 3: strata.library скриптом с типизированным каталогом
   - [ ] Задача 4: Плагины приложений sample скриптами
   - [ ] Приёмка
 
@@ -194,8 +194,8 @@
 - Изменить: `build-logic/convention/build.gradle.kts` — классы каталога в `implementation`, удалить `register("strataLibrary")`
 - Удалить: `StrataLibraryPlugin.kt`, `KotlinMultiplatform.kt`, `PublicApi.kt`, `Publishing.kt`
 
-- [ ] 1. Тест: не применим — как в задаче 1; проверка — `build` и `publishToMavenLocal` шесть модулей `strata-*`.
-- [ ] 2. Код.
+- [x] 1. Тест: не применим — как в задаче 1; проверка — `build` и `publishToMavenLocal` шесть модулей `strata-*`.
+- [x] 2. Код.
   `build-logic/convention/build.gradle.kts` — в конец блока `dependencies`:
   ```kotlin
       // Типизированный каталог в скриптах (`libs.kotestkit`): приём опирается на сгенерированный класс Gradle
@@ -310,9 +310,9 @@
   }
   ```
   Удалить `StrataLibraryPlugin.kt`, `KotlinMultiplatform.kt`, `PublicApi.kt`, `Publishing.kt`.
-- [ ] 3. Запустить `./gradlew build publishToMavenLocal` — `BUILD SUCCESSFUL`; падение `Unresolved reference: kotestkit` или `LibrariesForLibs` не найден — классы каталога не на classpath (см. «Запасной»).
-- [ ] 4. Проверки языка — как в задаче 1, шаг 4.
-- [ ] 5. Коммит: «strata.library — скриптом, каталог libs типизирован»
+- [x] 3. Запустить `./gradlew build publishToMavenLocal` — `BUILD SUCCESSFUL`; падение `Unresolved reference: kotestkit` или `LibrariesForLibs` не найден — классы каталога не на classpath (см. «Запасной»).
+- [x] 4. Проверки языка — как в задаче 1, шаг 4.
+- [x] 5. Коммит: «strata.library — скриптом, каталог libs типизирован»
 
 ### Задача 4: Плагины приложений sample скриптами
 - Создать: `build-logic/convention/src/main/kotlin/strata.sample.android.gradle.kts` — Android-приложение sample
