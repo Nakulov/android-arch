@@ -144,7 +144,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: общая сборка KMP-модуля и плагин модулей-примеров
   - [x] Задача 1: скрипт `strata.multiplatform`, `strata.library` на нём
-  - [ ] Задача 2: плагин `strata.sample.library`
+  - [x] Задача 2: плагин `strata.sample.library`
   - [ ] Приёмка
 - PR 2: пример «вкладки»
   - [ ] Задача 3: модуль `:sample:tabs`
@@ -284,7 +284,7 @@ publishing {
 
 Тест: не применим — настройка сборки без логики; модуль на плагине и его тест — задача 3.
 
-- [ ] 1. Создать `strata.sample.library.gradle.kts`:
+- [x] 1. Создать `strata.sample.library.gradle.kts`:
 ```kotlin
 import io.github.nakulov.strata.buildlogic.publishing.substituteStrataArtifacts
 
@@ -297,12 +297,12 @@ plugins {
 
 substituteStrataArtifacts()
 ```
-- [ ] 2. В `gradle/libs.versions.toml` после строки 65 (`strata-sample-desktop`):
+- [x] 2. В `gradle/libs.versions.toml` после строки 65 (`strata-sample-desktop`):
 ```toml
 strata-sample-library = { id = "strata.sample.library" }
 ```
-- [ ] 3. Запустить `./gradlew check` — `BUILD SUCCESSFUL` (build-logic компилирует новый скрипт).
-- [ ] 4. Коммит — «Плагин модулей-примеров strata.sample.library».
+- [x] 3. Запустить `./gradlew check` — `BUILD SUCCESSFUL` (build-logic компилирует новый скрипт).
+- [x] 4. Коммит — «Плагин модулей-примеров strata.sample.library».
 
 ### Приёмка
 - [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
