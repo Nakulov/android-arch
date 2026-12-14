@@ -18,3 +18,15 @@ kotlin {
 standards {
     coverageMinBound = 100
 }
+
+kover {
+    reports {
+        filters {
+            excludes {
+                // Обёртка системного вызова без логики — тест проверял бы JDK/Android.
+                // Появилась логика — исключение снимается, нужен тест.
+                classes("io.github.nakulov.strata.core.log.StderrLogger")
+            }
+        }
+    }
+}

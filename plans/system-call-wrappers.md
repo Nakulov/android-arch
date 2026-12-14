@@ -111,7 +111,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: системный вызов ядра за обёрткой
-  - [ ] Задача 1: обёртка `StderrLogger` ядра
+  - [x] Задача 1: обёртка `StderrLogger` ядра
   - [ ] Задача 2: обёртка `AndroidLogger` ядра
   - [ ] Задача 3: комментарий Android API в convention-плагине
   - [ ] Приёмка
@@ -140,7 +140,7 @@
 
 Рефакторинг без изменения поведения — как новый код: тест под новую форму не компилируется без `StderrLogger`.
 
-- [ ] 1. Тест: фабрика лога десктопа — `StderrLogger`; файл `strata-core/src/desktopTest/kotlin/io/github/nakulov/strata/core/log/PlatformLoggerSpec.kt` целиком:
+- [x] 1. Тест: фабрика лога десктопа — `StderrLogger`; файл `strata-core/src/desktopTest/kotlin/io/github/nakulov/strata/core/log/PlatformLoggerSpec.kt` целиком:
   ```kotlin
   package io.github.nakulov.strata.core.log
 
@@ -153,7 +153,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код: обёртка, фабрика, исключение kover.
+- [x] 2. Минимальный код: обёртка, фабрика, исключение kover.
   `strata-core/src/desktopMain/kotlin/io/github/nakulov/strata/core/log/StderrLogger.kt`:
   ```kotlin
   package io.github.nakulov.strata.core.log
@@ -189,9 +189,9 @@
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-core:desktopTest --tests '*PlatformLoggerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL` (Android-спека ядра ещё старая — меняется в задаче 2)
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-core:desktopTest --tests '*PlatformLoggerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL` (Android-спека ядра ещё старая — меняется в задаче 2)
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 2: обёртка `AndroidLogger` ядра
 - Создать: `strata-core/src/androidMain/kotlin/io/github/nakulov/strata/core/log/AndroidLogger.kt` — обёртка над `android.util.Log`
