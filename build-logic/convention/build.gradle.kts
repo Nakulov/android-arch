@@ -23,16 +23,6 @@ gradlePlugin {
                 .pluginId
             implementationClass = "io.github.nakulov.strata.buildlogic.StrataLibraryPlugin"
         }
-        register(/* name = */ "strataCompose") {
-            id = libs.plugins.strata.compose.get()
-                .pluginId
-            implementationClass = "io.github.nakulov.strata.buildlogic.StrataComposePlugin"
-        }
-        register(/* name = */ "strataSerialization") {
-            id = libs.plugins.strata.serialization.get()
-                .pluginId
-            implementationClass = "io.github.nakulov.strata.buildlogic.StrataSerializationPlugin"
-        }
         register(/* name = */ "strataSampleAndroid") {
             id = libs.plugins.strata.sample.android.get()
                 .pluginId

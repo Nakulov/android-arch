@@ -84,7 +84,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: convention-плагины — скрипты `*.gradle.kts`
   - [x] Задача 1: Плагины на classpath из build-logic
-  - [ ] Задача 2: strata.compose и strata.serialization скриптами
+  - [x] Задача 2: strata.compose и strata.serialization скриптами
   - [ ] Задача 3: strata.library скриптом с типизированным каталогом
   - [ ] Задача 4: Плагины приложений sample скриптами
   - [ ] Приёмка
@@ -164,8 +164,8 @@
 - Удалить: `StrataComposePlugin.kt`, `StrataSerializationPlugin.kt`
 - Изменить: `build-logic/convention/build.gradle.kts:19-28` — удалить `register("strataCompose")` и `register("strataSerialization")`
 
-- [ ] 1. Тест: не применим — как в задаче 1; проверка — сборка модулей с `alias(libs.plugins.strata.compose)` и `strata.serialization` (`strata-navigation`, `strata-screen`).
-- [ ] 2. Код.
+- [x] 1. Тест: не применим — как в задаче 1; проверка — сборка модулей с `alias(libs.plugins.strata.compose)` и `strata.serialization` (`strata-navigation`, `strata-screen`).
+- [x] 2. Код.
   `strata.compose.gradle.kts`:
   ```kotlin
   // Compose в библиотечном модуле: компилятор Compose и Compose Multiplatform. Подключается модулем, которому нужен Compose, —
@@ -183,9 +183,9 @@
   }
   ```
   Удалить `StrataComposePlugin.kt`, `StrataSerializationPlugin.kt` и в `convention/build.gradle.kts` блоки `register(/* name = */ "strataCompose") { … }` и `register(/* name = */ "strataSerialization") { … }`. `ComposeCompiler.kt` остаётся до задачи 4 — его вызывают классы sample.
-- [ ] 3. Запустить `./gradlew build` — `BUILD SUCCESSFUL`; падение `Plugin [id: 'strata.compose'] was not found` — имя скрипта расходится с id в каталоге.
-- [ ] 4. Проверки языка — как в задаче 1, шаг 4.
-- [ ] 5. Коммит: «strata.compose и strata.serialization — скриптами»
+- [x] 3. Запустить `./gradlew build` — `BUILD SUCCESSFUL`; падение `Plugin [id: 'strata.compose'] was not found` — имя скрипта расходится с id в каталоге.
+- [x] 4. Проверки языка — как в задаче 1, шаг 4.
+- [x] 5. Коммит: «strata.compose и strata.serialization — скриптами»
 
 ### Задача 3: strata.library скриптом с типизированным каталогом
 - Создать: `build-logic/convention/src/main/kotlin/strata.library.gradle.kts` — библиотечный модуль `strata-*`
