@@ -24,21 +24,6 @@ dependencies {
     implementation(files(catalogClasses))
 }
 
-gradlePlugin {
-    plugins {
-        register(/* name = */ "strataSampleAndroid") {
-            id = libs.plugins.strata.sample.android.get()
-                .pluginId
-            implementationClass = "io.github.nakulov.strata.buildlogic.StrataSampleAndroidPlugin"
-        }
-        register(/* name = */ "strataSampleDesktop") {
-            id = libs.plugins.strata.sample.desktop.get()
-                .pluginId
-            implementationClass = "io.github.nakulov.strata.buildlogic.StrataSampleDesktopPlugin"
-        }
-    }
-}
-
 // Маркер `<id>:<id>.gradle.plugin` — артефакт, по которому Gradle находит плагин по id.
 fun Provider<PluginDependency>.toMarker(): Provider<String> = map { plugin ->
     "${plugin.pluginId}:${plugin.pluginId}.gradle.plugin:${plugin.version.requiredVersion}"

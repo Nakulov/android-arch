@@ -86,7 +86,7 @@
   - [x] Задача 1: Плагины на classpath из build-logic
   - [x] Задача 2: strata.compose и strata.serialization скриптами
   - [x] Задача 3: strata.library скриптом с типизированным каталогом
-  - [ ] Задача 4: Плагины приложений sample скриптами
+  - [x] Задача 4: Плагины приложений sample скриптами
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -320,8 +320,8 @@
 - Удалить: `StrataSampleAndroidPlugin.kt`, `StrataSampleDesktopPlugin.kt`, `Detekt.kt`, `ComposeCompiler.kt`
 - Изменить: `build-logic/convention/build.gradle.kts` — удалить блок `gradlePlugin` целиком
 
-- [ ] 1. Тест: не применим — как в задаче 1; проверка — сборка `:sample:app-android` и `:sample:app-desktop`.
-- [ ] 2. Код.
+- [x] 1. Тест: не применим — как в задаче 1; проверка — сборка `:sample:app-android` и `:sample:app-desktop`.
+- [x] 2. Код.
   `strata.sample.android.gradle.kts`:
   ```kotlin
   import io.github.nakulov.strata.buildlogic.StrataBuild
@@ -390,9 +390,9 @@
   substituteStrataArtifacts()
   ```
   Удалить `StrataSampleAndroidPlugin.kt`, `StrataSampleDesktopPlugin.kt`, `Detekt.kt`, `ComposeCompiler.kt` и в `convention/build.gradle.kts` блок `gradlePlugin { … }` целиком. В `buildlogic/` остаются `ArtifactSubstitution.kt`, `Libs.kt`, `Namespace.kt`, `StrataBuild.kt`.
-- [ ] 3. Запустить `./gradlew build` — `BUILD SUCCESSFUL`; падение `Unresolved reference: kotlin` в `strata.sample.android` — см. «Технические детали», замена на `extensions.configure<KotlinAndroidProjectExtension>`.
-- [ ] 4. Проверки языка — как в задаче 1, шаг 4.
-- [ ] 5. Коммит: «Плагины sample — скриптами, gradlePlugin удалён»
+- [x] 3. Запустить `./gradlew build` — `BUILD SUCCESSFUL`; падение `Unresolved reference: kotlin` в `strata.sample.android` — см. «Технические детали», замена на `extensions.configure<KotlinAndroidProjectExtension>`.
+- [x] 4. Проверки языка — как в задаче 1, шаг 4.
+- [x] 5. Коммит: «Плагины sample — скриптами, gradlePlugin удалён»
 
 ### Приёмка
 - [ ] Запустить `./gradlew build publishToMavenLocal` — `BUILD SUCCESSFUL`
