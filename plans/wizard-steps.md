@@ -110,7 +110,7 @@ PR 4 — `requireViewModel`:
   - [x] Приёмка
 - PR 2: хост знает хранилище ближайшего контейнера записи
   - [x] Задача 3: реестр хранилищ контейнеров
-  - [ ] Задача 4: хост пишет и раздаёт хранилища контейнеров
+  - [x] Задача 4: хост пишет и раздаёт хранилища контейнеров
   - [ ] Приёмка
 - PR 3: шаг получает хранилище контейнера
   - [ ] Задача 5: `screen<R> { route, parent -> }`
@@ -399,7 +399,7 @@ PR 4 — `requireViewModel`:
 - Создать: `strata-navigation/src/desktopTest/kotlin/io/github/nakulov/strata/navigation/host/StepTestScreen.kt`
 - Изменить: `strata-navigation/src/desktopTest/kotlin/io/github/nakulov/strata/navigation/host/StrataNavHostSpec.kt`, `StrataNavHostSpecData.kt` — ближайший контейнер во вложенных контейнерах
 
-- [ ] 1. Тест: запись получает хранилище ближайшего контейнера — во внешнем контейнере внешнего, во вложенном внутреннего.
+- [x] 1. Тест: запись получает хранилище ближайшего контейнера — во внешнем контейнере внешнего, во вложенном внутреннего.
   `HostEvents.kt` — после `onViewModelCleared`:
   ```kotlin
 
@@ -534,7 +534,7 @@ PR 4 — `requireViewModel`:
       }
   }
   ```
-- [ ] 2. Минимальный код — `LocalParentStoreOwner.kt`:
+- [x] 2. Минимальный код — `LocalParentStoreOwner.kt`:
   ```kotlin
   package io.github.nakulov.strata.navigation.screen
 
@@ -549,7 +549,7 @@ PR 4 — `requireViewModel`:
       error(NO_PARENT_OWNER)
   }
   ```
-- [ ] 3. Минимальный код — `HostEntryFactory.kt` целиком:
+- [x] 3. Минимальный код — `HostEntryFactory.kt` целиком:
   ```kotlin
   package io.github.nakulov.strata.navigation.host
 
@@ -613,11 +613,11 @@ PR 4 — `requireViewModel`:
       }
   }
   ```
-- [ ] 4. Минимальный код — `RememberTreeNavEntries.kt`, оба вызова (строки 22 и 26):
+- [x] 4. Минимальный код — `RememberTreeNavEntries.kt`, оба вызова (строки 22 и 26):
   ```kotlin
               .map { entry -> entryFactory.createNavEntry(entry, state) }
   ```
-- [ ] 5. Минимальный код — `StrataNavHost.kt`: импорт `androidx.compose.runtime.SideEffect`; строки 37-38:
+- [x] 5. Минимальный код — `StrataNavHost.kt`: импорт `androidx.compose.runtime.SideEffect`; строки 37-38:
   ```kotlin
       val containerOwners = remember(holder) { ContainerOwners() }
       val entryFactory = remember(holder) { HostEntryFactory(holder, containerOwners) }
@@ -625,9 +625,9 @@ PR 4 — `requireViewModel`:
       // Не onDispose контента контейнера: оболочка при переходе рисуется в двух сценах, уход одной — не уход контейнера.
       SideEffect { containerOwners.retainIn(state) }
   ```
-- [ ] 6. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StrataNavHostSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 7. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 8. Коммит — тест и код вместе: «Хост раздаёт записям хранилище ближайшего контейнера»
+- [x] 6. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StrataNavHostSpec*'` — `BUILD SUCCESSFUL`
+- [x] 7. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 8. Коммит — тест и код вместе: «Хост раздаёт записям хранилище ближайшего контейнера»
 
 ### Приёмка
 - [ ] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`

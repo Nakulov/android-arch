@@ -363,6 +363,31 @@ class StrataNavHostSpec : BehaviorSpec({
             }
         }
     }
+    given(name = "запись получает хранилище ближайшего контейнера") {
+        val parentHolder = createDetachedNavigationHolder(
+            makeHostParentScreens(events),
+            TestRoute.Tabs,
+            logger,
+        )
+        excludeRecords {
+            events.equals(any())
+            events.onExecuted(any())
+        }
+        `when` {
+            runComposeUiTest {
+                setContent { StrataNavHost(parentHolder) }
+                onNodeWithText(HOST_FEED_LABEL).performClick()
+                waitForIdle()
+                onNodeWithText(HOST_ITEM_LABEL).assertExists()
+            }
+            then {
+                verifySequence {
+                    events.onParentViewModel(label = HOST_FEED_LABEL, parentLabel = HOST_OUTER_SHELL_LABEL)
+                    events.onParentViewModel(label = HOST_ITEM_LABEL, parentLabel = HOST_INNER_SHELL_LABEL)
+                }
+            }
+        }
+    }
     given(name = "смена вкладки — уходящий экран посреди перехода в оболочке") {
         excludeRecords {
             events.equals(any())
