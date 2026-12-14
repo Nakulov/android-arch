@@ -204,6 +204,33 @@ class StrataNavHostSpec : BehaviorSpec({
             }
         }
     }
+    given(name = "«назад» на корне контейнера с нестартовой вкладки — стартовая вкладка") {
+        excludeRecords {
+            events.equals(any())
+            events.onResult(any())
+            events.onExecuted(any())
+        }
+        `when` {
+            runComposeUiTest {
+                setContent {
+                    HostBackInputEffect(backInput)
+                    StrataNavHost(tabsHolder)
+                }
+                onNodeWithText(HOST_FEED_LABEL).performClick()
+                waitForIdle()
+                backInput.back()
+                waitForIdle()
+            }
+            then {
+                verifySequence {
+                    events.onShown(label = HOST_FEED_LABEL, count = HOST_FIRST_SHOW)
+                    events.onShown(label = HOST_PROFILE_LABEL, count = HOST_FIRST_SHOW)
+                    events.onShown(label = HOST_FEED_LABEL, count = HOST_SECOND_SHOW)
+                }
+                confirmVerified(logger)
+            }
+        }
+    }
     given(name = "два равных маршрута подряд — отдельные ViewModel и состояние") {
         val repeatedHolder = createDetachedNavigationHolder(
             makeRepeatedItemScreens(events),
