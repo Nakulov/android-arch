@@ -4,9 +4,9 @@ import androidx.lifecycle.SavedStateHandle
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
-import io.github.nakulov.strata.navigation.StrataNavigationLogger
 import io.github.nakulov.strata.navigation.TestRoute
 import io.github.nakulov.strata.navigation.command.NavigationCommand
+import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
 import io.kotest.assertions.json.shouldEqualJson
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec

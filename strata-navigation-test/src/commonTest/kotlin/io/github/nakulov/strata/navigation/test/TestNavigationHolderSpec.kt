@@ -1,9 +1,9 @@
 package io.github.nakulov.strata.navigation.test
 
 import io.github.nakulov.kotestkit.shouldReturnTest
-import io.github.nakulov.strata.navigation.StrataNavigationLogger
 import io.github.nakulov.strata.navigation.command.CommandResult
 import io.github.nakulov.strata.navigation.command.NavigationCommand
+import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
 import io.github.nakulov.strata.navigation.screen.Screens
 import io.github.nakulov.strata.navigation.screen.screen
 import io.kotest.core.spec.style.BehaviorSpec

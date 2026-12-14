@@ -6,8 +6,8 @@ import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import io.github.nakulov.strata.navigation.Route
-import io.github.nakulov.strata.navigation.StrataNavigationLogger
-import io.github.nakulov.strata.navigation.createPlatformLogger
+import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
+import io.github.nakulov.strata.navigation.log.createPlatformLogger
 import io.github.nakulov.strata.navigation.screen.Screens
 
 /**

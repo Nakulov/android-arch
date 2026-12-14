@@ -121,7 +121,7 @@ sample — навигация демо отдельно от точки вход
   - [x] Задача 4: реакции на Effect → `core.processor`
   - [x] Задача 5: сохранение состояния → `core.saving`
   - [x] Задача 6: лог ядра → `core.log`
-  - [ ] Задача 7: лог навигации → `navigation.log`
+  - [x] Задача 7: лог навигации → `navigation.log`
   - [ ] Задача 8: хелперы build-logic по зонам
   - [ ] Задача 9: навигация демо в sample → `navigation`
   - [ ] Приёмка
@@ -286,18 +286,18 @@ sample — навигация демо отдельно от точки вход
 - Изменить (импорты): список в шаге 2
 - Изменить: `strata-navigation/api/{android,desktop}/strata-navigation.api`, `strata-navigation-test/api/{android,desktop}/strata-navigation-test.api`
 
-- [ ] 1. Перенос: `mkdir -p` папки `log` в commonMain, androidMain, desktopMain, androidHostTest, desktopTest модуля `strata-navigation`, затем `git mv` десяти файлов. В каждом `package P.navigation` → `package P.navigation.log`.
-- [ ] 2. Импорты (у всех −`P.navigation.StrataNavigationLogger`, +`P.navigation.log.StrataNavigationLogger`):
+- [x] 1. Перенос: `mkdir -p` папки `log` в commonMain, androidMain, desktopMain, androidHostTest, desktopTest модуля `strata-navigation`, затем `git mv` десяти файлов. В каждом `package P.navigation` → `package P.navigation.log`.
+- [x] 2. Импорты (у всех −`P.navigation.StrataNavigationLogger`, +`P.navigation.log.StrataNavigationLogger`):
   - `strata-navigation/src/commonMain/…/navigation/holder/{CreateNavigationHolder,NavigationHolderProvider}.kt` и `…/host/RememberNavigationHolder.kt` — ещё −`P.navigation.createPlatformLogger`, +`P.navigation.log.createPlatformLogger`
   - `strata-navigation/src/commonMain/…/navigation/holder/{DetachedNavigationHolder,NavigationHolder,NavigationHolderViewModel}.kt`
   - `strata-navigation/src/commonTest/…/navigation/holder/{CreateNavigationHolderSpec,DetachedNavigationHolderSpec,NavigationHolderSpec}.kt`
   - `strata-navigation/src/desktopTest/…/navigation/holder/NavigationHolderViewModelSpec.kt`, `…/host/{RememberNavigationHolderSpec,StrataNavHostSpec}.kt`
   - `strata-navigation-test/src/commonMain/kotlin/io/github/nakulov/strata/navigation/test/TestNavigationHolder.kt`, `strata-navigation-test/src/commonTest/kotlin/io/github/nakulov/strata/navigation/test/TestNavigationHolderSpec.kt`
   - `strata-screen/src/desktopTest/kotlin/io/github/nakulov/strata/screen/host/{StrataScreenSpec,StrataScreenSpecData}.kt`
-- [ ] 3. Дамп API: `./gradlew :strata-navigation:updateLegacyAbi :strata-navigation-test:updateLegacyAbi` — `BUILD SUCCESSFUL`. Проверить `git -C /Users/nakulov/projects/android-arch diff --color-moved=zebra -- strata-navigation/api strata-navigation-test/api`: путь `io/github/nakulov/strata/navigation/StrataNavigationLogger` → `…/navigation/log/StrataNavigationLogger` меняется в блоке класса (`strata-navigation.api:7`, блок переставлен) и в сигнатурах `createDetachedNavigationHolder`, `navigationHolder`, `navigationHolder$default`, `rememberNavigationHolder` (`strata-navigation.api`) и `testNavigationHolder` (`strata-navigation-test.api:11`). `AndroidLogger`, `StderrLogger`, `createPlatformLogger` в дампе нет.
-- [ ] 4. Запустить `./gradlew :strata-navigation:check :strata-navigation-test:check :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Проверки языка — входят в `check` шага 4
-- [ ] 6. Коммит «Лог навигации — в пакет navigation.log»
+- [x] 3. Дамп API: `./gradlew :strata-navigation:updateLegacyAbi :strata-navigation-test:updateLegacyAbi` — `BUILD SUCCESSFUL`. Проверить `git -C /Users/nakulov/projects/android-arch diff --color-moved=zebra -- strata-navigation/api strata-navigation-test/api`: путь `io/github/nakulov/strata/navigation/StrataNavigationLogger` → `…/navigation/log/StrataNavigationLogger` меняется в блоке класса (`strata-navigation.api:7`, блок переставлен) и в сигнатурах `createDetachedNavigationHolder`, `navigationHolder`, `navigationHolder$default`, `rememberNavigationHolder` (`strata-navigation.api`) и `testNavigationHolder` (`strata-navigation-test.api:11`). `AndroidLogger`, `StderrLogger`, `createPlatformLogger` в дампе нет.
+- [x] 4. Запустить `./gradlew :strata-navigation:check :strata-navigation-test:check :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 5. Проверки языка — входят в `check` шага 4
+- [x] 6. Коммит «Лог навигации — в пакет navigation.log»
 
 ### Задача 8: хелперы build-logic по зонам
 Сокращение `BL` = `build-logic/convention/src/main/kotlin/io/github/nakulov/strata/buildlogic`.

@@ -3,10 +3,10 @@ package io.github.nakulov.strata.navigation.holder
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
-import io.github.nakulov.strata.navigation.StrataNavigationLogger
 import io.github.nakulov.strata.navigation.command.BackReducer
 import io.github.nakulov.strata.navigation.command.CommandReducer
 import io.github.nakulov.strata.navigation.command.CommandResult
+import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
 import io.github.nakulov.strata.navigation.screen.Screens
 import io.github.nakulov.strata.navigation.tree.NavigationStateCodec
 import io.kotest.core.spec.IsolationMode

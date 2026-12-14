@@ -4,10 +4,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import io.github.nakulov.strata.navigation.Route
-import io.github.nakulov.strata.navigation.StrataNavigationLogger
-import io.github.nakulov.strata.navigation.createPlatformLogger
 import io.github.nakulov.strata.navigation.holder.NavigationHolder
 import io.github.nakulov.strata.navigation.holder.navigationHolder
+import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
+import io.github.nakulov.strata.navigation.log.createPlatformLogger
 import io.github.nakulov.strata.navigation.screen.Screens
 
 private const val NO_OWNER = "Нет LocalViewModelStoreOwner: держатель навигации создаётся в Activity или окне"

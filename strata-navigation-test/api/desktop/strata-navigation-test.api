@@ -8,6 +8,6 @@ public final class io/github/nakulov/strata/navigation/test/RecordingNavigator :
 }
 
 public final class io/github/nakulov/strata/navigation/test/TestNavigationHolderKt {
-	public static final fun testNavigationHolder (Lio/github/nakulov/strata/navigation/screen/Screens;Lio/github/nakulov/strata/navigation/Route;Lio/github/nakulov/strata/navigation/StrataNavigationLogger;)Lio/github/nakulov/strata/navigation/holder/NavigationHolder;
+	public static final fun testNavigationHolder (Lio/github/nakulov/strata/navigation/screen/Screens;Lio/github/nakulov/strata/navigation/Route;Lio/github/nakulov/strata/navigation/log/StrataNavigationLogger;)Lio/github/nakulov/strata/navigation/holder/NavigationHolder;
 }
 
