@@ -117,7 +117,7 @@ sample — навигация демо отдельно от точки вход
 - PR 1: пакеты репозитория разложены по зонам ответственности
   - [x] Задача 1: фикстуры тестов ядра → `core.fixture`
   - [x] Задача 2: маркеры действий → `core.action`
-  - [ ] Задача 3: обработка действий → `core.actor`
+  - [x] Задача 3: обработка действий → `core.actor`
   - [ ] Задача 4: реакции на Effect → `core.processor`
   - [ ] Задача 5: сохранение состояния → `core.saving`
   - [ ] Задача 6: лог ядра → `core.log`
@@ -186,8 +186,8 @@ sample — навигация демо отдельно от точки вход
 - Изменить (импорты): список в шаге 2
 - Изменить: `strata-core/api/{android,desktop}/strata-core.api`
 
-- [ ] 1. Перенос: `mkdir -p` для `strata-core/src/commonMain/kotlin/io/github/nakulov/strata/core/actor` и `strata-core/src/commonTest/kotlin/io/github/nakulov/strata/core/actor`, затем `git mv` шести файлов. В каждом `package P.core` → `package P.core.actor`. Импорт `P.core.action.Action` (задача 2) и импорты фикстур (задача 1) остаются.
-- [ ] 2. Импорты:
+- [x] 1. Перенос: `mkdir -p` для `strata-core/src/commonMain/kotlin/io/github/nakulov/strata/core/actor` и `strata-core/src/commonTest/kotlin/io/github/nakulov/strata/core/actor`, затем `git mv` шести файлов. В каждом `package P.core` → `package P.core.actor`. Импорт `P.core.action.Action` (задача 2) и импорты фикстур (задача 1) остаются.
+- [x] 2. Импорты:
   - `CM/Feature.kt`: +`P.core.actor.Actor`
   - `CT/fixture/TestFeature.kt`: −`P.core.Actor`; +`P.core.actor.Actor`
   - `CT/FeatureSpecData.kt`: +`P.core.actor.Actor`, `P.core.actor.Strategy`
@@ -196,10 +196,10 @@ sample — навигация демо отдельно от точки вход
   - `strata-screen/src/commonTest/kotlin/io/github/nakulov/strata/screen/fixture/feature/ScreenTestActor.kt`: −`P.core.Actor`, `P.core.Strategy`; +`P.core.actor.Actor`, `P.core.actor.Strategy`
   - `strata-screen-test/src/desktopTest/kotlin/io/github/nakulov/strata/screen/test/fixture/feature/SampleActor.kt`: то же
   - `sample/app-android/src/main/kotlin/io/github/nakulov/strata/sample/app/android/counter/CounterActor.kt`: то же
-- [ ] 3. Дамп API: `./gradlew :strata-core:updateLegacyAbi` — `BUILD SUCCESSFUL`; проверка как в задаче 2, шаг 3: обычные `+`/`-` — только смена пути `Actor`, `Handler`, `Strategy` на `…/core/actor/…`
-- [ ] 4. Запустить `./gradlew :strata-core:check :strata-core-test:check :strata-screen:check :strata-screen-test:check :sample:app-android:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Проверки языка — входят в `check` шага 4
-- [ ] 6. Коммит «Обработка действий ядра — в пакет core.actor»
+- [x] 3. Дамп API: `./gradlew :strata-core:updateLegacyAbi` — `BUILD SUCCESSFUL`; проверка как в задаче 2, шаг 3: обычные `+`/`-` — только смена пути `Actor`, `Handler`, `Strategy` на `…/core/actor/…`
+- [x] 4. Запустить `./gradlew :strata-core:check :strata-core-test:check :strata-screen:check :strata-screen-test:check :sample:app-android:check` — `BUILD SUCCESSFUL`
+- [x] 5. Проверки языка — входят в `check` шага 4
+- [x] 6. Коммит «Обработка действий ядра — в пакет core.actor»
 
 ### Задача 4: реакции на Effect → `core.processor`
 - Изменить (перенос): `CM/{PreProcessor,PostProcessor,Reaction}.kt` → `CM/processor/`; `CT/ReactionSpec.kt` → `CT/processor/`

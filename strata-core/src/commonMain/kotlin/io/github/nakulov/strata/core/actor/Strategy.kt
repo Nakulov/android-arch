@@ -1,4 +1,4 @@
-package io.github.nakulov.strata.core
+package io.github.nakulov.strata.core.actor
 
 /**
  * Как обработчик принимает действие своего типа, пока предыдущее ещё выполняется.

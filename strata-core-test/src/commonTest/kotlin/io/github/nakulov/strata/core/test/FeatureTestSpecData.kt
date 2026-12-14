@@ -1,7 +1,7 @@
 package io.github.nakulov.strata.core.test
 
-import io.github.nakulov.strata.core.Actor
-import io.github.nakulov.strata.core.Strategy
+import io.github.nakulov.strata.core.actor.Actor
+import io.github.nakulov.strata.core.actor.Strategy
 import kotlinx.coroutines.flow.flowOf
 
 const val STEP_EFFECT = 3

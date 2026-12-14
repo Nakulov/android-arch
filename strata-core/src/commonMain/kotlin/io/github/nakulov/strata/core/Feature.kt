@@ -1,6 +1,7 @@
 package io.github.nakulov.strata.core
 
 import io.github.nakulov.strata.core.action.Action
+import io.github.nakulov.strata.core.actor.Actor
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow

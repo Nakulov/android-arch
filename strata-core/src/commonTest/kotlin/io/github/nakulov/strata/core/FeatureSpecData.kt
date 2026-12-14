@@ -1,5 +1,7 @@
 package io.github.nakulov.strata.core
 
+import io.github.nakulov.strata.core.actor.Actor
+import io.github.nakulov.strata.core.actor.Strategy
 import io.github.nakulov.strata.core.fixture.TestAction
 import kotlinx.coroutines.flow.Flow
 

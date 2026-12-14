@@ -1,4 +1,4 @@
-package io.github.nakulov.strata.core
+package io.github.nakulov.strata.core.actor
 
 import io.github.nakulov.strata.core.fixture.TestAction
 import kotlinx.coroutines.delay
