@@ -100,7 +100,7 @@ PR 2 ≈ 5 файлов вместо ≈ 6 в «Объёме изменений�
   - [x] Задача 2: хост декорирует все записи дерева
   - [x] Приёмка
 - PR 2: «назад» по дереву на корне контейнера
-  - [ ] Задача 3: держатель отвечает, можно ли «назад»
+  - [x] Задача 3: держатель отвечает, можно ли «назад»
   - [ ] Задача 4: хост обрабатывает «назад» на корне контейнера
   - [ ] Приёмка
 
@@ -347,7 +347,7 @@ PR 2 ≈ 5 файлов вместо ≈ 6 в «Объёме изменений�
 - Изменить: `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/holder/NavigationHolder.kt:55` — `canGoBack(state)`
 - Изменить: `strata-navigation/src/commonTest/kotlin/io/github/nakulov/strata/navigation/holder/NavigationHolderSpec.kt` — случаи `canGoBack`
 
-- [ ] 1. Тест: результат по ответу `BackReducer`; проверка не меняет дерево и не пишет в лог.
+- [x] 1. Тест: результат по ответу `BackReducer`; проверка не меняет дерево и не пишет в лог.
   В `NavigationHolderSpec.kt` — импорты `io.github.nakulov.kotestkit.TestOptions`, `io.github.nakulov.kotestkit.case`, `io.github.nakulov.kotestkit.withGivens`; случаи после ««назад» отклонено»:
   ```kotlin
   withGivens(
@@ -380,16 +380,16 @@ PR 2 ≈ 5 файлов вместо ≈ 6 в «Объёме изменений�
       }
   }
   ```
-- [ ] 2. Минимальный код: в `NavigationHolder.kt` — после `back()`:
+- [x] 2. Минимальный код: в `NavigationHolder.kt` — после `back()`:
   ```kotlin
   // Хост спрашивает на каждой рекомпозиции: дерево не меняется, отказ не пишется в лог.
   internal fun canGoBack(state: NavigationState): Boolean {
       return backReducer.back(state) is Reduction.Applied
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationHolderSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе: «Держатель отвечает, можно ли «назад» по дереву»
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationHolderSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе: «Держатель отвечает, можно ли «назад» по дереву»
 
 ### Задача 4: хост обрабатывает «назад» на корне контейнера
 - Изменить: `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/host/StrataNavHost.kt` — `NavigationBackHandler`
