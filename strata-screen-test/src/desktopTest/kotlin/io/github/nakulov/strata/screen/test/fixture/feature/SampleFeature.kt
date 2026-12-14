@@ -1,7 +1,7 @@
 package io.github.nakulov.strata.screen.test.fixture.feature
 
 import io.github.nakulov.strata.core.Feature
-import io.github.nakulov.strata.core.Reaction
+import io.github.nakulov.strata.core.processor.Reaction
 
 class SampleFeature(
     initialCount: Int,

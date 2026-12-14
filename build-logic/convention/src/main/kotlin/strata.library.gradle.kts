@@ -1,7 +1,7 @@
 import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget
-import io.github.nakulov.strata.buildlogic.StrataBuild
-import io.github.nakulov.strata.buildlogic.createNamespace
-import io.github.nakulov.strata.buildlogic.libs
+import io.github.nakulov.strata.buildlogic.config.StrataBuild
+import io.github.nakulov.strata.buildlogic.config.createNamespace
+import io.github.nakulov.strata.buildlogic.config.libs
 import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
 
 // Библиотечный модуль strata-*: KMP-цели Android и десктоп, контроль публичного API, публикация,

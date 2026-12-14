@@ -2,8 +2,8 @@ package io.github.nakulov.strata.screen.host
 
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
-import io.github.nakulov.strata.navigation.StrataNavigationLogger
 import io.github.nakulov.strata.navigation.holder.NavigationHolder
+import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
 import io.github.nakulov.strata.navigation.screen.DialogPresentation
 import io.github.nakulov.strata.navigation.screen.ResultType
 import io.github.nakulov.strata.navigation.screen.Screens

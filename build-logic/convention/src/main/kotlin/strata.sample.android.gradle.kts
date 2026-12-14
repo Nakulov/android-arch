@@ -1,6 +1,6 @@
-import io.github.nakulov.strata.buildlogic.StrataBuild
-import io.github.nakulov.strata.buildlogic.createNamespace
-import io.github.nakulov.strata.buildlogic.substituteStrataArtifacts
+import io.github.nakulov.strata.buildlogic.config.StrataBuild
+import io.github.nakulov.strata.buildlogic.config.createNamespace
+import io.github.nakulov.strata.buildlogic.publishing.substituteStrataArtifacts
 
 // Android-приложение sample с Compose: Kotlin встроен в AGP 9, отдельный плагин Kotlin не применяется.
 plugins {

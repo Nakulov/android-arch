@@ -7,8 +7,8 @@ import androidx.savedstate.savedState
 import androidx.savedstate.serialization.decodeFromSavedState
 import androidx.savedstate.serialization.encodeToSavedState
 import io.github.nakulov.strata.core.Feature
-import io.github.nakulov.strata.core.StateDecoder
-import io.github.nakulov.strata.core.StateEncoder
+import io.github.nakulov.strata.core.saving.StateDecoder
+import io.github.nakulov.strata.core.saving.StateEncoder
 import kotlinx.serialization.DeserializationStrategy
 import kotlinx.serialization.SerializationStrategy
 

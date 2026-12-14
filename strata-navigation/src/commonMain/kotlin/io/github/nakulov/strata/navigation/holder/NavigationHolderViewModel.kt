@@ -4,7 +4,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.nakulov.strata.navigation.Route
-import io.github.nakulov.strata.navigation.StrataNavigationLogger
+import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
 import io.github.nakulov.strata.navigation.screen.Screens
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach

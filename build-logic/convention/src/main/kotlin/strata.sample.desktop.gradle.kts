@@ -1,6 +1,6 @@
-import io.github.nakulov.strata.buildlogic.StrataBuild
-import io.github.nakulov.strata.buildlogic.libs
-import io.github.nakulov.strata.buildlogic.substituteStrataArtifacts
+import io.github.nakulov.strata.buildlogic.config.StrataBuild
+import io.github.nakulov.strata.buildlogic.config.libs
+import io.github.nakulov.strata.buildlogic.publishing.substituteStrataArtifacts
 
 // Десктоп-приложение sample: Kotlin JVM, Compose Desktop, detekt с правилами проекта, тесты Kotest на JUnit Platform
 // и порог покрытия стандарта; главный класс задаёт модуль в `compose.desktop`, порог — в `standards { coverageMinBound }`.
