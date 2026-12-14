@@ -123,7 +123,7 @@ sample — навигация демо отдельно от точки вход
   - [x] Задача 6: лог ядра → `core.log`
   - [x] Задача 7: лог навигации → `navigation.log`
   - [x] Задача 8: хелперы build-logic по зонам
-  - [ ] Задача 9: навигация демо в sample → `navigation`
+  - [x] Задача 9: навигация демо в sample → `navigation`
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -326,15 +326,15 @@ sample — навигация демо отдельно от точки вход
 - Изменить (перенос): `SD/{DemoRoute,DemoResult,DemoScreens,DemoScreen}.kt` → `SD/navigation/`; `SA/{DemoRoute,DemoResult,DemoScreens,DemoScreen}.kt` → `SA/navigation/`
 - Изменить (импорты): `SD/DemoApp.kt`, `SDT/DemoAppSpec.kt`, `SA/MainActivity.kt`, `SA/counter/CounterRouter.kt`. `SDT/DemoAppSpecData.kt` не меняется: `DemoResult` там только в строке ожидаемого текста.
 
-- [ ] 1. Перенос: `mkdir -p SD/navigation` и `SA/navigation`, затем `git mv` восьми файлов. `package P.sample.app.desktop` → `package P.sample.app.desktop.navigation`, `package P.sample.app.android` → `package P.sample.app.android.navigation`. Константы `DemoScreens`/`DemoScreen` — `private` в своих файлах и переезжают вместе с ними.
-- [ ] 2. Импорты:
+- [x] 1. Перенос: `mkdir -p SD/navigation` и `SA/navigation`, затем `git mv` восьми файлов. `package P.sample.app.desktop` → `package P.sample.app.desktop.navigation`, `package P.sample.app.android` → `package P.sample.app.android.navigation`. Константы `DemoScreens`/`DemoScreen` — `private` в своих файлах и переезжают вместе с ними.
+- [x] 2. Импорты:
   - `SD/DemoApp.kt`: +`P.sample.app.desktop.navigation.DemoRoute`, `P.sample.app.desktop.navigation.createDemoScreens`
   - `SDT/DemoAppSpec.kt`: +`P.sample.app.desktop.navigation.DemoResult`, `P.sample.app.desktop.navigation.DemoRoute`
   - `SA/MainActivity.kt`: +`P.sample.app.android.navigation.DemoRoute`, `P.sample.app.android.navigation.createDemoScreens`
   - `SA/counter/CounterRouter.kt`: −`P.sample.app.android.DemoResult`, `P.sample.app.android.DemoRoute`; +`P.sample.app.android.navigation.DemoResult`, `P.sample.app.android.navigation.DemoRoute`
-- [ ] 3. Запустить `./gradlew :sample:app-desktop:check :sample:app-android:check` — `BUILD SUCCESSFUL` (`DemoAppSpec` зелёная; kover-исключения `MainKt` в `sample/app-desktop/build.gradle.kts:34` по-прежнему указывают на `Main.kt` в корне)
-- [ ] 4. Проверки языка — входят в `check` шага 3
-- [ ] 5. Коммит «Навигация демо в sample — в пакет navigation»
+- [x] 3. Запустить `./gradlew :sample:app-desktop:check :sample:app-android:check` — `BUILD SUCCESSFUL` (`DemoAppSpec` зелёная; kover-исключения `MainKt` в `sample/app-desktop/build.gradle.kts:34` по-прежнему указывают на `Main.kt` в корне)
+- [x] 4. Проверки языка — входят в `check` шага 3
+- [x] 5. Коммит «Навигация демо в sample — в пакет navigation»
 
 ### Приёмка
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`

@@ -3,8 +3,8 @@ package io.github.nakulov.strata.sample.app.android.counter
 import io.github.nakulov.strata.navigation.NavigationResult
 import io.github.nakulov.strata.navigation.command.NavigationCommand
 import io.github.nakulov.strata.navigation.holder.Navigator
-import io.github.nakulov.strata.sample.app.android.DemoResult
-import io.github.nakulov.strata.sample.app.android.DemoRoute
+import io.github.nakulov.strata.sample.app.android.navigation.DemoResult
+import io.github.nakulov.strata.sample.app.android.navigation.DemoRoute
 import io.github.nakulov.strata.screen.log.StrataScreenLogger
 import io.github.nakulov.strata.screen.news.Router
 
