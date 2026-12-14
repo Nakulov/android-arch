@@ -1,6 +1,6 @@
 package io.github.nakulov.strata.sample.app.android.counter
 
-import io.github.nakulov.strata.core.Saver
+import io.github.nakulov.strata.core.saving.Saver
 import kotlinx.serialization.serializer
 
 // Журнал видимости не сохраняется: после убийства процесса виден только счёт.

@@ -1,4 +1,4 @@
-package io.github.nakulov.strata.core
+package io.github.nakulov.strata.core.saving
 
 import kotlinx.serialization.serializer
 

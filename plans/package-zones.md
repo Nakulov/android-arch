@@ -119,7 +119,7 @@ sample — навигация демо отдельно от точки вход
   - [x] Задача 2: маркеры действий → `core.action`
   - [x] Задача 3: обработка действий → `core.actor`
   - [x] Задача 4: реакции на Effect → `core.processor`
-  - [ ] Задача 5: сохранение состояния → `core.saving`
+  - [x] Задача 5: сохранение состояния → `core.saving`
   - [ ] Задача 6: лог ядра → `core.log`
   - [ ] Задача 7: лог навигации → `navigation.log`
   - [ ] Задача 8: хелперы build-logic по зонам
@@ -240,8 +240,8 @@ sample — навигация демо отдельно от точки вход
 - Изменить (импорты): список в шаге 2
 - Изменить: `strata-core/api/{android,desktop}/strata-core.api`
 
-- [ ] 1. Перенос: `mkdir -p` для `strata-core/src/commonMain/kotlin/io/github/nakulov/strata/core/saving` и `strata-core/src/commonTest/kotlin/io/github/nakulov/strata/core/saving`, затем `git mv` пяти файлов. В каждом `package P.core` → `package P.core.saving`.
-- [ ] 2. Импорты:
+- [x] 1. Перенос: `mkdir -p` для `strata-core/src/commonMain/kotlin/io/github/nakulov/strata/core/saving` и `strata-core/src/commonTest/kotlin/io/github/nakulov/strata/core/saving`, затем `git mv` пяти файлов. В каждом `package P.core` → `package P.core.saving`.
+- [x] 2. Импорты:
   - `CM/Feature.kt`: +`P.core.saving.Saver`, `P.core.saving.StateDecoder`, `P.core.saving.StateEncoder`
   - `CT/FeatureSpec.kt`: +`P.core.saving.ENCODED_STATE`, `P.core.saving.StateDecoder`, `P.core.saving.StateEncoder`, `P.core.saving.makeIdentitySaver` (`Saver` в спеке только в названиях случаев — импорт не нужен). Связь с данными `SaverSpecData` нарушает KT-TEST-2 и переносится как есть — см. «Ограничения».
   - `CT/fixture/TestFeature.kt`: −`P.core.Saver`; +`P.core.saving.Saver`
@@ -250,10 +250,10 @@ sample — навигация демо отдельно от точки вход
   - `strata-screen/src/commonTest/kotlin/io/github/nakulov/strata/screen/fixture/feature/ScreenTestSaver.kt`: то же
   - `strata-screen-test/src/desktopTest/kotlin/io/github/nakulov/strata/screen/test/fixture/feature/SampleSaver.kt`: то же
   - `sample/app-android/src/main/kotlin/io/github/nakulov/strata/sample/app/android/counter/CounterSaver.kt`: то же
-- [ ] 3. Дамп API: `./gradlew :strata-core:updateLegacyAbi` — `BUILD SUCCESSFUL`; проверка как в задаче 2, шаг 3: обычные `+`/`-` — только смена пути `Saver`, `StateEncoder`, `StateDecoder` на `…/core/saving/…`
-- [ ] 4. Запустить `./gradlew :strata-core:check :strata-core-test:check :strata-screen:check :strata-screen-test:check :sample:app-android:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Проверки языка — входят в `check` шага 4
-- [ ] 6. Коммит «Сохранение состояния ядра — в пакет core.saving»
+- [x] 3. Дамп API: `./gradlew :strata-core:updateLegacyAbi` — `BUILD SUCCESSFUL`; проверка как в задаче 2, шаг 3: обычные `+`/`-` — только смена пути `Saver`, `StateEncoder`, `StateDecoder` на `…/core/saving/…`
+- [x] 4. Запустить `./gradlew :strata-core:check :strata-core-test:check :strata-screen:check :strata-screen-test:check :sample:app-android:check` — `BUILD SUCCESSFUL`
+- [x] 5. Проверки языка — входят в `check` шага 4
+- [x] 6. Коммит «Сохранение состояния ядра — в пакет core.saving»
 
 ### Задача 6: лог ядра → `core.log`
 - Изменить (перенос):

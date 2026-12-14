@@ -1,11 +1,11 @@
 public abstract class io/github/nakulov/strata/core/Feature : io/github/nakulov/strata/core/FeatureHandle {
-	public fun <init> (Ljava/lang/Object;Lio/github/nakulov/strata/core/actor/Actor;Lio/github/nakulov/strata/core/Reducer;Lio/github/nakulov/strata/core/processor/PreProcessor;Lio/github/nakulov/strata/core/processor/PostProcessor;Lio/github/nakulov/strata/core/Saver;)V
-	public synthetic fun <init> (Ljava/lang/Object;Lio/github/nakulov/strata/core/actor/Actor;Lio/github/nakulov/strata/core/Reducer;Lio/github/nakulov/strata/core/processor/PreProcessor;Lio/github/nakulov/strata/core/processor/PostProcessor;Lio/github/nakulov/strata/core/Saver;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/lang/Object;Lio/github/nakulov/strata/core/actor/Actor;Lio/github/nakulov/strata/core/Reducer;Lio/github/nakulov/strata/core/processor/PreProcessor;Lio/github/nakulov/strata/core/processor/PostProcessor;Lio/github/nakulov/strata/core/saving/Saver;)V
+	public synthetic fun <init> (Ljava/lang/Object;Lio/github/nakulov/strata/core/actor/Actor;Lio/github/nakulov/strata/core/Reducer;Lio/github/nakulov/strata/core/processor/PreProcessor;Lio/github/nakulov/strata/core/processor/PostProcessor;Lio/github/nakulov/strata/core/saving/Saver;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getNews ()Lkotlinx/coroutines/flow/Flow;
 	public final fun getState ()Lkotlinx/coroutines/flow/StateFlow;
 	protected final fun receive (Lio/github/nakulov/strata/core/action/Action;)V
-	public final fun restoreState (Lio/github/nakulov/strata/core/StateDecoder;)V
-	public final fun saveState (Lio/github/nakulov/strata/core/StateEncoder;)Ljava/lang/Object;
+	public final fun restoreState (Lio/github/nakulov/strata/core/saving/StateDecoder;)V
+	public final fun saveState (Lio/github/nakulov/strata/core/saving/StateEncoder;)Ljava/lang/Object;
 	public final fun start (Lkotlinx/coroutines/CoroutineScope;)V
 }
 
@@ -21,21 +21,6 @@ public final class io/github/nakulov/strata/core/FeatureHandleKt {
 
 public abstract interface class io/github/nakulov/strata/core/Reducer {
 	public abstract fun reduce (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-}
-
-public abstract class io/github/nakulov/strata/core/Saver {
-	public fun <init> (Lkotlinx/serialization/KSerializer;)V
-	public final fun getSerializer ()Lkotlinx/serialization/KSerializer;
-	public abstract fun restore (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-	public abstract fun save (Ljava/lang/Object;)Ljava/lang/Object;
-}
-
-public abstract interface class io/github/nakulov/strata/core/StateDecoder {
-	public abstract fun decode (Lkotlinx/serialization/DeserializationStrategy;)Ljava/lang/Object;
-}
-
-public abstract interface class io/github/nakulov/strata/core/StateEncoder {
-	public abstract fun encode (Lkotlinx/serialization/SerializationStrategy;Ljava/lang/Object;)Ljava/lang/Object;
 }
 
 public final class io/github/nakulov/strata/core/StrataCore {
@@ -113,5 +98,20 @@ public final class io/github/nakulov/strata/core/processor/Reaction$Out : io/git
 	public final fun getNews ()Ljava/lang/Object;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class io/github/nakulov/strata/core/saving/Saver {
+	public fun <init> (Lkotlinx/serialization/KSerializer;)V
+	public final fun getSerializer ()Lkotlinx/serialization/KSerializer;
+	public abstract fun restore (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+	public abstract fun save (Ljava/lang/Object;)Ljava/lang/Object;
+}
+
+public abstract interface class io/github/nakulov/strata/core/saving/StateDecoder {
+	public abstract fun decode (Lkotlinx/serialization/DeserializationStrategy;)Ljava/lang/Object;
+}
+
+public abstract interface class io/github/nakulov/strata/core/saving/StateEncoder {
+	public abstract fun encode (Lkotlinx/serialization/SerializationStrategy;Ljava/lang/Object;)Ljava/lang/Object;
 }
 
