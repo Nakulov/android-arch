@@ -1,5 +1,9 @@
 package io.github.nakulov.strata.core
 
+import io.github.nakulov.strata.core.action.Action
+import io.github.nakulov.strata.core.action.Internal
+import io.github.nakulov.strata.core.action.requireSingleMarker
+
 /**
  * Реакция Processor на Effect: [Out] — News за границу фичи, [Next] — внутреннее действие обратно в её Actor.
  */

@@ -1,5 +1,8 @@
 package io.github.nakulov.strata.core
 
+import io.github.nakulov.strata.core.action.Action
+import io.github.nakulov.strata.core.action.Wish
+import io.github.nakulov.strata.core.action.requireSingleMarker
 import kotlinx.coroutines.flow.StateFlow
 
 /**

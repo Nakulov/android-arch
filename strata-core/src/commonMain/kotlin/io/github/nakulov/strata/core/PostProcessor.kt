@@ -1,5 +1,7 @@
 package io.github.nakulov.strata.core
 
+import io.github.nakulov.strata.core.action.Action
+
 /**
  * Чистая реакция на Effect после Reducer — по новому состоянию: список [Reaction] — News наружу
  * и внутренние действия.

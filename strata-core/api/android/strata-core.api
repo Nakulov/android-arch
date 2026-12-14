@@ -1,6 +1,3 @@
-public abstract interface class io/github/nakulov/strata/core/Action {
-}
-
 public abstract class io/github/nakulov/strata/core/Actor {
 	public fun <init> ()V
 	public final fun createLambdaHandler (Lio/github/nakulov/strata/core/Strategy;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;)Lio/github/nakulov/strata/core/Handler;
@@ -12,7 +9,7 @@ public abstract class io/github/nakulov/strata/core/Feature : io/github/nakulov/
 	public synthetic fun <init> (Ljava/lang/Object;Lio/github/nakulov/strata/core/Actor;Lio/github/nakulov/strata/core/Reducer;Lio/github/nakulov/strata/core/PreProcessor;Lio/github/nakulov/strata/core/PostProcessor;Lio/github/nakulov/strata/core/Saver;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getNews ()Lkotlinx/coroutines/flow/Flow;
 	public final fun getState ()Lkotlinx/coroutines/flow/StateFlow;
-	protected final fun receive (Lio/github/nakulov/strata/core/Action;)V
+	protected final fun receive (Lio/github/nakulov/strata/core/action/Action;)V
 	public final fun restoreState (Lio/github/nakulov/strata/core/StateDecoder;)V
 	public final fun saveState (Lio/github/nakulov/strata/core/StateEncoder;)Ljava/lang/Object;
 	public final fun start (Lkotlinx/coroutines/CoroutineScope;)V
@@ -21,21 +18,18 @@ public abstract class io/github/nakulov/strata/core/Feature : io/github/nakulov/
 public abstract class io/github/nakulov/strata/core/FeatureHandle {
 	public fun <init> ()V
 	public abstract fun getState ()Lkotlinx/coroutines/flow/StateFlow;
-	protected abstract fun receive (Lio/github/nakulov/strata/core/Action;)V
+	protected abstract fun receive (Lio/github/nakulov/strata/core/action/Action;)V
 }
 
 public final class io/github/nakulov/strata/core/FeatureHandleKt {
-	public static final fun accept (Lio/github/nakulov/strata/core/FeatureHandle;Lio/github/nakulov/strata/core/Wish;)V
+	public static final fun accept (Lio/github/nakulov/strata/core/FeatureHandle;Lio/github/nakulov/strata/core/action/Wish;)V
 }
 
 public abstract class io/github/nakulov/strata/core/Handler {
 	public fun <init> (Lio/github/nakulov/strata/core/Strategy;)V
 	public final fun getStrategy ()Lio/github/nakulov/strata/core/Strategy;
-	public abstract fun handle (Lio/github/nakulov/strata/core/Action;Ljava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
-	public abstract fun onError (Lio/github/nakulov/strata/core/Action;Ljava/lang/Throwable;)Ljava/lang/Object;
-}
-
-public abstract interface class io/github/nakulov/strata/core/Internal : io/github/nakulov/strata/core/Action {
+	public abstract fun handle (Lio/github/nakulov/strata/core/action/Action;Ljava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+	public abstract fun onError (Lio/github/nakulov/strata/core/action/Action;Ljava/lang/Throwable;)Ljava/lang/Object;
 }
 
 public abstract interface class io/github/nakulov/strata/core/PostProcessor {
@@ -50,12 +44,12 @@ public abstract interface class io/github/nakulov/strata/core/Reaction {
 }
 
 public final class io/github/nakulov/strata/core/Reaction$Next : io/github/nakulov/strata/core/Reaction {
-	public fun <init> (Lio/github/nakulov/strata/core/Internal;)V
-	public final fun component1 ()Lio/github/nakulov/strata/core/Internal;
-	public final fun copy (Lio/github/nakulov/strata/core/Internal;)Lio/github/nakulov/strata/core/Reaction$Next;
-	public static synthetic fun copy$default (Lio/github/nakulov/strata/core/Reaction$Next;Lio/github/nakulov/strata/core/Internal;ILjava/lang/Object;)Lio/github/nakulov/strata/core/Reaction$Next;
+	public fun <init> (Lio/github/nakulov/strata/core/action/Internal;)V
+	public final fun component1 ()Lio/github/nakulov/strata/core/action/Internal;
+	public final fun copy (Lio/github/nakulov/strata/core/action/Internal;)Lio/github/nakulov/strata/core/Reaction$Next;
+	public static synthetic fun copy$default (Lio/github/nakulov/strata/core/Reaction$Next;Lio/github/nakulov/strata/core/action/Internal;ILjava/lang/Object;)Lio/github/nakulov/strata/core/Reaction$Next;
 	public fun equals (Ljava/lang/Object;)Z
-	public final fun getAction ()Lio/github/nakulov/strata/core/Internal;
+	public final fun getAction ()Lio/github/nakulov/strata/core/action/Internal;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
@@ -112,6 +106,12 @@ public final class io/github/nakulov/strata/core/Strategy : java/lang/Enum {
 	public static fun values ()[Lio/github/nakulov/strata/core/Strategy;
 }
 
-public abstract interface class io/github/nakulov/strata/core/Wish : io/github/nakulov/strata/core/Action {
+public abstract interface class io/github/nakulov/strata/core/action/Action {
+}
+
+public abstract interface class io/github/nakulov/strata/core/action/Internal : io/github/nakulov/strata/core/action/Action {
+}
+
+public abstract interface class io/github/nakulov/strata/core/action/Wish : io/github/nakulov/strata/core/action/Action {
 }
 

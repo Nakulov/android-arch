@@ -1,7 +1,7 @@
 package io.github.nakulov.strata.sample.app.android.counter
 
-import io.github.nakulov.strata.core.Action
-import io.github.nakulov.strata.core.Wish
+import io.github.nakulov.strata.core.action.Action
+import io.github.nakulov.strata.core.action.Wish
 
 sealed interface CounterAction : Action {
 

@@ -1,8 +1,8 @@
 package io.github.nakulov.strata.core.test
 
-import io.github.nakulov.strata.core.Action
 import io.github.nakulov.strata.core.FeatureHandle
 import io.github.nakulov.strata.core.StrataTestApi
+import io.github.nakulov.strata.core.action.Action
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

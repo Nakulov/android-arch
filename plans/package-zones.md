@@ -116,7 +116,7 @@ sample — навигация демо отдельно от точки вход
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: пакеты репозитория разложены по зонам ответственности
   - [x] Задача 1: фикстуры тестов ядра → `core.fixture`
-  - [ ] Задача 2: маркеры действий → `core.action`
+  - [x] Задача 2: маркеры действий → `core.action`
   - [ ] Задача 3: обработка действий → `core.actor`
   - [ ] Задача 4: реакции на Effect → `core.processor`
   - [ ] Задача 5: сохранение состояния → `core.saving`
@@ -165,8 +165,8 @@ sample — навигация демо отдельно от точки вход
 - Изменить (импорты): файлы ядра, фикстуры, потребители (список в шаге 2)
 - Изменить: `strata-core/api/{android,desktop}/strata-core.api`
 
-- [ ] 1. Перенос: `mkdir -p strata-core/src/commonMain/kotlin/io/github/nakulov/strata/core/action`, затем `git mv` трёх файлов. В каждом `package P.core` → `package P.core.action`. Импорты не нужны: `Action.kt` ссылается на `Wish` и `Internal`, а они в том же пакете.
-- [ ] 2. Импорты:
+- [x] 1. Перенос: `mkdir -p strata-core/src/commonMain/kotlin/io/github/nakulov/strata/core/action`, затем `git mv` трёх файлов. В каждом `package P.core` → `package P.core.action`. Импорты не нужны: `Action.kt` ссылается на `Wish` и `Internal`, а они в том же пакете.
+- [x] 2. Импорты:
   - `CM/Actor.kt`, `CM/Handler.kt`, `CM/HandlerRunner.kt`, `CM/PostProcessor.kt`, `CM/PreProcessor.kt`, `CM/Feature.kt`: +`P.core.action.Action`
   - `CM/FeatureHandle.kt`: +`P.core.action.Action`, `P.core.action.Wish`, `P.core.action.requireSingleMarker`
   - `CM/Reaction.kt`: +`P.core.action.Action`, `P.core.action.Internal`, `P.core.action.requireSingleMarker`
@@ -176,10 +176,10 @@ sample — навигация демо отдельно от точки вход
   - `strata-screen/src/commonTest/kotlin/io/github/nakulov/strata/screen/fixture/feature/ScreenTestAction.kt`: −`P.core.Action`, `P.core.Wish`; +`P.core.action.Action`, `P.core.action.Wish`
   - `strata-screen-test/src/desktopTest/kotlin/io/github/nakulov/strata/screen/test/fixture/feature/SampleAction.kt`: то же
   - `sample/app-android/src/main/kotlin/io/github/nakulov/strata/sample/app/android/counter/CounterAction.kt`: то же
-- [ ] 3. Дамп API: `./gradlew :strata-core:updateLegacyAbi` — `BUILD SUCCESSFUL`. Проверить `git -C /Users/nakulov/projects/android-arch diff --color-moved=zebra -- strata-core/api`: блоки `Action`, `Wish`, `Internal` перемещены, обычные `+`/`-` — только строки, где `io/github/nakulov/strata/core/{Action,Wish,Internal}` стал `…/core/action/…`.
-- [ ] 4. Запустить `./gradlew :strata-core:check :strata-core-test:check :strata-screen:check :strata-screen-test:check :sample:app-android:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Проверки языка — входят в `check` шага 4
-- [ ] 6. Коммит «Маркеры действий ядра — в пакет core.action»
+- [x] 3. Дамп API: `./gradlew :strata-core:updateLegacyAbi` — `BUILD SUCCESSFUL`. Проверить `git -C /Users/nakulov/projects/android-arch diff --color-moved=zebra -- strata-core/api`: блоки `Action`, `Wish`, `Internal` перемещены, обычные `+`/`-` — только строки, где `io/github/nakulov/strata/core/{Action,Wish,Internal}` стал `…/core/action/…`.
+- [x] 4. Запустить `./gradlew :strata-core:check :strata-core-test:check :strata-screen:check :strata-screen-test:check :sample:app-android:check` — `BUILD SUCCESSFUL`
+- [x] 5. Проверки языка — входят в `check` шага 4
+- [x] 6. Коммит «Маркеры действий ядра — в пакет core.action»
 
 ### Задача 3: обработка действий → `core.actor`
 - Изменить (перенос): `CM/{Actor,Handler,HandlerRunner,Strategy}.kt` → `CM/actor/`; `CT/{ActorSpec,ActorSpecData}.kt` → `CT/actor/`

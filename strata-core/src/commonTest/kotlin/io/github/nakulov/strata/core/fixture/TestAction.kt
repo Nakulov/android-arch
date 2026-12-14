@@ -1,8 +1,8 @@
 package io.github.nakulov.strata.core.fixture
 
-import io.github.nakulov.strata.core.Action
-import io.github.nakulov.strata.core.Internal
-import io.github.nakulov.strata.core.Wish
+import io.github.nakulov.strata.core.action.Action
+import io.github.nakulov.strata.core.action.Internal
+import io.github.nakulov.strata.core.action.Wish
 
 sealed interface TestAction : Action {
 
