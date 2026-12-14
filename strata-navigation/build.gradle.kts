@@ -46,6 +46,7 @@ kover {
                 classes(
                     "io.github.nakulov.strata.navigation.log.StderrLogger",
                     "io.github.nakulov.strata.navigation.log.AndroidLogger",
+                    "io.github.nakulov.strata.navigation.UuidSupplier",
                 )
             }
         }

@@ -123,7 +123,7 @@
 - PR 3: обёртки screen и navigation без тестов
   - [x] Задача 7: обёртки strata-screen — вне покрытия
   - [x] Задача 8: обёртки лога strata-navigation — вне покрытия
-  - [ ] Задача 9: `UuidSupplier` — вне покрытия
+  - [x] Задача 9: `UuidSupplier` — вне покрытия
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -489,13 +489,13 @@
 
 Тест: не применим — удаляется тест обёртки; проверка — порог kover в `check`.
 
-- [ ] 1. Удалить два файла: `git rm` с путями выше
-- [ ] 2. `strata-navigation/build.gradle.kts` — в `classes(…)` задачи 8 третьей строкой:
+- [x] 1. Удалить два файла: `git rm` с путями выше
+- [x] 2. `strata-navigation/build.gradle.kts` — в `classes(…)` задачи 8 третьей строкой:
   ```kotlin
                       "io.github.nakulov.strata.navigation.UuidSupplier",
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит
+- [x] 3. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит
 
 ### Приёмка
 - [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
