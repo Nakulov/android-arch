@@ -16,5 +16,7 @@ interface HostEvents {
 
     fun onViewModelCleared(label: String)
 
+    fun onParentViewModel(label: String, parentLabel: String)
+
     fun onHostLifecycleOwner(owner: LifecycleOwner?)
 }
