@@ -143,7 +143,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: общая сборка KMP-модуля и плагин модулей-примеров
-  - [ ] Задача 1: скрипт `strata.multiplatform`, `strata.library` на нём
+  - [x] Задача 1: скрипт `strata.multiplatform`, `strata.library` на нём
   - [ ] Задача 2: плагин `strata.sample.library`
   - [ ] Приёмка
 - PR 2: пример «вкладки»
@@ -176,7 +176,7 @@
 
 Рефакторинг без изменения поведения. Тест: не применим — настройка сборки без логики; проверка — `check` всех модулей `strata-*` на новом скрипте.
 
-- [ ] 1. Создать `strata.multiplatform.gradle.kts`:
+- [x] 1. Создать `strata.multiplatform.gradle.kts`:
 ```kotlin
 import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget
 import io.github.nakulov.strata.buildlogic.config.StrataBuild
@@ -230,7 +230,7 @@ detekt {
     config.from(rootProject.file(/* path = */ "detekt-project.yml"))
 }
 ```
-- [ ] 2. Заменить `strata.library.gradle.kts` целиком:
+- [x] 2. Заменить `strata.library.gradle.kts` целиком:
 ```kotlin
 import io.github.nakulov.strata.buildlogic.config.StrataBuild
 import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
@@ -274,9 +274,9 @@ publishing {
     }
 }
 ```
-- [ ] 3. Запустить `./gradlew check` — `BUILD SUCCESSFUL`. Падает `Unresolved reference: kotlin` в `strata.library.gradle.kts` — аксессоры не сгенерированы: переход на запасной вариант (`Обзор решения`), ⚠️ и сообщить пользователю.
-- [ ] 4. Запустить `./gradlew publishToMavenLocal` — `BUILD SUCCESSFUL`: публикация не сломана переносом.
-- [ ] 5. Коммит — «Общий скрипт KMP-модуля strata.multiplatform».
+- [x] 3. Запустить `./gradlew check` — `BUILD SUCCESSFUL`. Падает `Unresolved reference: kotlin` в `strata.library.gradle.kts` — аксессоры не сгенерированы: переход на запасной вариант (`Обзор решения`), ⚠️ и сообщить пользователю.
+- [x] 4. Запустить `./gradlew publishToMavenLocal` — `BUILD SUCCESSFUL`: публикация не сломана переносом.
+- [x] 5. Коммит — «Общий скрипт KMP-модуля strata.multiplatform».
 
 ### Задача 2: плагин `strata.sample.library`
 - Создать: `build-logic/convention/src/main/kotlin/strata.sample.library.gradle.kts` — модуль-пример
