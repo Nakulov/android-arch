@@ -87,7 +87,7 @@
   - [x] Задача 2: strata.compose и strata.serialization скриптами
   - [x] Задача 3: strata.library скриптом с типизированным каталогом
   - [x] Задача 4: Плагины приложений sample скриптами
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Сверка публикации `strata-*` в `~/.m2` до/после и сборка sample на артефактах — раздел «После завершения».
@@ -395,10 +395,10 @@
 - [x] 5. Коммит: «Плагины sample — скриптами, gradlePlugin удалён»
 
 ### Приёмка
-- [ ] Запустить `./gradlew build publishToMavenLocal` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `grep -rn "Plugin<Project>\|gradlePlugin" build-logic` — пусто; `ls build-logic/convention/src/main/kotlin` — пять `strata.*.gradle.kts` и папка `io`
-- [ ] Крайние случаи обработаны: `./gradlew build --rerun-tasks` — в выводе нет «loaded multiple times»; `./gradlew :sample:app-desktop:build :sample:app-android:assembleDebug -Pstrata.useArtifacts` — `BUILD SUCCESSFUL`
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам (POM — «После завершения»)
+- [x] Запустить `./gradlew build publishToMavenLocal` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `grep -rn "Plugin<Project>\|gradlePlugin" build-logic` — пусто; `ls build-logic/convention/src/main/kotlin` — пять `strata.*.gradle.kts` и папка `io`
+- [x] Крайние случаи обработаны: `./gradlew build --rerun-tasks` — в выводе нет «loaded multiple times»; `./gradlew :sample:app-desktop:build :sample:app-android:assembleDebug -Pstrata.useArtifacts` — `BUILD SUCCESSFUL`
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам (POM — «После завершения»)
 
 ## Открыто
 - —
