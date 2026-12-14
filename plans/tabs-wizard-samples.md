@@ -162,7 +162,7 @@
   - [x] Задача 7: подключение к `app-desktop`
   - [x] Задача 8: подключение к `app-android`
   - [x] Задача 9: стандарты 1.4.0
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - ручная проверка на Android и десктопе — раздел «После завершения»;
@@ -1709,11 +1709,11 @@ private fun createHomeScreen(): ScreenFactory<DemoRoute.Home> {
 - [x] 4. Коммит — «Стандарты 1.4.0».
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — оба приложения открывают примеры с главного экрана
-- [ ] Крайние случаи обработаны: `@SerialName` маршрутов примеров не совпадают с маршрутами демо (`Screens` создаётся без ошибки — `DemoAppSpec`)
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам
-- [ ] Запустить `./gradlew check -Pstrata.useArtifacts` после `./gradlew publishToMavenLocal` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — оба приложения открывают примеры с главного экрана
+- [x] Крайние случаи обработаны: `@SerialName` маршрутов примеров не совпадают с маршрутами демо (`Screens` создаётся без ошибки — `DemoAppSpec`)
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам
+- [x] Запустить `./gradlew check -Pstrata.useArtifacts` после `./gradlew publishToMavenLocal` — `BUILD SUCCESSFUL`
 
 ## Открыто
 - Нет.
