@@ -119,7 +119,7 @@
   - [x] Задача 4: `Feature.start` принимает логгер, `StrataCore` удалён
   - [x] Задача 5: README ядра — раздел «Лог»
   - [x] Задача 6: `StrataViewModel` передаёт фичам лог экрана
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 3: обёртки screen и navigation без тестов
   - [ ] Задача 7: обёртки strata-screen — вне покрытия
   - [ ] Задача 8: обёртки лога strata-navigation — вне покрытия
@@ -426,10 +426,10 @@
 - [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `grep -rnE 'StrataCore\b|mockkObject' strata-core strata-screen --include=*.kt --include=*.md` — пусто
-- [ ] Крайние случаи обработаны: `start(scope)` без логгера компилируется (`strata-core-test/.../FeatureTest.kt:37`), повторный `start` — прежний `IllegalStateException`
-- [ ] Документация: `strata-core/README.md` — раздел «Лог» (задача 5)
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `grep -rnE 'StrataCore\b|mockkObject' strata-core strata-screen --include=*.kt --include=*.md` — пусто
+- [x] Крайние случаи обработаны: `start(scope)` без логгера компилируется (`strata-core-test/.../FeatureTest.kt:37`), повторный `start` — прежний `IllegalStateException`
+- [x] Документация: `strata-core/README.md` — раздел «Лог» (задача 5)
 
 ## PR 3: обёртки screen и navigation без тестов
 **Объём:** спеки обёрток strata-screen и strata-navigation удалены, обёртки исключены из kover; ≈ 10 файлов
