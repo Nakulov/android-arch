@@ -153,14 +153,15 @@
   - [x] Задача 4: модуль `:sample:wizard` с общей фичей
   - [x] Приёмка
 - PR 4: ViewModel мастера ведёт шаги
-  - [ ] Задача 5: ViewModel и Router оболочки
-  - [ ] Приёмка
+  - [x] Задача 5: ViewModel и Router оболочки
+  - [x] Приёмка
 - PR 5: мастер на экране
   - [ ] Задача 6: оболочка, шаги и фабрики мастера
   - [ ] Приёмка
 - PR 6: примеры на главном экране демо
   - [ ] Задача 7: подключение к `app-desktop`
   - [ ] Задача 8: подключение к `app-android`
+  - [ ] Задача 9: стандарты 1.4.0
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -987,7 +988,7 @@ internal class WizardSaver : Saver<WizardState, WizardState>(serializer<WizardSt
 
 Новый код.
 
-- [ ] 1. Тест `WizardViewModelSpec.kt`:
+- [x] 1. Тест `WizardViewModelSpec.kt`:
 ```kotlin
 package io.github.nakulov.strata.sample.wizard
 
@@ -1071,7 +1072,7 @@ class WizardViewModelSpec : BehaviorSpec({
     }
 })
 ```
-- [ ] 2. Минимальный код. `sample/wizard/build.gradle.kts` — блок `desktopTest`:
+- [x] 2. Минимальный код. `sample/wizard/build.gradle.kts` — блок `desktopTest`:
 ```kotlin
         getByName(/* name = */ "desktopTest").dependencies {
             implementation(projects.strataCoreTest)
@@ -1157,14 +1158,14 @@ internal class WizardRouter(
     }
 }
 ```
-- [ ] 3. Запустить `./gradlew :sample:wizard:desktopTest --tests '*WizardViewModelSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 4. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`; порог — замер, как в задаче 4, только вверх.
-- [ ] 5. Коммит — тест и код вместе: «ViewModel и Router оболочки мастера».
+- [x] 3. Запустить `./gradlew :sample:wizard:desktopTest --tests '*WizardViewModelSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 4. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`; порог — замер, как в задаче 4, только вверх.
+- [x] 5. Коммит — тест и код вместе: «ViewModel и Router оболочки мастера».
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — ViewModel оболочки переводит News общей фичи в команды шага и завершения
-- [ ] Крайние случаи обработаны: счёт переживает убийство процесса
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — ViewModel оболочки переводит News общей фичи в команды шага и завершения
+- [x] Крайние случаи обработаны: счёт переживает убийство процесса
 
 ## PR 5: мастер на экране
 **Объём:** `sample/wizard/` — сборка, 5 файлов кода, 4 файла теста; ≈ 10 файлов
@@ -1561,7 +1562,7 @@ private fun createContainer(): ScreenFactory<WizardRoute.Container> {
 - [ ] Запустить `./gradlew check -Pstrata.useArtifacts` после `./gradlew publishToMavenLocal` — `BUILD SUCCESSFUL`
 
 ## PR 6: примеры на главном экране демо
-**Объём:** `sample/app-desktop/` — 4 файла, `sample/app-android/` — 2 файла; ≈ 6 файлов
+**Объём:** `sample/app-desktop/` — 4 файла, `sample/app-android/` — 2 файла, `gradle/libs.versions.toml`; ≈ 7 файлов
 
 ### Задача 7: подключение к `app-desktop`
 - Изменить: `sample/app-desktop/build.gradle.kts:6` — зависимости на примеры
@@ -1693,6 +1694,17 @@ private fun createHomeScreen(): ScreenFactory<DemoRoute.Home> {
 ```
 - [ ] 3. Запустить `./gradlew :sample:app-android:check` — `BUILD SUCCESSFUL`.
 - [ ] 4. Коммит — «Примеры на главном экране Android».
+
+### Задача 9: стандарты 1.4.0
+- Изменить: `gradle/libs.versions.toml:9` — версия `standards`
+- Изменить: `gradle/libs.versions.toml:16-17` — версия `detekt` и комментарий сверки
+
+Тест: не применим — меняется только версия сборки; проверяет `./gradlew check`.
+
+- [ ] 1. `gradle/libs.versions.toml` — `standards = "1.4.0"`; в комментарии над `detekt` — `conventions:1.4.0`.
+- [ ] 2. Сверить `detekt`: версия `dev.detekt:detekt-gradle-plugin` в выводе `./gradlew -p build-logic dependencies --configuration runtimeClasspath`. Отличается от `detekt` в `libs.versions.toml` — поставить её.
+- [ ] 3. Запустить `./gradlew check` — `BUILD SUCCESSFUL`. Упал на новых правилах стандартов — исправить код по правилу, в бейзлайн не добавлять.
+- [ ] 4. Коммит — «Стандарты 1.4.0».
 
 ### Приёмка
 - [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`

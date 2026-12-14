@@ -13,6 +13,8 @@ kotlin {
         }
         getByName(/* name = */ "desktopTest").dependencies {
             implementation(projects.strataCoreTest)
+            implementation(projects.strataScreenTest)
+            implementation(projects.strataNavigationTest)
             implementation(libs.kotlinx.coroutines.test)
         }
     }
@@ -20,5 +22,5 @@ kotlin {
 
 // Порог — замер (KT-TEST-7): поднимается каждым блоком, не снижается.
 standards {
-    coverageMinBound = 83
+    coverageMinBound = 87
 }
