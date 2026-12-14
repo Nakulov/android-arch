@@ -1,8 +1,11 @@
 package io.github.nakulov.strata.navigation.holder
 
+import io.github.nakulov.kotestkit.TestOptions
+import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
+import io.github.nakulov.kotestkit.withGivens
 import io.github.nakulov.strata.navigation.command.BackReducer
 import io.github.nakulov.strata.navigation.command.CommandReducer
 import io.github.nakulov.strata.navigation.command.CommandResult
@@ -83,6 +86,35 @@ class NavigationHolderSpec : BehaviorSpec({
                 holder.state
                     .value shouldBe makeHolderStartState()
                 verifySequence { logger.warn(HOLDER_REJECTED) }
+            }
+        }
+    }
+    withGivens(
+        nameFn = { case -> "можно ли «назад»: ${case.arg1}" },
+        case(arg1 = "дерево снимает запись", arg2 = makeHolderBackApplied(), arg3 = true),
+        case(arg1 = "дерево отказывает", arg2 = makeHolderRejected(), arg3 = false),
+    ) { name, reduction, expected ->
+        shouldReturnTest(expected, options = TestOptions(name)) {
+            every { backReducer.back(makeHolderStartState()) } returns reduction
+            holder.canGoBack(makeHolderStartState())
+        }
+    }
+    given(name = "проверка «назад» при возможном «назад»") {
+        every { backReducer.back(makeHolderStartState()) } returns makeHolderBackApplied()
+        `when` {
+            holder.canGoBack(makeHolderStartState())
+            then {
+                holder.state
+                    .value shouldBe makeHolderStartState()
+            }
+        }
+    }
+    given(name = "проверка «назад» на корне") {
+        every { backReducer.back(makeHolderStartState()) } returns makeHolderRejected()
+        `when` {
+            holder.canGoBack(makeHolderStartState())
+            then {
+                confirmVerified(logger)
             }
         }
     }

@@ -27,6 +27,7 @@ import io.mockk.excludeRecords
 import io.mockk.mockk
 import io.mockk.verifySequence
 
+// Одна спека на StrataNavHost: по given на сценарий хоста, поэтому класс длиннее порога.
 @Suppress("LargeClass")
 @OptIn(ExperimentalTestApi::class, StrataNavigationTestApi::class)
 class StrataNavHostSpec : BehaviorSpec({
@@ -194,6 +195,58 @@ class StrataNavHostSpec : BehaviorSpec({
                 waitForIdle()
                 onNodeWithText(HOST_PROFILE_LABEL).performClick()
                 waitForIdle()
+                onNodeWithText(HOST_FEED_LABEL).performClick()
+                waitForIdle()
+            }
+            then {
+                verifySequence {
+                    events.onShown(label = HOST_FEED_LABEL, count = HOST_FIRST_SHOW)
+                    events.onShown(label = HOST_PROFILE_LABEL, count = HOST_FIRST_SHOW)
+                    events.onShown(label = HOST_FEED_LABEL, count = HOST_SECOND_SHOW)
+                    events.onShown(label = HOST_PROFILE_LABEL, count = HOST_SECOND_SHOW)
+                }
+            }
+        }
+    }
+    given(name = "«назад» на стартовой вкладке контейнера уходит платформе, а не держателю") {
+        excludeRecords {
+            events.equals(any())
+            events.onResult(any())
+            events.onExecuted(any())
+            events.onViewModelCleared(any())
+        }
+        `when` {
+            runComposeUiTest {
+                setContent {
+                    HostBackInputEffect(backInput)
+                    StrataNavHost(tabsHolder)
+                }
+                waitForIdle()
+                backInput.back()
+                waitForIdle()
+            }
+            then {
+                verifySequence { events.onShown(label = HOST_FEED_LABEL, count = HOST_FIRST_SHOW) }
+                confirmVerified(logger)
+            }
+        }
+    }
+    given(name = "«назад» на корне контейнера с нестартовой вкладки — стартовая вкладка") {
+        excludeRecords {
+            events.equals(any())
+            events.onResult(any())
+            events.onExecuted(any())
+        }
+        `when` {
+            runComposeUiTest {
+                setContent {
+                    HostBackInputEffect(backInput)
+                    StrataNavHost(tabsHolder)
+                }
+                onNodeWithText(HOST_FEED_LABEL).performClick()
+                waitForIdle()
+                backInput.back()
+                waitForIdle()
             }
             then {
                 verifySequence {
@@ -201,6 +254,7 @@ class StrataNavHostSpec : BehaviorSpec({
                     events.onShown(label = HOST_PROFILE_LABEL, count = HOST_FIRST_SHOW)
                     events.onShown(label = HOST_FEED_LABEL, count = HOST_SECOND_SHOW)
                 }
+                confirmVerified(logger)
             }
         }
     }
