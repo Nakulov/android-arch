@@ -65,6 +65,7 @@ class WindowContentSpec : BehaviorSpec({
                 waitForIdle()
                 then {
                     onNodeWithText(FIRST_PAGE_TITLE).assertExists()
+                    onNodeWithText(SECOND_PAGE_TITLE).assertDoesNotExist()
                     confirmVerified(rootBackAction)
                 }
             }

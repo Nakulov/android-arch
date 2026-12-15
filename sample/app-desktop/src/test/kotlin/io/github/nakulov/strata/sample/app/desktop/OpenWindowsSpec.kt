@@ -32,4 +32,16 @@ class OpenWindowsSpec : BehaviorSpec({
             }
         }
     }
+
+    given(name = "окно открыто после закрытия первого") {
+        `when` {
+            openWindows.open(WindowsRoute.Page(number = 1))
+            openWindows.open(WindowsRoute.Page(number = 1))
+            openWindows.close(FIRST_WINDOW_ID)
+            openWindows.open(WindowsRoute.Page(number = 1))
+            then {
+                openWindows.windows shouldBe makeSecondAndThirdWindows()
+            }
+        }
+    }
 })
