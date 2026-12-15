@@ -17,7 +17,6 @@ import io.github.nakulov.strata.navigation.TestRoute
 import io.github.nakulov.strata.navigation.command.NavigationCommand
 import io.github.nakulov.strata.navigation.screen.DialogPresentation
 import io.github.nakulov.strata.navigation.screen.LocalParentStoreOwner
-import io.github.nakulov.strata.navigation.screen.ResultType
 import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import io.github.nakulov.strata.navigation.screen.Screens
 import io.github.nakulov.strata.navigation.screen.container
@@ -277,7 +276,7 @@ private fun makeShellItemScreen(events: HostEvents): ScreenFactory<TestRoute.Ite
 }
 
 private fun makeShellPickerScreen(events: HostEvents): ScreenFactory<TestRoute.Picker> {
-    return screen<TestRoute.Picker>(presentation = DialogPresentation(), result = ResultType.of<TestResult>()) { _ ->
+    return screen<TestRoute.Picker, TestResult>(presentation = DialogPresentation()) { _ ->
         RouteTestScreen(
             HOST_PICKER_LABEL,
             NavigationCommand.Pop(result = makeHostPickedResult()),
@@ -321,7 +320,7 @@ private fun makeScreens(
                     events,
                 )
             },
-            screen<TestRoute.Picker>(presentation = DialogPresentation(), result = ResultType.of<TestResult>()) { _ ->
+            screen<TestRoute.Picker, TestResult>(presentation = DialogPresentation()) { _ ->
                 RouteTestScreen(
                     HOST_PICKER_LABEL,
                     NavigationCommand.Pop(result = makeHostPickedResult()),

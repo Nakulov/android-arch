@@ -159,12 +159,12 @@
   - [x] Задача 2: `container<R, O>`
   - [x] Приёмка
 - PR 2: Все экраны с результатом — на `ResultRoute`, параметр `result =` убран
-  - [ ] Задача 3: тесты `strata-navigation` на `screen<R, O>`
-  - [ ] Задача 4: тесты `strata-screen` на `ResultRoute`
-  - [ ] Задача 5: примеры на `ResultRoute`
-  - [ ] Задача 6: параметр `result =` убран
-  - [ ] Задача 7: README навигации — результат на маршруте
-  - [ ] Приёмка
+  - [x] Задача 3: тесты `strata-navigation` на `screen<R, O>`
+  - [x] Задача 4: тесты `strata-screen` на `ResultRoute`
+  - [x] Задача 5: примеры на `ResultRoute`
+  - [x] Задача 6: параметр `result =` убран
+  - [x] Задача 7: README навигации — результат на маршруте
+  - [x] Приёмка
 - PR 3: Экран другого модуля открывается через контракт
   - [ ] Задача 8: `ScreenContract` и `ResultScreenContract`
   - [ ] Задача 9: `FakeContractRoute`
@@ -430,7 +430,7 @@
 - Изменить: `strata-navigation/src/desktopTest/kotlin/io/github/nakulov/strata/navigation/host/StrataNavHostSpecData.kt:20,280,324`
 
 Рефакторинг тестовых данных без изменения поведения: проверки спек прежние, регистрация — новой формой.
-- [ ] 1. Тест: данные под новую регистрацию.
+- [x] 1. Тест: данные под новую регистрацию.
 
   `NavigationStateCodecSpecData.kt` — удалить `import io.github.nakulov.strata.navigation.screen.ResultType`; строку `:19` заменить:
   ```kotlin
@@ -445,17 +445,17 @@
   ```kotlin
               screen<TestRoute.Picker, TestResult>(presentation = DialogPresentation()) { _ ->
   ```
-- [ ] 2. Минимальный код: не нужен — `screen<R, O>` из задачи 1.
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationStateCodecSpec*' --tests '*StrataNavHostSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Тесты навигации регистрируют результат на маршруте»
+- [x] 2. Минимальный код: не нужен — `screen<R, O>` из задачи 1.
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationStateCodecSpec*' --tests '*StrataNavHostSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Тесты навигации регистрируют результат на маршруте»
 
 ### Задача 4: тесты `strata-screen` на `ResultRoute`
 - Изменить: `strata-screen/src/commonTest/kotlin/io/github/nakulov/strata/screen/fixture/view/ScreenTestRoute.kt`
 - Изменить: `strata-screen/src/desktopTest/kotlin/io/github/nakulov/strata/screen/host/StrataScreenSpecData.kt:8,68-74`
 
 Рефакторинг тестовых данных без изменения поведения.
-- [ ] 1. Тест: данные под новую регистрацию.
+- [x] 1. Тест: данные под новую регистрацию.
 
   `ScreenTestRoute.kt` целиком:
   ```kotlin
@@ -491,10 +491,10 @@
                   BasicText(text = SCREEN_PICKER_TITLE)
               },
   ```
-- [ ] 2. Минимальный код: не нужен.
-- [ ] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*StrataScreenSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Тесты экрана объявляют результат на маршруте»
+- [x] 2. Минимальный код: не нужен.
+- [x] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*StrataScreenSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Тесты экрана объявляют результат на маршруте»
 
 ### Задача 5: примеры на `ResultRoute`
 - Изменить: `sample/wizard/src/commonMain/kotlin/io/github/nakulov/strata/sample/wizard/WizardRoute.kt` — `Container` с результатом
@@ -503,8 +503,8 @@
 - Изменить: `sample/app-android/src/main/kotlin/io/github/nakulov/strata/sample/app/android/navigation/DemoRoute.kt`, `DemoScreens.kt:7,65-74`
 
 Рефакторинг без изменения поведения: проверки — `WizardScreensSpec` (результат мастера экрану под ним), `DemoAppSpec` (результат диалога выбора).
-- [ ] 1. Тест: существующие `WizardScreensSpec`, `DemoAppSpec` — без изменений.
-- [ ] 2. Код.
+- [x] 1. Тест: существующие `WizardScreensSpec`, `DemoAppSpec` — без изменений.
+- [x] 2. Код.
 
   `WizardRoute.kt` — импорт `io.github.nakulov.strata.navigation.ResultRoute`; `Container`:
   ```kotlin
@@ -540,9 +540,9 @@
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:wizard:desktopTest --tests '*WizardScreensSpec*' :sample:app-desktop:test --tests '*DemoAppSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:wizard:check :sample:app-desktop:check :sample:app-android:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Примеры объявляют результат на маршруте»
+- [x] 3. Запустить `./gradlew :sample:wizard:desktopTest --tests '*WizardScreensSpec*' :sample:app-desktop:test --tests '*DemoAppSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:wizard:check :sample:app-desktop:check :sample:app-android:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Примеры объявляют результат на маршруте»
 
 ### Задача 6: параметр `result =` убран
 - Изменить: `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/screen/ScreenBuilder.kt` — без `result`
@@ -553,8 +553,8 @@
 - Изменить: `strata-navigation/api/android/strata-navigation.api`, `strata-navigation/api/desktop/strata-navigation.api` — порождённые
 
 Изменение API без нового поведения: проверки — существующие спеки (`ScreenBuilderSpec`, `ContainerBuilderSpec`, `ScreensSpec`, `PopReducerSpec`); после задач 3–5 параметра никто не передаёт.
-- [ ] 1. Тест: существующие спеки — без изменений.
-- [ ] 2. Код.
+- [x] 1. Тест: существующие спеки — без изменений.
+- [x] 2. Код.
 
   `ScreenBuilder.kt` целиком:
   ```kotlin
@@ -598,6 +598,7 @@
   }
 
   // JvmName: сигнатура на JVM та же, что у screen<R>, — тип результата лишь параметр типа.
+
   /**
    * Фабрика экрана с результатом: тип результата [O] — с маршрута `ResultRoute<O>`, другой тип не компилируется:
    * `screen<PickerRoute, PickerResult>(presentation = DialogPresentation()) { _ -> PickerScreen() }`. Без [O]
@@ -612,6 +613,7 @@
   }
 
   // JvmName — как у перегрузки выше.
+
   /**
    * Шаг контейнера с результатом: `screen<EditStep, EditResult> { route, parent -> … }`, [O] — с маршрута
    * `ResultRoute<O>`; второй параметр лямбды — хранилище ViewModel ближайшего контейнера, как у `screen<R>`.
@@ -674,16 +676,16 @@
    * объявляется на маршруте экрана: `ResultRoute<T>`, регистрация — `screen<R, T>`.
    */
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ScreenBuilderSpec*' --tests '*ContainerBuilderSpec*' --tests '*ScreensSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Обновить дамп ABI: `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`, параметра `ResultType` у `screen` и `container` в дампах нет
-- [ ] 5. Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит: «Регистрация без параметра result: тип результата — только на маршруте»
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ScreenBuilderSpec*' --tests '*ContainerBuilderSpec*' --tests '*ScreensSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Обновить дамп ABI: `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`, параметра `ResultType` у `screen` и `container` в дампах нет
+- [x] 5. Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит: «Регистрация без параметра result: тип результата — только на маршруте»
 
 ### Задача 7: README навигации — результат на маршруте
 - Изменить: `strata-navigation/README.md:25-28,36-42,49-62,159-160`
 
 Тест: не применим — текст документации.
-- [ ] 1. Правки.
+- [x] 1. Правки.
 
   Маршрут `ColorPicker` в примере `AppRoute`:
   ```kotlin
@@ -720,14 +722,14 @@
   Экран объявляет тип результата на маршруте (`data object ColorPicker : AppRoute, ResultRoute<ColorResult>`;
   несколько — `sealed` родитель), регистрируется `screen<R, O>` и закрывается `Pop(result = ColorResult.Picked(color))`.
   ```
-- [ ] 2. Проверить: `git grep -n "ResultType.of\|result = ResultType" -- strata-navigation/README.md` — пусто
-- [ ] 3. Коммит: «README навигации: тип результата — на маршруте»
+- [x] 2. Проверить: `git grep -n "ResultType.of\|result = ResultType" -- strata-navigation/README.md` — пусто
+- [x] 3. Коммит: «README навигации: тип результата — на маршруте»
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `git grep -n "result = ResultType" -- '*.kt' '*.md' ':!plans'` — пусто
-- [ ] Крайние случаи обработаны: результат мастера-контейнера (`WizardScreensSpec`), диалога (`DemoAppSpec`, `StrataNavHostSpec`), сохранение незабранного результата (`NavigationStateCodecSpec`)
-- [ ] Документация: README навигации — задача 7
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `git grep -n "result = ResultType" -- '*.kt' '*.md' ':!plans'` — пусто
+- [x] Крайние случаи обработаны: результат мастера-контейнера (`WizardScreensSpec`), диалога (`DemoAppSpec`, `StrataNavHostSpec`), сохранение незабранного результата (`NavigationStateCodecSpec`)
+- [x] Документация: README навигации — задача 7
 
 ## PR 3: Экран другого модуля открывается через контракт
 **Объём:** базы контрактов, фейк контракта, README, дампы ABI; ≈ 11 файлов

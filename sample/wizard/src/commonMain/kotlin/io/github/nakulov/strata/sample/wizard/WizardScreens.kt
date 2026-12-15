@@ -1,7 +1,6 @@
 package io.github.nakulov.strata.sample.wizard
 
 import io.github.nakulov.strata.navigation.screen.DialogPresentation
-import io.github.nakulov.strata.navigation.screen.ResultType
 import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import io.github.nakulov.strata.navigation.screen.container
 import io.github.nakulov.strata.navigation.screen.screen
@@ -42,8 +41,7 @@ fun createWizardScreens(): Set<ScreenFactory<*>> {
 }
 
 private fun createContainer(): ScreenFactory<WizardRoute.Container> {
-    return container<WizardRoute.Container>(
+    return container<WizardRoute.Container, WizardResult>(
         tabsFunction = { _ -> listOf(WizardRoute.First) },
-        result = ResultType.of<WizardResult>(),
     ) { _, scope -> WizardShell(scope) }
 }

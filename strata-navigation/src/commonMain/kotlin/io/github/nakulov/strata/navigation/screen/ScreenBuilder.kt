@@ -9,15 +9,14 @@ import kotlinx.serialization.serializer
 import kotlin.jvm.JvmName
 
 /**
- * Фабрика экрана без зависимостей: `screen<Item> { route -> ItemScreen(route.id) }`. [presentation] — вид показа,
- * [result] — тип результата экрана для `Pop(result = …)`.
+ * Фабрика экрана без зависимостей: `screen<Item> { route -> ItemScreen(route.id) }`. [presentation] — вид показа.
+ * Экран с результатом — `screen<R, O>`.
  */
 public inline fun <reified R : Route> screen(
     presentation: Presentation = FullScreenPresentation,
-    result: ResultType<*>? = null,
     noinline contentConsumer: @Composable (R) -> Unit,
 ): ScreenFactory<R> {
-    return screen<R>(presentation, result) { route, _ -> contentConsumer(route) }
+    return screen<R>(presentation) { route, _ -> contentConsumer(route) }
 }
 
 /**
@@ -27,19 +26,18 @@ public inline fun <reified R : Route> screen(
  */
 public inline fun <reified R : Route> screen(
     presentation: Presentation = FullScreenPresentation,
-    result: ResultType<*>? = null,
     noinline contentConsumer: @Composable (R, ViewModelStoreOwner) -> Unit,
 ): ScreenFactory<R> {
     return LambdaScreenFactory(
         routeClass = R::class,
         routeSerializer = serializer<R>(),
         presentation = presentation,
-        resultType = result,
+        resultType = null,
         contentConsumer = contentConsumer,
     )
 }
 
-// JvmName: без параметра result у screen<R> сигнатура на JVM та же — тип результата лишь параметр типа.
+// JvmName: сигнатура на JVM та же, что у screen<R>, — тип результата лишь параметр типа.
 
 /**
  * Фабрика экрана с результатом: тип результата [O] — с маршрута `ResultRoute<O>`, другой тип не компилируется:

@@ -4,7 +4,6 @@ import io.github.nakulov.strata.navigation.HOME_ID
 import io.github.nakulov.strata.navigation.ITEM_KEY
 import io.github.nakulov.strata.navigation.TestResult
 import io.github.nakulov.strata.navigation.TestRoute
-import io.github.nakulov.strata.navigation.screen.ResultType
 import io.github.nakulov.strata.navigation.screen.Screens
 import io.github.nakulov.strata.navigation.screen.screen
 
@@ -16,7 +15,7 @@ fun makeCodecScreens(): Screens {
         setOf(
             screen<TestRoute.Home> { _ -> },
             screen<TestRoute.Item> { _ -> },
-            screen<TestRoute.Picker>(result = ResultType.of<TestResult>()) { _ -> },
+            screen<TestRoute.Picker, TestResult> { _ -> },
             screen<TestRoute.Tabs> { _ -> },
             screen<TestRoute.Feed> { _ -> },
             screen<TestRoute.Profile> { _ -> },
