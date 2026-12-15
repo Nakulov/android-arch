@@ -1,0 +1,110 @@
+package io.github.nakulov.strata.sample.windows
+
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.click
+import androidx.compose.ui.test.isRoot
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.runComposeUiTest
+import io.github.nakulov.kotestkit.then
+import io.github.nakulov.kotestkit.`when`
+import io.github.nakulov.strata.navigation.host.StrataNavHost
+import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
+import io.github.nakulov.strata.navigation.screen.Screens
+import io.github.nakulov.strata.navigation.test.testNavigationHolder
+import io.kotest.core.spec.IsolationMode
+import io.kotest.core.spec.style.BehaviorSpec
+import io.mockk.mockk
+import io.mockk.verifySequence
+
+@OptIn(ExperimentalTestApi::class)
+class WindowsScreensSpec : BehaviorSpec({
+    isolationMode = IsolationMode.InstancePerRoot
+
+    val opener = mockk<WindowOpener>(relaxUnitFun = true)
+    val pageLogger = mockk<StrataNavigationLogger>(relaxUnitFun = true)
+    // Мок без заглушек: предупреждение держателя роняет тест.
+    val holderLogger = mockk<StrataNavigationLogger>()
+    val holder = testNavigationHolder(
+        Screens(createWindowsScreens(opener, pageLogger)),
+        WindowsRoute.Home,
+        holderLogger,
+    )
+
+    given(name = "новое окно") {
+        `when` {
+            runComposeUiTest {
+                setContent { StrataNavHost(holder) }
+                onNodeWithText(OPEN_WINDOW_TEXT).performClick()
+                waitForIdle()
+            }
+            then {
+                verifySequence { opener.open(WindowsRoute.Page(number = FIRST_PAGE)) }
+            }
+        }
+    }
+
+    given(name = "страница и следующая страница в том же окне") {
+        `when` {
+            runComposeUiTest {
+                setContent { StrataNavHost(holder) }
+                onNodeWithText(OPEN_PAGE_TEXT).performClick()
+                onNodeWithText(NEXT_TEXT).performClick()
+                waitForIdle()
+                then {
+                    onNodeWithText(SECOND_PAGE_TEXT).assertExists()
+                }
+            }
+        }
+    }
+
+    given(name = "страница закрыта «назад»") {
+        `when` {
+            runComposeUiTest {
+                setContent { StrataNavHost(holder) }
+                onNodeWithText(OPEN_PAGE_TEXT).performClick()
+                waitForIdle()
+                holder.back()
+                waitForIdle()
+            }
+            then {
+                verifySequence { pageLogger.warn(FIRST_PAGE_CLEARED_TEXT) }
+            }
+        }
+    }
+
+    given(name = "диалог показан и закрыт касанием вне него") {
+        `when` {
+            runComposeUiTest {
+                setContent { StrataNavHost(holder) }
+                onNodeWithText(SHOW_DIALOG_TEXT).performClick()
+                waitForIdle()
+                onNodeWithText(DIALOG_TEXT).assertExists()
+                onAllNodes(isRoot())
+                    .onFirst()
+                    .performTouchInput { click(position = Offset.Zero) }
+                waitForIdle()
+                then {
+                    onNodeWithText(DIALOG_TEXT).assertDoesNotExist()
+                }
+            }
+        }
+    }
+
+    given(name = "текст в поле ввода") {
+        `when` {
+            runComposeUiTest {
+                setContent { StrataNavHost(holder) }
+                onNodeWithText(INPUT_HINT_TEXT).performTextReplacement(TYPED_TEXT)
+                waitForIdle()
+                then {
+                    onNodeWithText(TYPED_TEXT).assertExists()
+                }
+            }
+        }
+    }
+})
