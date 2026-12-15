@@ -127,7 +127,7 @@ PR 3 — второе окно в демо десктопа:
   - [x] Задача 5: модуль `sample/windows` с экранами и `WindowOpener`
   - [x] Приёмка
 - PR 3: второе окно в демо десктопа
-  - [ ] Задача 6: `OpenWindows` — открытые окна приложения
+  - [x] Задача 6: `OpenWindows` — открытые окна приложения
   - [ ] Задача 7: `WindowContent` — окно с обработчиком на корне
   - [ ] Задача 8: демо десктопа открывает пример и второе окно
   - [ ] Приёмка
@@ -960,7 +960,7 @@ PR 3 — второе окно в демо десктопа:
 
 Новый код.
 
-- [ ] 1. Тест.
+- [x] 1. Тест.
   `OpenWindowsSpecData.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.app.desktop
@@ -1020,7 +1020,7 @@ PR 3 — второе окно в демо десктопа:
       }
   })
   ```
-- [ ] 2. Минимальный код.
+- [x] 2. Минимальный код.
   `sample/app-desktop/build.gradle.kts` — после `implementation(projects.sample.palette)`:
   ```kotlin
       implementation(projects.sample.windows)
@@ -1039,25 +1039,25 @@ PR 3 — второе окно в демо десктопа:
   class OpenWindows : WindowOpener {
 
       val windows: Map<Int, Route>
-          get() = openWindows.toMap()
+          get() = windowsById.toMap()
 
-      private val openWindows = mutableStateMapOf<Int, Route>()
+      private val windowsById = mutableStateMapOf<Int, Route>()
 
       private var nextId = 0
 
       override fun open(start: Route) {
-          openWindows[nextId] = start
+          windowsById[nextId] = start
           nextId += 1
       }
 
       fun close(id: Int) {
-          openWindows.remove(id)
+          windowsById.remove(id)
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:app-desktop:test --tests '*OpenWindowsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:app-desktop:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — «Открытые окна демо десктопа»
+- [x] 3. Запустить `./gradlew :sample:app-desktop:test --tests '*OpenWindowsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:app-desktop:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — «Открытые окна демо десктопа»
 
 ### Задача 7: `WindowContent` — окно с обработчиком на корне
 - Создать: `sample/app-desktop/src/main/kotlin/io/github/nakulov/strata/sample/app/desktop/WindowContent.kt`

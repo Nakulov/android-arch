@@ -10,6 +10,7 @@ dependencies {
     implementation(projects.sample.wizard)
     implementation(projects.sample.picker)
     implementation(projects.sample.palette)
+    implementation(projects.sample.windows)
     implementation(compose.desktop.currentOs)
     implementation(libs.kotlinx.coroutines.swing)
     implementation(libs.compose.foundation)
