@@ -1,5 +1,6 @@
 package io.github.nakulov.strata.sample.wizard
 
+import io.github.nakulov.strata.navigation.ResultRoute
 import io.github.nakulov.strata.navigation.Route
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -10,7 +11,7 @@ sealed interface WizardRoute : Route {
 
     @Serializable
     @SerialName("wizard")
-    data object Container : WizardRoute
+    data object Container : WizardRoute, ResultRoute<WizardResult>
 
     @Serializable
     @SerialName("wizard_first")

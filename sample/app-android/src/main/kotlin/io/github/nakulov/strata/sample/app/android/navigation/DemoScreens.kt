@@ -4,7 +4,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import io.github.nakulov.strata.navigation.command.NavigationCommand
 import io.github.nakulov.strata.navigation.screen.DialogPresentation
-import io.github.nakulov.strata.navigation.screen.ResultType
 import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import io.github.nakulov.strata.navigation.screen.Screens
 import io.github.nakulov.strata.navigation.screen.screen
@@ -63,10 +62,7 @@ private fun createItemScreen(): ScreenFactory<DemoRoute.Item> {
 }
 
 private fun createPickerScreen(): ScreenFactory<DemoRoute.Picker> {
-    return screen<DemoRoute.Picker>(
-        presentation = DialogPresentation(),
-        result = ResultType.of<DemoResult>(),
-    ) { _ ->
+    return screen<DemoRoute.Picker, DemoResult>(presentation = DialogPresentation()) { _ ->
         DemoScreen(
             title = PICKER_TITLE,
             actions = mapOf(PICK + PICKED_ID to NavigationCommand.Pop(result = DemoResult(id = PICKED_ID))),

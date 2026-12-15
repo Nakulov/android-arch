@@ -161,7 +161,7 @@
 - PR 2: Все экраны с результатом — на `ResultRoute`, параметр `result =` убран
   - [x] Задача 3: тесты `strata-navigation` на `screen<R, O>`
   - [x] Задача 4: тесты `strata-screen` на `ResultRoute`
-  - [ ] Задача 5: примеры на `ResultRoute`
+  - [x] Задача 5: примеры на `ResultRoute`
   - [ ] Задача 6: параметр `result =` убран
   - [ ] Задача 7: README навигации — результат на маршруте
   - [ ] Приёмка
@@ -503,8 +503,8 @@
 - Изменить: `sample/app-android/src/main/kotlin/io/github/nakulov/strata/sample/app/android/navigation/DemoRoute.kt`, `DemoScreens.kt:7,65-74`
 
 Рефакторинг без изменения поведения: проверки — `WizardScreensSpec` (результат мастера экрану под ним), `DemoAppSpec` (результат диалога выбора).
-- [ ] 1. Тест: существующие `WizardScreensSpec`, `DemoAppSpec` — без изменений.
-- [ ] 2. Код.
+- [x] 1. Тест: существующие `WizardScreensSpec`, `DemoAppSpec` — без изменений.
+- [x] 2. Код.
 
   `WizardRoute.kt` — импорт `io.github.nakulov.strata.navigation.ResultRoute`; `Container`:
   ```kotlin
@@ -540,9 +540,9 @@
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:wizard:desktopTest --tests '*WizardScreensSpec*' :sample:app-desktop:test --tests '*DemoAppSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:wizard:check :sample:app-desktop:check :sample:app-android:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Примеры объявляют результат на маршруте»
+- [x] 3. Запустить `./gradlew :sample:wizard:desktopTest --tests '*WizardScreensSpec*' :sample:app-desktop:test --tests '*DemoAppSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:wizard:check :sample:app-desktop:check :sample:app-android:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Примеры объявляют результат на маршруте»
 
 ### Задача 6: параметр `result =` убран
 - Изменить: `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/screen/ScreenBuilder.kt` — без `result`
