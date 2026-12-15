@@ -121,7 +121,7 @@ PR 3 — второе окно в демо десктопа:
   - [x] Задача 1: KDoc `holder.back()` и `StrataNavHost`
   - [x] Задача 2: Compose `Dialog` на экране закрывается «назад» первым
   - [x] Задача 3: обработчик приложения до хоста получает «назад» только на корне
-  - [ ] Задача 4: держатели двух окон независимы
+  - [x] Задача 4: держатели двух окон независимы
   - [ ] Приёмка
 - PR 2: модуль примера «окна»
   - [ ] Задача 5: модуль `sample/windows` с экранами и `WindowOpener`
@@ -399,7 +399,7 @@ PR 3 — второе окно в демо десктопа:
 
 Тест существующего поведения — как в задаче 2.
 
-- [ ] 1. Тест: «два окна: переход в первом, второе закрыто».
+- [x] 1. Тест: «два окна: переход в первом, второе закрыто».
   `TestWindowOwner.kt`:
   ```kotlin
   package io.github.nakulov.strata.navigation.host
@@ -560,9 +560,9 @@ PR 3 — второе окно в демо десктопа:
   ```
   в спеке тогда `val firstOwner = TestWindowOwner()`, `val secondOwner = TestWindowOwner()`, без `InternalComposeUiApi` в `@OptIn`; переход — строкой ⚠️ в «Прогресс».
   спека использует тип владельца окна из `createTestWindowOwner()` — аннотация класса спеки: `@OptIn(ExperimentalTestApi::class, InternalComposeUiApi::class)` (импорт `androidx.compose.ui.InternalComposeUiApi`).
-- [ ] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*RememberNavigationHolderSpec*'` — `BUILD SUCCESSFUL`. Упал на `onViewModelCleared` в первом окне или без него во втором — хранилища окон связаны: ⚠️, стоп, к пользователю. Не компилируется `DefaultArchitectureComponentsOwner` (`opt-in … InternalComposeUiApi`) — запасной путь из шага 1, ⚠️.
-- [ ] 3. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит — «Тест: держатели двух окон независимы»
+- [x] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*RememberNavigationHolderSpec*'` — `BUILD SUCCESSFUL`. Упал на `onViewModelCleared` в первом окне или без него во втором — хранилища окон связаны: ⚠️, стоп, к пользователю. Не компилируется `DefaultArchitectureComponentsOwner` (`opt-in … InternalComposeUiApi`) — запасной путь из шага 1, ⚠️.
+- [x] 3. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит — «Тест: держатели двух окон независимы»
 
 ### Приёмка
 - [ ] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
