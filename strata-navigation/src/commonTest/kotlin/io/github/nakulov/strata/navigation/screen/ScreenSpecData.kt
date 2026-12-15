@@ -26,9 +26,8 @@ const val INVALID_TABS_MESSAGE = "Вкладки контейнера пусты
 
 // Мастер: первый шаг получает поле маршрута контейнера.
 fun makeFlowContainer(): ScreenFactory<TestRoute.Flow> {
-    return container<TestRoute.Flow>(
+    return container<TestRoute.Flow, TestResult>(
         tabsFunction = { route -> listOf(TestRoute.Item(id = route.itemId)) },
-        result = ResultType.of<TestResult>(),
     ) { _, _ -> }
 }
 

@@ -156,7 +156,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: Тип результата объявляется на маршруте
   - [x] Задача 1: `ResultRoute` и `screen<R, O>`
-  - [ ] Задача 2: `container<R, O>`
+  - [x] Задача 2: `container<R, O>`
   - [ ] Приёмка
 - PR 2: Все экраны с результатом — на `ResultRoute`, параметр `result =` убран
   - [ ] Задача 3: тесты `strata-navigation` на `screen<R, O>`
@@ -366,7 +366,7 @@
 - Изменить: `strata-navigation/src/desktopTest/kotlin/io/github/nakulov/strata/navigation/screen/ContainerBuilderSpec.kt` — контейнер без результата
 - Изменить: `strata-navigation/api/android/strata-navigation.api`, `strata-navigation/api/desktop/strata-navigation.api` — порождённые
 
-- [ ] 1. Тест: `makeFlowContainer` на новой перегрузке — существующая проверка `resultClass == TestResult::class` (`ContainerBuilderSpec.kt:30`) идёт через неё; контейнер без результата — `null`.
+- [x] 1. Тест: `makeFlowContainer` на новой перегрузке — существующая проверка `resultClass == TestResult::class` (`ContainerBuilderSpec.kt:30`) идёт через неё; контейнер без результата — `null`.
 
   `ScreenSpecData.kt` — `makeFlowContainer` заменить:
   ```kotlin
@@ -384,7 +384,7 @@
           makeSlotContainer().resultType
       }
   ```
-- [ ] 2. Минимальный код: `ContainerBuilder.kt` — импорты и функция в конец файла (прежняя — без изменений):
+- [x] 2. Минимальный код: `ContainerBuilder.kt` — импорты и функция в конец файла (прежняя — без изменений):
   ```kotlin
   import io.github.nakulov.strata.navigation.NavigationResult
   import io.github.nakulov.strata.navigation.ResultRoute
@@ -392,6 +392,7 @@
   ```
   ```kotlin
   // JvmName: без параметра result у container<R> сигнатура на JVM та же — тип результата лишь параметр типа.
+
   /**
    * Фабрика контейнера с результатом: тип результата [O] для `Pop(result = …)`, снимающего контейнер, — с маршрута
    * `ResultRoute<O>`: `container<EditFlow, EditResult>(tabsFunction = { route -> listOf(EditStep(route.id)) }) { … }`.
@@ -410,10 +411,10 @@
       )
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ContainerBuilderSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Обновить дамп ABI: `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`, в дампах — `containerWithResult`
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Тип результата контейнера — на маршруте: container<R, O>»
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ContainerBuilderSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Обновить дамп ABI: `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`, в дампах — `containerWithResult`
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Тип результата контейнера — на маршруте: container<R, O>»
 
 ### Приёмка
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
