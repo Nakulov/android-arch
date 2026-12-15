@@ -1,6 +1,7 @@
 package io.github.nakulov.strata.sample.app.desktop.navigation
 
 import io.github.nakulov.strata.navigation.command.NavigationCommand
+import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
 import io.github.nakulov.strata.navigation.screen.DialogPresentation
 import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import io.github.nakulov.strata.navigation.screen.Screens
@@ -11,6 +12,9 @@ import io.github.nakulov.strata.sample.picker.createPickerContract
 import io.github.nakulov.strata.sample.picker.createPickerScreens
 import io.github.nakulov.strata.sample.tabs.TabsRoute
 import io.github.nakulov.strata.sample.tabs.createTabsScreens
+import io.github.nakulov.strata.sample.windows.WindowOpener
+import io.github.nakulov.strata.sample.windows.WindowsRoute
+import io.github.nakulov.strata.sample.windows.createWindowsScreens
 import io.github.nakulov.strata.sample.wizard.WizardRoute
 import io.github.nakulov.strata.sample.wizard.createWizardScreens
 
@@ -24,10 +28,12 @@ private const val OPEN_PICKER = "Выбрать в диалоге"
 private const val OPEN_TABS_SAMPLE = "Пример: вкладки"
 private const val OPEN_WIZARD_SAMPLE = "Пример: мастер"
 private const val OPEN_MODULES_SAMPLE = "Пример: между модулями"
+private const val OPEN_WINDOWS_SAMPLE = "Пример: окна"
 private const val BACK = "Назад"
 private const val PICK = "Выбрать "
 
-fun createDemoScreens(): Screens {
+// opener открывает окна примера «окна»; logger — куда страницы этого примера пишут очистку своих ViewModel.
+fun createDemoScreens(opener: WindowOpener, logger: StrataNavigationLogger): Screens {
     // Тип — явно: фабрики демо и примеров — одно множество ScreenFactory<*>.
     val demoScreens: Set<ScreenFactory<*>> = setOf(
         createHomeScreen(),
@@ -36,7 +42,8 @@ fun createDemoScreens(): Screens {
     )
     // Контракт выбора приложение собирает само: палитра видит только api выбора.
     val moduleScreens = createPickerScreens() + createPaletteScreens(createPickerContract())
-    return Screens(demoScreens + createTabsScreens() + createWizardScreens() + moduleScreens)
+    val sampleScreens = createTabsScreens() + createWizardScreens() + createWindowsScreens(opener, logger)
+    return Screens(demoScreens + sampleScreens + moduleScreens)
 }
 
 private fun createHomeScreen(): ScreenFactory<DemoRoute.Home> {
@@ -49,6 +56,7 @@ private fun createHomeScreen(): ScreenFactory<DemoRoute.Home> {
                 OPEN_TABS_SAMPLE to NavigationCommand.Push(route = TabsRoute.Container),
                 OPEN_WIZARD_SAMPLE to NavigationCommand.Push(route = WizardRoute.Container),
                 OPEN_MODULES_SAMPLE to NavigationCommand.Push(route = PaletteRoute),
+                OPEN_WINDOWS_SAMPLE to NavigationCommand.Push(route = WindowsRoute.Home),
             ),
         )
     }

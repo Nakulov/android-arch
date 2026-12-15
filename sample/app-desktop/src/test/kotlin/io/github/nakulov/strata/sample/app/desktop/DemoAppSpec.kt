@@ -7,16 +7,27 @@ import androidx.compose.ui.test.runComposeUiTest
 import io.github.nakulov.kotestkit.serialization.withJson
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
+import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
 import io.github.nakulov.strata.sample.app.desktop.navigation.DemoResult
 import io.github.nakulov.strata.sample.app.desktop.navigation.DemoRoute
+import io.github.nakulov.strata.sample.app.desktop.navigation.createDemoScreens
+import io.github.nakulov.strata.sample.windows.WindowOpener
+import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
+import io.mockk.mockk
 
 @OptIn(ExperimentalTestApi::class)
 class DemoAppSpec : BehaviorSpec({
+    isolationMode = IsolationMode.InstancePerRoot
+
+    // Мок без заглушек: окна в этих случаях не открываются.
+    val opener = mockk<WindowOpener>()
+    val screens = createDemoScreens(opener, mockk<StrataNavigationLogger>(relaxUnitFun = true))
+
     given(name = "демо навигации") {
         `when` {
             runComposeUiTest {
-                setContent { DemoApp() }
+                setContent { DemoApp(screens) }
                 onNodeWithText(OPEN_ITEM).performClick()
                 onNodeWithText(BACK).performClick()
                 onNodeWithText(OPEN_PICKER).performClick()
@@ -35,7 +46,7 @@ class DemoAppSpec : BehaviorSpec({
     given(name = "пункт «Пример: вкладки»") {
         `when` {
             runComposeUiTest {
-                setContent { DemoApp() }
+                setContent { DemoApp(screens) }
                 onNodeWithText(OPEN_TABS_SAMPLE).performClick()
                 waitForIdle()
                 then {
@@ -48,7 +59,7 @@ class DemoAppSpec : BehaviorSpec({
     given(name = "пункт «Пример: мастер»") {
         `when` {
             runComposeUiTest {
-                setContent { DemoApp() }
+                setContent { DemoApp(screens) }
                 onNodeWithText(OPEN_WIZARD_SAMPLE).performClick()
                 waitForIdle()
                 then {
@@ -61,13 +72,26 @@ class DemoAppSpec : BehaviorSpec({
     given(name = "пункт «Пример: между модулями»") {
         `when` {
             runComposeUiTest {
-                setContent { DemoApp() }
+                setContent { DemoApp(screens) }
                 onNodeWithText(OPEN_MODULES_SAMPLE).performClick()
                 onNodeWithText(OPEN_COLOR_PICKER).performClick()
                 onNodeWithText(PICK_GREEN).performClick()
                 waitForIdle()
                 then {
                     onNodeWithText(GREEN_SELECTED).assertExists()
+                }
+            }
+        }
+    }
+
+    given(name = "пункт «Пример: окна»") {
+        `when` {
+            runComposeUiTest {
+                setContent { DemoApp(screens) }
+                onNodeWithText(OPEN_WINDOWS_SAMPLE).performClick()
+                waitForIdle()
+                then {
+                    onNodeWithText(WINDOWS_TITLE).assertExists()
                 }
             }
         }

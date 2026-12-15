@@ -66,6 +66,11 @@ class StrataNavHostSpec : BehaviorSpec({
         TestRoute.Tabs,
         logger,
     )
+    val composeDialogHolder = createDetachedNavigationHolder(
+        makeHostComposeDialogScreens(events),
+        TestRoute.Home,
+        logger,
+    )
     val backInput = HostBackInput()
 
     given(name = "экран открывает диалог и забирает его результат") {
@@ -173,6 +178,33 @@ class StrataNavHostSpec : BehaviorSpec({
             }
         }
     }
+    given(name = "обычный Compose Dialog на экране — «назад» закрывает только диалог") {
+        excludeRecords {
+            events.equals(any())
+            events.onResult(any())
+            events.onExecuted(any())
+        }
+        `when` {
+            runComposeUiTest {
+                setContent {
+                    HostBackInputEffect(backInput)
+                    StrataNavHost(composeDialogHolder)
+                }
+                onNodeWithText(HOST_HOME_LABEL).performClick()
+                waitForIdle()
+                backInput.back()
+                waitForIdle()
+                onNodeWithText(HOST_COMPOSE_DIALOG_TEXT).assertDoesNotExist()
+                onNodeWithText(HOST_ITEM_LABEL).assertExists()
+            }
+            then {
+                verifySequence {
+                    events.onShown(label = HOST_HOME_LABEL, count = HOST_FIRST_SHOW)
+                    events.onDialogDismissed()
+                }
+            }
+        }
+    }
     given(name = "«назад» на корне уходит платформе, а не держателю") {
         excludeRecords {
             events.equals(any())
@@ -193,6 +225,59 @@ class StrataNavHostSpec : BehaviorSpec({
             then {
                 verifySequence { events.onShown(label = HOST_HOME_LABEL, count = HOST_FIRST_SHOW) }
                 confirmVerified(logger)
+            }
+        }
+    }
+    given(name = "обработчик приложения до хоста — «назад» на корне") {
+        excludeRecords {
+            events.equals(any())
+            events.onResult(any())
+            events.onExecuted(any())
+        }
+        `when` {
+            runComposeUiTest {
+                setContent {
+                    HostBackInputEffect(backInput)
+                    AppBackHandler(events)
+                    StrataNavHost(itemHolder)
+                }
+                waitForIdle()
+                backInput.back()
+                waitForIdle()
+            }
+            then {
+                verifySequence {
+                    events.onShown(label = HOST_HOME_LABEL, count = HOST_FIRST_SHOW)
+                    events.onAppBack()
+                }
+            }
+        }
+    }
+    given(name = "обработчик приложения до хоста — «назад» над записью уходит стеку") {
+        excludeRecords {
+            events.equals(any())
+            events.onResult(any())
+            events.onExecuted(any())
+        }
+        `when` {
+            runComposeUiTest {
+                setContent {
+                    HostBackInputEffect(backInput)
+                    AppBackHandler(events)
+                    StrataNavHost(itemHolder)
+                }
+                onNodeWithText(HOST_HOME_LABEL).performClick()
+                waitForIdle()
+                backInput.back()
+                waitForIdle()
+            }
+            then {
+                verifySequence {
+                    events.onShown(label = HOST_HOME_LABEL, count = HOST_FIRST_SHOW)
+                    events.onShown(label = HOST_ITEM_LABEL, count = HOST_FIRST_SHOW)
+                    events.onShown(label = HOST_HOME_LABEL, count = HOST_SECOND_SHOW)
+                    events.onViewModelCleared(HOST_ITEM_LABEL)
+                }
             }
         }
     }
