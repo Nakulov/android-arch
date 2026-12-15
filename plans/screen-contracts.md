@@ -157,7 +157,7 @@
 - PR 1: Тип результата объявляется на маршруте
   - [x] Задача 1: `ResultRoute` и `screen<R, O>`
   - [x] Задача 2: `container<R, O>`
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 2: Все экраны с результатом — на `ResultRoute`, параметр `result =` убран
   - [ ] Задача 3: тесты `strata-navigation` на `screen<R, O>`
   - [ ] Задача 4: тесты `strata-screen` на `ResultRoute`
@@ -417,10 +417,10 @@
 - [x] 6. Коммит — тест и код вместе: «Тип результата контейнера — на маршруте: container<R, O>»
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `screen<R, O>` и `container<R, O>` берут тип результата с маршрута (`ScreenBuilderSpec`, `ContainerBuilderSpec`)
-- [ ] Крайние случаи обработаны: экран и контейнер без результата — `resultType == null`; шаг контейнера с результатом
-- [ ] Документация: README — в PR 2, вместе с уходом `result =`
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `screen<R, O>` и `container<R, O>` берут тип результата с маршрута (`ScreenBuilderSpec`, `ContainerBuilderSpec`)
+- [x] Крайние случаи обработаны: экран и контейнер без результата — `resultType == null`; шаг контейнера с результатом
+- [x] Документация: README — в PR 2, вместе с уходом `result =`
 
 ## PR 2: Все экраны с результатом — на `ResultRoute`, параметр `result =` убран
 **Объём:** тестовые данные `strata-navigation` и `strata-screen`, примеры wizard и демо, сборщики без `result`, KDoc, README, дампы ABI; ≈ 18 файлов
