@@ -176,9 +176,9 @@
   - [x] Задача 12: модуль `sample:picker`
   - [x] Приёмка
 - PR 5: Пример экрана, открывающего чужой экран через контракт
-  - [ ] Задача 13: Router палитры
-  - [ ] Задача 14: экран палитры
-  - [ ] Приёмка
+  - [x] Задача 13: Router палитры
+  - [x] Задача 14: экран палитры
+  - [x] Приёмка
 - PR 6: Пункт «Пример: между модулями» в демо
   - [ ] Задача 15: пункт в демо десктопа
   - [ ] Задача 16: пункт в демо Android
@@ -1388,7 +1388,7 @@
 
 Образец `sample/wizard/.../WizardRouter.kt:12-15` нарушает KT-FUN-9 (`logger = logger` — имя повторяет переменную), пишем по банку: имя только у `navigationClass`, где оно объясняет аргумент.
 
-- [ ] 1. Тест: Router открывает выбор через контракт с текущим цветом, переводит результат выбора в действия, чужой — в лог.
+- [x] 1. Тест: Router открывает выбор через контракт с текущим цветом, переводит результат выбора в действия, чужой — в лог.
 
   `PaletteRouterSpecData.kt`:
   ```kotlin
@@ -1485,7 +1485,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код.
+- [x] 2. Минимальный код.
 
   `settings.gradle.kts` — перед `include(":sample:picker")`:
   ```kotlin
@@ -1596,15 +1596,15 @@
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:palette:desktopTest --tests '*PaletteRouterSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:palette:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе: «Пример: Router палитры открывает выбор цвета через контракт»
+- [x] 3. Запустить `./gradlew :sample:palette:desktopTest --tests '*PaletteRouterSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:palette:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе: «Пример: Router палитры открывает выбор цвета через контракт»
 
 ### Задача 14: экран палитры
 - Создать: `sample/palette/src/commonMain/kotlin/io/github/nakulov/strata/sample/palette/PaletteRoute.kt`, `PaletteState.kt`, `PaletteAction.kt`, `PaletteActor.kt`, `PaletteFeature.kt`, `PaletteViewModel.kt`, `PaletteView.kt`, `PaletteScreen.kt`, `PaletteScreens.kt`
 - Создать: `sample/palette/src/desktopTest/kotlin/io/github/nakulov/strata/sample/palette/PaletteScreensSpec.kt`, `PaletteScreensSpecData.kt`
 
-- [ ] 1. Тест: выбор цвета в экране другого модуля возвращает цвет палитре; сброс; повторный выбор открывается с текущим цветом.
+- [x] 1. Тест: выбор цвета в экране другого модуля возвращает цвет палитре; сброс; повторный выбор открывается с текущим цветом.
 
   `PaletteScreensSpecData.kt`:
   ```kotlin
@@ -1705,7 +1705,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код.
+- [x] 2. Минимальный код.
 
   `PaletteRoute.kt`:
   ```kotlin
@@ -1801,7 +1801,10 @@
                   is PaletteAction.OpenPicker -> listOf(
                       Reaction.Out(news = PaletteNavigation.OpenPicker(selected = state.color)),
                   )
-                  is PaletteAction.Select, is PaletteAction.Clear -> emptyList()
+
+                  is PaletteAction.Select,
+                  is PaletteAction.Clear,
+                  -> emptyList()
               }
           },
       )
@@ -1934,14 +1937,14 @@
       )
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:palette:desktopTest --tests '*PaletteScreensSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:palette:check`. Ожидаемо падает `koverVerify` с замером ≈ 97, как у `sample:wizard` на той же схеме: лямбду `errorFunction = { _ -> null }` в `PaletteActor` тест не вызывает. Порог — замер N с округлением вниз (KT-TEST-7), над `standards` комментарий: «Порог — замер (KT-TEST-7): errorFunction актора не вызывается — у примера нет ошибок; поднимается, не снижается». Повторный `./gradlew :sample:palette:check` — `BUILD SUCCESSFUL`. Замер ниже 95 — ⚠️ в «Прогресс» и сообщить пользователю: значит, непокрыт не только `errorFunction`.
-- [ ] 5. Коммит — тест и код вместе: «Пример: палитра выбирает цвет в экране другого модуля»
+- [x] 3. Запустить `./gradlew :sample:palette:desktopTest --tests '*PaletteScreensSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:palette:check`. Ожидаемо падает `koverVerify` с замером ≈ 97, как у `sample:wizard` на той же схеме: лямбду `errorFunction = { _ -> null }` в `PaletteActor` тест не вызывает. Порог — замер N с округлением вниз (KT-TEST-7), над `standards` комментарий: «Порог — замер (KT-TEST-7): errorFunction актора не вызывается — у примера нет ошибок; поднимается, не снижается». Повторный `./gradlew :sample:palette:check` — `BUILD SUCCESSFUL`. Замер ниже 95 — ⚠️ в «Прогресс» и сообщить пользователю: значит, непокрыт не только `errorFunction`.
+- [x] 5. Коммит — тест и код вместе: «Пример: палитра выбирает цвет в экране другого модуля»
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `sample/palette/build.gradle.kts` в `commonMain` зависит от `sample:picker-api`, не от `sample:picker`; Router — с `FakeContractRoute` (`PaletteRouterSpec`), связка модулей — `PaletteScreensSpec`
-- [ ] Крайние случаи обработаны: сброс цвета, повторное открытие с текущим цветом, результат чужого экрана — в лог
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `sample/palette/build.gradle.kts` в `commonMain` зависит от `sample:picker-api`, не от `sample:picker`; Router — с `FakeContractRoute` (`PaletteRouterSpec`), связка модулей — `PaletteScreensSpec`
+- [x] Крайние случаи обработаны: сброс цвета, повторное открытие с текущим цветом, результат чужого экрана — в лог
 
 ## PR 6: Пункт «Пример: между модулями» в демо
 **Объём:** демо десктопа и Android; ≈ 6 файлов
