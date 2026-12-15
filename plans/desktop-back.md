@@ -118,11 +118,11 @@ PR 3 — второе окно в демо десктопа:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: поведение «назад» и окон на десктопе закреплено в библиотеке
-  - [ ] Задача 1: KDoc `holder.back()` и `StrataNavHost`
-  - [ ] Задача 2: Compose `Dialog` на экране закрывается «назад» первым
-  - [ ] Задача 3: обработчик приложения до хоста получает «назад» только на корне
-  - [ ] Задача 4: держатели двух окон независимы
-  - [ ] Приёмка
+  - [x] Задача 1: KDoc `holder.back()` и `StrataNavHost`
+  - [x] Задача 2: Compose `Dialog` на экране закрывается «назад» первым
+  - [x] Задача 3: обработчик приложения до хоста получает «назад» только на корне
+  - [x] Задача 4: держатели двух окон независимы
+  - [x] Приёмка
 - PR 2: модуль примера «окна»
   - [ ] Задача 5: модуль `sample/windows` с экранами и `WindowOpener`
   - [ ] Приёмка
@@ -145,7 +145,7 @@ PR 3 — второе окно в демо десктопа:
 
 Тест: не применим — меняется только KDoc, поведения нет; проверка формата — detekt в `check`.
 
-- [ ] 1. KDoc `back()` в `NavigationHolder.kt` — было:
+- [x] 1. KDoc `back()` в `NavigationHolder.kt` — было:
   ```kotlin
       /** «Назад» по активному пути: снимает верхнюю запись или возвращает на стартовую вкладку. */
       public fun back(): CommandResult {
@@ -161,7 +161,7 @@ PR 3 — второе окно в демо десктопа:
        */
       public fun back(): CommandResult {
   ```
-- [ ] 2. KDoc `StrataNavHost` — было:
+- [x] 2. KDoc `StrataNavHost` — было:
   ```kotlin
   /**
    * Рисует дерево навигации [holder] через Navigation 3: у каждой записи дерева — свои ViewModel и `rememberSaveable`,
@@ -183,8 +183,8 @@ PR 3 — второе окно в демо десктопа:
    * свой держатель (`rememberNavigationHolder` в окне) и свой хост.
   ```
   (остальные строки KDoc — со строки «[sceneStrategies] — свои стратегии…» — без изменений.)
-- [ ] 3. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит — «KDoc: «назад» мимо диспетчера и обработчик приложения на корне»
+- [x] 3. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит — «KDoc: «назад» мимо диспетчера и обработчик приложения на корне»
 
 ### Задача 2: Compose `Dialog` на экране закрывается «назад» первым
 - Изменить: `strata-navigation/src/desktopTest/kotlin/io/github/nakulov/strata/navigation/host/HostEvents.kt` — `onDialogDismissed()`
@@ -194,7 +194,7 @@ PR 3 — второе окно в демо десктопа:
 
 Тест существующего поведения: кода библиотеки нет, красного прогона нет. Упал — ⚠️, к пользователю, библиотеку не правим.
 
-- [ ] 1. Тест: «обычный Compose Dialog на экране — «назад» закрывает только диалог».
+- [x] 1. Тест: «обычный Compose Dialog на экране — «назад» закрывает только диалог».
   `HostEvents.kt` — добавить после `onViewModelCleared`:
   ```kotlin
       fun onDialogDismissed()
@@ -297,9 +297,9 @@ PR 3 — второе окно в демо десктопа:
           }
       }
   ```
-- [ ] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StrataNavHostSpec*'` — `BUILD SUCCESSFUL`. Упал на `events.onViewModelCleared(Элемент)` вместо `onDialogDismissed` — диалог не получил «назад» первым: ⚠️, стоп, к пользователю.
-- [ ] 3. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит — тест и вспомогательные файлы вместе: «Тест: «назад» закрывает обычный Compose Dialog, а не экран»
+- [x] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StrataNavHostSpec*'` — `BUILD SUCCESSFUL`. Упал на `events.onViewModelCleared(Элемент)` вместо `onDialogDismissed` — диалог не получил «назад» первым: ⚠️, стоп, к пользователю.
+- [x] 3. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит — тест и вспомогательные файлы вместе: «Тест: «назад» закрывает обычный Compose Dialog, а не экран»
 
 ### Задача 3: обработчик приложения до хоста получает «назад» только на корне
 - Изменить: `strata-navigation/src/desktopTest/kotlin/io/github/nakulov/strata/navigation/host/HostEvents.kt` — `onAppBack()`
@@ -308,7 +308,7 @@ PR 3 — второе окно в демо десктопа:
 
 Тест существующего поведения — как в задаче 2.
 
-- [ ] 1. Тесты: «обработчик приложения до хоста — «назад» на корне», «обработчик приложения до хоста — «назад» над записью уходит стеку».
+- [x] 1. Тесты: «обработчик приложения до хоста — «назад» на корне», «обработчик приложения до хоста — «назад» над записью уходит стеку».
   `HostEvents.kt` — добавить после `onDialogDismissed`:
   ```kotlin
       fun onAppBack()
@@ -388,9 +388,9 @@ PR 3 — второе окно в демо десктопа:
           }
       }
   ```
-- [ ] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StrataNavHostSpec*'` — `BUILD SUCCESSFUL`. Упал на «корне» без `onAppBack` или «над записью» с `onAppBack` — предположение груминга о диспетчере (п. 2/4) неверно: ⚠️, стоп, к пользователю.
-- [ ] 3. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит — «Тест: обработчик приложения до хоста получает «назад» только на корне»
+- [x] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StrataNavHostSpec*'` — `BUILD SUCCESSFUL`. Упал на «корне» без `onAppBack` или «над записью» с `onAppBack` — предположение груминга о диспетчере (п. 2/4) неверно: ⚠️, стоп, к пользователю.
+- [x] 3. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит — «Тест: обработчик приложения до хоста получает «назад» только на корне»
 
 ### Задача 4: держатели двух окон независимы
 - Создать: `strata-navigation/src/desktopTest/kotlin/io/github/nakulov/strata/navigation/host/TestWindowOwner.kt`
@@ -399,7 +399,7 @@ PR 3 — второе окно в демо десктопа:
 
 Тест существующего поведения — как в задаче 2.
 
-- [ ] 1. Тест: «два окна: переход в первом, второе закрыто».
+- [x] 1. Тест: «два окна: переход в первом, второе закрыто».
   `TestWindowOwner.kt`:
   ```kotlin
   package io.github.nakulov.strata.navigation.host
@@ -560,14 +560,14 @@ PR 3 — второе окно в демо десктопа:
   ```
   в спеке тогда `val firstOwner = TestWindowOwner()`, `val secondOwner = TestWindowOwner()`, без `InternalComposeUiApi` в `@OptIn`; переход — строкой ⚠️ в «Прогресс».
   спека использует тип владельца окна из `createTestWindowOwner()` — аннотация класса спеки: `@OptIn(ExperimentalTestApi::class, InternalComposeUiApi::class)` (импорт `androidx.compose.ui.InternalComposeUiApi`).
-- [ ] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*RememberNavigationHolderSpec*'` — `BUILD SUCCESSFUL`. Упал на `onViewModelCleared` в первом окне или без него во втором — хранилища окон связаны: ⚠️, стоп, к пользователю. Не компилируется `DefaultArchitectureComponentsOwner` (`opt-in … InternalComposeUiApi`) — запасной путь из шага 1, ⚠️.
-- [ ] 3. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит — «Тест: держатели двух окон независимы»
+- [x] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*RememberNavigationHolderSpec*'` — `BUILD SUCCESSFUL`. Упал на `onViewModelCleared` в первом окне или без него во втором — хранилища окон связаны: ⚠️, стоп, к пользователю. Не компилируется `DefaultArchitectureComponentsOwner` (`opt-in … InternalComposeUiApi`) — запасной путь из шага 1, ⚠️.
+- [x] 3. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит — «Тест: держатели двух окон независимы»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: KDoc на месте, три гарантии закреплены тестами
-- [ ] Крайние случаи обработаны: «назад» над записью при обработчике приложения уходит стеку; закрытие одного окна не трогает другое
+- [x] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: KDoc на месте, три гарантии закреплены тестами
+- [x] Крайние случаи обработаны: «назад» над записью при обработчике приложения уходит стеку; закрытие одного окна не трогает другое
 
 ## PR 2: модуль примера «окна»
 **Объём:** `settings.gradle.kts`; `sample/windows/` — сборка, маршруты, `WindowOpener`, экраны, спека; ≈ 10 файлов

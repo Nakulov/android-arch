@@ -51,7 +51,13 @@ public class NavigationHolder internal constructor(
         }
     }
 
-    /** «Назад» по активному пути: снимает верхнюю запись или возвращает на стартовую вкладку. */
+    /**
+     * «Назад» по активному пути: снимает верхнюю запись или возвращает на стартовую вкладку. Вызов идёт мимо
+     * диспетчера `navigationevent`: обработчики поверх экрана — обычный Compose `Dialog`, свой
+     * `NavigationBackHandler` — его не получают, и пользователь уходит с экрана вместо закрытия диалога. «Назад» от
+     * пользователя — клавишу, кнопку мыши — приложение отправляет в диспетчер своим `NavigationEventInput`, а не
+     * вызовом `back()`.
+     */
     public fun back(): CommandResult {
         return update { current -> backReducer.back(current) }
     }
