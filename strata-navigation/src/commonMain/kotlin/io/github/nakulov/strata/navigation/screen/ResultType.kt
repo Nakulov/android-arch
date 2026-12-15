@@ -9,8 +9,9 @@ import kotlinx.serialization.serializer
 import kotlin.reflect.KClass
 
 /**
- * Тип результата экрана: `screen<Picker>(result = ResultType.of<PickerResult>())`; несколько результатов —
- * `sealed`-родитель. Сериализатор отсюда сохраняет незабранный результат на случай убийства процесса.
+ * Тип результата экрана: регистрация строит его из маршрута `ResultRoute<T>` — `screen<PickerRoute, PickerResult>`;
+ * несколько результатов — `sealed`-родитель. Сериализатор отсюда сохраняет незабранный результат на случай
+ * убийства процесса.
  */
 public class ResultType<T : NavigationResult>(
     public val resultClass: KClass<T>,

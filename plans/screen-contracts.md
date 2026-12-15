@@ -162,7 +162,7 @@
   - [x] Задача 3: тесты `strata-navigation` на `screen<R, O>`
   - [x] Задача 4: тесты `strata-screen` на `ResultRoute`
   - [x] Задача 5: примеры на `ResultRoute`
-  - [ ] Задача 6: параметр `result =` убран
+  - [x] Задача 6: параметр `result =` убран
   - [ ] Задача 7: README навигации — результат на маршруте
   - [ ] Приёмка
 - PR 3: Экран другого модуля открывается через контракт
@@ -553,8 +553,8 @@
 - Изменить: `strata-navigation/api/android/strata-navigation.api`, `strata-navigation/api/desktop/strata-navigation.api` — порождённые
 
 Изменение API без нового поведения: проверки — существующие спеки (`ScreenBuilderSpec`, `ContainerBuilderSpec`, `ScreensSpec`, `PopReducerSpec`); после задач 3–5 параметра никто не передаёт.
-- [ ] 1. Тест: существующие спеки — без изменений.
-- [ ] 2. Код.
+- [x] 1. Тест: существующие спеки — без изменений.
+- [x] 2. Код.
 
   `ScreenBuilder.kt` целиком:
   ```kotlin
@@ -598,6 +598,7 @@
   }
 
   // JvmName: сигнатура на JVM та же, что у screen<R>, — тип результата лишь параметр типа.
+
   /**
    * Фабрика экрана с результатом: тип результата [O] — с маршрута `ResultRoute<O>`, другой тип не компилируется:
    * `screen<PickerRoute, PickerResult>(presentation = DialogPresentation()) { _ -> PickerScreen() }`. Без [O]
@@ -612,6 +613,7 @@
   }
 
   // JvmName — как у перегрузки выше.
+
   /**
    * Шаг контейнера с результатом: `screen<EditStep, EditResult> { route, parent -> … }`, [O] — с маршрута
    * `ResultRoute<O>`; второй параметр лямбды — хранилище ViewModel ближайшего контейнера, как у `screen<R>`.
@@ -674,10 +676,10 @@
    * объявляется на маршруте экрана: `ResultRoute<T>`, регистрация — `screen<R, T>`.
    */
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ScreenBuilderSpec*' --tests '*ContainerBuilderSpec*' --tests '*ScreensSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Обновить дамп ABI: `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`, параметра `ResultType` у `screen` и `container` в дампах нет
-- [ ] 5. Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит: «Регистрация без параметра result: тип результата — только на маршруте»
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ScreenBuilderSpec*' --tests '*ContainerBuilderSpec*' --tests '*ScreensSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Обновить дамп ABI: `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`, параметра `ResultType` у `screen` и `container` в дампах нет
+- [x] 5. Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит: «Регистрация без параметра result: тип результата — только на маршруте»
 
 ### Задача 7: README навигации — результат на маршруте
 - Изменить: `strata-navigation/README.md:25-28,36-42,49-62,159-160`
