@@ -58,6 +58,21 @@ class DemoAppSpec : BehaviorSpec({
         }
     }
 
+    given(name = "пункт «Пример: между модулями»") {
+        `when` {
+            runComposeUiTest {
+                setContent { DemoApp() }
+                onNodeWithText(OPEN_MODULES_SAMPLE).performClick()
+                onNodeWithText(OPEN_COLOR_PICKER).performClick()
+                onNodeWithText(PICK_GREEN).performClick()
+                waitForIdle()
+                then {
+                    onNodeWithText(GREEN_SELECTED).assertExists()
+                }
+            }
+        }
+    }
+
     // Маршрут и результат попадают в сохранённое дерево: образец ловит смену формата.
     withJson {
         shouldDecodeTest(resource = ITEM_ROUTE_RESOURCE, expected = DemoRoute.Item(id = ITEM_ID))

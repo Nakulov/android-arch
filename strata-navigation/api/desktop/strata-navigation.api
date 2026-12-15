@@ -1,6 +1,9 @@
 public abstract interface class io/github/nakulov/strata/navigation/NavigationResult {
 }
 
+public abstract interface class io/github/nakulov/strata/navigation/ResultRoute : io/github/nakulov/strata/navigation/Route {
+}
+
 public abstract interface class io/github/nakulov/strata/navigation/Route {
 }
 
@@ -155,6 +158,19 @@ public final class io/github/nakulov/strata/navigation/command/NavigationCommand
 	public final fun getCommands ()Ljava/util/List;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class io/github/nakulov/strata/navigation/contract/ResultScreenContract : io/github/nakulov/strata/navigation/contract/ScreenContract {
+	public abstract fun createRoute (Ljava/lang/Object;)Lio/github/nakulov/strata/navigation/ResultRoute;
+	public synthetic fun createRoute (Ljava/lang/Object;)Lio/github/nakulov/strata/navigation/Route;
+}
+
+public abstract interface class io/github/nakulov/strata/navigation/contract/ScreenContract {
+	public abstract fun createRoute (Ljava/lang/Object;)Lio/github/nakulov/strata/navigation/Route;
+}
+
+public final class io/github/nakulov/strata/navigation/contract/ScreenContractKt {
+	public static final fun createRoute (Lio/github/nakulov/strata/navigation/contract/ScreenContract;)Lio/github/nakulov/strata/navigation/Route;
 }
 
 public final class io/github/nakulov/strata/navigation/holder/DetachedNavigationHolderKt {

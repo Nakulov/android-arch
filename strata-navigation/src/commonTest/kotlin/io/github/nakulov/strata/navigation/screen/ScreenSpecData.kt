@@ -11,7 +11,11 @@ import kotlinx.serialization.serializer
 // Общие данные ScreensSpec, ScreenBuilderSpec и ContainerBuilderSpec: сборщики проверяются на тех же фабриках,
 // что регистрирует реестр.
 fun makePickerScreen(): ScreenFactory<TestRoute.Picker> {
-    return screen<TestRoute.Picker>(result = ResultType.of<TestResult>()) { _ -> }
+    return screen<TestRoute.Picker, TestResult> { _ -> }
+}
+
+fun makePickerStepScreen(): ScreenFactory<TestRoute.Picker> {
+    return screen<TestRoute.Picker, TestResult> { _, _ -> }
 }
 
 fun makePickerRouteSerializer(): KSerializer<TestRoute.Picker> {
@@ -22,9 +26,8 @@ const val INVALID_TABS_MESSAGE = "Вкладки контейнера пусты
 
 // Мастер: первый шаг получает поле маршрута контейнера.
 fun makeFlowContainer(): ScreenFactory<TestRoute.Flow> {
-    return container<TestRoute.Flow>(
+    return container<TestRoute.Flow, TestResult>(
         tabsFunction = { route -> listOf(TestRoute.Item(id = route.itemId)) },
-        result = ResultType.of<TestResult>(),
     ) { _, _ -> }
 }
 

@@ -8,7 +8,7 @@ import kotlin.reflect.KClass
 
 private const val DUPLICATE_ROUTES = "Маршрут зарегистрирован в Screens дважды: "
 private const val UNREGISTERED_ROUTE = "Экран не зарегистрирован в Screens: "
-private const val UNDECLARED_RESULT = "Результат не объявлен у экрана — screen<…>(result = ResultType.of<…>()): "
+private const val UNDECLARED_RESULT = "Результат не объявлен на маршруте экрана — ResultRoute<…> и screen<R, O>: "
 
 /**
  * Реестр экранов: по нему держатель проверяет переходы и сохраняет дерево, хост рисует записи. Руками —

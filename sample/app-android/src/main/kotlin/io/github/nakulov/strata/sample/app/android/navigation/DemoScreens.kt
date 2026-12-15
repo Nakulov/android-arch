@@ -4,11 +4,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import io.github.nakulov.strata.navigation.command.NavigationCommand
 import io.github.nakulov.strata.navigation.screen.DialogPresentation
-import io.github.nakulov.strata.navigation.screen.ResultType
 import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import io.github.nakulov.strata.navigation.screen.Screens
 import io.github.nakulov.strata.navigation.screen.screen
 import io.github.nakulov.strata.sample.app.android.counter.CounterScreen
+import io.github.nakulov.strata.sample.palette.PaletteRoute
+import io.github.nakulov.strata.sample.palette.createPaletteScreens
+import io.github.nakulov.strata.sample.picker.createPickerContract
+import io.github.nakulov.strata.sample.picker.createPickerScreens
 import io.github.nakulov.strata.sample.tabs.TabsRoute
 import io.github.nakulov.strata.sample.tabs.createTabsScreens
 import io.github.nakulov.strata.sample.wizard.WizardRoute
@@ -26,6 +29,7 @@ private const val PICK = "Выбрать "
 private const val OPEN_COUNTER = "Экран Strata: счётчик"
 private const val OPEN_TABS_SAMPLE = "Пример: вкладки"
 private const val OPEN_WIZARD_SAMPLE = "Пример: мастер"
+private const val OPEN_MODULES_SAMPLE = "Пример: между модулями"
 
 fun createDemoScreens(): Screens {
     // Тип — явно: фабрики демо и примеров — одно множество ScreenFactory<*>.
@@ -35,7 +39,9 @@ fun createDemoScreens(): Screens {
         createPickerScreen(),
         createCounterScreen(),
     )
-    return Screens(demoScreens + createTabsScreens() + createWizardScreens())
+    // Контракт выбора приложение собирает само: палитра видит только api выбора.
+    val moduleScreens = createPickerScreens() + createPaletteScreens(createPickerContract())
+    return Screens(demoScreens + createTabsScreens() + createWizardScreens() + moduleScreens)
 }
 
 private fun createHomeScreen(): ScreenFactory<DemoRoute.Home> {
@@ -48,6 +54,7 @@ private fun createHomeScreen(): ScreenFactory<DemoRoute.Home> {
                 OPEN_COUNTER to NavigationCommand.Push(route = DemoRoute.Counter),
                 OPEN_TABS_SAMPLE to NavigationCommand.Push(route = TabsRoute.Container),
                 OPEN_WIZARD_SAMPLE to NavigationCommand.Push(route = WizardRoute.Container),
+                OPEN_MODULES_SAMPLE to NavigationCommand.Push(route = PaletteRoute),
             ),
         )
     }
@@ -63,10 +70,7 @@ private fun createItemScreen(): ScreenFactory<DemoRoute.Item> {
 }
 
 private fun createPickerScreen(): ScreenFactory<DemoRoute.Picker> {
-    return screen<DemoRoute.Picker>(
-        presentation = DialogPresentation(),
-        result = ResultType.of<DemoResult>(),
-    ) { _ ->
+    return screen<DemoRoute.Picker, DemoResult>(presentation = DialogPresentation()) { _ ->
         DemoScreen(
             title = PICKER_TITLE,
             actions = mapOf(PICK + PICKED_ID to NavigationCommand.Pop(result = DemoResult(id = PICKED_ID))),

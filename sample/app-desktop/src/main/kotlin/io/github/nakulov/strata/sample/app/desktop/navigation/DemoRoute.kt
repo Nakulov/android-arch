@@ -1,5 +1,6 @@
 package io.github.nakulov.strata.sample.app.desktop.navigation
 
+import io.github.nakulov.strata.navigation.ResultRoute
 import io.github.nakulov.strata.navigation.Route
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -20,5 +21,5 @@ sealed interface DemoRoute : Route {
 
     @Serializable
     @SerialName("picker")
-    data object Picker : DemoRoute
+    data object Picker : DemoRoute, ResultRoute<DemoResult>
 }

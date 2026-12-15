@@ -19,7 +19,7 @@ sealed interface TestRoute : Route {
 
     @Serializable
     @SerialName("picker")
-    data object Picker : TestRoute
+    data object Picker : TestRoute, ResultRoute<TestResult>
 
     @Serializable
     @SerialName("tabs")
@@ -38,5 +38,6 @@ sealed interface TestRoute : Route {
     data class Flow(
         @SerialName("item_id")
         val itemId: Long,
-    ) : TestRoute
+    ) : TestRoute,
+        ResultRoute<TestResult>
 }
