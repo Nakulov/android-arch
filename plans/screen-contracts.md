@@ -181,7 +181,7 @@
   - [x] Приёмка
 - PR 6: Пункт «Пример: между модулями» в демо
   - [x] Задача 15: пункт в демо десктопа
-  - [ ] Задача 16: пункт в демо Android
+  - [x] Задача 16: пункт в демо Android
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -2030,7 +2030,7 @@
 - Изменить: `sample/app-android/src/main/kotlin/io/github/nakulov/strata/sample/app/android/navigation/DemoScreens.kt` — фабрики и пункт
 
 Тест: не применим — у демо Android нет тестов (`sample/app-android/src` — только `main`); тот же сценарий — UI-тест десктопа (задача 15), на устройстве — «После завершения».
-- [ ] 1. Код.
+- [x] 1. Код.
 
   `sample/app-android/build.gradle.kts` — после `implementation(projects.sample.wizard)`:
   ```kotlin
@@ -2061,8 +2061,8 @@
   ```kotlin
                   OPEN_MODULES_SAMPLE to NavigationCommand.Push(route = PaletteRoute),
   ```
-- [ ] 2. Запустить `./gradlew :sample:app-android:check` — `BUILD SUCCESSFUL`
-- [ ] 3. Коммит: «Демо Android: пункт «Пример: между модулями»»
+- [x] 2. Запустить `./gradlew :sample:app-android:check` — `BUILD SUCCESSFUL`
+- [x] 3. Коммит: «Демо Android: пункт «Пример: между модулями»»
 
 ### Приёмка
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
