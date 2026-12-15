@@ -160,7 +160,7 @@
   - [x] Приёмка
 - PR 2: Все экраны с результатом — на `ResultRoute`, параметр `result =` убран
   - [x] Задача 3: тесты `strata-navigation` на `screen<R, O>`
-  - [ ] Задача 4: тесты `strata-screen` на `ResultRoute`
+  - [x] Задача 4: тесты `strata-screen` на `ResultRoute`
   - [ ] Задача 5: примеры на `ResultRoute`
   - [ ] Задача 6: параметр `result =` убран
   - [ ] Задача 7: README навигации — результат на маршруте
@@ -455,7 +455,7 @@
 - Изменить: `strata-screen/src/desktopTest/kotlin/io/github/nakulov/strata/screen/host/StrataScreenSpecData.kt:8,68-74`
 
 Рефакторинг тестовых данных без изменения поведения.
-- [ ] 1. Тест: данные под новую регистрацию.
+- [x] 1. Тест: данные под новую регистрацию.
 
   `ScreenTestRoute.kt` целиком:
   ```kotlin
@@ -491,10 +491,10 @@
                   BasicText(text = SCREEN_PICKER_TITLE)
               },
   ```
-- [ ] 2. Минимальный код: не нужен.
-- [ ] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*StrataScreenSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Тесты экрана объявляют результат на маршруте»
+- [x] 2. Минимальный код: не нужен.
+- [x] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*StrataScreenSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Тесты экрана объявляют результат на маршруте»
 
 ### Задача 5: примеры на `ResultRoute`
 - Изменить: `sample/wizard/src/commonMain/kotlin/io/github/nakulov/strata/sample/wizard/WizardRoute.kt` — `Container` с результатом

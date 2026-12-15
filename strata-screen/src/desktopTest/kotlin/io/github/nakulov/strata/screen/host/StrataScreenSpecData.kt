@@ -5,7 +5,6 @@ import androidx.compose.runtime.Composable
 import io.github.nakulov.strata.navigation.holder.NavigationHolder
 import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
 import io.github.nakulov.strata.navigation.screen.DialogPresentation
-import io.github.nakulov.strata.navigation.screen.ResultType
 import io.github.nakulov.strata.navigation.screen.Screens
 import io.github.nakulov.strata.navigation.screen.screen
 import io.github.nakulov.strata.navigation.test.testNavigationHolder
@@ -65,13 +64,10 @@ private fun makeScreens(homeContent: @Composable () -> Unit): Screens {
     return Screens(
         setOf(
             screen<ScreenTestRoute.Home> { _ -> homeContent() },
-            screen<ScreenTestRoute.Next>(result = ResultType.of<ScreenTestResult>()) { _ ->
-                BasicText(text = SCREEN_NEXT_TITLE)
+            screen<ScreenTestRoute.Next, ScreenTestResult> { _ -> BasicText(text = SCREEN_NEXT_TITLE) },
+            screen<ScreenTestRoute.Picker, ScreenTestResult>(presentation = DialogPresentation()) { _ ->
+                BasicText(text = SCREEN_PICKER_TITLE)
             },
-            screen<ScreenTestRoute.Picker>(
-                presentation = DialogPresentation(),
-                result = ResultType.of<ScreenTestResult>(),
-            ) { _ -> BasicText(text = SCREEN_PICKER_TITLE) },
         ),
     )
 }
