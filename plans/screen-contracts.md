@@ -159,7 +159,7 @@
   - [x] Задача 2: `container<R, O>`
   - [x] Приёмка
 - PR 2: Все экраны с результатом — на `ResultRoute`, параметр `result =` убран
-  - [ ] Задача 3: тесты `strata-navigation` на `screen<R, O>`
+  - [x] Задача 3: тесты `strata-navigation` на `screen<R, O>`
   - [ ] Задача 4: тесты `strata-screen` на `ResultRoute`
   - [ ] Задача 5: примеры на `ResultRoute`
   - [ ] Задача 6: параметр `result =` убран
@@ -430,7 +430,7 @@
 - Изменить: `strata-navigation/src/desktopTest/kotlin/io/github/nakulov/strata/navigation/host/StrataNavHostSpecData.kt:20,280,324`
 
 Рефакторинг тестовых данных без изменения поведения: проверки спек прежние, регистрация — новой формой.
-- [ ] 1. Тест: данные под новую регистрацию.
+- [x] 1. Тест: данные под новую регистрацию.
 
   `NavigationStateCodecSpecData.kt` — удалить `import io.github.nakulov.strata.navigation.screen.ResultType`; строку `:19` заменить:
   ```kotlin
@@ -445,10 +445,10 @@
   ```kotlin
               screen<TestRoute.Picker, TestResult>(presentation = DialogPresentation()) { _ ->
   ```
-- [ ] 2. Минимальный код: не нужен — `screen<R, O>` из задачи 1.
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationStateCodecSpec*' --tests '*StrataNavHostSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Тесты навигации регистрируют результат на маршруте»
+- [x] 2. Минимальный код: не нужен — `screen<R, O>` из задачи 1.
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationStateCodecSpec*' --tests '*StrataNavHostSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Тесты навигации регистрируют результат на маршруте»
 
 ### Задача 4: тесты `strata-screen` на `ResultRoute`
 - Изменить: `strata-screen/src/commonTest/kotlin/io/github/nakulov/strata/screen/fixture/view/ScreenTestRoute.kt`
