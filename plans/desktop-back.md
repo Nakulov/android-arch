@@ -127,10 +127,10 @@ PR 3 — второе окно в демо десктопа:
   - [x] Задача 5: модуль `sample/windows` с экранами и `WindowOpener`
   - [x] Приёмка
 - PR 3: второе окно в демо десктопа
-  - [ ] Задача 6: `OpenWindows` — открытые окна приложения
-  - [ ] Задача 7: `WindowContent` — окно с обработчиком на корне
-  - [ ] Задача 8: демо десктопа открывает пример и второе окно
-  - [ ] Приёмка
+  - [x] Задача 6: `OpenWindows` — открытые окна приложения
+  - [x] Задача 7: `WindowContent` — окно с обработчиком на корне
+  - [x] Задача 8: демо десктопа открывает пример и второе окно
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - ручная проверка в `./gradlew :sample:app-desktop:run` — раздел «После завершения»;
@@ -960,7 +960,7 @@ PR 3 — второе окно в демо десктопа:
 
 Новый код.
 
-- [ ] 1. Тест.
+- [x] 1. Тест.
   `OpenWindowsSpecData.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.app.desktop
@@ -1020,7 +1020,7 @@ PR 3 — второе окно в демо десктопа:
       }
   })
   ```
-- [ ] 2. Минимальный код.
+- [x] 2. Минимальный код.
   `sample/app-desktop/build.gradle.kts` — после `implementation(projects.sample.palette)`:
   ```kotlin
       implementation(projects.sample.windows)
@@ -1039,25 +1039,25 @@ PR 3 — второе окно в демо десктопа:
   class OpenWindows : WindowOpener {
 
       val windows: Map<Int, Route>
-          get() = openWindows.toMap()
+          get() = windowsById.toMap()
 
-      private val openWindows = mutableStateMapOf<Int, Route>()
+      private val windowsById = mutableStateMapOf<Int, Route>()
 
       private var nextId = 0
 
       override fun open(start: Route) {
-          openWindows[nextId] = start
+          windowsById[nextId] = start
           nextId += 1
       }
 
       fun close(id: Int) {
-          openWindows.remove(id)
+          windowsById.remove(id)
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:app-desktop:test --tests '*OpenWindowsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:app-desktop:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — «Открытые окна демо десктопа»
+- [x] 3. Запустить `./gradlew :sample:app-desktop:test --tests '*OpenWindowsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:app-desktop:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — «Открытые окна демо десктопа»
 
 ### Задача 7: `WindowContent` — окно с обработчиком на корне
 - Создать: `sample/app-desktop/src/main/kotlin/io/github/nakulov/strata/sample/app/desktop/WindowContent.kt`
@@ -1065,11 +1065,12 @@ PR 3 — второе окно в демо десктопа:
 - Создать: `sample/app-desktop/src/test/kotlin/io/github/nakulov/strata/sample/app/desktop/AppBackInputEffect.kt`
 - Создать: `sample/app-desktop/src/test/kotlin/io/github/nakulov/strata/sample/app/desktop/WindowContentSpec.kt`
 - Создать: `sample/app-desktop/src/test/kotlin/io/github/nakulov/strata/sample/app/desktop/WindowContentSpecData.kt`
+- Изменить: `sample/app-desktop/build.gradle.kts` — `testImplementation(libs.mockk)` (плагин `strata.sample.desktop` mockk не подключает)
 - Изменить (только если не разрешается `navigationevent`, шаг 2): `sample/app-desktop/build.gradle.kts` — `implementation(libs.navigation3.ui)`
 
 Новый код.
 
-- [ ] 1. Тест.
+- [x] 1. Тест.
   `AppBackInput.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.app.desktop
@@ -1102,6 +1103,10 @@ PR 3 — второе окно в демо десктопа:
           onDispose { dispatcher.removeInput(input) }
       }
   }
+  ```
+  `sample/app-desktop/build.gradle.kts` — в `dependencies` после `testImplementation(libs.compose.ui.test)`:
+  ```kotlin
+  testImplementation(libs.mockk)
   ```
   `WindowContentSpecData.kt`:
   ```kotlin
@@ -1186,7 +1191,7 @@ PR 3 — второе окно в демо десктопа:
       }
   })
   ```
-- [ ] 2. Минимальный код — `WindowContent.kt`:
+- [x] 2. Минимальный код — `WindowContent.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.app.desktop
 
@@ -1217,9 +1222,9 @@ PR 3 — второе окно в демо десктопа:
   }
   ```
   `androidx.navigationevent` приходит транзитивно: `strata-navigation` отдаёт `navigation3-ui` через `api` (`strata-navigation/build.gradle.kts:15`). Компиляция падает на `Unresolved reference: navigationevent` — в `sample/app-desktop/build.gradle.kts` после `implementation(projects.sample.windows)` добавить строку `implementation(libs.navigation3.ui)` и отметить ⚠️ в «Прогресс».
-- [ ] 3. Запустить `./gradlew :sample:app-desktop:test --tests '*WindowContentSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:app-desktop:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — «Окно демо десктопа: обработчик приложения на корне»
+- [x] 3. Запустить `./gradlew :sample:app-desktop:test --tests '*WindowContentSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:app-desktop:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — «Окно демо десктопа: обработчик приложения на корне»
 
 ### Задача 8: демо десктопа открывает пример и второе окно
 - Изменить: `sample/app-desktop/src/main/kotlin/io/github/nakulov/strata/sample/app/desktop/navigation/DemoScreens.kt:30`
@@ -1230,7 +1235,7 @@ PR 3 — второе окно в демо десктопа:
 
 Изменение поведения: `DemoApp(screens)` и пункт «Пример: окна». Тест на старом коде не компилируется (`DemoApp()` без параметра) — красного прогона на проверке нет; шаги — как у нового кода.
 
-- [ ] 1. Тест.
+- [x] 1. Тест.
   `DemoAppSpecData.kt` — добавить:
   ```kotlin
   const val OPEN_WINDOWS_SAMPLE = "Пример: окна"
@@ -1260,7 +1265,7 @@ PR 3 — второе окно в демо десктопа:
       }
   ```
   импорты: `io.github.nakulov.strata.navigation.log.StrataNavigationLogger`, `io.github.nakulov.strata.sample.app.desktop.navigation.createDemoScreens`, `io.github.nakulov.strata.sample.windows.WindowOpener`, `io.kotest.core.spec.IsolationMode`, `io.mockk.mockk`.
-- [ ] 2. Минимальный код.
+- [x] 2. Минимальный код.
   `DemoScreens.kt` — константа после `OPEN_MODULES_SAMPLE`:
   ```kotlin
   private const val OPEN_WINDOWS_SAMPLE = "Пример: окна"
@@ -1364,15 +1369,15 @@ PR 3 — второе окно в демо десктопа:
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:app-desktop:test --tests '*DemoAppSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:app-desktop:check` — `BUILD SUCCESSFUL` (порог покрытия 100; `MainKt` исключён, `build.gradle.kts:34-43`)
-- [ ] 5. Коммит — «Демо десктопа: пример «окна» и второе окно со своим стеком»
+- [x] 3. Запустить `./gradlew :sample:app-desktop:test --tests '*DemoAppSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:app-desktop:check` — `BUILD SUCCESSFUL` (порог покрытия 100; `MainKt` исключён, `build.gradle.kts:34-43`)
+- [x] 5. Коммит — «Демо десктопа: пример «окна» и второе окно со своим стеком»
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: второе окно открывается из примера, Esc на его корне его закрывает
-- [ ] Крайние случаи обработаны: «назад» над второй страницей окна уходит стеку, а не обработчику приложения; два окна с одним стартом — разные окна
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: второе окно открывается из примера, Esc на его корне его закрывает
+- [x] Крайние случаи обработаны: «назад» над второй страницей окна уходит стеку, а не обработчику приложения; два окна с одним стартом — разные окна
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам
 
 ## Открыто
 - нет
