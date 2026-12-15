@@ -124,8 +124,8 @@ PR 3 — второе окно в демо десктопа:
   - [x] Задача 4: держатели двух окон независимы
   - [x] Приёмка
 - PR 2: модуль примера «окна»
-  - [ ] Задача 5: модуль `sample/windows` с экранами и `WindowOpener`
-  - [ ] Приёмка
+  - [x] Задача 5: модуль `sample/windows` с экранами и `WindowOpener`
+  - [x] Приёмка
 - PR 3: второе окно в демо десктопа
   - [ ] Задача 6: `OpenWindows` — открытые окна приложения
   - [ ] Задача 7: `WindowContent` — окно с обработчиком на корне
@@ -586,7 +586,7 @@ PR 3 — второе окно в демо десктопа:
 
 Новый код.
 
-- [ ] 1. Тест: экраны примера.
+- [x] 1. Тест: экраны примера.
   `WindowsScreensSpecData.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.windows
@@ -715,7 +715,7 @@ PR 3 — второе окно в демо десктопа:
       }
   })
   ```
-- [ ] 2. Минимальный код.
+- [x] 2. Минимальный код.
   `settings.gradle.kts` — после `include(":sample:wizard")`:
   ```kotlin
   include(":sample:windows")
@@ -940,14 +940,14 @@ PR 3 — второе окно в демо десктопа:
       )
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:windows:desktopTest --tests '*WindowsScreensSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:windows:check` — `BUILD SUCCESSFUL` (порог покрытия 100)
-- [ ] 5. Коммит — тест и код вместе: «Модуль примера «окна»: экраны и открытие окна приложением»
+- [x] 3. Запустить `./gradlew :sample:windows:desktopTest --tests '*WindowsScreensSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:windows:check` — `BUILD SUCCESSFUL` (порог покрытия 100)
+- [x] 5. Коммит — тест и код вместе: «Модуль примера «окна»: экраны и открытие окна приложением»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :sample:windows:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: модуль собирается, экраны открываются, `WindowOpener` вызывается с `Page(1)`
-- [ ] Крайние случаи обработаны: очистка ViewModel страницы при уходе «назад» пишется в лог
+- [x] Запустить `./gradlew :sample:windows:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: модуль собирается, экраны открываются, `WindowOpener` вызывается с `Page(1)`
+- [x] Крайние случаи обработаны: очистка ViewModel страницы при уходе «назад» пишется в лог
 
 ## PR 3: второе окно в демо десктопа
 **Объём:** `sample/app-desktop/` — сборка, `OpenWindows`, `WindowContent`, `Main.kt`, `DemoApp.kt`, `DemoScreens.kt`, спеки и тестовый вход «назад»; ≈ 14 файлов
