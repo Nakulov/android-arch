@@ -23,7 +23,7 @@ class PaletteRouterSpec : BehaviorSpec({
     val router = PaletteRouter(
         navigator,
         logger,
-        PickerContract { input -> FakeContractRoute(input) },
+        PickerContract { input -> FakeContractRoute(input = input) },
     )
 
     given(name = "открыт выбор с текущим цветом") {

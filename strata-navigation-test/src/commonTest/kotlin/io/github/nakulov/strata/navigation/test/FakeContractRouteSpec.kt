@@ -7,12 +7,12 @@ import io.kotest.core.spec.style.BehaviorSpec
 
 class FakeContractRouteSpec : BehaviorSpec({
     // Фейк подходит и контракту с результатом: ResultRoute<Nothing> — подтип ResultRoute<O>.
-    val contract = ResultScreenContract<Long, NavigationResult> { input -> FakeContractRoute(input) }
+    val contract = ResultScreenContract<Long, NavigationResult> { input -> FakeContractRoute(input = input) }
 
     shouldReturnTest(expected = makeFakeContractRoute()) {
         contract.createRoute(FAKE_CONTRACT_INPUT)
     }
-    shouldReturnTest(expected = FAKE_CONTRACT_INPUT) {
-        makeFakeContractRoute().input
+    shouldReturnTest(expected = makeOtherFakeContractRoute()) {
+        contract.createRoute(OTHER_FAKE_CONTRACT_INPUT)
     }
 })

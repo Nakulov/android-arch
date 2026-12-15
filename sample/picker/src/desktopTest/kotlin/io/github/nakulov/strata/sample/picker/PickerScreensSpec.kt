@@ -9,7 +9,6 @@ import io.github.nakulov.kotestkit.`when`
 import io.github.nakulov.strata.navigation.host.StrataNavHost
 import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
 import io.github.nakulov.strata.navigation.screen.Screens
-import io.github.nakulov.strata.navigation.screen.screen
 import io.github.nakulov.strata.navigation.test.testNavigationHolder
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
@@ -22,7 +21,7 @@ class PickerScreensSpec : BehaviorSpec({
     // Мок без заглушек: предупреждение держателя роняет тест.
     val logger = mockk<StrataNavigationLogger>()
     val holder = testNavigationHolder(
-        Screens(createPickerScreens() + screen<PickerHostTestRoute> { _ -> PickerHostTestScreen() }),
+        Screens(makePickerHostScreens()),
         PickerHostTestRoute,
         logger,
     )
