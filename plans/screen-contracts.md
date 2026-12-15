@@ -166,7 +166,7 @@
   - [x] Задача 7: README навигации — результат на маршруте
   - [x] Приёмка
 - PR 3: Экран другого модуля открывается через контракт
-  - [ ] Задача 8: `ScreenContract` и `ResultScreenContract`
+  - [x] Задача 8: `ScreenContract` и `ResultScreenContract`
   - [ ] Задача 9: `FakeContractRoute`
   - [ ] Задача 10: README навигации — контракт экрана
   - [ ] Приёмка
@@ -740,7 +740,7 @@
 - Создать: `strata-navigation/src/commonTest/kotlin/io/github/nakulov/strata/navigation/contract/ScreenContractSpec.kt`
 - Изменить: `strata-navigation/api/android/strata-navigation.api`, `strata-navigation/api/desktop/strata-navigation.api` — порождённые
 
-- [ ] 1. Тест: экран без входа — `createRoute()` отдаёт маршрут контракта. У `ResultScreenContract` логики нет — его гарантия (тип результата маршрута) проверена компиляцией (опыт в «Контексте») и используется в задаче 9.
+- [x] 1. Тест: экран без входа — `createRoute()` отдаёт маршрут контракта. У `ResultScreenContract` логики нет — его гарантия (тип результата маршрута) проверена компиляцией (опыт в «Контексте») и используется в задаче 9.
   ```kotlin
   package io.github.nakulov.strata.navigation.contract
 
@@ -756,7 +756,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код.
+- [x] 2. Минимальный код.
 
   `ScreenContract.kt`:
   ```kotlin
@@ -798,10 +798,10 @@
       override fun createRoute(input: I): ResultRoute<O>
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ScreenContractSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Обновить дамп ABI: `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`, в дампах — `ScreenContract`, `ResultScreenContract`
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Контракт экрана: ScreenContract и ResultScreenContract»
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ScreenContractSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Обновить дамп ABI: `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`, в дампах — `ScreenContract`, `ResultScreenContract`
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Контракт экрана: ScreenContract и ResultScreenContract»
 
 ### Задача 9: `FakeContractRoute`
 - Создать: `strata-navigation-test/src/commonMain/kotlin/io/github/nakulov/strata/navigation/test/FakeContractRoute.kt`
