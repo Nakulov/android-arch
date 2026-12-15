@@ -17,6 +17,7 @@ dependencies {
     testImplementation(libs.kotestkit.serialization)
     testImplementation(libs.kotlinx.serialization.json)
     testImplementation(libs.compose.ui.test)
+    testImplementation(libs.mockk)
 }
 
 compose.desktop {

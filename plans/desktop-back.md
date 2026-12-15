@@ -128,7 +128,7 @@ PR 3 — второе окно в демо десктопа:
   - [x] Приёмка
 - PR 3: второе окно в демо десктопа
   - [x] Задача 6: `OpenWindows` — открытые окна приложения
-  - [ ] Задача 7: `WindowContent` — окно с обработчиком на корне
+  - [x] Задача 7: `WindowContent` — окно с обработчиком на корне
   - [ ] Задача 8: демо десктопа открывает пример и второе окно
   - [ ] Приёмка
 
@@ -1065,11 +1065,12 @@ PR 3 — второе окно в демо десктопа:
 - Создать: `sample/app-desktop/src/test/kotlin/io/github/nakulov/strata/sample/app/desktop/AppBackInputEffect.kt`
 - Создать: `sample/app-desktop/src/test/kotlin/io/github/nakulov/strata/sample/app/desktop/WindowContentSpec.kt`
 - Создать: `sample/app-desktop/src/test/kotlin/io/github/nakulov/strata/sample/app/desktop/WindowContentSpecData.kt`
+- Изменить: `sample/app-desktop/build.gradle.kts` — `testImplementation(libs.mockk)` (плагин `strata.sample.desktop` mockk не подключает)
 - Изменить (только если не разрешается `navigationevent`, шаг 2): `sample/app-desktop/build.gradle.kts` — `implementation(libs.navigation3.ui)`
 
 Новый код.
 
-- [ ] 1. Тест.
+- [x] 1. Тест.
   `AppBackInput.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.app.desktop
@@ -1102,6 +1103,10 @@ PR 3 — второе окно в демо десктопа:
           onDispose { dispatcher.removeInput(input) }
       }
   }
+  ```
+  `sample/app-desktop/build.gradle.kts` — в `dependencies` после `testImplementation(libs.compose.ui.test)`:
+  ```kotlin
+  testImplementation(libs.mockk)
   ```
   `WindowContentSpecData.kt`:
   ```kotlin
@@ -1186,7 +1191,7 @@ PR 3 — второе окно в демо десктопа:
       }
   })
   ```
-- [ ] 2. Минимальный код — `WindowContent.kt`:
+- [x] 2. Минимальный код — `WindowContent.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.app.desktop
 
@@ -1217,9 +1222,9 @@ PR 3 — второе окно в демо десктопа:
   }
   ```
   `androidx.navigationevent` приходит транзитивно: `strata-navigation` отдаёт `navigation3-ui` через `api` (`strata-navigation/build.gradle.kts:15`). Компиляция падает на `Unresolved reference: navigationevent` — в `sample/app-desktop/build.gradle.kts` после `implementation(projects.sample.windows)` добавить строку `implementation(libs.navigation3.ui)` и отметить ⚠️ в «Прогресс».
-- [ ] 3. Запустить `./gradlew :sample:app-desktop:test --tests '*WindowContentSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:app-desktop:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — «Окно демо десктопа: обработчик приложения на корне»
+- [x] 3. Запустить `./gradlew :sample:app-desktop:test --tests '*WindowContentSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:app-desktop:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — «Окно демо десктопа: обработчик приложения на корне»
 
 ### Задача 8: демо десктопа открывает пример и второе окно
 - Изменить: `sample/app-desktop/src/main/kotlin/io/github/nakulov/strata/sample/app/desktop/navigation/DemoScreens.kt:30`
