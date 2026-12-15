@@ -177,7 +177,7 @@
   - [x] Приёмка
 - PR 5: Пример экрана, открывающего чужой экран через контракт
   - [x] Задача 13: Router палитры
-  - [ ] Задача 14: экран палитры
+  - [x] Задача 14: экран палитры
   - [ ] Приёмка
 - PR 6: Пункт «Пример: между модулями» в демо
   - [ ] Задача 15: пункт в демо десктопа
@@ -1604,7 +1604,7 @@
 - Создать: `sample/palette/src/commonMain/kotlin/io/github/nakulov/strata/sample/palette/PaletteRoute.kt`, `PaletteState.kt`, `PaletteAction.kt`, `PaletteActor.kt`, `PaletteFeature.kt`, `PaletteViewModel.kt`, `PaletteView.kt`, `PaletteScreen.kt`, `PaletteScreens.kt`
 - Создать: `sample/palette/src/desktopTest/kotlin/io/github/nakulov/strata/sample/palette/PaletteScreensSpec.kt`, `PaletteScreensSpecData.kt`
 
-- [ ] 1. Тест: выбор цвета в экране другого модуля возвращает цвет палитре; сброс; повторный выбор открывается с текущим цветом.
+- [x] 1. Тест: выбор цвета в экране другого модуля возвращает цвет палитре; сброс; повторный выбор открывается с текущим цветом.
 
   `PaletteScreensSpecData.kt`:
   ```kotlin
@@ -1705,7 +1705,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код.
+- [x] 2. Минимальный код.
 
   `PaletteRoute.kt`:
   ```kotlin
@@ -1801,7 +1801,10 @@
                   is PaletteAction.OpenPicker -> listOf(
                       Reaction.Out(news = PaletteNavigation.OpenPicker(selected = state.color)),
                   )
-                  is PaletteAction.Select, is PaletteAction.Clear -> emptyList()
+
+                  is PaletteAction.Select,
+                  is PaletteAction.Clear,
+                  -> emptyList()
               }
           },
       )
@@ -1934,9 +1937,9 @@
       )
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:palette:desktopTest --tests '*PaletteScreensSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:palette:check`. Ожидаемо падает `koverVerify` с замером ≈ 97, как у `sample:wizard` на той же схеме: лямбду `errorFunction = { _ -> null }` в `PaletteActor` тест не вызывает. Порог — замер N с округлением вниз (KT-TEST-7), над `standards` комментарий: «Порог — замер (KT-TEST-7): errorFunction актора не вызывается — у примера нет ошибок; поднимается, не снижается». Повторный `./gradlew :sample:palette:check` — `BUILD SUCCESSFUL`. Замер ниже 95 — ⚠️ в «Прогресс» и сообщить пользователю: значит, непокрыт не только `errorFunction`.
-- [ ] 5. Коммит — тест и код вместе: «Пример: палитра выбирает цвет в экране другого модуля»
+- [x] 3. Запустить `./gradlew :sample:palette:desktopTest --tests '*PaletteScreensSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:palette:check`. Ожидаемо падает `koverVerify` с замером ≈ 97, как у `sample:wizard` на той же схеме: лямбду `errorFunction = { _ -> null }` в `PaletteActor` тест не вызывает. Порог — замер N с округлением вниз (KT-TEST-7), над `standards` комментарий: «Порог — замер (KT-TEST-7): errorFunction актора не вызывается — у примера нет ошибок; поднимается, не снижается». Повторный `./gradlew :sample:palette:check` — `BUILD SUCCESSFUL`. Замер ниже 95 — ⚠️ в «Прогресс» и сообщить пользователю: значит, непокрыт не только `errorFunction`.
+- [x] 5. Коммит — тест и код вместе: «Пример: палитра выбирает цвет в экране другого модуля»
 
 ### Приёмка
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
