@@ -10,8 +10,6 @@ import io.github.nakulov.strata.navigation.host.StrataNavHost
 import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
 import io.github.nakulov.strata.navigation.screen.Screens
 import io.github.nakulov.strata.navigation.test.testNavigationHolder
-import io.github.nakulov.strata.sample.picker.createPickerContract
-import io.github.nakulov.strata.sample.picker.createPickerScreens
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.mockk.mockk
@@ -32,7 +30,7 @@ class PaletteScreensSpec : BehaviorSpec({
     // Мок без заглушек: предупреждение держателя роняет тест.
     val logger = mockk<StrataNavigationLogger>()
     val holder = testNavigationHolder(
-        Screens(createPaletteScreens(createPickerContract()) + createPickerScreens()),
+        Screens(makePaletteWithPickerScreens()),
         PaletteRoute,
         logger,
     )
@@ -46,6 +44,19 @@ class PaletteScreensSpec : BehaviorSpec({
                 waitForIdle()
                 then {
                     onNodeWithText(GREEN_SELECTED_TEXT).assertExists()
+                }
+            }
+        }
+    }
+
+    given(name = "выбор открыт впервые без цвета") {
+        `when` {
+            runComposeUiTest {
+                setContent { StrataNavHost(holder) }
+                onNodeWithText(OPEN_PICKER_TEXT).performClick()
+                waitForIdle()
+                then {
+                    onNodeWithText(PICKER_NOTHING_TITLE_TEXT).assertExists()
                 }
             }
         }

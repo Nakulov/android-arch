@@ -180,9 +180,9 @@
   - [x] Задача 14: экран палитры
   - [x] Приёмка
 - PR 6: Пункт «Пример: между модулями» в демо
-  - [ ] Задача 15: пункт в демо десктопа
-  - [ ] Задача 16: пункт в демо Android
-  - [ ] Приёмка
+  - [x] Задача 15: пункт в демо десктопа
+  - [x] Задача 16: пункт в демо Android
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Ручная проверка на Android-устройстве и в десктопном демо — раздел «После завершения».
@@ -392,7 +392,7 @@
   import kotlin.jvm.JvmName
   ```
   ```kotlin
-  // JvmName: без параметра result у container<R> сигнатура на JVM та же — тип результата лишь параметр типа.
+  // JvmName: сигнатура на JVM та же, что у container<R>, — тип результата лишь параметр типа.
 
   /**
    * Фабрика контейнера с результатом: тип результата [O] для `Pop(result = …)`, снимающего контейнер, — с маршрута
@@ -1956,7 +1956,7 @@
 
 `Dispatchers.setMain` в `DemoAppSpec` не нужен, в отличие от спек модулей: у `sample:app-desktop` в зависимостях `kotlinx-coroutines-swing` (`sample/app-desktop/build.gradle.kts`) — он даёт `Dispatchers.Main`, на нём уже работает случай «Пример: мастер» со `StrataScreen` оболочки.
 
-- [ ] 1. Тест: пункт «Пример: между модулями» — выбор цвета возвращает цвет палитре.
+- [x] 1. Тест: пункт «Пример: между модулями» — выбор цвета возвращает цвет палитре.
 
   `DemoAppSpecData.kt` — добавить:
   ```kotlin
@@ -1983,8 +1983,8 @@
           }
       }
   ```
-- [ ] 2. Запустить `./gradlew :sample:app-desktop:test --tests '*DemoAppSpec*'` — компилируется (константы в данных), падает случай «пункт «Пример: между модулями»»: `AssertionError … could not find any node that satisfies: (Text + EditableText contains 'Пример: между модулями'` — пункта ещё нет.
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `./gradlew :sample:app-desktop:test --tests '*DemoAppSpec*'` — компилируется (константы в данных), падает случай «пункт «Пример: между модулями»»: `AssertionError … could not find any node that satisfies: (Text + EditableText contains 'Пример: между модулями'` — пункта ещё нет.
+- [x] 3. Минимальный код.
 
   `sample/app-desktop/build.gradle.kts` — после `implementation(projects.sample.wizard)`:
   ```kotlin
@@ -2021,16 +2021,16 @@
   ```kotlin
                   OPEN_MODULES_SAMPLE to NavigationCommand.Push(route = PaletteRoute),
   ```
-- [ ] 4. Запустить `./gradlew :sample:app-desktop:test --tests '*DemoAppSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :sample:app-desktop:check` — `BUILD SUCCESSFUL` (порог 100)
-- [ ] 6. Коммит — тест и код вместе: «Демо десктопа: пункт «Пример: между модулями»»
+- [x] 4. Запустить `./gradlew :sample:app-desktop:test --tests '*DemoAppSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :sample:app-desktop:check` — `BUILD SUCCESSFUL` (порог 100)
+- [x] 6. Коммит — тест и код вместе: «Демо десктопа: пункт «Пример: между модулями»»
 
 ### Задача 16: пункт в демо Android
 - Изменить: `sample/app-android/build.gradle.kts` — зависимости `sample:picker`, `sample:palette`
 - Изменить: `sample/app-android/src/main/kotlin/io/github/nakulov/strata/sample/app/android/navigation/DemoScreens.kt` — фабрики и пункт
 
 Тест: не применим — у демо Android нет тестов (`sample/app-android/src` — только `main`); тот же сценарий — UI-тест десктопа (задача 15), на устройстве — «После завершения».
-- [ ] 1. Код.
+- [x] 1. Код.
 
   `sample/app-android/build.gradle.kts` — после `implementation(projects.sample.wizard)`:
   ```kotlin
@@ -2061,19 +2061,19 @@
   ```kotlin
                   OPEN_MODULES_SAMPLE to NavigationCommand.Push(route = PaletteRoute),
   ```
-- [ ] 2. Запустить `./gradlew :sample:app-android:check` — `BUILD SUCCESSFUL`
-- [ ] 3. Коммит: «Демо Android: пункт «Пример: между модулями»»
+- [x] 2. Запустить `./gradlew :sample:app-android:check` — `BUILD SUCCESSFUL`
+- [x] 3. Коммит: «Демо Android: пункт «Пример: между модулями»»
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: пункт в демо десктопа (`DemoAppSpec`) и Android (сборка)
-- [ ] Крайние случаи обработаны: маршруты примеров не пересекаются по `@SerialName` (`color_picker`, `palette` — `Screens` приложения создаётся в `DemoAppSpec` без ошибки повтора)
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам:
-  - [ ] экран из другого модуля открывается через контракт, route `internal` (`PickerRoute.kt`), `sample:palette` зависит только от `sample:picker-api`
-  - [ ] несовпадение типа результата контракта и route не компилируется (сигнатуры `ResultScreenContract`, `screen<R, O>`); `git grep -n "result = ResultType" -- '*.kt'` — пусто
-  - [ ] Router вызывающего тестируется с `FakeContractRoute` (`PaletteRouterSpec`)
-  - [ ] пункт «Пример: между модулями» в демо Android и десктопа; UI-тест десктопа (`DemoAppSpec`)
-  - [ ] `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: пункт в демо десктопа (`DemoAppSpec`) и Android (сборка)
+- [x] Крайние случаи обработаны: маршруты примеров не пересекаются по `@SerialName` (`color_picker`, `palette` — `Screens` приложения создаётся в `DemoAppSpec` без ошибки повтора)
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам:
+  - [x] экран из другого модуля открывается через контракт, route `internal` (`PickerRoute.kt`), `sample:palette` зависит только от `sample:picker-api`
+  - [x] несовпадение типа результата контракта и route не компилируется (сигнатуры `ResultScreenContract`, `screen<R, O>`); `git grep -n "result = ResultType" -- '*.kt'` — пусто
+  - [x] Router вызывающего тестируется с `FakeContractRoute` (`PaletteRouterSpec`)
+  - [x] пункт «Пример: между модулями» в демо Android и десктопа; UI-тест десктопа (`DemoAppSpec`)
+  - [x] `./gradlew build` — `BUILD SUCCESSFUL`
 
 ## Открыто
 - нет

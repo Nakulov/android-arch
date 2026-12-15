@@ -5,6 +5,10 @@ import io.github.nakulov.strata.navigation.screen.DialogPresentation
 import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import io.github.nakulov.strata.navigation.screen.Screens
 import io.github.nakulov.strata.navigation.screen.screen
+import io.github.nakulov.strata.sample.palette.PaletteRoute
+import io.github.nakulov.strata.sample.palette.createPaletteScreens
+import io.github.nakulov.strata.sample.picker.createPickerContract
+import io.github.nakulov.strata.sample.picker.createPickerScreens
 import io.github.nakulov.strata.sample.tabs.TabsRoute
 import io.github.nakulov.strata.sample.tabs.createTabsScreens
 import io.github.nakulov.strata.sample.wizard.WizardRoute
@@ -19,6 +23,7 @@ private const val OPEN_ITEM = "Открыть элемент "
 private const val OPEN_PICKER = "Выбрать в диалоге"
 private const val OPEN_TABS_SAMPLE = "Пример: вкладки"
 private const val OPEN_WIZARD_SAMPLE = "Пример: мастер"
+private const val OPEN_MODULES_SAMPLE = "Пример: между модулями"
 private const val BACK = "Назад"
 private const val PICK = "Выбрать "
 
@@ -29,7 +34,9 @@ fun createDemoScreens(): Screens {
         createItemScreen(),
         createPickerScreen(),
     )
-    return Screens(demoScreens + createTabsScreens() + createWizardScreens())
+    // Контракт выбора приложение собирает само: палитра видит только api выбора.
+    val moduleScreens = createPickerScreens() + createPaletteScreens(createPickerContract())
+    return Screens(demoScreens + createTabsScreens() + createWizardScreens() + moduleScreens)
 }
 
 private fun createHomeScreen(): ScreenFactory<DemoRoute.Home> {
@@ -41,6 +48,7 @@ private fun createHomeScreen(): ScreenFactory<DemoRoute.Home> {
                 OPEN_PICKER to NavigationCommand.Push(route = DemoRoute.Picker),
                 OPEN_TABS_SAMPLE to NavigationCommand.Push(route = TabsRoute.Container),
                 OPEN_WIZARD_SAMPLE to NavigationCommand.Push(route = WizardRoute.Container),
+                OPEN_MODULES_SAMPLE to NavigationCommand.Push(route = PaletteRoute),
             ),
         )
     }
