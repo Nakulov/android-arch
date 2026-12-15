@@ -173,7 +173,7 @@
   - [x] Приёмка
 - PR 4: Пример экрана, открываемого через контракт
   - [x] Задача 11: модуль `sample:picker-api`
-  - [ ] Задача 12: модуль `sample:picker`
+  - [x] Задача 12: модуль `sample:picker`
   - [ ] Приёмка
 - PR 5: Пример экрана, открывающего чужой экран через контракт
   - [ ] Задача 13: Router палитры
@@ -1081,7 +1081,7 @@
 - Создать: `sample/picker/src/commonMain/kotlin/io/github/nakulov/strata/sample/picker/PickerRoute.kt`, `PickerScreen.kt`, `PickerScreens.kt`, `CreatePickerContract.kt`
 - Создать: `sample/picker/src/desktopTest/kotlin/io/github/nakulov/strata/sample/picker/PickerScreensSpec.kt`, `PickerScreensSpecData.kt`, `PickerHostTestRoute.kt`, `PickerHostTestScreen.kt`
 
-- [ ] 1. Тест: экран под выбором открывает его через контракт с текущим цветом и забирает результат.
+- [x] 1. Тест: экран под выбором открывает его через контракт с текущим цветом и забирает результат.
 
   `PickerScreensSpecData.kt`:
   ```kotlin
@@ -1229,7 +1229,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код.
+- [x] 2. Минимальный код.
 
   `settings.gradle.kts` — перед `include(":sample:picker-api")` (задача 11):
   ```kotlin
@@ -1368,9 +1368,9 @@
       navigator.execute(NavigationCommand.Pop(result = result))
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:picker:desktopTest --tests '*PickerScreensSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:picker:check` — `BUILD SUCCESSFUL`. Падает `koverVerify` с замером N < 100 — как в задаче 11: порог = N, комментарий-причина, ⚠️ и сообщить пользователю.
-- [ ] 5. Коммит — тест и код вместе: «Пример: экран выбора цвета с internal маршрутом и контрактом»
+- [x] 3. Запустить `./gradlew :sample:picker:desktopTest --tests '*PickerScreensSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:picker:check` — `BUILD SUCCESSFUL`. Падает `koverVerify` с замером N < 100 — как в задаче 11: порог = N, комментарий-причина, ⚠️ и сообщить пользователю.
+- [x] 5. Коммит — тест и код вместе: «Пример: экран выбора цвета с internal маршрутом и контрактом»
 
 ### Приёмка
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
