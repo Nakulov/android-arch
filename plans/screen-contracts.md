@@ -118,6 +118,7 @@
 - `[x]` — сразу после завершения; ➕ — новая задача (только с согласия пользователя); ⚠️ — проблема или блокер.
 - Отклонение от объёма — обнови план. Всё — не молча: сообщай пользователю.
 - План синхронен с фактической работой.
+- ⚠️ Задача 11: `koverVerify` в `sample:picker-api` — замер 71,43 % < 100 (сериализатор sealed-родителя вызывает только Screens приложения); порог `coverageMinBound = 71`.
 
 ## Обзор решения
 - Подход и архитектура: из груминга (`plans/journal/groom-7.md`, пункты 1–7). Тип результата — параметр типа маршрута; регистрация берёт его оттуда, контракт с результатом возвращает `ResultRoute<O>` — несовпадение ловит компилятор. Контракт — `fun interface`: реализация в модуле экрана — лямбда над `internal` route, фейк в тесте — лямбда над `FakeContractRoute`.
@@ -171,9 +172,9 @@
   - [x] Задача 10: README навигации — контракт экрана
   - [x] Приёмка
 - PR 4: Пример экрана, открываемого через контракт
-  - [ ] Задача 11: модуль `sample:picker-api`
-  - [ ] Задача 12: модуль `sample:picker`
-  - [ ] Приёмка
+  - [x] Задача 11: модуль `sample:picker-api`
+  - [x] Задача 12: модуль `sample:picker`
+  - [x] Приёмка
 - PR 5: Пример экрана, открывающего чужой экран через контракт
   - [ ] Задача 13: Router палитры
   - [ ] Задача 14: экран палитры
@@ -935,7 +936,7 @@
 - Создать: `sample/picker-api/src/desktopTest/kotlin/io/github/nakulov/strata/sample/picker/api/PickerResultSpec.kt`, `PickerResultSpecData.kt`, `PickerInputSpec.kt`
 - Создать: `sample/picker-api/src/desktopTest/resources/picker/picked.json`, `cleared.json`
 
-- [ ] 1. Тест: формат результата в сохранённом дереве; вход по умолчанию — без цвета.
+- [x] 1. Тест: формат результата в сохранённом дереве; вход по умолчанию — без цвета.
 
   `PickerResultSpecData.kt`:
   ```kotlin
@@ -989,7 +990,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код.
+- [x] 2. Минимальный код.
 
   `settings.gradle.kts` — перед `include(":sample:tabs")`:
   ```kotlin
@@ -1016,9 +1017,9 @@
       }
   }
 
-  // Порог — замер (KT-TEST-7): поднимается, не снижается.
+  // Порог — замер: сериализатор sealed-родителя вызывает только Screens приложения (KT-TEST-7).
   standards {
-      coverageMinBound = 100
+      coverageMinBound = 71
   }
   ```
 
@@ -1070,9 +1071,9 @@
       data object Cleared : PickerResult
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:picker-api:desktopTest --tests '*PickerResultSpec*' --tests '*PickerInputSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:picker-api:check` — `BUILD SUCCESSFUL`. Падает `koverVerify` с замером N < 100 (сгенерированный сериализатор `sealed`-родителя) — порог = N с округлением вниз, комментарий «Порог — замер: сериализатор sealed-родителя вызывает только Screens приложения», ⚠️ в «Прогресс» и сообщить пользователю.
-- [ ] 5. Коммит — тест и код вместе: «Пример: api-модуль выбора цвета с контрактом»
+- [x] 3. Запустить `./gradlew :sample:picker-api:desktopTest --tests '*PickerResultSpec*' --tests '*PickerInputSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:picker-api:check` — `BUILD SUCCESSFUL`. Падает `koverVerify` с замером N < 100 (сгенерированный сериализатор `sealed`-родителя) — порог = N с округлением вниз, комментарий «Порог — замер: сериализатор sealed-родителя вызывает только Screens приложения», ⚠️ в «Прогресс» и сообщить пользователю.
+- [x] 5. Коммит — тест и код вместе: «Пример: api-модуль выбора цвета с контрактом»
 
 ### Задача 12: модуль `sample:picker`
 - Изменить: `settings.gradle.kts` — `include(":sample:picker")`
@@ -1080,7 +1081,7 @@
 - Создать: `sample/picker/src/commonMain/kotlin/io/github/nakulov/strata/sample/picker/PickerRoute.kt`, `PickerScreen.kt`, `PickerScreens.kt`, `CreatePickerContract.kt`
 - Создать: `sample/picker/src/desktopTest/kotlin/io/github/nakulov/strata/sample/picker/PickerScreensSpec.kt`, `PickerScreensSpecData.kt`, `PickerHostTestRoute.kt`, `PickerHostTestScreen.kt`
 
-- [ ] 1. Тест: экран под выбором открывает его через контракт с текущим цветом и забирает результат.
+- [x] 1. Тест: экран под выбором открывает его через контракт с текущим цветом и забирает результат.
 
   `PickerScreensSpecData.kt`:
   ```kotlin
@@ -1228,7 +1229,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код.
+- [x] 2. Минимальный код.
 
   `settings.gradle.kts` — перед `include(":sample:picker-api")` (задача 11):
   ```kotlin
@@ -1367,14 +1368,14 @@
       navigator.execute(NavigationCommand.Pop(result = result))
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:picker:desktopTest --tests '*PickerScreensSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:picker:check` — `BUILD SUCCESSFUL`. Падает `koverVerify` с замером N < 100 — как в задаче 11: порог = N, комментарий-причина, ⚠️ и сообщить пользователю.
-- [ ] 5. Коммит — тест и код вместе: «Пример: экран выбора цвета с internal маршрутом и контрактом»
+- [x] 3. Запустить `./gradlew :sample:picker:desktopTest --tests '*PickerScreensSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:picker:check` — `BUILD SUCCESSFUL`. Падает `koverVerify` с замером N < 100 — как в задаче 11: порог = N, комментарий-причина, ⚠️ и сообщить пользователю.
+- [x] 5. Коммит — тест и код вместе: «Пример: экран выбора цвета с internal маршрутом и контрактом»
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: экран выбора открывается только через контракт, маршрут `internal` (`PickerScreensSpec`)
-- [ ] Крайние случаи обработаны: вход без цвета (`PickerInputSpec`), сброс — `Cleared`, формат результата в сохранённом дереве (`PickerResultSpec`)
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: экран выбора открывается только через контракт, маршрут `internal` (`PickerScreensSpec`)
+- [x] Крайние случаи обработаны: вход без цвета (`PickerInputSpec`), сброс — `Cleared`, формат результата в сохранённом дереве (`PickerResultSpec`)
 
 ## PR 5: Пример экрана, открывающего чужой экран через контракт
 **Объём:** модуль `sample:palette`; ≈ 19 файлов
