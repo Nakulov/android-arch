@@ -160,6 +160,50 @@ setContent {
 диалогом виден и забирает результат по этому сигналу (`strata-screen`). Незабранный результат переживает убийство процесса; новый заменяет
 незабранный с предупреждением в лог.
 
+## Контракт экрана
+
+Экран другого модуля открывается через контракт: вызывающий не видит маршрут экрана и типы его аргументов. Контракт,
+вход и результат — в api-модуле экрана; маршрут — `internal` в модуле экрана, реализация контракта там же:
+
+```kotlin
+// :color-picker-api
+fun interface ColorPickerContract : ResultScreenContract<ColorPickerInput, ColorResult>
+
+data class ColorPickerInput(
+    val selected: String? = null,
+)
+
+// :color-picker
+@Serializable
+@SerialName("color_picker")
+internal data class ColorPickerRoute(
+    @SerialName("selected")
+    val selected: String? = null,
+) : ResultRoute<ColorResult>
+
+fun createColorPickerScreens(): Set<ScreenFactory<*>> {
+    return setOf(screen<ColorPickerRoute, ColorResult> { route -> ColorPickerScreen(route.selected) })
+}
+
+fun createColorPickerContract(): ColorPickerContract {
+    return ColorPickerContract { input -> ColorPickerRoute(selected = input.selected) }
+}
+```
+
+Экран без входа — `ScreenContract<Unit>` и `contract.createRoute()`; появился вход — меняется только `Unit`. Вход не
+обязан быть `@Serializable`: сохраняется маршрут. Тип результата контракта и маршрута не совпадает — ошибка
+компиляции.
+
+Модуль вызывающего получает контракт параметром (`createListScreens(picker: ColorPickerContract)`) и открывает экран
+из Router: `navigator.execute(Push(route = picker.createRoute(ColorPickerInput(selected))))`. Приложение кладёт в
+`Screens` фабрики обоих модулей и передаёт контракт вызывающему. Контракт без `create…Screens()` в `Screens` —
+ошибка при первом открытии.
+
+Результат приходит в `Router.onResult` вызывающего: `when` по типу, решает вызывающий — свой контекст он знает.
+Разный контекст — свой экран со своим `sealed`-результатом. Общий экран (например, ошибка сети: текст и кнопки во
+входе) отдаёт результат с действием из своего api — `ErrorResult(action = Retry | Close)`; действие уходит в
+ViewModel вызывающего, что повторять — решает он.
+
 ## Лог
 
 Предупреждения — в лог держателя: параметр `logger` у `navigationHolder` и `rememberNavigationHolder`, по умолчанию —
@@ -177,4 +221,6 @@ val holder = rememberNavigationHolder(
 
 `strata-navigation-test`:
 - `RecordingNavigator(resultFunction = …)` — записывает команды экрана: `LocalNavigator provides navigator`;
-- `testNavigationHolder(screens, start, logger)` — держатель без Activity для `StrataNavHost` в UI-тесте; `logger` — мок `StrataNavigationLogger`.
+- `testNavigationHolder(screens, start, logger)` — держатель без Activity для `StrataNavHost` в UI-тесте; `logger` — мок `StrataNavigationLogger`;
+- `FakeContractRoute(input)` — маршрут фейкового контракта для теста Router: `ColorPickerContract { input ->
+  FakeContractRoute(input) }`, проверка — `Push(route = FakeContractRoute(ColorPickerInput(…)))`;

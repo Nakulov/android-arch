@@ -168,8 +168,8 @@
 - PR 3: Экран другого модуля открывается через контракт
   - [x] Задача 8: `ScreenContract` и `ResultScreenContract`
   - [x] Задача 9: `FakeContractRoute`
-  - [ ] Задача 10: README навигации — контракт экрана
-  - [ ] Приёмка
+  - [x] Задача 10: README навигации — контракт экрана
+  - [x] Приёмка
 - PR 4: Пример экрана, открываемого через контракт
   - [ ] Задача 11: модуль `sample:picker-api`
   - [ ] Задача 12: модуль `sample:picker`
@@ -866,7 +866,7 @@
 - Изменить: `strata-navigation/README.md` — раздел «Контракт экрана» после «Результат», строка в «Тесты»
 
 Тест: не применим — текст документации.
-- [ ] 1. Раздел после «Результат» (перед «Лог»):
+- [x] 1. Раздел после «Результат» (перед «Лог»):
   ````markdown
   ## Контракт экрана
 
@@ -912,18 +912,18 @@
   входе) отдаёт результат с действием из своего api — `ErrorResult(action = Retry | Close)`; действие уходит в
   ViewModel вызывающего, что повторять — решает он.
   ````
-- [ ] 2. Раздел «Тесты» — строка в список `strata-navigation-test`:
+- [x] 2. Раздел «Тесты» — строка в список `strata-navigation-test`:
   ```markdown
   - `FakeContractRoute(input)` — маршрут фейкового контракта для теста Router: `ColorPickerContract { input ->
     FakeContractRoute(input) }`, проверка — `Push(route = FakeContractRoute(ColorPickerInput(…)))`;
   ```
-- [ ] 3. Коммит: «README навигации: контракт экрана»
+- [x] 3. Коммит: «README навигации: контракт экрана»
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: контракт создаёт маршрут (`ScreenContractSpec`), фейк подходит контракту с результатом (`FakeContractRouteSpec`)
-- [ ] Крайние случаи обработаны: экран без входа (`createRoute()`), контракт с результатом и фейк `ResultRoute<Nothing>`
-- [ ] Документация: README навигации — задача 10
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: контракт создаёт маршрут (`ScreenContractSpec`), фейк подходит контракту с результатом (`FakeContractRouteSpec`)
+- [x] Крайние случаи обработаны: экран без входа (`createRoute()`), контракт с результатом и фейк `ResultRoute<Nothing>`
+- [x] Документация: README навигации — задача 10
 
 ## PR 4: Пример экрана, открываемого через контракт
 **Объём:** модули `sample:picker-api` и `sample:picker`; ≈ 19 файлов
