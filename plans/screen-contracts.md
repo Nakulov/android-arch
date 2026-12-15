@@ -167,7 +167,7 @@
   - [x] Приёмка
 - PR 3: Экран другого модуля открывается через контракт
   - [x] Задача 8: `ScreenContract` и `ResultScreenContract`
-  - [ ] Задача 9: `FakeContractRoute`
+  - [x] Задача 9: `FakeContractRoute`
   - [ ] Задача 10: README навигации — контракт экрана
   - [ ] Приёмка
 - PR 4: Пример экрана, открываемого через контракт
@@ -808,7 +808,7 @@
 - Создать: `strata-navigation-test/src/commonTest/kotlin/io/github/nakulov/strata/navigation/test/FakeContractRouteSpec.kt`, `FakeContractRouteSpecData.kt`
 - Изменить: `strata-navigation-test/api/android/strata-navigation-test.api`, `strata-navigation-test/api/desktop/strata-navigation-test.api` — порождённые
 
-- [ ] 1. Тест: фейк — лямбда контракта с результатом; маршрут несёт вход.
+- [x] 1. Тест: фейк — лямбда контракта с результатом; маршрут несёт вход.
 
   `FakeContractRouteSpecData.kt`:
   ```kotlin
@@ -842,7 +842,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код: `FakeContractRoute.kt`
+- [x] 2. Минимальный код: `FakeContractRoute.kt`
   ```kotlin
   package io.github.nakulov.strata.navigation.test
 
@@ -857,10 +857,10 @@
       public val input: I,
   ) : ResultRoute<Nothing>
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation-test:desktopTest --tests '*FakeContractRouteSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Обновить дамп ABI: `./gradlew :strata-navigation-test:updateLegacyAbi` — `BUILD SUCCESSFUL`, в дампах — `FakeContractRoute`
-- [ ] 5. Запустить `./gradlew :strata-navigation-test:check` — `BUILD SUCCESSFUL` (порог покрытия 100)
-- [ ] 6. Коммит — тест и код вместе: «Фейк контракта для тестов Router: FakeContractRoute»
+- [x] 3. Запустить `./gradlew :strata-navigation-test:desktopTest --tests '*FakeContractRouteSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Обновить дамп ABI: `./gradlew :strata-navigation-test:updateLegacyAbi` — `BUILD SUCCESSFUL`, в дампах — `FakeContractRoute`
+- [x] 5. Запустить `./gradlew :strata-navigation-test:check` — `BUILD SUCCESSFUL` (порог покрытия 100)
+- [x] 6. Коммит — тест и код вместе: «Фейк контракта для тестов Router: FakeContractRoute»
 
 ### Задача 10: README навигации — контракт экрана
 - Изменить: `strata-navigation/README.md` — раздел «Контракт экрана» после «Результат», строка в «Тесты»
