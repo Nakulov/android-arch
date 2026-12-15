@@ -182,7 +182,7 @@
 - PR 6: Пункт «Пример: между модулями» в демо
   - [x] Задача 15: пункт в демо десктопа
   - [x] Задача 16: пункт в демо Android
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Ручная проверка на Android-устройстве и в десктопном демо — раздел «После завершения».
@@ -2065,15 +2065,15 @@
 - [x] 3. Коммит: «Демо Android: пункт «Пример: между модулями»»
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: пункт в демо десктопа (`DemoAppSpec`) и Android (сборка)
-- [ ] Крайние случаи обработаны: маршруты примеров не пересекаются по `@SerialName` (`color_picker`, `palette` — `Screens` приложения создаётся в `DemoAppSpec` без ошибки повтора)
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам:
-  - [ ] экран из другого модуля открывается через контракт, route `internal` (`PickerRoute.kt`), `sample:palette` зависит только от `sample:picker-api`
-  - [ ] несовпадение типа результата контракта и route не компилируется (сигнатуры `ResultScreenContract`, `screen<R, O>`); `git grep -n "result = ResultType" -- '*.kt'` — пусто
-  - [ ] Router вызывающего тестируется с `FakeContractRoute` (`PaletteRouterSpec`)
-  - [ ] пункт «Пример: между модулями» в демо Android и десктопа; UI-тест десктопа (`DemoAppSpec`)
-  - [ ] `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: пункт в демо десктопа (`DemoAppSpec`) и Android (сборка)
+- [x] Крайние случаи обработаны: маршруты примеров не пересекаются по `@SerialName` (`color_picker`, `palette` — `Screens` приложения создаётся в `DemoAppSpec` без ошибки повтора)
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам:
+  - [x] экран из другого модуля открывается через контракт, route `internal` (`PickerRoute.kt`), `sample:palette` зависит только от `sample:picker-api`
+  - [x] несовпадение типа результата контракта и route не компилируется (сигнатуры `ResultScreenContract`, `screen<R, O>`); `git grep -n "result = ResultType" -- '*.kt'` — пусто
+  - [x] Router вызывающего тестируется с `FakeContractRoute` (`PaletteRouterSpec`)
+  - [x] пункт «Пример: между модулями» в демо Android и десктопа; UI-тест десктопа (`DemoAppSpec`)
+  - [x] `./gradlew build` — `BUILD SUCCESSFUL`
 
 ## Открыто
 - нет
