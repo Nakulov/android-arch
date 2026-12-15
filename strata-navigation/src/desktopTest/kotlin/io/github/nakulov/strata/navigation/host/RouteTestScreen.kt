@@ -9,8 +9,6 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.nakulov.strata.navigation.command.NavigationCommand
 
 // Исключение KT-TEST-6: экран теста хоста. По клику забирает результат записи и выполняет команду своим Navigator;
@@ -25,13 +23,7 @@ fun RouteTestScreen(
     val navigator = LocalNavigator.current
     val receiver = LocalResultReceiver.current
     var shownCount by rememberSaveable { mutableIntStateOf(value = 0) }
-    viewModel<ViewModel> {
-        object : ViewModel() {
-            override fun onCleared() {
-                events.onViewModelCleared(label)
-            }
-        }
-    }
+    TrackClearedViewModel(label, events)
     LaunchedEffect(Unit) {
         shownCount += 1
         events.onShown(label, shownCount)
