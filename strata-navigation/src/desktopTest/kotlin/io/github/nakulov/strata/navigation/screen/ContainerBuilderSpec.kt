@@ -3,6 +3,7 @@ package io.github.nakulov.strata.navigation.screen
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.runComposeUiTest
+import io.github.nakulov.kotestkit.TestOptions
 import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
@@ -30,6 +31,9 @@ class ContainerBuilderSpec : BehaviorSpec({
     shouldReturnTest(expected = TestResult::class) {
         factory.resultType
             ?.resultClass
+    }
+    shouldReturnTest(expected = null, options = TestOptions(name = "контейнер без результата")) {
+        makeSlotContainer().resultType
     }
     shouldReturnTest(expected = makeFlowTabs()) {
         factory.findTabs(makeFlowRoute())

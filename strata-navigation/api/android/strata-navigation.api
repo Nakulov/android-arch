@@ -1,6 +1,9 @@
 public abstract interface class io/github/nakulov/strata/navigation/NavigationResult {
 }
 
+public abstract interface class io/github/nakulov/strata/navigation/ResultRoute : io/github/nakulov/strata/navigation/Route {
+}
+
 public abstract interface class io/github/nakulov/strata/navigation/Route {
 }
 

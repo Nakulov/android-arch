@@ -1,6 +1,9 @@
 package io.github.nakulov.strata.navigation.screen
 
+import io.github.nakulov.kotestkit.TestOptions
+import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
+import io.github.nakulov.kotestkit.withGivens
 import io.github.nakulov.strata.navigation.TestResult
 import io.github.nakulov.strata.navigation.TestRoute
 import io.kotest.core.spec.style.BehaviorSpec
@@ -17,8 +20,17 @@ class ScreenBuilderSpec : BehaviorSpec({
     shouldReturnTest(expected = FullScreenPresentation) {
         factory.presentation
     }
-    shouldReturnTest(expected = TestResult::class) {
-        factory.resultType
-            ?.resultClass
+    withGivens(
+        nameFn = { case -> "тип результата с маршрута: ${case.arg1}" },
+        case(arg1 = "экран", arg2 = makePickerScreen()),
+        case(arg1 = "шаг контейнера", arg2 = makePickerStepScreen()),
+    ) { _, resultFactory ->
+        shouldReturnTest(expected = TestResult::class) {
+            resultFactory.resultType
+                ?.resultClass
+        }
+    }
+    shouldReturnTest(expected = null, options = TestOptions(name = "экран без результата")) {
+        makeHomeScreen().resultType
     }
 })

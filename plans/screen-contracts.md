@@ -155,9 +155,9 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: Тип результата объявляется на маршруте
-  - [ ] Задача 1: `ResultRoute` и `screen<R, O>`
-  - [ ] Задача 2: `container<R, O>`
-  - [ ] Приёмка
+  - [x] Задача 1: `ResultRoute` и `screen<R, O>`
+  - [x] Задача 2: `container<R, O>`
+  - [x] Приёмка
 - PR 2: Все экраны с результатом — на `ResultRoute`, параметр `result =` убран
   - [ ] Задача 3: тесты `strata-navigation` на `screen<R, O>`
   - [ ] Задача 4: тесты `strata-screen` на `ResultRoute`
@@ -198,7 +198,7 @@
 - Изменить: `strata-navigation/src/commonTest/kotlin/io/github/nakulov/strata/navigation/screen/ScreenBuilderSpec.kt` — тип результата с маршрута, экран без результата
 - Изменить: `strata-navigation/api/android/strata-navigation.api`, `strata-navigation/api/desktop/strata-navigation.api` — порождённые
 
-- [ ] 1. Тест: тип результата обеих перегрузок `screen<R, O>` — с маршрута; `screen<R>` — без результата.
+- [x] 1. Тест: тип результата обеих перегрузок `screen<R, O>` — с маршрута; `screen<R>` — без результата.
 
   `TestRoute.kt` — `Picker` и `Flow` с результатом (остальное без изменений):
   ```kotlin
@@ -299,7 +299,7 @@
   ```
   `makeHomeScreen()` — `ScreensSpecData.kt:12`.
 
-- [ ] 2. Минимальный код: `ResultRoute` и перегрузки `screen<R, O>`.
+- [x] 2. Минимальный код: `ResultRoute` и перегрузки `screen<R, O>`.
 
   `ResultRoute.kt`:
   ```kotlin
@@ -321,6 +321,7 @@
   ```
   ```kotlin
   // JvmName: без параметра result у screen<R> сигнатура на JVM та же — тип результата лишь параметр типа.
+
   /**
    * Фабрика экрана с результатом: тип результата [O] — с маршрута `ResultRoute<O>`, другой тип не компилируется:
    * `screen<PickerRoute, PickerResult>(presentation = DialogPresentation()) { _ -> PickerScreen() }`. Без [O]
@@ -335,6 +336,7 @@
   }
 
   // JvmName — как у перегрузки выше.
+
   /**
    * Шаг контейнера с результатом: `screen<EditStep, EditResult> { route, parent -> … }`, [O] — с маршрута
    * `ResultRoute<O>`; второй параметр лямбды — хранилище ViewModel ближайшего контейнера, как у `screen<R>`.
@@ -353,10 +355,10 @@
       )
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ScreenBuilderSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Обновить дамп ABI: `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`, в `strata-navigation/api/*/strata-navigation.api` — `ResultRoute` и `screenWithResult`
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Тип результата экрана — на маршруте: screen<R, O>»
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ScreenBuilderSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Обновить дамп ABI: `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`, в `strata-navigation/api/*/strata-navigation.api` — `ResultRoute` и `screenWithResult`
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Тип результата экрана — на маршруте: screen<R, O>»
 
 ### Задача 2: `container<R, O>` — тип результата контейнера берётся с маршрута
 - Изменить: `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/screen/ContainerBuilder.kt` — перегрузка `container<R, O>`
@@ -364,7 +366,7 @@
 - Изменить: `strata-navigation/src/desktopTest/kotlin/io/github/nakulov/strata/navigation/screen/ContainerBuilderSpec.kt` — контейнер без результата
 - Изменить: `strata-navigation/api/android/strata-navigation.api`, `strata-navigation/api/desktop/strata-navigation.api` — порождённые
 
-- [ ] 1. Тест: `makeFlowContainer` на новой перегрузке — существующая проверка `resultClass == TestResult::class` (`ContainerBuilderSpec.kt:30`) идёт через неё; контейнер без результата — `null`.
+- [x] 1. Тест: `makeFlowContainer` на новой перегрузке — существующая проверка `resultClass == TestResult::class` (`ContainerBuilderSpec.kt:30`) идёт через неё; контейнер без результата — `null`.
 
   `ScreenSpecData.kt` — `makeFlowContainer` заменить:
   ```kotlin
@@ -382,7 +384,7 @@
           makeSlotContainer().resultType
       }
   ```
-- [ ] 2. Минимальный код: `ContainerBuilder.kt` — импорты и функция в конец файла (прежняя — без изменений):
+- [x] 2. Минимальный код: `ContainerBuilder.kt` — импорты и функция в конец файла (прежняя — без изменений):
   ```kotlin
   import io.github.nakulov.strata.navigation.NavigationResult
   import io.github.nakulov.strata.navigation.ResultRoute
@@ -390,6 +392,7 @@
   ```
   ```kotlin
   // JvmName: без параметра result у container<R> сигнатура на JVM та же — тип результата лишь параметр типа.
+
   /**
    * Фабрика контейнера с результатом: тип результата [O] для `Pop(result = …)`, снимающего контейнер, — с маршрута
    * `ResultRoute<O>`: `container<EditFlow, EditResult>(tabsFunction = { route -> listOf(EditStep(route.id)) }) { … }`.
@@ -408,16 +411,16 @@
       )
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ContainerBuilderSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Обновить дамп ABI: `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`, в дампах — `containerWithResult`
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Тип результата контейнера — на маршруте: container<R, O>»
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ContainerBuilderSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Обновить дамп ABI: `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`, в дампах — `containerWithResult`
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Тип результата контейнера — на маршруте: container<R, O>»
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `screen<R, O>` и `container<R, O>` берут тип результата с маршрута (`ScreenBuilderSpec`, `ContainerBuilderSpec`)
-- [ ] Крайние случаи обработаны: экран и контейнер без результата — `resultType == null`; шаг контейнера с результатом
-- [ ] Документация: README — в PR 2, вместе с уходом `result =`
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `screen<R, O>` и `container<R, O>` берут тип результата с маршрута (`ScreenBuilderSpec`, `ContainerBuilderSpec`)
+- [x] Крайние случаи обработаны: экран и контейнер без результата — `resultType == null`; шаг контейнера с результатом
+- [x] Документация: README — в PR 2, вместе с уходом `result =`
 
 ## PR 2: Все экраны с результатом — на `ResultRoute`, параметр `result =` убран
 **Объём:** тестовые данные `strata-navigation` и `strata-screen`, примеры wizard и демо, сборщики без `result`, KDoc, README, дампы ABI; ≈ 18 файлов
