@@ -24,7 +24,7 @@ sealed interface AppRoute : Route {
 
     @Serializable
     @SerialName("color_picker")
-    data object ColorPicker : AppRoute
+    data object ColorPicker : AppRoute, ResultRoute<ColorResult>
 }
 ```
 
@@ -35,29 +35,27 @@ val screens = Screens(
     setOf(
         screen<AppRoute.List> { _ -> ListScreen() },
         screen<AppRoute.Item> { route -> ItemScreen(route.id) },
-        screen<AppRoute.ColorPicker>(
-            presentation = DialogPresentation(),
-            result = ResultType.of<ColorResult>(),
-        ) { _ -> ColorPickerScreen() },
+        screen<AppRoute.ColorPicker, ColorResult>(presentation = DialogPresentation()) { _ -> ColorPickerScreen() },
     ),
 )
 ```
 
-Экрану с зависимостями — наследник `ScreenFactory<R>`; через DI — множество фабрик в `Screens`.
+Экран с результатом — маршрут `ResultRoute<O>` и `screen<R, O>`: другой тип результата не компилируется. Без `O`
+(`screen<R>`) результат не объявлен — `Pop(result = …)` падает при выполнении. Экрану с зависимостями — наследник
+`ScreenFactory<R>`; через DI — множество фабрик в `Screens`.
 
 ### Контейнер
 
 Контейнер — экран со стеками вкладок и общим UI вокруг них — оболочкой. Вкладки — функция маршрута контейнера:
-вкладки и первый шаг мастера получают поля его маршрута; первая вкладка — стартовая. `result` — тип результата для
-`Pop(result = …)`, снимающего контейнер:
+вкладки и первый шаг мастера получают поля его маршрута; первая вкладка — стартовая. Контейнер с результатом для
+`Pop(result = …)`, снимающего контейнер, — маршрут `ResultRoute<O>` и `container<R, O>`:
 
 ```kotlin
 container<AppRoute.Tabs>(tabsFunction = { _ -> listOf(AppRoute.List, AppRoute.Settings) }) { _, scope ->
     TabsShell(scope)
 }
-container<AppRoute.EditFlow>(
+container<AppRoute.EditFlow, EditResult>(
     tabsFunction = { route -> listOf(AppRoute.EditStep(id = route.itemId)) },
-    result = ResultType.of<EditResult>(),
 ) { _, scope -> scope.Content() }
 ```
 
@@ -156,8 +154,8 @@ setContent {
 
 ## Результат
 
-Экран объявляет тип результата при регистрации (`result = ResultType.of<ColorResult>()`; несколько — `sealed`
-родитель) и закрывается `Pop(result = ColorResult.Picked(color))`. Экран под ним забирает результат один раз:
+Экран объявляет тип результата на маршруте (`data object ColorPicker : AppRoute, ResultRoute<ColorResult>`;
+несколько — `sealed` родитель), регистрируется `screen<R, O>` и закрывается `Pop(result = ColorResult.Picked(color))`. Экран под ним забирает результат один раз:
 `LocalResultReceiver.current.takeResult()`. Пока результат не забран, `hasPendingResult` отдаёт `true`: экран под
 диалогом виден и забирает результат по этому сигналу (`strata-screen`). Незабранный результат переживает убийство процесса; новый заменяет
 незабранный с предупреждением в лог.

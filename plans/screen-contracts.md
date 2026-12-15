@@ -163,8 +163,8 @@
   - [x] Задача 4: тесты `strata-screen` на `ResultRoute`
   - [x] Задача 5: примеры на `ResultRoute`
   - [x] Задача 6: параметр `result =` убран
-  - [ ] Задача 7: README навигации — результат на маршруте
-  - [ ] Приёмка
+  - [x] Задача 7: README навигации — результат на маршруте
+  - [x] Приёмка
 - PR 3: Экран другого модуля открывается через контракт
   - [ ] Задача 8: `ScreenContract` и `ResultScreenContract`
   - [ ] Задача 9: `FakeContractRoute`
@@ -685,7 +685,7 @@
 - Изменить: `strata-navigation/README.md:25-28,36-42,49-62,159-160`
 
 Тест: не применим — текст документации.
-- [ ] 1. Правки.
+- [x] 1. Правки.
 
   Маршрут `ColorPicker` в примере `AppRoute`:
   ```kotlin
@@ -722,14 +722,14 @@
   Экран объявляет тип результата на маршруте (`data object ColorPicker : AppRoute, ResultRoute<ColorResult>`;
   несколько — `sealed` родитель), регистрируется `screen<R, O>` и закрывается `Pop(result = ColorResult.Picked(color))`.
   ```
-- [ ] 2. Проверить: `git grep -n "ResultType.of\|result = ResultType" -- strata-navigation/README.md` — пусто
-- [ ] 3. Коммит: «README навигации: тип результата — на маршруте»
+- [x] 2. Проверить: `git grep -n "ResultType.of\|result = ResultType" -- strata-navigation/README.md` — пусто
+- [x] 3. Коммит: «README навигации: тип результата — на маршруте»
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `git grep -n "result = ResultType" -- '*.kt' '*.md' ':!plans'` — пусто
-- [ ] Крайние случаи обработаны: результат мастера-контейнера (`WizardScreensSpec`), диалога (`DemoAppSpec`, `StrataNavHostSpec`), сохранение незабранного результата (`NavigationStateCodecSpec`)
-- [ ] Документация: README навигации — задача 7
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `git grep -n "result = ResultType" -- '*.kt' '*.md' ':!plans'` — пусто
+- [x] Крайние случаи обработаны: результат мастера-контейнера (`WizardScreensSpec`), диалога (`DemoAppSpec`, `StrataNavHostSpec`), сохранение незабранного результата (`NavigationStateCodecSpec`)
+- [x] Документация: README навигации — задача 7
 
 ## PR 3: Экран другого модуля открывается через контракт
 **Объём:** базы контрактов, фейк контракта, README, дампы ABI; ≈ 11 файлов
