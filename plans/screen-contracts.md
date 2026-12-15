@@ -176,7 +176,7 @@
   - [x] Задача 12: модуль `sample:picker`
   - [x] Приёмка
 - PR 5: Пример экрана, открывающего чужой экран через контракт
-  - [ ] Задача 13: Router палитры
+  - [x] Задача 13: Router палитры
   - [ ] Задача 14: экран палитры
   - [ ] Приёмка
 - PR 6: Пункт «Пример: между модулями» в демо
@@ -1388,7 +1388,7 @@
 
 Образец `sample/wizard/.../WizardRouter.kt:12-15` нарушает KT-FUN-9 (`logger = logger` — имя повторяет переменную), пишем по банку: имя только у `navigationClass`, где оно объясняет аргумент.
 
-- [ ] 1. Тест: Router открывает выбор через контракт с текущим цветом, переводит результат выбора в действия, чужой — в лог.
+- [x] 1. Тест: Router открывает выбор через контракт с текущим цветом, переводит результат выбора в действия, чужой — в лог.
 
   `PaletteRouterSpecData.kt`:
   ```kotlin
@@ -1485,7 +1485,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код.
+- [x] 2. Минимальный код.
 
   `settings.gradle.kts` — перед `include(":sample:picker")`:
   ```kotlin
@@ -1596,9 +1596,9 @@
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:palette:desktopTest --tests '*PaletteRouterSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:palette:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе: «Пример: Router палитры открывает выбор цвета через контракт»
+- [x] 3. Запустить `./gradlew :sample:palette:desktopTest --tests '*PaletteRouterSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:palette:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе: «Пример: Router палитры открывает выбор цвета через контракт»
 
 ### Задача 14: экран палитры
 - Создать: `sample/palette/src/commonMain/kotlin/io/github/nakulov/strata/sample/palette/PaletteRoute.kt`, `PaletteState.kt`, `PaletteAction.kt`, `PaletteActor.kt`, `PaletteFeature.kt`, `PaletteViewModel.kt`, `PaletteView.kt`, `PaletteScreen.kt`, `PaletteScreens.kt`
