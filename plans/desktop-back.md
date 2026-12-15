@@ -118,7 +118,7 @@ PR 3 — второе окно в демо десктопа:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: поведение «назад» и окон на десктопе закреплено в библиотеке
-  - [ ] Задача 1: KDoc `holder.back()` и `StrataNavHost`
+  - [x] Задача 1: KDoc `holder.back()` и `StrataNavHost`
   - [ ] Задача 2: Compose `Dialog` на экране закрывается «назад» первым
   - [ ] Задача 3: обработчик приложения до хоста получает «назад» только на корне
   - [ ] Задача 4: держатели двух окон независимы
@@ -145,7 +145,7 @@ PR 3 — второе окно в демо десктопа:
 
 Тест: не применим — меняется только KDoc, поведения нет; проверка формата — detekt в `check`.
 
-- [ ] 1. KDoc `back()` в `NavigationHolder.kt` — было:
+- [x] 1. KDoc `back()` в `NavigationHolder.kt` — было:
   ```kotlin
       /** «Назад» по активному пути: снимает верхнюю запись или возвращает на стартовую вкладку. */
       public fun back(): CommandResult {
@@ -161,7 +161,7 @@ PR 3 — второе окно в демо десктопа:
        */
       public fun back(): CommandResult {
   ```
-- [ ] 2. KDoc `StrataNavHost` — было:
+- [x] 2. KDoc `StrataNavHost` — было:
   ```kotlin
   /**
    * Рисует дерево навигации [holder] через Navigation 3: у каждой записи дерева — свои ViewModel и `rememberSaveable`,
@@ -183,8 +183,8 @@ PR 3 — второе окно в демо десктопа:
    * свой держатель (`rememberNavigationHolder` в окне) и свой хост.
   ```
   (остальные строки KDoc — со строки «[sceneStrategies] — свои стратегии…» — без изменений.)
-- [ ] 3. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит — «KDoc: «назад» мимо диспетчера и обработчик приложения на корне»
+- [x] 3. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит — «KDoc: «назад» мимо диспетчера и обработчик приложения на корне»
 
 ### Задача 2: Compose `Dialog` на экране закрывается «назад» первым
 - Изменить: `strata-navigation/src/desktopTest/kotlin/io/github/nakulov/strata/navigation/host/HostEvents.kt` — `onDialogDismissed()`
