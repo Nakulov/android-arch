@@ -45,6 +45,7 @@ const val HOST_INNER_SHELL_LABEL = "Внутренний"
 // Подпись вкладки в ContainerTestShell — имя маршрута-объекта.
 const val HOST_FEED_TAB = "Feed"
 const val HOST_PROFILE_TAB = "Profile"
+const val HOST_COMPOSE_DIALOG_TEXT = "Обычный диалог"
 
 fun makeHostPickedResult(): TestResult {
     return TestResult.Picked(id = HOST_ITEM_KEY)
@@ -109,6 +110,22 @@ fun makeRepeatedItemScreens(events: HostEvents): Screens {
 
 fun makeHostLifecycleScreens(events: HostEvents): Screens {
     return Screens(setOf(screen<TestRoute.Home> { _ -> HostLifecycleScreen(events) }))
+}
+
+// Главный экран открывает элемент; элемент держит обычный Compose Dialog, а не запись-диалог стека.
+fun makeHostComposeDialogScreens(events: HostEvents): Screens {
+    return Screens(
+        setOf(
+            screen<TestRoute.Home> { _ ->
+                RouteTestScreen(
+                    HOST_HOME_LABEL,
+                    makeOpenItemCommand(),
+                    events,
+                )
+            },
+            screen<TestRoute.Item> { _ -> ComposeDialogTestScreen(HOST_ITEM_LABEL, events) },
+        ),
+    )
 }
 
 // Лента и профиль — вкладки контейнера; каждая по клику выбирает другую вкладку через контейнер (OnParent).

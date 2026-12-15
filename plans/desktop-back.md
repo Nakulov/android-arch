@@ -119,7 +119,7 @@ PR 3 — второе окно в демо десктопа:
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: поведение «назад» и окон на десктопе закреплено в библиотеке
   - [x] Задача 1: KDoc `holder.back()` и `StrataNavHost`
-  - [ ] Задача 2: Compose `Dialog` на экране закрывается «назад» первым
+  - [x] Задача 2: Compose `Dialog` на экране закрывается «назад» первым
   - [ ] Задача 3: обработчик приложения до хоста получает «назад» только на корне
   - [ ] Задача 4: держатели двух окон независимы
   - [ ] Приёмка
@@ -194,7 +194,7 @@ PR 3 — второе окно в демо десктопа:
 
 Тест существующего поведения: кода библиотеки нет, красного прогона нет. Упал — ⚠️, к пользователю, библиотеку не правим.
 
-- [ ] 1. Тест: «обычный Compose Dialog на экране — «назад» закрывает только диалог».
+- [x] 1. Тест: «обычный Compose Dialog на экране — «назад» закрывает только диалог».
   `HostEvents.kt` — добавить после `onViewModelCleared`:
   ```kotlin
       fun onDialogDismissed()
@@ -297,9 +297,9 @@ PR 3 — второе окно в демо десктопа:
           }
       }
   ```
-- [ ] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StrataNavHostSpec*'` — `BUILD SUCCESSFUL`. Упал на `events.onViewModelCleared(Элемент)` вместо `onDialogDismissed` — диалог не получил «назад» первым: ⚠️, стоп, к пользователю.
-- [ ] 3. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит — тест и вспомогательные файлы вместе: «Тест: «назад» закрывает обычный Compose Dialog, а не экран»
+- [x] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StrataNavHostSpec*'` — `BUILD SUCCESSFUL`. Упал на `events.onViewModelCleared(Элемент)` вместо `onDialogDismissed` — диалог не получил «назад» первым: ⚠️, стоп, к пользователю.
+- [x] 3. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит — тест и вспомогательные файлы вместе: «Тест: «назад» закрывает обычный Compose Dialog, а не экран»
 
 ### Задача 3: обработчик приложения до хоста получает «назад» только на корне
 - Изменить: `strata-navigation/src/desktopTest/kotlin/io/github/nakulov/strata/navigation/host/HostEvents.kt` — `onAppBack()`

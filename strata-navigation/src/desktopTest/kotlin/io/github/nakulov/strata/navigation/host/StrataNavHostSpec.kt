@@ -66,6 +66,11 @@ class StrataNavHostSpec : BehaviorSpec({
         TestRoute.Tabs,
         logger,
     )
+    val composeDialogHolder = createDetachedNavigationHolder(
+        makeHostComposeDialogScreens(events),
+        TestRoute.Home,
+        logger,
+    )
     val backInput = HostBackInput()
 
     given(name = "экран открывает диалог и забирает его результат") {
@@ -169,6 +174,33 @@ class StrataNavHostSpec : BehaviorSpec({
                     events.onShown(label = HOST_HOME_LABEL, count = HOST_FIRST_SHOW)
                     events.onShown(label = HOST_PICKER_LABEL, count = HOST_FIRST_SHOW)
                     events.onViewModelCleared(HOST_PICKER_LABEL)
+                }
+            }
+        }
+    }
+    given(name = "обычный Compose Dialog на экране — «назад» закрывает только диалог") {
+        excludeRecords {
+            events.equals(any())
+            events.onResult(any())
+            events.onExecuted(any())
+        }
+        `when` {
+            runComposeUiTest {
+                setContent {
+                    HostBackInputEffect(backInput)
+                    StrataNavHost(composeDialogHolder)
+                }
+                onNodeWithText(HOST_HOME_LABEL).performClick()
+                waitForIdle()
+                backInput.back()
+                waitForIdle()
+                onNodeWithText(HOST_COMPOSE_DIALOG_TEXT).assertDoesNotExist()
+                onNodeWithText(HOST_ITEM_LABEL).assertExists()
+            }
+            then {
+                verifySequence {
+                    events.onShown(label = HOST_HOME_LABEL, count = HOST_FIRST_SHOW)
+                    events.onDialogDismissed()
                 }
             }
         }
