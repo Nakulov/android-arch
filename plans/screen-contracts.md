@@ -180,7 +180,7 @@
   - [x] Задача 14: экран палитры
   - [x] Приёмка
 - PR 6: Пункт «Пример: между модулями» в демо
-  - [ ] Задача 15: пункт в демо десктопа
+  - [x] Задача 15: пункт в демо десктопа
   - [ ] Задача 16: пункт в демо Android
   - [ ] Приёмка
 
@@ -1956,7 +1956,7 @@
 
 `Dispatchers.setMain` в `DemoAppSpec` не нужен, в отличие от спек модулей: у `sample:app-desktop` в зависимостях `kotlinx-coroutines-swing` (`sample/app-desktop/build.gradle.kts`) — он даёт `Dispatchers.Main`, на нём уже работает случай «Пример: мастер» со `StrataScreen` оболочки.
 
-- [ ] 1. Тест: пункт «Пример: между модулями» — выбор цвета возвращает цвет палитре.
+- [x] 1. Тест: пункт «Пример: между модулями» — выбор цвета возвращает цвет палитре.
 
   `DemoAppSpecData.kt` — добавить:
   ```kotlin
@@ -1983,8 +1983,8 @@
           }
       }
   ```
-- [ ] 2. Запустить `./gradlew :sample:app-desktop:test --tests '*DemoAppSpec*'` — компилируется (константы в данных), падает случай «пункт «Пример: между модулями»»: `AssertionError … could not find any node that satisfies: (Text + EditableText contains 'Пример: между модулями'` — пункта ещё нет.
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `./gradlew :sample:app-desktop:test --tests '*DemoAppSpec*'` — компилируется (константы в данных), падает случай «пункт «Пример: между модулями»»: `AssertionError … could not find any node that satisfies: (Text + EditableText contains 'Пример: между модулями'` — пункта ещё нет.
+- [x] 3. Минимальный код.
 
   `sample/app-desktop/build.gradle.kts` — после `implementation(projects.sample.wizard)`:
   ```kotlin
@@ -2021,9 +2021,9 @@
   ```kotlin
                   OPEN_MODULES_SAMPLE to NavigationCommand.Push(route = PaletteRoute),
   ```
-- [ ] 4. Запустить `./gradlew :sample:app-desktop:test --tests '*DemoAppSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :sample:app-desktop:check` — `BUILD SUCCESSFUL` (порог 100)
-- [ ] 6. Коммит — тест и код вместе: «Демо десктопа: пункт «Пример: между модулями»»
+- [x] 4. Запустить `./gradlew :sample:app-desktop:test --tests '*DemoAppSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :sample:app-desktop:check` — `BUILD SUCCESSFUL` (порог 100)
+- [x] 6. Коммит — тест и код вместе: «Демо десктопа: пункт «Пример: между модулями»»
 
 ### Задача 16: пункт в демо Android
 - Изменить: `sample/app-android/build.gradle.kts` — зависимости `sample:picker`, `sample:palette`
