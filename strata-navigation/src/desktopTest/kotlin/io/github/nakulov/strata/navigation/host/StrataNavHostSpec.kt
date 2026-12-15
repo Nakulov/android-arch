@@ -228,6 +228,59 @@ class StrataNavHostSpec : BehaviorSpec({
             }
         }
     }
+    given(name = "обработчик приложения до хоста — «назад» на корне") {
+        excludeRecords {
+            events.equals(any())
+            events.onResult(any())
+            events.onExecuted(any())
+        }
+        `when` {
+            runComposeUiTest {
+                setContent {
+                    HostBackInputEffect(backInput)
+                    AppBackHandler(events)
+                    StrataNavHost(itemHolder)
+                }
+                waitForIdle()
+                backInput.back()
+                waitForIdle()
+            }
+            then {
+                verifySequence {
+                    events.onShown(label = HOST_HOME_LABEL, count = HOST_FIRST_SHOW)
+                    events.onAppBack()
+                }
+            }
+        }
+    }
+    given(name = "обработчик приложения до хоста — «назад» над записью уходит стеку") {
+        excludeRecords {
+            events.equals(any())
+            events.onResult(any())
+            events.onExecuted(any())
+        }
+        `when` {
+            runComposeUiTest {
+                setContent {
+                    HostBackInputEffect(backInput)
+                    AppBackHandler(events)
+                    StrataNavHost(itemHolder)
+                }
+                onNodeWithText(HOST_HOME_LABEL).performClick()
+                waitForIdle()
+                backInput.back()
+                waitForIdle()
+            }
+            then {
+                verifySequence {
+                    events.onShown(label = HOST_HOME_LABEL, count = HOST_FIRST_SHOW)
+                    events.onShown(label = HOST_ITEM_LABEL, count = HOST_FIRST_SHOW)
+                    events.onShown(label = HOST_HOME_LABEL, count = HOST_SECOND_SHOW)
+                    events.onViewModelCleared(HOST_ITEM_LABEL)
+                }
+            }
+        }
+    }
     given(name = "вкладки переключены туда и обратно — фоновая вкладка сохраняет ViewModel и состояние") {
         excludeRecords {
             events.equals(any())
