@@ -129,7 +129,7 @@ PR 3 — второе окно в демо десктопа:
 - PR 3: второе окно в демо десктопа
   - [x] Задача 6: `OpenWindows` — открытые окна приложения
   - [x] Задача 7: `WindowContent` — окно с обработчиком на корне
-  - [ ] Задача 8: демо десктопа открывает пример и второе окно
+  - [x] Задача 8: демо десктопа открывает пример и второе окно
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -1235,7 +1235,7 @@ PR 3 — второе окно в демо десктопа:
 
 Изменение поведения: `DemoApp(screens)` и пункт «Пример: окна». Тест на старом коде не компилируется (`DemoApp()` без параметра) — красного прогона на проверке нет; шаги — как у нового кода.
 
-- [ ] 1. Тест.
+- [x] 1. Тест.
   `DemoAppSpecData.kt` — добавить:
   ```kotlin
   const val OPEN_WINDOWS_SAMPLE = "Пример: окна"
@@ -1265,7 +1265,7 @@ PR 3 — второе окно в демо десктопа:
       }
   ```
   импорты: `io.github.nakulov.strata.navigation.log.StrataNavigationLogger`, `io.github.nakulov.strata.sample.app.desktop.navigation.createDemoScreens`, `io.github.nakulov.strata.sample.windows.WindowOpener`, `io.kotest.core.spec.IsolationMode`, `io.mockk.mockk`.
-- [ ] 2. Минимальный код.
+- [x] 2. Минимальный код.
   `DemoScreens.kt` — константа после `OPEN_MODULES_SAMPLE`:
   ```kotlin
   private const val OPEN_WINDOWS_SAMPLE = "Пример: окна"
@@ -1369,9 +1369,9 @@ PR 3 — второе окно в демо десктопа:
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:app-desktop:test --tests '*DemoAppSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:app-desktop:check` — `BUILD SUCCESSFUL` (порог покрытия 100; `MainKt` исключён, `build.gradle.kts:34-43`)
-- [ ] 5. Коммит — «Демо десктопа: пример «окна» и второе окно со своим стеком»
+- [x] 3. Запустить `./gradlew :sample:app-desktop:test --tests '*DemoAppSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:app-desktop:check` — `BUILD SUCCESSFUL` (порог покрытия 100; `MainKt` исключён, `build.gradle.kts:34-43`)
+- [x] 5. Коммит — «Демо десктопа: пример «окна» и второе окно со своим стеком»
 
 ### Приёмка
 - [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`

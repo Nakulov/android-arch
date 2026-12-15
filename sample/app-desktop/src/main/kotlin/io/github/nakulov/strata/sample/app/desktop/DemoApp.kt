@@ -1,16 +1,15 @@
 package io.github.nakulov.strata.sample.app.desktop
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import io.github.nakulov.strata.navigation.host.StrataNavHost
 import io.github.nakulov.strata.navigation.host.rememberNavigationHolder
+import io.github.nakulov.strata.navigation.screen.Screens
 import io.github.nakulov.strata.sample.app.desktop.navigation.DemoRoute
-import io.github.nakulov.strata.sample.app.desktop.navigation.createDemoScreens
 
-// Демо навигации: держатель у владельца окна, хост рисует его дерево.
+// Демо навигации в главном окне: держатель у владельца окна, хост рисует его дерево. Экраны — общие для всех окон
+// приложения. Обработчика на корне нет: Esc на корне главного окна ничего не делает.
 @Composable
-fun DemoApp() {
-    val screens = remember { createDemoScreens() }
+fun DemoApp(screens: Screens) {
     val holder = rememberNavigationHolder(screens, DemoRoute.Home)
     StrataNavHost(holder)
 }
