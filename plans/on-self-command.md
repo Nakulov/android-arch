@@ -119,10 +119,10 @@
   - [x] Задача 6: `shownRoutes` в README
   - [x] Приёмка
 - PR 3: запись знает своё место в стеке
-  - [ ] Задача 7: `StackKey`
-  - [ ] Задача 8: `LocalRoutesAbove`
-  - [ ] Задача 9: README и порог покрытия
-  - [ ] Приёмка
+  - [x] Задача 7: `StackKey`
+  - [x] Задача 8: `LocalRoutesAbove`
+  - [x] Задача 9: README и порог покрытия
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Ручная проверка — на `sample/list-detail` в #109.
@@ -1333,7 +1333,7 @@
 - Изменить: `test/tree/NavigationStateSpec.kt`, `NavigationStateSpecData.kt`, `test/host/HostEntryFactorySpec.kt`, `HostEntryFactorySpecData.kt:22`, `uiTest/host/PairSceneStrategy.kt`
 - Изменить: `api/android/strata-navigation.api`, `api/desktop/strata-navigation.api`
 
-- [ ] 1. Тест: значение — стек записи; пара собирается по равным ключам
+- [x] 1. Тест: значение — стек записи; пара собирается по равным ключам
 
   `HostEntryFactorySpec.kt` — последним в спеке:
   ```kotlin
@@ -1358,6 +1358,9 @@
   import io.github.nakulov.kotestkit.withGivens
   import io.github.nakulov.strata.navigation.TABS_ID
   import io.github.nakulov.strata.navigation.TestRoute
+  import io.github.nakulov.strata.navigation.holder.NavigationHolder
+  import io.github.nakulov.strata.navigation.holder.NavigationResultReceiver
+  import io.github.nakulov.strata.navigation.holder.Navigator
   import io.github.nakulov.strata.navigation.makeFeedEntry
   import io.github.nakulov.strata.navigation.makeHomeEntry
   import io.github.nakulov.strata.navigation.makeItemEntry
@@ -1402,7 +1405,7 @@
       }
   }
   ```
-- [ ] 2. Минимальный код: ключ, адрес стека, метаданные
+- [x] 2. Минимальный код: ключ, адрес стека, метаданные
 
   `StackKey.kt`:
   ```kotlin
@@ -1439,10 +1442,10 @@
   ```kotlin
   metadata = presentation.metadata + hostMetadata,
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*HostEntryFactorySpec*' --tests '*NavigationStateSpec*' --tests '*ContainerScopeSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`; в дампах — `host/StackKey`
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и дампы вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*HostEntryFactorySpec*' --tests '*NavigationStateSpec*' --tests '*ContainerScopeSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`; в дампах — `host/StackKey`
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и дампы вместе
 
 ### Задача 8: `LocalRoutesAbove`
 - Создать: `main/host/LocalRoutesAbove.kt`
@@ -1451,7 +1454,7 @@
 - Создать: `uiTest/host/LocalRoutesAboveSpec.kt`, `uiTest/host/LocalRoutesAboveSpecData.kt`
 - Изменить: `api/android/strata-navigation.api`, `api/desktop/strata-navigation.api`
 
-- [ ] 1. Тест: маршруты из дерева и подсветка списка в хосте
+- [x] 1. Тест: маршруты из дерева и подсветка списка в хосте
 
   `NavigationStateSpec.kt` — импорты `io.github.nakulov.strata.navigation.ITEM_KEY`, `io.github.nakulov.strata.navigation.Route`; после случаев места записи:
   ```kotlin
@@ -1639,7 +1642,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код: CompositionLocal и маршруты из дерева
+- [x] 2. Минимальный код: CompositionLocal и маршруты из дерева
 
   `LocalRoutesAbove.kt`:
   ```kotlin
@@ -1672,10 +1675,10 @@
   ```kotlin
   LocalRoutesAbove provides routesAbove,
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*LocalRoutesAboveSpec*' --tests '*NavigationStateSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`; в дампах — `LocalRoutesAboveKt`
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и дампы вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*LocalRoutesAboveSpec*' --tests '*NavigationStateSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`; в дампах — `LocalRoutesAboveKt`
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и дампы вместе
 
 ### Задача 9: README и порог покрытия
 - Изменить: `README.md` — разделы «Держатель и хост» и «Команды»
@@ -1683,12 +1686,12 @@
 
 Тест: не применим — текст и настройка; порог проверяет `koverVerify` внутри `check`.
 
-- [ ] 1. «Держатель и хост», после абзаца про `NavigatorKey`:
+- [x] 1. «Держатель и хост», после абзаца про `NavigatorKey`:
   ```markdown
   Стратегия, которая показывает записи рядом (список и деталь), собирает пару только из одного стека — при равных
   `entry.metadata[StackKey]`: `OnSelf` и «назад» работают внутри стека. Значение ключа только сравнивают.
   ```
-- [ ] 2. «Команды», после текста про `OnSelf` из задачи 3:
+- [x] 2. «Команды», после текста про `OnSelf` из задачи 3:
   ````markdown
   Открытый элемент список подсвечивает по `LocalRoutesAbove` — маршрутам над собой в своём стеке:
 
@@ -1701,17 +1704,17 @@
   оно идёт мимо `ViewState` — то же осознанное исключение, что у вкладок оболочки. Вне хоста (превью, тест экрана) —
   пустой список.
   ````
-- [ ] 3. Запустить `./gradlew :strata-navigation:koverLog` — `application line coverage: 99.…%`
-- [ ] 4. `build.gradle.kts` — `coverageMinBound = 96` → `coverageMinBound = 99`: замер с округлением вниз (KT-TEST-7)
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит
+- [x] 3. Запустить `./gradlew :strata-navigation:koverLog` — `application line coverage: 99.…%`
+- [x] 4. `build.gradle.kts` — `coverageMinBound = 96` → `coverageMinBound = 99`: замер с округлением вниз (KT-TEST-7)
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `LocalRoutesAboveSpec`, случай «список рядом с деталью меняет её через OnSelf»
-- [ ] Крайние случаи обработаны: критерии 7 и 8 из «Обзора»
-- [ ] Критерии цели из «Обзора» — по пунктам 1–8
-- [ ] Документация: `README.md`, разделы «Держатель и хост», «Команды»
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `LocalRoutesAboveSpec`, случай «список рядом с деталью меняет её через OnSelf»
+- [x] Крайние случаи обработаны: критерии 7 и 8 из «Обзора»
+- [x] Критерии цели из «Обзора» — по пунктам 1–8
+- [x] Документация: `README.md`, разделы «Держатель и хост», «Команды»
 
 ## Открыто
 - Нет: совместимость `adaptive-navigation3` и рывок `containerPanel` проверены при планировании — «Обзор решения».

@@ -30,11 +30,16 @@ internal class HostEntryFactory(
         val navigator = holder.createNavigator(entry.id)
         val receiver = holder.createResultReceiver(entry.id)
         val parentOwner = containerOwners.createParentOwner(findNearestContainerId(state, entry.id))
+        val routesAbove = state.getRoutesAbove(entry.id)
+        val hostMetadata = metadata {
+            put(NavigatorKey, navigator)
+            put(StackKey, state.requireAddress(entry.id))
+        }
         val isContainer = entry.container != null
         return NavEntry(
             key = entry.route,
             contentKey = entry.id,
-            metadata = presentation.metadata + metadata { put(NavigatorKey, navigator) },
+            metadata = presentation.metadata + hostMetadata,
         ) { route ->
             if (isContainer) {
                 containerOwners.register(entry.id, requireEntryOwner())
@@ -43,6 +48,7 @@ internal class HostEntryFactory(
                 LocalNavigator provides navigator,
                 LocalResultReceiver provides receiver,
                 LocalParentStoreOwner provides parentOwner,
+                LocalRoutesAbove provides routesAbove,
             ) {
                 factory.RouteContent(route)
             }
