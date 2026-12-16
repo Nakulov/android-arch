@@ -109,7 +109,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: список меняет деталь командой `OnSelf`
-  - [ ] Задача 1: Место записи сообщает, верхний ли её стек
+  - [x] Задача 1: Место записи сообщает, верхний ли её стек
   - [ ] Задача 2: Команда `OnSelf`
   - [ ] Задача 3: `OnSelf` в README
   - [ ] Приёмка
@@ -134,7 +134,7 @@
 - Изменить: `main/tree/EntryLocation.kt:5`, `main/tree/EntryTreeWalker.kt:38`
 - Изменить: `test/tree/NavigationStateSpec.kt:55`, `test/tree/NavigationStateSpecData.kt:23-33`
 
-- [ ] 1. Тест: запись вкладки под экраном корня — и её стек не верхний; в остальных случаях стек верхний
+- [x] 1. Тест: запись вкладки под экраном корня — и её стек не верхний; в остальных случаях стек верхний
 
   `NavigationStateSpec.kt` — было:
   ```kotlin
@@ -185,7 +185,7 @@
       )
   }
   ```
-- [ ] 2. Минимальный код: новое поле
+- [x] 2. Минимальный код: новое поле
 
   `EntryLocation.kt` целиком:
   ```kotlin
@@ -208,9 +208,9 @@
       isStackTopmost = isStackTopmost,
   )
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationStateSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationStateSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 2: Команда `OnSelf`
 - Изменить: `main/command/NavigationCommand.kt`, `main/command/CommandReducer.kt`, `main/holder/CreateNavigationHolder.kt`, `main/holder/NavigationHolder.kt:48`, `main/holder/Navigator.kt`

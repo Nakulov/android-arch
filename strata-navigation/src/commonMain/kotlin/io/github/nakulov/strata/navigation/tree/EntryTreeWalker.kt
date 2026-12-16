@@ -35,7 +35,11 @@ internal object EntryTreeWalker {
         return entries.firstNotNullOfOrNull { entry ->
             val isTopmost = isStackTopmost && entry.id == topId
             if (entry.id == entryId) {
-                EntryLocation(address = address, isTopmost = isTopmost)
+                EntryLocation(
+                    address = address,
+                    isTopmost = isTopmost,
+                    isStackTopmost = isStackTopmost,
+                )
             } else {
                 findLocationInContainer(
                     entry = entry,
