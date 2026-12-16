@@ -1,5 +1,6 @@
 package io.github.nakulov.strata.navigation.material3.scene
 
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -19,8 +20,13 @@ internal class SheetGestures(
     private val backInput: SheetBackInput,
 ) {
 
-    fun open(test: ComposeUiTest, holder: NavigationHolder) {
-        test.setContent { SheetTestHost(holder, backInput) }
+    // host — хост приложения; по умолчанию хост с оформлением Material3.
+    fun open(
+        test: ComposeUiTest,
+        holder: NavigationHolder,
+        host: @Composable () -> Unit = { SheetTestHost(holder, backInput) },
+    ) {
+        test.setContent(host)
         test.onNodeWithText(HOME_LABEL).performClick()
         test.onNodeWithText(UNDER_LABEL).performClick()
         test.waitForIdle()
@@ -31,6 +37,16 @@ internal class SheetGestures(
         test.mainClock.autoAdvance = false
         clickOutside(test)
         test.mainClock.advanceTimeBy(SHEET_HALF_HIDE_MILLIS)
+        // Если sheet уже уехал, сценарий не воспроизводит гонку: пусть падает, а не проходит вхолостую.
+        test.onNodeWithText(SHEET_LABEL).assertExists()
+    }
+
+    // Пользователь взялся за sheet и тянет его, не отпуская.
+    fun hold(test: ComposeUiTest) {
+        test.onNodeWithText(SHEET_LABEL).performTouchInput {
+            down(center)
+            moveBy(delta = Offset(x = 0f, y = SHEET_SWIPE_DISTANCE))
+        }
     }
 
     fun back(test: ComposeUiTest) {

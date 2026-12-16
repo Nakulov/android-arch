@@ -1,5 +1,6 @@
 package io.github.nakulov.strata.navigation.material3.scene
 
+import androidx.compose.ui.graphics.Color
 import io.github.nakulov.strata.navigation.command.NavigationCommand
 import io.github.nakulov.strata.navigation.material3.presentation.BottomSheetPresentation
 import io.github.nakulov.strata.navigation.screen.DialogPresentation
@@ -20,6 +21,14 @@ const val SHEET_RESULT_ID = 7L
 const val SHEET_SWIPE_DISTANCE = 600f
 const val SHEET_HALF_HIDE_MILLIS = 64L
 const val SHEET_LOW_HEIGHT = 200
+const val SHEET_TEST_MAX_WIDTH = 300
+
+// Пиксель sheet без текста и полоски: виден только фон.
+const val SHEET_EMPTY_PIXEL = 150
+
+fun makeSheetColor(): Color {
+    return Color.Red
+}
 
 // Выше половины окна теста: у sheet есть промежуточная высота.
 const val SHEET_TALL_HEIGHT = 700

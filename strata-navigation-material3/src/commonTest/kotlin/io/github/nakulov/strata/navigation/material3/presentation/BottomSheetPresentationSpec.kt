@@ -11,6 +11,17 @@ class BottomSheetPresentationSpec : BehaviorSpec({
             .metadata[BottomSheetPresentation.Key]
     }
 
+    shouldReturnTest(
+        expected = BottomSheetPresentation(
+            isDismissibleOnBack = true,
+            isDismissibleOnClickOutside = true,
+            isDismissibleOnSwipe = true,
+            hasPartialHeight = false,
+        ),
+    ) {
+        BottomSheetPresentation()
+    }
+
     shouldThrowWithMessageTest<IllegalArgumentException>(
         message = "Промежуточная высота без свайпа: развернуть sheet пользователю нечем",
     ) {
