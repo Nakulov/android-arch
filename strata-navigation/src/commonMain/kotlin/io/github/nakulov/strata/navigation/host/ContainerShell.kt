@@ -7,21 +7,25 @@ import io.github.nakulov.strata.navigation.Route
 import io.github.nakulov.strata.navigation.screen.ContainerScope
 import io.github.nakulov.strata.navigation.screen.LocalContainerScope
 import io.github.nakulov.strata.navigation.tree.EntryContainer
+import io.github.nakulov.strata.navigation.tree.StackEntry
 
 // Оболочка одного контейнера: запись-контейнер рисуется под своей областью — вкладки и активная из дерева, слот —
-// то, что внутри контейнера: следующая оболочка или экран вкладки.
+// то, что внутри контейнера: следующая оболочка или экран вкладки. shownEntry — запись стека этого контейнера, через
+// которую виден экран: сам экран или вложенный контейнер.
 internal class ContainerShell(
+    val containerId: String,
+    val shownEntry: StackEntry,
     private val entry: NavEntry<Route>,
-    private val containerId: String,
     private val container: EntryContainer,
 ) {
 
     @Composable
-    fun Content(slotAction: @Composable () -> Unit) {
+    fun Content(shownRoutes: List<Route>, slotAction: @Composable () -> Unit) {
         val scope = ContainerScope(
             containerId = containerId,
             tabs = container.tabs.map { stack -> stack.tab },
             activeTab = container.activeTab,
+            shownRoutes = shownRoutes,
             contentAction = slotAction,
         )
         CompositionLocalProvider(LocalContainerScope provides scope) {

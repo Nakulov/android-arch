@@ -68,6 +68,7 @@ fun makeSlotScope(shownSlots: MutableSet<String>): ContainerScope {
         containerId = TABS_ID,
         tabs = listOf(TestRoute.Feed),
         activeTab = TestRoute.Feed,
+        shownRoutes = listOf(TestRoute.Feed),
         contentAction = { shownSlots += CONTAINER_SLOT },
     )
 }

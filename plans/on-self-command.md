@@ -114,7 +114,7 @@
   - [x] Задача 3: `OnSelf` в README
   - [x] Приёмка
 - PR 2: оболочка знает видимые экраны
-  - [ ] Задача 4: `ContainerScope.shownRoutes`
+  - [x] Задача 4: `ContainerScope.shownRoutes`
   - [ ] Задача 5: Панель в одной из двух сцен перехода
   - [ ] Задача 6: `shownRoutes` в README
   - [ ] Приёмка
@@ -746,7 +746,7 @@
 - Создать: `uiTest/host/PairSceneStrategy.kt`, `uiTest/host/PairScene.kt`, `uiTest/screen/ContainerScopeSpec.kt`, `uiTest/screen/ContainerScopeSpecData.kt`
 - Изменить: `api/android/strata-navigation.api`, `api/desktop/strata-navigation.api`
 
-- [ ] 1. Тест: один и два экрана, под диалогом, вложенный контейнер, посреди перехода
+- [x] 1. Тест: один и два экрана, под диалогом, вложенный контейнер, посреди перехода
 
   `PairSceneStrategy.kt`:
   ```kotlin
@@ -957,7 +957,7 @@
   ```kotlin
   shownRoutes = listOf(TestRoute.Feed),
   ```
-- [ ] 2. Минимальный код: поле области, запись под контейнером, маршруты сцены
+- [x] 2. Минимальный код: поле области, запись под контейнером, маршруты сцены
 
   `ContainerScope.kt` целиком:
   ```kotlin
@@ -1140,10 +1140,10 @@
           }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ContainerScopeSpec*' --tests '*StrataNavHostSpec*' --tests '*ContainerBuilderSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`; в дампах — `getShownRoutes`
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и дампы вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ContainerScopeSpec*' --tests '*StrataNavHostSpec*' --tests '*ContainerBuilderSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`; в дампах — `getShownRoutes`
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и дампы вместе
 
 ### Задача 5: Панель в одной из двух сцен перехода
 - Изменить: `uiTest/host/ContainerPanelSpec.kt`
