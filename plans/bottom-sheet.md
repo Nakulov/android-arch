@@ -132,7 +132,7 @@ PR 5 — пример в демо:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: стратегия показа закрывает именно свою запись
-  - [ ] Задача 1: `Navigator` записи — в её метаданных
+  - [x] Задача 1: `Navigator` записи — в её метаданных
   - [ ] Приёмка
 - PR 2: экран показывается в bottom sheet
   - [ ] Задача 2: модуль и закрытие своей записи
@@ -165,7 +165,7 @@ PR 5 — пример в демо:
 - Изменить: `strata-navigation/api/android/strata-navigation.api`, `strata-navigation/api/desktop/strata-navigation.api` — порождаются командой
 - Создать: `strata-navigation/src/commonTest/kotlin/io/github/nakulov/strata/navigation/host/HostEntryFactorySpec.kt`, `HostEntryFactorySpecData.kt`
 
-- [ ] 1. Тест: `Navigator` записи в метаданных, метаданные `Presentation` остаются
+- [x] 1. Тест: `Navigator` записи в метаданных, метаданные `Presentation` остаются
 
   `HostEntryFactorySpec.kt`:
   ```kotlin
@@ -247,7 +247,7 @@ PR 5 — пример в демо:
       }
   }
   ```
-- [ ] 2. Минимальный код: ключ и `Navigator` в метаданных
+- [x] 2. Минимальный код: ключ и `Navigator` в метаданных
 
   `NavigatorKey.kt`:
   ```kotlin
@@ -282,9 +282,9 @@ PR 5 — пример в демо:
   запись. `onBack` из `SceneStrategyScope` снимает верхнюю, какой бы она ни была, — после анимации закрытия это уже
   может быть другой экран.
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*HostEntryFactorySpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — в обоих дампах появился `NavigatorKey`; затем `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест, код, README и дампы вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*HostEntryFactorySpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — в обоих дампах появился `NavigatorKey`; затем `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест, код, README и дампы вместе
 
 ### Приёмка
 - [ ] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
