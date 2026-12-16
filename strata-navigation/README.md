@@ -120,6 +120,10 @@ setContent {
 переходы — `StrataTransitions(forwardFunction, backwardFunction, predictiveBackFunction)`, по умолчанию —
 `StrataTransitions.default`.
 
+Своя `SceneStrategy` закрывает запись её же `Navigator` — `entry.metadata[NavigatorKey]`: `Pop` снимает только эту
+запись. `onBack` из `SceneStrategyScope` снимает верхнюю, какой бы она ни была, — после анимации закрытия это уже
+может быть другой экран.
+
 Запись видит lifecycle владельца хоста — Activity или окна — в `LocalNavHostLifecycleOwner`: свой `LocalLifecycleOwner`
 записи Navigation 3 останавливает и при переходе, раньше ухода записи из композиции; lifecycle владельца
 останавливается, только когда остановлен он сам. Так `strata-screen` отличает переход от ухода в фон.

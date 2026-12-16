@@ -5,6 +5,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.navigation3.runtime.NavEntry
+import androidx.navigation3.runtime.metadata
 import io.github.nakulov.strata.navigation.Route
 import io.github.nakulov.strata.navigation.holder.NavigationHolder
 import io.github.nakulov.strata.navigation.screen.LocalParentStoreOwner
@@ -33,7 +34,7 @@ internal class HostEntryFactory(
         return NavEntry(
             key = entry.route,
             contentKey = entry.id,
-            metadata = presentation.metadata,
+            metadata = presentation.metadata + metadata { put(NavigatorKey, navigator) },
         ) { route ->
             if (isContainer) {
                 containerOwners.register(entry.id, requireEntryOwner())

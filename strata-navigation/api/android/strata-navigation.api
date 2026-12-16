@@ -214,6 +214,11 @@ public final class io/github/nakulov/strata/navigation/host/LocalResultReceiverK
 	public static final fun getLocalResultReceiver ()Landroidx/compose/runtime/ProvidableCompositionLocal;
 }
 
+public final class io/github/nakulov/strata/navigation/host/NavigatorKey : androidx/navigation3/runtime/NavMetadataKey {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/nakulov/strata/navigation/host/NavigatorKey;
+}
+
 public final class io/github/nakulov/strata/navigation/host/RememberNavigationHolderKt {
 	public static final fun rememberNavigationHolder (Lio/github/nakulov/strata/navigation/screen/Screens;Lio/github/nakulov/strata/navigation/Route;Lio/github/nakulov/strata/navigation/log/StrataNavigationLogger;Landroidx/compose/runtime/Composer;II)Lio/github/nakulov/strata/navigation/holder/NavigationHolder;
 }
