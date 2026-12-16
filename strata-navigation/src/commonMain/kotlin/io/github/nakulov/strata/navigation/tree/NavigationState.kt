@@ -5,6 +5,7 @@ import kotlinx.serialization.Serializable
 
 private const val EMPTY_ROOT = "Корневой стек пуст: в дереве всегда есть экран"
 private const val STACK_GONE = "Стека команды нет в дереве: контейнер снят раньше в той же Sequence"
+private const val ENTRY_GONE = "Записи нет в дереве: "
 
 /**
  * Дерево навигации: корневой стек [root], у записи-контейнера — стеки вкладок. Верх стека — последняя запись.
@@ -84,6 +85,11 @@ public data class NavigationState(
     internal fun getContainerPath(entryId: String): List<StackEntry> {
         return EntryTreeWalker.findContainerPathIn(root, entryId)
             .orEmpty()
+    }
+
+    internal fun requireAddress(entryId: String): StackAddress {
+        val location = checkNotNull(findLocation(entryId)) { ENTRY_GONE + entryId }
+        return location.address
     }
 
     private fun requireContainer(entryId: String): EntryContainer {

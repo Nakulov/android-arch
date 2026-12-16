@@ -58,8 +58,11 @@ class NavigationStateSpec : BehaviorSpec({
     ) {
         makeCoveredTreeState().findLocation(ITEM_ID)
     }
+    shouldThrowWithMessageTest<IllegalStateException>(message = ENTRY_GONE_MESSAGE) {
+        state.requireAddress(MISSING_ID)
+    }
     withGivens(
-        nameFn = { case -> "уровень выше: ${case.arg1}" },
+        nameFn = { case -> "уровень выше:${case.arg1}" },
         case(arg1 = StackAddress.Root, arg2 = null),
         case(arg1 = makeFeedAddress(), arg2 = StackAddress.Root),
     ) { address, expected ->

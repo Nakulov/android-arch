@@ -119,7 +119,7 @@
   - [x] Задача 6: `shownRoutes` в README
   - [x] Приёмка
 - PR 3: запись знает своё место в стеке
-  - [ ] Задача 7: `StackKey`
+  - [x] Задача 7: `StackKey`
   - [ ] Задача 8: `LocalRoutesAbove`
   - [ ] Задача 9: README и порог покрытия
   - [ ] Приёмка
@@ -1333,7 +1333,7 @@
 - Изменить: `test/tree/NavigationStateSpec.kt`, `NavigationStateSpecData.kt`, `test/host/HostEntryFactorySpec.kt`, `HostEntryFactorySpecData.kt:22`, `uiTest/host/PairSceneStrategy.kt`
 - Изменить: `api/android/strata-navigation.api`, `api/desktop/strata-navigation.api`
 
-- [ ] 1. Тест: значение — стек записи; пара собирается по равным ключам
+- [x] 1. Тест: значение — стек записи; пара собирается по равным ключам
 
   `HostEntryFactorySpec.kt` — последним в спеке:
   ```kotlin
@@ -1358,6 +1358,9 @@
   import io.github.nakulov.kotestkit.withGivens
   import io.github.nakulov.strata.navigation.TABS_ID
   import io.github.nakulov.strata.navigation.TestRoute
+  import io.github.nakulov.strata.navigation.holder.NavigationHolder
+  import io.github.nakulov.strata.navigation.holder.NavigationResultReceiver
+  import io.github.nakulov.strata.navigation.holder.Navigator
   import io.github.nakulov.strata.navigation.makeFeedEntry
   import io.github.nakulov.strata.navigation.makeHomeEntry
   import io.github.nakulov.strata.navigation.makeItemEntry
@@ -1402,7 +1405,7 @@
       }
   }
   ```
-- [ ] 2. Минимальный код: ключ, адрес стека, метаданные
+- [x] 2. Минимальный код: ключ, адрес стека, метаданные
 
   `StackKey.kt`:
   ```kotlin
@@ -1439,10 +1442,10 @@
   ```kotlin
   metadata = presentation.metadata + hostMetadata,
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*HostEntryFactorySpec*' --tests '*NavigationStateSpec*' --tests '*ContainerScopeSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`; в дампах — `host/StackKey`
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и дампы вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*HostEntryFactorySpec*' --tests '*NavigationStateSpec*' --tests '*ContainerScopeSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`; в дампах — `host/StackKey`
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и дампы вместе
 
 ### Задача 8: `LocalRoutesAbove`
 - Создать: `main/host/LocalRoutesAbove.kt`

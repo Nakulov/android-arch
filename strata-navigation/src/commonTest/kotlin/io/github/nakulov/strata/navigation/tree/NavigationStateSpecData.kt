@@ -7,6 +7,7 @@ import io.github.nakulov.strata.navigation.makeTabState
 
 const val MISSING_ID = "missing"
 const val EMPTY_ROOT_MESSAGE = "Корневой стек пуст: в дереве всегда есть экран"
+const val ENTRY_GONE_MESSAGE = "Записи нет в дереве: missing"
 
 fun makeFeedRootState(): NavigationState {
     return makeTabState(listOf(makeFeedEntry()), TestRoute.Feed)
