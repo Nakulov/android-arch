@@ -14,6 +14,7 @@ const val CREATE_HOLDER_BROKEN_JSON = """{"root":[{"id":"$CREATE_HOLDER_SAVED_ID
 const val CREATE_HOLDER_SAVED_JSON = """{"root":[{"id":"$CREATE_HOLDER_SAVED_ID","route":{"type":"home"}}]}"""
 
 const val CREATE_HOLDER_DETAIL_ID = "detail"
+const val CREATE_HOLDER_MISSING_ID = "missing"
 const val CREATE_HOLDER_DETAIL_KEY = 7L
 const val CREATE_HOLDER_STEP_KEY = 8L
 const val CREATE_HOLDER_DETAIL_JSON =
@@ -38,6 +39,11 @@ fun makeCreateHolderSequenceOnSelf(): NavigationCommand {
         ),
     )
     return NavigationCommand.OnSelf(command = sequence)
+}
+
+fun makeCreateHolderRootOnSelf(): NavigationCommand {
+    val push = NavigationCommand.Push(route = TestRoute.Item(id = CREATE_HOLDER_DETAIL_KEY))
+    return NavigationCommand.OnSelf(command = NavigationCommand.OnRoot(command = push))
 }
 
 // Список и открытая над ним деталь; id детали говорит, та же это запись или новая.
