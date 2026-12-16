@@ -84,6 +84,22 @@ class DemoAppSpec : BehaviorSpec({
         }
     }
 
+    given(name = "пункт «Пример: sheet»") {
+        `when` {
+            runComposeUiTest {
+                setContent { DemoApp(screens) }
+                onNodeWithText(OPEN_SHEET_SAMPLE).performClick()
+                onNodeWithText(OPEN_SHEET).performClick()
+                onNodeWithText(SHEET_FINISH).performClick()
+                waitForIdle()
+                then {
+                    onNodeWithText(SHEET_FINISH).assertDoesNotExist()
+                    onNodeWithText(SHEET_RESULT).assertExists()
+                }
+            }
+        }
+    }
+
     given(name = "пункт «Пример: окна»") {
         `when` {
             runComposeUiTest {

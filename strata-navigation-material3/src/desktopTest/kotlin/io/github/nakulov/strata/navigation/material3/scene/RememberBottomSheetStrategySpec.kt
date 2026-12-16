@@ -1,11 +1,17 @@
 package io.github.nakulov.strata.navigation.material3.scene
 
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertWidthIsEqualTo
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onParent
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.runComposeUiTest
+import androidx.compose.ui.unit.dp
 import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
@@ -16,6 +22,7 @@ import io.github.nakulov.strata.navigation.material3.presentation.BottomSheetPre
 import io.github.nakulov.strata.navigation.test.testNavigationHolder
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
+import io.kotest.matchers.shouldBe
 import io.mockk.mockk
 
 @OptIn(ExperimentalTestApi::class)
@@ -154,10 +161,7 @@ class RememberBottomSheetStrategySpec : BehaviorSpec({
         )
         `when` {
             runComposeUiTest {
-                setContent { SheetTestHost(tallHolder, backInput) }
-                onNodeWithText(HOME_LABEL).performClick()
-                onNodeWithText(UNDER_LABEL).performClick()
-                waitForIdle()
+                gestures.open(this, tallHolder)
                 gestures.expand(this)
                 waitForIdle()
                 gestures.back(this)
@@ -177,16 +181,7 @@ class RememberBottomSheetStrategySpec : BehaviorSpec({
         val handleText = mutableStateOf(SHEET_HANDLE)
         `when` {
             runComposeUiTest {
-                setContent {
-                    SheetTestHost(
-                        holder,
-                        backInput,
-                        handleText.value,
-                    )
-                }
-                onNodeWithText(HOME_LABEL).performClick()
-                onNodeWithText(UNDER_LABEL).performClick()
-                waitForIdle()
+                gestures.open(this, holder) { SheetTestHost(holder, backInput, handleText.value) }
                 handleText.value = SHEET_NEW_HANDLE
                 waitForIdle()
                 then {
@@ -205,10 +200,7 @@ class RememberBottomSheetStrategySpec : BehaviorSpec({
         )
         `when` {
             runComposeUiTest {
-                setContent { SheetTestHost(strictHolder, backInput) }
-                onNodeWithText(HOME_LABEL).performClick()
-                onNodeWithText(UNDER_LABEL).performClick()
-                waitForIdle()
+                gestures.open(this, strictHolder)
                 then {
                     onNodeWithText(SHEET_LABEL).assertExists()
                     onNodeWithText(SHEET_HANDLE).assertDoesNotExist()
@@ -229,6 +221,44 @@ class RememberBottomSheetStrategySpec : BehaviorSpec({
                 then {
                     onNodeWithText(UPPER_LABEL).assertDoesNotExist()
                     onNodeWithText(SHEET_LABEL).assertExists()
+                }
+            }
+        }
+    }
+
+    given(name = "запись снята, пока пользователь держит sheet") {
+        `when` {
+            runComposeUiTest {
+                gestures.open(this, holder)
+                gestures.hold(this)
+                holder.execute(NavigationCommand.Pop())
+                waitForIdle()
+                then {
+                    onNodeWithText(SHEET_LABEL).assertDoesNotExist()
+                    onNodeWithText(UNDER_LABEL).assertExists()
+                }
+            }
+        }
+    }
+
+    given(name = "оформление приложения задано") {
+        `when` {
+            runComposeUiTest {
+                gestures.open(this, holder) {
+                    SheetTestHost(
+                        holder = holder,
+                        backInput = backInput,
+                        shape = RectangleShape,
+                        containerColor = makeSheetColor(),
+                        maxWidth = SHEET_TEST_MAX_WIDTH.dp,
+                    )
+                }
+                val sheet = onNodeWithText(SHEET_LABEL).onParent()
+                val sheetPixels = sheet.captureToImage().toPixelMap()
+                then {
+                    sheet.assertWidthIsEqualTo(SHEET_TEST_MAX_WIDTH.dp)
+                    sheetPixels[0, 0] shouldBe makeSheetColor()
+                    sheetPixels[SHEET_EMPTY_PIXEL, SHEET_EMPTY_PIXEL] shouldBe makeSheetColor()
                 }
             }
         }

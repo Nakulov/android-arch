@@ -12,6 +12,8 @@ import io.github.nakulov.strata.sample.palette.PaletteRoute
 import io.github.nakulov.strata.sample.palette.createPaletteScreens
 import io.github.nakulov.strata.sample.picker.createPickerContract
 import io.github.nakulov.strata.sample.picker.createPickerScreens
+import io.github.nakulov.strata.sample.sheet.createSheetScreens
+import io.github.nakulov.strata.sample.sheet.navigation.SheetRoute
 import io.github.nakulov.strata.sample.tabs.TabsRoute
 import io.github.nakulov.strata.sample.tabs.createTabsScreens
 import io.github.nakulov.strata.sample.wizard.WizardRoute
@@ -30,6 +32,7 @@ private const val OPEN_COUNTER = "Экран Strata: счётчик"
 private const val OPEN_TABS_SAMPLE = "Пример: вкладки"
 private const val OPEN_WIZARD_SAMPLE = "Пример: мастер"
 private const val OPEN_MODULES_SAMPLE = "Пример: между модулями"
+private const val OPEN_SHEET_SAMPLE = "Пример: sheet"
 
 fun createDemoScreens(): Screens {
     // Тип — явно: фабрики демо и примеров — одно множество ScreenFactory<*>.
@@ -41,7 +44,8 @@ fun createDemoScreens(): Screens {
     )
     // Контракт выбора приложение собирает само: палитра видит только api выбора.
     val moduleScreens = createPickerScreens() + createPaletteScreens(createPickerContract())
-    return Screens(demoScreens + createTabsScreens() + createWizardScreens() + moduleScreens)
+    val sampleScreens = createTabsScreens() + createWizardScreens() + createSheetScreens()
+    return Screens(demoScreens + sampleScreens + moduleScreens)
 }
 
 private fun createHomeScreen(): ScreenFactory<DemoRoute.Home> {
@@ -55,6 +59,7 @@ private fun createHomeScreen(): ScreenFactory<DemoRoute.Home> {
                 OPEN_TABS_SAMPLE to NavigationCommand.Push(route = TabsRoute.Container),
                 OPEN_WIZARD_SAMPLE to NavigationCommand.Push(route = WizardRoute.Container),
                 OPEN_MODULES_SAMPLE to NavigationCommand.Push(route = PaletteRoute),
+                OPEN_SHEET_SAMPLE to NavigationCommand.Push(route = SheetRoute.Home),
             ),
         )
     }

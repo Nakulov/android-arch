@@ -6,6 +6,7 @@ import androidx.activity.compose.setContent
 import androidx.compose.runtime.remember
 import io.github.nakulov.strata.navigation.host.StrataNavHost
 import io.github.nakulov.strata.navigation.host.rememberNavigationHolder
+import io.github.nakulov.strata.navigation.material3.scene.rememberBottomSheetStrategy
 import io.github.nakulov.strata.sample.app.android.navigation.DemoRoute
 import io.github.nakulov.strata.sample.app.android.navigation.createDemoScreens
 
@@ -17,7 +18,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             val screens = remember { createDemoScreens() }
             val holder = rememberNavigationHolder(screens, DemoRoute.Home)
-            StrataNavHost(holder)
+            StrataNavHost(holder, sceneStrategies = listOf(rememberBottomSheetStrategy()))
         }
     }
 }

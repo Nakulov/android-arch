@@ -149,8 +149,8 @@ PR 5 — пример в демо:
   - [x] Задача 9: экраны примера
   - [x] Приёмка
 - PR 5: пример открывается из демо
-  - [ ] Задача 10: пункт «Пример: sheet»
-  - [ ] Приёмка
+  - [x] Задача 10: пункт «Пример: sheet»
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - ручные проверки на Android и десктопе — раздел «После завершения».
@@ -2150,7 +2150,7 @@ PR 5 — пример в демо:
 
 `WindowContent.kt` не меняется: второе окно открывает только страницы примера «окна», sheet из него недоступен.
 
-- [ ] 1. Падающий тест: пункт открывает пример, результат возвращается
+- [x] 1. Падающий тест: пункт открывает пример, результат возвращается
 
   `DemoAppSpecData.kt` — перед `OPEN_WINDOWS_SAMPLE`:
   ```kotlin
@@ -2179,8 +2179,8 @@ PR 5 — пример в демо:
       }
 
   ```
-- [ ] 2. Запустить `./gradlew :sample:app-desktop:test --tests '*DemoAppSpec*'` — падает: в меню нет узла с текстом «Пример: sheet»
-- [ ] 3. Минимальный код: зависимости, стратегия, пункт меню
+- [x] 2. Запустить `./gradlew :sample:app-desktop:test --tests '*DemoAppSpec*'` — падает: в меню нет узла с текстом «Пример: sheet»
+- [x] 3. Минимальный код: зависимости, стратегия, пункт меню
 
   `sample/app-android/build.gradle.kts`:
   ```diff
@@ -2251,15 +2251,15 @@ PR 5 — пример в демо:
                    OPEN_MODULES_SAMPLE to NavigationCommand.Push(route = PaletteRoute),
   +                OPEN_SHEET_SAMPLE to NavigationCommand.Push(route = SheetRoute.Home),
   ```
-- [ ] 4. Запустить `./gradlew :sample:app-desktop:test --tests '*DemoAppSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :sample:app-desktop:check :sample:app-android:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :sample:app-desktop:test --tests '*DemoAppSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :sample:app-desktop:check :sample:app-android:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: «Пример: sheet» открывается в обоих демо
-- [ ] Крайние случаи обработаны: остальные пункты меню работают — `DemoAppSpec` зелёная
-- [ ] Критерии цели из «Обзора» — по пунктам
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: «Пример: sheet» открывается в обоих демо
+- [x] Крайние случаи обработаны: остальные пункты меню работают — `DemoAppSpec` зелёная
+- [x] Критерии цели из «Обзора» — по пунктам
 
 ## Открыто
 Нет.
