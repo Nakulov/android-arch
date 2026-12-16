@@ -136,7 +136,7 @@ PR 5 — пример в демо:
   - [x] Приёмка
 - PR 2: экран показывается в bottom sheet
   - [x] Задача 2: модуль и закрытие своей записи
-  - [ ] Задача 3: запись в `ModalBottomSheet`
+  - [x] Задача 3: запись в `ModalBottomSheet`
   - [ ] Задача 4: README модуля
   - [ ] Приёмка
 - PR 3: sheet настраивается
@@ -452,7 +452,7 @@ PR 5 — пример в демо:
 - Изменить: два дампа `strata-navigation-material3/api`
 - Создать: `desktopTest/kotlin/io/github/nakulov/strata/navigation/material3/scene/` — `RememberBottomSheetStrategySpec.kt`, `RememberBottomSheetStrategySpecData.kt`, `SheetTestRoute.kt`, `SheetTestResult.kt`, `SheetTestScreen.kt`, `SheetTestHost.kt`, `SheetBackInput.kt`, `SheetGestures.kt`
 
-- [ ] 1. Тест: три закрытия, три запрета, результат, поздняя просьба закрыть, диалог над уезжающим sheet, sheet поверх sheet, единственная запись
+- [x] 1. Тест: три закрытия, три запрета, результат, поздняя просьба закрыть, диалог над уезжающим sheet, sheet поверх sheet, единственная запись
 
   `RememberBottomSheetStrategySpec.kt`:
   ```kotlin
@@ -882,7 +882,7 @@ PR 5 — пример в демо:
       }
   }
   ```
-- [ ] 2. Минимальный код: настройки экрана, стратегия, сцена
+- [x] 2. Минимальный код: настройки экрана, стратегия, сцена
 
   `BottomSheetPresentation.kt`:
   ```kotlin
@@ -1062,9 +1062,9 @@ PR 5 — пример в демо:
       return remember { BottomSheetSceneStrategy() }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation-material3:desktopTest --tests '*RememberBottomSheetStrategySpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation-material3:updateLegacyAbi` — в дампах `BottomSheetPresentation` и `rememberBottomSheetStrategy`; затем `./gradlew :strata-navigation-material3:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест, код и дампы вместе
+- [x] 3. Запустить `./gradlew :strata-navigation-material3:desktopTest --tests '*RememberBottomSheetStrategySpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation-material3:updateLegacyAbi` — в дампах `BottomSheetPresentation` и `rememberBottomSheetStrategy`; затем `./gradlew :strata-navigation-material3:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест, код и дампы вместе
 
 ### Задача 4: README модуля
 - Создать: `strata-navigation-material3/README.md` — как подключить
