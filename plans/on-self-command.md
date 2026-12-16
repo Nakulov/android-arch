@@ -110,7 +110,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: список меняет деталь командой `OnSelf`
   - [x] Задача 1: Место записи сообщает, верхний ли её стек
-  - [ ] Задача 2: Команда `OnSelf`
+  - [x] Задача 2: Команда `OnSelf`
   - [ ] Задача 3: `OnSelf` в README
   - [ ] Приёмка
 - PR 2: оболочка знает видимые экраны
@@ -221,7 +221,7 @@
 
 Задача одна: `when` по `NavigationCommand` исчерпывающий — тип без ветки решателя не компилируется.
 
-- [ ] 1. Тест: обрезка стека, приём и отказ, `OnSelf` на настоящих решателях
+- [x] 1. Тест: обрезка стека, приём и отказ, `OnSelf` на настоящих решателях
 
   `StackTrimmerSpec.kt`:
   ```kotlin
@@ -520,7 +520,7 @@
       )
   }
   ```
-- [ ] 2. Минимальный код: типы команд, обрезка стека, ветка решателя
+- [x] 2. Минимальный код: типы команд, обрезка стека, ветка решателя
 
   `NavigationCommand.kt` целиком:
   ```kotlin
@@ -696,10 +696,10 @@
    * записи не на вершине: список рядом с деталью меняет деталь.
    */
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StackTrimmerSpec*' --tests '*CommandReducerSpec*' --tests '*CreateNavigationHolderSpec*' --tests '*NavigationHolderSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`; в дампах — `NavigationCommand$StackCommand` и `NavigationCommand$OnSelf`
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и дампы вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StackTrimmerSpec*' --tests '*CommandReducerSpec*' --tests '*CreateNavigationHolderSpec*' --tests '*NavigationHolderSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`; в дампах — `NavigationCommand$StackCommand` и `NavigationCommand$OnSelf`
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и дампы вместе
 
 ### Задача 3: `OnSelf` в README
 - Изменить: `README.md:135` — раздел «Команды»

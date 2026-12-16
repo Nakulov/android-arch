@@ -46,7 +46,7 @@ fun makeHolderResultState(): NavigationState {
     )
 }
 
-fun makeHolderCommand(): NavigationCommand {
+fun makeHolderCommand(): NavigationCommand.StackCommand {
     return NavigationCommand.Push(route = TestRoute.Picker)
 }
 

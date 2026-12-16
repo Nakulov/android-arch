@@ -24,6 +24,8 @@ const val SOURCE_GONE_MESSAGE =
     "Команда от записи, которой нет в дереве: экран ушёл из стека (двойной тап, запоздалая загрузка)"
 const val SOURCE_NOT_ON_TOP_MESSAGE =
     "Команда от записи не на вершине своего стека: над экраном открыт другой (диалог, экран)"
+const val SOURCE_STACK_COVERED_MESSAGE =
+    "OnSelf от записи, стек которой закрыт: над контейнером открыт экран другого стека"
 const val ON_PARENT_AT_ROOT_MESSAGE = "OnParent в корневом стеке: у корня нет уровня выше"
 const val ON_CHILD_NOT_CONTAINER_MESSAGE =
     "OnChild: на вершине стека не контейнер — стек шагов адресует Router контейнера"
@@ -86,11 +88,11 @@ internal fun makeSequenceApplied(): Reduction {
     return Reduction.Applied(state = makePickerOnlyCommandState(), warnings = listOf(FIRST_WARNING, SECOND_WARNING))
 }
 
-fun makeTwoPopsSequence(): NavigationCommand {
+fun makeTwoPopsSequence(): NavigationCommand.StackCommand {
     return NavigationCommand.Sequence(commands = listOf(NavigationCommand.Pop(), NavigationCommand.Pop()))
 }
 
-fun makeOnRootThenPopSequence(): NavigationCommand {
+fun makeOnRootThenPopSequence(): NavigationCommand.StackCommand {
     return NavigationCommand.Sequence(
         commands = listOf(
             NavigationCommand.OnRoot(command = NavigationCommand.Pop()),
@@ -99,7 +101,7 @@ fun makeOnRootThenPopSequence(): NavigationCommand {
     )
 }
 
-fun makePopThenOnParentSequence(): NavigationCommand {
+fun makePopThenOnParentSequence(): NavigationCommand.StackCommand {
     return NavigationCommand.Sequence(
         commands = listOf(
             NavigationCommand.Pop(),
@@ -135,7 +137,15 @@ internal fun makeCommandProfileTarget(): StackTarget {
     )
 }
 
-fun makeSelectProfileThenStepSequence(): NavigationCommand {
+// Стек ленты, пока активен профиль: вкладка фоновая, экрана над вкладками нет.
+internal fun makeBackgroundFeedTarget(): StackTarget {
+    return StackTarget(
+        state = makeProfileTreeState(),
+        address = StackAddress.Tab(containerId = TABS_ID, tab = TestRoute.Feed),
+    )
+}
+
+fun makeSelectProfileThenStepSequence(): NavigationCommand.StackCommand {
     return NavigationCommand.Sequence(
         commands = listOf(
             NavigationCommand.SelectTab(tab = TestRoute.Profile),
