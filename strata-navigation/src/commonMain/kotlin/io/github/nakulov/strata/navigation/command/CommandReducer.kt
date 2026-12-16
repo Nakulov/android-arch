@@ -8,6 +8,8 @@ private const val SOURCE_GONE =
     "Команда от записи, которой нет в дереве: экран ушёл из стека (двойной тап, запоздалая загрузка)"
 private const val SOURCE_NOT_ON_TOP =
     "Команда от записи не на вершине своего стека: над экраном открыт другой (диалог, экран)"
+private const val SOURCE_STACK_COVERED =
+    "OnSelf от записи, стек которой закрыт: над контейнером открыт экран другого стека"
 private const val ON_PARENT_AT_ROOT = "OnParent в корневом стеке: у корня нет уровня выше"
 private const val ON_CHILD_NOT_CONTAINER =
     "OnChild: на вершине стека не контейнер — стек шагов адресует Router контейнера"
@@ -18,6 +20,7 @@ internal class CommandReducer(
     private val pushReducer: PushReducer,
     private val popReducer: PopReducer,
     private val tabReducer: TabReducer,
+    private val stackTrimmer: StackTrimmer,
 ) {
 
     fun reduceFrom(
@@ -25,15 +28,30 @@ internal class CommandReducer(
         entryId: String,
         command: NavigationCommand,
     ): Reduction {
-        val location = state.findLocation(entryId)
-        return when {
-            location == null -> Reduction.Rejected(warning = SOURCE_GONE)
-            !location.isTopmost -> Reduction.Rejected(warning = SOURCE_NOT_ON_TOP)
-            else -> reduceAt(StackTarget(state = state, address = location.address), command)
+        val location = state.findLocation(entryId) ?: return Reduction.Rejected(warning = SOURCE_GONE)
+        val target = StackTarget(state = state, address = location.address)
+        return when (command) {
+            is NavigationCommand.StackCommand -> if (location.isTopmost) {
+                reduceAt(target, command)
+            } else {
+                Reduction.Rejected(warning = SOURCE_NOT_ON_TOP)
+            }
+
+            is NavigationCommand.OnSelf -> if (location.isStackTopmost) {
+                val stackCommand = command.command
+                val trimmedTarget = stackTrimmer.trimAbove(
+                    target,
+                    entryId,
+                    stackCommand,
+                )
+                reduceAt(trimmedTarget, stackCommand)
+            } else {
+                Reduction.Rejected(warning = SOURCE_STACK_COVERED)
+            }
         }
     }
 
-    fun reduceAt(target: StackTarget, command: NavigationCommand): Reduction {
+    fun reduceAt(target: StackTarget, command: NavigationCommand.StackCommand): Reduction {
         return when (command) {
             is NavigationCommand.Push -> pushReducer.push(target, command)
             is NavigationCommand.Replace -> pushReducer.replace(target, command)

@@ -45,7 +45,7 @@ public class NavigationHolder internal constructor(
     }
 
     /** Команда приложения корневому стеку: ссылка, уведомление, сброс стека после выхода из аккаунта. */
-    public fun execute(command: NavigationCommand): CommandResult {
+    public fun execute(command: NavigationCommand.StackCommand): CommandResult {
         return update { current ->
             commandReducer.reduceAt(StackTarget(state = current, address = StackAddress.Root), command)
         }

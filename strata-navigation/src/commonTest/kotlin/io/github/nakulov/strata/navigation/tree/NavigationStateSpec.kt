@@ -10,7 +10,9 @@ import io.github.nakulov.strata.navigation.FEED_ID
 import io.github.nakulov.strata.navigation.HOME_ID
 import io.github.nakulov.strata.navigation.INNER_FEED_ID
 import io.github.nakulov.strata.navigation.ITEM_ID
+import io.github.nakulov.strata.navigation.ITEM_KEY
 import io.github.nakulov.strata.navigation.PROFILE_ID
+import io.github.nakulov.strata.navigation.Route
 import io.github.nakulov.strata.navigation.TABS_ID
 import io.github.nakulov.strata.navigation.TestRoute
 import io.github.nakulov.strata.navigation.makeCoveredTreeState
@@ -53,10 +55,23 @@ class NavigationStateSpec : BehaviorSpec({
         }
     }
     shouldReturnTest(
-        expected = makeFeedLocation(isTopmost = false),
-        options = TestOptions(name = "запись вкладки под экраном корня — не на вершине"),
+        expected = makeCoveredFeedLocation(),
+        options = TestOptions(name = "запись вкладки под экраном корня — не на вершине, и её стек — тоже"),
     ) {
         makeCoveredTreeState().findLocation(ITEM_ID)
+    }
+    shouldThrowWithMessageTest<IllegalStateException>(message = ENTRY_GONE_MESSAGE) {
+        state.requireAddress(MISSING_ID)
+    }
+    withGivens(
+        nameFn = { case -> "маршруты над записью: ${case.arg1}" },
+        case(arg1 = HOME_ID, arg2 = listOf<Route>(TestRoute.Tabs, TestRoute.Picker)),
+        case(arg1 = FEED_ID, arg2 = listOf<Route>(TestRoute.Item(id = ITEM_KEY))),
+        case(arg1 = ITEM_ID, arg2 = emptyList<Route>()),
+    ) { entryId, expected ->
+        shouldReturnTest(expected) {
+            makeCoveredTreeState().getRoutesAbove(entryId)
+        }
     }
     withGivens(
         nameFn = { case -> "уровень выше: ${case.arg1}" },

@@ -1,10 +1,12 @@
 package io.github.nakulov.strata.navigation.tree
 
+import io.github.nakulov.strata.navigation.Route
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 private const val EMPTY_ROOT = "Корневой стек пуст: в дереве всегда есть экран"
 private const val STACK_GONE = "Стека команды нет в дереве: контейнер снят раньше в той же Sequence"
+private const val ENTRY_GONE = "Записи нет в дереве: "
 
 /**
  * Дерево навигации: корневой стек [root], у записи-контейнера — стеки вкладок. Верх стека — последняя запись.
@@ -84,6 +86,17 @@ public data class NavigationState(
     internal fun getContainerPath(entryId: String): List<StackEntry> {
         return EntryTreeWalker.findContainerPathIn(root, entryId)
             .orEmpty()
+    }
+
+    internal fun requireAddress(entryId: String): StackAddress {
+        val location = checkNotNull(findLocation(entryId)) { ENTRY_GONE + entryId }
+        return location.address
+    }
+
+    // Маршруты над записью в её стеке, снизу вверх.
+    internal fun getRoutesAbove(entryId: String): List<Route> {
+        return getStack(requireAddress(entryId)).takeLastWhile { entry -> entry.id != entryId }
+            .map { entry -> entry.route }
     }
 
     private fun requireContainer(entryId: String): EntryContainer {

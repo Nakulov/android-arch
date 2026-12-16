@@ -5,6 +5,7 @@ import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
 import io.github.nakulov.kotestkit.withGivens
+import io.github.nakulov.strata.navigation.FEED_ID
 import io.github.nakulov.strata.navigation.HOME_ID
 import io.github.nakulov.strata.navigation.ITEM_ID
 import io.github.nakulov.strata.navigation.TestRoute
@@ -20,13 +21,16 @@ class CommandReducerSpec : BehaviorSpec({
     val pushReducer = mockk<PushReducer>()
     val popReducer = mockk<PopReducer>()
     val tabReducer = mockk<TabReducer>()
+    val stackTrimmer = mockk<StackTrimmer>()
     val reducer = CommandReducer(
-        pushReducer,
-        popReducer,
-        tabReducer,
+        pushReducer = pushReducer,
+        popReducer = popReducer,
+        tabReducer = tabReducer,
+        stackTrimmer = stackTrimmer,
     )
     val state = makeCommandTreeState()
     val pop = NavigationCommand.Pop()
+    val onSelfPop = NavigationCommand.OnSelf(command = pop)
 
     withGivens(
         nameFn = { case -> "источник: ${case.arg1}" },
@@ -154,6 +158,79 @@ class CommandReducerSpec : BehaviorSpec({
             ITEM_ID,
             pop,
         )
+    }
+    withGivens(
+        nameFn = { case -> "OnSelf: ${case.arg1}" },
+        case(
+            arg1 = "источник под экраном своего стека",
+            arg2 = makeCommandFeedTarget(),
+            arg3 = FEED_ID,
+        ),
+        case(
+            arg1 = "источник на вершине",
+            arg2 = makeCommandFeedTarget(),
+            arg3 = ITEM_ID,
+        ),
+        case(
+            arg1 = "фоновая вкладка без экрана сверху",
+            arg2 = makeBackgroundFeedTarget(),
+            arg3 = FEED_ID,
+        ),
+    ) { _, target, entryId ->
+        every {
+            stackTrimmer.trimAbove(
+                target,
+                entryId,
+                pop,
+            )
+        } returns makeHomeOnlyRootTarget()
+        every { popReducer.pop(makeHomeOnlyRootTarget(), result = null) } returns makeFirstApplied()
+        shouldReturnTest(expected = makeFirstApplied()) {
+            reducer.reduceFrom(
+                target.state,
+                entryId,
+                onSelfPop,
+            )
+        }
+    }
+    shouldReturnTest(
+        expected = makeRejected(REJECTED_WARNING),
+        options = TestOptions(name = "OnSelf: вложенная команда отклонена — отказ"),
+    ) {
+        every {
+            stackTrimmer.trimAbove(
+                makeCommandFeedTarget(),
+                FEED_ID,
+                pop,
+            )
+        } returns makeHomeOnlyRootTarget()
+        every { popReducer.pop(makeHomeOnlyRootTarget(), result = null) } returns makeRejected(REJECTED_WARNING)
+        reducer.reduceFrom(
+            state,
+            FEED_ID,
+            onSelfPop,
+        )
+    }
+    withGivens(
+        nameFn = { case -> "OnSelf отклонён: ${case.arg1}" },
+        case(
+            arg1 = "источника нет в дереве",
+            arg2 = COMMAND_MISSING_ID,
+            arg3 = makeRejected(SOURCE_GONE_MESSAGE),
+        ),
+        case(
+            arg1 = "над вкладками экран корня",
+            arg2 = FEED_ID,
+            arg3 = makeRejected(SOURCE_STACK_COVERED_MESSAGE),
+        ),
+    ) { _, entryId, expected ->
+        shouldReturnTest(expected) {
+            reducer.reduceFrom(
+                makeCoveredTreeState(),
+                entryId,
+                onSelfPop,
+            )
+        }
     }
     withGivens(
         nameFn = { case -> "Sequence: отказ на шаге ${case.arg1}" },

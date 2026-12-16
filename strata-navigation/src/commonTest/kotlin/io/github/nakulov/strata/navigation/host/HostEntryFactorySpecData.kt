@@ -20,7 +20,14 @@ fun makeEntryFactoryState(): NavigationState {
 }
 
 fun makeEntryFactoryScreens(): Screens {
-    return Screens(setOf(screen<TestRoute.Home>(presentation = makeEntryFactoryPresentation()) { _ -> }))
+    return Screens(
+        setOf(
+            screen<TestRoute.Home>(presentation = makeEntryFactoryPresentation()) { _ -> },
+            screen<TestRoute.Feed> { _ -> },
+            screen<TestRoute.Item> { _ -> },
+            screen<TestRoute.Profile> { _ -> },
+        ),
+    )
 }
 
 private fun makeEntryFactoryPresentation(): Presentation {

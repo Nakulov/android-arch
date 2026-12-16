@@ -10,19 +10,20 @@ internal fun createContainerSceneDecorator(
     shellsState: State<Map<Any, List<ContainerShell>>>,
 ): SceneDecoratorStrategy<Route> {
     return SceneDecoratorStrategy { scene ->
-        val contentKey = scene.entries
-            .last()
+        val sceneEntries = scene.entries
+        val contentKey = sceneEntries.last()
             .contentKey
-        val shells = shellsState.value[contentKey]
-            .orEmpty()
-        if (shells.isEmpty()) {
+        val shellsByContentKey = shellsState.value
+        if (shellsByContentKey[contentKey].isNullOrEmpty()) {
             scene
         } else {
             ContainerShellScene(
                 scene = scene,
                 contentKey = contentKey,
                 shellsState = shellsState,
-                shownShells = shells,
+                createdShells = sceneEntries.associate { entry ->
+                    entry.contentKey to shellsByContentKey[entry.contentKey].orEmpty()
+                },
             )
         }
     }
