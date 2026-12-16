@@ -145,7 +145,7 @@ PR 5 — пример в демо:
   - [x] Задача 7: настройки в README
   - [x] Приёмка
 - PR 4: пример экрана в sheet
-  - [ ] Задача 8: фича и Router примера
+  - [x] Задача 8: фича и Router примера
   - [ ] Задача 9: экраны примера
   - [ ] Приёмка
 - PR 5: пример открывается из демо
@@ -1534,7 +1534,7 @@ PR 5 — пример в демо:
 - Создать: `commonMain/kotlin/io/github/nakulov/strata/sample/sheet/screen/` — `SheetActions.kt`, `SheetRouter.kt`
 - Создать: `desktopTest/kotlin/io/github/nakulov/strata/sample/sheet/feature/SheetFeatureSpec.kt`, `desktopTest/kotlin/io/github/nakulov/strata/sample/sheet/screen/SheetRouterSpec.kt`
 
-- [ ] 1. Тест: счёт растёт и уходит в News; Router закрывает sheet с результатом
+- [x] 1. Тест: счёт растёт и уходит в News; Router закрывает sheet с результатом
 
   `SheetFeatureSpec.kt`:
   ```kotlin
@@ -1618,7 +1618,7 @@ PR 5 — пример в демо:
       }
   })
   ```
-- [ ] 2. Минимальный код: модуль, фича, Router
+- [x] 2. Минимальный код: модуль, фича, Router
 
   `settings.gradle.kts`:
   ```diff
@@ -1813,9 +1813,9 @@ PR 5 — пример в демо:
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:sheet:desktopTest` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:sheet:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :sample:sheet:desktopTest` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:sheet:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 9: экраны примера
 Пути — от `sample/sheet/src`:
