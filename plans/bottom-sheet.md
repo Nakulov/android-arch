@@ -140,7 +140,7 @@ PR 5 — пример в демо:
   - [x] Задача 4: README модуля
   - [x] Приёмка
 - PR 3: sheet настраивается
-  - [ ] Задача 5: оформление задаёт приложение
+  - [x] Задача 5: оформление задаёт приложение
   - [ ] Задача 6: промежуточную высоту задаёт экран
   - [ ] Задача 7: настройки в README
   - [ ] Приёмка
@@ -1127,7 +1127,7 @@ PR 5 — пример в демо:
 - Изменить: `RememberBottomSheetStrategySpec.kt`, `RememberBottomSheetStrategySpecData.kt`, `SheetTestHost.kt`
 - Изменить: два дампа `strata-navigation-material3/api`
 
-- [ ] 1. Тест: смена оформления видна в открытом sheet; без свайпа полоски нет
+- [x] 1. Тест: смена оформления видна в открытом sheet; без свайпа полоски нет
 
   `RememberBottomSheetStrategySpecData.kt` — после `UPPER_LABEL`:
   ```kotlin
@@ -1214,7 +1214,7 @@ PR 5 — пример в демо:
       }
 
   ```
-- [ ] 2. Минимальный код: оформление в `State`, сцена читает его при отрисовке
+- [x] 2. Минимальный код: оформление в `State`, сцена читает его при отрисовке
 
   `BottomSheetStyle.kt`:
   ```kotlin
@@ -1328,9 +1328,9 @@ PR 5 — пример в демо:
   -            dragHandle = dragHandleAction.takeIf { presentation.isDismissibleOnSwipe },
   +            dragHandle = style.dragHandleAction.takeIf { presentation.isDismissibleOnSwipe },
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation-material3:desktopTest --tests '*RememberBottomSheetStrategySpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation-material3:updateLegacyAbi`, затем `./gradlew :strata-navigation-material3:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест, код и дампы вместе
+- [x] 3. Запустить `./gradlew :strata-navigation-material3:desktopTest --tests '*RememberBottomSheetStrategySpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation-material3:updateLegacyAbi`, затем `./gradlew :strata-navigation-material3:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест, код и дампы вместе
 
 ### Задача 6: промежуточную высоту задаёт экран
 - Изменить: `BottomSheetPresentation.kt` — `hasPartialHeight` и запрет сочетания

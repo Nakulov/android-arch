@@ -1,5 +1,6 @@
 package io.github.nakulov.strata.navigation.material3.scene
 
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onNodeWithText
@@ -140,6 +141,50 @@ class RememberBottomSheetStrategySpec : BehaviorSpec({
                 waitForIdle()
                 then {
                     onNodeWithText(UNDER_RESULT).assertExists()
+                }
+            }
+        }
+    }
+
+    given(name = "оформление приложения сменилось при открытом sheet") {
+        val handleText = mutableStateOf(SHEET_HANDLE)
+        `when` {
+            runComposeUiTest {
+                setContent {
+                    SheetTestHost(
+                        holder,
+                        backInput,
+                        handleText.value,
+                    )
+                }
+                onNodeWithText(HOME_LABEL).performClick()
+                onNodeWithText(UNDER_LABEL).performClick()
+                waitForIdle()
+                handleText.value = SHEET_NEW_HANDLE
+                waitForIdle()
+                then {
+                    onNodeWithText(SHEET_HANDLE).assertDoesNotExist()
+                    onNodeWithText(SHEET_NEW_HANDLE).assertExists()
+                }
+            }
+        }
+    }
+
+    given(name = "свайп запрещён — полоски нет") {
+        val strictHolder = testNavigationHolder(
+            makeSheetScreens(BottomSheetPresentation(isDismissibleOnSwipe = false)),
+            SheetTestRoute.Home,
+            logger,
+        )
+        `when` {
+            runComposeUiTest {
+                setContent { SheetTestHost(strictHolder, backInput) }
+                onNodeWithText(HOME_LABEL).performClick()
+                onNodeWithText(UNDER_LABEL).performClick()
+                waitForIdle()
+                then {
+                    onNodeWithText(SHEET_LABEL).assertExists()
+                    onNodeWithText(SHEET_HANDLE).assertDoesNotExist()
                 }
             }
         }

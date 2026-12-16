@@ -18,6 +18,6 @@ public final class io/github/nakulov/strata/navigation/material3/presentation/Bo
 }
 
 public final class io/github/nakulov/strata/navigation/material3/scene/RememberBottomSheetStrategyKt {
-	public static final fun rememberBottomSheetStrategy (Landroidx/compose/runtime/Composer;I)Landroidx/navigation3/scene/SceneStrategy;
+	public static final fun rememberBottomSheetStrategy-BazWgJc (Landroidx/compose/ui/graphics/Shape;JFLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)Landroidx/navigation3/scene/SceneStrategy;
 }
 
