@@ -1,5 +1,6 @@
 package io.github.nakulov.strata.navigation.tree
 
+import io.github.nakulov.strata.navigation.Route
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -90,6 +91,12 @@ public data class NavigationState(
     internal fun requireAddress(entryId: String): StackAddress {
         val location = checkNotNull(findLocation(entryId)) { ENTRY_GONE + entryId }
         return location.address
+    }
+
+    // Маршруты над записью в её стеке, снизу вверх.
+    internal fun getRoutesAbove(entryId: String): List<Route> {
+        return getStack(requireAddress(entryId)).takeLastWhile { entry -> entry.id != entryId }
+            .map { entry -> entry.route }
     }
 
     private fun requireContainer(entryId: String): EntryContainer {

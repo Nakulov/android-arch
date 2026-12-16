@@ -120,7 +120,7 @@
   - [x] Приёмка
 - PR 3: запись знает своё место в стеке
   - [x] Задача 7: `StackKey`
-  - [ ] Задача 8: `LocalRoutesAbove`
+  - [x] Задача 8: `LocalRoutesAbove`
   - [ ] Задача 9: README и порог покрытия
   - [ ] Приёмка
 
@@ -1454,7 +1454,7 @@
 - Создать: `uiTest/host/LocalRoutesAboveSpec.kt`, `uiTest/host/LocalRoutesAboveSpecData.kt`
 - Изменить: `api/android/strata-navigation.api`, `api/desktop/strata-navigation.api`
 
-- [ ] 1. Тест: маршруты из дерева и подсветка списка в хосте
+- [x] 1. Тест: маршруты из дерева и подсветка списка в хосте
 
   `NavigationStateSpec.kt` — импорты `io.github.nakulov.strata.navigation.ITEM_KEY`, `io.github.nakulov.strata.navigation.Route`; после случаев места записи:
   ```kotlin
@@ -1642,7 +1642,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код: CompositionLocal и маршруты из дерева
+- [x] 2. Минимальный код: CompositionLocal и маршруты из дерева
 
   `LocalRoutesAbove.kt`:
   ```kotlin
@@ -1675,10 +1675,10 @@
   ```kotlin
   LocalRoutesAbove provides routesAbove,
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*LocalRoutesAboveSpec*' --tests '*NavigationStateSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`; в дампах — `LocalRoutesAboveKt`
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и дампы вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*LocalRoutesAboveSpec*' --tests '*NavigationStateSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`; в дампах — `LocalRoutesAboveKt`
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и дампы вместе
 
 ### Задача 9: README и порог покрытия
 - Изменить: `README.md` — разделы «Держатель и хост» и «Команды»
