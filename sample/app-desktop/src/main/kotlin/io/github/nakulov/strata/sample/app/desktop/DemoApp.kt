@@ -3,6 +3,7 @@ package io.github.nakulov.strata.sample.app.desktop
 import androidx.compose.runtime.Composable
 import io.github.nakulov.strata.navigation.host.StrataNavHost
 import io.github.nakulov.strata.navigation.host.rememberNavigationHolder
+import io.github.nakulov.strata.navigation.material3.scene.rememberBottomSheetStrategy
 import io.github.nakulov.strata.navigation.screen.Screens
 import io.github.nakulov.strata.sample.app.desktop.navigation.DemoRoute
 
@@ -11,5 +12,5 @@ import io.github.nakulov.strata.sample.app.desktop.navigation.DemoRoute
 @Composable
 fun DemoApp(screens: Screens) {
     val holder = rememberNavigationHolder(screens, DemoRoute.Home)
-    StrataNavHost(holder)
+    StrataNavHost(holder, sceneStrategies = listOf(rememberBottomSheetStrategy()))
 }

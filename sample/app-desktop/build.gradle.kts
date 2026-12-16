@@ -6,6 +6,8 @@ plugins {
 dependencies {
     implementation(projects.strataCore)
     implementation(projects.strataNavigation)
+    implementation(projects.strataNavigationMaterial3)
+    implementation(projects.sample.sheet)
     implementation(projects.sample.tabs)
     implementation(projects.sample.wizard)
     implementation(projects.sample.picker)
