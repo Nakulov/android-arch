@@ -115,7 +115,7 @@
   - [x] Приёмка
 - PR 2: оболочка знает видимые экраны
   - [x] Задача 4: `ContainerScope.shownRoutes`
-  - [ ] Задача 5: Панель в одной из двух сцен перехода
+  - [x] Задача 5: Панель в одной из двух сцен перехода
   - [ ] Задача 6: `shownRoutes` в README
   - [ ] Приёмка
 - PR 3: запись знает своё место в стеке
@@ -1151,7 +1151,7 @@
 
 Кода нет: тест закрепляет поведение, от которого зависит рецепт README из задачи 6.
 
-- [ ] 1. Тест: панель уезжает и приезжает вместе со своим экраном
+- [x] 1. Тест: панель уезжает и приезжает вместе со своим экраном
 
   `ContainerPanelSpecData.kt`:
   ```kotlin
@@ -1292,9 +1292,9 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ContainerPanelSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 3. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит
+- [x] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ContainerPanelSpec*'` — `BUILD SUCCESSFUL`
+- [x] 3. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит
 
 ### Задача 6: `shownRoutes` в README
 - Изменить: `README.md:64` — раздел «Контейнер»
