@@ -114,10 +114,10 @@
   - [x] Задача 3: `OnSelf` в README
   - [x] Приёмка
 - PR 2: оболочка знает видимые экраны
-  - [ ] Задача 4: `ContainerScope.shownRoutes`
-  - [ ] Задача 5: Панель в одной из двух сцен перехода
-  - [ ] Задача 6: `shownRoutes` в README
-  - [ ] Приёмка
+  - [x] Задача 4: `ContainerScope.shownRoutes`
+  - [x] Задача 5: Панель в одной из двух сцен перехода
+  - [x] Задача 6: `shownRoutes` в README
+  - [x] Приёмка
 - PR 3: запись знает своё место в стеке
   - [ ] Задача 7: `StackKey`
   - [ ] Задача 8: `LocalRoutesAbove`
@@ -746,7 +746,7 @@
 - Создать: `uiTest/host/PairSceneStrategy.kt`, `uiTest/host/PairScene.kt`, `uiTest/screen/ContainerScopeSpec.kt`, `uiTest/screen/ContainerScopeSpecData.kt`
 - Изменить: `api/android/strata-navigation.api`, `api/desktop/strata-navigation.api`
 
-- [ ] 1. Тест: один и два экрана, под диалогом, вложенный контейнер, посреди перехода
+- [x] 1. Тест: один и два экрана, под диалогом, вложенный контейнер, посреди перехода
 
   `PairSceneStrategy.kt`:
   ```kotlin
@@ -957,7 +957,7 @@
   ```kotlin
   shownRoutes = listOf(TestRoute.Feed),
   ```
-- [ ] 2. Минимальный код: поле области, запись под контейнером, маршруты сцены
+- [x] 2. Минимальный код: поле области, запись под контейнером, маршруты сцены
 
   `ContainerScope.kt` целиком:
   ```kotlin
@@ -1140,10 +1140,10 @@
           }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ContainerScopeSpec*' --tests '*StrataNavHostSpec*' --tests '*ContainerBuilderSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`; в дампах — `getShownRoutes`
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и дампы вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ContainerScopeSpec*' --tests '*StrataNavHostSpec*' --tests '*ContainerBuilderSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`; в дампах — `getShownRoutes`
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и дампы вместе
 
 ### Задача 5: Панель в одной из двух сцен перехода
 - Изменить: `uiTest/host/ContainerPanelSpec.kt`
@@ -1151,7 +1151,7 @@
 
 Кода нет: тест закрепляет поведение, от которого зависит рецепт README из задачи 6.
 
-- [ ] 1. Тест: панель уезжает и приезжает вместе со своим экраном
+- [x] 1. Тест: панель уезжает и приезжает вместе со своим экраном
 
   `ContainerPanelSpecData.kt`:
   ```kotlin
@@ -1292,16 +1292,16 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ContainerPanelSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 3. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит
+- [x] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ContainerPanelSpec*'` — `BUILD SUCCESSFUL`
+- [x] 3. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит
 
 ### Задача 6: `shownRoutes` в README
 - Изменить: `README.md:64` — раздел «Контейнер»
 
 Тест: не применим — текст; поведение рецепта закреплено задачей 5.
 
-- [ ] 1. После примера `TabsShell`:
+- [x] 1. После примера `TabsShell`:
   ````markdown
   `scope.shownRoutes` — маршруты стека контейнера, видимые внутри оболочки: один экран или несколько рядом, если так
   решила `SceneStrategy`. Вложенный контейнер — своим маршрутом, диалог не входит. Ширину окна навигация не знает —
@@ -1316,13 +1316,13 @@
   На узком окне панель уезжает вместе со списком и возвращается с ним. Корень вкладки заменён (`Replace`, `NewStack`) —
   проверяется конкретный маршрут: `AppRoute.List in scope.shownRoutes`.
   ````
-- [ ] 2. Коммит
+- [x] 2. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `ContainerScopeSpec`, случай `[Feed, Item(id=7)]`
-- [ ] Крайние случаи обработаны: критерии 5 и 6 из «Обзора»
-- [ ] Документация: `README.md`, раздел «Контейнер»
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `ContainerScopeSpec`, случай `[Feed, Item(id=7)]`
+- [x] Крайние случаи обработаны: критерии 5 и 6 из «Обзора»
+- [x] Документация: `README.md`, раздел «Контейнер»
 
 ## PR 3: запись знает своё место в стеке
 **Объём:** `host/`, `tree/`, их спеки, README, дампы API, порог покрытия; 15 файлов

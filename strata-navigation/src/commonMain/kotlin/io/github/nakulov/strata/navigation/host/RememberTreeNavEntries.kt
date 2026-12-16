@@ -39,23 +39,32 @@ internal fun rememberTreeNavEntries(state: NavigationState, entryFactory: HostEn
     return TreeNavEntries(
         visibleEntries = visibleEntries.map { entry -> entriesByContentKey.getValue(entry.id) },
         shellsByContentKey = visibleEntries.associate { entry ->
-            entry.id to createShells(state.getContainerPath(entry.id), entriesByContentKey)
+            entry.id to createShells(
+                entry,
+                state.getContainerPath(entry.id),
+                entriesByContentKey,
+            )
         },
     )
 }
 
-// В пути только записи-контейнеры: let лишь сужает тип container.
+// В пути только записи-контейнеры: let лишь сужает тип container. Под каждым контейнером — следующий в пути, под
+// последним — сам экран.
 private fun createShells(
+    visibleEntry: StackEntry,
     containerPath: List<StackEntry>,
     entriesByContentKey: Map<Any, NavEntry<Route>>,
 ): List<ContainerShell> {
-    return containerPath.mapNotNull { containerEntry ->
-        containerEntry.container?.let { container ->
-            ContainerShell(
-                entry = entriesByContentKey.getValue(containerEntry.id),
-                containerId = containerEntry.id,
-                container = container,
-            )
+    val shownEntries = containerPath.drop(n = 1) + visibleEntry
+    return containerPath.zip(shownEntries)
+        .mapNotNull { (containerEntry, shownEntry) ->
+            containerEntry.container?.let { container ->
+                ContainerShell(
+                    containerId = containerEntry.id,
+                    shownEntry = shownEntry,
+                    entry = entriesByContentKey.getValue(containerEntry.id),
+                    container = container,
+                )
+            }
         }
-    }
 }
