@@ -142,7 +142,7 @@ PR 5 — пример в демо:
 - PR 3: sheet настраивается
   - [x] Задача 5: оформление задаёт приложение
   - [x] Задача 6: промежуточную высоту задаёт экран
-  - [ ] Задача 7: настройки в README
+  - [x] Задача 7: настройки в README
   - [ ] Приёмка
 - PR 4: пример экрана в sheet
   - [ ] Задача 8: фича и Router примера
@@ -1486,7 +1486,7 @@ PR 5 — пример в демо:
 - Изменить: `strata-navigation/README.md` — ссылка на модуль
 
 Тест: не применим — документация.
-- [ ] 1. `strata-navigation-material3/README.md` — в конец:
+- [x] 1. `strata-navigation-material3/README.md` — в конец:
   ````markdown
 
   ## Высота
@@ -1510,11 +1510,11 @@ PR 5 — пример в демо:
 
   Смена темы видна и в открытом sheet. Отступы и содержимое — дело экрана.
   ````
-- [ ] 2. `strata-navigation/README.md` — в конец абзаца о `NavigatorKey` из задачи 1:
+- [x] 2. `strata-navigation/README.md` — в конец абзаца о `NavigatorKey` из задачи 1:
   ```markdown
   Готовая стратегия для bottom sheet — `strata-navigation-material3`.
   ```
-- [ ] 3. Коммит
+- [x] 3. Коммит
 
 ### Приёмка
 - [ ] Запустить `./gradlew :strata-navigation-material3:check` — `BUILD SUCCESSFUL`

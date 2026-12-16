@@ -34,3 +34,24 @@ MVI экрана о sheet не знает: тот же экран без `Bottom
 
 Закрытие снимает только запись sheet: пока он уезжал, запись сняли — ничего не происходит; открыли другой экран
 поверх — sheet остаётся под ним. Sheet открывает другой sheet — «назад» закрывает верхний, нижний на месте.
+
+## Высота
+
+По умолчанию sheet открывается целиком, и одно «назад» его закрывает. `hasPartialHeight = true` — высокий sheet
+открывается до половины окна и разворачивается свайпом; «назад» на развёрнутом сначала сворачивает его до половины,
+следующее — закрывает. Вместе с `isDismissibleOnSwipe = false` — ошибка: развернуть sheet нечем.
+
+## Оформление
+
+Одно на все sheet приложения — параметры стратегии, по умолчанию из `MaterialTheme`:
+
+```kotlin
+rememberBottomSheetStrategy(
+    shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
+    containerColor = MaterialTheme.colorScheme.surface,
+    maxWidth = 480.dp,
+    dragHandleAction = null,
+)
+```
+
+Смена темы видна и в открытом sheet. Отступы и содержимое — дело экрана.
