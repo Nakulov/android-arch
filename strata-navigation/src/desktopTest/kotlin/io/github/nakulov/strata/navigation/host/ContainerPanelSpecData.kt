@@ -45,9 +45,7 @@ fun makePanelScreens(): Screens {
 }
 
 fun makePanelPushItem(): NavigationCommand.StackCommand {
-    return NavigationCommand.OnChild(
-        command = NavigationCommand.Push(route = TestRoute.Item(id = PANEL_ITEM_KEY)),
-    )
+    return NavigationCommand.OnChild(command = NavigationCommand.Push(route = TestRoute.Item(id = PANEL_ITEM_KEY)))
 }
 
 fun makePanelPopItem(): NavigationCommand.StackCommand {

@@ -16,6 +16,8 @@ const val ABOVE_NOTHING = "Над списком: []"
 const val ABOVE_FIRST_ITEM = "Над списком: [Item(id=1)]"
 const val ABOVE_SECOND_ITEM = "Над списком: [Item(id=2)]"
 const val ABOVE_ITEM_AND_DIALOG = "Над списком: [Item(id=1), Picker]"
+const val ABOVE_FIRST_ITEM_SCREEN = "Элемент 1"
+const val ABOVE_PICKER_SCREEN = "Выбор"
 
 // Список подписывает себя маршрутами над собой; касание меняет открытую деталь на вторую.
 fun makeAboveScreens(): Screens {
@@ -30,7 +32,9 @@ fun makeAboveScreens(): Screens {
                 )
             },
             screen<TestRoute.Item> { route -> BasicText(text = "Элемент ${route.id}") },
-            screen<TestRoute.Picker>(presentation = DialogPresentation()) { _ -> BasicText(text = "Выбор") },
+            screen<TestRoute.Picker>(presentation = DialogPresentation()) { _ ->
+                BasicText(text = ABOVE_PICKER_SCREEN)
+            },
         ),
     )
 }

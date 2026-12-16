@@ -38,33 +38,39 @@ class ContainerScopeSpec : BehaviorSpec({
             arg1 = SCOPE_SHOWN_ITEM,
             arg2 = makeScopePushItem(),
             arg3 = emptyList<SceneStrategy<Route>>(),
+            arg4 = SCOPE_ITEM_SCREEN,
         ),
         case(
             arg1 = SCOPE_SHOWN_PAIR,
             arg2 = makeScopePushItem(),
             arg3 = makeScopePairStrategies(),
+            arg4 = SCOPE_ITEM_SCREEN,
         ),
         case(
             arg1 = SCOPE_SHOWN_FEED,
             arg2 = makeScopePushDialog(),
             arg3 = makeScopePairStrategies(),
+            arg4 = SCOPE_PICKER_SCREEN,
         ),
         case(
             arg1 = SCOPE_SHOWN_FLOW,
             arg2 = makeScopePushFlow(),
             arg3 = emptyList<SceneStrategy<Route>>(),
+            arg4 = SCOPE_ITEM_SCREEN,
         ),
         case(
             arg1 = SCOPE_SHOWN_STEP,
             arg2 = makeScopePushFlow(),
             arg3 = emptyList<SceneStrategy<Route>>(),
+            arg4 = SCOPE_ITEM_SCREEN,
         ),
-    ) { expected, command, strategies ->
+    ) { expected, command, strategies, opened ->
         `when` {
             runComposeUiTest {
                 setContent { StrataNavHost(holder = holder, sceneStrategies = strategies) }
                 holder.execute(command)
                 waitForIdle()
+                onNodeWithText(opened).assertExists()
                 onNodeWithText(expected).assertExists()
             }
             then {

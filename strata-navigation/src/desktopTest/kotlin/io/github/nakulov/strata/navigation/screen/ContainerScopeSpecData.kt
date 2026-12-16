@@ -14,6 +14,8 @@ const val SCOPE_SHOWN_ITEM = "Вкладки: [Item(id=7)]"
 const val SCOPE_SHOWN_PAIR = "Вкладки: [Feed, Item(id=7)]"
 const val SCOPE_SHOWN_FLOW = "Вкладки: [Flow(itemId=7)]"
 const val SCOPE_SHOWN_STEP = "Мастер: [Item(id=7)]"
+const val SCOPE_ITEM_SCREEN = "Элемент"
+const val SCOPE_PICKER_SCREEN = "Выбор"
 
 // Оболочки подписывают себя показанными маршрутами: вкладки и мастер — вложенный контейнер.
 fun makeScopeScreens(): Screens {
@@ -34,8 +36,10 @@ fun makeScopeScreens(): Screens {
                 }
             },
             screen<TestRoute.Feed> { _ -> BasicText(text = "Лента") },
-            screen<TestRoute.Item> { _ -> BasicText(text = "Элемент") },
-            screen<TestRoute.Picker>(presentation = DialogPresentation()) { _ -> BasicText(text = "Выбор") },
+            screen<TestRoute.Item> { _ -> BasicText(text = SCOPE_ITEM_SCREEN) },
+            screen<TestRoute.Picker>(presentation = DialogPresentation()) { _ ->
+                BasicText(text = SCOPE_PICKER_SCREEN)
+            },
         ),
     )
 }
@@ -45,15 +49,11 @@ fun makeScopePairStrategies(): List<SceneStrategy<Route>> {
 }
 
 fun makeScopePushItem(): NavigationCommand.StackCommand {
-    return NavigationCommand.OnChild(
-        command = NavigationCommand.Push(route = TestRoute.Item(id = SCOPE_ITEM_KEY)),
-    )
+    return NavigationCommand.OnChild(command = NavigationCommand.Push(route = TestRoute.Item(id = SCOPE_ITEM_KEY)))
 }
 
 fun makeScopePushFlow(): NavigationCommand.StackCommand {
-    return NavigationCommand.OnChild(
-        command = NavigationCommand.Push(route = TestRoute.Flow(itemId = SCOPE_ITEM_KEY)),
-    )
+    return NavigationCommand.OnChild(command = NavigationCommand.Push(route = TestRoute.Flow(itemId = SCOPE_ITEM_KEY)))
 }
 
 fun makeScopePushDialog(): NavigationCommand.StackCommand {

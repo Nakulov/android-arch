@@ -36,24 +36,28 @@ class LocalRoutesAboveSpec : BehaviorSpec({
             arg1 = "над списком деталь",
             arg2 = makeAbovePushFirstItem(),
             arg3 = ABOVE_FIRST_ITEM,
+            arg4 = ABOVE_FIRST_ITEM_SCREEN,
         ),
         case(
             arg1 = "над деталью ещё один экран",
             arg2 = makeAbovePushItemAndDialog(),
             arg3 = ABOVE_ITEM_AND_DIALOG,
+            arg4 = ABOVE_PICKER_SCREEN,
         ),
         case(
             arg1 = "экран другого стека не входит",
             arg2 = makeAbovePushRootDialog(),
             arg3 = ABOVE_NOTHING,
+            arg4 = ABOVE_PICKER_SCREEN,
         ),
-    ) { _, command, expected ->
+    ) { _, command, expected, opened ->
         `when` {
             runComposeUiTest {
                 setContent { StrataNavHost(holder = holder, sceneStrategies = strategies) }
                 waitForIdle()
                 holder.execute(command)
                 waitForIdle()
+                onNodeWithText(opened).assertExists()
                 onNodeWithText(expected).assertExists()
             }
             then {
@@ -67,6 +71,7 @@ class LocalRoutesAboveSpec : BehaviorSpec({
                 setContent { StrataNavHost(holder = holder, sceneStrategies = strategies) }
                 holder.execute(makeAbovePushFirstItem())
                 waitForIdle()
+                onNodeWithText(ABOVE_FIRST_ITEM).assertExists()
                 holder.back()
                 waitForIdle()
                 onNodeWithText(ABOVE_NOTHING).assertExists()

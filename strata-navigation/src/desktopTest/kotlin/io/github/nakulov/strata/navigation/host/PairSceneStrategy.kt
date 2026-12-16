@@ -9,8 +9,8 @@ import io.github.nakulov.strata.navigation.Route
 
 private const val PAIR_SIZE = 2
 
-// Исключение KT-TEST-6: две верхние записи одного стека рядом — как список и деталь на широком окне, без зависимости
-// от adaptive.
+// Ручная реализация вместо mockk (отступление от KT-KIT-3): стратегия должна собирать настоящую сцену `PairScene`.
+// Две верхние записи одного стека рядом — как список и деталь на широком окне, без зависимости от adaptive.
 class PairSceneStrategy : SceneStrategy<Route> {
 
     override fun SceneStrategyScope<Route>.calculateScene(entries: List<NavEntry<Route>>): Scene<Route>? {
