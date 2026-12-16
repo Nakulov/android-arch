@@ -21,13 +21,34 @@ internal fun makeProfileAddress(): StackAddress {
 }
 
 internal fun makeRootLocation(isTopmost: Boolean): EntryLocation {
-    return EntryLocation(address = StackAddress.Root, isTopmost = isTopmost)
+    return EntryLocation(
+        address = StackAddress.Root,
+        isTopmost = isTopmost,
+        isStackTopmost = true,
+    )
 }
 
 internal fun makeFeedLocation(isTopmost: Boolean): EntryLocation {
-    return EntryLocation(address = makeFeedAddress(), isTopmost = isTopmost)
+    return EntryLocation(
+        address = makeFeedAddress(),
+        isTopmost = isTopmost,
+        isStackTopmost = true,
+    )
 }
 
 internal fun makeProfileLocation(): EntryLocation {
-    return EntryLocation(address = makeProfileAddress(), isTopmost = true)
+    return EntryLocation(
+        address = makeProfileAddress(),
+        isTopmost = true,
+        isStackTopmost = true,
+    )
+}
+
+// Над контейнером открыт экран корня: стек ленты закрыт целиком.
+internal fun makeCoveredFeedLocation(): EntryLocation {
+    return EntryLocation(
+        address = makeFeedAddress(),
+        isTopmost = false,
+        isStackTopmost = false,
+    )
 }

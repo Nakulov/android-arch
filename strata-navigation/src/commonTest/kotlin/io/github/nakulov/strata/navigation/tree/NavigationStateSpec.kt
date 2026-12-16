@@ -53,8 +53,8 @@ class NavigationStateSpec : BehaviorSpec({
         }
     }
     shouldReturnTest(
-        expected = makeFeedLocation(isTopmost = false),
-        options = TestOptions(name = "запись вкладки под экраном корня — не на вершине"),
+        expected = makeCoveredFeedLocation(),
+        options = TestOptions(name = "запись вкладки под экраном корня — не на вершине, и её стек — тоже"),
     ) {
         makeCoveredTreeState().findLocation(ITEM_ID)
     }

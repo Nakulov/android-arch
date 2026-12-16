@@ -109,10 +109,10 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: список меняет деталь командой `OnSelf`
-  - [ ] Задача 1: Место записи сообщает, верхний ли её стек
-  - [ ] Задача 2: Команда `OnSelf`
-  - [ ] Задача 3: `OnSelf` в README
-  - [ ] Приёмка
+  - [x] Задача 1: Место записи сообщает, верхний ли её стек
+  - [x] Задача 2: Команда `OnSelf`
+  - [x] Задача 3: `OnSelf` в README
+  - [x] Приёмка
 - PR 2: оболочка знает видимые экраны
   - [ ] Задача 4: `ContainerScope.shownRoutes`
   - [ ] Задача 5: Панель в одной из двух сцен перехода
@@ -134,7 +134,7 @@
 - Изменить: `main/tree/EntryLocation.kt:5`, `main/tree/EntryTreeWalker.kt:38`
 - Изменить: `test/tree/NavigationStateSpec.kt:55`, `test/tree/NavigationStateSpecData.kt:23-33`
 
-- [ ] 1. Тест: запись вкладки под экраном корня — и её стек не верхний; в остальных случаях стек верхний
+- [x] 1. Тест: запись вкладки под экраном корня — и её стек не верхний; в остальных случаях стек верхний
 
   `NavigationStateSpec.kt` — было:
   ```kotlin
@@ -185,7 +185,7 @@
       )
   }
   ```
-- [ ] 2. Минимальный код: новое поле
+- [x] 2. Минимальный код: новое поле
 
   `EntryLocation.kt` целиком:
   ```kotlin
@@ -208,9 +208,9 @@
       isStackTopmost = isStackTopmost,
   )
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationStateSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationStateSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 2: Команда `OnSelf`
 - Изменить: `main/command/NavigationCommand.kt`, `main/command/CommandReducer.kt`, `main/holder/CreateNavigationHolder.kt`, `main/holder/NavigationHolder.kt:48`, `main/holder/Navigator.kt`
@@ -221,7 +221,7 @@
 
 Задача одна: `when` по `NavigationCommand` исчерпывающий — тип без ветки решателя не компилируется.
 
-- [ ] 1. Тест: обрезка стека, приём и отказ, `OnSelf` на настоящих решателях
+- [x] 1. Тест: обрезка стека, приём и отказ, `OnSelf` на настоящих решателях
 
   `StackTrimmerSpec.kt`:
   ```kotlin
@@ -520,7 +520,7 @@
       )
   }
   ```
-- [ ] 2. Минимальный код: типы команд, обрезка стека, ветка решателя
+- [x] 2. Минимальный код: типы команд, обрезка стека, ветка решателя
 
   `NavigationCommand.kt` целиком:
   ```kotlin
@@ -696,21 +696,21 @@
    * записи не на вершине: список рядом с деталью меняет деталь.
    */
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StackTrimmerSpec*' --tests '*CommandReducerSpec*' --tests '*CreateNavigationHolderSpec*' --tests '*NavigationHolderSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`; в дампах — `NavigationCommand$StackCommand` и `NavigationCommand$OnSelf`
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и дампы вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StackTrimmerSpec*' --tests '*CommandReducerSpec*' --tests '*CreateNavigationHolderSpec*' --tests '*NavigationHolderSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`; в дампах — `NavigationCommand$StackCommand` и `NavigationCommand$OnSelf`
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и дампы вместе
 
 ### Задача 3: `OnSelf` в README
 - Изменить: `README.md:135` — раздел «Команды»
 
 Тест: не применим — текст; проверки языка — тоже.
 
-- [ ] 1. Строка таблицы после `OnChild(command)`:
+- [x] 1. Строка таблицы после `OnChild(command)`:
   ```markdown
   | `OnSelf(command)`                         | снять всё над экраном-источником и выполнить команду на его стеке |
   ```
-- [ ] 2. После абзаца про мастер:
+- [x] 2. После абзаца про мастер:
   ````markdown
   Список и деталь рядом лежат в одном стеке, на вершине — деталь, поэтому обычная команда от списка отклоняется. Деталь
   из списка меняет `OnSelf`:
@@ -729,13 +729,13 @@
   Обёртки и `holder.execute` принимают `NavigationCommand.StackCommand` — любую команду, кроме `OnSelf`: ей нужен
   экран-источник. Функция, которая возвращает команду для обёртки, объявляет этот тип.
   ````
-- [ ] 3. Коммит
+- [x] 3. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `CreateNavigationHolderSpec`, случаи «список открывает ту же деталь через OnSelf»
-- [ ] Крайние случаи обработаны: критерии 2–4 из «Обзора»; критерий 4 проверяет компилятор — обёртки и `NavigationHolder.execute` принимают `StackCommand`, теста нет
-- [ ] Документация: `README.md`, раздел «Команды»
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `CreateNavigationHolderSpec`, случаи «список открывает ту же деталь через OnSelf»
+- [x] Крайние случаи обработаны: критерии 2–4 из «Обзора»; критерий 4 проверяет компилятор — обёртки и `NavigationHolder.execute` принимают `StackCommand`, теста нет
+- [x] Документация: `README.md`, раздел «Команды»
 
 ## PR 2: оболочка знает видимые экраны
 **Объём:** `host/`, `screen/`, их спеки, README, дампы API; 15 файлов

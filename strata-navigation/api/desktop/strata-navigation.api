@@ -30,7 +30,7 @@ public final class io/github/nakulov/strata/navigation/command/IfExists : java/l
 public abstract interface class io/github/nakulov/strata/navigation/command/NavigationCommand {
 }
 
-public final class io/github/nakulov/strata/navigation/command/NavigationCommand$NewStack : io/github/nakulov/strata/navigation/command/NavigationCommand {
+public final class io/github/nakulov/strata/navigation/command/NavigationCommand$NewStack : io/github/nakulov/strata/navigation/command/NavigationCommand$StackCommand {
 	public static final field $stable I
 	public fun <init> (Ljava/util/List;)V
 	public final fun component1 ()Ljava/util/List;
@@ -42,43 +42,55 @@ public final class io/github/nakulov/strata/navigation/command/NavigationCommand
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/nakulov/strata/navigation/command/NavigationCommand$OnChild : io/github/nakulov/strata/navigation/command/NavigationCommand {
+public final class io/github/nakulov/strata/navigation/command/NavigationCommand$OnChild : io/github/nakulov/strata/navigation/command/NavigationCommand$StackCommand {
 	public static final field $stable I
-	public fun <init> (Lio/github/nakulov/strata/navigation/command/NavigationCommand;)V
-	public final fun component1 ()Lio/github/nakulov/strata/navigation/command/NavigationCommand;
-	public final fun copy (Lio/github/nakulov/strata/navigation/command/NavigationCommand;)Lio/github/nakulov/strata/navigation/command/NavigationCommand$OnChild;
-	public static synthetic fun copy$default (Lio/github/nakulov/strata/navigation/command/NavigationCommand$OnChild;Lio/github/nakulov/strata/navigation/command/NavigationCommand;ILjava/lang/Object;)Lio/github/nakulov/strata/navigation/command/NavigationCommand$OnChild;
+	public fun <init> (Lio/github/nakulov/strata/navigation/command/NavigationCommand$StackCommand;)V
+	public final fun component1 ()Lio/github/nakulov/strata/navigation/command/NavigationCommand$StackCommand;
+	public final fun copy (Lio/github/nakulov/strata/navigation/command/NavigationCommand$StackCommand;)Lio/github/nakulov/strata/navigation/command/NavigationCommand$OnChild;
+	public static synthetic fun copy$default (Lio/github/nakulov/strata/navigation/command/NavigationCommand$OnChild;Lio/github/nakulov/strata/navigation/command/NavigationCommand$StackCommand;ILjava/lang/Object;)Lio/github/nakulov/strata/navigation/command/NavigationCommand$OnChild;
 	public fun equals (Ljava/lang/Object;)Z
-	public final fun getCommand ()Lio/github/nakulov/strata/navigation/command/NavigationCommand;
+	public final fun getCommand ()Lio/github/nakulov/strata/navigation/command/NavigationCommand$StackCommand;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/nakulov/strata/navigation/command/NavigationCommand$OnParent : io/github/nakulov/strata/navigation/command/NavigationCommand {
+public final class io/github/nakulov/strata/navigation/command/NavigationCommand$OnParent : io/github/nakulov/strata/navigation/command/NavigationCommand$StackCommand {
 	public static final field $stable I
-	public fun <init> (Lio/github/nakulov/strata/navigation/command/NavigationCommand;)V
-	public final fun component1 ()Lio/github/nakulov/strata/navigation/command/NavigationCommand;
-	public final fun copy (Lio/github/nakulov/strata/navigation/command/NavigationCommand;)Lio/github/nakulov/strata/navigation/command/NavigationCommand$OnParent;
-	public static synthetic fun copy$default (Lio/github/nakulov/strata/navigation/command/NavigationCommand$OnParent;Lio/github/nakulov/strata/navigation/command/NavigationCommand;ILjava/lang/Object;)Lio/github/nakulov/strata/navigation/command/NavigationCommand$OnParent;
+	public fun <init> (Lio/github/nakulov/strata/navigation/command/NavigationCommand$StackCommand;)V
+	public final fun component1 ()Lio/github/nakulov/strata/navigation/command/NavigationCommand$StackCommand;
+	public final fun copy (Lio/github/nakulov/strata/navigation/command/NavigationCommand$StackCommand;)Lio/github/nakulov/strata/navigation/command/NavigationCommand$OnParent;
+	public static synthetic fun copy$default (Lio/github/nakulov/strata/navigation/command/NavigationCommand$OnParent;Lio/github/nakulov/strata/navigation/command/NavigationCommand$StackCommand;ILjava/lang/Object;)Lio/github/nakulov/strata/navigation/command/NavigationCommand$OnParent;
 	public fun equals (Ljava/lang/Object;)Z
-	public final fun getCommand ()Lio/github/nakulov/strata/navigation/command/NavigationCommand;
+	public final fun getCommand ()Lio/github/nakulov/strata/navigation/command/NavigationCommand$StackCommand;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/nakulov/strata/navigation/command/NavigationCommand$OnRoot : io/github/nakulov/strata/navigation/command/NavigationCommand {
+public final class io/github/nakulov/strata/navigation/command/NavigationCommand$OnRoot : io/github/nakulov/strata/navigation/command/NavigationCommand$StackCommand {
 	public static final field $stable I
-	public fun <init> (Lio/github/nakulov/strata/navigation/command/NavigationCommand;)V
-	public final fun component1 ()Lio/github/nakulov/strata/navigation/command/NavigationCommand;
-	public final fun copy (Lio/github/nakulov/strata/navigation/command/NavigationCommand;)Lio/github/nakulov/strata/navigation/command/NavigationCommand$OnRoot;
-	public static synthetic fun copy$default (Lio/github/nakulov/strata/navigation/command/NavigationCommand$OnRoot;Lio/github/nakulov/strata/navigation/command/NavigationCommand;ILjava/lang/Object;)Lio/github/nakulov/strata/navigation/command/NavigationCommand$OnRoot;
+	public fun <init> (Lio/github/nakulov/strata/navigation/command/NavigationCommand$StackCommand;)V
+	public final fun component1 ()Lio/github/nakulov/strata/navigation/command/NavigationCommand$StackCommand;
+	public final fun copy (Lio/github/nakulov/strata/navigation/command/NavigationCommand$StackCommand;)Lio/github/nakulov/strata/navigation/command/NavigationCommand$OnRoot;
+	public static synthetic fun copy$default (Lio/github/nakulov/strata/navigation/command/NavigationCommand$OnRoot;Lio/github/nakulov/strata/navigation/command/NavigationCommand$StackCommand;ILjava/lang/Object;)Lio/github/nakulov/strata/navigation/command/NavigationCommand$OnRoot;
 	public fun equals (Ljava/lang/Object;)Z
-	public final fun getCommand ()Lio/github/nakulov/strata/navigation/command/NavigationCommand;
+	public final fun getCommand ()Lio/github/nakulov/strata/navigation/command/NavigationCommand$StackCommand;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/nakulov/strata/navigation/command/NavigationCommand$Pop : io/github/nakulov/strata/navigation/command/NavigationCommand {
+public final class io/github/nakulov/strata/navigation/command/NavigationCommand$OnSelf : io/github/nakulov/strata/navigation/command/NavigationCommand {
+	public static final field $stable I
+	public fun <init> (Lio/github/nakulov/strata/navigation/command/NavigationCommand$StackCommand;)V
+	public final fun component1 ()Lio/github/nakulov/strata/navigation/command/NavigationCommand$StackCommand;
+	public final fun copy (Lio/github/nakulov/strata/navigation/command/NavigationCommand$StackCommand;)Lio/github/nakulov/strata/navigation/command/NavigationCommand$OnSelf;
+	public static synthetic fun copy$default (Lio/github/nakulov/strata/navigation/command/NavigationCommand$OnSelf;Lio/github/nakulov/strata/navigation/command/NavigationCommand$StackCommand;ILjava/lang/Object;)Lio/github/nakulov/strata/navigation/command/NavigationCommand$OnSelf;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCommand ()Lio/github/nakulov/strata/navigation/command/NavigationCommand$StackCommand;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/nakulov/strata/navigation/command/NavigationCommand$Pop : io/github/nakulov/strata/navigation/command/NavigationCommand$StackCommand {
 	public static final field $stable I
 	public fun <init> ()V
 	public fun <init> (Lio/github/nakulov/strata/navigation/NavigationResult;)V
@@ -92,7 +104,7 @@ public final class io/github/nakulov/strata/navigation/command/NavigationCommand
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/nakulov/strata/navigation/command/NavigationCommand$PopTo : io/github/nakulov/strata/navigation/command/NavigationCommand {
+public final class io/github/nakulov/strata/navigation/command/NavigationCommand$PopTo : io/github/nakulov/strata/navigation/command/NavigationCommand$StackCommand {
 	public static final field $stable I
 	public fun <init> (Lkotlin/reflect/KClass;ZLio/github/nakulov/strata/navigation/NavigationResult;)V
 	public synthetic fun <init> (Lkotlin/reflect/KClass;ZLio/github/nakulov/strata/navigation/NavigationResult;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
@@ -109,7 +121,7 @@ public final class io/github/nakulov/strata/navigation/command/NavigationCommand
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/nakulov/strata/navigation/command/NavigationCommand$Push : io/github/nakulov/strata/navigation/command/NavigationCommand {
+public final class io/github/nakulov/strata/navigation/command/NavigationCommand$Push : io/github/nakulov/strata/navigation/command/NavigationCommand$StackCommand {
 	public static final field $stable I
 	public fun <init> (Lio/github/nakulov/strata/navigation/Route;Lio/github/nakulov/strata/navigation/command/IfExists;)V
 	public synthetic fun <init> (Lio/github/nakulov/strata/navigation/Route;Lio/github/nakulov/strata/navigation/command/IfExists;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
@@ -124,7 +136,7 @@ public final class io/github/nakulov/strata/navigation/command/NavigationCommand
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/nakulov/strata/navigation/command/NavigationCommand$Replace : io/github/nakulov/strata/navigation/command/NavigationCommand {
+public final class io/github/nakulov/strata/navigation/command/NavigationCommand$Replace : io/github/nakulov/strata/navigation/command/NavigationCommand$StackCommand {
 	public static final field $stable I
 	public fun <init> (Lio/github/nakulov/strata/navigation/Route;)V
 	public final fun component1 ()Lio/github/nakulov/strata/navigation/Route;
@@ -136,7 +148,7 @@ public final class io/github/nakulov/strata/navigation/command/NavigationCommand
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/nakulov/strata/navigation/command/NavigationCommand$SelectTab : io/github/nakulov/strata/navigation/command/NavigationCommand {
+public final class io/github/nakulov/strata/navigation/command/NavigationCommand$SelectTab : io/github/nakulov/strata/navigation/command/NavigationCommand$StackCommand {
 	public static final field $stable I
 	public fun <init> (Lio/github/nakulov/strata/navigation/Route;)V
 	public final fun component1 ()Lio/github/nakulov/strata/navigation/Route;
@@ -148,7 +160,7 @@ public final class io/github/nakulov/strata/navigation/command/NavigationCommand
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/nakulov/strata/navigation/command/NavigationCommand$Sequence : io/github/nakulov/strata/navigation/command/NavigationCommand {
+public final class io/github/nakulov/strata/navigation/command/NavigationCommand$Sequence : io/github/nakulov/strata/navigation/command/NavigationCommand$StackCommand {
 	public static final field $stable I
 	public fun <init> (Ljava/util/List;)V
 	public final fun component1 ()Ljava/util/List;
@@ -158,6 +170,9 @@ public final class io/github/nakulov/strata/navigation/command/NavigationCommand
 	public final fun getCommands ()Ljava/util/List;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class io/github/nakulov/strata/navigation/command/NavigationCommand$StackCommand : io/github/nakulov/strata/navigation/command/NavigationCommand {
 }
 
 public abstract interface class io/github/nakulov/strata/navigation/contract/ResultScreenContract : io/github/nakulov/strata/navigation/contract/ScreenContract {
@@ -180,7 +195,7 @@ public final class io/github/nakulov/strata/navigation/holder/DetachedNavigation
 public final class io/github/nakulov/strata/navigation/holder/NavigationHolder {
 	public static final field $stable I
 	public final fun back ()Lio/github/nakulov/strata/navigation/command/CommandResult;
-	public final fun execute (Lio/github/nakulov/strata/navigation/command/NavigationCommand;)Lio/github/nakulov/strata/navigation/command/CommandResult;
+	public final fun execute (Lio/github/nakulov/strata/navigation/command/NavigationCommand$StackCommand;)Lio/github/nakulov/strata/navigation/command/CommandResult;
 	public final fun getState ()Lkotlinx/coroutines/flow/StateFlow;
 }
 
