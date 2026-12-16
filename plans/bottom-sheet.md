@@ -133,7 +133,7 @@ PR 5 — пример в демо:
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: стратегия показа закрывает именно свою запись
   - [x] Задача 1: `Navigator` записи — в её метаданных
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 2: экран показывается в bottom sheet
   - [ ] Задача 2: модуль и закрытие своей записи
   - [ ] Задача 3: запись в `ModalBottomSheet`
@@ -287,10 +287,10 @@ PR 5 — пример в демо:
 - [x] 5. Коммит — тест, код, README и дампы вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `entry.metadata[NavigatorKey]` отдаёт `Navigator` записи
-- [ ] Крайние случаи обработаны: метаданные `Presentation` не потеряны
-- [ ] Документация: `strata-navigation/README.md` — абзац о закрытии из своей стратегии
+- [x] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `entry.metadata[NavigatorKey]` отдаёт `Navigator` записи
+- [x] Крайние случаи обработаны: метаданные `Presentation` не потеряны
+- [x] Документация: `strata-navigation/README.md` — абзац о закрытии из своей стратегии
 
 ## PR 2: экран показывается в bottom sheet
 **Объём:** `strata-navigation-material3` — новый модуль; ≈ 20 файлов, ровно лимит
