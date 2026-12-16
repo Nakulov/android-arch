@@ -135,10 +135,10 @@ PR 5 — пример в демо:
   - [x] Задача 1: `Navigator` записи — в её метаданных
   - [x] Приёмка
 - PR 2: экран показывается в bottom sheet
-  - [ ] Задача 2: модуль и закрытие своей записи
-  - [ ] Задача 3: запись в `ModalBottomSheet`
-  - [ ] Задача 4: README модуля
-  - [ ] Приёмка
+  - [x] Задача 2: модуль и закрытие своей записи
+  - [x] Задача 3: запись в `ModalBottomSheet`
+  - [x] Задача 4: README модуля
+  - [x] Приёмка
 - PR 3: sheet настраивается
   - [ ] Задача 5: оформление задаёт приложение
   - [ ] Задача 6: промежуточную высоту задаёт экран
@@ -302,7 +302,7 @@ PR 5 — пример в демо:
 - Создать: два дампа `strata-navigation-material3/api` — порождаются командой, пока пустые: публичного API ещё нет
 - Создать: `strata-navigation-material3/src/commonTest/kotlin/io/github/nakulov/strata/navigation/material3/scene/BottomSheetCloserSpec.kt`
 
-- [ ] 1. Тест: запись снимается один раз; накрытая — не снимается; снятая — `Navigator` не трогаем
+- [x] 1. Тест: запись снимается один раз; накрытая — не снимается; снятая — `Navigator` не трогаем
 
   ```kotlin
   package io.github.nakulov.strata.navigation.material3.scene
@@ -361,7 +361,7 @@ PR 5 — пример в демо:
       }
   })
   ```
-- [ ] 2. Минимальный код: модуль и закрытие
+- [x] 2. Минимальный код: модуль и закрытие
 
   `settings.gradle.kts`:
   ```diff
@@ -439,9 +439,9 @@ PR 5 — пример в демо:
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation-material3:desktopTest --tests '*BottomSheetCloserSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation-material3:updateLegacyAbi` — созданы два пустых дампа; затем `./gradlew :strata-navigation-material3:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation-material3:desktopTest --tests '*BottomSheetCloserSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation-material3:updateLegacyAbi` — созданы два пустых дампа; затем `./gradlew :strata-navigation-material3:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 3: запись в `ModalBottomSheet`
 Пакет — `io.github.nakulov.strata.navigation.material3`, пути — от `strata-navigation-material3/src`:
@@ -452,7 +452,7 @@ PR 5 — пример в демо:
 - Изменить: два дампа `strata-navigation-material3/api`
 - Создать: `desktopTest/kotlin/io/github/nakulov/strata/navigation/material3/scene/` — `RememberBottomSheetStrategySpec.kt`, `RememberBottomSheetStrategySpecData.kt`, `SheetTestRoute.kt`, `SheetTestResult.kt`, `SheetTestScreen.kt`, `SheetTestHost.kt`, `SheetBackInput.kt`, `SheetGestures.kt`
 
-- [ ] 1. Тест: три закрытия, три запрета, результат, поздняя просьба закрыть, диалог над уезжающим sheet, sheet поверх sheet, единственная запись
+- [x] 1. Тест: три закрытия, три запрета, результат, поздняя просьба закрыть, диалог над уезжающим sheet, sheet поверх sheet, единственная запись
 
   `RememberBottomSheetStrategySpec.kt`:
   ```kotlin
@@ -882,7 +882,7 @@ PR 5 — пример в демо:
       }
   }
   ```
-- [ ] 2. Минимальный код: настройки экрана, стратегия, сцена
+- [x] 2. Минимальный код: настройки экрана, стратегия, сцена
 
   `BottomSheetPresentation.kt`:
   ```kotlin
@@ -1062,15 +1062,15 @@ PR 5 — пример в демо:
       return remember { BottomSheetSceneStrategy() }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation-material3:desktopTest --tests '*RememberBottomSheetStrategySpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation-material3:updateLegacyAbi` — в дампах `BottomSheetPresentation` и `rememberBottomSheetStrategy`; затем `./gradlew :strata-navigation-material3:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест, код и дампы вместе
+- [x] 3. Запустить `./gradlew :strata-navigation-material3:desktopTest --tests '*RememberBottomSheetStrategySpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation-material3:updateLegacyAbi` — в дампах `BottomSheetPresentation` и `rememberBottomSheetStrategy`; затем `./gradlew :strata-navigation-material3:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест, код и дампы вместе
 
 ### Задача 4: README модуля
 - Создать: `strata-navigation-material3/README.md` — как подключить
 
 Тест: не применим — документация.
-- [ ] 1. Создать `README.md`:
+- [x] 1. Создать `README.md`:
   ````markdown
   # strata-navigation-material3
 
@@ -1109,13 +1109,13 @@ PR 5 — пример в демо:
   Закрытие снимает только запись sheet: пока он уезжал, запись сняли — ничего не происходит; открыли другой экран
   поверх — sheet остаётся под ним. Sheet открывает другой sheet — «назад» закрывает верхний, нижний на месте.
   ````
-- [ ] 2. Коммит
+- [x] 2. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-navigation-material3:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: экран с `BottomSheetPresentation` открывается в sheet
-- [ ] Крайние случаи обработаны: запись снята во время анимации; над sheet открыт диалог; sheet поверх sheet — «назад» закрывает верхний; sheet — единственная запись. Не обрабатываем показ вне `StrataNavHost`: записи с `NavigatorKey` создаёт только `HostEntryFactory`, `checkNotNull` в стратегии — защита с понятным текстом, без теста
-- [ ] Документация: `strata-navigation-material3/README.md`
+- [x] Запустить `./gradlew :strata-navigation-material3:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: экран с `BottomSheetPresentation` открывается в sheet
+- [x] Крайние случаи обработаны: запись снята во время анимации; над sheet открыт диалог; sheet поверх sheet — «назад» закрывает верхний; sheet — единственная запись. Не обрабатываем показ вне `StrataNavHost`: записи с `NavigatorKey` создаёт только `HostEntryFactory`, `checkNotNull` в стратегии — защита с понятным текстом, без теста
+- [x] Документация: `strata-navigation-material3/README.md`
 
 ## PR 3: sheet настраивается
 **Объём:** `strata-navigation-material3` — оформление у приложения, промежуточная высота у экрана; ≈ 15 файлов
