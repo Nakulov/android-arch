@@ -146,6 +146,33 @@ class RememberBottomSheetStrategySpec : BehaviorSpec({
         }
     }
 
+    given(name = "«назад» на развёрнутом sheet с промежуточной высотой") {
+        val tallHolder = testNavigationHolder(
+            makeSheetScreens(BottomSheetPresentation(hasPartialHeight = true), SHEET_TALL_HEIGHT),
+            SheetTestRoute.Home,
+            logger,
+        )
+        `when` {
+            runComposeUiTest {
+                setContent { SheetTestHost(tallHolder, backInput) }
+                onNodeWithText(HOME_LABEL).performClick()
+                onNodeWithText(UNDER_LABEL).performClick()
+                waitForIdle()
+                gestures.expand(this)
+                waitForIdle()
+                gestures.back(this)
+                waitForIdle()
+                onNodeWithText(SHEET_LABEL).assertExists()
+                gestures.back(this)
+                waitForIdle()
+                then {
+                    onNodeWithText(SHEET_LABEL).assertDoesNotExist()
+                    onNodeWithText(UNDER_LABEL).assertExists()
+                }
+            }
+        }
+    }
+
     given(name = "оформление приложения сменилось при открытом sheet") {
         val handleText = mutableStateOf(SHEET_HANDLE)
         `when` {

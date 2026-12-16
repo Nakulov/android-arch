@@ -10,6 +10,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeDown
+import androidx.compose.ui.test.swipeUp
 import io.github.nakulov.strata.navigation.holder.NavigationHolder
 
 // Действия пользователя с sheet: открыть и закрыть. Sheet — последний корень: у него своё окно.
@@ -45,5 +46,10 @@ internal class SheetGestures(
     fun swipe(test: ComposeUiTest) {
         test.onNodeWithText(SHEET_LABEL)
             .performTouchInput { swipeDown(startY = top, endY = top + SHEET_SWIPE_DISTANCE) }
+    }
+
+    fun expand(test: ComposeUiTest) {
+        test.onNodeWithText(SHEET_LABEL)
+            .performTouchInput { swipeUp(startY = top, endY = top - SHEET_SWIPE_DISTANCE) }
     }
 }

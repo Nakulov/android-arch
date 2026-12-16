@@ -18,11 +18,15 @@ import io.github.nakulov.strata.navigation.host.LocalResultReceiver
 
 // Экран теста sheet: касание надписи label выполняет команду, касание «label: результат» забирает результат записи.
 @Composable
-internal fun SheetTestScreen(label: String, command: NavigationCommand) {
+internal fun SheetTestScreen(
+    label: String,
+    command: NavigationCommand,
+    height: Int = SHEET_LOW_HEIGHT,
+) {
     val navigator = LocalNavigator.current
     val receiver = LocalResultReceiver.current
     var result by remember { mutableStateOf<NavigationResult?>(value = null) }
-    Column(modifier = Modifier.height(SHEET_LOW_HEIGHT.dp)) {
+    Column(modifier = Modifier.height(height.dp)) {
         BasicText(text = label, modifier = Modifier.clickable { navigator.execute(command) })
         BasicText(
             text = label + SHEET_RESULT_SEPARATOR + result,

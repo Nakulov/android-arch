@@ -65,7 +65,7 @@ internal class BottomSheetScene(
         val scope = rememberCoroutineScope()
         val sheetState = rememberBottomSheetState(
             initialValue = SheetValue.Hidden,
-            enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
+            enabledValues = getEnabledValues(),
         )
         SideEffect { shownSheetState = sheetState }
         val style = styleState.value
@@ -93,6 +93,14 @@ internal class BottomSheetScene(
             CompositionLocalProvider(LocalLifecycleOwner provides lifecycleOwner) {
                 entry.Content()
             }
+        }
+    }
+
+    private fun getEnabledValues(): Set<SheetValue> {
+        return if (presentation.hasPartialHeight) {
+            setOf(SheetValue.Hidden, SheetValue.PartiallyExpanded, SheetValue.Expanded)
+        } else {
+            setOf(SheetValue.Hidden, SheetValue.Expanded)
         }
     }
 }

@@ -141,7 +141,7 @@ PR 5 — пример в демо:
   - [x] Приёмка
 - PR 3: sheet настраивается
   - [x] Задача 5: оформление задаёт приложение
-  - [ ] Задача 6: промежуточную высоту задаёт экран
+  - [x] Задача 6: промежуточную высоту задаёт экран
   - [ ] Задача 7: настройки в README
   - [ ] Приёмка
 - PR 4: пример экрана в sheet
@@ -1339,7 +1339,7 @@ PR 5 — пример в демо:
 - Изменить: два дампа `strata-navigation-material3/api`
 - Создать: `strata-navigation-material3/src/commonTest/kotlin/io/github/nakulov/strata/navigation/material3/presentation/BottomSheetPresentationSpec.kt`
 
-- [ ] 1. Тест: настройки доходят до метаданных; высота без свайпа — ошибка; «назад» сначала сворачивает, потом закрывает
+- [x] 1. Тест: настройки доходят до метаданных; высота без свайпа — ошибка; «назад» сначала сворачивает, потом закрывает
 
   `BottomSheetPresentationSpec.kt`:
   ```kotlin
@@ -1432,7 +1432,7 @@ PR 5 — пример в демо:
       }
 
   ```
-- [ ] 2. Минимальный код: настройка и высоты
+- [x] 2. Минимальный код: настройка и высоты
 
   `BottomSheetPresentation.kt`:
   ```diff
@@ -1477,9 +1477,9 @@ PR 5 — пример в демо:
           }
       }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation-material3:desktopTest` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation-material3:updateLegacyAbi`, затем `./gradlew :strata-navigation-material3:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест, код и дампы вместе
+- [x] 3. Запустить `./gradlew :strata-navigation-material3:desktopTest` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation-material3:updateLegacyAbi`, затем `./gradlew :strata-navigation-material3:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест, код и дампы вместе
 
 ### Задача 7: настройки в README
 - Изменить: `strata-navigation-material3/README.md` — оформление и высота

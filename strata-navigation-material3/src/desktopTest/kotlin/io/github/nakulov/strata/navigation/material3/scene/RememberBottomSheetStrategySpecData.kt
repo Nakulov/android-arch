@@ -21,8 +21,11 @@ const val SHEET_SWIPE_DISTANCE = 600f
 const val SHEET_HALF_HIDE_MILLIS = 64L
 const val SHEET_LOW_HEIGHT = 200
 
+// Выше половины окна теста: у sheet есть промежуточная высота.
+const val SHEET_TALL_HEIGHT = 700
+
 // Главный открывает экран под sheet, тот — sheet, sheet закрывается с результатом.
-fun makeSheetScreens(presentation: BottomSheetPresentation): Screens {
+fun makeSheetScreens(presentation: BottomSheetPresentation, sheetHeight: Int = SHEET_LOW_HEIGHT): Screens {
     return Screens(
         setOf(
             screen<SheetTestRoute.Home> { _ ->
@@ -35,6 +38,7 @@ fun makeSheetScreens(presentation: BottomSheetPresentation): Screens {
                 SheetTestScreen(
                     label = SHEET_LABEL,
                     command = NavigationCommand.Pop(result = SheetTestResult(id = SHEET_RESULT_ID)),
+                    height = sheetHeight,
                 )
             },
             screen<SheetTestRoute.Dialog>(presentation = DialogPresentation()) { _ ->
