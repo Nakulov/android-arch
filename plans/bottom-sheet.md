@@ -145,9 +145,9 @@ PR 5 — пример в демо:
   - [x] Задача 7: настройки в README
   - [x] Приёмка
 - PR 4: пример экрана в sheet
-  - [ ] Задача 8: фича и Router примера
-  - [ ] Задача 9: экраны примера
-  - [ ] Приёмка
+  - [x] Задача 8: фича и Router примера
+  - [x] Задача 9: экраны примера
+  - [x] Приёмка
 - PR 5: пример открывается из демо
   - [ ] Задача 10: пункт «Пример: sheet»
   - [ ] Приёмка
@@ -1534,7 +1534,7 @@ PR 5 — пример в демо:
 - Создать: `commonMain/kotlin/io/github/nakulov/strata/sample/sheet/screen/` — `SheetActions.kt`, `SheetRouter.kt`
 - Создать: `desktopTest/kotlin/io/github/nakulov/strata/sample/sheet/feature/SheetFeatureSpec.kt`, `desktopTest/kotlin/io/github/nakulov/strata/sample/sheet/screen/SheetRouterSpec.kt`
 
-- [ ] 1. Тест: счёт растёт и уходит в News; Router закрывает sheet с результатом
+- [x] 1. Тест: счёт растёт и уходит в News; Router закрывает sheet с результатом
 
   `SheetFeatureSpec.kt`:
   ```kotlin
@@ -1618,7 +1618,7 @@ PR 5 — пример в демо:
       }
   })
   ```
-- [ ] 2. Минимальный код: модуль, фича, Router
+- [x] 2. Минимальный код: модуль, фича, Router
 
   `settings.gradle.kts`:
   ```diff
@@ -1813,9 +1813,9 @@ PR 5 — пример в демо:
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:sheet:desktopTest` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:sheet:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :sample:sheet:desktopTest` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:sheet:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 9: экраны примера
 Пути — от `sample/sheet/src`:
@@ -1826,7 +1826,7 @@ PR 5 — пример в демо:
 - Изменить: `sample/sheet/build.gradle.kts` — порог покрытия
 - Создать: `desktopTest/kotlin/io/github/nakulov/strata/sample/sheet/SheetScreensSpec.kt`, `SheetScreensSpecData.kt`
 
-- [ ] 1. Тест: sheet поверх экрана; завершён — экран под ним показывает результат
+- [x] 1. Тест: sheet поверх экрана; завершён — экран под ним показывает результат
 
   `SheetScreensSpecData.kt`:
   ```kotlin
@@ -1913,7 +1913,7 @@ PR 5 — пример в демо:
       }
   })
   ```
-- [ ] 2. Минимальный код: маршруты, экран в sheet, экран под ним
+- [x] 2. Минимальный код: маршруты, экран в sheet, экран под ним
 
   `sample/sheet/build.gradle.kts`:
   ```diff
@@ -2128,14 +2128,14 @@ PR 5 — пример в демо:
       )
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:sheet:desktopTest --tests '*SheetScreensSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:sheet:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :sample:sheet:desktopTest --tests '*SheetScreensSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:sheet:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :sample:sheet:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: пример показывает экран с фичей, ViewModel и Router в sheet
-- [ ] Крайние случаи обработаны: результат приходит экрану, который виден под sheet
+- [x] Запустить `./gradlew :sample:sheet:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: пример показывает экран с фичей, ViewModel и Router в sheet
+- [x] Крайние случаи обработаны: результат приходит экрану, который виден под sheet
 
 ## PR 5: пример открывается из демо
 **Объём:** `sample/app-android`, `sample/app-desktop` — пункт меню и стратегия; ≈ 8 файлов
