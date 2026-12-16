@@ -7,10 +7,8 @@ import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 import io.github.nakulov.strata.navigation.holder.NavigationHolder
 import io.github.nakulov.strata.navigation.host.StrataNavHost
 
-/**
- * Хост со стратегией sheet; [backInput] подключён к диспетчеру «назад» композиции на время её жизни, [handleText] —
- * полоска приложения вместо полоски Material3.
- */
+// Хост со стратегией sheet; backInput подключён к диспетчеру «назад» композиции на время её жизни, handleText —
+// полоска приложения вместо полоски Material3.
 @Composable
 internal fun SheetTestHost(
     holder: NavigationHolder,
