@@ -140,10 +140,10 @@ PR 5 — пример в демо:
   - [x] Задача 4: README модуля
   - [x] Приёмка
 - PR 3: sheet настраивается
-  - [ ] Задача 5: оформление задаёт приложение
-  - [ ] Задача 6: промежуточную высоту задаёт экран
-  - [ ] Задача 7: настройки в README
-  - [ ] Приёмка
+  - [x] Задача 5: оформление задаёт приложение
+  - [x] Задача 6: промежуточную высоту задаёт экран
+  - [x] Задача 7: настройки в README
+  - [x] Приёмка
 - PR 4: пример экрана в sheet
   - [ ] Задача 8: фича и Router примера
   - [ ] Задача 9: экраны примера
@@ -1127,7 +1127,7 @@ PR 5 — пример в демо:
 - Изменить: `RememberBottomSheetStrategySpec.kt`, `RememberBottomSheetStrategySpecData.kt`, `SheetTestHost.kt`
 - Изменить: два дампа `strata-navigation-material3/api`
 
-- [ ] 1. Тест: смена оформления видна в открытом sheet; без свайпа полоски нет
+- [x] 1. Тест: смена оформления видна в открытом sheet; без свайпа полоски нет
 
   `RememberBottomSheetStrategySpecData.kt` — после `UPPER_LABEL`:
   ```kotlin
@@ -1214,7 +1214,7 @@ PR 5 — пример в демо:
       }
 
   ```
-- [ ] 2. Минимальный код: оформление в `State`, сцена читает его при отрисовке
+- [x] 2. Минимальный код: оформление в `State`, сцена читает его при отрисовке
 
   `BottomSheetStyle.kt`:
   ```kotlin
@@ -1328,9 +1328,9 @@ PR 5 — пример в демо:
   -            dragHandle = dragHandleAction.takeIf { presentation.isDismissibleOnSwipe },
   +            dragHandle = style.dragHandleAction.takeIf { presentation.isDismissibleOnSwipe },
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation-material3:desktopTest --tests '*RememberBottomSheetStrategySpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation-material3:updateLegacyAbi`, затем `./gradlew :strata-navigation-material3:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест, код и дампы вместе
+- [x] 3. Запустить `./gradlew :strata-navigation-material3:desktopTest --tests '*RememberBottomSheetStrategySpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation-material3:updateLegacyAbi`, затем `./gradlew :strata-navigation-material3:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест, код и дампы вместе
 
 ### Задача 6: промежуточную высоту задаёт экран
 - Изменить: `BottomSheetPresentation.kt` — `hasPartialHeight` и запрет сочетания
@@ -1339,7 +1339,7 @@ PR 5 — пример в демо:
 - Изменить: два дампа `strata-navigation-material3/api`
 - Создать: `strata-navigation-material3/src/commonTest/kotlin/io/github/nakulov/strata/navigation/material3/presentation/BottomSheetPresentationSpec.kt`
 
-- [ ] 1. Тест: настройки доходят до метаданных; высота без свайпа — ошибка; «назад» сначала сворачивает, потом закрывает
+- [x] 1. Тест: настройки доходят до метаданных; высота без свайпа — ошибка; «назад» сначала сворачивает, потом закрывает
 
   `BottomSheetPresentationSpec.kt`:
   ```kotlin
@@ -1432,7 +1432,7 @@ PR 5 — пример в демо:
       }
 
   ```
-- [ ] 2. Минимальный код: настройка и высоты
+- [x] 2. Минимальный код: настройка и высоты
 
   `BottomSheetPresentation.kt`:
   ```diff
@@ -1477,16 +1477,16 @@ PR 5 — пример в демо:
           }
       }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation-material3:desktopTest` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation-material3:updateLegacyAbi`, затем `./gradlew :strata-navigation-material3:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест, код и дампы вместе
+- [x] 3. Запустить `./gradlew :strata-navigation-material3:desktopTest` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation-material3:updateLegacyAbi`, затем `./gradlew :strata-navigation-material3:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест, код и дампы вместе
 
 ### Задача 7: настройки в README
 - Изменить: `strata-navigation-material3/README.md` — оформление и высота
 - Изменить: `strata-navigation/README.md` — ссылка на модуль
 
 Тест: не применим — документация.
-- [ ] 1. `strata-navigation-material3/README.md` — в конец:
+- [x] 1. `strata-navigation-material3/README.md` — в конец:
   ````markdown
 
   ## Высота
@@ -1510,17 +1510,17 @@ PR 5 — пример в демо:
 
   Смена темы видна и в открытом sheet. Отступы и содержимое — дело экрана.
   ````
-- [ ] 2. `strata-navigation/README.md` — в конец абзаца о `NavigatorKey` из задачи 1:
+- [x] 2. `strata-navigation/README.md` — в конец абзаца о `NavigatorKey` из задачи 1:
   ```markdown
   Готовая стратегия для bottom sheet — `strata-navigation-material3`.
   ```
-- [ ] 3. Коммит
+- [x] 3. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-navigation-material3:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: параметры стратегии меняют вид sheet, `hasPartialHeight` — высоту
-- [ ] Крайние случаи обработаны: оформление сменилось при открытом sheet; высота без свайпа — ошибка
-- [ ] Документация: оба README
+- [x] Запустить `./gradlew :strata-navigation-material3:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: параметры стратегии меняют вид sheet, `hasPartialHeight` — высоту
+- [x] Крайние случаи обработаны: оформление сменилось при открытом sheet; высота без свайпа — ошибка
+- [x] Документация: оба README
 
 ## PR 4: пример экрана в sheet
 **Объём:** `sample/sheet` — полный MVI; ≈ 20 файлов, ровно лимит

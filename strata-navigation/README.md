@@ -122,7 +122,7 @@ setContent {
 
 Своя `SceneStrategy` закрывает запись её же `Navigator` — `entry.metadata[NavigatorKey]`: `Pop` снимает только эту
 запись. `onBack` из `SceneStrategyScope` снимает верхнюю, какой бы она ни была, — после анимации закрытия это уже
-может быть другой экран.
+может быть другой экран. Готовая стратегия для bottom sheet — `strata-navigation-material3`.
 
 Запись видит lifecycle владельца хоста — Activity или окна — в `LocalNavHostLifecycleOwner`: свой `LocalLifecycleOwner`
 записи Navigation 3 останавливает и при переходе, раньше ухода записи из композиции; lifecycle владельца

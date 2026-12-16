@@ -11,6 +11,8 @@ const val UNDER_LABEL = "Под sheet"
 const val SHEET_LABEL = "Sheet"
 const val DIALOG_LABEL = "Диалог"
 const val UPPER_LABEL = "Верхний sheet"
+const val SHEET_HANDLE = "Полоска"
+const val SHEET_NEW_HANDLE = "Новая полоска"
 const val SHEET_RESULT_SEPARATOR = ": "
 const val UNDER_NO_RESULT = "Под sheet: null"
 const val UNDER_RESULT = "Под sheet: SheetTestResult(id=7)"
@@ -19,8 +21,11 @@ const val SHEET_SWIPE_DISTANCE = 600f
 const val SHEET_HALF_HIDE_MILLIS = 64L
 const val SHEET_LOW_HEIGHT = 200
 
+// Выше половины окна теста: у sheet есть промежуточная высота.
+const val SHEET_TALL_HEIGHT = 700
+
 // Главный открывает экран под sheet, тот — sheet, sheet закрывается с результатом.
-fun makeSheetScreens(presentation: BottomSheetPresentation): Screens {
+fun makeSheetScreens(presentation: BottomSheetPresentation, sheetHeight: Int = SHEET_LOW_HEIGHT): Screens {
     return Screens(
         setOf(
             screen<SheetTestRoute.Home> { _ ->
@@ -33,6 +38,7 @@ fun makeSheetScreens(presentation: BottomSheetPresentation): Screens {
                 SheetTestScreen(
                     label = SHEET_LABEL,
                     command = NavigationCommand.Pop(result = SheetTestResult(id = SHEET_RESULT_ID)),
+                    height = sheetHeight,
                 )
             },
             screen<SheetTestRoute.Dialog>(presentation = DialogPresentation()) { _ ->
