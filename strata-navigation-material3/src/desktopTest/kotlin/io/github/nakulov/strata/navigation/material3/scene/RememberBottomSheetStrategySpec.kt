@@ -39,10 +39,7 @@ class RememberBottomSheetStrategySpec : BehaviorSpec({
     ) { _, dismissConsumer ->
         `when` {
             runComposeUiTest {
-                setContent { SheetTestHost(holder, backInput) }
-                onNodeWithText(HOME_LABEL).performClick()
-                onNodeWithText(UNDER_LABEL).performClick()
-                waitForIdle()
+                gestures.open(this, holder)
                 dismissConsumer(this)
                 waitForIdle()
                 onNodeWithText(UNDER_NO_RESULT).performClick()
@@ -80,10 +77,7 @@ class RememberBottomSheetStrategySpec : BehaviorSpec({
         )
         `when` {
             runComposeUiTest {
-                setContent { SheetTestHost(strictHolder, backInput) }
-                onNodeWithText(HOME_LABEL).performClick()
-                onNodeWithText(UNDER_LABEL).performClick()
-                waitForIdle()
+                gestures.open(this, strictHolder)
                 dismissConsumer(this)
                 waitForIdle()
                 then {
@@ -96,9 +90,7 @@ class RememberBottomSheetStrategySpec : BehaviorSpec({
     given(name = "экран sheet закрылся с результатом") {
         `when` {
             runComposeUiTest {
-                setContent { SheetTestHost(holder, backInput) }
-                onNodeWithText(HOME_LABEL).performClick()
-                onNodeWithText(UNDER_LABEL).performClick()
+                gestures.open(this, holder)
                 onNodeWithText(SHEET_LABEL).performClick()
                 waitForIdle()
                 onNodeWithText(UNDER_NO_RESULT).performClick()
@@ -114,13 +106,8 @@ class RememberBottomSheetStrategySpec : BehaviorSpec({
     given(name = "запись снята, пока sheet уезжает после касания мимо") {
         `when` {
             runComposeUiTest {
-                setContent { SheetTestHost(holder, backInput) }
-                onNodeWithText(HOME_LABEL).performClick()
-                onNodeWithText(UNDER_LABEL).performClick()
-                waitForIdle()
-                mainClock.autoAdvance = false
-                gestures.clickOutside(this)
-                mainClock.advanceTimeBy(SHEET_HALF_HIDE_MILLIS)
+                gestures.open(this, holder)
+                gestures.startClickOutside(this)
                 holder.execute(NavigationCommand.Pop())
                 mainClock.autoAdvance = true
                 waitForIdle()
@@ -140,13 +127,8 @@ class RememberBottomSheetStrategySpec : BehaviorSpec({
         )
         `when` {
             runComposeUiTest {
-                setContent { SheetTestHost(coveredHolder, backInput) }
-                onNodeWithText(HOME_LABEL).performClick()
-                onNodeWithText(UNDER_LABEL).performClick()
-                waitForIdle()
-                mainClock.autoAdvance = false
-                gestures.clickOutside(this)
-                mainClock.advanceTimeBy(SHEET_HALF_HIDE_MILLIS)
+                gestures.open(this, coveredHolder)
+                gestures.startClickOutside(this)
                 coveredHolder.execute(NavigationCommand.Push(route = SheetTestRoute.Dialog))
                 mainClock.autoAdvance = true
                 waitForIdle()
@@ -166,10 +148,7 @@ class RememberBottomSheetStrategySpec : BehaviorSpec({
     given(name = "«назад» на sheet поверх другого sheet") {
         `when` {
             runComposeUiTest {
-                setContent { SheetTestHost(holder, backInput) }
-                onNodeWithText(HOME_LABEL).performClick()
-                onNodeWithText(UNDER_LABEL).performClick()
-                waitForIdle()
+                gestures.open(this, holder)
                 holder.execute(NavigationCommand.Push(route = SheetTestRoute.UpperSheet))
                 waitForIdle()
                 onNodeWithText(UPPER_LABEL).assertExists()

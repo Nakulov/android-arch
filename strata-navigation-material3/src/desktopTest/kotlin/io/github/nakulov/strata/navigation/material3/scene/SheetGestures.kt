@@ -7,14 +7,30 @@ import androidx.compose.ui.test.click
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeDown
+import io.github.nakulov.strata.navigation.holder.NavigationHolder
 
-// Способы, которыми пользователь закрывает sheet. Sheet — последний корень: у него своё окно.
+// Действия пользователя с sheet: открыть и закрыть. Sheet — последний корень: у него своё окно.
 @OptIn(ExperimentalTestApi::class)
 internal class SheetGestures(
     private val backInput: SheetBackInput,
 ) {
+
+    fun open(test: ComposeUiTest, holder: NavigationHolder) {
+        test.setContent { SheetTestHost(holder, backInput) }
+        test.onNodeWithText(HOME_LABEL).performClick()
+        test.onNodeWithText(UNDER_LABEL).performClick()
+        test.waitForIdle()
+    }
+
+    // Касание мимо без доводки анимации: sheet остаётся на полпути вниз.
+    fun startClickOutside(test: ComposeUiTest) {
+        test.mainClock.autoAdvance = false
+        clickOutside(test)
+        test.mainClock.advanceTimeBy(SHEET_HALF_HIDE_MILLIS)
+    }
 
     fun back(test: ComposeUiTest) {
         test.runOnIdle { backInput.back() }

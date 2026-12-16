@@ -24,16 +24,10 @@ fun makeSheetScreens(presentation: BottomSheetPresentation): Screens {
     return Screens(
         setOf(
             screen<SheetTestRoute.Home> { _ ->
-                SheetTestScreen(
-                    label = HOME_LABEL,
-                    command = NavigationCommand.Push(route = SheetTestRoute.Under),
-                )
+                SheetTestScreen(label = HOME_LABEL, command = NavigationCommand.Push(route = SheetTestRoute.Under))
             },
             screen<SheetTestRoute.Under> { _ ->
-                SheetTestScreen(
-                    label = UNDER_LABEL,
-                    command = NavigationCommand.Push(route = SheetTestRoute.Sheet),
-                )
+                SheetTestScreen(label = UNDER_LABEL, command = NavigationCommand.Push(route = SheetTestRoute.Sheet))
             },
             screen<SheetTestRoute.Sheet, SheetTestResult>(presentation = presentation) { _ ->
                 SheetTestScreen(
@@ -42,16 +36,10 @@ fun makeSheetScreens(presentation: BottomSheetPresentation): Screens {
                 )
             },
             screen<SheetTestRoute.Dialog>(presentation = DialogPresentation()) { _ ->
-                SheetTestScreen(
-                    label = DIALOG_LABEL,
-                    command = NavigationCommand.Pop(),
-                )
+                SheetTestScreen(label = DIALOG_LABEL, command = NavigationCommand.Pop())
             },
             screen<SheetTestRoute.UpperSheet>(presentation = presentation) { _ ->
-                SheetTestScreen(
-                    label = UPPER_LABEL,
-                    command = NavigationCommand.Pop(),
-                )
+                SheetTestScreen(label = UPPER_LABEL, command = NavigationCommand.Pop())
             },
         ),
     )

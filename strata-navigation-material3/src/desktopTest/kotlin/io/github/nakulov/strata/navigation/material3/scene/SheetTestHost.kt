@@ -6,7 +6,7 @@ import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 import io.github.nakulov.strata.navigation.holder.NavigationHolder
 import io.github.nakulov.strata.navigation.host.StrataNavHost
 
-/** Хост со стратегией sheet; [backInput] подключён к диспетчеру «назад» композиции на время её жизни. */
+// Хост со стратегией sheet; backInput подключён к диспетчеру «назад» композиции на время её жизни.
 @Composable
 internal fun SheetTestHost(holder: NavigationHolder, backInput: SheetBackInput) {
     val owner = checkNotNull(LocalNavigationEventDispatcherOwner.current) { "Нет владельца диспетчера «назад»" }
