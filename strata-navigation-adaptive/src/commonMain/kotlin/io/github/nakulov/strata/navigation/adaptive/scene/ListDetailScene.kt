@@ -30,7 +30,12 @@ internal data class ListDetailScene(
                 secondary = PaneAdaptedValue.Expanded,
                 tertiary = PaneAdaptedValue.Hidden,
             ),
-            listPane = { Box { panes.list.Content() } },
+            listPane = {
+                Box {
+                    panes.list
+                        .Content()
+                }
+            },
             detailPane = { Box { DetailContent(panes) } },
         )
     }

@@ -1,7 +1,6 @@
 package io.github.nakulov.strata.navigation.adaptive.presentation
 
 import androidx.compose.runtime.Composable
-import androidx.navigation3.runtime.NavMetadataKey
 import androidx.navigation3.runtime.metadata
 import io.github.nakulov.strata.navigation.screen.Presentation
 
@@ -16,8 +15,6 @@ public class ListPanePresentation(
 ) : Presentation {
 
     // По ключу стратегия узнаёт список и берёт его заглушку.
-    internal companion object Key : NavMetadataKey<ListPanePresentation>
-
     override val metadata: Map<String, Any>
-        get() = metadata { put(Key, this@ListPanePresentation) }
+        get() = metadata { put(ListPaneKey, this@ListPanePresentation) }
 }

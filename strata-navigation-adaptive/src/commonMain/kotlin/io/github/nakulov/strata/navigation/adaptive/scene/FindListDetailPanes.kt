@@ -4,7 +4,7 @@ import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.runtime.get
 import io.github.nakulov.strata.navigation.Route
 import io.github.nakulov.strata.navigation.adaptive.presentation.DetailPaneKey
-import io.github.nakulov.strata.navigation.adaptive.presentation.ListPanePresentation
+import io.github.nakulov.strata.navigation.adaptive.presentation.ListPaneKey
 import io.github.nakulov.strata.navigation.host.StackKey
 
 // Решает верхняя запись, иначе рядом со списком окажется чужая деталь: список — он и заглушка; деталь — она и
@@ -13,7 +13,7 @@ internal fun findListDetailPanes(entries: List<NavEntry<Route>>): ListDetailPane
     val top = entries.lastOrNull()
     val base = entries.lastOrNull { entry -> entry.metadata[DetailPaneKey] == null }
     val presentation = base?.metadata
-        ?.get(ListPanePresentation.Key)
+        ?.get(ListPaneKey)
     if (top == null || base == null || presentation == null) return null
     return ListDetailPanes(
         list = base,
