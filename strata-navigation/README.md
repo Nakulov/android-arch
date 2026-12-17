@@ -133,6 +133,9 @@ setContent {
 переходы — `StrataTransitions(forwardFunction, backwardFunction, predictiveBackFunction)`, по умолчанию —
 `StrataTransitions.default`.
 
+Переход — только между разными верхними записями. Стратегия показала ту же верхнюю запись иначе (окно стало шире, и
+список встал рядом с деталью) — раскладка меняется сразу, без анимации.
+
 Своя `SceneStrategy` закрывает запись её же `Navigator` — `entry.metadata[NavigatorKey]`: `Pop` снимает только эту
 запись. `onBack` из `SceneStrategyScope` снимает верхнюю, какой бы она ни была, — после анимации закрытия это уже
 может быть другой экран. Готовая стратегия для bottom sheet — `strata-navigation-material3`.
