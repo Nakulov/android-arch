@@ -13,3 +13,7 @@ public final class io/github/nakulov/strata/navigation/adaptive/presentation/Lis
 	public fun getMetadata ()Ljava/util/Map;
 }
 
+public final class io/github/nakulov/strata/navigation/adaptive/scene/RememberListDetailStrategyKt {
+	public static final fun rememberListDetailStrategy (Landroidx/compose/runtime/Composer;I)Landroidx/navigation3/scene/SceneStrategy;
+}
+

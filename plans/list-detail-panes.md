@@ -136,7 +136,7 @@ PR 4 — пример в демо (19 файлов):
   - [x] Приёмка
 - PR 2: список и деталь стоят рядом на широком окне
   - [x] Задача 2: Роли экранов и выбор пары
-  - [ ] Задача 3: Показ пары
+  - [x] Задача 3: Показ пары
   - [ ] Приёмка
 - PR 3: деталь сменяется плавно
   - [ ] Задача 4: Правая панель с проявлением и жестом «назад»
@@ -652,7 +652,7 @@ PR 4 — пример в демо (19 файлов):
 - Создать: `…/scene/RememberListDetailStrategySpec.kt`, `RememberListDetailStrategySpecData.kt`, `PaneTestRoute.kt`, `PaneTestScreen.kt`, `PaneTestHost.kt` (`desktopTest`) — ширина, «назад», sheet, смена ширины
 - Изменить (порождается): дампы API
 
-- [ ] 1. Тест — файлы в `strata-navigation-adaptive/src/desktopTest/kotlin/io/github/nakulov/strata/navigation/adaptive/scene/`
+- [x] 1. Тест — файлы в `strata-navigation-adaptive/src/desktopTest/kotlin/io/github/nakulov/strata/navigation/adaptive/scene/`
 
   `PaneTestRoute.kt`:
   ```kotlin
@@ -1000,7 +1000,7 @@ PR 4 — пример в демо (19 файлов):
       }
   })
   ```
-- [ ] 2. Минимальный код — файлы в `strata-navigation-adaptive/src/commonMain/kotlin/io/github/nakulov/strata/navigation/adaptive/scene/`
+- [x] 2. Минимальный код — файлы в `strata-navigation-adaptive/src/commonMain/kotlin/io/github/nakulov/strata/navigation/adaptive/scene/`
 
   `ListDetailSceneStrategy.kt`:
   ```kotlin
@@ -1108,10 +1108,10 @@ PR 4 — пример в демо (19 файлов):
       return remember(directive) { ListDetailSceneStrategy(directive) }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation-adaptive:desktopTest` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation-adaptive:updateLegacyAbi` — `BUILD SUCCESSFUL`; в дампах добавился только `rememberListDetailStrategy`
-- [ ] 5. Запустить `./gradlew :strata-navigation-adaptive:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и дампы вместе
+- [x] 3. Запустить `./gradlew :strata-navigation-adaptive:desktopTest` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation-adaptive:updateLegacyAbi` — `BUILD SUCCESSFUL`; в дампах добавился только `rememberListDetailStrategy`
+- [x] 5. Запустить `./gradlew :strata-navigation-adaptive:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и дампы вместе
 
 ### Приёмка
 - [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
