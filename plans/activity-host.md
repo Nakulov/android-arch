@@ -115,7 +115,7 @@
   - [x] Приёмка
 - PR 2: главная Activity sample на `StrataActivity`
   - [x] Задача 5: фича сессии
-  - [ ] Задача 6: ViewModel, Router и View сессии
+  - [x] Задача 6: ViewModel, Router и View сессии
   - [ ] Задача 7: `MainActivity` на базе, экран входа
   - [ ] Приёмка
 - PR 3: Activity оплаты закрывается с результатом
@@ -945,14 +945,14 @@
 - Создать в `.../session/`: `SessionActions.kt`, `SessionViewModel.kt`, `SessionRouter.kt`, `SessionView.kt`
 - Изменить: `sample/app-android/.../navigation/DemoRoute.kt:13` — маршрут `Login`: на него ссылается `SessionRouter`; экран входа регистрирует задача 7
 
-- [ ] 1. `DemoRoute.kt` — после `Home`:
+- [x] 1. `DemoRoute.kt` — после `Home`:
   ```kotlin
 
       @Serializable
       @SerialName("login")
       data object Login : DemoRoute
   ```
-- [ ] 2. Код: `SessionActions.kt`
+- [x] 2. Код: `SessionActions.kt`
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.session
 
@@ -967,7 +967,7 @@
       fun dismissError()
   }
   ```
-- [ ] 3. Код: `SessionViewModel.kt`
+- [x] 3. Код: `SessionViewModel.kt`
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.session
 
@@ -1022,7 +1022,7 @@
       }
   }
   ```
-- [ ] 4. Код: `SessionRouter.kt`
+- [x] 4. Код: `SessionRouter.kt`
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.session
 
@@ -1049,7 +1049,7 @@
       }
   }
   ```
-- [ ] 5. Код: `SessionView.kt`
+- [x] 5. Код: `SessionView.kt`
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.session
 
@@ -1139,9 +1139,9 @@
       }
   }
   ```
-- [ ] 6. Запустить `./gradlew :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
-- [ ] 7. Запустить `./gradlew :sample:app-android:check` — `BUILD SUCCESSFUL`
-- [ ] 8. Коммит: «ViewModel, Router и View сессии sample»
+- [x] 6. Запустить `./gradlew :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
+- [x] 7. Запустить `./gradlew :sample:app-android:check` — `BUILD SUCCESSFUL`
+- [x] 8. Коммит: «ViewModel, Router и View сессии sample»
 
 ### Задача 7: `MainActivity` на базе, экран входа
 - Изменить: `sample/app-android/.../MainActivity.kt` — целиком
