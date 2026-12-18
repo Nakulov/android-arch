@@ -10,8 +10,8 @@ class SessionFeature : Feature<SessionAction, SessionState, SessionAction, Sessi
     reducer = SessionReducer,
     postProcessor = { _, effect ->
         when (effect) {
-            is SessionAction.SignIn -> listOf(Reaction.Out(SessionNews.OpenHome))
-            is SessionAction.SignOut -> listOf(Reaction.Out(SessionNews.OpenLogin))
+            is SessionAction.SignIn -> listOf(Reaction.Out(news = SessionNews.OpenHome))
+            is SessionAction.SignOut -> listOf(Reaction.Out(news = SessionNews.OpenLogin))
             else -> emptyList()
         }
     },
