@@ -120,7 +120,7 @@
   - [x] Приёмка
 - PR 3: Activity оплаты закрывается с результатом
   - [x] Задача 8: фича оплаты
-  - [ ] Задача 9: `PaymentActivity` и контракт
+  - [x] Задача 9: `PaymentActivity` и контракт
   - [ ] Приёмка
 - PR 4: главная Activity открывает оплату
   - [ ] Задача 10: открытие оплаты и результат в действия сессии
@@ -1309,7 +1309,7 @@
 - Создать в `.../payment/`: `PaymentContract.kt`, `PaymentRoute.kt`, `PaymentActions.kt`, `PaymentViewModel.kt`, `PaymentRouter.kt`, `PaymentView.kt`, `PaymentActivity.kt`
 - Изменить: `sample/app-android/src/main/AndroidManifest.xml:12` — `PaymentActivity`
 
-- [ ] 1. Код: `PaymentContract.kt`
+- [x] 1. Код: `PaymentContract.kt`
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.payment
 
@@ -1347,7 +1347,7 @@
       }
   }
   ```
-- [ ] 2. Код: `PaymentRoute.kt`
+- [x] 2. Код: `PaymentRoute.kt`
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.payment
 
@@ -1359,7 +1359,7 @@
   @SerialName("payment")
   data object PaymentRoute : Route
   ```
-- [ ] 3. Код: `PaymentActions.kt`
+- [x] 3. Код: `PaymentActions.kt`
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.payment
 
@@ -1370,7 +1370,7 @@
       fun cancel()
   }
   ```
-- [ ] 4. Код: `PaymentViewModel.kt`
+- [x] 4. Код: `PaymentViewModel.kt`
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.payment
 
@@ -1401,7 +1401,7 @@
       }
   }
   ```
-- [ ] 5. Код: `PaymentRouter.kt`
+- [x] 5. Код: `PaymentRouter.kt`
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.payment
 
@@ -1426,7 +1426,7 @@
       }
   }
   ```
-- [ ] 6. Код: `PaymentView.kt`
+- [x] 6. Код: `PaymentView.kt`
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.payment
 
@@ -1473,7 +1473,7 @@
       }
   }
   ```
-- [ ] 7. Код: `PaymentActivity.kt`
+- [x] 7. Код: `PaymentActivity.kt`
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.payment
 
@@ -1516,15 +1516,15 @@
       }
   }
   ```
-- [ ] 8. `AndroidManifest.xml` — после `</activity>` главной (`:12`):
+- [x] 8. `AndroidManifest.xml` — после `</activity>` главной (`:12`):
   ```xml
           <activity
               android:name=".payment.PaymentActivity"
               android:exported="false" />
   ```
-- [ ] 9. Запустить `./gradlew :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
-- [ ] 10. Запустить `./gradlew :sample:app-android:check` — `BUILD SUCCESSFUL`
-- [ ] 11. Коммит: «Activity оплаты sample с результатом»
+- [x] 9. Запустить `./gradlew :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
+- [x] 10. Запустить `./gradlew :sample:app-android:check` — `BUILD SUCCESSFUL`
+- [x] 11. Коммит: «Activity оплаты sample с результатом»
 
 ### Приёмка
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
