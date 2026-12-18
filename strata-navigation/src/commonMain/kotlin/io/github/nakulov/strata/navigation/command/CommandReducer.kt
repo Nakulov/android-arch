@@ -126,15 +126,32 @@ internal class CommandReducer(
     ): StackAddress {
         return when (stack) {
             TargetStack.Self -> address
-            TargetStack.Parent -> checkNotNull(state.findParentAddress(address)) { ON_TOP_PARENT_AT_ROOT }
+
+            TargetStack.Parent -> requireParentAddress(
+                state,
+                address,
+                ON_TOP_PARENT_AT_ROOT,
+            )
+
             TargetStack.Root -> StackAddress.Root
         }
     }
 
     private fun findParent(target: StackTarget): StackTarget {
-        val state = target.state
-        val parent = checkNotNull(state.findParentAddress(target.address)) { ON_PARENT_AT_ROOT }
+        val parent = requireParentAddress(
+            target.state,
+            target.address,
+            ON_PARENT_AT_ROOT,
+        )
         return target.copy(address = parent)
+    }
+
+    private fun requireParentAddress(
+        state: NavigationState,
+        address: StackAddress,
+        atRootMessage: String,
+    ): StackAddress {
+        return checkNotNull(state.findParentAddress(address)) { atRootMessage }
     }
 
     private fun findChild(target: StackTarget): StackTarget {

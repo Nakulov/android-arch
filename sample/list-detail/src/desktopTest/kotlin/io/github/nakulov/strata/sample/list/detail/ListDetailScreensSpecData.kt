@@ -14,6 +14,9 @@ const val COUNT_ONE_TEXT = "Счёт: 1"
 const val OPEN_SETTINGS_TEXT = "Настройки элемента"
 const val SETTINGS_TEXT = "Настройки поверх элемента"
 const val CLOSE_SETTINGS_TEXT = "Назад к элементу"
+const val OPEN_FILTER_TEXT = "Выбрать фильтр"
+const val EVEN_FILTER_TEXT = "Чётные"
+const val EVEN_FILTER_SELECTED_TEXT = "Фильтр: Чётные"
 
 fun makeWideWindow(): Size {
     return Size(width = 1000f, height = 700f)

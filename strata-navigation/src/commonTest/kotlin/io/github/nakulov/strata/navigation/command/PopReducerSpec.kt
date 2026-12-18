@@ -102,6 +102,10 @@ class PopReducerSpec : BehaviorSpec({
             arg2 = makeApplied(makePopTabsWithResultStack()),
         ),
         case(
+            arg1 = makePopHomeWithResultItemOpenedPickerStack(),
+            arg2 = makePopOpenerReplacedApplied(),
+        ),
+        case(
             arg1 = makePopHomeGoneOpenerPickerStack(),
             arg2 = makePopOpenerGoneApplied(),
         ),

@@ -8,6 +8,7 @@ import io.github.nakulov.strata.navigation.TABS_ID
 import io.github.nakulov.strata.navigation.TestRoute
 import io.github.nakulov.strata.navigation.makeFeedEntry
 import io.github.nakulov.strata.navigation.makeHomeOnlyState
+import io.github.nakulov.strata.navigation.makeNestedTreeState
 import io.github.nakulov.strata.navigation.makeProfileEntry
 import io.github.nakulov.strata.navigation.tree.EntryContainer
 import io.github.nakulov.strata.navigation.tree.NavigationState
@@ -93,6 +94,18 @@ internal fun makeCommandFeedTarget(): StackTarget {
         state = makeCommandTreeState(),
         address = StackAddress.Tab(containerId = TABS_ID, tab = TestRoute.Feed),
     )
+}
+
+// Лента внутреннего контейнера во вкладке профиля: уровень выше — вкладка профиля, корень — стек экранов окна.
+internal fun makeCommandNestedParentTarget(): StackTarget {
+    return StackTarget(
+        state = makeNestedTreeState(),
+        address = StackAddress.Tab(containerId = TABS_ID, tab = TestRoute.Profile),
+    )
+}
+
+internal fun makeCommandNestedRootTarget(): StackTarget {
+    return StackTarget(state = makeNestedTreeState(), address = StackAddress.Root)
 }
 
 internal fun makeHomeOnlyFeedTarget(): StackTarget {

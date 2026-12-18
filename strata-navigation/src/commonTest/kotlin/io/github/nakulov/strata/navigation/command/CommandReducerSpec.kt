@@ -7,9 +7,11 @@ import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
 import io.github.nakulov.kotestkit.withGivens
 import io.github.nakulov.strata.navigation.FEED_ID
 import io.github.nakulov.strata.navigation.HOME_ID
+import io.github.nakulov.strata.navigation.INNER_FEED_ID
 import io.github.nakulov.strata.navigation.ITEM_ID
 import io.github.nakulov.strata.navigation.TestRoute
 import io.github.nakulov.strata.navigation.makeCoveredTreeState
+import io.github.nakulov.strata.navigation.makeNestedTreeState
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.mockk.every
@@ -234,6 +236,7 @@ class CommandReducerSpec : BehaviorSpec({
             )
         }
     }
+
     val onTopPush = NavigationCommand.Push(route = TestRoute.Picker)
     withGivens(
         nameFn = { case -> "OnTop: ${case.arg1}" },
@@ -265,6 +268,33 @@ class CommandReducerSpec : BehaviorSpec({
             reducer.reduceFrom(
                 state,
                 FEED_ID,
+                NavigationCommand.OnTop(push = onTopPush, stack = stack),
+            )
+        }
+    }
+    withGivens(
+        nameFn = { case -> "OnTop во вложенном контейнере: ${case.arg1}" },
+        case(
+            arg1 = TargetStack.Parent,
+            arg2 = makeCommandNestedParentTarget(),
+        ),
+        case(
+            arg1 = TargetStack.Root,
+            arg2 = makeCommandNestedRootTarget(),
+        ),
+    ) { stack, target ->
+        every {
+            pushReducer.pushAbove(
+                target = target,
+                command = onTopPush,
+                boundaryIndex = ON_TOP_TABS_BOUNDARY,
+                openerId = INNER_FEED_ID,
+            )
+        } returns makeFirstApplied()
+        shouldReturnTest(expected = makeFirstApplied()) {
+            reducer.reduceFrom(
+                makeNestedTreeState(),
+                INNER_FEED_ID,
                 NavigationCommand.OnTop(push = onTopPush, stack = stack),
             )
         }
