@@ -11,12 +11,15 @@ import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.scene.Scene
 import io.github.nakulov.strata.navigation.Route
 
-// Ключ — список: смена детали меняет содержимое той же сцены, и NavDisplay её не анимирует — список стоит на месте.
+// Ключ — список: смена детали меняет содержимое той же сцены, и NavDisplay её не анимирует — список стоит на месте,
+// анимирует только DetailPane.
 @OptIn(ExperimentalMaterial3AdaptiveApi::class)
 internal data class ListDetailScene(
     private val panes: ListDetailPanes,
     override val previousEntries: List<NavEntry<Route>>,
+    private val previousDetail: NavEntry<Route>?,
     private val directive: PaneScaffoldDirective,
+    private val onBackAction: () -> Unit,
 ) : Scene<Route> {
 
     override val key: Any = panes.list
@@ -36,18 +39,17 @@ internal data class ListDetailScene(
                         .Content()
                 }
             },
-            detailPane = { Box { DetailContent(panes) } },
+            detailPane = {
+                Box {
+                    DetailPane(
+                        detail = panes.detail,
+                        previousDetail = previousDetail,
+                        placeholderAction = panes.presentation
+                            .placeholderAction,
+                        onBackAction = onBackAction,
+                    )
+                }
+            },
         )
-    }
-}
-
-@Composable
-private fun DetailContent(panes: ListDetailPanes) {
-    if (panes.detail == null) {
-        panes.presentation
-            .placeholderAction()
-    } else {
-        panes.detail
-            .Content()
     }
 }

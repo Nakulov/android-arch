@@ -16,10 +16,13 @@ internal class ListDetailSceneStrategy(
     override fun SceneStrategyScope<Route>.calculateScene(entries: List<NavEntry<Route>>): Scene<Route>? {
         if (directive.maxHorizontalPartitions < PANE_COUNT) return null
         return findListDetailPanes(entries)?.let { panes ->
+            val previousEntries = entries.dropLast(n = 1)
             ListDetailScene(
                 panes = panes,
-                previousEntries = entries.dropLast(n = 1),
+                previousEntries = previousEntries,
+                previousDetail = findListDetailPanes(previousEntries)?.detail,
                 directive = directive,
+                onBackAction = onBack,
             )
         }
     }
