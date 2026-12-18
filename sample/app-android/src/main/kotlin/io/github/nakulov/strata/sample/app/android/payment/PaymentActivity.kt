@@ -8,12 +8,13 @@ import io.github.nakulov.strata.sample.app.android.navigation.DemoScreen
 import io.github.nakulov.strata.screen.host.ActivityCloser
 import io.github.nakulov.strata.screen.host.StrataActivity
 import io.github.nakulov.strata.screen.log.StrataScreenLogger
+import io.github.nakulov.strata.screen.news.NoEvents
 import io.github.nakulov.strata.screen.view.StrataView
 
 private const val CONFIRM_TITLE = "Подтвердите оплату на панели сверху"
 
 // Вторая Activity со своим стеком: открывается контрактом PaymentContract, закрывается с результатом через Router.
-class PaymentActivity : StrataActivity<Long, Nothing, PaymentActions, PaymentRouter, PaymentViewModel>(
+class PaymentActivity : StrataActivity<PaymentViewState, NoEvents, PaymentActions, PaymentRouter, PaymentViewModel>(
     viewModelClass = PaymentViewModel::class,
 ) {
 
@@ -34,7 +35,7 @@ class PaymentActivity : StrataActivity<Long, Nothing, PaymentActions, PaymentRou
         return PaymentRouter(closer, logger)
     }
 
-    override fun createView(holder: NavigationHolder): StrataView<Long, Nothing, PaymentActions> {
+    override fun createView(holder: NavigationHolder): StrataView<PaymentViewState, NoEvents, PaymentActions> {
         return PaymentView(holder)
     }
 }

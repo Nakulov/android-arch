@@ -14,6 +14,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import io.github.nakulov.strata.navigation.holder.NavigationHolder
 import io.github.nakulov.strata.navigation.host.StrataNavHost
+import io.github.nakulov.strata.screen.news.NoEvents
 import io.github.nakulov.strata.screen.view.StrataView
 
 private const val BAR_PADDING = 8
@@ -24,17 +25,17 @@ private const val CANCEL = "Отменить"
 // View Activity оплаты: панель заказа, свой стек под ней.
 class PaymentView(
     private val holder: NavigationHolder,
-) : StrataView<Long, Nothing, PaymentActions>() {
+) : StrataView<PaymentViewState, NoEvents, PaymentActions>() {
 
     @Composable
-    override fun Content(state: Long, actions: PaymentActions) {
+    override fun Content(state: PaymentViewState, actions: PaymentActions) {
         Column(modifier = Modifier.fillMaxSize()) {
             Row(
                 modifier = Modifier.background(Color.LightGray)
                     .padding(all = BAR_PADDING.dp),
                 horizontalArrangement = Arrangement.spacedBy(BAR_PADDING.dp),
             ) {
-                BasicText(text = ORDER_PREFIX + state)
+                BasicText(text = ORDER_PREFIX + state.orderId)
                 BasicText(text = PAY, modifier = Modifier.clickable { actions.pay() })
                 BasicText(text = CANCEL, modifier = Modifier.clickable { actions.cancel() })
             }
