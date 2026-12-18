@@ -11,18 +11,30 @@ internal class PushReducer(
 ) {
 
     fun push(target: StackTarget, command: NavigationCommand.Push): Reduction {
-        val entries = target.entries
-        val index = entries.indexOfLast { entry -> entry.route == command.route }
-        val pushed = if (index == PopReducer.NOT_FOUND) {
-            entries + entryFactory.createEntry(command.route)
-        } else {
-            pushExisting(
-                entries,
-                index,
-                command,
-            )
-        }
+        val pushed = createPushedEntries(
+            target.entries,
+            command,
+            PopReducer.NOT_FOUND,
+        )
         return Reduction.Applied(state = target.withEntries(pushed))
+    }
+
+    // OnTop: равная запись ищется только над границей — источником или его контейнером. Открытая командой запись
+    // всегда последняя (новая, оставшаяся при PopTo, перенесённая при MoveToTop) — она и получает ссылку.
+    fun pushAbove(
+        target: StackTarget,
+        command: NavigationCommand.Push,
+        boundaryIndex: Int,
+        openerId: String,
+    ): Reduction {
+        val pushed = createPushedEntries(
+            target.entries,
+            command,
+            boundaryIndex,
+        )
+        val opened = pushed.last()
+            .copy(openerId = openerId)
+        return Reduction.Applied(state = target.withEntries(pushed.dropLast(n = 1) + opened))
     }
 
     fun replace(target: StackTarget, command: NavigationCommand.Replace): Reduction {
@@ -36,6 +48,23 @@ internal class PushReducer(
         require(routes.isNotEmpty()) { EMPTY_NEW_STACK }
         val entries = routes.map { route -> entryFactory.createEntry(route) }
         return Reduction.Applied(state = target.withEntries(entries))
+    }
+
+    private fun createPushedEntries(
+        entries: List<StackEntry>,
+        command: NavigationCommand.Push,
+        boundaryIndex: Int,
+    ): List<StackEntry> {
+        val index = entries.indexOfLast { entry -> entry.route == command.route }
+        return if (index > boundaryIndex) {
+            pushExisting(
+                entries,
+                index,
+                command,
+            )
+        } else {
+            entries + entryFactory.createEntry(command.route)
+        }
     }
 
     private fun pushExisting(

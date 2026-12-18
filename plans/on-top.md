@@ -115,7 +115,7 @@
 - PR 1: команда `OnTop` в движке навигации
   - [x] Задача 1: Опыт — sheet поверх пары «список + элемент»
   - [x] Задача 2: Ссылка на открывшего в записи стека
-  - [ ] Задача 3: `pushAbove` — `Push` над границей со ссылкой
+  - [x] Задача 3: `pushAbove` — `Push` над границей со ссылкой
   - [ ] Задача 4: `Replace` переносит ссылку
   - [ ] Задача 5: Результат — открывшему
   - [ ] Задача 6: Команда `OnTop`
@@ -288,7 +288,7 @@
 - Изменить: `.../command/PushReducer.kt` — `pushAbove`, общая `createPushedEntries`
 - Изменить: `.../command/PushReducerSpec.kt`, `PushReducerSpecData.kt` — случаи `pushAbove`
 
-- [ ] 1. Тест: `pushAbove` — `Add`, `PopTo` и `MoveToTop` над границей, равная запись под границей не считается.
+- [x] 1. Тест: `pushAbove` — `Add`, `PopTo` и `MoveToTop` над границей, равная запись под границей не считается.
   `PushReducerSpecData.kt` — id записей вынести в константы (повторяются в новых функциях, KT-CLASS-3), в существующих `makePushItemEntry`, `makePushSecondItemEntry`, `makePushPickerEntry` заменить литералы id на `PUSH_ITEM_ID`, `PUSH_SECOND_ITEM_ID`, `PUSH_PICKER_ID`, остальное в них не менять; добавить константы и новые функции:
   ```kotlin
   const val PUSH_ITEM_ID = "item"
@@ -389,7 +389,7 @@
           }
       }
   ```
-- [ ] 2. Минимальный код: `PushReducer.kt` — `push` через общую функцию, новая `pushAbove`; `replace`, `newStack`, `pushExisting` без изменений:
+- [x] 2. Минимальный код: `PushReducer.kt` — `push` через общую функцию, новая `pushAbove`; `replace`, `newStack`, `pushExisting` без изменений:
   ```kotlin
       fun push(target: StackTarget, command: NavigationCommand.Push): Reduction {
           val pushed = createPushedEntries(
@@ -437,9 +437,9 @@
           }
       }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*PushReducerSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`.
-- [ ] 5. Коммит — тест и код вместе.
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*PushReducerSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`.
+- [x] 5. Коммит — тест и код вместе.
 
 ### Задача 4: `Replace` переносит ссылку
 - Изменить: `.../command/PushReducer.kt:28-32` — `replace` копирует `openerId` заменённой записи

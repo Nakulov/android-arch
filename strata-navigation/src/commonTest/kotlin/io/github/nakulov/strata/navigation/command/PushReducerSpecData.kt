@@ -7,6 +7,12 @@ import io.github.nakulov.strata.navigation.tree.StackEntry
 
 const val EMPTY_NEW_STACK_MESSAGE = "NewStack без маршрутов: стек не бывает пустым"
 
+const val PUSH_ITEM_ID = "item"
+const val PUSH_SECOND_ITEM_ID = "item-2"
+const val PUSH_PICKER_ID = "picker"
+const val PUSH_BOUNDARY_HOME = 0
+const val PUSH_BOUNDARY_ITEM = 1
+
 fun makePushItemRoute(): TestRoute {
     return TestRoute.Item(id = ITEM_KEY)
 }
@@ -16,15 +22,68 @@ fun makePushHomeEntry(): StackEntry {
 }
 
 fun makePushItemEntry(): StackEntry {
-    return StackEntry(id = "item", route = makePushItemRoute())
+    return StackEntry(id = PUSH_ITEM_ID, route = makePushItemRoute())
 }
 
 fun makePushSecondItemEntry(): StackEntry {
-    return StackEntry(id = "item-2", route = makePushItemRoute())
+    return StackEntry(id = PUSH_SECOND_ITEM_ID, route = makePushItemRoute())
 }
 
 fun makePushPickerEntry(): StackEntry {
-    return StackEntry(id = "picker", route = TestRoute.Picker)
+    return StackEntry(id = PUSH_PICKER_ID, route = TestRoute.Picker)
+}
+
+fun makePushOpenedPickerEntry(): StackEntry {
+    return StackEntry(
+        id = PUSH_PICKER_ID,
+        route = TestRoute.Picker,
+        openerId = HOME_ID,
+    )
+}
+
+fun makePushOpenedItemEntry(): StackEntry {
+    return StackEntry(
+        id = PUSH_ITEM_ID,
+        route = makePushItemRoute(),
+        openerId = HOME_ID,
+    )
+}
+
+fun makePushOpenedSecondItemEntry(): StackEntry {
+    return StackEntry(
+        id = PUSH_SECOND_ITEM_ID,
+        route = makePushItemRoute(),
+        openerId = HOME_ID,
+    )
+}
+
+fun makePushHomeItemOpenedPickerStack(): List<StackEntry> {
+    return listOf(
+        makePushHomeEntry(),
+        makePushItemEntry(),
+        makePushOpenedPickerEntry(),
+    )
+}
+
+fun makePushHomeOpenedItemStack(): List<StackEntry> {
+    return listOf(makePushHomeEntry(), makePushOpenedItemEntry())
+}
+
+fun makePushHomeItemPickerOpenedSecondItemStack(): List<StackEntry> {
+    return listOf(
+        makePushHomeEntry(),
+        makePushItemEntry(),
+        makePushPickerEntry(),
+        makePushOpenedSecondItemEntry(),
+    )
+}
+
+fun makePushHomePickerOpenedItemStack(): List<StackEntry> {
+    return listOf(
+        makePushHomeEntry(),
+        makePushPickerEntry(),
+        makePushOpenedItemEntry(),
+    )
 }
 
 fun makePushHomeItemStack(): List<StackEntry> {
