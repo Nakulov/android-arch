@@ -116,7 +116,7 @@
   - [x] Задача 1: Опыт — sheet поверх пары «список + элемент»
   - [x] Задача 2: Ссылка на открывшего в записи стека
   - [x] Задача 3: `pushAbove` — `Push` над границей со ссылкой
-  - [ ] Задача 4: `Replace` переносит ссылку
+  - [x] Задача 4: `Replace` переносит ссылку
   - [ ] Задача 5: Результат — открывшему
   - [ ] Задача 6: Команда `OnTop`
   - [ ] Задача 7: README — `OnTop` в «Командах» и «Результате»
@@ -445,7 +445,7 @@
 - Изменить: `.../command/PushReducer.kt:28-32` — `replace` копирует `openerId` заменённой записи
 - Изменить: `.../command/PushReducerSpec.kt`, `PushReducerSpecData.kt` — случай `Replace` записи со ссылкой
 
-- [ ] 1. Падающий тест: `[Home, Picker→home]` + `Replace(Item)` → `[Home, Item-2→home]`.
+- [x] 1. Падающий тест: `[Home, Picker→home]` + `Replace(Item)` → `[Home, Item-2→home]`.
   `PushReducerSpecData.kt`:
   ```kotlin
   fun makePushHomeOpenedPickerStack(): List<StackEntry> {
@@ -469,8 +469,8 @@
       }
   ```
   (импорт `io.github.nakulov.kotestkit.TestOptions`)
-- [ ] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*PushReducerSpec*'` — падает на случае «Replace записи со ссылкой»: `expected:<Applied(state=…openerId=home…)> but was:<Applied(state=…openerId=null…)>`.
-- [ ] 3. Минимальный код: `replace`:
+- [x] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*PushReducerSpec*'` — падает на случае «Replace записи со ссылкой»: `expected:<Applied(state=…openerId=home…)> but was:<Applied(state=…openerId=null…)>`.
+- [x] 3. Минимальный код: `replace`:
   ```kotlin
       fun replace(target: StackTarget, command: NavigationCommand.Replace): Reduction {
           val entries = target.entries
@@ -481,9 +481,9 @@
           return Reduction.Applied(state = target.withEntries(replaced))
       }
   ```
-- [ ] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*PushReducerSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — тест и код вместе.
+- [x] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*PushReducerSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — тест и код вместе.
 
 ### Задача 5: Результат — открывшему
 - Изменить: `.../command/PopReducer.kt:57-72` — получатель по `openerId` нижней снятой записи; открывшего нет — предупреждение

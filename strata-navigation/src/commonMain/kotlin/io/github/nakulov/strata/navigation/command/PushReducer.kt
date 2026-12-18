@@ -39,7 +39,10 @@ internal class PushReducer(
 
     fun replace(target: StackTarget, command: NavigationCommand.Replace): Reduction {
         val entries = target.entries
-        val replaced = entries.dropLast(n = 1) + entryFactory.createEntry(command.route)
+        // Новая запись занимает место заменённой в потоке: результат получит тот же открывший.
+        val created = entryFactory.createEntry(command.route)
+            .copy(openerId = entries.last().openerId)
+        val replaced = entries.dropLast(n = 1) + created
         return Reduction.Applied(state = target.withEntries(replaced))
     }
 

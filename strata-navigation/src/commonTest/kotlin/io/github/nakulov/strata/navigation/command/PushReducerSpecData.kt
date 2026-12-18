@@ -65,6 +65,14 @@ fun makePushHomeItemOpenedPickerStack(): List<StackEntry> {
     )
 }
 
+fun makePushHomeOpenedPickerStack(): List<StackEntry> {
+    return listOf(makePushHomeEntry(), makePushOpenedPickerEntry())
+}
+
+fun makePushHomeOpenedSecondItemStack(): List<StackEntry> {
+    return listOf(makePushHomeEntry(), makePushOpenedSecondItemEntry())
+}
+
 fun makePushHomeOpenedItemStack(): List<StackEntry> {
     return listOf(makePushHomeEntry(), makePushOpenedItemEntry())
 }

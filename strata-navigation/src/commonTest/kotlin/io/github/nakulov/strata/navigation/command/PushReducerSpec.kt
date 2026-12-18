@@ -1,5 +1,6 @@
 package io.github.nakulov.strata.navigation.command
 
+import io.github.nakulov.kotestkit.TestOptions
 import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
@@ -89,6 +90,15 @@ class PushReducerSpec : BehaviorSpec({
     }
     shouldReturnTest(expected = makeApplied(makePushHomePickerStack())) {
         reducer.replace(makeRootTarget(makePushHomeItemStack()), NavigationCommand.Replace(route = TestRoute.Picker))
+    }
+    shouldReturnTest(
+        expected = makeApplied(makePushHomeOpenedSecondItemStack()),
+        options = TestOptions(name = "Replace записи со ссылкой — ссылка у новой"),
+    ) {
+        reducer.replace(
+            makeRootTarget(makePushHomeOpenedPickerStack()),
+            NavigationCommand.Replace(route = makePushItemRoute()),
+        )
     }
     shouldReturnTest(expected = makeApplied(makePushHomePickerStack())) {
         reducer.newStack(makeRootTarget(makePushHomeItemStack()), makePushHomePickerNewStack())
