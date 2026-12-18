@@ -111,7 +111,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: экран может объявить состояние, действия и их отсутствие типами библиотеки
-  - [ ] Задача 1: маркеры `ViewState` и `ViewActions`
+  - [x] Задача 1: маркеры `ViewState` и `ViewActions`
   - [ ] Задача 2: `NoActions` — экран без действий
   - [ ] Задача 3: `NoEvents` — экран без событий
   - [ ] Приёмка
@@ -148,7 +148,7 @@
 
 Тест: не применим — пустые интерфейсы без поведения; их проверяет компилятор и дамп API (`checkLegacyAbi`).
 
-- [ ] 1. Создать `ViewState.kt`:
+- [x] 1. Создать `ViewState.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.view
 
@@ -158,7 +158,7 @@
    */
   public interface ViewState
   ```
-- [ ] 2. Создать `ViewActions.kt`:
+- [x] 2. Создать `ViewActions.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.view
 
@@ -168,9 +168,9 @@
    */
   public interface ViewActions
   ```
-- [ ] 3. Запустить `./gradlew :strata-screen:updateLegacyAbi` — `BUILD SUCCESSFUL`, в дампах появились `ViewState` и `ViewActions`
-- [ ] 4. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — интерфейсы и дампы вместе
+- [x] 3. Запустить `./gradlew :strata-screen:updateLegacyAbi` — `BUILD SUCCESSFUL`, в дампах появились `ViewState` и `ViewActions`
+- [x] 4. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — интерфейсы и дампы вместе
 
 ### Задача 2: `NoActions` — экран без действий
 - Создать: `strata-screen/src/commonMain/kotlin/io/github/nakulov/strata/screen/view/NoActions.kt` — действия экрана без действий
