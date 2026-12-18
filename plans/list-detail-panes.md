@@ -143,7 +143,7 @@ PR 4 — пример в демо (19 файлов):
   - [x] Приёмка
 - PR 4: пример «список + деталь» в демо
   - [x] Задача 5: Модуль `sample/list-detail`
-  - [ ] Задача 6: Пример в демо Android и десктопа
+  - [x] Задача 6: Пример в демо Android и десктопа
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -2195,7 +2195,7 @@ PR 4 — пример в демо (19 файлов):
 - Изменить: `sample/app-desktop/build.gradle.kts:9`, `sample/app-desktop/src/main/kotlin/io/github/nakulov/strata/sample/app/desktop/DemoApp.kt:15`, `navigation/DemoScreens.kt` — десктоп
 - Изменить: `sample/app-android/build.gradle.kts:9`, `sample/app-android/src/main/kotlin/io/github/nakulov/strata/sample/app/android/MainActivity.kt:21`, `navigation/DemoScreens.kt` — Android
 
-- [ ] 1. Падающий тест: пункт «Пример: список и деталь» открывает пару
+- [x] 1. Падающий тест: пункт «Пример: список и деталь» открывает пару
 
   `DemoAppSpecData.kt`, перед `const val OPEN_WINDOWS_SAMPLE`:
   ```kotlin
@@ -2223,8 +2223,8 @@ PR 4 — пример в демо (19 файлов):
       }
 
   ```
-- [ ] 2. Запустить `./gradlew :sample:app-desktop:test --tests '*DemoAppSpec*'` — падает случай «пункт «Пример: список и деталь»»: узла с текстом «Пример: список и деталь» нет
-- [ ] 3. Минимальный код
+- [x] 2. Запустить `./gradlew :sample:app-desktop:test --tests '*DemoAppSpec*'` — падает случай «пункт «Пример: список и деталь»»: узла с текстом «Пример: список и деталь» нет
+- [x] 3. Минимальный код
 
   `sample/app-desktop/build.gradle.kts`, в `dependencies`: после `implementation(projects.strataNavigation)` — первая строка, перед `implementation(projects.sample.sheet)` — вторая:
   ```kotlin
@@ -2282,9 +2282,9 @@ PR 4 — пример в демо (19 файлов):
       val sampleScreens = createTabsScreens() + createWizardScreens() + createSheetScreens() +
           createListDetailScreens()
   ```
-- [ ] 4. Запустить `./gradlew :sample:app-desktop:test --tests '*DemoAppSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :sample:app-desktop:check :sample:app-android:check :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :sample:app-desktop:test --tests '*DemoAppSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :sample:app-desktop:check :sample:app-android:check :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
 - [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
