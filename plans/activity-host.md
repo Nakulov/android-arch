@@ -119,9 +119,9 @@
   - [x] Задача 7: `MainActivity` на базе, экран входа
   - [x] Приёмка
 - PR 3: Activity оплаты закрывается с результатом
-  - [ ] Задача 8: фича оплаты
-  - [ ] Задача 9: `PaymentActivity` и контракт
-  - [ ] Приёмка
+  - [x] Задача 8: фича оплаты
+  - [x] Задача 9: `PaymentActivity` и контракт
+  - [x] Приёмка
 - PR 4: главная Activity открывает оплату
   - [ ] Задача 10: открытие оплаты и результат в действия сессии
   - [ ] Приёмка
@@ -1227,7 +1227,7 @@
 ### Задача 8: фича оплаты
 - Создать в `sample/app-android/src/main/kotlin/io/github/nakulov/strata/sample/app/android/payment/`: `PaymentAction.kt`, `PaymentActor.kt`, `PaymentNavigation.kt`, `PaymentFeature.kt`
 
-- [ ] 1. Код: `PaymentAction.kt`
+- [x] 1. Код: `PaymentAction.kt`
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.payment
 
@@ -1241,7 +1241,7 @@
       data object Cancel : PaymentAction, Wish
   }
   ```
-- [ ] 2. Код: `PaymentActor.kt`
+- [x] 2. Код: `PaymentActor.kt`
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.payment
 
@@ -1264,7 +1264,7 @@
       }
   }
   ```
-- [ ] 3. Код: `PaymentNavigation.kt`
+- [x] 3. Код: `PaymentNavigation.kt`
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.payment
 
@@ -1279,7 +1279,7 @@
       data object Cancelled : PaymentNavigation
   }
   ```
-- [ ] 4. Код: `PaymentFeature.kt`
+- [x] 4. Код: `PaymentFeature.kt`
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.payment
 
@@ -1301,15 +1301,15 @@
       },
   )
   ```
-- [ ] 5. Запустить `./gradlew :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
-- [ ] 6. Запустить `./gradlew :sample:app-android:check` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит: «Фича оплаты sample»
+- [x] 5. Запустить `./gradlew :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
+- [x] 6. Запустить `./gradlew :sample:app-android:check` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит: «Фича оплаты sample»
 
 ### Задача 9: `PaymentActivity` и контракт
 - Создать в `.../payment/`: `PaymentContract.kt`, `PaymentRoute.kt`, `PaymentActions.kt`, `PaymentViewModel.kt`, `PaymentRouter.kt`, `PaymentView.kt`, `PaymentActivity.kt`
 - Изменить: `sample/app-android/src/main/AndroidManifest.xml:12` — `PaymentActivity`
 
-- [ ] 1. Код: `PaymentContract.kt`
+- [x] 1. Код: `PaymentContract.kt`
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.payment
 
@@ -1347,7 +1347,7 @@
       }
   }
   ```
-- [ ] 2. Код: `PaymentRoute.kt`
+- [x] 2. Код: `PaymentRoute.kt`
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.payment
 
@@ -1359,7 +1359,7 @@
   @SerialName("payment")
   data object PaymentRoute : Route
   ```
-- [ ] 3. Код: `PaymentActions.kt`
+- [x] 3. Код: `PaymentActions.kt`
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.payment
 
@@ -1370,7 +1370,7 @@
       fun cancel()
   }
   ```
-- [ ] 4. Код: `PaymentViewModel.kt`
+- [x] 4. Код: `PaymentViewModel.kt`
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.payment
 
@@ -1401,7 +1401,7 @@
       }
   }
   ```
-- [ ] 5. Код: `PaymentRouter.kt`
+- [x] 5. Код: `PaymentRouter.kt`
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.payment
 
@@ -1426,7 +1426,7 @@
       }
   }
   ```
-- [ ] 6. Код: `PaymentView.kt`
+- [x] 6. Код: `PaymentView.kt`
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.payment
 
@@ -1473,7 +1473,7 @@
       }
   }
   ```
-- [ ] 7. Код: `PaymentActivity.kt`
+- [x] 7. Код: `PaymentActivity.kt`
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.payment
 
@@ -1516,20 +1516,20 @@
       }
   }
   ```
-- [ ] 8. `AndroidManifest.xml` — после `</activity>` главной (`:12`):
+- [x] 8. `AndroidManifest.xml` — после `</activity>` главной (`:12`):
   ```xml
           <activity
               android:name=".payment.PaymentActivity"
               android:exported="false" />
   ```
-- [ ] 9. Запустить `./gradlew :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
-- [ ] 10. Запустить `./gradlew :sample:app-android:check` — `BUILD SUCCESSFUL`
-- [ ] 11. Коммит: «Activity оплаты sample с результатом»
+- [x] 9. Запустить `./gradlew :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
+- [x] 10. Запустить `./gradlew :sample:app-android:check` — `BUILD SUCCESSFUL`
+- [x] 11. Коммит: «Activity оплаты sample с результатом»
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — Activity оплаты со своим стеком собирается, закрывается `ActivityCloser` с результатом или отменой
-- [ ] Крайние случаи обработаны: «назад» на корне стека оплаты — системное закрытие, контракт даёт `null`
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — Activity оплаты со своим стеком собирается, закрывается `ActivityCloser` с результатом или отменой
+- [x] Крайние случаи обработаны: «назад» на корне стека оплаты — системное закрытие, контракт даёт `null`
 
 ## PR 4: главная Activity открывает оплату
 **Объём:** `sample/app-android/.../session/` — `PaymentLauncher`, правки фичи, ViewModel, Router, View; `MainActivity.kt`; ≈ 11 файлов
