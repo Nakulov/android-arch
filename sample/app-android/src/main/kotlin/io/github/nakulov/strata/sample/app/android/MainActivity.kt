@@ -9,16 +9,17 @@ import io.github.nakulov.strata.sample.app.android.payment.PaymentContract
 import io.github.nakulov.strata.sample.app.android.session.SessionActions
 import io.github.nakulov.strata.sample.app.android.session.SessionFeature
 import io.github.nakulov.strata.sample.app.android.session.SessionRouter
-import io.github.nakulov.strata.sample.app.android.session.SessionState
 import io.github.nakulov.strata.sample.app.android.session.SessionView
 import io.github.nakulov.strata.sample.app.android.session.SessionViewModel
+import io.github.nakulov.strata.sample.app.android.session.SessionViewState
 import io.github.nakulov.strata.screen.host.ActivityCloser
 import io.github.nakulov.strata.screen.host.StrataActivity
 import io.github.nakulov.strata.screen.log.StrataScreenLogger
+import io.github.nakulov.strata.screen.news.NoEvents
 import io.github.nakulov.strata.screen.view.StrataView
 
 // Каталог примеров — задача #11; пока Activity показывает демо навигации под панелью сессии.
-class MainActivity : StrataActivity<SessionState, Nothing, SessionActions, SessionRouter, SessionViewModel>(
+class MainActivity : StrataActivity<SessionViewState, NoEvents, SessionActions, SessionRouter, SessionViewModel>(
     viewModelClass = SessionViewModel::class,
 ) {
 
@@ -47,7 +48,7 @@ class MainActivity : StrataActivity<SessionState, Nothing, SessionActions, Sessi
         )
     }
 
-    override fun createView(holder: NavigationHolder): StrataView<SessionState, Nothing, SessionActions> {
+    override fun createView(holder: NavigationHolder): StrataView<SessionViewState, NoEvents, SessionActions> {
         return SessionView(holder)
     }
 }

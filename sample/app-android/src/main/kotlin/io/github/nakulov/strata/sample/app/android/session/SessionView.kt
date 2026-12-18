@@ -18,6 +18,7 @@ import io.github.nakulov.strata.navigation.adaptive.scene.rememberListDetailStra
 import io.github.nakulov.strata.navigation.holder.NavigationHolder
 import io.github.nakulov.strata.navigation.host.StrataNavHost
 import io.github.nakulov.strata.navigation.material3.scene.rememberBottomSheetStrategy
+import io.github.nakulov.strata.screen.news.NoEvents
 import io.github.nakulov.strata.screen.view.StrataView
 
 private const val BAR_PADDING = 8
@@ -33,10 +34,10 @@ private const val DISMISS_ERROR = "Закрыть"
 // экраны под ним видны и onHidden не получают; касание вне попапа закрывает его.
 class SessionView(
     private val holder: NavigationHolder,
-) : StrataView<SessionState, Nothing, SessionActions>() {
+) : StrataView<SessionViewState, NoEvents, SessionActions>() {
 
     @Composable
-    override fun Content(state: SessionState, actions: SessionActions) {
+    override fun Content(state: SessionViewState, actions: SessionActions) {
         Box(modifier = Modifier.fillMaxSize()) {
             Column(modifier = Modifier.fillMaxSize()) {
                 SessionBar(state, actions)
@@ -51,7 +52,7 @@ class SessionView(
     }
 
     @Composable
-    private fun SessionBar(state: SessionState, actions: SessionActions) {
+    private fun SessionBar(state: SessionViewState, actions: SessionActions) {
         Column(
             modifier = Modifier.background(Color.LightGray)
                 .padding(all = BAR_PADDING.dp),

@@ -116,10 +116,10 @@
   - [x] Задача 3: `NoEvents` — экран без событий
   - [x] Приёмка
 - PR 2: сэмплы app-android на контракте View
-  - [ ] Задача 4: счётчик
-  - [ ] Задача 5: сессия
-  - [ ] Задача 6: оплата
-  - [ ] Приёмка
+  - [x] Задача 4: счётчик
+  - [x] Задача 5: сессия
+  - [x] Задача 6: оплата
+  - [x] Приёмка
 - PR 3: сэмплы palette, sheet, wizard на контракте View
   - [ ] Задача 7: палитра
   - [ ] Задача 8: sheet
@@ -335,7 +335,7 @@
 - Изменить: `.../counter/CounterView.kt:26,29` — тип состояния
 - Изменить: `.../counter/CounterScreen.kt:11,15` — параметры экрана
 
-- [ ] 1. Создать `CounterViewState.kt`:
+- [x] 1. Создать `CounterViewState.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.counter
 
@@ -346,7 +346,7 @@
       val visibilityLog: List<String>,
   ) : ViewState
   ```
-- [ ] 2. `CounterActions.kt` — импорт `io.github.nakulov.strata.screen.view.ViewActions`, объявление `interface CounterActions : ViewActions {`.
+- [x] 2. `CounterActions.kt` — импорт `io.github.nakulov.strata.screen.view.ViewActions`, объявление `interface CounterActions : ViewActions {`.
   `CounterViewModel.kt` — объявление и состояние:
   ```kotlin
   ) : StrataViewModel<CounterViewState, CounterNews.Saved, CounterActions, CounterRouter>(
@@ -370,8 +370,8 @@
   ```kotlin
       override val view: StrataView<CounterViewState, CounterNews.Saved, CounterActions> = CounterView(context)
   ```
-- [ ] 3. Запустить `./gradlew :sample:app-android:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит
+- [x] 3. Запустить `./gradlew :sample:app-android:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит
 
 ### Задача 5: сессия
 - Создать: `sample/app-android/.../session/SessionViewState.kt` — состояние View сессии
@@ -380,7 +380,7 @@
 - Изменить: `.../session/SessionView.kt:36-39,53` — типы
 - Изменить: `sample/app-android/.../MainActivity.kt:9-13,21,50` — параметры Activity
 
-- [ ] 1. Создать `SessionViewState.kt`:
+- [x] 1. Создать `SessionViewState.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.session
 
@@ -392,7 +392,7 @@
       val error: String? = null,
   ) : ViewState
   ```
-- [ ] 2. `SessionActions.kt` — импорт `io.github.nakulov.strata.screen.view.ViewActions`, объявление `interface SessionActions : ViewActions {`.
+- [x] 2. `SessionActions.kt` — импорт `io.github.nakulov.strata.screen.view.ViewActions`, объявление `interface SessionActions : ViewActions {`.
   `SessionViewModel.kt` — импорт `io.github.nakulov.strata.screen.news.NoEvents`; объявление и состояние:
   ```kotlin
   ) : StrataViewModel<SessionViewState, NoEvents, SessionActions, SessionRouter>(
@@ -426,8 +426,8 @@
   ```kotlin
       override fun createView(holder: NavigationHolder): StrataView<SessionViewState, NoEvents, SessionActions> {
   ```
-- [ ] 3. Запустить `./gradlew :sample:app-android:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит
+- [x] 3. Запустить `./gradlew :sample:app-android:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит
 
 ### Задача 6: оплата
 - Создать: `sample/app-android/.../payment/PaymentViewState.kt` — состояние View оплаты
@@ -436,7 +436,7 @@
 - Изменить: `.../payment/PaymentView.kt:27-37` — типы
 - Изменить: `.../payment/PaymentActivity.kt:16,37` — параметры Activity
 
-- [ ] 1. Создать `PaymentViewState.kt`:
+- [x] 1. Создать `PaymentViewState.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.payment
 
@@ -446,7 +446,7 @@
       val orderId: Long,
   ) : ViewState
   ```
-- [ ] 2. `PaymentActions.kt` — импорт `io.github.nakulov.strata.screen.view.ViewActions`, объявление `interface PaymentActions : ViewActions {`.
+- [x] 2. `PaymentActions.kt` — импорт `io.github.nakulov.strata.screen.view.ViewActions`, объявление `interface PaymentActions : ViewActions {`.
   `PaymentViewModel.kt` — импорт `io.github.nakulov.strata.screen.news.NoEvents`:
   ```kotlin
   ) : StrataViewModel<PaymentViewState, NoEvents, PaymentActions, PaymentRouter>(
@@ -476,13 +476,13 @@
   ```kotlin
       override fun createView(holder: NavigationHolder): StrataView<PaymentViewState, NoEvents, PaymentActions> {
   ```
-- [ ] 3. Запустить `./gradlew :sample:app-android:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит
+- [x] 3. Запустить `./gradlew :sample:app-android:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: в `sample/app-android` нет `Nothing::class` и `{ state -> state }`
-- [ ] Крайние случаи обработаны: `SessionViewState.error = null` — попап не рисуется, как раньше
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: в `sample/app-android` нет `Nothing::class` и `{ state -> state }`
+- [x] Крайние случаи обработаны: `SessionViewState.error = null` — попап не рисуется, как раньше
 
 ## PR 3: сэмплы palette, sheet, wizard на контракте View
 **Объём:** `sample/palette`, `sample/sheet`, `sample/wizard`; ≈ 16 файлов

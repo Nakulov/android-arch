@@ -9,13 +9,15 @@ import kotlinx.coroutines.flow.StateFlow
 // Журнал видимости — для ручной проверки причин onCreate / onVisible / onHidden на устройстве.
 class CounterViewModel(
     private val feature: CounterFeature,
-) : StrataViewModel<CounterState, CounterNews.Saved, CounterActions, CounterRouter>(
+) : StrataViewModel<CounterViewState, CounterNews.Saved, CounterActions, CounterRouter>(
     features = listOf(feature),
     eventClass = CounterNews.Saved::class,
 ),
     CounterActions {
 
-    override val viewState: StateFlow<CounterState> = viewStateOf(feature) { state -> state }
+    override val viewState: StateFlow<CounterViewState> = viewStateOf(feature) { state ->
+        CounterViewState(count = state.count, visibilityLog = state.visibilityLog)
+    }
 
     override val actions: CounterActions
         get() = this

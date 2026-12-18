@@ -1,6 +1,8 @@
 package io.github.nakulov.strata.sample.app.android.counter
 
-interface CounterActions {
+import io.github.nakulov.strata.screen.view.ViewActions
+
+interface CounterActions : ViewActions {
 
     fun increment()
 
