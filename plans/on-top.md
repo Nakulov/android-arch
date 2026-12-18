@@ -118,7 +118,7 @@
   - [x] Задача 3: `pushAbove` — `Push` над границей со ссылкой
   - [x] Задача 4: `Replace` переносит ссылку
   - [x] Задача 5: Результат — открывшему
-  - [ ] Задача 6: Команда `OnTop`
+  - [x] Задача 6: Команда `OnTop`
   - [ ] Задача 7: README — `OnTop` в «Командах» и «Результате»
   - [ ] Приёмка
 - PR 2: фильтр поверх элемента в примере «список + деталь»
@@ -663,7 +663,7 @@
 - Изменить: `.../holder/Navigator.kt:5-9` — KDoc
 - Изменить: `strata-navigation/api/android/strata-navigation.api`, `strata-navigation/api/desktop/strata-navigation.api` — дамп
 
-- [ ] 1. Тест: адрес `Self`/`Parent`/`Root` и граница; отказы; `Parent` от корня — ошибка.
+- [x] 1. Тест: адрес `Self`/`Parent`/`Root` и граница; отказы; `Parent` от корня — ошибка.
   `CommandReducerSpecData.kt` — константы после `ON_CHILD_NOT_CONTAINER_MESSAGE`; `"picker"` вынести в `COMMAND_PICKER_ID` и подставить в `makePickerOnlyCommandState`:
   ```kotlin
   const val COMMAND_PICKER_ID = "picker"
@@ -773,7 +773,7 @@
       }
   ```
   Случай «экран списка закрыт, над деталью свой экран — выполняется» — `Self`: над лентой `Item` без ссылки, команда идёт в `pushAbove`.
-- [ ] 2. Минимальный код.
+- [x] 2. Минимальный код.
   `command/TargetStack.kt`:
   ```kotlin
   package io.github.nakulov.strata.navigation.command
@@ -886,10 +886,16 @@
    * экран поверх неё.
    */
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`; в дампе — `NavigationCommand$OnTop`, `TargetStack`, `TargetStack$Self`, `$Parent`, `$Root`.
-- [ ] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*CommandReducerSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — тест, код и дамп API вместе.
+- [x] 3. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`; в дампе — `NavigationCommand$OnTop`, `TargetStack`, `TargetStack$Self`, `$Parent`, `$Root`.
+- [x] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*CommandReducerSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Над `class CommandReducerSpec` — подавление по решению пользователя (спеку не делить, настройки detekt не менять):
+  ```kotlin
+  // Одна спека на CommandReducer: по given на команду, поэтому класс длиннее порога; подавление разрешил пользователь.
+  @Suppress("LargeClass")
+  class CommandReducerSpec : BehaviorSpec({
+  ```
+  Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — тест, код и дамп API вместе.
 
 ### Задача 7: README — `OnTop` в «Командах» и «Результате»
 Тест: не применим — текст документации; проверки языка не применимы.
