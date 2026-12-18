@@ -124,7 +124,7 @@
   - [x] Задача 7: палитра
   - [x] Задача 8: sheet
   - [x] Задача 9: оболочка мастера
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 4: фикстуры тестов на контракте View
   - [ ] Задача 10: фикстура экрана `strata-screen`
   - [ ] Задача 11: фикстура `viewStateOf`
@@ -663,9 +663,9 @@
 - [x] 5. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: в `sample/palette`, `sample/sheet`, `sample/wizard` нет `Nothing::class`, `Unit` как действий и `{ state -> state }`
-- [ ] Крайние случаи обработаны: палитра без выбранного цвета показывает «нет», как раньше (`PaletteScreensSpec`)
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: в `sample/palette`, `sample/sheet`, `sample/wizard` нет `Nothing::class`, `Unit` как действий и `{ state -> state }`
+- [x] Крайние случаи обработаны: палитра без выбранного цвета показывает «нет», как раньше (`PaletteScreensSpec`)
 
 ## PR 4: фикстуры тестов на контракте View
 **Объём:** фикстуры и спеки `strata-screen`, `strata-screen-test`; ≈ 13 файлов
