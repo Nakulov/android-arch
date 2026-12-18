@@ -108,7 +108,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: база Activity в `strata-screen`
-  - [ ] Задача 1: `ActivityCloser` — закрытие с результатом
+  - [x] Задача 1: `ActivityCloser` — закрытие с результатом
   - [ ] Задача 2: `ActivityConnection` — порядок связки
   - [ ] Задача 3: `StrataActivity` — база Activity
   - [ ] Задача 4: документация модуля
@@ -138,7 +138,7 @@
 - Создать: `strata-screen/src/androidHostTest/kotlin/io/github/nakulov/strata/screen/host/ActivityCloserSpec.kt` — коды результата и `finish`
 - Изменить: `strata-screen/api/android/strata-screen.api` — дамп API (порождённый)
 
-- [ ] 1. Тест: закрытие без результата и с результатом
+- [x] 1. Тест: закрытие без результата и с результатом
   ```kotlin
   package io.github.nakulov.strata.screen.host
 
@@ -187,7 +187,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код: `ActivityCloser`
+- [x] 2. Минимальный код: `ActivityCloser`
   ```kotlin
   package io.github.nakulov.strata.screen.host
 
@@ -217,10 +217,10 @@
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-screen:testAndroidHostTest --tests '*ActivityCloserSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-screen:updateLegacyAbi` — `BUILD SUCCESSFUL`; в `strata-screen/api/android/strata-screen.api` появился `ActivityCloser`
-- [ ] 5. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и дамп вместе: «Закрытие Activity с результатом — ActivityCloser»
+- [x] 3. Запустить `./gradlew :strata-screen:testAndroidHostTest --tests '*ActivityCloserSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-screen:updateLegacyAbi` — `BUILD SUCCESSFUL`; в `strata-screen/api/android/strata-screen.api` появился `ActivityCloser`
+- [x] 5. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и дамп вместе: «Закрытие Activity с результатом — ActivityCloser»
 
 ### Задача 2: `ActivityConnection` — порядок связки
 - Создать: `strata-screen/src/androidMain/kotlin/io/github/nakulov/strata/screen/host/ActivityPort.kt` — Activity для связки
