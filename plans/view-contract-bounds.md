@@ -132,8 +132,8 @@
   - [x] Приёмка
 - PR 5: компилятор проверяет контракт экрана
   - [x] Задача 13: границы в `strata-screen` и `strata-screen-test`
-  - [ ] Задача 14: README `strata-screen`
-  - [ ] Приёмка
+  - [x] Задача 14: README `strata-screen`
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Ручная проверка сэмпла app-android на устройстве: счётчик, сессия, оплата работают как до изменений.
@@ -1124,12 +1124,12 @@
 
 Тест: не применим — документация.
 
-- [ ] 1. Строки 39–40:
+- [x] 1. Строки 39–40:
   ```markdown
   - `actions` — действия экрана, которые вызывает View и в которые Router передаёт результат экрана сверху; тип — `ACTIONS` ViewModel. Обычно ViewModel реализует их сама: `override val actions get() = this`. Экран без действий — `override val actions: NoActions = NoActions`, Router — `Router<NAV, NoActions>`.
   - `viewStateOf(f1, …, f8) { s1, …, s8 -> … }` — состояние View из состояний фич. Преобразование пишется всегда: состояние фичи во View не уходит.
   ```
-- [ ] 2. После строки 53 (абзац про `@StrataScreenHostApi`), перед `## News`:
+- [x] 2. После строки 53 (абзац про `@StrataScreenHostApi`), перед `## News`:
   ```markdown
   ## Контракт View
 
@@ -1140,22 +1140,22 @@
     действия. Экран без действий — `NoActions`.
   - `EVENT : ViewNews` — свой тип событий View. Экран без событий — `NoEvents`, `eventClass = NoEvents::class`.
   ```
-- [ ] 3. Пример `MainActivity`, строки 167 и 186:
+- [x] 3. Пример `MainActivity`, строки 167 и 186:
   ```kotlin
   class MainActivity : StrataActivity<SessionViewState, NoEvents, SessionActions, SessionRouter, SessionViewModel>(
   ```
   ```kotlin
       override fun createView(holder: NavigationHolder): StrataView<SessionViewState, NoEvents, SessionActions> {
   ```
-- [ ] 4. Коммит
+- [x] 4. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Запустить `! grep -rnE 'eventClass = Nothing::class|actions: Unit|Router<[A-Za-z]+, Unit>|\{ state -> state \}' --include=*.kt strata-screen strata-screen-test sample` — вывода нет, код выхода 0
-- [ ] Что даёт этот PR — проверено: `StrataViewModel<Int, …>` и `StrataView<…, Unit>` не компилируются (видно по границам в дампах `strata-screen/api/*/strata-screen.api`)
-- [ ] Крайние случаи обработаны: `Router` без границы — не трогали (`git diff` по `Router.kt` пуст)
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам
-- [ ] Документация: `strata-screen/README.md` — раздел «Контракт View»
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Запустить `! grep -rnE 'eventClass = Nothing::class|actions: Unit|Router<[A-Za-z]+, Unit>|\{ state -> state \}' --include=*.kt strata-screen strata-screen-test sample` — вывода нет, код выхода 0
+- [x] Что даёт этот PR — проверено: `StrataViewModel<Int, …>` и `StrataView<…, Unit>` не компилируются (видно по границам в дампах `strata-screen/api/*/strata-screen.api`)
+- [x] Крайние случаи обработаны: `Router` без границы — не трогали (`git diff` по `Router.kt` пуст)
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам
+- [x] Документация: `strata-screen/README.md` — раздел «Контракт View»
 
 ## Открыто
 - Нет.
