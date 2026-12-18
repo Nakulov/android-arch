@@ -2,6 +2,7 @@ package io.github.nakulov.strata.screen.host
 
 import io.github.nakulov.strata.screen.log.StrataScreenLogger
 import io.github.nakulov.strata.screen.news.Router
+import io.github.nakulov.strata.screen.view.ViewActions
 import io.github.nakulov.strata.screen.viewmodel.StrataScreenHostApi
 import io.github.nakulov.strata.screen.viewmodel.StrataViewModel
 import io.github.nakulov.strata.screen.visibility.VisibilityTracker
@@ -13,7 +14,7 @@ internal class ActivityConnection(
     private val port: ActivityPort,
 ) {
 
-    fun <ACTIONS, ROUTER : Router<*, ACTIONS>> connect(
+    fun <ACTIONS : ViewActions, ROUTER : Router<*, ACTIONS>> connect(
         viewModel: StrataViewModel<*, *, ACTIONS, ROUTER>,
         router: ROUTER,
         logger: StrataScreenLogger,

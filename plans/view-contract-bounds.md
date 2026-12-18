@@ -131,7 +131,7 @@
   - [x] Задача 12: фикстура `strata-screen-test`
   - [x] Приёмка
 - PR 5: компилятор проверяет контракт экрана
-  - [ ] Задача 13: границы в `strata-screen` и `strata-screen-test`
+  - [x] Задача 13: границы в `strata-screen` и `strata-screen-test`
   - [ ] Задача 14: README `strata-screen`
   - [ ] Приёмка
 
@@ -1010,7 +1010,7 @@
 - Изменить: `strata-screen-test/src/commonMain/kotlin/io/github/nakulov/strata/screen/test/ScreenTestScope.kt:23-29` — границы
 - Изменить: `strata-screen-test/api/android/strata-screen-test.api`, `strata-screen-test/api/desktop/strata-screen-test.api` — дампы
 
-- [ ] 1. `StrataViewModel.kt` — импорты `io.github.nakulov.strata.screen.view.ViewActions`, `io.github.nakulov.strata.screen.view.ViewState` (после `io.github.nakulov.strata.screen.saving.FeatureStorage`). KDoc класса, предложение про события:
+- [x] 1. `StrataViewModel.kt` — импорты `io.github.nakulov.strata.screen.view.ViewActions`, `io.github.nakulov.strata.screen.view.ViewState` (после `io.github.nakulov.strata.screen.saving.FeatureStorage`). KDoc класса, предложение про события:
   ```kotlin
    * каждом показе и скрытии экрана. [eventClass] — тип событий View: `SearchEvent::class`, без событий —
    * `NoEvents::class`. Действия экрана — [actions]. Методы жизненного цикла вызывает только хост экрана.
@@ -1041,7 +1041,7 @@
   ```kotlin
       internal fun <VS : ViewState> createViewState(source: StateSource<VS>): StateFlow<VS> {
   ```
-- [ ] 2. `ViewStateOf.kt` — импорт `io.github.nakulov.strata.screen.view.ViewState` (после `io.github.nakulov.strata.core.Feature`); сигнатуры 8 перегрузок:
+- [x] 2. `ViewStateOf.kt` — импорт `io.github.nakulov.strata.screen.view.ViewState` (после `io.github.nakulov.strata.core.Feature`); сигнатуры 8 перегрузок:
   ```kotlin
   public fun <S1, VS : ViewState> StrataViewModel<*, *, *, *>.viewStateOf(
   public fun <S1, S2, VS : ViewState> StrataViewModel<*, *, *, *>.viewStateOf(
@@ -1052,11 +1052,11 @@
   public fun <S1, S2, S3, S4, S5, S6, S7, VS : ViewState> StrataViewModel<*, *, *, *>.viewStateOf(
   public fun <S1, S2, S3, S4, S5, S6, S7, S8, VS : ViewState> StrataViewModel<*, *, *, *>.viewStateOf(
   ```
-- [ ] 3. `StrataView.kt:24`:
+- [x] 3. `StrataView.kt:24`:
   ```kotlin
   public abstract class StrataView<STATE : ViewState, EVENT : ViewNews, ACTIONS : ViewActions> {
   ```
-- [ ] 4. `StrataScreen.kt` — импорты `io.github.nakulov.strata.screen.view.ViewActions`, `io.github.nakulov.strata.screen.view.ViewState` (после `io.github.nakulov.strata.screen.view.StrataView`):
+- [x] 4. `StrataScreen.kt` — импорты `io.github.nakulov.strata.screen.view.ViewActions`, `io.github.nakulov.strata.screen.view.ViewState` (после `io.github.nakulov.strata.screen.view.StrataView`):
   ```kotlin
   public abstract class StrataScreen<
       STATE : ViewState,
@@ -1066,7 +1066,7 @@
       VM : StrataViewModel<STATE, EVENT, ACTIONS, ROUTER>,
       >(
   ```
-- [ ] 5. `StrataActivity.kt` — те же импорты после `io.github.nakulov.strata.screen.view.StrataView`:
+- [x] 5. `StrataActivity.kt` — те же импорты после `io.github.nakulov.strata.screen.view.StrataView`:
   ```kotlin
   public abstract class StrataActivity<
       STATE : ViewState,
@@ -1076,11 +1076,11 @@
       VM : StrataViewModel<STATE, EVENT, ACTIONS, ROUTER>,
       >(
   ```
-- [ ] 6. `ActivityConnection.kt` — импорт `io.github.nakulov.strata.screen.view.ViewActions` (после `io.github.nakulov.strata.screen.news.Router`):
+- [x] 6. `ActivityConnection.kt` — импорт `io.github.nakulov.strata.screen.view.ViewActions` (после `io.github.nakulov.strata.screen.news.Router`):
   ```kotlin
       fun <ACTIONS : ViewActions, ROUTER : Router<*, ACTIONS>> connect(
   ```
-- [ ] 7. `ScreenSnapshot.kt` целиком:
+- [x] 7. `ScreenSnapshot.kt` целиком:
   ```kotlin
   package io.github.nakulov.strata.screen.test
 
@@ -1093,7 +1093,7 @@
       public val events: List<EVENT>,
   )
   ```
-- [ ] 8. `RunScreenTest.kt` — импорты `io.github.nakulov.strata.screen.view.ViewActions`, `io.github.nakulov.strata.screen.view.ViewState` (после `io.github.nakulov.strata.screen.news.ViewNews`):
+- [x] 8. `RunScreenTest.kt` — импорты `io.github.nakulov.strata.screen.view.ViewActions`, `io.github.nakulov.strata.screen.view.ViewState` (после `io.github.nakulov.strata.screen.news.ViewNews`):
   ```kotlin
   public fun <
       STATE : ViewState,
@@ -1103,7 +1103,7 @@
       VM : StrataViewModel<STATE, EVENT, ACTIONS, ROUTER>,
       > runScreenTest(
   ```
-- [ ] 9. `ScreenTestScope.kt` — те же импорты после `io.github.nakulov.strata.screen.news.ViewNews`:
+- [x] 9. `ScreenTestScope.kt` — те же импорты после `io.github.nakulov.strata.screen.news.ViewNews`:
   ```kotlin
   public class ScreenTestScope<
       STATE : ViewState,
@@ -1113,9 +1113,9 @@
       VM : StrataViewModel<STATE, EVENT, ACTIONS, ROUTER>,
       >
   ```
-- [ ] 10. Запустить `./gradlew :strata-screen:updateLegacyAbi :strata-screen-test:updateLegacyAbi` — `BUILD SUCCESSFUL`, в дампах обоих модулей границы `ViewState`/`ViewActions`
-- [ ] 11. Запустить `./gradlew :strata-screen:check :strata-screen-test:check` — `BUILD SUCCESSFUL`
-- [ ] 12. Коммит — код обоих модулей и дампы вместе
+- [x] 10. Запустить `./gradlew :strata-screen:updateLegacyAbi :strata-screen-test:updateLegacyAbi` — `BUILD SUCCESSFUL`, в дампах обоих модулей границы `ViewState`/`ViewActions`
+- [x] 11. Запустить `./gradlew :strata-screen:check :strata-screen-test:check` — `BUILD SUCCESSFUL`
+- [x] 12. Коммит — код обоих модулей и дампы вместе
 
 ### Задача 14: README `strata-screen`
 - Изменить: `strata-screen/README.md:39-40` — действия и `viewStateOf`
