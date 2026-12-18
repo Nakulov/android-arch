@@ -2,13 +2,16 @@ package io.github.nakulov.strata.sample.list.detail
 
 import io.github.nakulov.strata.navigation.adaptive.presentation.DetailPanePresentation
 import io.github.nakulov.strata.navigation.adaptive.presentation.ListPanePresentation
+import io.github.nakulov.strata.navigation.material3.presentation.BottomSheetPresentation
 import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import io.github.nakulov.strata.navigation.screen.container
 import io.github.nakulov.strata.navigation.screen.screen
 import io.github.nakulov.strata.sample.list.detail.detail.EmptyItem
 import io.github.nakulov.strata.sample.list.detail.detail.ItemDetail
 import io.github.nakulov.strata.sample.list.detail.detail.ItemSettings
+import io.github.nakulov.strata.sample.list.detail.filter.ItemFilter
 import io.github.nakulov.strata.sample.list.detail.list.ItemList
+import io.github.nakulov.strata.sample.list.detail.navigation.FilterResult
 import io.github.nakulov.strata.sample.list.detail.navigation.ListDetailRoute
 import io.github.nakulov.strata.sample.list.detail.shell.ListDetailShell
 
@@ -17,8 +20,9 @@ private const val SECOND_TAB = "Второй список"
 
 /**
  * Экраны примера «список + деталь» для `Screens` приложения; пример открывается маршрутом
- * [ListDetailRoute.Container]: две вкладки со списками, деталь и её настройки — справа на широком окне. Хосту нужна
- * стратегия `rememberListDetailStrategy()`, без неё экраны открываются по одному.
+ * [ListDetailRoute.Container]: две вкладки со списками, деталь и её настройки — справа на широком окне, фильтр списка
+ * — в sheet поверх обеих панелей. Хосту нужны стратегии `rememberListDetailStrategy()` и
+ * `rememberBottomSheetStrategy()`: без первой экраны открываются по одному, без второй фильтр займёт всё окно.
  */
 fun createListDetailScreens(): Set<ScreenFactory<*>> {
     return setOf(
@@ -28,6 +32,7 @@ fun createListDetailScreens(): Set<ScreenFactory<*>> {
         },
         screen<ListDetailRoute.Item>(presentation = DetailPanePresentation) { route -> ItemDetail(route.id) },
         screen<ListDetailRoute.Settings>(presentation = DetailPanePresentation) { _ -> ItemSettings() },
+        screen<ListDetailRoute.Filter, FilterResult>(presentation = BottomSheetPresentation()) { _ -> ItemFilter() },
     )
 }
 

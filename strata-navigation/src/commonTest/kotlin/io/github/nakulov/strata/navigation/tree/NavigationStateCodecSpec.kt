@@ -14,6 +14,8 @@ class NavigationStateCodecSpec : BehaviorSpec({
         shouldEncodeTest(value = makeCodecState(), resource = CODEC_RESOURCE)
         shouldDecodeTest(resource = CODEC_TABS_RESOURCE, expected = makeTreeState())
         shouldEncodeTest(value = makeTreeState(), resource = CODEC_TABS_RESOURCE)
+        shouldDecodeTest(resource = CODEC_OPENER_RESOURCE, expected = makeCodecOpenerState())
+        shouldEncodeTest(value = makeCodecOpenerState(), resource = CODEC_OPENER_RESOURCE)
     }
     // Образцы выше идут через codec.json и не вызывают encode и decode: без этого прогона они не покрыты,
     // а порог покрытия не снижается (KT-TEST-7).

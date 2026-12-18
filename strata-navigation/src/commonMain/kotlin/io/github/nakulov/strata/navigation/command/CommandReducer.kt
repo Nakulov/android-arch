@@ -1,5 +1,6 @@
 package io.github.nakulov.strata.navigation.command
 
+import io.github.nakulov.strata.navigation.tree.EntryLocation
 import io.github.nakulov.strata.navigation.tree.NavigationState
 import io.github.nakulov.strata.navigation.tree.StackAddress
 import io.github.nakulov.strata.navigation.tree.StackTarget
@@ -13,6 +14,11 @@ private const val SOURCE_STACK_COVERED =
 private const val ON_PARENT_AT_ROOT = "OnParent в корневом стеке: у корня нет уровня выше"
 private const val ON_CHILD_NOT_CONTAINER =
     "OnChild: на вершине стека не контейнер — стек шагов адресует Router контейнера"
+private const val ON_TOP_STACK_COVERED =
+    "OnTop от записи, стек которой закрыт: над контейнером открыт экран другого стека"
+private const val ON_TOP_ALREADY_OPEN =
+    "OnTop от записи, открытый ею экран ещё не закрыт (двойной тап, другая кнопка, запоздалая команда)"
+private const val ON_TOP_PARENT_AT_ROOT = "OnTop(stack = Parent) в корневом стеке: у корня нет уровня выше"
 
 // Адрес определяется от источника один раз: шаги Sequence идут к нему, даже если PopTo снял сам источник.
 // Отказ шага — отказ всей Sequence, дерево не меняется.
@@ -48,6 +54,13 @@ internal class CommandReducer(
             } else {
                 Reduction.Rejected(warning = SOURCE_STACK_COVERED)
             }
+
+            is NavigationCommand.OnTop -> reduceOnTop(
+                state = state,
+                entryId = entryId,
+                location = location,
+                command = command,
+            )
         }
     }
 
@@ -77,10 +90,68 @@ internal class CommandReducer(
         }
     }
 
+    // Источник уже открыл экран, и тот не закрыт — отказ: двойной тап, другая кнопка, запоздалая команда. Ссылку на
+    // источник держит только запись над ним, поэтому хватает поиска по всему дереву.
+    private fun reduceOnTop(
+        state: NavigationState,
+        entryId: String,
+        location: EntryLocation,
+        command: NavigationCommand.OnTop,
+    ): Reduction {
+        if (!location.isStackTopmost) return Reduction.Rejected(warning = ON_TOP_STACK_COVERED)
+        val isAlreadyOpen = state.getAllEntries()
+            .any { entry -> entry.openerId == entryId }
+        if (isAlreadyOpen) return Reduction.Rejected(warning = ON_TOP_ALREADY_OPEN)
+        val address = findOnTopAddress(
+            state,
+            location.address,
+            command.stack,
+        )
+        val target = StackTarget(state = state, address = address)
+        val boundaryIds = state.getContainerPath(entryId)
+            .map { container -> container.id } + entryId
+        val boundaryIndex = target.entries.indexOfLast { entry -> entry.id in boundaryIds }
+        return pushReducer.pushAbove(
+            target = target,
+            command = command.push,
+            boundaryIndex = boundaryIndex,
+            openerId = entryId,
+        )
+    }
+
+    private fun findOnTopAddress(
+        state: NavigationState,
+        address: StackAddress,
+        stack: TargetStack,
+    ): StackAddress {
+        return when (stack) {
+            TargetStack.Self -> address
+
+            TargetStack.Parent -> requireParentAddress(
+                state,
+                address,
+                ON_TOP_PARENT_AT_ROOT,
+            )
+
+            TargetStack.Root -> StackAddress.Root
+        }
+    }
+
     private fun findParent(target: StackTarget): StackTarget {
-        val state = target.state
-        val parent = checkNotNull(state.findParentAddress(target.address)) { ON_PARENT_AT_ROOT }
+        val parent = requireParentAddress(
+            target.state,
+            target.address,
+            ON_PARENT_AT_ROOT,
+        )
         return target.copy(address = parent)
+    }
+
+    private fun requireParentAddress(
+        state: NavigationState,
+        address: StackAddress,
+        atRootMessage: String,
+    ): StackAddress {
+        return checkNotNull(state.findParentAddress(address)) { atRootMessage }
     }
 
     private fun findChild(target: StackTarget): StackTarget {

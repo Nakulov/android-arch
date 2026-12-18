@@ -11,6 +11,7 @@ import io.github.nakulov.kotestkit.`when`
 import io.github.nakulov.strata.navigation.adaptive.scene.rememberListDetailStrategy
 import io.github.nakulov.strata.navigation.host.StrataNavHost
 import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
+import io.github.nakulov.strata.navigation.material3.scene.rememberBottomSheetStrategy
 import io.github.nakulov.strata.navigation.screen.Screens
 import io.github.nakulov.strata.navigation.test.testNavigationHolder
 import io.github.nakulov.strata.sample.list.detail.navigation.ListDetailRoute
@@ -78,6 +79,31 @@ class ListDetailScreensSpec : BehaviorSpec({
                 then {
                     onNodeWithText(SETTINGS_TEXT).assertDoesNotExist()
                     onNodeWithText(FIRST_ITEM_TEXT).assertExists()
+                }
+            }
+        }
+    }
+
+    given(name = "широкое окно: фильтр поверх элемента, результат — списку") {
+        `when` {
+            runSkikoComposeUiTest(size = makeWideWindow()) {
+                setContent {
+                    StrataNavHost(
+                        holder,
+                        sceneStrategies = listOf(rememberListDetailStrategy(), rememberBottomSheetStrategy()),
+                    )
+                }
+                onNodeWithText(OPEN_FIRST_TEXT).performClick()
+                onNodeWithText(OPEN_FILTER_TEXT).performClick()
+                waitForIdle()
+                onNodeWithText(FIRST_ITEM_TEXT).assertExists()
+                onNodeWithText(EVEN_FILTER_TEXT).performClick()
+                waitForIdle()
+                then {
+                    onNodeWithText(EVEN_FILTER_SELECTED_TEXT).assertExists()
+                    onNodeWithText(EVEN_FILTER_TEXT).assertDoesNotExist()
+                    onNodeWithText(FIRST_ITEM_TEXT).assertExists()
+                    onNodeWithText(OPEN_FIRST_TEXT).assertIsSelected()
                 }
             }
         }

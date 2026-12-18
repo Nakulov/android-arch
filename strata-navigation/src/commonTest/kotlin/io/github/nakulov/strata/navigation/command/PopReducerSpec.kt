@@ -1,9 +1,11 @@
 package io.github.nakulov.strata.navigation.command
 
+import io.github.nakulov.kotestkit.TestOptions
 import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
 import io.github.nakulov.kotestkit.withGivens
+import io.github.nakulov.strata.navigation.ITEM_KEY
 import io.github.nakulov.strata.navigation.TestRoute
 import io.github.nakulov.strata.navigation.screen.Screens
 import io.kotest.core.spec.IsolationMode
@@ -18,6 +20,7 @@ class PopReducerSpec : BehaviorSpec({
     val picked = makePopPickedResult()
     val screens = mockk<Screens> {
         justRun { requireDeclaredResult(TestRoute.Picker, picked) }
+        justRun { requireDeclaredResult(TestRoute.Item(id = ITEM_KEY), picked) }
         every { requireDeclaredResult(TestRoute.Home, picked) } throws IllegalStateException(POP_UNDECLARED_MESSAGE)
     }
     val reducer = PopReducer(screens)
@@ -87,5 +90,41 @@ class PopReducerSpec : BehaviorSpec({
         shouldReturnTest(expected) {
             reducer.popTo(makeRootTarget(makePopHomeItemPickerStack()), command)
         }
+    }
+    withGivens(
+        nameFn = { case -> "Pop со ссылкой на открывшего: ${case.arg1}" },
+        case(
+            arg1 = makePopHomeItemOpenedPickerStack(),
+            arg2 = makeApplied(makePopHomeWithResultItemStack()),
+        ),
+        case(
+            arg1 = makePopTabsOpenedPickerStack(),
+            arg2 = makeApplied(makePopTabsWithResultStack()),
+        ),
+        case(
+            arg1 = makePopHomeWithResultItemOpenedPickerStack(),
+            arg2 = makePopOpenerReplacedApplied(),
+        ),
+        case(
+            arg1 = makePopHomeGoneOpenerPickerStack(),
+            arg2 = makePopOpenerGoneApplied(),
+        ),
+    ) { entries, expected ->
+        shouldReturnTest(expected) {
+            reducer.pop(makeRootTarget(entries), makePopPickedResult())
+        }
+    }
+    shouldReturnTest(
+        expected = makeApplied(makePopHomeWithResultItemStack()),
+        options = TestOptions(name = "PopTo нескольких — получатель по нижней снятой"),
+    ) {
+        reducer.popTo(
+            makeRootTarget(makePopHomeItemOpenedPickerSecondItemStack()),
+            NavigationCommand.PopTo(
+                routeClass = TestRoute.Picker::class,
+                isInclusive = true,
+                result = makePopPickedResult(),
+            ),
+        )
     }
 })

@@ -2,6 +2,7 @@ package io.github.nakulov.strata.navigation.command
 
 import io.github.nakulov.strata.navigation.NavigationResult
 import io.github.nakulov.strata.navigation.screen.Screens
+import io.github.nakulov.strata.navigation.tree.NavigationState
 import io.github.nakulov.strata.navigation.tree.StackTarget
 
 private const val POP_WITHOUT_TARGET = "Pop без цели: в стеке одна запись — решает Router по CommandResult.NotExecuted"
@@ -9,9 +10,11 @@ private const val POP_TO_WITHOUT_TARGET = "PopTo без цели: записи �
 private const val POP_TO_EMPTY_STACK = "PopTo с isInclusive снял бы весь стек"
 private const val RESULT_REPLACED = "Новый результат заменил незабранный: экран под ним не получил прошлый"
 private const val RESULT_DROPPED = "PopTo с результатом: цель уже на вершине — снимать нечего, результат не доставлен"
+private const val RESULT_OPENER_GONE =
+    "Результат экрана, открытого OnTop: открывшего нет в дереве — результат не доставлен"
 
-// Команды, которые снимают записи; результат получает запись, ставшая верхней, — он переживает убийство процесса
-// вместе с деревом.
+// Команды, которые снимают записи; результат получает открывший (OnTop) или запись, ставшая верхней, — он переживает
+// убийство процесса вместе с деревом.
 internal class PopReducer(
     private val screens: Screens,
 ) {
@@ -53,21 +56,38 @@ internal class PopReducer(
         }
     }
 
+    // Получатель — по нижней снятой записи: открытая OnTop отдаёт результат открывшему, в каком бы стеке он ни лежал,
+    // остальные — записи под снятыми.
     private fun dropAbove(
         target: StackTarget,
         keptCount: Int,
         result: NavigationResult?,
     ): Reduction {
-        val entries = target.entries
-        if (keptCount == entries.size) {
-            val warnings = if (result != null) listOf(RESULT_DROPPED) else emptyList()
-            return Reduction.Applied(state = target.state, warnings = warnings)
+        if (result == null) return Reduction.Applied(state = target.withEntries(target.entries.take(keptCount)))
+        if (keptCount == target.entries.size) {
+            return Reduction.Applied(state = target.state, warnings = listOf(RESULT_DROPPED))
         }
-        val top = entries.last()
-        result?.let { value -> screens.requireDeclaredResult(top.route, value) }
-        val receiver = entries[keptCount - 1]
-        val warnings = if (result != null && receiver.result != null) listOf(RESULT_REPLACED) else emptyList()
-        val kept = entries.take(keptCount - 1) + receiver.copy(result = result ?: receiver.result)
-        return Reduction.Applied(state = target.withEntries(kept), warnings = warnings)
+        val entries = target.entries
+        screens.requireDeclaredResult(entries.last().route, result)
+        val receiverId = entries[keptCount].openerId ?: entries[keptCount - 1].id
+        return deliverResult(
+            target.withEntries(entries.take(keptCount)),
+            receiverId,
+            result,
+        )
+    }
+
+    private fun deliverResult(
+        state: NavigationState,
+        receiverId: String,
+        result: NavigationResult,
+    ): Reduction {
+        val receiver = state.findEntry(receiverId) ?: return Reduction.Applied(
+            state = state,
+            warnings = listOf(RESULT_OPENER_GONE),
+        )
+        val warnings = if (receiver.result != null) listOf(RESULT_REPLACED) else emptyList()
+        val delivered = state.withEntry(receiverId) { entry -> entry.copy(result = result) }
+        return Reduction.Applied(state = delivered, warnings = warnings)
     }
 }

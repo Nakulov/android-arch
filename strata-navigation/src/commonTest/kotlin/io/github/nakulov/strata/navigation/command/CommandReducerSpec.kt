@@ -7,14 +7,18 @@ import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
 import io.github.nakulov.kotestkit.withGivens
 import io.github.nakulov.strata.navigation.FEED_ID
 import io.github.nakulov.strata.navigation.HOME_ID
+import io.github.nakulov.strata.navigation.INNER_FEED_ID
 import io.github.nakulov.strata.navigation.ITEM_ID
 import io.github.nakulov.strata.navigation.TestRoute
 import io.github.nakulov.strata.navigation.makeCoveredTreeState
+import io.github.nakulov.strata.navigation.makeNestedTreeState
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.mockk.every
 import io.mockk.mockk
 
+// Одна спека на CommandReducer: по given на команду, поэтому класс длиннее порога; подавление разрешил пользователь.
+@Suppress("LargeClass")
 class CommandReducerSpec : BehaviorSpec({
     isolationMode = IsolationMode.InstancePerRoot
 
@@ -231,6 +235,102 @@ class CommandReducerSpec : BehaviorSpec({
                 onSelfPop,
             )
         }
+    }
+
+    val onTopPush = NavigationCommand.Push(route = TestRoute.Picker)
+    withGivens(
+        nameFn = { case -> "OnTop: ${case.arg1}" },
+        case(
+            arg1 = TargetStack.Self,
+            arg2 = makeCommandFeedTarget(),
+            arg3 = ON_TOP_FEED_BOUNDARY,
+        ),
+        case(
+            arg1 = TargetStack.Parent,
+            arg2 = makeCommandRootTarget(),
+            arg3 = ON_TOP_TABS_BOUNDARY,
+        ),
+        case(
+            arg1 = TargetStack.Root,
+            arg2 = makeCommandRootTarget(),
+            arg3 = ON_TOP_TABS_BOUNDARY,
+        ),
+    ) { stack, target, boundaryIndex ->
+        every {
+            pushReducer.pushAbove(
+                target = target,
+                command = onTopPush,
+                boundaryIndex = boundaryIndex,
+                openerId = FEED_ID,
+            )
+        } returns makeFirstApplied()
+        shouldReturnTest(expected = makeFirstApplied()) {
+            reducer.reduceFrom(
+                state,
+                FEED_ID,
+                NavigationCommand.OnTop(push = onTopPush, stack = stack),
+            )
+        }
+    }
+    withGivens(
+        nameFn = { case -> "OnTop во вложенном контейнере: ${case.arg1}" },
+        case(
+            arg1 = TargetStack.Parent,
+            arg2 = makeCommandNestedParentTarget(),
+        ),
+        case(
+            arg1 = TargetStack.Root,
+            arg2 = makeCommandNestedRootTarget(),
+        ),
+    ) { stack, target ->
+        every {
+            pushReducer.pushAbove(
+                target = target,
+                command = onTopPush,
+                boundaryIndex = ON_TOP_TABS_BOUNDARY,
+                openerId = INNER_FEED_ID,
+            )
+        } returns makeFirstApplied()
+        shouldReturnTest(expected = makeFirstApplied()) {
+            reducer.reduceFrom(
+                makeNestedTreeState(),
+                INNER_FEED_ID,
+                NavigationCommand.OnTop(push = onTopPush, stack = stack),
+            )
+        }
+    }
+    withGivens(
+        nameFn = { case -> "OnTop от ${case.arg2}: ${case.arg3}" },
+        case(
+            arg1 = makeCommandTreeState(),
+            arg2 = COMMAND_MISSING_ID,
+            arg3 = makeRejected(SOURCE_GONE_MESSAGE),
+        ),
+        case(
+            arg1 = makeCoveredTreeState(),
+            arg2 = FEED_ID,
+            arg3 = makeRejected(ON_TOP_STACK_COVERED_MESSAGE),
+        ),
+        case(
+            arg1 = makeCommandOpenedTreeState(),
+            arg2 = FEED_ID,
+            arg3 = makeRejected(ON_TOP_ALREADY_OPEN_MESSAGE),
+        ),
+    ) { treeState, entryId, expected ->
+        shouldReturnTest(expected) {
+            reducer.reduceFrom(
+                treeState,
+                entryId,
+                NavigationCommand.OnTop(push = onTopPush),
+            )
+        }
+    }
+    shouldThrowWithMessageTest<IllegalStateException>(message = ON_TOP_PARENT_AT_ROOT_MESSAGE) {
+        reducer.reduceFrom(
+            state,
+            HOME_ID,
+            NavigationCommand.OnTop(push = onTopPush, stack = TargetStack.Parent),
+        )
     }
     withGivens(
         nameFn = { case -> "Sequence: отказ на шаге ${case.arg1}" },

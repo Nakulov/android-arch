@@ -1,9 +1,11 @@
 package io.github.nakulov.strata.navigation.command
 
+import io.github.nakulov.kotestkit.TestOptions
 import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
 import io.github.nakulov.kotestkit.withGivens
+import io.github.nakulov.strata.navigation.HOME_ID
 import io.github.nakulov.strata.navigation.TestRoute
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
@@ -50,8 +52,53 @@ class PushReducerSpec : BehaviorSpec({
             reducer.push(makeRootTarget(entries), command)
         }
     }
+    withGivens(
+        nameFn = { case -> "pushAbove ${case.arg1}, граница ${case.arg3}" },
+        case(
+            arg1 = NavigationCommand.Push(route = TestRoute.Picker),
+            arg2 = makePushHomeItemStack(),
+            arg3 = PUSH_BOUNDARY_HOME,
+            arg4 = makePushHomeItemOpenedPickerStack(),
+        ),
+        case(
+            arg1 = NavigationCommand.Push(route = makePushItemRoute(), ifExists = IfExists.PopTo),
+            arg2 = makePushHomeItemPickerStack(),
+            arg3 = PUSH_BOUNDARY_HOME,
+            arg4 = makePushHomeOpenedItemStack(),
+        ),
+        case(
+            arg1 = NavigationCommand.Push(route = makePushItemRoute(), ifExists = IfExists.PopTo),
+            arg2 = makePushHomeItemPickerStack(),
+            arg3 = PUSH_BOUNDARY_ITEM,
+            arg4 = makePushHomeItemPickerOpenedSecondItemStack(),
+        ),
+        case(
+            arg1 = NavigationCommand.Push(route = makePushItemRoute(), ifExists = IfExists.MoveToTop),
+            arg2 = makePushHomeItemPickerStack(),
+            arg3 = PUSH_BOUNDARY_HOME,
+            arg4 = makePushHomePickerOpenedItemStack(),
+        ),
+    ) { command, entries, boundaryIndex, expected ->
+        shouldReturnTest(expected = makeApplied(expected)) {
+            reducer.pushAbove(
+                target = makeRootTarget(entries),
+                command = command,
+                boundaryIndex = boundaryIndex,
+                openerId = HOME_ID,
+            )
+        }
+    }
     shouldReturnTest(expected = makeApplied(makePushHomePickerStack())) {
         reducer.replace(makeRootTarget(makePushHomeItemStack()), NavigationCommand.Replace(route = TestRoute.Picker))
+    }
+    shouldReturnTest(
+        expected = makeApplied(makePushHomeOpenedSecondItemStack()),
+        options = TestOptions(name = "Replace записи со ссылкой — ссылка у новой"),
+    ) {
+        reducer.replace(
+            makeRootTarget(makePushHomeOpenedPickerStack()),
+            NavigationCommand.Replace(route = makePushItemRoute()),
+        )
     }
     shouldReturnTest(expected = makeApplied(makePushHomePickerStack())) {
         reducer.newStack(makeRootTarget(makePushHomeItemStack()), makePushHomePickerNewStack())

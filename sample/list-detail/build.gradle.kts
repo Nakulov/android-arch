@@ -9,6 +9,7 @@ kotlin {
             // ScreenFactory и Route — в API модуля: приложение кладёт фабрики в свой Screens.
             api(projects.strataNavigation)
             implementation(projects.strataNavigationAdaptive)
+            implementation(projects.strataNavigationMaterial3)
             implementation(libs.compose.foundation)
         }
         // UI-тесты Compose — только на десктопе: Android host-тестам нужен Robolectric.
