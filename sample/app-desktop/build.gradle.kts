@@ -7,6 +7,8 @@ dependencies {
     implementation(projects.strataCore)
     implementation(projects.strataNavigation)
     implementation(projects.strataNavigationMaterial3)
+    implementation(projects.strataNavigationAdaptive)
+    implementation(projects.sample.listDetail)
     implementation(projects.sample.sheet)
     implementation(projects.sample.tabs)
     implementation(projects.sample.wizard)

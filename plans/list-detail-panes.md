@@ -142,9 +142,9 @@ PR 4 — пример в демо (19 файлов):
   - [x] Задача 4: Правая панель с проявлением и жестом «назад»
   - [x] Приёмка
 - PR 4: пример «список + деталь» в демо
-  - [ ] Задача 5: Модуль `sample/list-detail`
-  - [ ] Задача 6: Пример в демо Android и десктопа
-  - [ ] Приёмка
+  - [x] Задача 5: Модуль `sample/list-detail`
+  - [x] Задача 6: Пример в демо Android и десктопа
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Ручная проверка на Android, складном эмуляторе и десктопе — раздел «После завершения» в конце плана
@@ -159,6 +159,8 @@ PR 4 — пример в демо (19 файлов):
 - Изменить: `strata-navigation/README.md:134` — правило
 
 `PairSceneStrategy`, `TestRoute`, `createDetachedNavigationHolder` уже есть в тестах и коде модуля.
+
+Тест на `popTransitionSpec` не пишется: pop в Navigation 3 — это новый список записей, короче старого и его префикс, поэтому верхняя запись при pop всегда меняется, и правило «та же верхняя запись» в этом направлении не срабатывает. Состояние недостижимо; правило в `popTransitionSpec` стоит ради симметрии с `transitionSpec`.
 
 - [x] 1. Падающий тест: стратегия показала ту же верхнюю запись иначе — старой сцены нет сразу; верхняя сменилась — переход идёт
 
@@ -1676,7 +1678,7 @@ PR 4 — пример в демо (19 файлов):
 - Создать: `sample/list-detail/build.gradle.kts` и 7 файлов примера
 - Создать: `ListDetailScreensSpec.kt`, `ListDetailScreensSpecData.kt` — замена детали, подсветка, вкладки, узкое окно
 
-- [ ] 1. Тест — файлы в `sample/list-detail/src/desktopTest/kotlin/io/github/nakulov/strata/sample/list/detail/`
+- [x] 1. Тест — файлы в `sample/list-detail/src/desktopTest/kotlin/io/github/nakulov/strata/sample/list/detail/`
 
   `ListDetailScreensSpecData.kt`:
   ```kotlin
@@ -1824,7 +1826,7 @@ PR 4 — пример в демо (19 файлов):
       }
   })
   ```
-- [ ] 2. Минимальный код
+- [x] 2. Минимальный код
 
   `settings.gradle.kts`, после `include(":sample:app-desktop")`:
   ```kotlin
@@ -2186,16 +2188,16 @@ PR 4 — пример в демо (19 файлов):
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:list-detail:desktopTest` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :sample:list-detail:desktopTest` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 6: Пример в демо Android и десктопа
 - Изменить: `sample/app-desktop/src/test/kotlin/io/github/nakulov/strata/sample/app/desktop/DemoAppSpec.kt:103`, `DemoAppSpecData.kt:21` — пункт демо
 - Изменить: `sample/app-desktop/build.gradle.kts:9`, `sample/app-desktop/src/main/kotlin/io/github/nakulov/strata/sample/app/desktop/DemoApp.kt:15`, `navigation/DemoScreens.kt` — десктоп
 - Изменить: `sample/app-android/build.gradle.kts:9`, `sample/app-android/src/main/kotlin/io/github/nakulov/strata/sample/app/android/MainActivity.kt:21`, `navigation/DemoScreens.kt` — Android
 
-- [ ] 1. Падающий тест: пункт «Пример: список и деталь» открывает пару
+- [x] 1. Падающий тест: пункт «Пример: список и деталь» открывает пару
 
   `DemoAppSpecData.kt`, перед `const val OPEN_WINDOWS_SAMPLE`:
   ```kotlin
@@ -2223,8 +2225,8 @@ PR 4 — пример в демо (19 файлов):
       }
 
   ```
-- [ ] 2. Запустить `./gradlew :sample:app-desktop:test --tests '*DemoAppSpec*'` — падает случай «пункт «Пример: список и деталь»»: узла с текстом «Пример: список и деталь» нет
-- [ ] 3. Минимальный код
+- [x] 2. Запустить `./gradlew :sample:app-desktop:test --tests '*DemoAppSpec*'` — падает случай «пункт «Пример: список и деталь»»: узла с текстом «Пример: список и деталь» нет
+- [x] 3. Минимальный код
 
   `sample/app-desktop/build.gradle.kts`, в `dependencies`: после `implementation(projects.strataNavigation)` — первая строка, перед `implementation(projects.sample.sheet)` — вторая:
   ```kotlin
@@ -2282,16 +2284,16 @@ PR 4 — пример в демо (19 файлов):
       val sampleScreens = createTabsScreens() + createWizardScreens() + createSheetScreens() +
           createListDetailScreens()
   ```
-- [ ] 4. Запустить `./gradlew :sample:app-desktop:test --tests '*DemoAppSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :sample:app-desktop:check :sample:app-android:check :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :sample:app-desktop:test --tests '*DemoAppSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :sample:app-desktop:check :sample:app-android:check :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `./gradlew :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: пример открывается в обоих демо
-- [ ] Крайние случаи обработаны: тап по открытому элементу, настройки поверх элемента, узкое окно
-- [ ] Критерии цели из «Обзора» — по пунктам к1–к9
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: пример открывается в обоих демо (`DemoAppSpec` десктопа, стратегия подключена в `MainActivity`, `assembleDebug` зелёный)
+- [x] Крайние случаи обработаны: тап по открытому элементу, настройки поверх элемента, узкое окно (случаи `ListDetailScreensSpec`)
+- [x] Критерии цели из «Обзора» — по пунктам к1–к9 (к1–к7 — спеки PR 1–3, к8 — README модуля, к9 — спеки примера и демо)
 
 ## Открыто
 - Нет

@@ -1,0 +1,114 @@
+package io.github.nakulov.strata.sample.list.detail
+
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertIsNotSelected
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.runSkikoComposeUiTest
+import io.github.nakulov.kotestkit.then
+import io.github.nakulov.kotestkit.`when`
+import io.github.nakulov.strata.navigation.adaptive.scene.rememberListDetailStrategy
+import io.github.nakulov.strata.navigation.host.StrataNavHost
+import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
+import io.github.nakulov.strata.navigation.screen.Screens
+import io.github.nakulov.strata.navigation.test.testNavigationHolder
+import io.github.nakulov.strata.sample.list.detail.navigation.ListDetailRoute
+import io.kotest.core.spec.IsolationMode
+import io.kotest.core.spec.style.BehaviorSpec
+import io.mockk.mockk
+
+@OptIn(ExperimentalTestApi::class)
+class ListDetailScreensSpec : BehaviorSpec({
+    isolationMode = IsolationMode.InstancePerRoot
+
+    // Мок без заглушек: предупреждение держателя роняет тест.
+    val logger = mockk<StrataNavigationLogger>()
+    val holder = testNavigationHolder(
+        Screens(createListDetailScreens()),
+        ListDetailRoute.Container,
+        logger,
+    )
+
+    given(name = "широкое окно: второй элемент вместо первого") {
+        `when` {
+            runSkikoComposeUiTest(size = makeWideWindow()) {
+                setContent { StrataNavHost(holder, sceneStrategies = listOf(rememberListDetailStrategy())) }
+                onNodeWithText(EMPTY_TEXT).assertExists()
+                onNodeWithText(OPEN_FIRST_TEXT).performClick()
+                onNodeWithText(OPEN_SECOND_TEXT).performClick()
+                waitForIdle()
+                then {
+                    onNodeWithText(SECOND_ITEM_TEXT).assertExists()
+                    onNodeWithText(FIRST_ITEM_TEXT).assertDoesNotExist()
+                    onNodeWithText(OPEN_SECOND_TEXT).assertIsSelected()
+                    onNodeWithText(OPEN_FIRST_TEXT).assertIsNotSelected()
+                    onNodeWithText(SECOND_TAB_TEXT).assertExists()
+                }
+            }
+        }
+    }
+
+    given(name = "широкое окно: тап по уже открытому элементу") {
+        `when` {
+            runSkikoComposeUiTest(size = makeWideWindow()) {
+                setContent { StrataNavHost(holder, sceneStrategies = listOf(rememberListDetailStrategy())) }
+                onNodeWithText(OPEN_FIRST_TEXT).performClick()
+                onNodeWithText(INCREMENT_TEXT).performClick()
+                onNodeWithText(OPEN_FIRST_TEXT).performClick()
+                waitForIdle()
+                then {
+                    onNodeWithText(COUNT_ONE_TEXT).assertExists()
+                }
+            }
+        }
+    }
+
+    given(name = "широкое окно: настройки поверх элемента и обратно") {
+        `when` {
+            runSkikoComposeUiTest(size = makeWideWindow()) {
+                setContent { StrataNavHost(holder, sceneStrategies = listOf(rememberListDetailStrategy())) }
+                onNodeWithText(OPEN_FIRST_TEXT).performClick()
+                onNodeWithText(OPEN_SETTINGS_TEXT).performClick()
+                waitForIdle()
+                onNodeWithText(SETTINGS_TEXT).assertExists()
+                onNodeWithText(OPEN_FIRST_TEXT).assertIsSelected()
+                onNodeWithText(CLOSE_SETTINGS_TEXT).performClick()
+                waitForIdle()
+                then {
+                    onNodeWithText(SETTINGS_TEXT).assertDoesNotExist()
+                    onNodeWithText(FIRST_ITEM_TEXT).assertExists()
+                }
+            }
+        }
+    }
+
+    given(name = "широкое окно: вторая вкладка") {
+        `when` {
+            runSkikoComposeUiTest(size = makeWideWindow()) {
+                setContent { StrataNavHost(holder, sceneStrategies = listOf(rememberListDetailStrategy())) }
+                onNodeWithText(SECOND_TAB_TEXT).performClick()
+                waitForIdle()
+                then {
+                    onNodeWithText(SECOND_LIST_TEXT).assertExists()
+                }
+            }
+        }
+    }
+
+    given(name = "узкое окно: элемент на всё окно, панели вкладок нет") {
+        `when` {
+            runSkikoComposeUiTest(size = makeNarrowWindow()) {
+                setContent { StrataNavHost(holder, sceneStrategies = listOf(rememberListDetailStrategy())) }
+                onNodeWithText(SECOND_TAB_TEXT).assertExists()
+                onNodeWithText(OPEN_FIRST_TEXT).performClick()
+                waitForIdle()
+                then {
+                    onNodeWithText(FIRST_ITEM_TEXT).assertExists()
+                    onNodeWithText(OPEN_FIRST_TEXT).assertDoesNotExist()
+                    onNodeWithText(SECOND_TAB_TEXT).assertDoesNotExist()
+                }
+            }
+        }
+    }
+})

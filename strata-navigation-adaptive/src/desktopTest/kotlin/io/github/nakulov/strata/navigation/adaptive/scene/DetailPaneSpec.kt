@@ -65,6 +65,34 @@ class DetailPaneSpec : BehaviorSpec({
                 then {
                     onNodeWithText(FIRST_LETTER).assertExists()
                     onNodeWithText(MAIL_PLACEHOLDER).assertDoesNotExist()
+                    onNodeWithText(SHOWN_FIRST_LETTER).assertExists()
+                }
+            }
+        }
+    }
+
+    given(name = "жест «назад» завершён над единственным письмом") {
+        holder.execute(makePushLetter(FIRST_LETTER_ID))
+        `when` {
+            runComposeUiTest {
+                setContent {
+                    PaneBackInputEffect(backInput)
+                    PaneTestHost(holder, WIDE_WIDTH)
+                }
+                waitForIdle()
+                backInput.swipe(HALF_SWIPE)
+                waitForIdle()
+                backInput.complete()
+                waitForIdle()
+                then {
+                    onNodeWithText(MAIL_PLACEHOLDER).assertExists()
+                    onNodeWithText(FIRST_LETTER).assertDoesNotExist()
+                    onNodeWithText(SHOWN_MAIL).assertExists()
+                    verifySequence {
+                        events.onCreated(FIRST_LETTER)
+                        events.onCreated(MAIL)
+                        events.onCleared(FIRST_LETTER)
+                    }
                 }
             }
         }
