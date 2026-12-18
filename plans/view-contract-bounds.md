@@ -127,7 +127,7 @@
   - [x] Приёмка
 - PR 4: фикстуры тестов на контракте View
   - [x] Задача 10: фикстура экрана `strata-screen`
-  - [ ] Задача 11: фикстура `viewStateOf`
+  - [x] Задача 11: фикстура `viewStateOf`
   - [ ] Задача 12: фикстура `strata-screen-test`
   - [ ] Приёмка
 - PR 5: компилятор проверяет контракт экрана
@@ -775,7 +775,7 @@
 - Изменить: `.../viewmodel/ArityViewModel.kt` — состояние View вместо строки
 - Изменить: `.../viewmodel/ViewStateOfSpec.kt:66-73,89` — ожидаемое состояние View
 
-- [ ] 1. Тест: `ViewStateOfSpec.kt` — случаи:
+- [x] 1. Тест: `ViewStateOfSpec.kt` — случаи:
   ```kotlin
       withGivens(
           nameFn = { case -> "состояние ${case.arg1}" },
@@ -794,7 +794,7 @@
                   viewModel.eight
                       .value shouldBe ArityViewState(values = ARITY_CHANGED_STATE)
   ```
-- [ ] 2. Минимальный код: `ArityViewState.kt`:
+- [x] 2. Минимальный код: `ArityViewState.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.viewmodel
 
@@ -869,9 +869,9 @@
       }
   ```
   Комментарий над классом: «состояние View — строка из значений фич» → «состояние View — значения фич по порядку одной строкой».
-- [ ] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*ViewStateOfSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*ViewStateOfSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 12: фикстура `strata-screen-test`
 - Создать: `strata-screen-test/src/desktopTest/kotlin/io/github/nakulov/strata/screen/test/fixture/viewmodel/SampleActions.kt` — действия фикстуры
