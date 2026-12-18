@@ -109,7 +109,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: база Activity в `strata-screen`
   - [x] Задача 1: `ActivityCloser` — закрытие с результатом
-  - [ ] Задача 2: `ActivityConnection` — порядок связки
+  - [x] Задача 2: `ActivityConnection` — порядок связки
   - [ ] Задача 3: `StrataActivity` — база Activity
   - [ ] Задача 4: документация модуля
   - [ ] Приёмка
@@ -230,13 +230,13 @@
 
 Фикстуры `TestViewModel`, `TestRouter`, `ScreenTestFeature`, `ScreenTestEvents` — из `src/commonTest/.../fixture/`: `androidHostTest` видит `commonTest` по иерархии KMP (предполагаю; не видит — ⚠️, вопрос пользователю, копировать фикстуры не решать молча).
 
-- [ ] 1. Тест: данные спеки
+- [x] 1. Тест: данные спеки
   ```kotlin
   package io.github.nakulov.strata.screen.host
 
   const val CONNECTION_INITIAL_COUNT = 3
   ```
-- [ ] 2. Тест: спека связки
+- [x] 2. Тест: спека связки
   ```kotlin
   package io.github.nakulov.strata.screen.host
 
@@ -402,7 +402,7 @@
       }
   })
   ```
-- [ ] 3. Минимальный код: `ActivityPort`
+- [x] 3. Минимальный код: `ActivityPort`
   ```kotlin
   package io.github.nakulov.strata.screen.host
 
@@ -422,7 +422,7 @@
       fun observeLifecycle(eventConsumer: (Lifecycle.Event) -> Unit)
   }
   ```
-- [ ] 4. Минимальный код: `ActivityConnection`
+- [x] 4. Минимальный код: `ActivityConnection`
   ```kotlin
   package io.github.nakulov.strata.screen.host
 
@@ -463,9 +463,9 @@
       }
   }
   ```
-- [ ] 5. Запустить `./gradlew :strata-screen:testAndroidHostTest --tests '*ActivityConnectionSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 6. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит — тест и код вместе: «Порядок связки Activity — ActivityConnection»
+- [x] 5. Запустить `./gradlew :strata-screen:testAndroidHostTest --tests '*ActivityConnectionSpec*'` — `BUILD SUCCESSFUL`
+- [x] 6. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит — тест и код вместе: «Порядок связки Activity — ActivityConnection»
 
 ### Задача 3: `StrataActivity` — база Activity
 - Создать: `strata-screen/src/androidMain/kotlin/io/github/nakulov/strata/screen/visibility/CreateActivityHideReasonSource.kt` — источник причин скрытия Activity
