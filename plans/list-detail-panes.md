@@ -2287,8 +2287,8 @@ PR 4 — пример в демо (19 файлов):
 - [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `./gradlew :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
 - [ ] Что даёт этот PR — проверено: пример открывается в обоих демо
 - [ ] Крайние случаи обработаны: тап по открытому элементу, настройки поверх элемента, узкое окно
 - [ ] Критерии цели из «Обзора» — по пунктам к1–к9
