@@ -121,10 +121,10 @@
   - [x] Задача 6: оплата
   - [x] Приёмка
 - PR 3: сэмплы palette, sheet, wizard на контракте View
-  - [ ] Задача 7: палитра
-  - [ ] Задача 8: sheet
-  - [ ] Задача 9: оболочка мастера
-  - [ ] Приёмка
+  - [x] Задача 7: палитра
+  - [x] Задача 8: sheet
+  - [x] Задача 9: оболочка мастера
+  - [x] Приёмка
 - PR 4: фикстуры тестов на контракте View
   - [ ] Задача 10: фикстура экрана `strata-screen`
   - [ ] Задача 11: фикстура `viewStateOf`
@@ -496,7 +496,7 @@
 - Изменить: `.../palette/PaletteView.kt:20-23` — типы
 - Изменить: `.../palette/PaletteScreen.kt:12,16` — параметры экрана
 
-- [ ] 1. Создать `PaletteViewState.kt`:
+- [x] 1. Создать `PaletteViewState.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.palette
 
@@ -507,7 +507,7 @@
       val color: String? = null,
   ) : ViewState
   ```
-- [ ] 2. `PaletteActions.kt` — импорт `io.github.nakulov.strata.screen.view.ViewActions`, объявление `internal interface PaletteActions : ViewActions {`.
+- [x] 2. `PaletteActions.kt` — импорт `io.github.nakulov.strata.screen.view.ViewActions`, объявление `internal interface PaletteActions : ViewActions {`.
   `PaletteViewModel.kt` — импорт `io.github.nakulov.strata.screen.news.NoEvents`:
   ```kotlin
   ) : StrataViewModel<PaletteViewState, NoEvents, PaletteActions, PaletteRouter>(
@@ -534,9 +534,9 @@
   ```kotlin
       override val view: StrataView<PaletteViewState, NoEvents, PaletteActions> = PaletteView()
   ```
-- [ ] 3. Запустить `./gradlew :sample:palette:desktopTest` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:palette:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит
+- [x] 3. Запустить `./gradlew :sample:palette:desktopTest` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:palette:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит
 
 ### Задача 8: sheet
 - Создать: `sample/sheet/src/commonMain/kotlin/io/github/nakulov/strata/sample/sheet/screen/SheetViewState.kt` — состояние View sheet
@@ -545,7 +545,7 @@
 - Изменить: `.../screen/SheetView.kt:9,19-22` — типы
 - Изменить: `.../screen/SheetScreen.kt:5,11,15` — параметры экрана
 
-- [ ] 1. Создать `SheetViewState.kt`:
+- [x] 1. Создать `SheetViewState.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.sheet.screen
 
@@ -555,7 +555,7 @@
       val count: Int,
   ) : ViewState
   ```
-- [ ] 2. `SheetActions.kt` — импорт `io.github.nakulov.strata.screen.view.ViewActions`, объявление `internal interface SheetActions : ViewActions {`.
+- [x] 2. `SheetActions.kt` — импорт `io.github.nakulov.strata.screen.view.ViewActions`, объявление `internal interface SheetActions : ViewActions {`.
   `SheetViewModel.kt` — импорт `io.github.nakulov.strata.sample.sheet.feature.SheetState` убрать, добавить `io.github.nakulov.strata.screen.news.NoEvents`:
   ```kotlin
   ) : StrataViewModel<SheetViewState, NoEvents, SheetActions, SheetRouter>(
@@ -582,9 +582,9 @@
   ```kotlin
       override val view: StrataView<SheetViewState, NoEvents, SheetActions> = SheetView()
   ```
-- [ ] 3. Запустить `./gradlew :sample:sheet:desktopTest` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:sheet:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит
+- [x] 3. Запустить `./gradlew :sample:sheet:desktopTest` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:sheet:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит
 
 ### Задача 9: оболочка мастера
 - Создать: `sample/wizard/src/commonMain/kotlin/io/github/nakulov/strata/sample/wizard/WizardViewState.kt` — состояние View оболочки
@@ -596,11 +596,11 @@
 
 Рефакторинг — как новый код: тест под новую сигнатуру с прежними проверками → код → зелёный.
 
-- [ ] 1. Тест: в `WizardViewModelSpec.kt` оба `then`:
+- [x] 1. Тест: в `WizardViewModelSpec.kt` оба `then`:
   ```kotlin
                   snapshot.viewState shouldBe WizardViewState(marks = 1)
   ```
-- [ ] 2. Минимальный код: `WizardViewState.kt`:
+- [x] 2. Минимальный код: `WizardViewState.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.wizard
 
@@ -658,14 +658,14 @@
   ```kotlin
   ) : Router<WizardNavigation, NoActions>(
   ```
-- [ ] 3. Запустить `./gradlew :sample:wizard:desktopTest --tests '*WizardViewModelSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :sample:wizard:desktopTest --tests '*WizardViewModelSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: в `sample/palette`, `sample/sheet`, `sample/wizard` нет `Nothing::class`, `Unit` как действий и `{ state -> state }`
-- [ ] Крайние случаи обработаны: палитра без выбранного цвета показывает «нет», как раньше (`PaletteScreensSpec`)
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: в `sample/palette`, `sample/sheet`, `sample/wizard` нет `Nothing::class`, `Unit` как действий и `{ state -> state }`
+- [x] Крайние случаи обработаны: палитра без выбранного цвета показывает «нет», как раньше (`PaletteScreensSpec`)
 
 ## PR 4: фикстуры тестов на контракте View
 **Объём:** фикстуры и спеки `strata-screen`, `strata-screen-test`; ≈ 13 файлов
