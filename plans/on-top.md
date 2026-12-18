@@ -122,8 +122,8 @@
   - [x] Задача 7: README — `OnTop` в «Командах» и «Результате»
   - [x] Приёмка
 - PR 2: фильтр поверх элемента в примере «список + деталь»
-  - [ ] Задача 8: Фильтр в `sample/list-detail`
-  - [ ] Приёмка
+  - [x] Задача 8: Фильтр в `sample/list-detail`
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Ручная проверка примера на Android и десктопе, широкое и узкое окно.
@@ -947,7 +947,7 @@
 
 Тест компилируется на старом коде после правки сборки (шаг 1): он ищет узлы по тексту.
 
-- [ ] 1. Падающий тест.
+- [x] 1. Падающий тест.
   `build.gradle.kts` — в `commonMain.dependencies` после `strataNavigationAdaptive`:
   ```kotlin
               implementation(projects.strataNavigationMaterial3)
@@ -985,8 +985,8 @@
           }
       }
   ```
-- [ ] 2. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*ListDetailScreensSpec*'` — падает на новом случае: `could not find any node that satisfies: (Text + EditableText contains 'Выбрать фильтр' …)`.
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*ListDetailScreensSpec*'` — падает на новом случае: `could not find any node that satisfies: (Text + EditableText contains 'Выбрать фильтр' …)`.
+- [x] 3. Минимальный код.
   `navigation/FilterResult.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.list.detail.navigation
@@ -1169,15 +1169,15 @@
   ```kotlin
           screen<ListDetailRoute.Filter, FilterResult>(presentation = BottomSheetPresentation()) { _ -> ItemFilter() },
   ```
-- [ ] 4. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*ListDetailScreensSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL` (порог покрытия модуля — 100).
-- [ ] 6. Коммит — тест и код вместе.
+- [x] 4. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*ListDetailScreensSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL` (порог покрытия модуля — 100).
+- [x] 6. Коммит — тест и код вместе.
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: на широком окне элемент виден под sheet фильтра, выбор показан над списком
-- [ ] Крайние случаи обработаны: элемент на месте и подсвечен после выбора фильтра
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: на широком окне элемент виден под sheet фильтра, выбор показан над списком
+- [x] Крайние случаи обработаны: элемент на месте и подсвечен после выбора фильтра
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам
 
 ## Открыто
 - нет

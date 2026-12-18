@@ -1,6 +1,7 @@
 package io.github.nakulov.strata.sample.list.detail.list
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -8,25 +9,38 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import io.github.nakulov.strata.navigation.command.IfExists
 import io.github.nakulov.strata.navigation.command.NavigationCommand
 import io.github.nakulov.strata.navigation.host.LocalNavigator
+import io.github.nakulov.strata.navigation.host.LocalResultReceiver
 import io.github.nakulov.strata.navigation.host.LocalRoutesAbove
+import io.github.nakulov.strata.sample.list.detail.navigation.FilterResult
 import io.github.nakulov.strata.sample.list.detail.navigation.ListDetailRoute
+import kotlinx.coroutines.flow.filter
 
 private const val ITEM_COUNT = 5
 private const val ITEM_PADDING = 16
 private const val ITEM_TITLE = "Открыть элемент "
+private const val FILTER_PREFIX = "Фильтр: "
+private const val DEFAULT_FILTER = "Все"
+private const val OPEN_FILTER = "Выбрать фильтр"
 private val SELECTED_COLOR = Color.LightGray
 
-// Список меняет деталь через OnSelf: над ним на вершине стека открыта другая. PopTo — тап по открытому элементу
-// оставляет его как есть. Подсветка — из дерева: верна после «назад» и когда над деталью открыты настройки.
+// Список меняет деталь через OnSelf, а фильтр открывает через OnTop: над ним на вершине стека открыта деталь, и она
+// должна остаться. PopTo — тап по открытому элементу оставляет его как есть. Подсветка — из дерева: верна после
+// «назад» и когда над деталью открыты настройки.
 @Composable
 internal fun ItemList(title: String) {
     val navigator = LocalNavigator.current
+    val filterName = rememberFilterName()
     val openItem = LocalRoutesAbove.current
         .filterIsInstance<ListDetailRoute.Item>()
         .firstOrNull()
@@ -35,6 +49,12 @@ internal fun ItemList(title: String) {
             .background(Color.White),
     ) {
         BasicText(text = title, modifier = Modifier.padding(all = ITEM_PADDING.dp))
+        BasicText(text = FILTER_PREFIX + filterName, modifier = Modifier.padding(all = ITEM_PADDING.dp))
+        BasicText(
+            text = OPEN_FILTER,
+            modifier = Modifier.clickable { navigator.execute(createFilterCommand()) }
+                .padding(all = ITEM_PADDING.dp),
+        )
         repeat(ITEM_COUNT) { index ->
             val route = ListDetailRoute.Item(id = index + 1)
             val isOpen = route == openItem
@@ -52,8 +72,30 @@ internal fun ItemList(title: String) {
     }
 }
 
+// Фильтр — результат экрана, открытого OnTop: список забирает его по сигналу, пока sheet ещё уезжает.
+@Composable
+private fun rememberFilterName(): String {
+    val receiver = LocalResultReceiver.current
+    var filterName by rememberSaveable { mutableStateOf(DEFAULT_FILTER) }
+    LaunchedEffect(receiver) {
+        receiver.hasPendingResult
+            .filter { hasResult -> hasResult }
+            .collect {
+                val result = receiver.takeResult()
+                if (result is FilterResult) {
+                    filterName = result.name
+                }
+            }
+    }
+    return filterName
+}
+
 private fun createOpenCommand(route: ListDetailRoute.Item): NavigationCommand {
     return NavigationCommand.OnSelf(
         command = NavigationCommand.Push(route = route, ifExists = IfExists.PopTo),
     )
+}
+
+private fun createFilterCommand(): NavigationCommand {
+    return NavigationCommand.OnTop(push = NavigationCommand.Push(route = ListDetailRoute.Filter))
 }
