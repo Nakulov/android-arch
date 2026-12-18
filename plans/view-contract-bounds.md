@@ -121,7 +121,7 @@
   - [x] Задача 6: оплата
   - [x] Приёмка
 - PR 3: сэмплы palette, sheet, wizard на контракте View
-  - [ ] Задача 7: палитра
+  - [x] Задача 7: палитра
   - [ ] Задача 8: sheet
   - [ ] Задача 9: оболочка мастера
   - [ ] Приёмка
@@ -496,7 +496,7 @@
 - Изменить: `.../palette/PaletteView.kt:20-23` — типы
 - Изменить: `.../palette/PaletteScreen.kt:12,16` — параметры экрана
 
-- [ ] 1. Создать `PaletteViewState.kt`:
+- [x] 1. Создать `PaletteViewState.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.palette
 
@@ -507,7 +507,7 @@
       val color: String? = null,
   ) : ViewState
   ```
-- [ ] 2. `PaletteActions.kt` — импорт `io.github.nakulov.strata.screen.view.ViewActions`, объявление `internal interface PaletteActions : ViewActions {`.
+- [x] 2. `PaletteActions.kt` — импорт `io.github.nakulov.strata.screen.view.ViewActions`, объявление `internal interface PaletteActions : ViewActions {`.
   `PaletteViewModel.kt` — импорт `io.github.nakulov.strata.screen.news.NoEvents`:
   ```kotlin
   ) : StrataViewModel<PaletteViewState, NoEvents, PaletteActions, PaletteRouter>(
@@ -534,9 +534,9 @@
   ```kotlin
       override val view: StrataView<PaletteViewState, NoEvents, PaletteActions> = PaletteView()
   ```
-- [ ] 3. Запустить `./gradlew :sample:palette:desktopTest` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:palette:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит
+- [x] 3. Запустить `./gradlew :sample:palette:desktopTest` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:palette:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит
 
 ### Задача 8: sheet
 - Создать: `sample/sheet/src/commonMain/kotlin/io/github/nakulov/strata/sample/sheet/screen/SheetViewState.kt` — состояние View sheet
