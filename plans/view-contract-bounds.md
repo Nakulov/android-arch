@@ -116,7 +116,7 @@
   - [x] Задача 3: `NoEvents` — экран без событий
   - [x] Приёмка
 - PR 2: сэмплы app-android на контракте View
-  - [ ] Задача 4: счётчик
+  - [x] Задача 4: счётчик
   - [ ] Задача 5: сессия
   - [ ] Задача 6: оплата
   - [ ] Приёмка
@@ -335,7 +335,7 @@
 - Изменить: `.../counter/CounterView.kt:26,29` — тип состояния
 - Изменить: `.../counter/CounterScreen.kt:11,15` — параметры экрана
 
-- [ ] 1. Создать `CounterViewState.kt`:
+- [x] 1. Создать `CounterViewState.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.counter
 
@@ -346,7 +346,7 @@
       val visibilityLog: List<String>,
   ) : ViewState
   ```
-- [ ] 2. `CounterActions.kt` — импорт `io.github.nakulov.strata.screen.view.ViewActions`, объявление `interface CounterActions : ViewActions {`.
+- [x] 2. `CounterActions.kt` — импорт `io.github.nakulov.strata.screen.view.ViewActions`, объявление `interface CounterActions : ViewActions {`.
   `CounterViewModel.kt` — объявление и состояние:
   ```kotlin
   ) : StrataViewModel<CounterViewState, CounterNews.Saved, CounterActions, CounterRouter>(
@@ -370,8 +370,8 @@
   ```kotlin
       override val view: StrataView<CounterViewState, CounterNews.Saved, CounterActions> = CounterView(context)
   ```
-- [ ] 3. Запустить `./gradlew :sample:app-android:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит
+- [x] 3. Запустить `./gradlew :sample:app-android:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит
 
 ### Задача 5: сессия
 - Создать: `sample/app-android/.../session/SessionViewState.kt` — состояние View сессии
