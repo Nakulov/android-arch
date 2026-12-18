@@ -123,7 +123,7 @@
 - PR 3: сэмплы palette, sheet, wizard на контракте View
   - [x] Задача 7: палитра
   - [x] Задача 8: sheet
-  - [ ] Задача 9: оболочка мастера
+  - [x] Задача 9: оболочка мастера
   - [ ] Приёмка
 - PR 4: фикстуры тестов на контракте View
   - [ ] Задача 10: фикстура экрана `strata-screen`
@@ -596,11 +596,11 @@
 
 Рефакторинг — как новый код: тест под новую сигнатуру с прежними проверками → код → зелёный.
 
-- [ ] 1. Тест: в `WizardViewModelSpec.kt` оба `then`:
+- [x] 1. Тест: в `WizardViewModelSpec.kt` оба `then`:
   ```kotlin
                   snapshot.viewState shouldBe WizardViewState(marks = 1)
   ```
-- [ ] 2. Минимальный код: `WizardViewState.kt`:
+- [x] 2. Минимальный код: `WizardViewState.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.wizard
 
@@ -658,9 +658,9 @@
   ```kotlin
   ) : Router<WizardNavigation, NoActions>(
   ```
-- [ ] 3. Запустить `./gradlew :sample:wizard:desktopTest --tests '*WizardViewModelSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :sample:wizard:desktopTest --tests '*WizardViewModelSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Приёмка
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`

@@ -30,7 +30,7 @@ class WizardViewModelSpec : BehaviorSpec({
                     .accept(WizardAction.Mark)
             }
             then {
-                snapshot.viewState shouldBe WizardState(marks = 1)
+                snapshot.viewState shouldBe WizardViewState(marks = 1)
             }
         }
     }
@@ -48,7 +48,7 @@ class WizardViewModelSpec : BehaviorSpec({
                 saveAndRecreate()
             }
             then {
-                snapshot.viewState shouldBe WizardState(marks = 1)
+                snapshot.viewState shouldBe WizardViewState(marks = 1)
             }
         }
     }
