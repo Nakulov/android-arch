@@ -12,6 +12,7 @@ class SessionFeature : Feature<SessionAction, SessionState, SessionAction, Sessi
         when (effect) {
             is SessionAction.SignIn -> listOf(Reaction.Out(news = SessionNews.OpenHome))
             is SessionAction.SignOut -> listOf(Reaction.Out(news = SessionNews.OpenLogin))
+            is SessionAction.Pay -> listOf(Reaction.Out(SessionNews.OpenPayment(orderId = effect.orderId)))
             else -> emptyList()
         }
     },

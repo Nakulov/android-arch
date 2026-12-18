@@ -123,7 +123,7 @@
   - [x] Задача 9: `PaymentActivity` и контракт
   - [x] Приёмка
 - PR 4: главная Activity открывает оплату
-  - [ ] Задача 10: открытие оплаты и результат в действия сессии
+  - [x] Задача 10: открытие оплаты и результат в действия сессии
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -1542,7 +1542,7 @@
 - Изменить: `.../session/SessionView.kt` — кнопка оплаты
 - Изменить: `.../MainActivity.kt` — лаунчер Activity Result API
 
-- [ ] 1. Код: `PaymentLauncher.kt`
+- [x] 1. Код: `PaymentLauncher.kt`
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.session
 
@@ -1553,43 +1553,43 @@
       fun open(orderId: Long)
   }
   ```
-- [ ] 2. `SessionAction.kt` — после `Record`:
+- [x] 2. `SessionAction.kt` — после `Record`:
   ```kotlin
 
       data class Pay(
           val orderId: Long,
       ) : SessionAction, Wish
   ```
-- [ ] 3. `SessionActor.kt` — в конце `init`:
+- [x] 3. `SessionActor.kt` — в конце `init`:
   ```kotlin
           on<SessionAction.Pay>(
               strategy = Strategy.Sequential,
               errorFunction = { _ -> null },
           ) { action, _ -> flowOf(action) }
   ```
-- [ ] 4. `SessionReducer.kt` — ветка `when`:
+- [x] 4. `SessionReducer.kt` — ветка `when`:
   ```kotlin
               is SessionAction.Pay -> state
   ```
-- [ ] 5. `SessionNews.kt` — после `OpenLogin`:
+- [x] 5. `SessionNews.kt` — после `OpenLogin`:
   ```kotlin
 
       data class OpenPayment(
           val orderId: Long,
       ) : SessionNews, SessionNavigation
   ```
-- [ ] 6. `SessionFeature.kt` — ветка `postProcessor` перед `else`:
+- [x] 6. `SessionFeature.kt` — ветка `postProcessor` перед `else`:
   ```kotlin
               is SessionAction.Pay -> listOf(Reaction.Out(SessionNews.OpenPayment(orderId = effect.orderId)))
   ```
-- [ ] 7. `SessionActions.kt` — после `dismissError()`:
+- [x] 7. `SessionActions.kt` — после `dismissError()`:
   ```kotlin
 
       fun pay()
 
       fun applyPayment(paidOrderId: Long?)
   ```
-- [ ] 8. `SessionViewModel.kt` — константы после `ERROR_MESSAGE` и функции после `dismissError()`:
+- [x] 8. `SessionViewModel.kt` — константы после `ERROR_MESSAGE` и функции после `dismissError()`:
   ```kotlin
   private const val DEMO_ORDER_ID = 7L
   private const val PAID_PREFIX = "оплачен заказ "
@@ -1606,7 +1606,7 @@
           feature.accept(SessionAction.Record(entry = entry))
       }
   ```
-- [ ] 9. `SessionRouter.kt` — конструктор и ветка `when`:
+- [x] 9. `SessionRouter.kt` — конструктор и ветка `when`:
   ```kotlin
   class SessionRouter(
       private val holder: NavigationHolder,
@@ -1617,14 +1617,14 @@
   ```kotlin
               is SessionNews.OpenPayment -> paymentLauncher.open(news.orderId)
   ```
-- [ ] 10. `SessionView.kt` — константа и кнопка в `Row` панели после «Показать ошибку»:
+- [x] 10. `SessionView.kt` — константа и кнопка в `Row` панели после «Показать ошибку»:
   ```kotlin
   private const val PAY = "Оплатить заказ"
   ```
   ```kotlin
                   BasicText(text = PAY, modifier = Modifier.clickable { actions.pay() })
   ```
-- [ ] 11. `MainActivity.kt` — импорт `io.github.nakulov.strata.sample.app.android.payment.PaymentContract`, лаунчер после `startRoute` и Router:
+- [x] 11. `MainActivity.kt` — импорт `io.github.nakulov.strata.sample.app.android.payment.PaymentContract`, лаунчер после `startRoute` и Router:
   ```kotlin
       // Лаунчер регистрируется до STARTED — полем; результат после убийства процесса приходит после onCreate, когда
       // actions уже доступны.
@@ -1645,9 +1645,9 @@
           )
       }
   ```
-- [ ] 12. Запустить `./gradlew :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
-- [ ] 13. Запустить `./gradlew :sample:app-android:check` — `BUILD SUCCESSFUL`
-- [ ] 14. Коммит: «Главная Activity sample открывает оплату и получает результат»
+- [x] 12. Запустить `./gradlew :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
+- [x] 13. Запустить `./gradlew :sample:app-android:check` — `BUILD SUCCESSFUL`
+- [x] 14. Коммит: «Главная Activity sample открывает оплату и получает результат»
 
 ### Приёмка
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`

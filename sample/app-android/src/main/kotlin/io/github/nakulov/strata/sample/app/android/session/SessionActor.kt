@@ -28,5 +28,9 @@ class SessionActor : Actor<SessionAction, SessionState, SessionAction>() {
             strategy = Strategy.Sequential,
             errorFunction = { _ -> null },
         ) { action, _ -> flowOf(action) }
+        on<SessionAction.Pay>(
+            strategy = Strategy.Sequential,
+            errorFunction = { _ -> null },
+        ) { action, _ -> flowOf(action) }
     }
 }

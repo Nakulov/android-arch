@@ -11,6 +11,7 @@ object SessionReducer : Reducer<SessionState, SessionAction> {
             is SessionAction.ShowError -> state.copy(error = effect.message)
             is SessionAction.DismissError -> state.copy(error = null)
             is SessionAction.Record -> state.copy(history = state.history + effect.entry)
+            is SessionAction.Pay -> state
         }
     }
 }

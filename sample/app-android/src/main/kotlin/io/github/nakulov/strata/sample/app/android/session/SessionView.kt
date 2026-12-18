@@ -26,6 +26,7 @@ private const val SCRIM_ALPHA = 0.5f
 private const val SIGN_IN = "Войти"
 private const val SIGN_OUT = "Выйти"
 private const val SHOW_ERROR = "Показать ошибку"
+private const val PAY = "Оплатить заказ"
 private const val DISMISS_ERROR = "Закрыть"
 
 // View Activity: панель сессии и журнал, стек под ними, попап ошибки поверх всего. Попап — не запись стека:
@@ -62,6 +63,7 @@ class SessionView(
                     BasicText(text = SIGN_IN, modifier = Modifier.clickable { actions.signIn() })
                 }
                 BasicText(text = SHOW_ERROR, modifier = Modifier.clickable { actions.showError() })
+                BasicText(text = PAY, modifier = Modifier.clickable { actions.pay() })
             }
             state.history.forEach { entry -> BasicText(text = entry) }
         }
