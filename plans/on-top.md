@@ -117,7 +117,7 @@
   - [x] Задача 2: Ссылка на открывшего в записи стека
   - [x] Задача 3: `pushAbove` — `Push` над границей со ссылкой
   - [x] Задача 4: `Replace` переносит ссылку
-  - [ ] Задача 5: Результат — открывшему
+  - [x] Задача 5: Результат — открывшему
   - [ ] Задача 6: Команда `OnTop`
   - [ ] Задача 7: README — `OnTop` в «Командах» и «Результате»
   - [ ] Приёмка
@@ -489,7 +489,7 @@
 - Изменить: `.../command/PopReducer.kt:57-72` — получатель по `openerId` нижней снятой записи; открывшего нет — предупреждение
 - Изменить: `.../command/PopReducerSpec.kt`, `PopReducerSpecData.kt` — случаи со ссылкой
 
-- [ ] 1. Падающий тест: результат — открывшему в своём стеке, в другом стеке, по нижней снятой при `PopTo`; открывшего нет — снятие с предупреждением.
+- [x] 1. Падающий тест: результат — открывшему в своём стеке, в другом стеке, по нижней снятой при `PopTo`; открывшего нет — снятие с предупреждением.
   `PopReducerSpecData.kt` (импорты `FEED_ID`, `TABS_ID`, `tree.EntryContainer`, `tree.TabStack`):
   ```kotlin
   const val RESULT_OPENER_GONE_MESSAGE =
@@ -608,8 +608,8 @@
           )
       }
   ```
-- [ ] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*PopReducerSpec*'` — падает на случаях со ссылкой: результат у `Item` (`expected:<…id=home…result=Picked…> but was:<…id=item…result=Picked…>`), у контейнера `tabs` вместо `feed`, без предупреждения `RESULT_OPENER_GONE`.
-- [ ] 3. Минимальный код: `PopReducer.kt` — константа после `RESULT_DROPPED`, `dropAbove` и новая `deliverResult` (импорт `tree.NavigationState`); комментарий класса — «результат получает открывший (OnTop) или запись, ставшая верхней»:
+- [x] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*PopReducerSpec*'` — падает на случаях со ссылкой: результат у `Item` (`expected:<…id=home…result=Picked…> but was:<…id=item…result=Picked…>`), у контейнера `tabs` вместо `feed`, без предупреждения `RESULT_OPENER_GONE`.
+- [x] 3. Минимальный код: `PopReducer.kt` — константа после `RESULT_DROPPED`, `dropAbove` и новая `deliverResult` (импорт `tree.NavigationState`); комментарий класса — «результат получает открывший (OnTop) или запись, ставшая верхней»:
   ```kotlin
   private const val RESULT_OPENER_GONE =
       "Результат экрана, открытого OnTop: открывшего нет в дереве — результат не доставлен"
@@ -651,9 +651,9 @@
       }
   ```
   Проверка `requireDeclaredResult` стоит до снятия, как раньше: `entries.last()` — верх стека до снятия.
-- [ ] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*PopReducerSpec*'` — `BUILD SUCCESSFUL` (прежние случаи — тоже: без ссылки получатель — `entries[keptCount - 1]`).
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — тест и код вместе.
+- [x] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*PopReducerSpec*'` — `BUILD SUCCESSFUL` (прежние случаи — тоже: без ссылки получатель — `entries[keptCount - 1]`).
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — тест и код вместе.
 
 ### Задача 6: Команда `OnTop`
 - Создать: `.../command/TargetStack.kt` — стек, в котором `OnTop` открывает экран
