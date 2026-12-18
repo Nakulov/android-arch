@@ -116,8 +116,8 @@
 - PR 2: главная Activity sample на `StrataActivity`
   - [x] Задача 5: фича сессии
   - [x] Задача 6: ViewModel, Router и View сессии
-  - [ ] Задача 7: `MainActivity` на базе, экран входа
-  - [ ] Приёмка
+  - [x] Задача 7: `MainActivity` на базе, экран входа
+  - [x] Приёмка
 - PR 3: Activity оплаты закрывается с результатом
   - [ ] Задача 8: фича оплаты
   - [ ] Задача 9: `PaymentActivity` и контракт
@@ -1147,7 +1147,7 @@
 - Изменить: `sample/app-android/.../MainActivity.kt` — целиком
 - Изменить: `sample/app-android/.../navigation/DemoScreens.kt:26,42-47` — экран входа
 
-- [ ] 1. `DemoScreens.kt` — константа после `HOME_TITLE` (`:26`), фабрика в `demoScreens` (`:42-47`) и функция после `createHomeScreen`:
+- [x] 1. `DemoScreens.kt` — константа после `HOME_TITLE` (`:26`), фабрика в `demoScreens` (`:42-47`) и функция после `createHomeScreen`:
   ```kotlin
   private const val LOGIN_TITLE = "Вход: кнопка «Войти» на панели сверху"
   ```
@@ -1167,7 +1167,7 @@
       }
   }
   ```
-- [ ] 2. `MainActivity.kt` — целиком:
+- [x] 2. `MainActivity.kt` — целиком:
   ```kotlin
   package io.github.nakulov.strata.sample.app.android
 
@@ -1212,14 +1212,14 @@
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:app-android:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «MainActivity sample на StrataActivity»
+- [x] 3. Запустить `./gradlew :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:app-android:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «MainActivity sample на StrataActivity»
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — главная Activity на базе: вход и выход меняют стек, ошибка — попап поверх стека
-- [ ] Крайние случаи обработаны: убийство процесса — вход и дерево восстановлены, News не повторяются
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — главная Activity на базе: вход и выход меняют стек, ошибка — попап поверх стека
+- [x] Крайние случаи обработаны: убийство процесса — вход и дерево восстановлены, News не повторяются
 
 ## PR 3: Activity оплаты закрывается с результатом
 **Объём:** `sample/app-android/.../payment/` — фича, Activity, контракт, Router, View; `AndroidManifest.xml`; ≈ 12 файлов
