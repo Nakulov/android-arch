@@ -114,7 +114,7 @@
   - [x] Задача 1: маркеры `ViewState` и `ViewActions`
   - [x] Задача 2: `NoActions` — экран без действий
   - [x] Задача 3: `NoEvents` — экран без событий
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 2: сэмплы app-android на контракте View
   - [ ] Задача 4: счётчик
   - [ ] Задача 5: сессия
@@ -319,9 +319,9 @@
 - [x] 6. Коммит — тест, код и дампы вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `ViewState`, `ViewActions`, `NoActions`, `NoEvents` есть в дампах `strata-screen/api/*/strata-screen.api`
-- [ ] Крайние случаи обработаны: Router с `NoActions` пишет предупреждение; чужой `ViewNews` у экрана с `NoEvents` — исключение
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `ViewState`, `ViewActions`, `NoActions`, `NoEvents` есть в дампах `strata-screen/api/*/strata-screen.api`
+- [x] Крайние случаи обработаны: Router с `NoActions` пишет предупреждение; чужой `ViewNews` у экрана с `NoEvents` — исключение
 
 ## PR 2: сэмплы app-android на контракте View
 **Объём:** `sample/app-android` — counter, session, payment; ≈ 15 файлов
