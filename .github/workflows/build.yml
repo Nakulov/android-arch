@@ -19,7 +19,9 @@ jobs:
           java-version: |
             17
             21
-          cache: gradle
+      # Кеш ~/.gradle с build cache: пишет только прогон на dev, PR читают — нетронутые модули приходят FROM-CACHE.
+      # Не cache: gradle у setup-java: его ключ — хеш *.gradle*, кеш не перезаписывается и устаревает.
+      - uses: gradle/actions/setup-gradle@v6
       - name: Учётные данные GitHub Packages
         # KotestKit и standards.kotlin — в GitHub Packages других репозиториев: их читает classic-токен
         # с read:packages из секрета GPR_KEY (README стандарта). На чистом раннере ~/.gradle ещё нет.
