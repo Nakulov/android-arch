@@ -139,7 +139,7 @@ PR 4 — пример в демо (19 файлов):
   - [x] Задача 3: Показ пары
   - [x] Приёмка
 - PR 3: деталь сменяется плавно
-  - [ ] Задача 4: Правая панель с проявлением и жестом «назад»
+  - [x] Задача 4: Правая панель с проявлением и жестом «назад»
   - [ ] Приёмка
 - PR 4: пример «список + деталь» в демо
   - [ ] Задача 5: Модуль `sample/list-detail`
@@ -1128,7 +1128,7 @@ PR 4 — пример в демо (19 файлов):
 - Создать: `strata-navigation-adaptive/README.md`
 - Изменить: `strata-navigation/README.md:141` — ссылка
 
-- [ ] 1. Падающий тест — файлы в `strata-navigation-adaptive/src/desktopTest/kotlin/io/github/nakulov/strata/navigation/adaptive/scene/`
+- [x] 1. Падающий тест — файлы в `strata-navigation-adaptive/src/desktopTest/kotlin/io/github/nakulov/strata/navigation/adaptive/scene/`
 
   `PaneBackInput.kt`:
   ```kotlin
@@ -1439,11 +1439,10 @@ PR 4 — пример в демо (19 файлов):
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :strata-navigation-adaptive:desktopTest --tests '*DetailPaneSpec*'` — падают пять случаев из шести (≈ 3 минуты), «окно сузили и расширили…» зелёный: он закрепляет поведение PR 1 и PR 2:
+- [x] 2. Запустить `./gradlew :strata-navigation-adaptive:desktopTest --tests '*DetailPaneSpec*'` — падают четыре случая из шести (≈ 3 минуты). Два зелёных: «окно сузили и расширили…» закрепляет поведение PR 1 и PR 2, «быстрые тапы по письмам» — что после анимации не остаётся лишних ViewModel (сейчас деталь сменяется мгновенно, и состав событий тот же):
   - три случая жеста — `UncompletedCoroutinesError: After waiting for 1m, the test body did not run to completion`: жест ведёт `NavDisplay`, сцена та же, и `waitForIdle` покоя не дожидается;
-  - «письмо сменилось — началась анимация» — `Failed: assertExists`: старое письмо пропало мгновенно;
-  - «быстрые тапы по письмам» — `Verification failed`: порядок и состав событий ViewModel другой
-- [ ] 3. Минимальный код — файлы в `strata-navigation-adaptive/src/commonMain/kotlin/io/github/nakulov/strata/navigation/adaptive/scene/`
+  - «письмо сменилось — началась анимация» — `AssertionError`: старое письмо пропало мгновенно
+- [x] 3. Минимальный код — файлы в `strata-navigation-adaptive/src/commonMain/kotlin/io/github/nakulov/strata/navigation/adaptive/scene/`
 
   `DetailPane.kt`:
   ```kotlin
@@ -1659,9 +1658,9 @@ PR 4 — пример в демо (19 файлов):
   ```markdown
   Готовая стратегия «список + деталь» — `strata-navigation-adaptive`.
   ```
-- [ ] 4. Запустить `./gradlew :strata-navigation-adaptive:desktopTest` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-navigation-adaptive:check` — `BUILD SUCCESSFUL`; дампы API не меняются
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :strata-navigation-adaptive:desktopTest` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-navigation-adaptive:check` — `BUILD SUCCESSFUL`; дампы API не меняются
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
 - [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
