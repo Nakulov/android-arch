@@ -111,7 +111,7 @@
   - [x] Задача 1: `ActivityCloser` — закрытие с результатом
   - [x] Задача 2: `ActivityConnection` — порядок связки
   - [x] Задача 3: `StrataActivity` — база Activity
-  - [ ] Задача 4: документация модуля
+  - [x] Задача 4: документация модуля
   - [ ] Приёмка
 - PR 2: главная Activity sample на `StrataActivity`
   - [ ] Задача 5: фича сессии
@@ -704,7 +704,7 @@
 
 Тест: не применим — текст KDoc и README без логики.
 
-- [ ] 1. `StrataScreenHostApi.kt:4-9`:
+- [x] 1. `StrataScreenHostApi.kt:4-9`:
   ```kotlin
   /**
    * Согласие на служебные вызовы хоста экрана: подключение ViewModel, видимость, события View. Их вызывает хост —
@@ -715,8 +715,8 @@
       level = RequiresOptIn.Level.ERROR,
   )
   ```
-- [ ] 2. `README.md:52`: «`StrataScreen`, `strata-activity`, `strata-screen-test`» → «`StrataScreen`, `StrataActivity`, `strata-screen-test`»
-- [ ] 3. `README.md` — перед «## Сохранение»:
+- [x] 2. `README.md:52`: «`StrataScreen`, `strata-activity`, `strata-screen-test`» → «`StrataScreen`, `StrataActivity`, `strata-screen-test`»
+- [x] 3. `README.md` — перед «## Сохранение»:
   ````markdown
   ## Activity
 
@@ -761,8 +761,8 @@
     `ActivityCloser`: `close()` — отмена, `close(resultIntent)` — результат; формат `resultIntent` — контракт
     приложения.
   ````
-- [ ] 4. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Документация StrataActivity»
+- [x] 4. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Документация StrataActivity»
 
 ### Приёмка
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
