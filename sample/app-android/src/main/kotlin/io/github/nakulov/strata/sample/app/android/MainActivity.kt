@@ -1,28 +1,53 @@
 package io.github.nakulov.strata.sample.app.android
 
-import android.os.Bundle
-import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
-import androidx.compose.runtime.remember
-import io.github.nakulov.strata.navigation.adaptive.scene.rememberListDetailStrategy
-import io.github.nakulov.strata.navigation.host.StrataNavHost
-import io.github.nakulov.strata.navigation.host.rememberNavigationHolder
-import io.github.nakulov.strata.navigation.material3.scene.rememberBottomSheetStrategy
+import io.github.nakulov.strata.navigation.Route
+import io.github.nakulov.strata.navigation.holder.NavigationHolder
+import io.github.nakulov.strata.navigation.screen.Screens
 import io.github.nakulov.strata.sample.app.android.navigation.DemoRoute
 import io.github.nakulov.strata.sample.app.android.navigation.createDemoScreens
+import io.github.nakulov.strata.sample.app.android.payment.PaymentContract
+import io.github.nakulov.strata.sample.app.android.session.SessionActions
+import io.github.nakulov.strata.sample.app.android.session.SessionFeature
+import io.github.nakulov.strata.sample.app.android.session.SessionRouter
+import io.github.nakulov.strata.sample.app.android.session.SessionState
+import io.github.nakulov.strata.sample.app.android.session.SessionView
+import io.github.nakulov.strata.sample.app.android.session.SessionViewModel
+import io.github.nakulov.strata.screen.host.ActivityCloser
+import io.github.nakulov.strata.screen.host.StrataActivity
+import io.github.nakulov.strata.screen.log.StrataScreenLogger
+import io.github.nakulov.strata.screen.view.StrataView
 
-class MainActivity : ComponentActivity() {
+// Каталог примеров — задача #11; пока Activity показывает демо навигации под панелью сессии.
+class MainActivity : StrataActivity<SessionState, Nothing, SessionActions, SessionRouter, SessionViewModel>(
+    viewModelClass = SessionViewModel::class,
+) {
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        // Каталог примеров — задача #11; пока Activity показывает демо навигации.
-        setContent {
-            val screens = remember { createDemoScreens() }
-            val holder = rememberNavigationHolder(screens, DemoRoute.Home)
-            StrataNavHost(
-                holder = holder,
-                sceneStrategies = listOf(rememberListDetailStrategy(), rememberBottomSheetStrategy()),
-            )
-        }
+    override val screens: Screens = createDemoScreens()
+    override val startRoute: Route = DemoRoute.Login
+
+    // Лаунчер регистрируется до STARTED — полем; результат после убийства процесса приходит после onCreate, когда
+    // actions уже доступны.
+    private val paymentLauncher = registerForActivityResult(PaymentContract()) { paidOrderId ->
+        actions.applyPayment(paidOrderId)
+    }
+
+    override fun createViewModel(): SessionViewModel {
+        return SessionViewModel(SessionFeature())
+    }
+
+    override fun createRouter(
+        holder: NavigationHolder,
+        closer: ActivityCloser,
+        logger: StrataScreenLogger,
+    ): SessionRouter {
+        return SessionRouter(
+            holder,
+            paymentLauncher = { orderId -> paymentLauncher.launch(orderId) },
+            logger,
+        )
+    }
+
+    override fun createView(holder: NavigationHolder): StrataView<SessionState, Nothing, SessionActions> {
+        return SessionView(holder)
     }
 }

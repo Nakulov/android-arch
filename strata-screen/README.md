@@ -49,7 +49,7 @@ class SearchViewModel(
 `onVisible(A)`. Экран под диалогом виден — `onHidden` не получает.
 
 Служебные вызовы ViewModel (`connect`, `dispatchVisible`, `dispatchHidden`, `events`) помечены
-`@StrataScreenHostApi`: их вызывает хост экрана — `StrataScreen`, `strata-activity`, `strata-screen-test`; код
+`@StrataScreenHostApi`: их вызывает хост экрана — `StrataScreen`, `StrataActivity`, `strata-screen-test`; код
 экрана их не вызывает.
 
 ## News
@@ -156,6 +156,49 @@ screen<AppRoute.EditStep> { route, parent ->
 
 `requireViewModel` только достаёт: создаёт ViewModel один владелец — оболочка, у неё маршрут контейнера. Не
 создана — `IllegalStateException` при первом открытии шага.
+
+## Activity
+
+`StrataActivity` (только Android) — второй хост той же связки: ViewModel, Router и View те же, что у экрана. В
+`onCreate` база создаёт держатель навигации `navigationHolder(this, screens, startRoute)` и ViewModel в хранилище
+Activity и подключает их до первой композиции: News работают с первого `onCreate`. View Activity рисует стек сама.
+
+```kotlin
+class MainActivity : StrataActivity<SessionState, Nothing, SessionActions, SessionRouter, SessionViewModel>(
+    viewModelClass = SessionViewModel::class,
+) {
+
+    override val screens: Screens = createAppScreens()
+    override val startRoute: Route = AppRoute.Login
+
+    override fun createViewModel(): SessionViewModel {
+        return SessionViewModel(SessionFeature(repository))
+    }
+
+    override fun createRouter(
+        holder: NavigationHolder,
+        closer: ActivityCloser,
+        logger: StrataScreenLogger,
+    ): SessionRouter {
+        return SessionRouter(holder, logger)
+    }
+
+    override fun createView(holder: NavigationHolder): StrataView<SessionState, Nothing, SessionActions> {
+        return SessionView(holder) // StrataNavHost(holder) внутри Content
+    }
+}
+```
+
+- Router Activity командует корнем держателя: `holder.execute(NavigationCommand.NewStack(…))`. Записи у Activity
+  нет — `OnSelf` не компилируется.
+- `onCreate` закрыт: своя настройка — `onActivityCreated(savedInstanceState)`, после связки (`enableEdgeToEdge()`).
+- Лог — `screenLogger`; база отдаёт его экранам стека через `LocalStrataScreenLogger`.
+- Видимость Activity — её lifecycle: причины те же, `onVisible` после поворота получает `ConfigurationChange`.
+- Глобальная ошибка — поле состояния фичи Activity: View рисует попап поверх стека, экраны под ним видны.
+- Вторая Activity: открывает приложение — Router просит через свой интерфейс (`PaymentLauncher.open(order)`),
+  транспорт — Activity Result API, результат — в колбэке лаунчера в `actions`. Закрывает её Router через
+  `ActivityCloser`: `close()` — отмена, `close(resultIntent)` — результат; формат `resultIntent` — контракт
+  приложения.
 
 ## Сохранение
 
