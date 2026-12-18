@@ -122,7 +122,7 @@
   - [x] Приёмка
 - PR 3: сэмплы palette, sheet, wizard на контракте View
   - [x] Задача 7: палитра
-  - [ ] Задача 8: sheet
+  - [x] Задача 8: sheet
   - [ ] Задача 9: оболочка мастера
   - [ ] Приёмка
 - PR 4: фикстуры тестов на контракте View
@@ -545,7 +545,7 @@
 - Изменить: `.../screen/SheetView.kt:9,19-22` — типы
 - Изменить: `.../screen/SheetScreen.kt:5,11,15` — параметры экрана
 
-- [ ] 1. Создать `SheetViewState.kt`:
+- [x] 1. Создать `SheetViewState.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.sheet.screen
 
@@ -555,7 +555,7 @@
       val count: Int,
   ) : ViewState
   ```
-- [ ] 2. `SheetActions.kt` — импорт `io.github.nakulov.strata.screen.view.ViewActions`, объявление `internal interface SheetActions : ViewActions {`.
+- [x] 2. `SheetActions.kt` — импорт `io.github.nakulov.strata.screen.view.ViewActions`, объявление `internal interface SheetActions : ViewActions {`.
   `SheetViewModel.kt` — импорт `io.github.nakulov.strata.sample.sheet.feature.SheetState` убрать, добавить `io.github.nakulov.strata.screen.news.NoEvents`:
   ```kotlin
   ) : StrataViewModel<SheetViewState, NoEvents, SheetActions, SheetRouter>(
@@ -582,9 +582,9 @@
   ```kotlin
       override val view: StrataView<SheetViewState, NoEvents, SheetActions> = SheetView()
   ```
-- [ ] 3. Запустить `./gradlew :sample:sheet:desktopTest` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:sheet:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит
+- [x] 3. Запустить `./gradlew :sample:sheet:desktopTest` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:sheet:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит
 
 ### Задача 9: оболочка мастера
 - Создать: `sample/wizard/src/commonMain/kotlin/io/github/nakulov/strata/sample/wizard/WizardViewState.kt` — состояние View оболочки
