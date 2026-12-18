@@ -18,6 +18,7 @@ const val SECOND_LETTER = "Письмо 2"
 const val THIRD_LETTER = "Письмо 3"
 const val SHOWN_SECOND_LETTER = "Видны: [Mail, Letter(id=2)]"
 const val SHOWN_FIRST_LETTER = "Видны: [Mail, Letter(id=1)]"
+const val SHOWN_MAIL = "Видны: [Mail]"
 const val HALF_SWIPE = 0.5f
 
 // Экраны со своей ViewModel; оболочка вкладок подписана видимыми маршрутами.
@@ -37,12 +38,21 @@ internal fun makeTrackedScreens(events: PaneEvents): Screens {
                 BasicText(text = MAIL)
             },
             screen<PaneTestRoute.Letter>(presentation = DetailPanePresentation) { route ->
-                val label = "Письмо ${route.id}"
+                val label = makeLetterLabel(route.id)
                 viewModel { PaneTestViewModel(label, events) }
                 BasicText(text = label)
             },
         ),
     )
+}
+
+private fun makeLetterLabel(id: Int): String {
+    return when (id) {
+        FIRST_LETTER_ID -> FIRST_LETTER
+        SECOND_LETTER_ID -> SECOND_LETTER
+        THIRD_LETTER_ID -> THIRD_LETTER
+        else -> throw IllegalArgumentException(/* message = */ "Нет письма с таким id")
+    }
 }
 
 internal fun makePushLetter(id: Int): NavigationCommand.StackCommand {

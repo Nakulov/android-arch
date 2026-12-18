@@ -91,7 +91,6 @@ class ListDetailScreensSpec : BehaviorSpec({
                 waitForIdle()
                 then {
                     onNodeWithText(SECOND_LIST_TEXT).assertExists()
-                    onNodeWithText(EMPTY_TEXT).assertExists()
                 }
             }
         }

@@ -23,6 +23,11 @@ class FindListDetailPanesSpec : BehaviorSpec({
     withGivens(
         nameFn = { case -> case.arg1 },
         case(
+            arg1 = "пустой список записей",
+            arg2 = emptyList(),
+            arg3 = null,
+        ),
+        case(
             arg1 = "список — он и заглушка",
             arg2 = listOf(mail),
             arg3 = ListDetailPanes(list = mail, presentation = presentation),
