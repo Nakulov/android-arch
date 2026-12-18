@@ -9,19 +9,20 @@ import io.github.nakulov.strata.navigation.command.NavigationCommand
 import io.github.nakulov.strata.screen.fixture.feature.ScreenTestNews
 import io.github.nakulov.strata.screen.fixture.viewmodel.ScreenTestActions
 import io.github.nakulov.strata.screen.fixture.viewmodel.ScreenTestEvents
+import io.github.nakulov.strata.screen.fixture.viewmodel.TestViewState
 import io.github.nakulov.strata.screen.view.StrataView
 
 class TestView(
     private val events: ScreenTestEvents,
-) : StrataView<Int, ScreenTestNews.Shown, ScreenTestActions>() {
+) : StrataView<TestViewState, ScreenTestNews.Shown, ScreenTestActions>() {
 
     @Composable
-    override fun Content(state: Int, actions: ScreenTestActions) {
+    override fun Content(state: TestViewState, actions: ScreenTestActions) {
         Column {
-            BasicText(text = SCREEN_COUNT_PREFIX + state)
+            BasicText(text = SCREEN_COUNT_PREFIX + state.count)
             BasicText(
                 text = SCREEN_SHOW_LABEL,
-                modifier = Modifier.clickable { actions.emit(ScreenTestNews.Shown(count = state)) },
+                modifier = Modifier.clickable { actions.emit(ScreenTestNews.Shown(count = state.count)) },
             )
             BasicText(
                 text = SCREEN_OPEN_LABEL,

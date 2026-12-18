@@ -7,19 +7,20 @@ import io.github.nakulov.strata.screen.fixture.feature.ScreenTestNews
 import io.github.nakulov.strata.screen.fixture.news.TestRouter
 import io.github.nakulov.strata.screen.viewmodel.StrataViewModel
 import io.github.nakulov.strata.screen.viewmodel.VisibilityReason
+import io.github.nakulov.strata.screen.viewmodel.viewStateOf
 import kotlinx.coroutines.flow.StateFlow
 
 class TestViewModel(
     private val feature: ScreenTestFeature,
     private val screenEvents: ScreenTestEvents,
     private val newsOnHidden: ScreenTestNews? = null,
-) : StrataViewModel<Int, ScreenTestNews.Shown, ScreenTestActions, TestRouter>(
+) : StrataViewModel<TestViewState, ScreenTestNews.Shown, ScreenTestActions, TestRouter>(
     features = listOf(feature),
     eventClass = ScreenTestNews.Shown::class,
 ),
     ScreenTestActions {
 
-    override val viewState: StateFlow<Int> = feature.state
+    override val viewState: StateFlow<TestViewState> = viewStateOf(feature) { count -> TestViewState(count = count) }
 
     override val actions: ScreenTestActions
         get() = this
@@ -29,7 +30,8 @@ class TestViewModel(
     }
 
     override fun onCreate() {
-        screenEvents.onCreate(count = viewState.value)
+        val state = viewState.value
+        screenEvents.onCreate(count = state.count)
     }
 
     override fun onVisible(reason: VisibilityReason) {

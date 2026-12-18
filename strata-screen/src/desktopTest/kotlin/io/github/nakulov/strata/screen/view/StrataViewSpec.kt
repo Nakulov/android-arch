@@ -11,6 +11,7 @@ import io.github.nakulov.strata.screen.fixture.view.SCREEN_SHOW_LABEL
 import io.github.nakulov.strata.screen.fixture.view.TestView
 import io.github.nakulov.strata.screen.fixture.viewmodel.ScreenTestActions
 import io.github.nakulov.strata.screen.fixture.viewmodel.ScreenTestEvents
+import io.github.nakulov.strata.screen.fixture.viewmodel.TestViewState
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.mockk.mockk
@@ -36,7 +37,7 @@ class StrataViewSpec : BehaviorSpec({
     val view = TestView(events)
 
     given(name = "View рисует состояние, показывает событие и передаёт действие") {
-        val viewState = MutableStateFlow(VIEW_SHOWN_COUNT)
+        val viewState = MutableStateFlow(TestViewState(count = VIEW_SHOWN_COUNT))
         val viewEvents = flowOf(ScreenTestNews.Shown(count = VIEW_SHOWN_COUNT))
         `when` {
             runComposeUiTest {

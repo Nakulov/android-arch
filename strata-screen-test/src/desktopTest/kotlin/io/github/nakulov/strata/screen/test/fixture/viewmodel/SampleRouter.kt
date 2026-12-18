@@ -8,7 +8,7 @@ import io.github.nakulov.strata.screen.test.fixture.feature.SampleNavigation
 class SampleRouter(
     private val navigator: Navigator,
     logger: StrataScreenLogger,
-) : Router<SampleNavigation, SampleViewModel>(
+) : Router<SampleNavigation, SampleActions>(
     navigationClass = SampleNavigation::class,
     logger = logger,
 ) {

@@ -63,14 +63,14 @@ class ViewStateOfSpec : BehaviorSpec({
 
     withGivens(
         nameFn = { case -> "состояние ${case.arg1}" },
-        case(arg1 = ARITY_STATE_1, arg2 = viewModel.viewState),
-        case(arg1 = ARITY_STATE_2, arg2 = viewModel.two),
-        case(arg1 = ARITY_STATE_3, arg2 = viewModel.three),
-        case(arg1 = ARITY_STATE_4, arg2 = viewModel.four),
-        case(arg1 = ARITY_STATE_5, arg2 = viewModel.five),
-        case(arg1 = ARITY_STATE_6, arg2 = viewModel.six),
-        case(arg1 = ARITY_STATE_7, arg2 = viewModel.seven),
-        case(arg1 = ARITY_STATE_8, arg2 = viewModel.eight),
+        case(arg1 = ArityViewState(values = ARITY_STATE_1), arg2 = viewModel.viewState),
+        case(arg1 = ArityViewState(values = ARITY_STATE_2), arg2 = viewModel.two),
+        case(arg1 = ArityViewState(values = ARITY_STATE_3), arg2 = viewModel.three),
+        case(arg1 = ArityViewState(values = ARITY_STATE_4), arg2 = viewModel.four),
+        case(arg1 = ArityViewState(values = ARITY_STATE_5), arg2 = viewModel.five),
+        case(arg1 = ArityViewState(values = ARITY_STATE_6), arg2 = viewModel.six),
+        case(arg1 = ArityViewState(values = ARITY_STATE_7), arg2 = viewModel.seven),
+        case(arg1 = ArityViewState(values = ARITY_STATE_8), arg2 = viewModel.eight),
     ) { expected, viewState ->
         shouldReturnTest(expected) {
             viewState.value
@@ -86,7 +86,7 @@ class ViewStateOfSpec : BehaviorSpec({
             feature8.accept(ScreenTestAction.Count(value = ARITY_CHANGED_VALUE))
             then {
                 viewModel.eight
-                    .value shouldBe ARITY_CHANGED_STATE
+                    .value shouldBe ArityViewState(values = ARITY_CHANGED_STATE)
             }
         }
     }

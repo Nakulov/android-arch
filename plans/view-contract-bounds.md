@@ -126,10 +126,10 @@
   - [x] Задача 9: оболочка мастера
   - [x] Приёмка
 - PR 4: фикстуры тестов на контракте View
-  - [ ] Задача 10: фикстура экрана `strata-screen`
-  - [ ] Задача 11: фикстура `viewStateOf`
-  - [ ] Задача 12: фикстура `strata-screen-test`
-  - [ ] Приёмка
+  - [x] Задача 10: фикстура экрана `strata-screen`
+  - [x] Задача 11: фикстура `viewStateOf`
+  - [x] Задача 12: фикстура `strata-screen-test`
+  - [x] Приёмка
 - PR 5: компилятор проверяет контракт экрана
   - [ ] Задача 13: границы в `strata-screen` и `strata-screen-test`
   - [ ] Задача 14: README `strata-screen`
@@ -679,11 +679,11 @@
 - Изменить: `.../fixture/view/TestScreen.kt:19,23` — параметры экрана
 - Изменить: `strata-screen/src/desktopTest/kotlin/io/github/nakulov/strata/screen/view/StrataViewSpec.kt:39` — состояние View фикстуры
 
-- [ ] 1. Тест: `StrataViewSpec.kt` — импорт `io.github.nakulov.strata.screen.fixture.viewmodel.TestViewState` (после `ScreenTestEvents`), строка 39:
+- [x] 1. Тест: `StrataViewSpec.kt` — импорт `io.github.nakulov.strata.screen.fixture.viewmodel.TestViewState` (после `ScreenTestEvents`), строка 39:
   ```kotlin
           val viewState = MutableStateFlow(TestViewState(count = VIEW_SHOWN_COUNT))
   ```
-- [ ] 2. Минимальный код: `ScreenTestActions.kt`:
+- [x] 2. Минимальный код: `ScreenTestActions.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.fixture.viewmodel
 
@@ -764,9 +764,9 @@
   ```kotlin
       override val view: StrataView<TestViewState, ScreenTestNews.Shown, ScreenTestActions> = TestView(events)
   ```
-- [ ] 3. Запустить `./gradlew :strata-screen:desktopTest` — `BUILD SUCCESSFUL` (`StrataViewSpec`, `StrataScreenSpec`, `StrataViewModelSpec` зелёные)
-- [ ] 4. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL` (`ActivityConnectionSpec` в host-тестах Android зелёный)
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-screen:desktopTest` — `BUILD SUCCESSFUL` (`StrataViewSpec`, `StrataScreenSpec`, `StrataViewModelSpec` зелёные)
+- [x] 4. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL` (`ActivityConnectionSpec` в host-тестах Android зелёный)
+- [x] 5. Коммит — тест и код вместе
 
 Если `StrataScreenSpec` упадёт на `onCreate(count = …)` после восстановления (`viewState.value` отстаёт от фичи) — ⚠️ и вопрос пользователю, а не замена на `feature.state.value` молча.
 
@@ -775,7 +775,7 @@
 - Изменить: `.../viewmodel/ArityViewModel.kt` — состояние View вместо строки
 - Изменить: `.../viewmodel/ViewStateOfSpec.kt:66-73,89` — ожидаемое состояние View
 
-- [ ] 1. Тест: `ViewStateOfSpec.kt` — случаи:
+- [x] 1. Тест: `ViewStateOfSpec.kt` — случаи:
   ```kotlin
       withGivens(
           nameFn = { case -> "состояние ${case.arg1}" },
@@ -794,7 +794,7 @@
                   viewModel.eight
                       .value shouldBe ArityViewState(values = ARITY_CHANGED_STATE)
   ```
-- [ ] 2. Минимальный код: `ArityViewState.kt`:
+- [x] 2. Минимальный код: `ArityViewState.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.viewmodel
 
@@ -869,9 +869,9 @@
       }
   ```
   Комментарий над классом: «состояние View — строка из значений фич» → «состояние View — значения фич по порядку одной строкой».
-- [ ] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*ViewStateOfSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*ViewStateOfSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 12: фикстура `strata-screen-test`
 - Создать: `strata-screen-test/src/desktopTest/kotlin/io/github/nakulov/strata/screen/test/fixture/viewmodel/SampleActions.kt` — действия фикстуры
@@ -880,7 +880,7 @@
 - Изменить: `.../fixture/viewmodel/SampleRouter.kt:11` — `Router<SampleNavigation, SampleActions>`
 - Изменить: `strata-screen-test/src/desktopTest/kotlin/io/github/nakulov/strata/screen/test/ScreenTestSpecData.kt` — ожидаемые снимки
 
-- [ ] 1. Тест: `ScreenTestSpecData.kt` целиком:
+- [x] 1. Тест: `ScreenTestSpecData.kt` целиком:
   ```kotlin
   package io.github.nakulov.strata.screen.test
 
@@ -902,7 +902,7 @@
       return ScreenSnapshot(viewState = SampleViewState(count = SAMPLE_COUNT), events = emptyList())
   }
   ```
-- [ ] 2. Минимальный код: `SampleViewState.kt`:
+- [x] 2. Минимальный код: `SampleViewState.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.test.fixture.viewmodel
 
@@ -981,14 +981,14 @@
   ```kotlin
   ) : Router<SampleNavigation, SampleActions>(
   ```
-- [ ] 3. Запустить `./gradlew :strata-screen-test:desktopTest --tests '*ScreenTestSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-screen-test:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-screen-test:desktopTest --tests '*ScreenTestSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-screen-test:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: ни одна фикстура не подставляет `Int`/`String` как состояние и ViewModel как свои действия
-- [ ] Крайние случаи обработаны: восстановление после убийства процесса (`StrataViewModelSpec`, `ScreenTestSpec` «убийство процесса») зелёное
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: ни одна фикстура не подставляет `Int`/`String` как состояние и ViewModel как свои действия
+- [x] Крайние случаи обработаны: восстановление после убийства процесса (`StrataViewModelSpec`, `ScreenTestSpec` «убийство процесса») зелёное
 
 ## PR 5: компилятор проверяет контракт экрана
 **Объём:** границы в `strata-screen` и `strata-screen-test`, дампы API, README; ≈ 14 файлов
