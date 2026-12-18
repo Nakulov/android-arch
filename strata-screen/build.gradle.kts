@@ -16,7 +16,8 @@ kotlin {
         }
         androidMain.dependencies {
             implementation(libs.androidx.startup.runtime)
-            implementation(libs.androidx.activity.compose)
+            // StrataActivity наследует ComponentActivity: супертип публичного класса модуля нужен потребителю.
+            api(libs.androidx.activity.compose)
         }
         commonTest.dependencies {
             implementation(libs.kotlinx.coroutines.test)
@@ -52,6 +53,17 @@ kover {
                     "io.github.nakulov.strata.screen.log.StderrLogger",
                     "io.github.nakulov.strata.screen.log.AndroidLogger",
                 )
+                // Точка входа Android: Activity создаёт система, onCreate и setContent в host-тестах без Robolectric
+                // не вызвать. Порядок связки и видимость проверяет ActivityConnectionSpec, закрытие — ActivityCloserSpec.
+                classes(
+                    "io.github.nakulov.strata.screen.host.StrataActivity",
+                    "io.github.nakulov.strata.screen.host.StrataActivity\$*",
+                    "io.github.nakulov.strata.screen.host.ComponentActivityPort",
+                    "io.github.nakulov.strata.screen.host.ComponentActivityPort\$*",
+                )
+                // Склейка с AppInitializer: счёт Activity создаёт androidx.startup; источник проверяет
+                // ActivityHideReasonSourceSpec, регистрацию — StartedActivitiesInitializerSpec.
+                classes("io.github.nakulov.strata.screen.visibility.CreateActivityHideReasonSourceKt")
             }
         }
     }
