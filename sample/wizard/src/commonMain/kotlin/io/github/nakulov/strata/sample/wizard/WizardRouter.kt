@@ -4,12 +4,13 @@ import io.github.nakulov.strata.navigation.command.NavigationCommand
 import io.github.nakulov.strata.navigation.holder.Navigator
 import io.github.nakulov.strata.screen.log.StrataScreenLogger
 import io.github.nakulov.strata.screen.news.Router
+import io.github.nakulov.strata.screen.view.NoActions
 
 // Router оболочки: Navigator записи-контейнера кладёт шаг в стек мастера и снимает мастер с результатом.
 internal class WizardRouter(
     private val navigator: Navigator,
     logger: StrataScreenLogger,
-) : Router<WizardNavigation, Unit>(
+) : Router<WizardNavigation, NoActions>(
     navigationClass = WizardNavigation::class,
     logger = logger,
 ) {

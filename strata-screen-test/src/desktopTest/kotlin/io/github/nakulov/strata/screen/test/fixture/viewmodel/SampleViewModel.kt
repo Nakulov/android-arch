@@ -12,26 +12,30 @@ import kotlinx.coroutines.flow.StateFlow
 class SampleViewModel(
     private val feature: SampleFeature,
     private val screenEvents: SampleEvents,
-) : StrataViewModel<Int, SampleNews.Shown, SampleViewModel, SampleRouter>(
+) : StrataViewModel<SampleViewState, SampleNews.Shown, SampleActions, SampleRouter>(
     features = listOf(feature),
     eventClass = SampleNews.Shown::class,
-) {
+),
+    SampleActions {
 
-    override val actions: SampleViewModel
+    override val actions: SampleActions
         get() = this
 
-    override val viewState: StateFlow<Int> = viewStateOf(feature) { count -> count }
+    override val viewState: StateFlow<SampleViewState> = viewStateOf(feature) { count ->
+        SampleViewState(count = count)
+    }
 
-    fun count(value: Int) {
+    override fun count(value: Int) {
         feature.accept(SampleAction.Count(value))
     }
 
-    fun emit(news: SampleNews) {
+    override fun emit(news: SampleNews) {
         feature.accept(SampleAction.Emit(news))
     }
 
     override fun onCreate() {
-        screenEvents.onCreate(count = viewState.value)
+        val state = viewState.value
+        screenEvents.onCreate(count = state.count)
     }
 
     override fun onVisible(reason: VisibilityReason) {

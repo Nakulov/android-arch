@@ -1,6 +1,8 @@
 package io.github.nakulov.strata.sample.app.android.payment
 
-interface PaymentActions {
+import io.github.nakulov.strata.screen.view.ViewActions
+
+interface PaymentActions : ViewActions {
 
     fun pay()
 

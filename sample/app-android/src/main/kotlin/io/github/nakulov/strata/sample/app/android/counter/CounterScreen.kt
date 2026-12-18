@@ -8,11 +8,11 @@ import io.github.nakulov.strata.screen.view.StrataView
 
 class CounterScreen(
     context: Context,
-) : StrataScreen<CounterState, CounterNews.Saved, CounterActions, CounterRouter, CounterViewModel>(
+) : StrataScreen<CounterViewState, CounterNews.Saved, CounterActions, CounterRouter, CounterViewModel>(
     viewModelClass = CounterViewModel::class,
 ) {
 
-    override val view: StrataView<CounterState, CounterNews.Saved, CounterActions> = CounterView(context)
+    override val view: StrataView<CounterViewState, CounterNews.Saved, CounterActions> = CounterView(context)
 
     override fun createViewModel(): CounterViewModel {
         return CounterViewModel(CounterFeature())

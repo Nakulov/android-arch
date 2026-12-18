@@ -16,6 +16,8 @@ import io.github.nakulov.strata.screen.log.createPlatformLogger
 import io.github.nakulov.strata.screen.news.Router
 import io.github.nakulov.strata.screen.news.ViewNews
 import io.github.nakulov.strata.screen.view.StrataView
+import io.github.nakulov.strata.screen.view.ViewActions
+import io.github.nakulov.strata.screen.view.ViewState
 import io.github.nakulov.strata.screen.viewmodel.StrataScreenHostApi
 import io.github.nakulov.strata.screen.viewmodel.StrataViewModel
 import kotlin.reflect.KClass
@@ -28,9 +30,9 @@ import kotlin.reflect.KClass
  * [viewModelClass] — ключ ViewModel в хранилище Activity: `SessionViewModel::class`.
  */
 public abstract class StrataActivity<
-    STATE,
+    STATE : ViewState,
     EVENT : ViewNews,
-    ACTIONS,
+    ACTIONS : ViewActions,
     ROUTER : Router<*, ACTIONS>,
     VM : StrataViewModel<STATE, EVENT, ACTIONS, ROUTER>,
     >(

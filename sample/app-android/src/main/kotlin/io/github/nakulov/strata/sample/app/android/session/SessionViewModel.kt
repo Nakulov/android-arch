@@ -1,6 +1,7 @@
 package io.github.nakulov.strata.sample.app.android.session
 
 import io.github.nakulov.strata.core.accept
+import io.github.nakulov.strata.screen.news.NoEvents
 import io.github.nakulov.strata.screen.viewmodel.StrataViewModel
 import io.github.nakulov.strata.screen.viewmodel.VisibilityReason
 import io.github.nakulov.strata.screen.viewmodel.viewStateOf
@@ -14,13 +15,19 @@ private const val PAYMENT_CANCELLED = "оплата отменена"
 // Журнал видимости Activity — для ручной проверки причин onCreate / onVisible / onHidden на устройстве.
 class SessionViewModel(
     private val feature: SessionFeature,
-) : StrataViewModel<SessionState, Nothing, SessionActions, SessionRouter>(
+) : StrataViewModel<SessionViewState, NoEvents, SessionActions, SessionRouter>(
     features = listOf(feature),
-    eventClass = Nothing::class,
+    eventClass = NoEvents::class,
 ),
     SessionActions {
 
-    override val viewState: StateFlow<SessionState> = viewStateOf(feature) { state -> state }
+    override val viewState: StateFlow<SessionViewState> = viewStateOf(feature) { state ->
+        SessionViewState(
+            isSignedIn = state.isSignedIn,
+            history = state.history,
+            error = state.error,
+        )
+    }
 
     override val actions: SessionActions
         get() = this

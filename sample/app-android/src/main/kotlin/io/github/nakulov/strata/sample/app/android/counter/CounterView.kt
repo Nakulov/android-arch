@@ -23,10 +23,10 @@ private const val SAVED_PREFIX = "Счёт сейчас: "
 // Тост — системный вызов демо: в библиотеке такие вызовы за обёртками, демо показывает событие View как есть.
 class CounterView(
     private val context: Context,
-) : StrataView<CounterState, CounterNews.Saved, CounterActions>() {
+) : StrataView<CounterViewState, CounterNews.Saved, CounterActions>() {
 
     @Composable
-    override fun Content(state: CounterState, actions: CounterActions) {
+    override fun Content(state: CounterViewState, actions: CounterActions) {
         val visibilityLog = state.visibilityLog
         Column(
             modifier = Modifier

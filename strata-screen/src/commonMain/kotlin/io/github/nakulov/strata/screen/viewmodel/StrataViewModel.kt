@@ -10,6 +10,8 @@ import io.github.nakulov.strata.screen.news.NavigationNews
 import io.github.nakulov.strata.screen.news.Router
 import io.github.nakulov.strata.screen.news.ViewNews
 import io.github.nakulov.strata.screen.saving.FeatureStorage
+import io.github.nakulov.strata.screen.view.ViewActions
+import io.github.nakulov.strata.screen.view.ViewState
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
@@ -26,22 +28,28 @@ import kotlin.reflect.safeCast
  * сама — [NavigationNews] в Router экрана, [ViewNews] во View, остальные — в [onNews]. При первом подключении к
  * экрану — восстановление фич, запуск в `viewModelScope`, [onCreate]; дальше — [onVisible] и [onHidden] при
  * каждом показе и скрытии экрана. [eventClass] — тип событий View: `SearchEvent::class`, без событий —
- * `Nothing::class`. Действия экрана — [actions]. Методы жизненного цикла вызывает только хост экрана.
+ * `NoEvents::class`. Действия экрана — [actions]. Методы жизненного цикла вызывает только хост экрана.
  */
 // Подавление согласовано в плане: у базы ViewModel одна ответственность, функции — её жизненный цикл и состояние.
 @Suppress("TooManyFunctions")
 @OptIn(StrataScreenHostApi::class)
-public abstract class StrataViewModel<STATE, EVENT : ViewNews, ACTIONS, ROUTER : Router<*, ACTIONS>>(
+public abstract class StrataViewModel<
+    STATE : ViewState,
+    EVENT : ViewNews,
+    ACTIONS : ViewActions,
+    ROUTER : Router<*, ACTIONS>,
+    >(
     private val features: List<Feature<*, *, *, *>>,
     private val eventClass: KClass<EVENT>,
 ) : ViewModel() {
 
-    /** Состояние View — `viewStateOf(feature) { state -> … }`. */
+    /** Состояние View — всегда своё, из состояний фич: `viewStateOf(feature) { state -> mapper.map(state) }`. */
     public abstract val viewState: StateFlow<STATE>
 
     /**
      * Действия экрана: View вызывает их, Router передаёт в них результат экрана сверху. Обычно ViewModel
-     * реализует [ACTIONS] сама — `override val actions: SearchActions get() = this`.
+     * реализует [ACTIONS] сама — `override val actions: SearchActions get() = this`; экран без действий —
+     * `override val actions: NoActions = NoActions`.
      */
     public abstract val actions: ACTIONS
 
@@ -100,7 +108,7 @@ public abstract class StrataViewModel<STATE, EVENT : ViewNews, ACTIONS, ROUTER :
         onHidden(reason)
     }
 
-    internal fun <VS> createViewState(source: StateSource<VS>): StateFlow<VS> {
+    internal fun <VS : ViewState> createViewState(source: StateSource<VS>): StateFlow<VS> {
         requireFeatures(source.features)
         return source.flow
             .stateIn(

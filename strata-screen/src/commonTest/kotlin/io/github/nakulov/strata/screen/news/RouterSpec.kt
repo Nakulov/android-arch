@@ -7,11 +7,13 @@ import io.github.nakulov.strata.navigation.command.CommandResult
 import io.github.nakulov.strata.navigation.command.NavigationCommand
 import io.github.nakulov.strata.navigation.holder.Navigator
 import io.github.nakulov.strata.screen.fixture.feature.ScreenTestNews
+import io.github.nakulov.strata.screen.fixture.news.NoActionsRouter
 import io.github.nakulov.strata.screen.fixture.news.ScreenTestForeignResult
 import io.github.nakulov.strata.screen.fixture.news.ScreenTestResult
 import io.github.nakulov.strata.screen.fixture.news.TestRouter
 import io.github.nakulov.strata.screen.fixture.viewmodel.ScreenTestActions
 import io.github.nakulov.strata.screen.log.StrataScreenLogger
+import io.github.nakulov.strata.screen.view.NoActions
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.mockk.confirmVerified
@@ -57,6 +59,15 @@ class RouterSpec : BehaviorSpec({
             then {
                 verifySequence { logger.warn(ROUTER_UNHANDLED_RESULT) }
                 confirmVerified(actions)
+            }
+        }
+    }
+    given(name = "результат экрану без действий") {
+        val noActionsRouter = NoActionsRouter(navigator, logger)
+        `when` {
+            noActionsRouter.onResult(ScreenTestResult(count = ROUTER_RESULT_COUNT), NoActions)
+            then {
+                verifySequence { logger.warn(ROUTER_NO_ACTIONS_RESULT) }
             }
         }
     }

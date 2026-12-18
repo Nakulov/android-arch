@@ -9,6 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import io.github.nakulov.strata.screen.news.NoEvents
 import io.github.nakulov.strata.screen.view.StrataView
 
 private const val SCREEN_PADDING = 16
@@ -17,10 +18,10 @@ private const val NOTHING_SELECTED = "нет"
 private const val OPEN_PICKER = "Выбрать цвет"
 
 // Палитра: выбранный цвет и открытие выбора — экрана другого модуля.
-internal class PaletteView : StrataView<PaletteState, Nothing, PaletteActions>() {
+internal class PaletteView : StrataView<PaletteViewState, NoEvents, PaletteActions>() {
 
     @Composable
-    override fun Content(state: PaletteState, actions: PaletteActions) {
+    override fun Content(state: PaletteViewState, actions: PaletteActions) {
         Column(
             modifier = Modifier.background(Color.White)
                 .padding(all = SCREEN_PADDING.dp),

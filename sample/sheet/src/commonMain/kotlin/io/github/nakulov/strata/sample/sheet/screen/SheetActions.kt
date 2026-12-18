@@ -1,6 +1,8 @@
 package io.github.nakulov.strata.sample.sheet.screen
 
-internal interface SheetActions {
+import io.github.nakulov.strata.screen.view.ViewActions
+
+internal interface SheetActions : ViewActions {
 
     fun increment()
 

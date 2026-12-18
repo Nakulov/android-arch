@@ -3,6 +3,8 @@ package io.github.nakulov.strata.screen.test
 import io.github.nakulov.strata.screen.log.StrataScreenLogger
 import io.github.nakulov.strata.screen.news.Router
 import io.github.nakulov.strata.screen.news.ViewNews
+import io.github.nakulov.strata.screen.view.ViewActions
+import io.github.nakulov.strata.screen.view.ViewState
 import io.github.nakulov.strata.screen.viewmodel.StrataViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -31,9 +33,9 @@ private const val NO_SNAPSHOT = "Сценарий экрана не заверш
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 public fun <
-    STATE,
+    STATE : ViewState,
     EVENT : ViewNews,
-    ACTIONS,
+    ACTIONS : ViewActions,
     ROUTER : Router<*, ACTIONS>,
     VM : StrataViewModel<STATE, EVENT, ACTIONS, ROUTER>,
     > runScreenTest(

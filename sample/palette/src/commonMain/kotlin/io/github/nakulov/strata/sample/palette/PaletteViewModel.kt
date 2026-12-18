@@ -1,19 +1,22 @@
 package io.github.nakulov.strata.sample.palette
 
 import io.github.nakulov.strata.core.accept
+import io.github.nakulov.strata.screen.news.NoEvents
 import io.github.nakulov.strata.screen.viewmodel.StrataViewModel
 import io.github.nakulov.strata.screen.viewmodel.viewStateOf
 import kotlinx.coroutines.flow.StateFlow
 
 internal class PaletteViewModel(
     private val feature: PaletteFeature,
-) : StrataViewModel<PaletteState, Nothing, PaletteActions, PaletteRouter>(
+) : StrataViewModel<PaletteViewState, NoEvents, PaletteActions, PaletteRouter>(
     features = listOf(feature),
-    eventClass = Nothing::class,
+    eventClass = NoEvents::class,
 ),
     PaletteActions {
 
-    override val viewState: StateFlow<PaletteState> = viewStateOf(feature) { state -> state }
+    override val viewState: StateFlow<PaletteViewState> = viewStateOf(feature) { state ->
+        PaletteViewState(color = state.color)
+    }
 
     override val actions: PaletteActions
         get() = this
