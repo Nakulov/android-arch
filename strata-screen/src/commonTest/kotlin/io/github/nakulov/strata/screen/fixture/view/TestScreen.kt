@@ -8,6 +8,7 @@ import io.github.nakulov.strata.screen.fixture.news.TestRouter
 import io.github.nakulov.strata.screen.fixture.viewmodel.ScreenTestActions
 import io.github.nakulov.strata.screen.fixture.viewmodel.ScreenTestEvents
 import io.github.nakulov.strata.screen.fixture.viewmodel.TestViewModel
+import io.github.nakulov.strata.screen.fixture.viewmodel.TestViewState
 import io.github.nakulov.strata.screen.host.StrataScreen
 import io.github.nakulov.strata.screen.log.StrataScreenLogger
 import io.github.nakulov.strata.screen.view.StrataView
@@ -16,11 +17,11 @@ class TestScreen(
     private val events: ScreenTestEvents,
     private val initialCount: Int,
     private val newsOnHidden: ScreenTestNews?,
-) : StrataScreen<Int, ScreenTestNews.Shown, ScreenTestActions, TestRouter, TestViewModel>(
+) : StrataScreen<TestViewState, ScreenTestNews.Shown, ScreenTestActions, TestRouter, TestViewModel>(
     viewModelClass = TestViewModel::class,
 ) {
 
-    override val view: StrataView<Int, ScreenTestNews.Shown, ScreenTestActions> = TestView(events)
+    override val view: StrataView<TestViewState, ScreenTestNews.Shown, ScreenTestActions> = TestView(events)
 
     override fun createViewModel(): TestViewModel {
         return TestViewModel(

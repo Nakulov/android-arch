@@ -126,7 +126,7 @@
   - [x] Задача 9: оболочка мастера
   - [x] Приёмка
 - PR 4: фикстуры тестов на контракте View
-  - [ ] Задача 10: фикстура экрана `strata-screen`
+  - [x] Задача 10: фикстура экрана `strata-screen`
   - [ ] Задача 11: фикстура `viewStateOf`
   - [ ] Задача 12: фикстура `strata-screen-test`
   - [ ] Приёмка
@@ -679,11 +679,11 @@
 - Изменить: `.../fixture/view/TestScreen.kt:19,23` — параметры экрана
 - Изменить: `strata-screen/src/desktopTest/kotlin/io/github/nakulov/strata/screen/view/StrataViewSpec.kt:39` — состояние View фикстуры
 
-- [ ] 1. Тест: `StrataViewSpec.kt` — импорт `io.github.nakulov.strata.screen.fixture.viewmodel.TestViewState` (после `ScreenTestEvents`), строка 39:
+- [x] 1. Тест: `StrataViewSpec.kt` — импорт `io.github.nakulov.strata.screen.fixture.viewmodel.TestViewState` (после `ScreenTestEvents`), строка 39:
   ```kotlin
           val viewState = MutableStateFlow(TestViewState(count = VIEW_SHOWN_COUNT))
   ```
-- [ ] 2. Минимальный код: `ScreenTestActions.kt`:
+- [x] 2. Минимальный код: `ScreenTestActions.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.fixture.viewmodel
 
@@ -764,9 +764,9 @@
   ```kotlin
       override val view: StrataView<TestViewState, ScreenTestNews.Shown, ScreenTestActions> = TestView(events)
   ```
-- [ ] 3. Запустить `./gradlew :strata-screen:desktopTest` — `BUILD SUCCESSFUL` (`StrataViewSpec`, `StrataScreenSpec`, `StrataViewModelSpec` зелёные)
-- [ ] 4. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL` (`ActivityConnectionSpec` в host-тестах Android зелёный)
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-screen:desktopTest` — `BUILD SUCCESSFUL` (`StrataViewSpec`, `StrataScreenSpec`, `StrataViewModelSpec` зелёные)
+- [x] 4. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL` (`ActivityConnectionSpec` в host-тестах Android зелёный)
+- [x] 5. Коммит — тест и код вместе
 
 Если `StrataScreenSpec` упадёт на `onCreate(count = …)` после восстановления (`viewState.value` отстаёт от фичи) — ⚠️ и вопрос пользователю, а не замена на `feature.state.value` молча.
 
