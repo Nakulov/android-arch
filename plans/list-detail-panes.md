@@ -142,7 +142,7 @@ PR 4 — пример в демо (19 файлов):
   - [x] Задача 4: Правая панель с проявлением и жестом «назад»
   - [x] Приёмка
 - PR 4: пример «список + деталь» в демо
-  - [ ] Задача 5: Модуль `sample/list-detail`
+  - [x] Задача 5: Модуль `sample/list-detail`
   - [ ] Задача 6: Пример в демо Android и десктопа
   - [ ] Приёмка
 
@@ -1676,7 +1676,7 @@ PR 4 — пример в демо (19 файлов):
 - Создать: `sample/list-detail/build.gradle.kts` и 7 файлов примера
 - Создать: `ListDetailScreensSpec.kt`, `ListDetailScreensSpecData.kt` — замена детали, подсветка, вкладки, узкое окно
 
-- [ ] 1. Тест — файлы в `sample/list-detail/src/desktopTest/kotlin/io/github/nakulov/strata/sample/list/detail/`
+- [x] 1. Тест — файлы в `sample/list-detail/src/desktopTest/kotlin/io/github/nakulov/strata/sample/list/detail/`
 
   `ListDetailScreensSpecData.kt`:
   ```kotlin
@@ -1824,7 +1824,7 @@ PR 4 — пример в демо (19 файлов):
       }
   })
   ```
-- [ ] 2. Минимальный код
+- [x] 2. Минимальный код
 
   `settings.gradle.kts`, после `include(":sample:app-desktop")`:
   ```kotlin
@@ -2186,9 +2186,9 @@ PR 4 — пример в демо (19 файлов):
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:list-detail:desktopTest` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :sample:list-detail:desktopTest` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 6: Пример в демо Android и десктопа
 - Изменить: `sample/app-desktop/src/test/kotlin/io/github/nakulov/strata/sample/app/desktop/DemoAppSpec.kt:103`, `DemoAppSpecData.kt:21` — пункт демо
