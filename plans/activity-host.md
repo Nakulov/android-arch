@@ -112,7 +112,7 @@
   - [x] Задача 2: `ActivityConnection` — порядок связки
   - [x] Задача 3: `StrataActivity` — база Activity
   - [x] Задача 4: документация модуля
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 2: главная Activity sample на `StrataActivity`
   - [ ] Задача 5: фича сессии
   - [ ] Задача 6: ViewModel, Router и View сессии
@@ -765,10 +765,10 @@
 - [x] 5. Коммит: «Документация StrataActivity»
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — база Activity в `strata-screen` собирается, спеки связки и закрытия зелёные
-- [ ] Крайние случаи обработаны: поворот (та же ViewModel, новый Router), три причины скрытия, отмена и результат
-- [ ] Документация: README `strata-screen` — раздел «Activity»
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — база Activity в `strata-screen` собирается, спеки связки и закрытия зелёные
+- [x] Крайние случаи обработаны: поворот (та же ViewModel, новый Router), три причины скрытия, отмена и результат
+- [x] Документация: README `strata-screen` — раздел «Activity»
 
 ## PR 2: главная Activity sample на `StrataActivity`
 **Объём:** `sample/app-android/.../session/` — фича сессии, ViewModel, Router, View; `MainActivity.kt`, `DemoRoute.kt`, `DemoScreens.kt`; ≈ 16 файлов
