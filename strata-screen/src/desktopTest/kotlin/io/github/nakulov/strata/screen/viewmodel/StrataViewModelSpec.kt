@@ -2,6 +2,7 @@ package io.github.nakulov.strata.screen.viewmodel
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
+import io.github.nakulov.kotestkit.TestOptions
 import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
@@ -13,6 +14,7 @@ import io.github.nakulov.strata.screen.fixture.feature.ScreenTestAction
 import io.github.nakulov.strata.screen.fixture.feature.ScreenTestFeature
 import io.github.nakulov.strata.screen.fixture.feature.ScreenTestNews
 import io.github.nakulov.strata.screen.fixture.feature.ScreenTestSaver
+import io.github.nakulov.strata.screen.fixture.news.NoActionsRouter
 import io.github.nakulov.strata.screen.fixture.news.TestRouter
 import io.github.nakulov.strata.screen.fixture.viewmodel.ScreenTestEvents
 import io.github.nakulov.strata.screen.fixture.viewmodel.TestViewModel
@@ -193,6 +195,20 @@ class StrataViewModelSpec : BehaviorSpec({
                 logger = logger,
             )
             viewModel.emit(ScreenTestNews.Foreign(count = VIEW_MODEL_FOREIGN_COUNT))
+        }
+    }
+    shouldThrowWithMessageTest<IllegalStateException>(
+        message = VIEW_MODEL_NO_EVENTS_FOREIGN,
+        options = TestOptions(name = "экран без событий получил событие View"),
+    ) {
+        val noEvents = NoEventsViewModel(ScreenTestFeature(initialCount = VIEW_MODEL_INITIAL_COUNT))
+        runTest {
+            noEvents.connect(
+                handle = SavedStateHandle(),
+                router = NoActionsRouter(navigator, logger),
+                logger = logger,
+            )
+            noEvents.emit(ScreenTestNews.Shown(count = VIEW_MODEL_FOREIGN_COUNT))
         }
     }
 })

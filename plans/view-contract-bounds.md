@@ -88,7 +88,7 @@
   - ViewModel реализует свои действия — образец `override val actions: XActions get() = this` (груминг 6/7);
   - преобразование в `viewStateOf` пишется всегда — фича не реализует маркер (груминг; отменяет #1 п. 4);
   - **изменено при плане:** у `Router` границы нет — `Router<NAV : NavigationNews, in ACTIONS>` остаётся. Граница дала бы цикл пакетов `news ↔ view`: `Router.kt` импортировал бы `view.ViewActions`, а `StrataView.kt:11` импортирует `news.ViewNews` (COM-PKG-3). Контракт всё равно проверяется: `StrataViewModel`, `StrataScreen`, `StrataActivity`, `runScreenTest` требуют `ROUTER : Router<*, ACTIONS>` при `ACTIONS : ViewActions`;
-  - `NoActions`, `NoEvents` — `data object`: читаемый `toString` в логе, как у объектов маршрутов проекта;
+  - `NoActions` — `data object`: читаемый `toString` в логе, как у объектов маршрутов проекта; `NoEvents` — `sealed interface` без наследников: у «нет событий» нет значений, фича не может отправить его как событие;
   - фикстура `TestViewModel` переходит с `feature.state` на `viewStateOf` — у `STATE` теперь граница `ViewState`, `Int` не проходит; все спеки, создающие её, подменяют `Dispatchers.Main` на `UnconfinedTestDispatcher` (`StrataViewModelSpec.kt:41`, `StrataScreenSpec.kt:39`, `ActivityConnectionSpec.kt:40`), поэтому `viewState.value` обновляется сразу.
 - Как вписывается в систему: только типы; поток данных и обработка ошибок не меняются (`requireEvent` для `NoEvents` — прежнее исключение).
 - Обратная совместимость: не нужна — библиотека до первого стабильного выпуска; дампы API обновляются.
@@ -113,7 +113,7 @@
 - PR 1: экран может объявить состояние, действия и их отсутствие типами библиотеки
   - [x] Задача 1: маркеры `ViewState` и `ViewActions`
   - [x] Задача 2: `NoActions` — экран без действий
-  - [ ] Задача 3: `NoEvents` — экран без событий
+  - [x] Задача 3: `NoEvents` — экран без событий
   - [ ] Приёмка
 - PR 2: сэмплы app-android на контракте View
   - [ ] Задача 4: счётчик
@@ -240,7 +240,7 @@
 - Изменить: `strata-screen/src/desktopTest/kotlin/io/github/nakulov/strata/screen/viewmodel/StrataViewModelSpec.kt`, `StrataViewModelSpecData.kt` — случай «экран без событий получил событие View»
 - Изменить: дампы API `strata-screen`
 
-- [ ] 1. Тест: `TestViewState.kt`:
+- [x] 1. Тест: `TestViewState.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.fixture.viewmodel
 
@@ -302,20 +302,21 @@
           }
       }
   ```
-- [ ] 2. Минимальный код: `NoEvents.kt`:
+- [x] 2. Минимальный код: `NoEvents.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.news
 
   /**
    * События View экрана, у которого их нет: `eventClass = NoEvents::class`, View получает пустой поток. Событие View
-   * другого типа от фичи — та же ошибка, что у экрана с событиями.
+   * другого типа от фичи — та же ошибка, что у экрана с событиями. Значений нет — фича не может отправить `NoEvents`
+   * как событие.
    */
-  public data object NoEvents : ViewNews
+  public sealed interface NoEvents : ViewNews
   ```
-- [ ] 3. Запустить `./gradlew :strata-screen:updateLegacyAbi` — `BUILD SUCCESSFUL`, в дампах появился `NoEvents`
-- [ ] 4. Запустить `./gradlew :strata-screen:desktopTest --tests '*StrataViewModelSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и дампы вместе
+- [x] 3. Запустить `./gradlew :strata-screen:updateLegacyAbi` — `BUILD SUCCESSFUL`, в дампах появился `NoEvents`
+- [x] 4. Запустить `./gradlew :strata-screen:desktopTest --tests '*StrataViewModelSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и дампы вместе
 
 ### Приёмка
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`

@@ -38,6 +38,9 @@ public abstract interface class io/github/nakulov/strata/screen/log/StrataScreen
 public abstract interface class io/github/nakulov/strata/screen/news/NavigationNews {
 }
 
+public abstract interface class io/github/nakulov/strata/screen/news/NoEvents : io/github/nakulov/strata/screen/news/ViewNews {
+}
+
 public abstract class io/github/nakulov/strata/screen/news/Router {
 	public static final field $stable I
 	public fun <init> (Lkotlin/reflect/KClass;Lio/github/nakulov/strata/screen/log/StrataScreenLogger;)V
