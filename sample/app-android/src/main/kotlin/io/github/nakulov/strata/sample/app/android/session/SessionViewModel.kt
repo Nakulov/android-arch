@@ -7,6 +7,9 @@ import io.github.nakulov.strata.screen.viewmodel.viewStateOf
 import kotlinx.coroutines.flow.StateFlow
 
 private const val ERROR_MESSAGE = "Сервис недоступен — попробуйте позже"
+private const val DEMO_ORDER_ID = 7L
+private const val PAID_PREFIX = "оплачен заказ "
+private const val PAYMENT_CANCELLED = "оплата отменена"
 
 // Журнал видимости Activity — для ручной проверки причин onCreate / onVisible / onHidden на устройстве.
 class SessionViewModel(
@@ -36,6 +39,16 @@ class SessionViewModel(
 
     override fun dismissError() {
         feature.accept(SessionAction.DismissError)
+    }
+
+    override fun pay() {
+        feature.accept(SessionAction.Pay(orderId = DEMO_ORDER_ID))
+    }
+
+    // Результат — в журнал рядом с onVisible: на устройстве видно, что пришло раньше.
+    override fun applyPayment(paidOrderId: Long?) {
+        val entry = paidOrderId?.let { orderId -> PAID_PREFIX + orderId } ?: PAYMENT_CANCELLED
+        feature.accept(SessionAction.Record(entry = entry))
     }
 
     override fun onCreate() {

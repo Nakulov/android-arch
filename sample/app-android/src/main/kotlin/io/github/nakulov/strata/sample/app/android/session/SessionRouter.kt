@@ -9,6 +9,7 @@ import io.github.nakulov.strata.screen.news.Router
 // Router Activity: записи стека у неё нет — команды идут корню держателя.
 class SessionRouter(
     private val holder: NavigationHolder,
+    private val paymentLauncher: PaymentLauncher,
     logger: StrataScreenLogger,
 ) : Router<SessionNavigation, SessionActions>(
     navigationClass = SessionNavigation::class,
@@ -17,8 +18,11 @@ class SessionRouter(
 
     override fun onNavigation(news: SessionNavigation) {
         when (news) {
-            is SessionNews.OpenHome -> holder.execute(NavigationCommand.NewStack(routes = listOf(DemoRoute.Home)))
-            is SessionNews.OpenLogin -> holder.execute(NavigationCommand.NewStack(routes = listOf(DemoRoute.Login)))
+            is SessionNavigation.OpenHome -> holder.execute(NavigationCommand.NewStack(routes = listOf(DemoRoute.Home)))
+            is SessionNavigation.OpenLogin -> holder.execute(
+                NavigationCommand.NewStack(routes = listOf(DemoRoute.Login)),
+            )
+            is SessionNavigation.OpenPayment -> paymentLauncher.open(news.orderId)
         }
     }
 }

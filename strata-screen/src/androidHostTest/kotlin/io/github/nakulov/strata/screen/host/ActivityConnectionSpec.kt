@@ -20,11 +20,11 @@ import io.github.nakulov.strata.screen.visibility.HideReasonSource
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.mockk.CapturingSlot
-import io.mockk.confirmVerified
 import io.mockk.every
 import io.mockk.justRun
 import io.mockk.mockk
 import io.mockk.slot
+import io.mockk.verify
 import io.mockk.verifySequence
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -88,6 +88,7 @@ class ActivityConnectionSpec : BehaviorSpec({
             then {
                 verifySequence {
                     port.getSavedStateHandle()
+                    events.onCreate(count = CONNECTION_INITIAL_COUNT)
                     port.getHideReasonSource()
                     port.lifecycle
                     port.observeLifecycle(any())
@@ -102,6 +103,7 @@ class ActivityConnectionSpec : BehaviorSpec({
         }
         val rotatedConsumer = slot<(Lifecycle.Event) -> Unit>()
         val rotatedPort = makePort(rotatedConsumer)
+        every { navigator.execute(any()) } returns CommandResult.Executed
         every { reasonSource.getStopReason() } returns VisibilityReason.ConfigurationChange
         connect(connection, navigator)
         lifecycleConsumer.captured(Lifecycle.Event.ON_START)
@@ -118,7 +120,7 @@ class ActivityConnectionSpec : BehaviorSpec({
                     events.onVisible(VisibilityReason.ConfigurationChange)
                     rotatedNavigator.execute(NavigationCommand.Pop())
                 }
-                confirmVerified(navigator)
+                verify(exactly = 0) { navigator.execute(any()) }
             }
         }
     }

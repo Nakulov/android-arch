@@ -18,4 +18,8 @@ sealed interface SessionAction : Action {
     data class Record(
         val entry: String,
     ) : SessionAction, Wish
+
+    data class Pay(
+        val orderId: Long,
+    ) : SessionAction, Wish
 }

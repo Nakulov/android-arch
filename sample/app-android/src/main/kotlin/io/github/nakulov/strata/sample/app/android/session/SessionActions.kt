@@ -9,4 +9,8 @@ interface SessionActions {
     fun showError()
 
     fun dismissError()
+
+    fun pay()
+
+    fun applyPayment(paidOrderId: Long?)
 }
