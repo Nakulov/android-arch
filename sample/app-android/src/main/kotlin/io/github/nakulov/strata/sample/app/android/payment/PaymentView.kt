@@ -38,7 +38,7 @@ class PaymentView(
                 BasicText(text = PAY, modifier = Modifier.clickable { actions.pay() })
                 BasicText(text = CANCEL, modifier = Modifier.clickable { actions.cancel() })
             }
-            StrataNavHost(holder = holder, modifier = Modifier.weight(weight = 1f))
+            StrataNavHost(holder, modifier = Modifier.weight(weight = 1f))
         }
     }
 }

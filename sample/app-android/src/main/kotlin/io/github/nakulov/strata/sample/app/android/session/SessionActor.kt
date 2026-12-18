@@ -8,27 +8,16 @@ import kotlinx.coroutines.flow.flowOf
 class SessionActor : Actor<SessionAction, SessionState, SessionAction>() {
 
     init {
-        on<SessionAction.SignIn>(
-            strategy = Strategy.Sequential,
-            errorFunction = { _ -> null },
-        ) { action, _ -> flowOf(action) }
-        on<SessionAction.SignOut>(
-            strategy = Strategy.Sequential,
-            errorFunction = { _ -> null },
-        ) { action, _ -> flowOf(action) }
-        on<SessionAction.ShowError>(
-            strategy = Strategy.Sequential,
-            errorFunction = { _ -> null },
-        ) { action, _ -> flowOf(action) }
-        on<SessionAction.DismissError>(
-            strategy = Strategy.Sequential,
-            errorFunction = { _ -> null },
-        ) { action, _ -> flowOf(action) }
-        on<SessionAction.Record>(
-            strategy = Strategy.Sequential,
-            errorFunction = { _ -> null },
-        ) { action, _ -> flowOf(action) }
-        on<SessionAction.Pay>(
+        echo<SessionAction.SignIn>()
+        echo<SessionAction.SignOut>()
+        echo<SessionAction.ShowError>()
+        echo<SessionAction.DismissError>()
+        echo<SessionAction.Record>()
+        echo<SessionAction.Pay>()
+    }
+
+    private inline fun <reified A : SessionAction> echo() {
+        on<A>(
             strategy = Strategy.Sequential,
             errorFunction = { _ -> null },
         ) { action, _ -> flowOf(action) }

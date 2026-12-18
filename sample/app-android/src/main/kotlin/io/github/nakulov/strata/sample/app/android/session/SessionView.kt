@@ -41,7 +41,7 @@ class SessionView(
             Column(modifier = Modifier.fillMaxSize()) {
                 SessionBar(state, actions)
                 StrataNavHost(
-                    holder = holder,
+                    holder,
                     modifier = Modifier.weight(weight = 1f),
                     sceneStrategies = listOf(rememberListDetailStrategy(), rememberBottomSheetStrategy()),
                 )

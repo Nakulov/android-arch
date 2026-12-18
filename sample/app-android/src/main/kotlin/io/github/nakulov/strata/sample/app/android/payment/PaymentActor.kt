@@ -8,11 +8,12 @@ import kotlinx.coroutines.flow.flowOf
 class PaymentActor : Actor<PaymentAction, Long, PaymentAction>() {
 
     init {
-        on<PaymentAction.Pay>(
-            strategy = Strategy.Sequential,
-            errorFunction = { _ -> null },
-        ) { action, _ -> flowOf(action) }
-        on<PaymentAction.Cancel>(
+        echo<PaymentAction.Pay>()
+        echo<PaymentAction.Cancel>()
+    }
+
+    private inline fun <reified A : PaymentAction> echo() {
+        on<A>(
             strategy = Strategy.Sequential,
             errorFunction = { _ -> null },
         ) { action, _ -> flowOf(action) }

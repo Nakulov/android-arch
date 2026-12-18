@@ -18,9 +18,11 @@ class SessionRouter(
 
     override fun onNavigation(news: SessionNavigation) {
         when (news) {
-            is SessionNews.OpenHome -> holder.execute(NavigationCommand.NewStack(routes = listOf(DemoRoute.Home)))
-            is SessionNews.OpenLogin -> holder.execute(NavigationCommand.NewStack(routes = listOf(DemoRoute.Login)))
-            is SessionNews.OpenPayment -> paymentLauncher.open(news.orderId)
+            is SessionNavigation.OpenHome -> holder.execute(NavigationCommand.NewStack(routes = listOf(DemoRoute.Home)))
+            is SessionNavigation.OpenLogin -> holder.execute(
+                NavigationCommand.NewStack(routes = listOf(DemoRoute.Login)),
+            )
+            is SessionNavigation.OpenPayment -> paymentLauncher.open(news.orderId)
         }
     }
 }
