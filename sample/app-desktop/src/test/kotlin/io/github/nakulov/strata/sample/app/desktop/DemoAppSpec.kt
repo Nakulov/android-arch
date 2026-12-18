@@ -100,6 +100,22 @@ class DemoAppSpec : BehaviorSpec({
         }
     }
 
+    given(name = "пункт «Пример: список и деталь»") {
+        `when` {
+            runComposeUiTest {
+                setContent { DemoApp(screens) }
+                onNodeWithText(OPEN_LIST_DETAIL_SAMPLE).performClick()
+                waitForIdle()
+                onNodeWithText(OPEN_FIRST_ITEM).performClick()
+                waitForIdle()
+                then {
+                    onNodeWithText(OPEN_FIRST_ITEM).assertExists()
+                    onNodeWithText(OPENED_ITEM).assertExists()
+                }
+            }
+        }
+    }
+
     given(name = "пункт «Пример: окна»") {
         `when` {
             runComposeUiTest {

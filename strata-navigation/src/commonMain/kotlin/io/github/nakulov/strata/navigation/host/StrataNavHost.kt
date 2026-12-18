@@ -74,8 +74,8 @@ public fun StrataNavHost(
                 modifier = modifier.then(rootModifier),
                 sceneStrategies = listOf(sceneStrategy),
                 sceneDecoratorStrategies = listOf(sceneDecorator),
-                transitionSpec = transitions.forwardFunction,
-                popTransitionSpec = transitions.backwardFunction,
+                transitionSpec = { createSceneTransform(transitions.forwardFunction) },
+                popTransitionSpec = { createSceneTransform(transitions.backwardFunction) },
                 predictivePopTransitionSpec = transitions.predictiveBackFunction,
                 onBack = { holder.back() },
             )
