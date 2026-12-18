@@ -108,11 +108,11 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: база Activity в `strata-screen`
-  - [ ] Задача 1: `ActivityCloser` — закрытие с результатом
-  - [ ] Задача 2: `ActivityConnection` — порядок связки
-  - [ ] Задача 3: `StrataActivity` — база Activity
-  - [ ] Задача 4: документация модуля
-  - [ ] Приёмка
+  - [x] Задача 1: `ActivityCloser` — закрытие с результатом
+  - [x] Задача 2: `ActivityConnection` — порядок связки
+  - [x] Задача 3: `StrataActivity` — база Activity
+  - [x] Задача 4: документация модуля
+  - [x] Приёмка
 - PR 2: главная Activity sample на `StrataActivity`
   - [ ] Задача 5: фича сессии
   - [ ] Задача 6: ViewModel, Router и View сессии
@@ -138,7 +138,7 @@
 - Создать: `strata-screen/src/androidHostTest/kotlin/io/github/nakulov/strata/screen/host/ActivityCloserSpec.kt` — коды результата и `finish`
 - Изменить: `strata-screen/api/android/strata-screen.api` — дамп API (порождённый)
 
-- [ ] 1. Тест: закрытие без результата и с результатом
+- [x] 1. Тест: закрытие без результата и с результатом
   ```kotlin
   package io.github.nakulov.strata.screen.host
 
@@ -187,7 +187,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код: `ActivityCloser`
+- [x] 2. Минимальный код: `ActivityCloser`
   ```kotlin
   package io.github.nakulov.strata.screen.host
 
@@ -217,10 +217,10 @@
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-screen:testAndroidHostTest --tests '*ActivityCloserSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-screen:updateLegacyAbi` — `BUILD SUCCESSFUL`; в `strata-screen/api/android/strata-screen.api` появился `ActivityCloser`
-- [ ] 5. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и дамп вместе: «Закрытие Activity с результатом — ActivityCloser»
+- [x] 3. Запустить `./gradlew :strata-screen:testAndroidHostTest --tests '*ActivityCloserSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-screen:updateLegacyAbi` — `BUILD SUCCESSFUL`; в `strata-screen/api/android/strata-screen.api` появился `ActivityCloser`
+- [x] 5. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и дамп вместе: «Закрытие Activity с результатом — ActivityCloser»
 
 ### Задача 2: `ActivityConnection` — порядок связки
 - Создать: `strata-screen/src/androidMain/kotlin/io/github/nakulov/strata/screen/host/ActivityPort.kt` — Activity для связки
@@ -230,13 +230,13 @@
 
 Фикстуры `TestViewModel`, `TestRouter`, `ScreenTestFeature`, `ScreenTestEvents` — из `src/commonTest/.../fixture/`: `androidHostTest` видит `commonTest` по иерархии KMP (предполагаю; не видит — ⚠️, вопрос пользователю, копировать фикстуры не решать молча).
 
-- [ ] 1. Тест: данные спеки
+- [x] 1. Тест: данные спеки
   ```kotlin
   package io.github.nakulov.strata.screen.host
 
   const val CONNECTION_INITIAL_COUNT = 3
   ```
-- [ ] 2. Тест: спека связки
+- [x] 2. Тест: спека связки
   ```kotlin
   package io.github.nakulov.strata.screen.host
 
@@ -402,7 +402,7 @@
       }
   })
   ```
-- [ ] 3. Минимальный код: `ActivityPort`
+- [x] 3. Минимальный код: `ActivityPort`
   ```kotlin
   package io.github.nakulov.strata.screen.host
 
@@ -422,7 +422,7 @@
       fun observeLifecycle(eventConsumer: (Lifecycle.Event) -> Unit)
   }
   ```
-- [ ] 4. Минимальный код: `ActivityConnection`
+- [x] 4. Минимальный код: `ActivityConnection`
   ```kotlin
   package io.github.nakulov.strata.screen.host
 
@@ -463,9 +463,9 @@
       }
   }
   ```
-- [ ] 5. Запустить `./gradlew :strata-screen:testAndroidHostTest --tests '*ActivityConnectionSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 6. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит — тест и код вместе: «Порядок связки Activity — ActivityConnection»
+- [x] 5. Запустить `./gradlew :strata-screen:testAndroidHostTest --tests '*ActivityConnectionSpec*'` — `BUILD SUCCESSFUL`
+- [x] 6. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит — тест и код вместе: «Порядок связки Activity — ActivityConnection»
 
 ### Задача 3: `StrataActivity` — база Activity
 - Создать: `strata-screen/src/androidMain/kotlin/io/github/nakulov/strata/screen/visibility/CreateActivityHideReasonSource.kt` — источник причин скрытия Activity
@@ -477,7 +477,7 @@
 
 Тест: не применим — склейка с системными вызовами (`ViewModelProvider`, `AppInitializer`, `setContent`), Activity создаёт система; порядок связки и видимость проверяет `ActivityConnectionSpec` (задача 2), источник причин — `ActivityHideReasonSourceSpec`, работу целиком — sample (PR 2–4, ручная проверка).
 
-- [ ] 1. Код: `CreateActivityHideReasonSource.kt`
+- [x] 1. Код: `CreateActivityHideReasonSource.kt`
   ```kotlin
   package io.github.nakulov.strata.screen.visibility
 
@@ -492,7 +492,7 @@
       return ActivityHideReasonSource(activity, startedActivities)
   }
   ```
-- [ ] 2. `RememberHideReasonSource.android.kt` — целиком:
+- [x] 2. `RememberHideReasonSource.android.kt` — целиком:
   ```kotlin
   package io.github.nakulov.strata.screen.visibility
 
@@ -508,7 +508,7 @@
       return remember(activity) { createActivityHideReasonSource(activity) }
   }
   ```
-- [ ] 3. Код: `ComponentActivityPort`
+- [x] 3. Код: `ComponentActivityPort`
   ```kotlin
   package io.github.nakulov.strata.screen.host
 
@@ -549,7 +549,7 @@
       }
   }
   ```
-- [ ] 4. Код: `StrataActivity`
+- [x] 4. Код: `StrataActivity`
   ```kotlin
   package io.github.nakulov.strata.screen.host
 
@@ -672,7 +672,7 @@
       }
   }
   ```
-- [ ] 5. `strata-screen/build.gradle.kts:17-20` — зависимость `androidMain`:
+- [x] 5. `strata-screen/build.gradle.kts:17-20` — зависимость `androidMain`:
   ```kotlin
           androidMain.dependencies {
               implementation(libs.androidx.startup.runtime)
@@ -680,7 +680,7 @@
               api(libs.androidx.activity.compose)
           }
   ```
-- [ ] 6. `strata-screen/build.gradle.kts:54` — после блока `StderrLogger`/`AndroidLogger`, внутри `excludes { … }`:
+- [x] 6. `strata-screen/build.gradle.kts:54` — после блока `StderrLogger`/`AndroidLogger`, внутри `excludes { … }`:
   ```kotlin
                   // Точка входа Android: Activity создаёт система, onCreate и setContent в host-тестах без Robolectric
                   // не вызвать. Порядок связки и видимость проверяет ActivityConnectionSpec, закрытие — ActivityCloserSpec.
@@ -694,9 +694,9 @@
                   // ActivityHideReasonSourceSpec, регистрацию — StartedActivitiesInitializerSpec.
                   classes("io.github.nakulov.strata.screen.visibility.CreateActivityHideReasonSourceKt")
   ```
-- [ ] 7. Запустить `./gradlew :strata-screen:updateLegacyAbi` — `BUILD SUCCESSFUL`; в `strata-screen/api/android/strata-screen.api` появился `StrataActivity`
-- [ ] 8. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL` (detekt, порог покрытия 99, `apiCheck`)
-- [ ] 9. Коммит — код, сборка и дамп вместе: «База Activity — StrataActivity»
+- [x] 7. Запустить `./gradlew :strata-screen:updateLegacyAbi` — `BUILD SUCCESSFUL`; в `strata-screen/api/android/strata-screen.api` появился `StrataActivity`
+- [x] 8. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL` (detekt, порог покрытия 99, `apiCheck`)
+- [x] 9. Коммит — код, сборка и дамп вместе: «База Activity — StrataActivity»
 
 ### Задача 4: документация модуля
 - Изменить: `strata-screen/src/commonMain/kotlin/io/github/nakulov/strata/screen/viewmodel/StrataScreenHostApi.kt:4-9` — хост `StrataActivity` вместо модуля `strata-activity`
@@ -704,7 +704,7 @@
 
 Тест: не применим — текст KDoc и README без логики.
 
-- [ ] 1. `StrataScreenHostApi.kt:4-9`:
+- [x] 1. `StrataScreenHostApi.kt:4-9`:
   ```kotlin
   /**
    * Согласие на служебные вызовы хоста экрана: подключение ViewModel, видимость, события View. Их вызывает хост —
@@ -715,8 +715,8 @@
       level = RequiresOptIn.Level.ERROR,
   )
   ```
-- [ ] 2. `README.md:52`: «`StrataScreen`, `strata-activity`, `strata-screen-test`» → «`StrataScreen`, `StrataActivity`, `strata-screen-test`»
-- [ ] 3. `README.md` — перед «## Сохранение»:
+- [x] 2. `README.md:52`: «`StrataScreen`, `strata-activity`, `strata-screen-test`» → «`StrataScreen`, `StrataActivity`, `strata-screen-test`»
+- [x] 3. `README.md` — перед «## Сохранение»:
   ````markdown
   ## Activity
 
@@ -761,14 +761,14 @@
     `ActivityCloser`: `close()` — отмена, `close(resultIntent)` — результат; формат `resultIntent` — контракт
     приложения.
   ````
-- [ ] 4. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Документация StrataActivity»
+- [x] 4. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Документация StrataActivity»
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — база Activity в `strata-screen` собирается, спеки связки и закрытия зелёные
-- [ ] Крайние случаи обработаны: поворот (та же ViewModel, новый Router), три причины скрытия, отмена и результат
-- [ ] Документация: README `strata-screen` — раздел «Activity»
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — база Activity в `strata-screen` собирается, спеки связки и закрытия зелёные
+- [x] Крайние случаи обработаны: поворот (та же ViewModel, новый Router), три причины скрытия, отмена и результат
+- [x] Документация: README `strata-screen` — раздел «Activity»
 
 ## PR 2: главная Activity sample на `StrataActivity`
 **Объём:** `sample/app-android/.../session/` — фича сессии, ViewModel, Router, View; `MainActivity.kt`, `DemoRoute.kt`, `DemoScreens.kt`; ≈ 16 файлов
