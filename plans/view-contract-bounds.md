@@ -112,7 +112,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: экран может объявить состояние, действия и их отсутствие типами библиотеки
   - [x] Задача 1: маркеры `ViewState` и `ViewActions`
-  - [ ] Задача 2: `NoActions` — экран без действий
+  - [x] Задача 2: `NoActions` — экран без действий
   - [ ] Задача 3: `NoEvents` — экран без событий
   - [ ] Приёмка
 - PR 2: сэмплы app-android на контракте View
@@ -178,7 +178,7 @@
 - Изменить: `strata-screen/src/commonTest/kotlin/io/github/nakulov/strata/screen/news/RouterSpec.kt`, `RouterSpecData.kt` — случай «результат экрану без действий»
 - Изменить: дампы API `strata-screen`
 
-- [ ] 1. Тест: фикстура `NoActionsRouter.kt`:
+- [x] 1. Тест: фикстура `NoActionsRouter.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.fixture.news
 
@@ -218,7 +218,7 @@
           }
       }
   ```
-- [ ] 2. Минимальный код: `NoActions.kt`:
+- [x] 2. Минимальный код: `NoActions.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.view
 
@@ -228,10 +228,10 @@
    */
   public data object NoActions : ViewActions
   ```
-- [ ] 3. Запустить `./gradlew :strata-screen:updateLegacyAbi` — `BUILD SUCCESSFUL`, в дампах появился `NoActions`
-- [ ] 4. Запустить `./gradlew :strata-screen:desktopTest --tests '*RouterSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и дампы вместе
+- [x] 3. Запустить `./gradlew :strata-screen:updateLegacyAbi` — `BUILD SUCCESSFUL`, в дампах появился `NoActions`
+- [x] 4. Запустить `./gradlew :strata-screen:desktopTest --tests '*RouterSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и дампы вместе
 
 ### Задача 3: `NoEvents` — экран без событий
 - Создать: `strata-screen/src/commonMain/kotlin/io/github/nakulov/strata/screen/news/NoEvents.kt` — события View экрана без событий

@@ -48,6 +48,14 @@ public abstract class io/github/nakulov/strata/screen/news/Router {
 public abstract interface class io/github/nakulov/strata/screen/news/ViewNews {
 }
 
+public final class io/github/nakulov/strata/screen/view/NoActions : io/github/nakulov/strata/screen/view/ViewActions {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/nakulov/strata/screen/view/NoActions;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public abstract class io/github/nakulov/strata/screen/view/StrataView {
 	public static final field $stable I
 	public fun <init> ()V
