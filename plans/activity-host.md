@@ -114,7 +114,7 @@
   - [x] Задача 4: документация модуля
   - [x] Приёмка
 - PR 2: главная Activity sample на `StrataActivity`
-  - [ ] Задача 5: фича сессии
+  - [x] Задача 5: фича сессии
   - [ ] Задача 6: ViewModel, Router и View сессии
   - [ ] Задача 7: `MainActivity` на базе, экран входа
   - [ ] Приёмка
@@ -778,7 +778,7 @@
 ### Задача 5: фича сессии
 - Создать в `sample/app-android/src/main/kotlin/io/github/nakulov/strata/sample/app/android/session/`: `SessionState.kt`, `SessionAction.kt`, `SessionActor.kt`, `SessionReducer.kt`, `SessionNavigation.kt`, `SessionNews.kt`, `SessionSaved.kt`, `SessionSaver.kt`, `SessionFeature.kt` — вход и выход, ошибка, журнал видимости
 
-- [ ] 1. Код: `SessionState.kt`
+- [x] 1. Код: `SessionState.kt`
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.session
 
@@ -788,7 +788,7 @@
       val error: String? = null,
   )
   ```
-- [ ] 2. Код: `SessionAction.kt`
+- [x] 2. Код: `SessionAction.kt`
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.session
 
@@ -812,7 +812,7 @@
       ) : SessionAction, Wish
   }
   ```
-- [ ] 3. Код: `SessionActor.kt`
+- [x] 3. Код: `SessionActor.kt`
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.session
 
@@ -847,7 +847,7 @@
       }
   }
   ```
-- [ ] 4. Код: `SessionReducer.kt`
+- [x] 4. Код: `SessionReducer.kt`
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.session
 
@@ -866,7 +866,7 @@
       }
   }
   ```
-- [ ] 5. Код: `SessionNavigation.kt` и `SessionNews.kt`
+- [x] 5. Код: `SessionNavigation.kt` и `SessionNews.kt`
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.session
 
@@ -884,7 +884,7 @@
       data object OpenLogin : SessionNews, SessionNavigation
   }
   ```
-- [ ] 6. Код: `SessionSaved.kt` и `SessionSaver.kt`
+- [x] 6. Код: `SessionSaved.kt` и `SessionSaver.kt`
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.session
 
@@ -915,7 +915,7 @@
       }
   }
   ```
-- [ ] 7. Код: `SessionFeature.kt`
+- [x] 7. Код: `SessionFeature.kt`
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.session
 
@@ -937,9 +937,9 @@
       saver = SessionSaver(),
   )
   ```
-- [ ] 8. Запустить `./gradlew :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
-- [ ] 9. Запустить `./gradlew :sample:app-android:check` — `BUILD SUCCESSFUL`
-- [ ] 10. Коммит: «Фича сессии главной Activity sample»
+- [x] 8. Запустить `./gradlew :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
+- [x] 9. Запустить `./gradlew :sample:app-android:check` — `BUILD SUCCESSFUL`
+- [x] 10. Коммит: «Фича сессии главной Activity sample»
 
 ### Задача 6: ViewModel, Router и View сессии
 - Создать в `.../session/`: `SessionActions.kt`, `SessionViewModel.kt`, `SessionRouter.kt`, `SessionView.kt`
