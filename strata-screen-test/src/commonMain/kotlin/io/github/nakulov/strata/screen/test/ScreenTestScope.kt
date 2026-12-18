@@ -5,6 +5,8 @@ import androidx.lifecycle.viewModelScope
 import io.github.nakulov.strata.screen.log.StrataScreenLogger
 import io.github.nakulov.strata.screen.news.Router
 import io.github.nakulov.strata.screen.news.ViewNews
+import io.github.nakulov.strata.screen.view.ViewActions
+import io.github.nakulov.strata.screen.view.ViewState
 import io.github.nakulov.strata.screen.viewmodel.StrataScreenHostApi
 import io.github.nakulov.strata.screen.viewmodel.StrataViewModel
 import io.github.nakulov.strata.screen.viewmodel.VisibilityReason
@@ -21,9 +23,9 @@ import kotlinx.coroutines.test.UnconfinedTestDispatcher
  */
 @OptIn(ExperimentalCoroutinesApi::class, StrataScreenHostApi::class)
 public class ScreenTestScope<
-    STATE,
+    STATE : ViewState,
     EVENT : ViewNews,
-    ACTIONS,
+    ACTIONS : ViewActions,
     ROUTER : Router<*, ACTIONS>,
     VM : StrataViewModel<STATE, EVENT, ACTIONS, ROUTER>,
     >

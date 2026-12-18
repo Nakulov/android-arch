@@ -36,8 +36,8 @@ class SearchViewModel(
 
 - `features` — фичи экрана: библиотека восстанавливает их после убийства процесса, запускает в `viewModelScope` и
   сохраняет; фича не из `features` в `viewStateOf` — ошибка при создании.
-- `actions` — действия экрана, которые вызывает View и в которые Router передаёт результат экрана сверху; тип — `ACTIONS` ViewModel. Обычно ViewModel реализует их сама: `override val actions get() = this`.
-- `viewStateOf(f1, …, f8) { s1, …, s8 -> … }` — состояние View из состояний фич.
+- `actions` — действия экрана, которые вызывает View и в которые Router передаёт результат экрана сверху; тип — `ACTIONS` ViewModel. Обычно ViewModel реализует их сама: `override val actions get() = this`. Экран без действий — `override val actions: NoActions = NoActions`, Router — `Router<NAV, NoActions>`.
+- `viewStateOf(f1, …, f8) { s1, …, s8 -> … }` — состояние View из состояний фич. Преобразование пишется всегда: состояние фичи во View не уходит.
 - `onCreate()` — один раз за жизнь ViewModel: одноразовая загрузка. `onVisible(reason)` / `onHidden(reason)` —
   каждый показ и скрытие: обновление и остановка.
 - Причина `VisibilityReason`: `Navigation` — переход по стеку, `AppForeground` — фон (десктоп — свёрнутое окно),
@@ -51,6 +51,15 @@ class SearchViewModel(
 Служебные вызовы ViewModel (`connect`, `dispatchVisible`, `dispatchHidden`, `events`) помечены
 `@StrataScreenHostApi`: их вызывает хост экрана — `StrataScreen`, `StrataActivity`, `strata-screen-test`; код
 экрана их не вызывает.
+
+## Контракт View
+
+Параметры экрана ограничены маркерами — контракт экрана проверяет компилятор:
+- `STATE : ViewState` — своё состояние View экрана (`SearchViewState`), а не состояние фичи и не `Int`/`Long`. Фича
+  маркер не реализует и от `strata-screen` не зависит.
+- `ACTIONS : ViewActions` — свой интерфейс действий (`SearchActions`), а не сама ViewModel: View видит только
+  действия. Экран без действий — `NoActions`.
+- `EVENT : ViewNews` — свой тип событий View. Экран без событий — `NoEvents`, `eventClass = NoEvents::class`.
 
 ## News
 
@@ -164,7 +173,7 @@ screen<AppRoute.EditStep> { route, parent ->
 Activity и подключает их до первой композиции: News работают с первого `onCreate`. View Activity рисует стек сама.
 
 ```kotlin
-class MainActivity : StrataActivity<SessionState, Nothing, SessionActions, SessionRouter, SessionViewModel>(
+class MainActivity : StrataActivity<SessionViewState, NoEvents, SessionActions, SessionRouter, SessionViewModel>(
     viewModelClass = SessionViewModel::class,
 ) {
 
@@ -183,7 +192,7 @@ class MainActivity : StrataActivity<SessionState, Nothing, SessionActions, Sessi
         return SessionRouter(holder, logger)
     }
 
-    override fun createView(holder: NavigationHolder): StrataView<SessionState, Nothing, SessionActions> {
+    override fun createView(holder: NavigationHolder): StrataView<SessionViewState, NoEvents, SessionActions> {
         return SessionView(holder) // StrataNavHost(holder) внутри Content
     }
 }

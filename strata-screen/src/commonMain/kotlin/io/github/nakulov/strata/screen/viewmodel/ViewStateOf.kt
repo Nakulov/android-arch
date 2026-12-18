@@ -1,6 +1,7 @@
 package io.github.nakulov.strata.screen.viewmodel
 
 import io.github.nakulov.strata.core.Feature
+import io.github.nakulov.strata.screen.view.ViewState
 import kotlinx.coroutines.flow.StateFlow
 
 /**
@@ -8,7 +9,7 @@ import kotlinx.coroutines.flow.StateFlow
  * Начальное значение — из текущего состояния, дальше — при каждом изменении. Фича не из `features` ViewModel —
  * [IllegalArgumentException] при создании.
  */
-public fun <S1, VS> StrataViewModel<*, *, *, *>.viewStateOf(
+public fun <S1, VS : ViewState> StrataViewModel<*, *, *, *>.viewStateOf(
     feature1: Feature<*, S1, *, *>,
     mapFunction: (S1) -> VS,
 ): StateFlow<VS> {
@@ -18,7 +19,7 @@ public fun <S1, VS> StrataViewModel<*, *, *, *>.viewStateOf(
 }
 
 /** Состояние View из состояний двух фич; см. `viewStateOf` для одной. */
-public fun <S1, S2, VS> StrataViewModel<*, *, *, *>.viewStateOf(
+public fun <S1, S2, VS : ViewState> StrataViewModel<*, *, *, *>.viewStateOf(
     feature1: Feature<*, S1, *, *>,
     feature2: Feature<*, S2, *, *>,
     mapFunction: (S1, S2) -> VS,
@@ -29,7 +30,7 @@ public fun <S1, S2, VS> StrataViewModel<*, *, *, *>.viewStateOf(
 }
 
 /** Состояние View из состояний трёх фич; см. `viewStateOf` для одной. */
-public fun <S1, S2, S3, VS> StrataViewModel<*, *, *, *>.viewStateOf(
+public fun <S1, S2, S3, VS : ViewState> StrataViewModel<*, *, *, *>.viewStateOf(
     feature1: Feature<*, S1, *, *>,
     feature2: Feature<*, S2, *, *>,
     feature3: Feature<*, S3, *, *>,
@@ -45,7 +46,7 @@ public fun <S1, S2, S3, VS> StrataViewModel<*, *, *, *>.viewStateOf(
 }
 
 /** Состояние View из состояний четырёх фич; см. `viewStateOf` для одной. */
-public fun <S1, S2, S3, S4, VS> StrataViewModel<*, *, *, *>.viewStateOf(
+public fun <S1, S2, S3, S4, VS : ViewState> StrataViewModel<*, *, *, *>.viewStateOf(
     feature1: Feature<*, S1, *, *>,
     feature2: Feature<*, S2, *, *>,
     feature3: Feature<*, S3, *, *>,
@@ -70,7 +71,7 @@ public fun <S1, S2, S3, S4, VS> StrataViewModel<*, *, *, *>.viewStateOf(
 /** Состояние View из состояний пяти фич; см. `viewStateOf` для одной. */
 // Подавление согласовано в плане: параметров столько, сколько фич плюс функция сборки.
 @Suppress("LongParameterList")
-public fun <S1, S2, S3, S4, S5, VS> StrataViewModel<*, *, *, *>.viewStateOf(
+public fun <S1, S2, S3, S4, S5, VS : ViewState> StrataViewModel<*, *, *, *>.viewStateOf(
     feature1: Feature<*, S1, *, *>,
     feature2: Feature<*, S2, *, *>,
     feature3: Feature<*, S3, *, *>,
@@ -100,7 +101,7 @@ public fun <S1, S2, S3, S4, S5, VS> StrataViewModel<*, *, *, *>.viewStateOf(
 /** Состояние View из состояний шести фич; см. `viewStateOf` для одной. */
 // Подавление согласовано в плане: параметров столько, сколько фич плюс функция сборки.
 @Suppress("LongParameterList")
-public fun <S1, S2, S3, S4, S5, S6, VS> StrataViewModel<*, *, *, *>.viewStateOf(
+public fun <S1, S2, S3, S4, S5, S6, VS : ViewState> StrataViewModel<*, *, *, *>.viewStateOf(
     feature1: Feature<*, S1, *, *>,
     feature2: Feature<*, S2, *, *>,
     feature3: Feature<*, S3, *, *>,
@@ -135,7 +136,7 @@ public fun <S1, S2, S3, S4, S5, S6, VS> StrataViewModel<*, *, *, *>.viewStateOf(
 /** Состояние View из состояний семи фич; см. `viewStateOf` для одной. */
 // Подавление согласовано в плане: параметров столько, сколько фич плюс функция сборки.
 @Suppress("LongParameterList")
-public fun <S1, S2, S3, S4, S5, S6, S7, VS> StrataViewModel<*, *, *, *>.viewStateOf(
+public fun <S1, S2, S3, S4, S5, S6, S7, VS : ViewState> StrataViewModel<*, *, *, *>.viewStateOf(
     feature1: Feature<*, S1, *, *>,
     feature2: Feature<*, S2, *, *>,
     feature3: Feature<*, S3, *, *>,
@@ -172,7 +173,7 @@ public fun <S1, S2, S3, S4, S5, S6, S7, VS> StrataViewModel<*, *, *, *>.viewStat
 /** Состояние View из состояний восьми фич; см. `viewStateOf` для одной. */
 // Подавление согласовано в плане: параметров столько, сколько фич плюс функция сборки.
 @Suppress("LongParameterList")
-public fun <S1, S2, S3, S4, S5, S6, S7, S8, VS> StrataViewModel<*, *, *, *>.viewStateOf(
+public fun <S1, S2, S3, S4, S5, S6, S7, S8, VS : ViewState> StrataViewModel<*, *, *, *>.viewStateOf(
     feature1: Feature<*, S1, *, *>,
     feature2: Feature<*, S2, *, *>,
     feature3: Feature<*, S3, *, *>,

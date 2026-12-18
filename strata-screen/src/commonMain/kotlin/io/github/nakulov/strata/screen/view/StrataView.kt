@@ -21,7 +21,7 @@ import kotlinx.coroutines.withContext
  * Строки и цвета из ресурсов приложения разрешаются здесь, а не во ViewModel: иначе при смене языка или темы они
  * не обновятся.
  */
-public abstract class StrataView<STATE, EVENT : ViewNews, ACTIONS> {
+public abstract class StrataView<STATE : ViewState, EVENT : ViewNews, ACTIONS : ViewActions> {
 
     @Composable
     public abstract fun Content(state: STATE, actions: ACTIONS)
