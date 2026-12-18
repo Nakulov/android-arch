@@ -114,10 +114,10 @@
   - [x] Задача 4: документация модуля
   - [x] Приёмка
 - PR 2: главная Activity sample на `StrataActivity`
-  - [ ] Задача 5: фича сессии
-  - [ ] Задача 6: ViewModel, Router и View сессии
-  - [ ] Задача 7: `MainActivity` на базе, экран входа
-  - [ ] Приёмка
+  - [x] Задача 5: фича сессии
+  - [x] Задача 6: ViewModel, Router и View сессии
+  - [x] Задача 7: `MainActivity` на базе, экран входа
+  - [x] Приёмка
 - PR 3: Activity оплаты закрывается с результатом
   - [ ] Задача 8: фича оплаты
   - [ ] Задача 9: `PaymentActivity` и контракт
@@ -778,7 +778,7 @@
 ### Задача 5: фича сессии
 - Создать в `sample/app-android/src/main/kotlin/io/github/nakulov/strata/sample/app/android/session/`: `SessionState.kt`, `SessionAction.kt`, `SessionActor.kt`, `SessionReducer.kt`, `SessionNavigation.kt`, `SessionNews.kt`, `SessionSaved.kt`, `SessionSaver.kt`, `SessionFeature.kt` — вход и выход, ошибка, журнал видимости
 
-- [ ] 1. Код: `SessionState.kt`
+- [x] 1. Код: `SessionState.kt`
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.session
 
@@ -788,7 +788,7 @@
       val error: String? = null,
   )
   ```
-- [ ] 2. Код: `SessionAction.kt`
+- [x] 2. Код: `SessionAction.kt`
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.session
 
@@ -812,7 +812,7 @@
       ) : SessionAction, Wish
   }
   ```
-- [ ] 3. Код: `SessionActor.kt`
+- [x] 3. Код: `SessionActor.kt`
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.session
 
@@ -847,7 +847,7 @@
       }
   }
   ```
-- [ ] 4. Код: `SessionReducer.kt`
+- [x] 4. Код: `SessionReducer.kt`
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.session
 
@@ -866,7 +866,7 @@
       }
   }
   ```
-- [ ] 5. Код: `SessionNavigation.kt` и `SessionNews.kt`
+- [x] 5. Код: `SessionNavigation.kt` и `SessionNews.kt`
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.session
 
@@ -884,7 +884,7 @@
       data object OpenLogin : SessionNews, SessionNavigation
   }
   ```
-- [ ] 6. Код: `SessionSaved.kt` и `SessionSaver.kt`
+- [x] 6. Код: `SessionSaved.kt` и `SessionSaver.kt`
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.session
 
@@ -915,7 +915,7 @@
       }
   }
   ```
-- [ ] 7. Код: `SessionFeature.kt`
+- [x] 7. Код: `SessionFeature.kt`
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.session
 
@@ -937,22 +937,22 @@
       saver = SessionSaver(),
   )
   ```
-- [ ] 8. Запустить `./gradlew :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
-- [ ] 9. Запустить `./gradlew :sample:app-android:check` — `BUILD SUCCESSFUL`
-- [ ] 10. Коммит: «Фича сессии главной Activity sample»
+- [x] 8. Запустить `./gradlew :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
+- [x] 9. Запустить `./gradlew :sample:app-android:check` — `BUILD SUCCESSFUL`
+- [x] 10. Коммит: «Фича сессии главной Activity sample»
 
 ### Задача 6: ViewModel, Router и View сессии
 - Создать в `.../session/`: `SessionActions.kt`, `SessionViewModel.kt`, `SessionRouter.kt`, `SessionView.kt`
 - Изменить: `sample/app-android/.../navigation/DemoRoute.kt:13` — маршрут `Login`: на него ссылается `SessionRouter`; экран входа регистрирует задача 7
 
-- [ ] 1. `DemoRoute.kt` — после `Home`:
+- [x] 1. `DemoRoute.kt` — после `Home`:
   ```kotlin
 
       @Serializable
       @SerialName("login")
       data object Login : DemoRoute
   ```
-- [ ] 2. Код: `SessionActions.kt`
+- [x] 2. Код: `SessionActions.kt`
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.session
 
@@ -967,7 +967,7 @@
       fun dismissError()
   }
   ```
-- [ ] 3. Код: `SessionViewModel.kt`
+- [x] 3. Код: `SessionViewModel.kt`
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.session
 
@@ -1022,7 +1022,7 @@
       }
   }
   ```
-- [ ] 4. Код: `SessionRouter.kt`
+- [x] 4. Код: `SessionRouter.kt`
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.session
 
@@ -1049,7 +1049,7 @@
       }
   }
   ```
-- [ ] 5. Код: `SessionView.kt`
+- [x] 5. Код: `SessionView.kt`
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.session
 
@@ -1139,15 +1139,15 @@
       }
   }
   ```
-- [ ] 6. Запустить `./gradlew :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
-- [ ] 7. Запустить `./gradlew :sample:app-android:check` — `BUILD SUCCESSFUL`
-- [ ] 8. Коммит: «ViewModel, Router и View сессии sample»
+- [x] 6. Запустить `./gradlew :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
+- [x] 7. Запустить `./gradlew :sample:app-android:check` — `BUILD SUCCESSFUL`
+- [x] 8. Коммит: «ViewModel, Router и View сессии sample»
 
 ### Задача 7: `MainActivity` на базе, экран входа
 - Изменить: `sample/app-android/.../MainActivity.kt` — целиком
 - Изменить: `sample/app-android/.../navigation/DemoScreens.kt:26,42-47` — экран входа
 
-- [ ] 1. `DemoScreens.kt` — константа после `HOME_TITLE` (`:26`), фабрика в `demoScreens` (`:42-47`) и функция после `createHomeScreen`:
+- [x] 1. `DemoScreens.kt` — константа после `HOME_TITLE` (`:26`), фабрика в `demoScreens` (`:42-47`) и функция после `createHomeScreen`:
   ```kotlin
   private const val LOGIN_TITLE = "Вход: кнопка «Войти» на панели сверху"
   ```
@@ -1167,7 +1167,7 @@
       }
   }
   ```
-- [ ] 2. `MainActivity.kt` — целиком:
+- [x] 2. `MainActivity.kt` — целиком:
   ```kotlin
   package io.github.nakulov.strata.sample.app.android
 
@@ -1212,14 +1212,14 @@
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:app-android:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «MainActivity sample на StrataActivity»
+- [x] 3. Запустить `./gradlew :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:app-android:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «MainActivity sample на StrataActivity»
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — главная Activity на базе: вход и выход меняют стек, ошибка — попап поверх стека
-- [ ] Крайние случаи обработаны: убийство процесса — вход и дерево восстановлены, News не повторяются
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — главная Activity на базе: вход и выход меняют стек, ошибка — попап поверх стека
+- [x] Крайние случаи обработаны: убийство процесса — вход и дерево восстановлены, News не повторяются
 
 ## PR 3: Activity оплаты закрывается с результатом
 **Объём:** `sample/app-android/.../payment/` — фича, Activity, контракт, Router, View; `AndroidManifest.xml`; ≈ 12 файлов
