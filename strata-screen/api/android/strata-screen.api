@@ -38,6 +38,9 @@ public abstract interface class io/github/nakulov/strata/screen/log/StrataScreen
 public abstract interface class io/github/nakulov/strata/screen/news/NavigationNews {
 }
 
+public abstract interface class io/github/nakulov/strata/screen/news/NoEvents : io/github/nakulov/strata/screen/news/ViewNews {
+}
+
 public abstract class io/github/nakulov/strata/screen/news/Router {
 	public static final field $stable I
 	public fun <init> (Lkotlin/reflect/KClass;Lio/github/nakulov/strata/screen/log/StrataScreenLogger;)V
@@ -48,12 +51,26 @@ public abstract class io/github/nakulov/strata/screen/news/Router {
 public abstract interface class io/github/nakulov/strata/screen/news/ViewNews {
 }
 
+public final class io/github/nakulov/strata/screen/view/NoActions : io/github/nakulov/strata/screen/view/ViewActions {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/nakulov/strata/screen/view/NoActions;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public abstract class io/github/nakulov/strata/screen/view/StrataView {
 	public static final field $stable I
 	public fun <init> ()V
 	public abstract fun Content (Ljava/lang/Object;Ljava/lang/Object;Landroidx/compose/runtime/Composer;I)V
 	public final fun Render (Lkotlinx/coroutines/flow/StateFlow;Lkotlinx/coroutines/flow/Flow;Ljava/lang/Object;Landroidx/compose/runtime/Composer;I)V
 	public fun onEvent (Lio/github/nakulov/strata/screen/news/ViewNews;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class io/github/nakulov/strata/screen/view/ViewActions {
+}
+
+public abstract interface class io/github/nakulov/strata/screen/view/ViewState {
 }
 
 public final class io/github/nakulov/strata/screen/viewmodel/RequireViewModelKt {
