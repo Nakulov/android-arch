@@ -16,7 +16,8 @@ import io.github.nakulov.strata.sample.list.detail.navigation.FilterResult
 
 private const val SCREEN_PADDING = 16
 private const val TITLE = "Фильтр списка"
-private val FILTER_NAMES = listOf("Все", "Чётные", "Нечётные")
+internal const val ALL_FILTER = "Все"
+private val FILTER_NAMES = listOf(ALL_FILTER, "Чётные", "Нечётные")
 
 // Выбор закрывает sheet с результатом: его получает список, открывший фильтр, а не элемент под sheet.
 @Composable

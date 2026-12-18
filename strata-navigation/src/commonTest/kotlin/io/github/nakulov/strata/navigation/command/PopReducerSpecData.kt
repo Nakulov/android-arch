@@ -135,6 +135,21 @@ fun makePopHomeGoneOpenerPickerStack(): List<StackEntry> {
     return listOf(makePopHomeEntry(), makePopOpenedPickerEntry(openerId = POP_GONE_OPENER_ID))
 }
 
+fun makePopHomeWithResultItemOpenedPickerStack(): List<StackEntry> {
+    return listOf(
+        makePopHomeWithResultEntry(),
+        makePopItemEntry(),
+        makePopOpenedPickerEntry(openerId = HOME_ID),
+    )
+}
+
+internal fun makePopOpenerReplacedApplied(): Reduction {
+    return Reduction.Applied(
+        state = NavigationState(root = makePopHomeWithResultItemStack()),
+        warnings = listOf(RESULT_REPLACED_MESSAGE),
+    )
+}
+
 internal fun makePopOpenerGoneApplied(): Reduction {
     return Reduction.Applied(
         state = NavigationState(root = makePopHomeStack()),

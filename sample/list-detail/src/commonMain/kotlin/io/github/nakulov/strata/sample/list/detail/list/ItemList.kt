@@ -22,6 +22,7 @@ import io.github.nakulov.strata.navigation.command.NavigationCommand
 import io.github.nakulov.strata.navigation.host.LocalNavigator
 import io.github.nakulov.strata.navigation.host.LocalResultReceiver
 import io.github.nakulov.strata.navigation.host.LocalRoutesAbove
+import io.github.nakulov.strata.sample.list.detail.filter.ALL_FILTER
 import io.github.nakulov.strata.sample.list.detail.navigation.FilterResult
 import io.github.nakulov.strata.sample.list.detail.navigation.ListDetailRoute
 import kotlinx.coroutines.flow.filter
@@ -30,7 +31,6 @@ private const val ITEM_COUNT = 5
 private const val ITEM_PADDING = 16
 private const val ITEM_TITLE = "Открыть элемент "
 private const val FILTER_PREFIX = "Фильтр: "
-private const val DEFAULT_FILTER = "Все"
 private const val OPEN_FILTER = "Выбрать фильтр"
 private val SELECTED_COLOR = Color.LightGray
 
@@ -76,7 +76,7 @@ internal fun ItemList(title: String) {
 @Composable
 private fun rememberFilterName(): String {
     val receiver = LocalResultReceiver.current
-    var filterName by rememberSaveable { mutableStateOf(DEFAULT_FILTER) }
+    var filterName by rememberSaveable { mutableStateOf(ALL_FILTER) }
     LaunchedEffect(receiver) {
         receiver.hasPendingResult
             .filter { hasResult -> hasResult }
