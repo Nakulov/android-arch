@@ -117,7 +117,7 @@
   - [x] Приёмка
 - PR 2: сэмплы app-android на контракте View
   - [x] Задача 4: счётчик
-  - [ ] Задача 5: сессия
+  - [x] Задача 5: сессия
   - [ ] Задача 6: оплата
   - [ ] Приёмка
 - PR 3: сэмплы palette, sheet, wizard на контракте View
@@ -380,7 +380,7 @@
 - Изменить: `.../session/SessionView.kt:36-39,53` — типы
 - Изменить: `sample/app-android/.../MainActivity.kt:9-13,21,50` — параметры Activity
 
-- [ ] 1. Создать `SessionViewState.kt`:
+- [x] 1. Создать `SessionViewState.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.session
 
@@ -392,7 +392,7 @@
       val error: String? = null,
   ) : ViewState
   ```
-- [ ] 2. `SessionActions.kt` — импорт `io.github.nakulov.strata.screen.view.ViewActions`, объявление `interface SessionActions : ViewActions {`.
+- [x] 2. `SessionActions.kt` — импорт `io.github.nakulov.strata.screen.view.ViewActions`, объявление `interface SessionActions : ViewActions {`.
   `SessionViewModel.kt` — импорт `io.github.nakulov.strata.screen.news.NoEvents`; объявление и состояние:
   ```kotlin
   ) : StrataViewModel<SessionViewState, NoEvents, SessionActions, SessionRouter>(
@@ -426,8 +426,8 @@
   ```kotlin
       override fun createView(holder: NavigationHolder): StrataView<SessionViewState, NoEvents, SessionActions> {
   ```
-- [ ] 3. Запустить `./gradlew :sample:app-android:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит
+- [x] 3. Запустить `./gradlew :sample:app-android:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит
 
 ### Задача 6: оплата
 - Создать: `sample/app-android/.../payment/PaymentViewState.kt` — состояние View оплаты

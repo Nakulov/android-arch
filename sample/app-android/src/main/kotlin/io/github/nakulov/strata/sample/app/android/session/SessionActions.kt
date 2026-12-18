@@ -1,6 +1,8 @@
 package io.github.nakulov.strata.sample.app.android.session
 
-interface SessionActions {
+import io.github.nakulov.strata.screen.view.ViewActions
+
+interface SessionActions : ViewActions {
 
     fun signIn()
 
