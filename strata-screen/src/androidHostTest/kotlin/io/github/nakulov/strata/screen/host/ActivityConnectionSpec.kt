@@ -19,6 +19,7 @@ import io.github.nakulov.strata.screen.viewmodel.VisibilityReason
 import io.github.nakulov.strata.screen.visibility.HideReasonSource
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
+import io.mockk.CapturingSlot
 import io.mockk.confirmVerified
 import io.mockk.every
 import io.mockk.justRun
@@ -48,24 +49,30 @@ class ActivityConnectionSpec : BehaviorSpec({
         every { currentState } returns Lifecycle.State.CREATED
     }
     val lifecycleConsumer = slot<(Lifecycle.Event) -> Unit>()
-    val port = mockk<ActivityPort> {
-        every { getSavedStateHandle() } returns SavedStateHandle()
-        every { getHideReasonSource() } returns reasonSource
-        every { lifecycle } returns hostLifecycle
-        justRun { observeLifecycle(capture(lifecycleConsumer)) }
+    val makePort = { consumer: CapturingSlot<(Lifecycle.Event) -> Unit> ->
+        mockk<ActivityPort> {
+            every { getSavedStateHandle() } returns SavedStateHandle()
+            every { getHideReasonSource() } returns reasonSource
+            every { lifecycle } returns hostLifecycle
+            justRun { observeLifecycle(capture(consumer)) }
+        }
     }
+    val port = makePort(lifecycleConsumer)
     val createdAction = mockk<() -> Unit>(relaxed = true)
     val viewModel = TestViewModel(ScreenTestFeature(initialCount = CONNECTION_INITIAL_COUNT), events)
     val connection = ActivityConnection(port)
+    val connect = { target: ActivityConnection, targetNavigator: Navigator ->
+        target.connect(
+            viewModel = viewModel,
+            router = TestRouter(targetNavigator, logger),
+            logger = logger,
+            createdAction = createdAction,
+        )
+    }
 
     given(name = "холодный старт") {
         `when` {
-            connection.connect(
-                viewModel = viewModel,
-                router = TestRouter(navigator, logger),
-                logger = logger,
-                createdAction = createdAction,
-            )
+            connect(connection, navigator)
             lifecycleConsumer.captured(Lifecycle.Event.ON_START)
             then {
                 verifySequence {
@@ -77,12 +84,7 @@ class ActivityConnectionSpec : BehaviorSpec({
     }
     given(name = "порядок связки") {
         `when` {
-            connection.connect(
-                viewModel = viewModel,
-                router = TestRouter(navigator, logger),
-                logger = logger,
-                createdAction = createdAction,
-            )
+            connect(connection, navigator)
             then {
                 verifySequence {
                     port.getSavedStateHandle()
@@ -99,28 +101,13 @@ class ActivityConnectionSpec : BehaviorSpec({
             every { execute(NavigationCommand.Pop()) } returns CommandResult.Executed
         }
         val rotatedConsumer = slot<(Lifecycle.Event) -> Unit>()
-        val rotatedPort = mockk<ActivityPort> {
-            every { getSavedStateHandle() } returns SavedStateHandle()
-            every { getHideReasonSource() } returns reasonSource
-            every { lifecycle } returns hostLifecycle
-            justRun { observeLifecycle(capture(rotatedConsumer)) }
-        }
+        val rotatedPort = makePort(rotatedConsumer)
         every { reasonSource.getStopReason() } returns VisibilityReason.ConfigurationChange
-        connection.connect(
-            viewModel = viewModel,
-            router = TestRouter(navigator, logger),
-            logger = logger,
-            createdAction = createdAction,
-        )
+        connect(connection, navigator)
         lifecycleConsumer.captured(Lifecycle.Event.ON_START)
         lifecycleConsumer.captured(Lifecycle.Event.ON_STOP)
         `when` {
-            ActivityConnection(rotatedPort).connect(
-                viewModel = viewModel,
-                router = TestRouter(rotatedNavigator, logger),
-                logger = logger,
-                createdAction = createdAction,
-            )
+            connect(ActivityConnection(rotatedPort), rotatedNavigator)
             rotatedConsumer.captured(Lifecycle.Event.ON_START)
             viewModel.emit(ScreenTestNews.Opened(command = NavigationCommand.Pop()))
             then {
@@ -143,12 +130,7 @@ class ActivityConnectionSpec : BehaviorSpec({
     ) { reason ->
         every { reasonSource.getStopReason() } returns reason
         `when` {
-            connection.connect(
-                viewModel = viewModel,
-                router = TestRouter(navigator, logger),
-                logger = logger,
-                createdAction = createdAction,
-            )
+            connect(connection, navigator)
             lifecycleConsumer.captured(Lifecycle.Event.ON_START)
             lifecycleConsumer.captured(Lifecycle.Event.ON_STOP)
             then {
