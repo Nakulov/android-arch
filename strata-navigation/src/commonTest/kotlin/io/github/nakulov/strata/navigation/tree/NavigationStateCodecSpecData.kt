@@ -9,6 +9,8 @@ import io.github.nakulov.strata.navigation.screen.screen
 
 const val CODEC_RESOURCE = "codec/state.json"
 const val CODEC_TABS_RESOURCE = "codec/tabs_state.json"
+const val CODEC_OPENER_RESOURCE = "codec/opener_state.json"
+const val CODEC_PICKER_ID = "picker"
 
 fun makeCodecScreens(): Screens {
     return Screens(
@@ -31,7 +33,21 @@ fun makeCodecState(): NavigationState {
                 route = TestRoute.Home,
                 result = TestResult.Picked(id = ITEM_KEY),
             ),
-            StackEntry(id = "picker", route = TestRoute.Picker),
+            StackEntry(id = CODEC_PICKER_ID, route = TestRoute.Picker),
+        ),
+    )
+}
+
+// Выбор открыт командой OnTop от home: ссылка на открывшего сохраняется с деревом.
+fun makeCodecOpenerState(): NavigationState {
+    return NavigationState(
+        root = listOf(
+            StackEntry(id = HOME_ID, route = TestRoute.Home),
+            StackEntry(
+                id = CODEC_PICKER_ID,
+                route = TestRoute.Picker,
+                openerId = HOME_ID,
+            ),
         ),
     )
 }

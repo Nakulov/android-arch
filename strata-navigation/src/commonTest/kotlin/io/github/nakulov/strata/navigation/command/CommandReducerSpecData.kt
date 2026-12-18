@@ -29,6 +29,40 @@ const val SOURCE_STACK_COVERED_MESSAGE =
 const val ON_PARENT_AT_ROOT_MESSAGE = "OnParent в корневом стеке: у корня нет уровня выше"
 const val ON_CHILD_NOT_CONTAINER_MESSAGE =
     "OnChild: на вершине стека не контейнер — стек шагов адресует Router контейнера"
+const val COMMAND_PICKER_ID = "picker"
+const val ON_TOP_STACK_COVERED_MESSAGE =
+    "OnTop от записи, стек которой закрыт: над контейнером открыт экран другого стека"
+const val ON_TOP_ALREADY_OPEN_MESSAGE =
+    "OnTop от записи, открытый ею экран ещё не закрыт (двойной тап, другая кнопка, запоздалая команда)"
+const val ON_TOP_PARENT_AT_ROOT_MESSAGE = "OnTop(stack = Parent) в корневом стеке: у корня нет уровня выше"
+const val ON_TOP_FEED_BOUNDARY = 0
+const val ON_TOP_TABS_BOUNDARY = 1
+
+// Лента открыла выбор поверх элемента командой OnTop, выбор ещё не закрыт.
+fun makeCommandOpenedTreeState(): NavigationState {
+    val tabs = StackEntry(
+        id = TABS_ID,
+        route = TestRoute.Tabs,
+        container = EntryContainer(
+            tabs = listOf(
+                TabStack(
+                    tab = TestRoute.Feed,
+                    entries = listOf(
+                        StackEntry(id = FEED_ID, route = TestRoute.Feed),
+                        StackEntry(id = ITEM_ID, route = TestRoute.Item(id = ITEM_KEY)),
+                        StackEntry(
+                            id = COMMAND_PICKER_ID,
+                            route = TestRoute.Picker,
+                            openerId = FEED_ID,
+                        ),
+                    ),
+                ),
+            ),
+            activeTab = TestRoute.Feed,
+        ),
+    )
+    return NavigationState(root = listOf(StackEntry(id = HOME_ID, route = TestRoute.Home), tabs))
+}
 
 fun makeCommandTreeState(): NavigationState {
     val tabs = StackEntry(
@@ -69,7 +103,7 @@ internal fun makeHomeOnlyFeedTarget(): StackTarget {
 }
 
 fun makePickerOnlyCommandState(): NavigationState {
-    return NavigationState(root = listOf(StackEntry(id = "picker", route = TestRoute.Picker)))
+    return NavigationState(root = listOf(StackEntry(id = COMMAND_PICKER_ID, route = TestRoute.Picker)))
 }
 
 internal fun makeFirstApplied(): Reduction {

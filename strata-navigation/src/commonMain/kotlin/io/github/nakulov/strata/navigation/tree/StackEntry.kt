@@ -7,7 +7,8 @@ import kotlinx.serialization.Serializable
 
 /**
  * Запись стека: [id] — ключ её ViewModel и сохранённого состояния, [route] — экран с аргументами; у записи-контейнера
- * — [container] со стеками вкладок; [result] — результат экрана, снятого над записью, пока экран его не забрал.
+ * — [container] со стеками вкладок; [result] — результат экрана, снятого над записью, пока экран его не забрал;
+ * [openerId] — id записи, открывшей эту командой `OnTop`: результат этой записи получит она.
  */
 @Serializable
 public data class StackEntry(
@@ -19,4 +20,6 @@ public data class StackEntry(
     public val container: EntryContainer? = null,
     @SerialName("result")
     public val result: NavigationResult? = null,
+    @SerialName("opener_id")
+    public val openerId: String? = null,
 )

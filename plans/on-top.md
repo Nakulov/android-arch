@@ -113,14 +113,14 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: команда `OnTop` в движке навигации
-  - [ ] Задача 1: Опыт — sheet поверх пары «список + элемент»
-  - [ ] Задача 2: Ссылка на открывшего в записи стека
-  - [ ] Задача 3: `pushAbove` — `Push` над границей со ссылкой
-  - [ ] Задача 4: `Replace` переносит ссылку
-  - [ ] Задача 5: Результат — открывшему
-  - [ ] Задача 6: Команда `OnTop`
-  - [ ] Задача 7: README — `OnTop` в «Командах» и «Результате»
-  - [ ] Приёмка
+  - [x] Задача 1: Опыт — sheet поверх пары «список + элемент»
+  - [x] Задача 2: Ссылка на открывшего в записи стека
+  - [x] Задача 3: `pushAbove` — `Push` над границей со ссылкой
+  - [x] Задача 4: `Replace` переносит ссылку
+  - [x] Задача 5: Результат — открывшему
+  - [x] Задача 6: Команда `OnTop`
+  - [x] Задача 7: README — `OnTop` в «Командах» и «Результате»
+  - [x] Приёмка
 - PR 2: фильтр поверх элемента в примере «список + деталь»
   - [ ] Задача 8: Фильтр в `sample/list-detail`
   - [ ] Приёмка
@@ -138,11 +138,11 @@
 - Создать (временно): `sample/list-detail/src/desktopTest/kotlin/io/github/nakulov/strata/sample/list/detail/SheetOverPairProbeSpec.kt`
 - Изменить (временно): `sample/list-detail/build.gradle.kts` — `desktopTest` получает `strataNavigationMaterial3`
 
-- [ ] 1. Временная зависимость — в `getByName(/* name = */ "desktopTest").dependencies { … }` добавить строку:
+- [x] 1. Временная зависимость — в `getByName(/* name = */ "desktopTest").dependencies { … }` добавить строку:
   ```kotlin
   implementation(projects.strataNavigationMaterial3)
   ```
-- [ ] 2. Временный тест: стек `[Items, Item(1), Probe]` — то же дерево, что даст `OnTop`, без ссылки
+- [x] 2. Временный тест: стек `[Items, Item(1), Probe]` — то же дерево, что даст `OnTop`, без ссылки
   ```kotlin
   package io.github.nakulov.strata.sample.list.detail
 
@@ -205,8 +205,8 @@
       }
   })
   ```
-- [ ] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*SheetOverPairProbeSpec*'` — ожидание `BUILD SUCCESSFUL`: sheet, элемент и список видны вместе. Упал на `FIRST_ITEM_TEXT` или `OPEN_SECOND_TEXT` (`could not find any node`) — пара под sheet не рисуется: ⚠️ в «Прогресс», остановиться, вернуться к пункту 5 груминга с пользователем.
-- [ ] 4. Убрать опыт: удалить `SheetOverPairProbeSpec.kt`, вернуть сборку — `git restore sample/list-detail/build.gradle.kts`; `git status --short` — пусто. Коммита нет.
+- [x] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*SheetOverPairProbeSpec*'` — ожидание `BUILD SUCCESSFUL`: sheet, элемент и список видны вместе. Упал на `FIRST_ITEM_TEXT` или `OPEN_SECOND_TEXT` (`could not find any node`) — пара под sheet не рисуется: ⚠️ в «Прогресс», остановиться, вернуться к пункту 5 груминга с пользователем.
+- [x] 4. Убрать опыт: удалить `SheetOverPairProbeSpec.kt`, вернуть сборку — `git restore sample/list-detail/build.gradle.kts`; `git status --short` — пусто. Коммита нет.
 
 ### Задача 2: Ссылка на открывшего в записи стека
 - Изменить: `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/tree/StackEntry.kt` — поле `openerId`
@@ -216,7 +216,7 @@
 
 Старая строка без `opener_id` → `null` уже проверяет `shouldDecodeTest(resource = CODEC_RESOURCE, …)`: в `codec/state.json` ключа нет, `makeCodecState()` — без ссылки.
 
-- [ ] 1. Тест: образец со ссылкой.
+- [x] 1. Тест: образец со ссылкой.
   `strata-navigation/src/commonTest/resources/codec/opener_state.json`:
   ```json
   {
@@ -258,7 +258,7 @@
           shouldDecodeTest(resource = CODEC_OPENER_RESOURCE, expected = makeCodecOpenerState())
           shouldEncodeTest(value = makeCodecOpenerState(), resource = CODEC_OPENER_RESOURCE)
   ```
-- [ ] 2. Минимальный код: поле в `StackEntry.kt`; KDoc и класс целиком:
+- [x] 2. Минимальный код: поле в `StackEntry.kt`; KDoc и класс целиком:
   ```kotlin
   /**
    * Запись стека: [id] — ключ её ViewModel и сохранённого состояния, [route] — экран с аргументами; у записи-контейнера
@@ -279,16 +279,16 @@
       public val openerId: String? = null,
   )
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`; в `api/android` и `api/desktop` у `StackEntry` появились `getOpenerId` и параметр `copy`.
-- [ ] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationStateCodecSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — тест, образец, код и дамп API вместе.
+- [x] 3. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`; в `api/android` и `api/desktop` у `StackEntry` появились `getOpenerId` и параметр `copy`.
+- [x] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationStateCodecSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — тест, образец, код и дамп API вместе.
 
 ### Задача 3: `pushAbove` — `Push` над границей со ссылкой
 - Изменить: `.../command/PushReducer.kt` — `pushAbove`, общая `createPushedEntries`
 - Изменить: `.../command/PushReducerSpec.kt`, `PushReducerSpecData.kt` — случаи `pushAbove`
 
-- [ ] 1. Тест: `pushAbove` — `Add`, `PopTo` и `MoveToTop` над границей, равная запись под границей не считается.
+- [x] 1. Тест: `pushAbove` — `Add`, `PopTo` и `MoveToTop` над границей, равная запись под границей не считается.
   `PushReducerSpecData.kt` — id записей вынести в константы (повторяются в новых функциях, KT-CLASS-3), в существующих `makePushItemEntry`, `makePushSecondItemEntry`, `makePushPickerEntry` заменить литералы id на `PUSH_ITEM_ID`, `PUSH_SECOND_ITEM_ID`, `PUSH_PICKER_ID`, остальное в них не менять; добавить константы и новые функции:
   ```kotlin
   const val PUSH_ITEM_ID = "item"
@@ -389,7 +389,7 @@
           }
       }
   ```
-- [ ] 2. Минимальный код: `PushReducer.kt` — `push` через общую функцию, новая `pushAbove`; `replace`, `newStack`, `pushExisting` без изменений:
+- [x] 2. Минимальный код: `PushReducer.kt` — `push` через общую функцию, новая `pushAbove`; `replace`, `newStack`, `pushExisting` без изменений:
   ```kotlin
       fun push(target: StackTarget, command: NavigationCommand.Push): Reduction {
           val pushed = createPushedEntries(
@@ -437,15 +437,15 @@
           }
       }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*PushReducerSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`.
-- [ ] 5. Коммит — тест и код вместе.
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*PushReducerSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`.
+- [x] 5. Коммит — тест и код вместе.
 
 ### Задача 4: `Replace` переносит ссылку
 - Изменить: `.../command/PushReducer.kt:28-32` — `replace` копирует `openerId` заменённой записи
 - Изменить: `.../command/PushReducerSpec.kt`, `PushReducerSpecData.kt` — случай `Replace` записи со ссылкой
 
-- [ ] 1. Падающий тест: `[Home, Picker→home]` + `Replace(Item)` → `[Home, Item-2→home]`.
+- [x] 1. Падающий тест: `[Home, Picker→home]` + `Replace(Item)` → `[Home, Item-2→home]`.
   `PushReducerSpecData.kt`:
   ```kotlin
   fun makePushHomeOpenedPickerStack(): List<StackEntry> {
@@ -469,8 +469,8 @@
       }
   ```
   (импорт `io.github.nakulov.kotestkit.TestOptions`)
-- [ ] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*PushReducerSpec*'` — падает на случае «Replace записи со ссылкой»: `expected:<Applied(state=…openerId=home…)> but was:<Applied(state=…openerId=null…)>`.
-- [ ] 3. Минимальный код: `replace`:
+- [x] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*PushReducerSpec*'` — падает на случае «Replace записи со ссылкой»: `expected:<Applied(state=…openerId=home…)> but was:<Applied(state=…openerId=null…)>`.
+- [x] 3. Минимальный код: `replace`:
   ```kotlin
       fun replace(target: StackTarget, command: NavigationCommand.Replace): Reduction {
           val entries = target.entries
@@ -481,15 +481,15 @@
           return Reduction.Applied(state = target.withEntries(replaced))
       }
   ```
-- [ ] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*PushReducerSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — тест и код вместе.
+- [x] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*PushReducerSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — тест и код вместе.
 
 ### Задача 5: Результат — открывшему
 - Изменить: `.../command/PopReducer.kt:57-72` — получатель по `openerId` нижней снятой записи; открывшего нет — предупреждение
 - Изменить: `.../command/PopReducerSpec.kt`, `PopReducerSpecData.kt` — случаи со ссылкой
 
-- [ ] 1. Падающий тест: результат — открывшему в своём стеке, в другом стеке, по нижней снятой при `PopTo`; открывшего нет — снятие с предупреждением.
+- [x] 1. Падающий тест: результат — открывшему в своём стеке, в другом стеке, по нижней снятой при `PopTo`; открывшего нет — снятие с предупреждением.
   `PopReducerSpecData.kt` (импорты `FEED_ID`, `TABS_ID`, `tree.EntryContainer`, `tree.TabStack`):
   ```kotlin
   const val RESULT_OPENER_GONE_MESSAGE =
@@ -608,8 +608,8 @@
           )
       }
   ```
-- [ ] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*PopReducerSpec*'` — падает на случаях со ссылкой: результат у `Item` (`expected:<…id=home…result=Picked…> but was:<…id=item…result=Picked…>`), у контейнера `tabs` вместо `feed`, без предупреждения `RESULT_OPENER_GONE`.
-- [ ] 3. Минимальный код: `PopReducer.kt` — константа после `RESULT_DROPPED`, `dropAbove` и новая `deliverResult` (импорт `tree.NavigationState`); комментарий класса — «результат получает открывший (OnTop) или запись, ставшая верхней»:
+- [x] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*PopReducerSpec*'` — падает на случаях со ссылкой: результат у `Item` (`expected:<…id=home…result=Picked…> but was:<…id=item…result=Picked…>`), у контейнера `tabs` вместо `feed`, без предупреждения `RESULT_OPENER_GONE`.
+- [x] 3. Минимальный код: `PopReducer.kt` — константа после `RESULT_DROPPED`, `dropAbove` и новая `deliverResult` (импорт `tree.NavigationState`); комментарий класса — «результат получает открывший (OnTop) или запись, ставшая верхней»:
   ```kotlin
   private const val RESULT_OPENER_GONE =
       "Результат экрана, открытого OnTop: открывшего нет в дереве — результат не доставлен"
@@ -651,9 +651,9 @@
       }
   ```
   Проверка `requireDeclaredResult` стоит до снятия, как раньше: `entries.last()` — верх стека до снятия.
-- [ ] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*PopReducerSpec*'` — `BUILD SUCCESSFUL` (прежние случаи — тоже: без ссылки получатель — `entries[keptCount - 1]`).
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — тест и код вместе.
+- [x] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*PopReducerSpec*'` — `BUILD SUCCESSFUL` (прежние случаи — тоже: без ссылки получатель — `entries[keptCount - 1]`).
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — тест и код вместе.
 
 ### Задача 6: Команда `OnTop`
 - Создать: `.../command/TargetStack.kt` — стек, в котором `OnTop` открывает экран
@@ -663,7 +663,7 @@
 - Изменить: `.../holder/Navigator.kt:5-9` — KDoc
 - Изменить: `strata-navigation/api/android/strata-navigation.api`, `strata-navigation/api/desktop/strata-navigation.api` — дамп
 
-- [ ] 1. Тест: адрес `Self`/`Parent`/`Root` и граница; отказы; `Parent` от корня — ошибка.
+- [x] 1. Тест: адрес `Self`/`Parent`/`Root` и граница; отказы; `Parent` от корня — ошибка.
   `CommandReducerSpecData.kt` — константы после `ON_CHILD_NOT_CONTAINER_MESSAGE`; `"picker"` вынести в `COMMAND_PICKER_ID` и подставить в `makePickerOnlyCommandState`:
   ```kotlin
   const val COMMAND_PICKER_ID = "picker"
@@ -773,7 +773,7 @@
       }
   ```
   Случай «экран списка закрыт, над деталью свой экран — выполняется» — `Self`: над лентой `Item` без ссылки, команда идёт в `pushAbove`.
-- [ ] 2. Минимальный код.
+- [x] 2. Минимальный код.
   `command/TargetStack.kt`:
   ```kotlin
   package io.github.nakulov.strata.navigation.command
@@ -886,22 +886,28 @@
    * экран поверх неё.
    */
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`; в дампе — `NavigationCommand$OnTop`, `TargetStack`, `TargetStack$Self`, `$Parent`, `$Root`.
-- [ ] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*CommandReducerSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — тест, код и дамп API вместе.
+- [x] 3. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`; в дампе — `NavigationCommand$OnTop`, `TargetStack`, `TargetStack$Self`, `$Parent`, `$Root`.
+- [x] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*CommandReducerSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Над `class CommandReducerSpec` — подавление по решению пользователя (спеку не делить, настройки detekt не менять):
+  ```kotlin
+  // Одна спека на CommandReducer: по given на команду, поэтому класс длиннее порога; подавление разрешил пользователь.
+  @Suppress("LargeClass")
+  class CommandReducerSpec : BehaviorSpec({
+  ```
+  Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — тест, код и дамп API вместе.
 
 ### Задача 7: README — `OnTop` в «Командах» и «Результате»
 Тест: не применим — текст документации; проверки языка не применимы.
 
 - Изменить: `strata-navigation/README.md:155-214`
 
-- [ ] 1. Таблица «Команды»: строку `Pop(result)` заменить на
+- [x] 1. Таблица «Команды»: строку `Pop(result)` заменить на
   `| \`Pop(result)\` | снять верхнюю запись, результат — записи под ней или открывшей (\`OnTop\`) |`,
   после строки `OnSelf(command)` добавить
   `| \`OnTop(push, stack)\` | открыть экран поверх, ничего не снимая над источником; результат — источнику |`;
   колонки выровнять по самой длинной ячейке.
-- [ ] 2. Конец абзаца про `OnSelf` (`README.md:186-188`): после «…закроет и то, что пользователь открыл за это время.» добавить «Экран поверх детали открывает `OnTop`.» и новый абзац с примером:
+- [x] 2. Конец абзаца про `OnSelf` (`README.md:186-188`): после «…закроет и то, что пользователь открыл за это время.» добавить «Экран поверх детали открывает `OnTop`.» и новый абзац с примером:
   ````markdown
   Экран поверх детали, не закрывая её, список открывает `OnTop`:
 
@@ -917,15 +923,15 @@
   список во вкладке; `TargetStack.Parent` — стек уровнем выше. Открывший ушёл из дерева — результат отбрасывается с
   предупреждением в лог. Список под экраном другого стека — `NotExecuted`, как у `OnSelf`.
   ````
-- [ ] 3. Абзац про обёртки (`README.md:201-202`): «…любую команду, кроме `OnSelf`: ей нужен экран-источник» → «…любую команду, кроме `OnSelf` и `OnTop`: им нужен экран-источник».
-- [ ] 4. «Результат» (`README.md:210-211`): «Экран под ним забирает результат один раз» → «Экран под ним (открытый `OnTop` — экран, который его открыл) забирает результат один раз».
-- [ ] 5. Коммит.
+- [x] 3. Абзац про обёртки (`README.md:201-202`): «…любую команду, кроме `OnSelf`: ей нужен экран-источник» → «…любую команду, кроме `OnSelf` и `OnTop`: им нужен экран-источник».
+- [x] 4. «Результат» (`README.md:210-211`): «Экран под ним забирает результат один раз» → «Экран под ним (открытый `OnTop` — экран, который его открыл) забирает результат один раз».
+- [x] 5. Коммит.
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `OnTop` открывает экран над источником со ссылкой, результат — открывшему
-- [ ] Крайние случаи обработаны: источника нет, стек закрыт, экран уже открыт, `Parent` от корня, равная запись под границей, открывшего нет, открывший в другом стеке, `PopTo` нескольких, `Replace`
-- [ ] Документация: `strata-navigation/README.md` — «Команды», «Результат»
+- [x] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `OnTop` открывает экран над источником со ссылкой, результат — открывшему
+- [x] Крайние случаи обработаны: источника нет, стек закрыт, экран уже открыт, `Parent` от корня, равная запись под границей, открывшего нет, открывший в другом стеке, `PopTo` нескольких, `Replace`
+- [x] Документация: `strata-navigation/README.md` — «Команды», «Результат»
 
 ## PR 2: фильтр поверх элемента в примере «список + деталь»
 **Объём:** `sample/list-detail` — маршрут, результат, экран фильтра, список, регистрация, сборка, UI-спека; ≈ 8 файлов
