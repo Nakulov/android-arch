@@ -128,7 +128,7 @@
 - PR 4: фикстуры тестов на контракте View
   - [x] Задача 10: фикстура экрана `strata-screen`
   - [x] Задача 11: фикстура `viewStateOf`
-  - [ ] Задача 12: фикстура `strata-screen-test`
+  - [x] Задача 12: фикстура `strata-screen-test`
   - [ ] Приёмка
 - PR 5: компилятор проверяет контракт экрана
   - [ ] Задача 13: границы в `strata-screen` и `strata-screen-test`
@@ -880,7 +880,7 @@
 - Изменить: `.../fixture/viewmodel/SampleRouter.kt:11` — `Router<SampleNavigation, SampleActions>`
 - Изменить: `strata-screen-test/src/desktopTest/kotlin/io/github/nakulov/strata/screen/test/ScreenTestSpecData.kt` — ожидаемые снимки
 
-- [ ] 1. Тест: `ScreenTestSpecData.kt` целиком:
+- [x] 1. Тест: `ScreenTestSpecData.kt` целиком:
   ```kotlin
   package io.github.nakulov.strata.screen.test
 
@@ -902,7 +902,7 @@
       return ScreenSnapshot(viewState = SampleViewState(count = SAMPLE_COUNT), events = emptyList())
   }
   ```
-- [ ] 2. Минимальный код: `SampleViewState.kt`:
+- [x] 2. Минимальный код: `SampleViewState.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.test.fixture.viewmodel
 
@@ -981,9 +981,9 @@
   ```kotlin
   ) : Router<SampleNavigation, SampleActions>(
   ```
-- [ ] 3. Запустить `./gradlew :strata-screen-test:desktopTest --tests '*ScreenTestSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-screen-test:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-screen-test:desktopTest --tests '*ScreenTestSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-screen-test:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Приёмка
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
