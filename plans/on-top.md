@@ -113,8 +113,8 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: команда `OnTop` в движке навигации
-  - [ ] Задача 1: Опыт — sheet поверх пары «список + элемент»
-  - [ ] Задача 2: Ссылка на открывшего в записи стека
+  - [x] Задача 1: Опыт — sheet поверх пары «список + элемент»
+  - [x] Задача 2: Ссылка на открывшего в записи стека
   - [ ] Задача 3: `pushAbove` — `Push` над границей со ссылкой
   - [ ] Задача 4: `Replace` переносит ссылку
   - [ ] Задача 5: Результат — открывшему
@@ -138,11 +138,11 @@
 - Создать (временно): `sample/list-detail/src/desktopTest/kotlin/io/github/nakulov/strata/sample/list/detail/SheetOverPairProbeSpec.kt`
 - Изменить (временно): `sample/list-detail/build.gradle.kts` — `desktopTest` получает `strataNavigationMaterial3`
 
-- [ ] 1. Временная зависимость — в `getByName(/* name = */ "desktopTest").dependencies { … }` добавить строку:
+- [x] 1. Временная зависимость — в `getByName(/* name = */ "desktopTest").dependencies { … }` добавить строку:
   ```kotlin
   implementation(projects.strataNavigationMaterial3)
   ```
-- [ ] 2. Временный тест: стек `[Items, Item(1), Probe]` — то же дерево, что даст `OnTop`, без ссылки
+- [x] 2. Временный тест: стек `[Items, Item(1), Probe]` — то же дерево, что даст `OnTop`, без ссылки
   ```kotlin
   package io.github.nakulov.strata.sample.list.detail
 
@@ -205,8 +205,8 @@
       }
   })
   ```
-- [ ] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*SheetOverPairProbeSpec*'` — ожидание `BUILD SUCCESSFUL`: sheet, элемент и список видны вместе. Упал на `FIRST_ITEM_TEXT` или `OPEN_SECOND_TEXT` (`could not find any node`) — пара под sheet не рисуется: ⚠️ в «Прогресс», остановиться, вернуться к пункту 5 груминга с пользователем.
-- [ ] 4. Убрать опыт: удалить `SheetOverPairProbeSpec.kt`, вернуть сборку — `git restore sample/list-detail/build.gradle.kts`; `git status --short` — пусто. Коммита нет.
+- [x] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*SheetOverPairProbeSpec*'` — ожидание `BUILD SUCCESSFUL`: sheet, элемент и список видны вместе. Упал на `FIRST_ITEM_TEXT` или `OPEN_SECOND_TEXT` (`could not find any node`) — пара под sheet не рисуется: ⚠️ в «Прогресс», остановиться, вернуться к пункту 5 груминга с пользователем.
+- [x] 4. Убрать опыт: удалить `SheetOverPairProbeSpec.kt`, вернуть сборку — `git restore sample/list-detail/build.gradle.kts`; `git status --short` — пусто. Коммита нет.
 
 ### Задача 2: Ссылка на открывшего в записи стека
 - Изменить: `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/tree/StackEntry.kt` — поле `openerId`
@@ -216,7 +216,7 @@
 
 Старая строка без `opener_id` → `null` уже проверяет `shouldDecodeTest(resource = CODEC_RESOURCE, …)`: в `codec/state.json` ключа нет, `makeCodecState()` — без ссылки.
 
-- [ ] 1. Тест: образец со ссылкой.
+- [x] 1. Тест: образец со ссылкой.
   `strata-navigation/src/commonTest/resources/codec/opener_state.json`:
   ```json
   {
@@ -258,7 +258,7 @@
           shouldDecodeTest(resource = CODEC_OPENER_RESOURCE, expected = makeCodecOpenerState())
           shouldEncodeTest(value = makeCodecOpenerState(), resource = CODEC_OPENER_RESOURCE)
   ```
-- [ ] 2. Минимальный код: поле в `StackEntry.kt`; KDoc и класс целиком:
+- [x] 2. Минимальный код: поле в `StackEntry.kt`; KDoc и класс целиком:
   ```kotlin
   /**
    * Запись стека: [id] — ключ её ViewModel и сохранённого состояния, [route] — экран с аргументами; у записи-контейнера
@@ -279,10 +279,10 @@
       public val openerId: String? = null,
   )
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`; в `api/android` и `api/desktop` у `StackEntry` появились `getOpenerId` и параметр `copy`.
-- [ ] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationStateCodecSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — тест, образец, код и дамп API вместе.
+- [x] 3. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`; в `api/android` и `api/desktop` у `StackEntry` появились `getOpenerId` и параметр `copy`.
+- [x] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationStateCodecSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — тест, образец, код и дамп API вместе.
 
 ### Задача 3: `pushAbove` — `Push` над границей со ссылкой
 - Изменить: `.../command/PushReducer.kt` — `pushAbove`, общая `createPushedEntries`
