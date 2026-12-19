@@ -1,6 +1,7 @@
 package io.github.nakulov.strata.screen.test.fixture.viewmodel
 
 import io.github.nakulov.strata.core.accept
+import io.github.nakulov.strata.screen.news.ScreenNews
 import io.github.nakulov.strata.screen.test.fixture.feature.SampleAction
 import io.github.nakulov.strata.screen.test.fixture.feature.SampleFeature
 import io.github.nakulov.strata.screen.test.fixture.feature.SampleNews
@@ -29,7 +30,7 @@ class SampleViewModel(
         feature.accept(SampleAction.Count(value))
     }
 
-    override fun emit(news: SampleNews) {
+    override fun emit(news: ScreenNews) {
         feature.accept(SampleAction.Emit(news))
     }
 
