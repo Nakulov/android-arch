@@ -121,7 +121,7 @@ PR 2 — удаление контракта:
   - [x] Приёмка
 - PR 2: счётчик открывает свой диалог напрямую
   - [x] Задача 4: Прямой переход из счётчика
-  - [ ] Задача 5: Удаление `CounterPickerContract`
+  - [x] Задача 5: Удаление `CounterPickerContract`
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -756,8 +756,8 @@ fun createCounterScreens(): Set<ScreenFactory<*>> {
 
 Тест: не применим — удаляется неиспользуемый интерфейс без логики; проверка — сборка.
 
-- [ ] 1. Удалить `CounterPickerContract.kt`
-- [ ] 2. Поправить зависимости и комментарии
+- [x] 1. Удалить `CounterPickerContract.kt`
+- [x] 2. Поправить зависимости и комментарии
 
 `sample/counter-api/build.gradle.kts` — строку 9 (комментарий) заменить на:
 ```kotlin
@@ -770,8 +770,8 @@ fun createCounterScreens(): Set<ScreenFactory<*>> {
             api(projects.strataNavigation)
             implementation(projects.sample.counterApi)
 ```
-- [ ] 3. Запустить `./gradlew :sample:counter-api:check :sample:counter:check :sample:app-android:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит: «Удалить контракт выбора числа»
+- [x] 3. Запустить `./gradlew :sample:counter-api:check :sample:counter:check :sample:app-android:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит: «Удалить контракт выбора числа»
 
 ### Приёмка
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`

@@ -6,7 +6,7 @@ plugins {
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            // Контракт и результат наследуют базы навигации: вызывающий видит их через api этого модуля.
+            // Результат наследует базу навигации: вызывающий видит её через api этого модуля.
             api(projects.strataNavigation)
         }
         getByName(/* name = */ "desktopTest").dependencies {
