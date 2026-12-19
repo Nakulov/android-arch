@@ -137,7 +137,7 @@
 - PR 4: заметка на `StrataScreen`
   - [x] Задача 8: Фича и Router заметки
   - [x] Задача 9: Экран заметки
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 5: страница на `StrataScreen`
   - [ ] Задача 10: Фича и Router страницы
   - [ ] Задача 11: Экран страницы
@@ -1840,9 +1840,9 @@
 - [x] 5. Коммит: «Заметка — на StrataScreen»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :sample:tabs:check :sample:app-desktop:check :sample:app-android:compileDebugKotlin` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: заметку закрывает News, а не View
-- [ ] Крайние случаи обработаны: после закрытия видна страница вкладки (прежний сценарий)
+- [x] Запустить `./gradlew :sample:tabs:check :sample:app-desktop:check :sample:app-android:compileDebugKotlin` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: заметку закрывает News, а не View
+- [x] Крайние случаи обработаны: после закрытия видна страница вкладки (прежний сценарий)
 
 ## PR 5: страница на `StrataScreen`
 **Объём:** `sample/tabs/page/` — экран с фичей, сохранением и тестами; 20 файлов и 1 удалённый
