@@ -10,17 +10,19 @@ import io.github.nakulov.strata.navigation.Route
  * Все значения взяты из дерева навигации, поэтому подсветка вкладки не отстаёт от показанного экрана. Во время
  * перехода оболочка рисуется дважды. У уходящей и у новой свои значения.
  *
+ * Сама область вкладку не переключает. Оболочка сообщает о выборе наружу, а вкладку меняет команда `SelectTab`.
+ *
  * ### Пример
  * ```
  * @Composable
- * fun HomeShell(scope: ContainerScope) {
- *     val navigator = LocalNavigator.current
+ * fun HomeShell(scope: ContainerScope, tabConsumer: (Route) -> Unit) {
  *     Column {
  *         Box(modifier = Modifier.weight(weight = 1f)) { scope.Content() }
  *         HomeTabs(
  *             tabs = scope.tabs,
  *             activeTab = scope.activeTab,
- *             tabConsumer = { tab -> navigator.execute(NavigationCommand.SelectTab(tab)) },
+ *             tabConsumer = tabConsumer,
+ *             modifier = Modifier.containerPanel(scope),
  *         )
  *     }
  * }
