@@ -132,7 +132,7 @@
   - [x] Задача 6: SCREEN-2 без composable-оболочки
   - [x] Приёмка
 - PR 3: у каждого экрана вкладок свой маршрут
-  - [ ] Задача 7: Маршруты по экранам и образцы формата
+  - [x] Задача 7: Маршруты по экранам и образцы формата
   - [ ] Приёмка
 - PR 4: заметка на `StrataScreen`
   - [ ] Задача 8: Фича и Router заметки
@@ -1205,7 +1205,7 @@
 - Создать: `<tabsTest>/shell/router/TabsRouteSpec.kt`, `<tabsTest>/page/router/PageRouteSpec.kt`, `<tabsTest>/note/router/NoteRouteSpec.kt`
 - Создать: `sample/tabs/src/desktopTest/resources/tabs/tabs_route.json`, `page_route.json`, `note_route.json`
 
-- [ ] 1. Тест: формат трёх маршрутов в обе стороны; прежние 6 сценариев — с новым именем маршрута.
+- [x] 1. Тест: формат трёх маршрутов в обе стороны; прежние 6 сценариев — с новым именем маршрута.
 
   `sample/tabs/build.gradle.kts` — в зависимости `desktopTest` после `projects.strataNavigationTest`:
   ```kotlin
@@ -1327,7 +1327,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код.
+- [x] 2. Минимальный код.
 
   `<tabs>/shell/router/TabsRoute.kt`:
   ```kotlin
@@ -1439,9 +1439,9 @@
   -                OPEN_TABS_SAMPLE to NavigationCommand.Push(route = TabsRoute.Container),
   +                OPEN_TABS_SAMPLE to NavigationCommand.Push(route = TabsRoute),
   ```
-- [ ] 3. Запустить `./gradlew :sample:tabs:desktopTest --tests '*TabsScreensSpec*' --tests '*RouteSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:tabs:check :sample:app-desktop:check :sample:app-android:compileDebugKotlin` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Маршруты примера вкладок — по экранам»
+- [x] 3. Запустить `./gradlew :sample:tabs:desktopTest --tests '*TabsScreensSpec*' --tests '*RouteSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:tabs:check :sample:app-desktop:check :sample:app-android:compileDebugKotlin` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Маршруты примера вкладок — по экранам»
 
 ### Приёмка
 - [ ] Запустить `./gradlew :sample:tabs:check :sample:app-desktop:check :sample:app-android:compileDebugKotlin` — `BUILD SUCCESSFUL`

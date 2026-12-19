@@ -18,6 +18,7 @@ import io.github.nakulov.strata.navigation.command.NavigationCommand
 import io.github.nakulov.strata.navigation.host.LocalNavigator
 import io.github.nakulov.strata.navigation.host.containerPanel
 import io.github.nakulov.strata.navigation.screen.ContainerScope
+import io.github.nakulov.strata.sample.tabs.page.router.PageRoute
 
 private const val TAB_PADDING = 16
 private val PANEL_COLOR = Color.LightGray
@@ -52,5 +53,5 @@ internal fun TabsShell(scope: ContainerScope) {
 }
 
 private fun getTabTitle(tab: Route): String {
-    return if (tab is TabsRoute.Page) tab.title else ""
+    return if (tab is PageRoute) tab.title else ""
 }

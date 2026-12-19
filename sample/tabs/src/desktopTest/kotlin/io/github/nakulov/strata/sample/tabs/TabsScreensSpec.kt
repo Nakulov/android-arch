@@ -10,6 +10,7 @@ import io.github.nakulov.strata.navigation.host.StrataNavHost
 import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
 import io.github.nakulov.strata.navigation.screen.Screens
 import io.github.nakulov.strata.navigation.test.testNavigationHolder
+import io.github.nakulov.strata.sample.tabs.shell.router.TabsRoute
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.mockk.mockk
@@ -22,7 +23,7 @@ class TabsScreensSpec : BehaviorSpec({
     val logger = mockk<StrataNavigationLogger>()
     val holder = testNavigationHolder(
         Screens(createTabsScreens()),
-        TabsRoute.Container,
+        TabsRoute,
         logger,
     )
 
