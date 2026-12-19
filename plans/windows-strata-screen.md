@@ -128,7 +128,7 @@
   - [x] Приёмка
 - PR 2: страница на StrataScreen
   - [x] Задача 3: обработчик действий без загрузки
-  - [ ] Задача 4: страница — экран с фичей
+  - [x] Задача 4: страница — экран с фичей
   - [ ] Приёмка
 - PR 3: диалог на StrataScreen
   - [ ] Задача 5: диалог — экран с фичей
@@ -451,7 +451,7 @@ internal class PassThroughHandler<A : Action> : Handler<A, Any, A>(strategy = St
 
 Одной задачей: экран без регистрации не покрыт тестами, `check` упал бы на пороге 100.
 
-- [ ] 1. Тесты. `sample/windows/build.gradle.kts`: в `commonMain` после `strataCore` — `implementation(projects.strataScreen)`; в `desktopTest` перед `strataNavigationTest` — `implementation(projects.strataCoreTest)`, перед `kotlinx.serialization.json` — `implementation(libs.kotlinx.coroutines.test)`.
+- [x] 1. Тесты. `sample/windows/build.gradle.kts`: в `commonMain` после `strataCore` — `implementation(projects.strataScreen)`; в `desktopTest` перед `strataNavigationTest` — `implementation(projects.strataCoreTest)`, перед `kotlinx.serialization.json` — `implementation(libs.kotlinx.coroutines.test)`.
 
 `WT/page/feature/page/PageFeatureSpec.kt`:
 
@@ -549,7 +549,7 @@ class WindowsScreensSpec : BehaviorSpec({
     afterSpec { Dispatchers.resetMain() }
 ```
 
-- [ ] 2. Фича. `W/page/feature/page/model/PageAction.kt`:
+- [x] 2. Фича. `W/page/feature/page/model/PageAction.kt`:
 
 ```kotlin
 package io.github.nakulov.strata.sample.windows.page.feature.page.model
@@ -618,7 +618,7 @@ internal class PageFeature(
 )
 ```
 
-- [ ] 3. Навигация и View. `W/page/router/PageNavigation.kt`:
+- [x] 3. Навигация и View. `W/page/router/PageNavigation.kt`:
 
 ```kotlin
 package io.github.nakulov.strata.sample.windows.page.router
@@ -727,7 +727,7 @@ internal class PageView : StrataView<PageViewState, NoEvents, PageActions>() {
 }
 ```
 
-- [ ] 4. Сборка экрана. `W/page/viewmodel/PageViewModel.kt`:
+- [x] 4. Сборка экрана. `W/page/viewmodel/PageViewModel.kt`:
 
 ```kotlin
 package io.github.nakulov.strata.sample.windows.page.viewmodel
@@ -828,8 +828,8 @@ internal class PageScreen(
 
 Удалить `W/WindowsPage.kt` и `W/PageViewModel.kt`.
 
-- [ ] 5. Запустить `./gradlew :sample:windows:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — «Страница окна — экран Strata с фичей»
+- [x] 5. Запустить `./gradlew :sample:windows:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — «Страница окна — экран Strata с фичей»
 
 ### Приёмка
 - [ ] Запустить `./gradlew :sample:windows:check :sample:app-desktop:check` — `BUILD SUCCESSFUL`
