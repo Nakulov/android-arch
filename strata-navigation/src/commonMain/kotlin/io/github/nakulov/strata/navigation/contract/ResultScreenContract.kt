@@ -4,9 +4,18 @@ import io.github.nakulov.strata.navigation.NavigationResult
 import io.github.nakulov.strata.navigation.ResultRoute
 
 /**
- * Контракт экрана с результатом [O]: маршрут несёт тип результата, реализация с маршрутом другого результата не
- * компилируется — `fun interface PickerContract : ResultScreenContract<PickerInput, PickerResult>`. Результат
- * приходит в `Router.onResult` экрана, который открыл.
+ * Открывает экран другого модуля, который возвращает результат.
+ *
+ * ### Как работает
+ * Маршрут из контракта объявляет тип результата. Маршрут с другим результатом не компилируется.
+ *
+ * ### Пример
+ * ```
+ * fun interface FilterContract : ResultScreenContract<FilterInput, FilterResult>
+ * ```
+ *
+ * @param I вход экрана; экран без входа — `Unit`
+ * @param O тип результата
  */
 public fun interface ResultScreenContract<I, O : NavigationResult> : ScreenContract<I> {
 

@@ -11,12 +11,22 @@ import io.github.nakulov.strata.navigation.log.createPlatformLogger
 import io.github.nakulov.strata.navigation.screen.Screens
 
 /**
- * Держатель дерева навигации владельца [owner] — Activity или окна: переживает поворот, дерево — убийство процесса.
- * Владелец даёт и `SavedStateRegistry` (`HasDefaultViewModelProviderFactory` с `SavedStateRegistryOwner`), иначе
- * `createSavedStateHandle` бросит исключение — голый `ViewModelStoreOwner` не подходит. [screens] нужны всегда —
- * по ним проверяются переходы и читается сохранённое дерево; [start] — только при первом создании, при
- * восстановлении берётся сохранённое дерево; [logger] — куда держатель пишет предупреждения, по умолчанию —
- * лог платформы. Вне композиции — для ссылок в `onNewIntent` и уведомлений; в композиции — `rememberNavigationHolder`.
+ * Возвращает держатель навигации Activity или окна. При первом вызове создаёт его, дальше отдаёт тот же.
+ *
+ * ### Когда
+ * Держатель нужен вне композиции: открыть экран по ссылке в `onNewIntent` или по уведомлению. В композиции удобнее
+ * `rememberNavigationHolder`.
+ *
+ * ### Как работает
+ * После убийства процесса стек восстанавливается. Если его не удалось прочитать, например маршрута больше нет в
+ * [screens], стек начинается со [start], а в лог пишется предупреждение.
+ *
+ * @param owner Activity или окно; кроме ViewModel он должен хранить и сохранённое состояние (`SavedStateRegistryOwner`)
+ * @param screens экраны приложения
+ * @param start маршрут первого экрана; не используется, если стек восстановлен
+ * @param logger куда держатель пишет предупреждения; по умолчанию — лог платформы: `Log.w` с тегом `Strata` на Android,
+ * `System.err` на десктопе
+ * @return держатель, общий для всех вызовов с этим [owner]; остальные параметры повторного вызова не действуют
  */
 public fun navigationHolder(
     owner: ViewModelStoreOwner,

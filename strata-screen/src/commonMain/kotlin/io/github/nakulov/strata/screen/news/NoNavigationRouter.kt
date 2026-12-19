@@ -3,9 +3,23 @@ package io.github.nakulov.strata.screen.news
 import io.github.nakulov.strata.screen.log.StrataScreenLogger
 
 /**
- * Router экрана, который никуда не переходит; подходит к любым действиям экрана. `NavigationNews` от фичи — ошибка,
- * результат экрана сверху — предупреждение в лог. Экран ждёт результат — нужен свой `Router<NoNavigation, …>`
- * с `onResult`.
+ * Router экрана, который никуда не переходит.
+ *
+ * ### Когда
+ * У экрана нет переходов. Router подходит к любым действиям экрана.
+ *
+ * ### Как работает
+ * [NavigationNews] от фичи — ошибка [IllegalStateException]. Результат экрана сверху пишет предупреждение в лог. Если
+ * экран ждёт результат, ему нужен свой `Router<NoNavigation, …>` с `onResult`.
+ *
+ * ### Пример
+ * ```
+ * override fun createRouter(navigator: Navigator, logger: StrataScreenLogger): NoNavigationRouter {
+ *     return NoNavigationRouter(logger)
+ * }
+ * ```
+ *
+ * @param logger лог экрана
  */
 public class NoNavigationRouter(
     logger: StrataScreenLogger,

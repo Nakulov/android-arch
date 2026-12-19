@@ -17,9 +17,28 @@ import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 
 /**
- * Шаги сценария ViewModel экрана: [create] — первое подключение, как у `StrataScreen`; [visible] и [hidden] —
- * видимость; [saveAndRecreate] — убийство процесса. [viewModel] — ViewModel сценария, после [saveAndRecreate] —
- * новая.
+ * Шаги сценария [runScreenTest]: повторяют то, что с экраном делает `StrataScreen`.
+ *
+ * ### Как работает
+ * Сценарий начинают с [create]: до него фичи не запущены. Дальше вызывают действия [viewModel] и меняют видимость.
+ *
+ * ### Пример
+ * ```
+ * create()
+ * visible()
+ * viewModel.search(query = "kotlin")
+ * saveAndRecreate()
+ * ```
+ *
+ * @param STATE состояние View
+ * @param EVENT события View
+ * @param ACTIONS действия экрана
+ * @param ROUTER Router экрана
+ * @param VM ViewModel экрана
+ * @param router Router, который получает News навигации
+ * @param logger лог экрана
+ * @param viewModelSupplier создаёт ViewModel
+ * @param scope scope теста
  */
 @OptIn(ExperimentalCoroutinesApi::class, StrataScreenHostApi::class)
 public class ScreenTestScope<
@@ -36,6 +55,9 @@ internal constructor(
     private val scope: TestScope,
 ) {
 
+    /**
+     * ViewModel экрана. После [saveAndRecreate] здесь новая, прежнюю не используют.
+     */
     public var viewModel: VM = viewModelSupplier()
         private set
 
@@ -47,7 +69,9 @@ internal constructor(
         record(viewModel)
     }
 
-    /** Первое подключение: восстановление фич, запуск, `onCreate`. */
+    /**
+     * Открывает экран: запускает фичи и вызывает `onCreate` у ViewModel.
+     */
     public fun create() {
         viewModel.connect(
             handle = handle,
@@ -56,19 +80,27 @@ internal constructor(
         )
     }
 
-    /** Экран стал виден — `onVisible` с причиной последнего скрытия. */
+    /**
+     * Показывает экран: вызывает `onVisible` с причиной, по которой он был скрыт.
+     */
     public fun visible() {
         viewModel.dispatchVisible()
     }
 
-    /** Экран скрылся по [reason]. */
+    /**
+     * Скрывает экран: вызывает `onHidden`. Ничего не делает, если экран не показан.
+     *
+     * @param reason почему экран скрылся
+     */
     public fun hidden(reason: VisibilityReason) {
         viewModel.dispatchHidden(reason)
     }
 
     /**
-     * Убийство процесса: сохраняет хранилище экрана, отменяет scope ViewModel, создаёт следующую той же фабрикой и
-     * подключает к восстановленному хранилищу — восстановление фич, запуск, `onCreate`.
+     * Имитирует убийство процесса: сохраняет фичи, создаёт новую ViewModel, восстанавливает фичи и вызывает `onCreate`.
+     * Экран после этого скрыт, показывает его [visible].
+     *
+     * На Android сохранению нужен настоящий `Bundle`, поэтому такой тест запускают на десктопе или с Robolectric.
      */
     public fun saveAndRecreate() {
         val saved = handle.savedStateProvider()

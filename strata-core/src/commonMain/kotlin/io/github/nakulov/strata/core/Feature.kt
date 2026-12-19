@@ -21,11 +21,42 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 
 /**
- * База фичи. Наследник только передаёт части в конструктор: `class SearchFeature(actor: SearchActor) :
- * Feature<…>(initialState = …, actor = actor, reducer = SearchReducer)` — все члены базы `final`.
- * Действия принимаются с любого потока, по порядку и без потерь; обработчики [Actor] запускаются в scope владельца;
- * каждый Effect проходит [PreProcessor] → [Reducer] → [PostProcessor] в одной корутине. Жизнь фичи — scope
- * владельца: [start] запускает, отмена scope завершает, после неё действия игнорируются с предупреждением в лог из [start].
+ * Базовый класс фичи: хранит состояние, принимает действия и отдаёт News.
+ *
+ * ### Когда
+ * Нужна часть логики со своим состоянием: поиск, корзина, вход. Наследник только передаёт части в конструктор.
+ *
+ * ### Как работает
+ * Действия принимаются с любого потока и выполняются по порядку, без потерь. [Actor] запускает обработчик действия,
+ * обработчик отдаёт поток Effect. Каждый Effect проходит [PreProcessor], затем [Reducer], затем [PostProcessor].
+ *
+ * Фича работает в scope, который передан в [start]. Отмена scope завершает фичу. Действия после отмены не
+ * выполняются, о каждом пишется предупреждение в лог.
+ *
+ * Исключение в [Reducer] или процессоре не перехватывается и роняет приложение.
+ *
+ * ### Пример
+ * ```
+ * class SearchFeature(
+ *     actor: SearchActor,
+ * ) : Feature<SearchAction, SearchState, SearchEffect, SearchNews>(
+ *     initialState = SearchState(),
+ *     actor = actor,
+ *     reducer = SearchReducer,
+ *     postProcessor = SearchPostProcessor,
+ * )
+ * ```
+ *
+ * @param ACTION тип действий, `sealed interface` от [Action]
+ * @param STATE тип состояния
+ * @param EFFECT тип Effect: что произошло при обработке действия
+ * @param NEWS тип News: сообщения наружу; наследник [News]
+ * @param initialState состояние до первого Effect и до [restoreState]
+ * @param actor обработчики действий
+ * @param reducer вычисляет новое состояние по Effect
+ * @param preProcessor реакции на Effect по состоянию до [reducer]; `null` — реакций нет
+ * @param postProcessor реакции на Effect по состоянию после [reducer]; `null` — реакций нет
+ * @param saver что сохранить на случай убийства процесса; `null` — состояние не сохраняется
  */
 // abstract — чтобы у каждой фичи был свой именованный тип: DI, конструктор ViewModel, debug-сообщения.
 @Suppress("AbstractClassCanBeConcreteClass")
@@ -42,7 +73,8 @@ public abstract class Feature<ACTION : Action, STATE, EFFECT : Any, NEWS : News>
     final override val state: StateFlow<STATE>
 
     /**
-     * News фичи — для одного получателя; News до подписки ждут в очереди.
+     * News фичи для одного получателя. News, отправленные до подписки, ждут в очереди. Два получателя разделят News
+     * между собой: каждую получит только один.
      */
     public val news: Flow<NEWS>
 
@@ -69,9 +101,12 @@ public abstract class Feature<ACTION : Action, STATE, EFFECT : Any, NEWS : News>
     }
 
     /**
-     * Запускает фичу в scope владельца: экран — `viewModelScope`, тест — `backgroundScope`. Действия, принятые до
-     * запуска, ждут в очереди. Повторный запуск — [IllegalStateException]. [logger] получает предупреждения фичи;
-     * по умолчанию — лог платформы: Android `Log.w` с тегом `Strata`, десктоп `System.err`.
+     * Запускает фичу. Действия, принятые до запуска, ждут в очереди и выполняются после него.
+     *
+     * @param scope где работают фича и её обработчики; его отмена завершает фичу
+     * @param logger куда фича пишет предупреждения; по умолчанию — лог платформы: `Log.w` с тегом `Strata` на Android,
+     * `System.err` на десктопе
+     * @throws IllegalStateException если фича уже запущена
      */
     public fun start(scope: CoroutineScope, logger: StrataCoreLogger = createPlatformLogger()) {
         check(!isStarted) { "Фича уже запущена: ${this::class.simpleName}" }
@@ -83,15 +118,22 @@ public abstract class Feature<ACTION : Action, STATE, EFFECT : Any, NEWS : News>
     }
 
     /**
-     * Кодирует состояние для сохранения владельцем; `null` — у фичи нет [Saver], сохранять нечего.
+     * Кодирует текущее состояние для хранилища.
+     *
+     * @param R формат хранилища
+     * @param encoder переводит сохраняемую модель в формат хранилища
+     * @return закодированная модель; `null` — у фичи нет [Saver]
      */
     public fun <R : Any> saveState(encoder: StateEncoder<R>): R? {
         return saver?.encode(mutableState.value, encoder)
     }
 
     /**
-     * Восстанавливает состояние до [start]; сохранённого нет или нет [Saver] — состояние не меняется.
-     * После запуска — [IllegalStateException].
+     * Восстанавливает состояние из хранилища. Вызывается до [start]. Состояние не меняется, если сохранённого нет или
+     * у фичи нет [Saver].
+     *
+     * @param decoder читает сохранённую модель из хранилища
+     * @throws IllegalStateException если фича уже запущена
      */
     public fun restoreState(decoder: StateDecoder) {
         check(!isStarted) { "Восстановление после запуска: ${this::class.simpleName}" }

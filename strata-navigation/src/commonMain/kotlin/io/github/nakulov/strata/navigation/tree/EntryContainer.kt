@@ -6,7 +6,12 @@ import kotlinx.serialization.Serializable
 
 private const val UNKNOWN_TAB = "Вкладки нет в контейнере: "
 
-/** Стеки вкладок записи-контейнера: первая вкладка — стартовая, [activeTab] — показана. */
+/**
+ * Вкладки контейнера: экрана, внутри которого открываются другие экраны. У каждой вкладки свой стек.
+ *
+ * @property tabs стеки вкладок по порядку; первая вкладка — стартовая
+ * @property activeTab маршрут вкладки, которая показана
+ */
 @Serializable
 public data class EntryContainer(
     @SerialName("tabs")

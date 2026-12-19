@@ -26,10 +26,39 @@ import io.github.nakulov.strata.screen.visibility.VisibilityEffect
 import kotlin.reflect.KClass
 
 /**
- * База экрана: создаёт ViewModel в хранилище записи стека, подключает к ней хранилище состояния, Router и лог экрана,
- * сообщает ей о видимости, передаёт Router результат экрана сверху и рисует [view]. Регистрация в навигации —
- * обычная фабрика, экран — в `remember`: `screen<SearchRoute> { _ -> remember { SearchScreen(deps) }.Content() }`.
- * [viewModelClass] — ключ ViewModel в хранилище записи: `SearchViewModel::class`.
+ * Базовый класс экрана: создаёт и связывает ViewModel, Router и View.
+ *
+ * ### Когда
+ * Экран открывается навигацией Strata. Для целой Activity есть `StrataActivity`.
+ *
+ * ### Как работает
+ * ViewModel живёт, пока экран есть в стеке. Экран сообщает ей о видимости, а Router передаёт результат закрытого
+ * экрана. При регистрации экран создают в `remember`, иначе при перерисовке родителя View потеряет своё состояние.
+ *
+ * ### Пример
+ * ```
+ * class SearchScreen(
+ *     private val repository: SearchRepository,
+ * ) : StrataScreen<SearchViewState, SearchEvent, SearchActions, SearchRouter, SearchViewModel>(
+ *     viewModelClass = SearchViewModel::class,
+ * ) {
+ *
+ *     override val view: StrataView<SearchViewState, SearchEvent, SearchActions> = SearchView()
+ *     override fun createViewModel(): SearchViewModel = SearchViewModel(SearchFeature(SearchActor(repository)))
+ *     override fun createRouter(navigator: Navigator, logger: StrataScreenLogger): SearchRouter {
+ *         return SearchRouter(navigator, logger)
+ *     }
+ * }
+ *
+ * screen<SearchRoute> { _ -> remember { SearchScreen(repository) }.Content() }
+ * ```
+ *
+ * @param STATE состояние View
+ * @param EVENT события View
+ * @param ACTIONS действия экрана
+ * @param ROUTER Router экрана
+ * @param VM ViewModel экрана
+ * @param viewModelClass класс [VM]: по нему ViewModel находят в хранилище
  */
 public abstract class StrataScreen<
     STATE : ViewState,
@@ -41,15 +70,30 @@ public abstract class StrataScreen<
     private val viewModelClass: KClass<VM>,
 ) {
 
+    /**
+     * View экрана. Одна на всю жизнь объекта экрана.
+     */
     public abstract val view: StrataView<STATE, EVENT, ACTIONS>
 
-    /** ViewModel экрана с фичами; вызывается один раз за жизнь записи стека. */
+    /**
+     * Создаёт ViewModel вместе с фичами. Вызывается один раз, пока экран есть в стеке. Поворот её не пересоздаёт.
+     *
+     * @return новая ViewModel
+     */
     public abstract fun createViewModel(): VM
 
-    /** Router с `Navigator` записи и логом экрана; создаётся заново в каждой композиции — после поворота тоже. */
+    /**
+     * Создаёт Router. Вызывается заново после поворота и каждый раз, когда экран снова появляется в композиции.
+     *
+     * @param navigator навигация этого экрана
+     * @param logger лог экрана из `LocalStrataScreenLogger`
+     * @return новый Router
+     */
     public abstract fun createRouter(navigator: Navigator, logger: StrataScreenLogger): ROUTER
 
-    /** Экран в записи стека: ViewModel, Router, видимость, результат и View. */
+    /**
+     * Рисует экран. Вызывается там, где экран зарегистрирован, внутри `StrataNavHost`.
+     */
     @OptIn(StrataScreenHostApi::class)
     @Composable
     public fun Content() {

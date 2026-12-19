@@ -4,7 +4,12 @@ import io.github.nakulov.strata.navigation.Route
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
-/** Стек вкладки [tab] записи-контейнера; первая запись — корень вкладки. */
+/**
+ * Стек одной вкладки контейнера.
+ *
+ * @property tab маршрут вкладки
+ * @property entries записи стека снизу вверх; первая — корневой экран вкладки
+ */
 @Serializable
 public data class TabStack(
     @SerialName("tab")

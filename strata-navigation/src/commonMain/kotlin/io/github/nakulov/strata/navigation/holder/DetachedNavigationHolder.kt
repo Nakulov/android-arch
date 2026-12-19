@@ -6,8 +6,13 @@ import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
 import io.github.nakulov.strata.navigation.screen.Screens
 
 /**
- * Держатель без владельца — для тестов: команды, «назад», результат — как у рабочего, без сохранения дерева;
- * [logger] — мок в тесте.
+ * Создаёт держатель навигации без Activity и окна. Только для тестов: команды, «назад» и результаты работают как
+ * обычно, но стек нигде не сохраняется.
+ *
+ * @param screens экраны приложения
+ * @param start маршрут первого экрана
+ * @param logger куда держатель пишет предупреждения; в тесте — мок
+ * @return новый держатель с одним экраном [start]
  */
 @StrataNavigationTestApi
 public fun createDetachedNavigationHolder(
