@@ -8,6 +8,8 @@ import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import io.github.nakulov.strata.navigation.screen.Screens
 import io.github.nakulov.strata.navigation.screen.screen
 import io.github.nakulov.strata.sample.app.android.counter.CounterScreen
+import io.github.nakulov.strata.sample.counter.api.CounterPickerContract
+import io.github.nakulov.strata.sample.counter.api.model.CounterPickerResult
 import io.github.nakulov.strata.sample.list.detail.createListDetailScreens
 import io.github.nakulov.strata.sample.list.detail.navigation.ListDetailRoute
 import io.github.nakulov.strata.sample.palette.createPaletteScreens
@@ -45,6 +47,7 @@ fun createDemoScreens(): Screens {
         createHomeScreen(),
         createItemScreen(),
         createPickerScreen(),
+        createCounterPickerScreen(),
         createCounterScreen(),
     )
     // Контракт выбора приложение собирает само: палитра видит только api выбора.
@@ -96,11 +99,24 @@ private fun createPickerScreen(): ScreenFactory<DemoRoute.Picker> {
     }
 }
 
+// Выбор числа для счётчика: тот же диалог, что у главного экрана, но с результатом контракта счётчика.
+private fun createCounterPickerScreen(): ScreenFactory<DemoRoute.CounterPicker> {
+    return screen<DemoRoute.CounterPicker, CounterPickerResult>(presentation = DialogPresentation()) { _ ->
+        DemoScreen(
+            title = PICKER_TITLE,
+            actions = mapOf(
+                PICK + PICKED_ID to NavigationCommand.Pop(result = CounterPickerResult(id = PICKED_ID)),
+            ),
+        )
+    }
+}
+
 // Экран — в remember: при перекомпоновке родителя View не создаётся заново.
 private fun createCounterScreen(): ScreenFactory<DemoRoute.Counter> {
+    val picker = CounterPickerContract { _ -> DemoRoute.CounterPicker }
     return screen<DemoRoute.Counter> { _ ->
         val context = LocalContext.current
-        val counterScreen = remember(context) { CounterScreen(context) }
+        val counterScreen = remember(context) { CounterScreen(context, picker) }
         counterScreen.Content()
     }
 }

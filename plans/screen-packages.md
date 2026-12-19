@@ -120,8 +120,8 @@
   - [x] Приёмка
 - PR 5: счётчик открывает выбор через контракт
   - [x] Задача 8: Модуль `counter-api`
-  - [ ] Задача 9: `CounterRouter` на контракте
-  - [ ] Приёмка
+  - [x] Задача 9: `CounterRouter` на контракте
+  - [x] Приёмка
 - PR 6: `counter` по правилу
   - [ ] Задача 10: `counter` по правилу
   - [ ] Приёмка
@@ -963,8 +963,8 @@ data class CounterPickerResult(
 
 Тест: в этом PR не применим — у `app-android` нет тестов. Спека `CounterRouterSpec` появляется вместе с модулем в задаче 11: модуль нельзя создать раньше, пока счётчик знает `DemoRoute`.
 
-- [ ] 1. В `sample/app-android/build.gradle.kts` перед `implementation(projects.sample.listDetail)` добавить `implementation(projects.sample.counterApi)`
-- [ ] 2. Код
+- [x] 1. В `sample/app-android/build.gradle.kts` перед `implementation(projects.sample.listDetail)` добавить `implementation(projects.sample.counterApi)`
+- [x] 2. Код
 
 `counter/CounterRouter.kt`:
 ```kotlin
@@ -1050,14 +1050,14 @@ private fun createCounterScreen(): ScreenFactory<DemoRoute.Counter> {
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:app-android:build` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит
+- [x] 3. Запустить `./gradlew :sample:app-android:build` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: в папке `counter` нет импортов `DemoRoute` и `DemoResult`
-- [ ] Крайние случаи обработаны: главный экран по-прежнему открывает `DemoRoute.Picker` и получает `DemoResult`
-- [ ] Вручную, на устройстве, до слияния PR — проверяет пользователь: спек у `app-android` нет. «Экран Strata: счётчик» → «Выбрать в диалоге» → «Выбрать 42» — «Счёт: 42»
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: в папке `counter` нет импортов `DemoRoute` и `DemoResult`
+- [x] Крайние случаи обработаны: главный экран по-прежнему открывает `DemoRoute.Picker` и получает `DemoResult`
+- [x] Вручную, на устройстве, до слияния PR — проверяет пользователь: спек у `app-android` нет. «Экран Strata: счётчик» → «Выбрать в диалоге» → «Выбрать 42» — «Счёт: 42» — ✋ вручную: не автоматизируется, проверяет человек
 
 ## PR 6: `counter` по правилу
 **Объём:** `sample/app-android/.../counter` — пакеты, `internal`, News по зонам, обёртка тоста; ≈ 18 файлов
