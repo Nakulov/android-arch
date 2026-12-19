@@ -33,8 +33,8 @@ import kotlin.reflect.safeCast
  * У каждого экрана на `StrataScreen` или `StrataActivity` своя ViewModel.
  *
  * ### Как работает
- * При первом подключении экрана фичи из [features] восстанавливаются после убийства процесса, запускаются в
- * `viewModelScope`, затем вызывается [onCreate]. [NavigationNews] уходят в Router, [ViewNews] — во View,
+ * Фичи из [features] восстанавливаются после убийства процесса до первой отрисовки. При первом подключении экрана они
+ * запускаются в `viewModelScope`, затем вызывается [onCreate]. [NavigationNews] уходят в Router, [ViewNews] — во View,
  * [FeatureNews] — в [onNews]. Дальше [onVisible] и [onHidden] вызываются при каждом показе и скрытии экрана.
  *
  * Фичи из [sharedFeatures] принадлежат контейнеру: экран читает их состояние и отправляет им Wish. Запускает и
@@ -104,6 +104,7 @@ public abstract class StrataViewModel<
     private val eventQueue = Channel<EVENT>(Channel.UNLIMITED)
 
     private var router: ROUTER? = null
+    private var isRestored = false
     private var isConnected = false
     private var isVisible = false
     private var hiddenReason = VisibilityReason.Navigation
@@ -115,27 +116,36 @@ public abstract class StrataViewModel<
     }
 
     /**
-     * Подключает экран. Первый вызов восстанавливает и запускает фичи, затем вызывает [onCreate]. Повторный, например
-     * после поворота, только заменяет Router.
+     * Восстанавливает фичи после убийства процесса и дальше сохраняет их в [handle]. Вызывается до первой отрисовки,
+     * чтобы View сразу получила восстановленное состояние. Повторный вызов, например после поворота, ничего не делает.
      *
      * @param handle хранилище, из которого восстанавливаются и в которое сохраняются фичи
-     * @param router Router, который теперь получает [NavigationNews]
-     * @param logger лог экрана; действует лог первого подключения
      */
     @StrataScreenHostApi
-    public fun connect(
-        handle: SavedStateHandle,
-        router: ROUTER,
-        logger: StrataScreenLogger,
-    ) {
+    public fun restore(handle: SavedStateHandle) {
+        if (isRestored) return
+        isRestored = true
+        val storage = FeatureStorage(handle)
+        storage.restore(features)
+        storage.register(features)
+    }
+
+    /**
+     * Подключает экран. Первый вызов запускает фичи, затем вызывает [onCreate]. Повторный, например после поворота,
+     * только заменяет Router.
+     *
+     * @param router Router, который теперь получает [NavigationNews]
+     * @param logger лог экрана; действует лог первого подключения
+     * @throws IllegalStateException если фичи ещё не восстановлены через [restore]
+     */
+    @StrataScreenHostApi
+    public fun connect(router: ROUTER, logger: StrataScreenLogger) {
+        check(isRestored) { "${this::class.simpleName}: connect до restore" }
         this.router = router
         if (isConnected) return
         isConnected = true
         this.logger = logger
-        val storage = FeatureStorage(handle)
-        storage.restore(features)
         features.forEach { feature -> start(feature) }
-        storage.register(features)
         onCreate()
     }
 

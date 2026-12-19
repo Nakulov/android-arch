@@ -4,6 +4,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import io.github.nakulov.strata.navigation.command.NavigationCommand
 import io.github.nakulov.strata.screen.fixture.feature.ScreenTestNews
@@ -19,7 +20,10 @@ class TestView(
 
     @Composable
     override fun Content(state: TestViewState, actions: ScreenTestActions) {
+        // Как поле ввода: значение берётся из состояния один раз, в первом кадре.
+        val firstCount = remember { state.count }
         Column {
+            BasicText(text = SCREEN_FIRST_COUNT_PREFIX + firstCount)
             BasicText(text = SCREEN_COUNT_PREFIX + state.count)
             BasicText(
                 text = SCREEN_SHOW_LABEL,

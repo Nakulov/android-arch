@@ -70,14 +70,11 @@ internal constructor(
     }
 
     /**
-     * Открывает экран: запускает фичи и вызывает `onCreate` у ViewModel.
+     * Открывает экран: восстанавливает и запускает фичи, затем вызывает `onCreate` у ViewModel.
      */
     public fun create() {
-        viewModel.connect(
-            handle = handle,
-            router = router,
-            logger = logger,
-        )
+        viewModel.restore(handle)
+        viewModel.connect(router, logger)
     }
 
     /**

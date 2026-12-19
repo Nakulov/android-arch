@@ -67,6 +67,38 @@ class StrataScreenSpec : BehaviorSpec({
             }
         }
     }
+    given(name = "первый кадр после убийства процесса") {
+        val homeScreen = mutableStateOf(makeSavedTestScreen(events))
+        val holder = makeProcessTestHolder(homeScreen, navigationLogger)
+        val firstProcess = TestProcess(saved = emptyMap())
+        val process = mutableStateOf<TestProcess?>(firstProcess)
+        `when` {
+            runComposeUiTest {
+                setContent {
+                    process.value
+                        ?.Content {
+                            TestHost(
+                                holder = holder,
+                                logger = logger,
+                                isShown = true,
+                            )
+                        }
+                }
+                waitForIdle()
+                val secondProcess = firstProcess.restart()
+                // Пауза между процессами: без неё Compose оставил бы состояние первого.
+                process.value = null
+                waitForIdle()
+                homeScreen.value = makeTestScreen(events)
+                process.value = secondProcess
+                waitForIdle()
+                then {
+                    onNodeWithText(SCREEN_SAVED_TEXT).assertExists()
+                    onNodeWithText(SCREEN_FIRST_SAVED_TEXT).assertExists()
+                }
+            }
+        }
+    }
     given(name = "News навигации открывает диалог, его результат получает Router") {
         val holder = makeTestHolder(makeTestScreen(events), navigationLogger)
         `when` {
