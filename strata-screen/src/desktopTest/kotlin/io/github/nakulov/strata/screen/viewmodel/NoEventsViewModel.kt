@@ -3,10 +3,10 @@ package io.github.nakulov.strata.screen.viewmodel
 import io.github.nakulov.strata.core.accept
 import io.github.nakulov.strata.screen.fixture.feature.ScreenTestAction
 import io.github.nakulov.strata.screen.fixture.feature.ScreenTestFeature
-import io.github.nakulov.strata.screen.fixture.feature.ScreenTestNews
 import io.github.nakulov.strata.screen.fixture.news.NoActionsRouter
 import io.github.nakulov.strata.screen.fixture.viewmodel.TestViewState
 import io.github.nakulov.strata.screen.news.NoEvents
+import io.github.nakulov.strata.screen.news.ScreenNews
 import io.github.nakulov.strata.screen.view.NoActions
 import kotlinx.coroutines.flow.StateFlow
 
@@ -22,7 +22,7 @@ class NoEventsViewModel(
 
     override val actions: NoActions = NoActions
 
-    fun emit(news: ScreenTestNews) {
+    fun emit(news: ScreenNews) {
         feature.accept(ScreenTestAction.Emit(news))
     }
 }

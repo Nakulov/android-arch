@@ -4,10 +4,13 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.nakulov.strata.core.Feature
+import io.github.nakulov.strata.core.FeatureHandle
 import io.github.nakulov.strata.core.log.StrataCoreLogger
 import io.github.nakulov.strata.screen.log.StrataScreenLogger
+import io.github.nakulov.strata.screen.news.FeatureNews
 import io.github.nakulov.strata.screen.news.NavigationNews
 import io.github.nakulov.strata.screen.news.Router
+import io.github.nakulov.strata.screen.news.ScreenNews
 import io.github.nakulov.strata.screen.news.ViewNews
 import io.github.nakulov.strata.screen.saving.FeatureStorage
 import io.github.nakulov.strata.screen.view.ViewActions
@@ -30,8 +33,14 @@ import kotlin.reflect.safeCast
  * У каждого экрана на `StrataScreen` или `StrataActivity` своя ViewModel.
  *
  * ### Как работает
- * При первом подключении экрана фичи восстанавливаются после убийства процесса, запускаются в `viewModelScope`, затем
- * вызывается [onCreate]. [NavigationNews] уходят в Router, [ViewNews] — во View, остальные — в [onNews].
+ * При первом подключении экрана фичи из [features] восстанавливаются после убийства процесса, запускаются в
+ * `viewModelScope`, затем вызывается [onCreate]. [NavigationNews] уходят в Router, [ViewNews] — во View,
+ * [FeatureNews] — в [onNews]. Дальше [onVisible] и [onHidden] вызываются при каждом показе и скрытии экрана.
+ *
+ * Фичи из [sharedFeatures] принадлежат контейнеру: экран читает их состояние и отправляет им Wish. Запускает и
+ * сохраняет их, а также разводит их News ViewModel контейнера. Своя фича в этом списке не запустится.
+ *
+ * Методы жизненного цикла вызывает только хост экрана.
  *
  * ### Пример
  * ```
@@ -58,6 +67,7 @@ import kotlin.reflect.safeCast
  * @param ACTIONS действия экрана; экран без действий — [io.github.nakulov.strata.screen.view.NoActions]
  * @param ROUTER Router экрана
  * @param features все фичи экрана; библиотека запускает, сохраняет и слушает только их
+ * @param sharedFeatures фичи контейнера, состояние которых читает экран; по умолчанию пусто — экран без общих фич
  * @param eventClass класс [EVENT]; событие другого типа — ошибка [IllegalStateException]
  */
 // Подавление согласовано в плане: у базы ViewModel одна ответственность, функции — её жизненный цикл и состояние.
@@ -69,7 +79,8 @@ public abstract class StrataViewModel<
     ACTIONS : ViewActions,
     ROUTER : Router<*, ACTIONS>,
     >(
-    private val features: List<Feature<*, *, *, *>>,
+    private val features: List<Feature<*, *, *, out ScreenNews>>,
+    private val sharedFeatures: List<FeatureHandle<*, *>> = emptyList(),
     private val eventClass: KClass<EVENT>,
 ) : ViewModel() {
 
@@ -189,27 +200,27 @@ public abstract class StrataViewModel<
     }
 
     /**
-     * Получает News, которые не предназначены ни Router, ни View. Здесь одну фичу связывают с другой. Реализация по
-     * умолчанию пишет предупреждение в лог.
+     * Получает [FeatureNews], которые не предназначены ни Router, ни View. Здесь одну фичу связывают с другой.
+     * Реализация по умолчанию пишет предупреждение в лог.
      *
-     * @param news News одной из фич экрана
+     * @param news [FeatureNews] одной из фич экрана
      */
-    protected open fun onNews(news: Any) {
+    protected open fun onNews(news: FeatureNews) {
         logger.warn(message = "${this::class.simpleName}: News без получателя — $news")
     }
 
-    private fun start(feature: Feature<*, *, *, *>) {
+    private fun start(feature: Feature<*, *, *, out ScreenNews>) {
         feature.start(viewModelScope, StrataCoreLogger { message -> logger.warn(message) })
         feature.news
             .onEach { news -> deliver(news) }
             .launchIn(viewModelScope)
     }
 
-    private fun deliver(news: Any) {
+    private fun deliver(news: ScreenNews) {
         when (news) {
             is NavigationNews -> dispatchNavigation(news)
             is ViewNews -> eventQueue.trySend(requireEvent(news))
-            else -> onNews(news)
+            is FeatureNews -> onNews(news)
         }
     }
 
@@ -224,8 +235,12 @@ public abstract class StrataViewModel<
         }
     }
 
-    private fun requireFeatures(used: List<Feature<*, *, *, *>>) {
-        val missing = used.filterNot { feature -> feature in features }
-        require(missing.isEmpty()) { "${this::class.simpleName}: фичи не в features — $missing" }
+    private fun requireFeatures(used: List<FeatureHandle<*, *>>) {
+        val available = features + sharedFeatures
+        val missing = used.filterNot { feature -> feature in available }
+            .map { feature -> feature::class.simpleName }
+        require(missing.isEmpty()) {
+            "${this::class.simpleName}: фичи не в features и не в sharedFeatures — $missing"
+        }
     }
 }

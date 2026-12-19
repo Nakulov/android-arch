@@ -17,7 +17,7 @@ import kotlinx.coroutines.test.runTest
 class FeatureTestSpec : BehaviorSpec({
     isolationMode = IsolationMode.InstancePerRoot
 
-    val newsConsumer = mockk<(List<Int>) -> Unit> {
+    val newsConsumer = mockk<(List<StepNews>) -> Unit> {
         justRun { this@mockk(any()) }
     }
     val feature = StepFeature(makeStepActor())
@@ -32,7 +32,7 @@ class FeatureTestSpec : BehaviorSpec({
                 }
             }
             then {
-                verifySequence { newsConsumer(listOf(STEP_EFFECT)) }
+                verifySequence { newsConsumer(listOf(StepNews(step = STEP_EFFECT))) }
                 feature.state
                     .value shouldBe STEP_EFFECT
             }

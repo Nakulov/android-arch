@@ -1,20 +1,20 @@
 package io.github.nakulov.strata.screen.viewmodel
 
-import io.github.nakulov.strata.core.Feature
+import io.github.nakulov.strata.core.FeatureHandle
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 
 // Состояние фич для viewStateOf: поток, текущее значение и фичи-источники. Текущее значение — начальное состояние
-// View без ожидания первого элемента; фичи — для проверки, что они из features ViewModel. Сочетания по две и по три
-// дают любое число фич до восьми — типизированно, без приведений.
+// View без ожидания первого элемента; фичи — для проверки, что они из features или sharedFeatures ViewModel.
+// Сочетания по две и по три дают любое число фич до восьми — типизированно, без приведений.
 internal class StateSource<T>(
-    val features: List<Feature<*, *, *, *>>,
+    val features: List<FeatureHandle<*, *>>,
     val flow: Flow<T>,
     private val valueSupplier: () -> T,
 ) {
 
-    constructor(feature: Feature<*, T, *, *>) : this(
+    constructor(feature: FeatureHandle<*, T>) : this(
         features = listOf(feature),
         flow = feature.state,
         valueSupplier = {

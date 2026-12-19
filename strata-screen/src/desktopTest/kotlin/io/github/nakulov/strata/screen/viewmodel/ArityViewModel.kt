@@ -5,6 +5,7 @@ import io.github.nakulov.strata.screen.fixture.feature.ScreenTestFeature
 import io.github.nakulov.strata.screen.fixture.feature.ScreenTestNews
 import io.github.nakulov.strata.screen.fixture.news.TestRouter
 import io.github.nakulov.strata.screen.fixture.viewmodel.ScreenTestActions
+import io.github.nakulov.strata.screen.news.ScreenNews
 import kotlinx.coroutines.flow.StateFlow
 
 // Все перегрузки viewStateOf; состояние View — значения фич по порядку одной строкой.
@@ -12,7 +13,7 @@ import kotlinx.coroutines.flow.StateFlow
 // Подавление согласовано в плане: по параметру на каждую фичу и вызовы viewStateOf с их перечислением.
 @Suppress("LongParameterList", "NamedArguments")
 class ArityViewModel(
-    registered: List<Feature<*, *, *, *>>,
+    registered: List<Feature<*, *, *, out ScreenNews>>,
     feature1: ScreenTestFeature,
     feature2: ScreenTestFeature,
     feature3: ScreenTestFeature,
@@ -28,7 +29,7 @@ class ArityViewModel(
 
     // Действия не проверяются: тест — про состояние View.
     override val actions: ScreenTestActions = object : ScreenTestActions {
-        override fun emit(news: ScreenTestNews) {
+        override fun emit(news: ScreenNews) {
             // Тест — про состояние View: News действие не выпускает.
         }
     }

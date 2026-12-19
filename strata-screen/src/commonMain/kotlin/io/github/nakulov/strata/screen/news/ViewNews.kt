@@ -7,4 +7,4 @@ package io.github.nakulov.strata.screen.news
  * Событие показывают один раз, и его не страшно потерять при убийстве процесса. Если страшно или оно может устареть,
  * его хранят в состоянии.
  */
-public interface ViewNews
+public interface ViewNews : ScreenNews

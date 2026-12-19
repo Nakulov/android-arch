@@ -31,7 +31,7 @@ catalog/
           ProductsAction         : Action
           ProductsState
           ProductsEffect
-          ProductsNews           только News для onNews()
+          ProductsNews           : FeatureNews, только для onNews()
         saving/
           ProductsSaver          : Saver
           ProductsSaved
@@ -66,7 +66,7 @@ catalog/
 ### SCREEN-1. Одна продуктовая фича — один модуль
 Почему: фичу можно собрать, проверить и заменить отдельно.
 Проверка: ревью
-- В модуле один или несколько экранов этой фичи, у экрана одна или несколько MVI-фич.
+- В модуле один или несколько экранов этой фичи.
 - Фича-модули не зависят друг от друга: переход между ними — через контракт.
 - В корне модуля — только точки входа: `createXScreens()`, `createXContract()`, `ActivityResultContract`.
 
@@ -81,7 +81,7 @@ catalog/
 Почему: у экрана бывает несколько фич, и части одной меняются вместе.
 Проверка: ревью
 - `Saver` и `Saved` — у фичи, в `saving/`: в `viewmodel/` они дали бы цикл `feature ↔ viewmodel`.
-- Фича отправляет `NavigationNews` экрана из `router/` и `ViewNews` из `view/model/`, их разводит `StrataViewModel`. Своя `XNews` — только для `onNews()`.
+- Фича отправляет `NavigationNews` экрана из `router/` и `ViewNews` из `view/model/`, их разводит `StrataViewModel`. Своя `XNews : FeatureNews` — только для `onNews()`. News разных получателей — `Feature<…, ScreenNews>`.
 
 ### SCREEN-4. `router/` — навигация экрана, без `model/`
 Почему: файлов мало, и все меняются вместе с переходами.
@@ -116,3 +116,10 @@ Screen → viewmodel → feature → router → view → view/model
 Проверка: ревью
 - Код, которому нужен Android, лежит в `androidMain` в том же пакете, остальной — в `commonMain`.
 - Спека — в пакете своего кода: для `commonMain` — `desktopTest`, для `androidMain` — `androidHostTest`.
+
+### SCREEN-9. У каждого экрана есть хотя бы одна MVI-фича
+Почему: логика и переходы экрана идут одним путём — через фичу, а не мимо неё во ViewModel.
+Проверка: ревью
+- Фича своя (`features`) или общая от контейнера (`sharedFeatures`): шаг мастера без своих данных работает на фиче оболочки.
+- Общая фича лежит у контейнера, в его `feature/<имя>/`. Вложенный экран зависит от контейнера, контейнер от него — нет.
+- Экран никуда не переходит — фича всё равно есть, Router — `NoNavigationRouter`.

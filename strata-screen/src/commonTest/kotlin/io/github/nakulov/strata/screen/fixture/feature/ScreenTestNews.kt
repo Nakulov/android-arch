@@ -1,9 +1,11 @@
 package io.github.nakulov.strata.screen.fixture.feature
 
 import io.github.nakulov.strata.navigation.command.NavigationCommand
+import io.github.nakulov.strata.screen.news.FeatureNews
 import io.github.nakulov.strata.screen.news.NavigationNews
 import io.github.nakulov.strata.screen.news.ViewNews
 
+// Набор News для тестов по получателям. Тип News фичи — ScreenNews: он sealed, и этот набор его не наследует.
 sealed interface ScreenTestNews {
 
     data class Shown(
@@ -16,7 +18,7 @@ sealed interface ScreenTestNews {
 
     data class Counted(
         val count: Int,
-    ) : ScreenTestNews
+    ) : ScreenTestNews, FeatureNews
 
     // ViewNews не того типа, что ждёт View экрана.
     data class Foreign(

@@ -11,6 +11,7 @@ Android, Compose и DI.
 | `Actor` | По действию запускает обработчик и отдаёт поток Effect |
 | `Reducer` | `(State, Effect) -> State`, чистый |
 | `PreProcessor` / `PostProcessor` | Реакции на Effect до и после Reducer: `Out(news)` наружу, `Next(internal)` обратно в Actor |
+| `News` | Маркер сообщений фичи за её границу; тип News фичи — его наследник, другой тип не компилируется |
 | `Saver` | Что сохранить на случай убийства процесса, необязательный |
 
 ```kotlin
@@ -21,6 +22,11 @@ sealed interface SearchAction : Action {
     ) : SearchAction, Wish
 
     data object Retry : SearchAction, Internal
+}
+
+sealed interface SearchNews : News {
+
+    data object Found : SearchNews
 }
 
 class SearchActor(
@@ -59,7 +65,8 @@ class SearchFeature(
 - Действия идут по порядку и без потерь; до `start` ждут в очереди.
 - Каждый Effect проходит PreProcessor → Reducer → PostProcessor в одной корутине; `Next` встаёт в конец очереди.
 - Стратегия на обработчик: `Latest` отменяет выполняемое, `Sequential` — по очереди, `Merge` — параллельно.
-- `news` — для одного получателя; News до подписки ждут.
+- `news` — для одного получателя; News до подписки ждут. Типы получателей ядро не знает: для экрана это `ScreenNews`
+  из `strata-screen`.
 
 ## Жизнь фичи
 

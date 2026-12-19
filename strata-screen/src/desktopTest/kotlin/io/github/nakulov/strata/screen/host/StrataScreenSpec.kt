@@ -9,8 +9,10 @@ import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
 import io.github.nakulov.strata.navigation.command.NavigationCommand
 import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
+import io.github.nakulov.strata.screen.fixture.feature.ScreenTestFeature
 import io.github.nakulov.strata.screen.fixture.feature.ScreenTestNews
 import io.github.nakulov.strata.screen.fixture.news.ScreenTestResult
+import io.github.nakulov.strata.screen.fixture.view.NoNavigationScreen
 import io.github.nakulov.strata.screen.fixture.view.SCREEN_OPEN_LABEL
 import io.github.nakulov.strata.screen.fixture.view.SCREEN_SHOW_LABEL
 import io.github.nakulov.strata.screen.fixture.view.ScreenTestRoute
@@ -19,6 +21,7 @@ import io.github.nakulov.strata.screen.log.StrataScreenLogger
 import io.github.nakulov.strata.screen.viewmodel.VisibilityReason
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
+import io.kotest.matchers.shouldBe
 import io.mockk.confirmVerified
 import io.mockk.excludeRecords
 import io.mockk.mockk
@@ -181,6 +184,27 @@ class StrataScreenSpec : BehaviorSpec({
                     events.onEvent(ScreenTestNews.Shown(count = SCREEN_INITIAL_COUNT))
                     events.onHidden(VisibilityReason.Navigation)
                 }
+            }
+        }
+    }
+    given(name = "действие экрана без переходов меняет состояние") {
+        val feature = ScreenTestFeature(initialCount = SCREEN_INITIAL_COUNT)
+        val holder = makeNoNavigationHolder(
+            NoNavigationScreen(feature, nextCount = SCREEN_RESULT_COUNT),
+            navigationLogger,
+        )
+        `when` {
+            runComposeUiTest {
+                setTestHost(holder, logger, isShown)
+                onNodeWithText(SCREEN_INITIAL_TEXT).performClick()
+                waitForIdle()
+                isShown.value = false
+                waitForIdle()
+            }
+            then {
+                feature.state
+                    .value shouldBe SCREEN_RESULT_COUNT
+                confirmVerified(logger)
             }
         }
     }

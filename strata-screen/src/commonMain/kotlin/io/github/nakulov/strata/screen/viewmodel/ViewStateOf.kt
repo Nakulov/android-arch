@@ -1,6 +1,6 @@
 package io.github.nakulov.strata.screen.viewmodel
 
-import io.github.nakulov.strata.core.Feature
+import io.github.nakulov.strata.core.FeatureHandle
 import io.github.nakulov.strata.screen.view.ViewState
 import kotlinx.coroutines.flow.StateFlow
 
@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.StateFlow
  *
  * ### Как работает
  * Значение есть сразу, дальше оно пересчитывается при каждом изменении фичи. Есть варианты для числа фич от одной до
- * восьми.
+ * восьми. Фичи — свои (`features`) и общие от контейнера (`sharedFeatures`) в любом сочетании.
  *
  * ### Пример
  * ```
@@ -20,13 +20,13 @@ import kotlinx.coroutines.flow.StateFlow
  *
  * @param S1 состояние фичи
  * @param VS состояние View
- * @param feature1 фича из `features` этой ViewModel
+ * @param feature1 фича из `features` или `sharedFeatures` этой ViewModel
  * @param mapFunction по состоянию фичи собирает состояние View
  * @return состояние View для `viewState`
- * @throws IllegalArgumentException если фичи нет в `features`
+ * @throws IllegalArgumentException если фичи нет ни в `features`, ни в `sharedFeatures`
  */
 public fun <S1, VS : ViewState> StrataViewModel<*, *, *, *>.viewStateOf(
-    feature1: Feature<*, S1, *, *>,
+    feature1: FeatureHandle<*, S1>,
     mapFunction: (S1) -> VS,
 ): StateFlow<VS> {
     val source = StateSource(feature1)
@@ -47,15 +47,15 @@ public fun <S1, VS : ViewState> StrataViewModel<*, *, *, *>.viewStateOf(
  * @param S1 состояние первой фичи
  * @param S2 состояние второй фичи
  * @param VS состояние View
- * @param feature1 фича из `features` этой ViewModel
- * @param feature2 фича из `features` этой ViewModel
+ * @param feature1 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature2 фича из `features` или `sharedFeatures` этой ViewModel
  * @param mapFunction по состояниям фич собирает состояние View
  * @return состояние View для `viewState`
- * @throws IllegalArgumentException если какой-то фичи нет в `features`
+ * @throws IllegalArgumentException если какой-то фичи нет ни в `features`, ни в `sharedFeatures`
  */
 public fun <S1, S2, VS : ViewState> StrataViewModel<*, *, *, *>.viewStateOf(
-    feature1: Feature<*, S1, *, *>,
-    feature2: Feature<*, S2, *, *>,
+    feature1: FeatureHandle<*, S1>,
+    feature2: FeatureHandle<*, S2>,
     mapFunction: (S1, S2) -> VS,
 ): StateFlow<VS> {
     val source = StateSource(feature1)
@@ -70,17 +70,17 @@ public fun <S1, S2, VS : ViewState> StrataViewModel<*, *, *, *>.viewStateOf(
  * @param S2 состояние второй фичи
  * @param S3 состояние третьей фичи
  * @param VS состояние View
- * @param feature1 фича из `features` этой ViewModel
- * @param feature2 фича из `features` этой ViewModel
- * @param feature3 фича из `features` этой ViewModel
+ * @param feature1 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature2 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature3 фича из `features` или `sharedFeatures` этой ViewModel
  * @param mapFunction по состояниям фич собирает состояние View
  * @return состояние View для `viewState`
- * @throws IllegalArgumentException если какой-то фичи нет в `features`
+ * @throws IllegalArgumentException если какой-то фичи нет ни в `features`, ни в `sharedFeatures`
  */
 public fun <S1, S2, S3, VS : ViewState> StrataViewModel<*, *, *, *>.viewStateOf(
-    feature1: Feature<*, S1, *, *>,
-    feature2: Feature<*, S2, *, *>,
-    feature3: Feature<*, S3, *, *>,
+    feature1: FeatureHandle<*, S1>,
+    feature2: FeatureHandle<*, S2>,
+    feature3: FeatureHandle<*, S3>,
     mapFunction: (S1, S2, S3) -> VS,
 ): StateFlow<VS> {
     val source = StateSource(feature1)
@@ -100,19 +100,19 @@ public fun <S1, S2, S3, VS : ViewState> StrataViewModel<*, *, *, *>.viewStateOf(
  * @param S3 состояние третьей фичи
  * @param S4 состояние четвёртой фичи
  * @param VS состояние View
- * @param feature1 фича из `features` этой ViewModel
- * @param feature2 фича из `features` этой ViewModel
- * @param feature3 фича из `features` этой ViewModel
- * @param feature4 фича из `features` этой ViewModel
+ * @param feature1 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature2 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature3 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature4 фича из `features` или `sharedFeatures` этой ViewModel
  * @param mapFunction по состояниям фич собирает состояние View
  * @return состояние View для `viewState`
- * @throws IllegalArgumentException если какой-то фичи нет в `features`
+ * @throws IllegalArgumentException если какой-то фичи нет ни в `features`, ни в `sharedFeatures`
  */
 public fun <S1, S2, S3, S4, VS : ViewState> StrataViewModel<*, *, *, *>.viewStateOf(
-    feature1: Feature<*, S1, *, *>,
-    feature2: Feature<*, S2, *, *>,
-    feature3: Feature<*, S3, *, *>,
-    feature4: Feature<*, S4, *, *>,
+    feature1: FeatureHandle<*, S1>,
+    feature2: FeatureHandle<*, S2>,
+    feature3: FeatureHandle<*, S3>,
+    feature4: FeatureHandle<*, S4>,
     mapFunction: (S1, S2, S3, S4) -> VS,
 ): StateFlow<VS> {
     val first = StateSource(feature1)
@@ -139,23 +139,23 @@ public fun <S1, S2, S3, S4, VS : ViewState> StrataViewModel<*, *, *, *>.viewStat
  * @param S4 состояние четвёртой фичи
  * @param S5 состояние пятой фичи
  * @param VS состояние View
- * @param feature1 фича из `features` этой ViewModel
- * @param feature2 фича из `features` этой ViewModel
- * @param feature3 фича из `features` этой ViewModel
- * @param feature4 фича из `features` этой ViewModel
- * @param feature5 фича из `features` этой ViewModel
+ * @param feature1 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature2 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature3 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature4 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature5 фича из `features` или `sharedFeatures` этой ViewModel
  * @param mapFunction по состояниям фич собирает состояние View
  * @return состояние View для `viewState`
- * @throws IllegalArgumentException если какой-то фичи нет в `features`
+ * @throws IllegalArgumentException если какой-то фичи нет ни в `features`, ни в `sharedFeatures`
  */
 // Подавление согласовано в плане: параметров столько, сколько фич плюс функция сборки.
 @Suppress("LongParameterList")
 public fun <S1, S2, S3, S4, S5, VS : ViewState> StrataViewModel<*, *, *, *>.viewStateOf(
-    feature1: Feature<*, S1, *, *>,
-    feature2: Feature<*, S2, *, *>,
-    feature3: Feature<*, S3, *, *>,
-    feature4: Feature<*, S4, *, *>,
-    feature5: Feature<*, S5, *, *>,
+    feature1: FeatureHandle<*, S1>,
+    feature2: FeatureHandle<*, S2>,
+    feature3: FeatureHandle<*, S3>,
+    feature4: FeatureHandle<*, S4>,
+    feature5: FeatureHandle<*, S5>,
     mapFunction: (S1, S2, S3, S4, S5) -> VS,
 ): StateFlow<VS> {
     val first = StateSource(feature1)
@@ -187,25 +187,25 @@ public fun <S1, S2, S3, S4, S5, VS : ViewState> StrataViewModel<*, *, *, *>.view
  * @param S5 состояние пятой фичи
  * @param S6 состояние шестой фичи
  * @param VS состояние View
- * @param feature1 фича из `features` этой ViewModel
- * @param feature2 фича из `features` этой ViewModel
- * @param feature3 фича из `features` этой ViewModel
- * @param feature4 фича из `features` этой ViewModel
- * @param feature5 фича из `features` этой ViewModel
- * @param feature6 фича из `features` этой ViewModel
+ * @param feature1 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature2 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature3 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature4 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature5 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature6 фича из `features` или `sharedFeatures` этой ViewModel
  * @param mapFunction по состояниям фич собирает состояние View
  * @return состояние View для `viewState`
- * @throws IllegalArgumentException если какой-то фичи нет в `features`
+ * @throws IllegalArgumentException если какой-то фичи нет ни в `features`, ни в `sharedFeatures`
  */
 // Подавление согласовано в плане: параметров столько, сколько фич плюс функция сборки.
 @Suppress("LongParameterList")
 public fun <S1, S2, S3, S4, S5, S6, VS : ViewState> StrataViewModel<*, *, *, *>.viewStateOf(
-    feature1: Feature<*, S1, *, *>,
-    feature2: Feature<*, S2, *, *>,
-    feature3: Feature<*, S3, *, *>,
-    feature4: Feature<*, S4, *, *>,
-    feature5: Feature<*, S5, *, *>,
-    feature6: Feature<*, S6, *, *>,
+    feature1: FeatureHandle<*, S1>,
+    feature2: FeatureHandle<*, S2>,
+    feature3: FeatureHandle<*, S3>,
+    feature4: FeatureHandle<*, S4>,
+    feature5: FeatureHandle<*, S5>,
+    feature6: FeatureHandle<*, S6>,
     mapFunction: (S1, S2, S3, S4, S5, S6) -> VS,
 ): StateFlow<VS> {
     val first = StateSource(feature1)
@@ -242,27 +242,27 @@ public fun <S1, S2, S3, S4, S5, S6, VS : ViewState> StrataViewModel<*, *, *, *>.
  * @param S6 состояние шестой фичи
  * @param S7 состояние седьмой фичи
  * @param VS состояние View
- * @param feature1 фича из `features` этой ViewModel
- * @param feature2 фича из `features` этой ViewModel
- * @param feature3 фича из `features` этой ViewModel
- * @param feature4 фича из `features` этой ViewModel
- * @param feature5 фича из `features` этой ViewModel
- * @param feature6 фича из `features` этой ViewModel
- * @param feature7 фича из `features` этой ViewModel
+ * @param feature1 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature2 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature3 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature4 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature5 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature6 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature7 фича из `features` или `sharedFeatures` этой ViewModel
  * @param mapFunction по состояниям фич собирает состояние View
  * @return состояние View для `viewState`
- * @throws IllegalArgumentException если какой-то фичи нет в `features`
+ * @throws IllegalArgumentException если какой-то фичи нет ни в `features`, ни в `sharedFeatures`
  */
 // Подавление согласовано в плане: параметров столько, сколько фич плюс функция сборки.
 @Suppress("LongParameterList")
 public fun <S1, S2, S3, S4, S5, S6, S7, VS : ViewState> StrataViewModel<*, *, *, *>.viewStateOf(
-    feature1: Feature<*, S1, *, *>,
-    feature2: Feature<*, S2, *, *>,
-    feature3: Feature<*, S3, *, *>,
-    feature4: Feature<*, S4, *, *>,
-    feature5: Feature<*, S5, *, *>,
-    feature6: Feature<*, S6, *, *>,
-    feature7: Feature<*, S7, *, *>,
+    feature1: FeatureHandle<*, S1>,
+    feature2: FeatureHandle<*, S2>,
+    feature3: FeatureHandle<*, S3>,
+    feature4: FeatureHandle<*, S4>,
+    feature5: FeatureHandle<*, S5>,
+    feature6: FeatureHandle<*, S6>,
+    feature7: FeatureHandle<*, S7>,
     mapFunction: (S1, S2, S3, S4, S5, S6, S7) -> VS,
 ): StateFlow<VS> {
     val first = StateSource(feature1)
@@ -301,29 +301,29 @@ public fun <S1, S2, S3, S4, S5, S6, S7, VS : ViewState> StrataViewModel<*, *, *,
  * @param S7 состояние седьмой фичи
  * @param S8 состояние восьмой фичи
  * @param VS состояние View
- * @param feature1 фича из `features` этой ViewModel
- * @param feature2 фича из `features` этой ViewModel
- * @param feature3 фича из `features` этой ViewModel
- * @param feature4 фича из `features` этой ViewModel
- * @param feature5 фича из `features` этой ViewModel
- * @param feature6 фича из `features` этой ViewModel
- * @param feature7 фича из `features` этой ViewModel
- * @param feature8 фича из `features` этой ViewModel
+ * @param feature1 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature2 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature3 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature4 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature5 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature6 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature7 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature8 фича из `features` или `sharedFeatures` этой ViewModel
  * @param mapFunction по состояниям фич собирает состояние View
  * @return состояние View для `viewState`
- * @throws IllegalArgumentException если какой-то фичи нет в `features`
+ * @throws IllegalArgumentException если какой-то фичи нет ни в `features`, ни в `sharedFeatures`
  */
 // Подавление согласовано в плане: параметров столько, сколько фич плюс функция сборки.
 @Suppress("LongParameterList")
 public fun <S1, S2, S3, S4, S5, S6, S7, S8, VS : ViewState> StrataViewModel<*, *, *, *>.viewStateOf(
-    feature1: Feature<*, S1, *, *>,
-    feature2: Feature<*, S2, *, *>,
-    feature3: Feature<*, S3, *, *>,
-    feature4: Feature<*, S4, *, *>,
-    feature5: Feature<*, S5, *, *>,
-    feature6: Feature<*, S6, *, *>,
-    feature7: Feature<*, S7, *, *>,
-    feature8: Feature<*, S8, *, *>,
+    feature1: FeatureHandle<*, S1>,
+    feature2: FeatureHandle<*, S2>,
+    feature3: FeatureHandle<*, S3>,
+    feature4: FeatureHandle<*, S4>,
+    feature5: FeatureHandle<*, S5>,
+    feature6: FeatureHandle<*, S6>,
+    feature7: FeatureHandle<*, S7>,
+    feature8: FeatureHandle<*, S8>,
     mapFunction: (S1, S2, S3, S4, S5, S6, S7, S8) -> VS,
 ): StateFlow<VS> {
     val first = StateSource(feature1)

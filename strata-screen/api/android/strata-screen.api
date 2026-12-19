@@ -35,10 +35,23 @@ public abstract interface class io/github/nakulov/strata/screen/log/StrataScreen
 	public abstract fun warn (Ljava/lang/String;)V
 }
 
-public abstract interface class io/github/nakulov/strata/screen/news/NavigationNews {
+public abstract interface class io/github/nakulov/strata/screen/news/FeatureNews : io/github/nakulov/strata/screen/news/ScreenNews {
+}
+
+public abstract interface class io/github/nakulov/strata/screen/news/NavigationNews : io/github/nakulov/strata/screen/news/ScreenNews {
 }
 
 public abstract interface class io/github/nakulov/strata/screen/news/NoEvents : io/github/nakulov/strata/screen/news/ViewNews {
+}
+
+public abstract interface class io/github/nakulov/strata/screen/news/NoNavigation : io/github/nakulov/strata/screen/news/NavigationNews {
+}
+
+public final class io/github/nakulov/strata/screen/news/NoNavigationRouter : io/github/nakulov/strata/screen/news/Router {
+	public static final field $stable I
+	public fun <init> (Lio/github/nakulov/strata/screen/log/StrataScreenLogger;)V
+	public synthetic fun onNavigation (Lio/github/nakulov/strata/screen/news/NavigationNews;)V
+	public fun onNavigation (Lio/github/nakulov/strata/screen/news/NoNavigation;)V
 }
 
 public abstract class io/github/nakulov/strata/screen/news/Router {
@@ -48,7 +61,10 @@ public abstract class io/github/nakulov/strata/screen/news/Router {
 	public fun onResult (Lio/github/nakulov/strata/navigation/NavigationResult;Ljava/lang/Object;)V
 }
 
-public abstract interface class io/github/nakulov/strata/screen/news/ViewNews {
+public abstract interface class io/github/nakulov/strata/screen/news/ScreenNews : io/github/nakulov/strata/core/news/News {
+}
+
+public abstract interface class io/github/nakulov/strata/screen/news/ViewNews : io/github/nakulov/strata/screen/news/ScreenNews {
 }
 
 public final class io/github/nakulov/strata/screen/view/NoActions : io/github/nakulov/strata/screen/view/ViewActions {
@@ -82,7 +98,8 @@ public abstract interface annotation class io/github/nakulov/strata/screen/viewm
 
 public abstract class io/github/nakulov/strata/screen/viewmodel/StrataViewModel : androidx/lifecycle/ViewModel {
 	public static final field $stable I
-	public fun <init> (Ljava/util/List;Lkotlin/reflect/KClass;)V
+	public fun <init> (Ljava/util/List;Ljava/util/List;Lkotlin/reflect/KClass;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Lkotlin/reflect/KClass;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun connect (Landroidx/lifecycle/SavedStateHandle;Lio/github/nakulov/strata/screen/news/Router;Lio/github/nakulov/strata/screen/log/StrataScreenLogger;)V
 	public final fun dispatchHidden (Lio/github/nakulov/strata/screen/viewmodel/VisibilityReason;)V
 	public final fun dispatchVisible ()V
@@ -91,19 +108,19 @@ public abstract class io/github/nakulov/strata/screen/viewmodel/StrataViewModel 
 	public abstract fun getViewState ()Lkotlinx/coroutines/flow/StateFlow;
 	protected fun onCreate ()V
 	protected fun onHidden (Lio/github/nakulov/strata/screen/viewmodel/VisibilityReason;)V
-	protected fun onNews (Ljava/lang/Object;)V
+	protected fun onNews (Lio/github/nakulov/strata/screen/news/FeatureNews;)V
 	protected fun onVisible (Lio/github/nakulov/strata/screen/viewmodel/VisibilityReason;)V
 }
 
 public final class io/github/nakulov/strata/screen/viewmodel/ViewStateOfKt {
-	public static final fun viewStateOf (Lio/github/nakulov/strata/screen/viewmodel/StrataViewModel;Lio/github/nakulov/strata/core/Feature;Lio/github/nakulov/strata/core/Feature;Lio/github/nakulov/strata/core/Feature;Lio/github/nakulov/strata/core/Feature;Lio/github/nakulov/strata/core/Feature;Lio/github/nakulov/strata/core/Feature;Lio/github/nakulov/strata/core/Feature;Lio/github/nakulov/strata/core/Feature;Lkotlin/jvm/functions/Function8;)Lkotlinx/coroutines/flow/StateFlow;
-	public static final fun viewStateOf (Lio/github/nakulov/strata/screen/viewmodel/StrataViewModel;Lio/github/nakulov/strata/core/Feature;Lio/github/nakulov/strata/core/Feature;Lio/github/nakulov/strata/core/Feature;Lio/github/nakulov/strata/core/Feature;Lio/github/nakulov/strata/core/Feature;Lio/github/nakulov/strata/core/Feature;Lio/github/nakulov/strata/core/Feature;Lkotlin/jvm/functions/Function7;)Lkotlinx/coroutines/flow/StateFlow;
-	public static final fun viewStateOf (Lio/github/nakulov/strata/screen/viewmodel/StrataViewModel;Lio/github/nakulov/strata/core/Feature;Lio/github/nakulov/strata/core/Feature;Lio/github/nakulov/strata/core/Feature;Lio/github/nakulov/strata/core/Feature;Lio/github/nakulov/strata/core/Feature;Lio/github/nakulov/strata/core/Feature;Lkotlin/jvm/functions/Function6;)Lkotlinx/coroutines/flow/StateFlow;
-	public static final fun viewStateOf (Lio/github/nakulov/strata/screen/viewmodel/StrataViewModel;Lio/github/nakulov/strata/core/Feature;Lio/github/nakulov/strata/core/Feature;Lio/github/nakulov/strata/core/Feature;Lio/github/nakulov/strata/core/Feature;Lio/github/nakulov/strata/core/Feature;Lkotlin/jvm/functions/Function5;)Lkotlinx/coroutines/flow/StateFlow;
-	public static final fun viewStateOf (Lio/github/nakulov/strata/screen/viewmodel/StrataViewModel;Lio/github/nakulov/strata/core/Feature;Lio/github/nakulov/strata/core/Feature;Lio/github/nakulov/strata/core/Feature;Lio/github/nakulov/strata/core/Feature;Lkotlin/jvm/functions/Function4;)Lkotlinx/coroutines/flow/StateFlow;
-	public static final fun viewStateOf (Lio/github/nakulov/strata/screen/viewmodel/StrataViewModel;Lio/github/nakulov/strata/core/Feature;Lio/github/nakulov/strata/core/Feature;Lio/github/nakulov/strata/core/Feature;Lkotlin/jvm/functions/Function3;)Lkotlinx/coroutines/flow/StateFlow;
-	public static final fun viewStateOf (Lio/github/nakulov/strata/screen/viewmodel/StrataViewModel;Lio/github/nakulov/strata/core/Feature;Lio/github/nakulov/strata/core/Feature;Lkotlin/jvm/functions/Function2;)Lkotlinx/coroutines/flow/StateFlow;
-	public static final fun viewStateOf (Lio/github/nakulov/strata/screen/viewmodel/StrataViewModel;Lio/github/nakulov/strata/core/Feature;Lkotlin/jvm/functions/Function1;)Lkotlinx/coroutines/flow/StateFlow;
+	public static final fun viewStateOf (Lio/github/nakulov/strata/screen/viewmodel/StrataViewModel;Lio/github/nakulov/strata/core/FeatureHandle;Lio/github/nakulov/strata/core/FeatureHandle;Lio/github/nakulov/strata/core/FeatureHandle;Lio/github/nakulov/strata/core/FeatureHandle;Lio/github/nakulov/strata/core/FeatureHandle;Lio/github/nakulov/strata/core/FeatureHandle;Lio/github/nakulov/strata/core/FeatureHandle;Lio/github/nakulov/strata/core/FeatureHandle;Lkotlin/jvm/functions/Function8;)Lkotlinx/coroutines/flow/StateFlow;
+	public static final fun viewStateOf (Lio/github/nakulov/strata/screen/viewmodel/StrataViewModel;Lio/github/nakulov/strata/core/FeatureHandle;Lio/github/nakulov/strata/core/FeatureHandle;Lio/github/nakulov/strata/core/FeatureHandle;Lio/github/nakulov/strata/core/FeatureHandle;Lio/github/nakulov/strata/core/FeatureHandle;Lio/github/nakulov/strata/core/FeatureHandle;Lio/github/nakulov/strata/core/FeatureHandle;Lkotlin/jvm/functions/Function7;)Lkotlinx/coroutines/flow/StateFlow;
+	public static final fun viewStateOf (Lio/github/nakulov/strata/screen/viewmodel/StrataViewModel;Lio/github/nakulov/strata/core/FeatureHandle;Lio/github/nakulov/strata/core/FeatureHandle;Lio/github/nakulov/strata/core/FeatureHandle;Lio/github/nakulov/strata/core/FeatureHandle;Lio/github/nakulov/strata/core/FeatureHandle;Lio/github/nakulov/strata/core/FeatureHandle;Lkotlin/jvm/functions/Function6;)Lkotlinx/coroutines/flow/StateFlow;
+	public static final fun viewStateOf (Lio/github/nakulov/strata/screen/viewmodel/StrataViewModel;Lio/github/nakulov/strata/core/FeatureHandle;Lio/github/nakulov/strata/core/FeatureHandle;Lio/github/nakulov/strata/core/FeatureHandle;Lio/github/nakulov/strata/core/FeatureHandle;Lio/github/nakulov/strata/core/FeatureHandle;Lkotlin/jvm/functions/Function5;)Lkotlinx/coroutines/flow/StateFlow;
+	public static final fun viewStateOf (Lio/github/nakulov/strata/screen/viewmodel/StrataViewModel;Lio/github/nakulov/strata/core/FeatureHandle;Lio/github/nakulov/strata/core/FeatureHandle;Lio/github/nakulov/strata/core/FeatureHandle;Lio/github/nakulov/strata/core/FeatureHandle;Lkotlin/jvm/functions/Function4;)Lkotlinx/coroutines/flow/StateFlow;
+	public static final fun viewStateOf (Lio/github/nakulov/strata/screen/viewmodel/StrataViewModel;Lio/github/nakulov/strata/core/FeatureHandle;Lio/github/nakulov/strata/core/FeatureHandle;Lio/github/nakulov/strata/core/FeatureHandle;Lkotlin/jvm/functions/Function3;)Lkotlinx/coroutines/flow/StateFlow;
+	public static final fun viewStateOf (Lio/github/nakulov/strata/screen/viewmodel/StrataViewModel;Lio/github/nakulov/strata/core/FeatureHandle;Lio/github/nakulov/strata/core/FeatureHandle;Lkotlin/jvm/functions/Function2;)Lkotlinx/coroutines/flow/StateFlow;
+	public static final fun viewStateOf (Lio/github/nakulov/strata/screen/viewmodel/StrataViewModel;Lio/github/nakulov/strata/core/FeatureHandle;Lkotlin/jvm/functions/Function1;)Lkotlinx/coroutines/flow/StateFlow;
 }
 
 public final class io/github/nakulov/strata/screen/viewmodel/VisibilityReason : java/lang/Enum {
