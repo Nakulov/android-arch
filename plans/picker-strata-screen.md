@@ -107,7 +107,7 @@ PR 4 — 20 файлов; перенос `PickerRoute.kt` и удаление с
 - PR 2: акторы примеров без своих копий обработчика
   - [x] Задача 2: акторы модулей с порогом ниже 100
   - [x] Задача 3: акторы `tabs` и `app-android`
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 3: данные контракта выбора цвета в `api/model/`
   - [ ] Задача 4: перенос `PickerInput` и `PickerResult`
   - [ ] Приёмка
@@ -515,9 +515,9 @@ class SessionActor : Actor<SessionAction, SessionState, SessionAction>() {
 - [x] 4. Коммит — четыре актора
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `! git grep -nE 'fun <reified A.*(passThrough|echo)\(|flowOf\(action\)' -- sample ':!sample/windows'` — пустой вывод, код выхода 0
-- [ ] Что даёт этот PR — проверено: локальных `passThrough` и `echo` в примерах нет
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Запустить `! git grep -nE 'fun <reified A.*(passThrough|echo)\(|flowOf\(action\)' -- sample ':!sample/windows'` — пустой вывод, код выхода 0
+- [x] Что даёт этот PR — проверено: локальных `passThrough` и `echo` в примерах нет
 
 ## PR 3: данные контракта выбора цвета в `api/model/`
 **Объём:** перенос 5 файлов, импорты в 8 файлах
