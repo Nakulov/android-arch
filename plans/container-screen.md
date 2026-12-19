@@ -139,7 +139,7 @@
   - [x] Задача 9: Экран заметки
   - [x] Приёмка
 - PR 5: страница на `StrataScreen`
-  - [ ] Задача 10: Фича и Router страницы
+  - [x] Задача 10: Фича и Router страницы
   - [ ] Задача 11: Экран страницы
   - [ ] Приёмка
 - PR 6: оболочка вкладок на `StrataContainerScreen`
@@ -1853,7 +1853,7 @@
 - Создать: `<tabs>/page/router/PageNavigation.kt`, `PageRouter.kt`; `<tabs>/page/view/PageActions.kt`
 - Создать: `<tabsTest>/page/feature/page/PageFeatureSpec.kt`, `PageFeatureSpecData.kt`, `<tabsTest>/page/feature/page/saving/PageSaverSpec.kt`, `PageSaverSpecData.kt`, `<tabsTest>/page/router/PageRouterSpec.kt`
 
-- [ ] 1. Тест: счёт, глубина следующей страницы, заметка, сохранение.
+- [x] 1. Тест: счёт, глубина следующей страницы, заметка, сохранение.
 
   `PageFeatureSpecData.kt`:
   ```kotlin
@@ -2046,7 +2046,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код.
+- [x] 2. Минимальный код.
 
   `PageAction.kt`:
   ```kotlin
@@ -2257,9 +2257,9 @@
       fun openNote()
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:tabs:desktopTest --tests '*PageFeatureSpec*' --tests '*PageSaverSpec*' --tests '*PageRouterSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:tabs:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Фича и Router страницы вкладки»
+- [x] 3. Запустить `./gradlew :sample:tabs:desktopTest --tests '*PageFeatureSpec*' --tests '*PageSaverSpec*' --tests '*PageRouterSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:tabs:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Фича и Router страницы вкладки»
 
 ### Задача 11: Экран страницы
 Рефакторинг: сценарии счёта и перехода вглубь остаются с прежними проверками.
