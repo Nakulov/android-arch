@@ -4,8 +4,11 @@ import androidx.navigation3.runtime.metadata
 import io.github.nakulov.strata.navigation.screen.Presentation
 
 /**
- * Экран-деталь: на широком окне стоит справа от ближайшего списка под ним в том же стеке. Между ними — только другие
- * детали; списка под деталью нет — она занимает всё окно.
+ * Помечает экран как деталь. На широком окне он стоит справа от списка.
+ *
+ * ### Как работает
+ * Список — ближайший под деталью экран с [ListPanePresentation] в том же стеке. Между ними могут лежать только другие
+ * детали. Если списка нет, деталь занимает всё окно. Рядом экраны ставит `rememberListDetailStrategy`.
  */
 public data object DetailPanePresentation : Presentation {
 

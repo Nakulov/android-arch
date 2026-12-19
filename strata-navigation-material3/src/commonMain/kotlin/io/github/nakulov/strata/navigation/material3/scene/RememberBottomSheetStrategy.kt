@@ -13,10 +13,23 @@ import io.github.nakulov.strata.navigation.Route
 import io.github.nakulov.strata.navigation.material3.style.BottomSheetStyle
 
 /**
- * Стратегия показа экранов с `BottomSheetPresentation` в `ModalBottomSheet` — для `StrataNavHost(sceneStrategies = …)`.
- * Оформление — одно на все sheet приложения, по умолчанию из `MaterialTheme`: [shape] — форма, [containerColor] — фон,
- * [maxWidth] — максимальная ширина, [dragHandleAction] — полоска, `null` — без неё. Смена оформления видна и в
- * открытом sheet. Вызывай внутри `MaterialTheme` приложения.
+ * Создаёт стратегию, которая показывает экраны с `BottomSheetPresentation` в bottom sheet Material3.
+ *
+ * ### Как работает
+ * Оформление одно на все sheet приложения. Если оно изменилось, меняется и открытый sheet. Значения по умолчанию
+ * берутся из темы, поэтому функцию вызывают внутри `MaterialTheme`. Если под sheet нет другого экрана, он занимает
+ * всё окно.
+ *
+ * ### Пример
+ * ```
+ * StrataNavHost(holder, sceneStrategies = listOf(rememberBottomSheetStrategy()))
+ * ```
+ *
+ * @param shape форма sheet
+ * @param containerColor цвет фона
+ * @param maxWidth наибольшая ширина на широком окне
+ * @param dragHandleAction рисует полоску сверху; `null` — без полоски
+ * @return стратегия для `StrataNavHost`
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

@@ -9,9 +9,18 @@ import androidx.navigation3.scene.SceneStrategy
 import io.github.nakulov.strata.navigation.Route
 
 /**
- * Стратегия «список + деталь» для `StrataNavHost(sceneStrategies = …)`: на окне от 840 dp экран с
- * `ListPanePresentation` и открытая над ним деталь с `DetailPanePresentation` стоят рядом, на узком — по одному.
- * «Назад» на любом окне снимает одну запись.
+ * Создаёт стратегию, которая на широком окне ставит список и деталь рядом.
+ *
+ * ### Как работает
+ * Широкое окно — от 840 dp. На нём рядом стоят экран с `ListPanePresentation` и открытая над ним деталь с
+ * `DetailPanePresentation`. На узком окне экраны открываются по одному. «Назад» в обоих случаях закрывает один экран.
+ *
+ * ### Пример
+ * ```
+ * StrataNavHost(holder, sceneStrategies = listOf(rememberListDetailStrategy()))
+ * ```
+ *
+ * @return стратегия для `StrataNavHost`; меняется вместе с размером окна
  */
 @OptIn(ExperimentalMaterial3AdaptiveApi::class)
 @Composable
