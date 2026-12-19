@@ -107,9 +107,9 @@ PR 3:
   - [x] Задача 5: Документация экрана
   - [x] Приёмка
 - PR 3: News любой фичи ограничены маркером `News`
-  - [ ] Задача 6: Граница `NEWS : News`
-  - [ ] Задача 7: README ядра
-  - [ ] Приёмка
+  - [x] Задача 6: Граница `NEWS : News`
+  - [x] Задача 7: README ядра
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Нет.
@@ -471,7 +471,7 @@ PR 3:
 
 Одним коммитом: граница ядра сразу ломает `Feature.test` и фикстуры с News типа `Int`. Поведение прежнее, проверки те же.
 
-- [ ] 1. Тесты `strata-core`. Создать `TestNews.kt`:
+- [x] 1. Тесты `strata-core`. Создать `TestNews.kt`:
   ```kotlin
   package io.github.nakulov.strata.core.fixture
 
@@ -539,7 +539,7 @@ PR 3:
                .news
        }
   ```
-- [ ] 2. Тесты `strata-core-test`. Создать `StepNews.kt`:
+- [x] 2. Тесты `strata-core-test`. Создать `StepNews.kt`:
   ```kotlin
   package io.github.nakulov.strata.core.test
 
@@ -567,7 +567,7 @@ PR 3:
   -                verifySequence { newsConsumer(listOf(STEP_EFFECT)) }
   +                verifySequence { newsConsumer(listOf(StepNews(step = STEP_EFFECT))) }
   ```
-- [ ] 3. Граница. `Feature.kt`:
+- [x] 3. Граница. `Feature.kt`:
   ```diff
    import io.github.nakulov.strata.core.log.createPlatformLogger
   +import io.github.nakulov.strata.core.news.News
@@ -618,17 +618,17 @@ PR 3:
   -public fun <ACTION : Action, STATE, EFFECT : Any, NEWS : Any> Feature<ACTION, STATE, EFFECT, NEWS>.test(
   +public fun <ACTION : Action, STATE, EFFECT : Any, NEWS : News> Feature<ACTION, STATE, EFFECT, NEWS>.test(
   ```
-- [ ] 4. Запустить `./gradlew :strata-core:updateLegacyAbi` — `BUILD SUCCESSFUL`, в обоих дампах `Reaction$Out` с `getNews ()Lio/github/nakulov/strata/core/news/News;`
-- [ ] 5. Запустить `./gradlew :strata-core:desktopTest :strata-core-test:desktopTest` — `BUILD SUCCESSFUL`
-- [ ] 6. Запустить `./gradlew :strata-core:check :strata-core-test:check` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит — код, тесты и дампы вместе
+- [x] 4. Запустить `./gradlew :strata-core:updateLegacyAbi` — `BUILD SUCCESSFUL`, в обоих дампах `Reaction$Out` с `getNews ()Lio/github/nakulov/strata/core/news/News;`
+- [x] 5. Запустить `./gradlew :strata-core:desktopTest :strata-core-test:desktopTest` — `BUILD SUCCESSFUL`
+- [x] 6. Запустить `./gradlew :strata-core:check :strata-core-test:check` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит — код, тесты и дампы вместе
 
 ### Задача 7: README ядра
 - Изменить: `strata-core/README.md:8-25,62` — маркер `News`
 
 Тест: не применим — текст.
 
-- [ ] 1. Пример в «Частях фичи»: объявить News фичи между `SearchAction` и `SearchActor` — без него `Feature<…, SearchNews>` ниже не компилируется:
+- [x] 1. Пример в «Частях фичи»: объявить News фичи между `SearchAction` и `SearchActor` — без него `Feature<…, SearchNews>` ниже не компилируется:
   ```diff
        data object Retry : SearchAction, Internal
    }
@@ -640,7 +640,7 @@ PR 3:
   +
    class SearchActor(
   ```
-- [ ] 2. Таблица «Части фичи» и раздел «Доставка»:
+- [x] 2. Таблица «Части фичи» и раздел «Доставка»:
   ```diff
    | `PreProcessor` / `PostProcessor` | Реакции на Effect до и после Reducer: `Out(news)` наружу, `Next(internal)` обратно в Actor |
   +| `News` | Маркер сообщений фичи за её границу; тип News фичи — его наследник, другой тип не компилируется |
@@ -651,11 +651,11 @@ PR 3:
   +- `news` — для одного получателя; News до подписки ждут. Типы получателей ядро не знает: для экрана это `ScreenNews`
   +  из `strata-screen`.
   ```
-- [ ] 3. Коммит
+- [x] 3. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] News без получателя не компилируется — разовая проверка, файл не коммитить. Создать `strata-screen/src/desktopTest/kotlin/io/github/nakulov/strata/screen/viewmodel/LostNewsCheck.kt`:
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] News без получателя не компилируется — разовая проверка, файл не коммитить. Создать `strata-screen/src/desktopTest/kotlin/io/github/nakulov/strata/screen/viewmodel/LostNewsCheck.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.viewmodel
 
@@ -679,7 +679,7 @@ PR 3:
   }
   ```
   Выполнить `./gradlew :strata-screen:compileTestKotlinDesktop` — сборка падает с двумя ошибками: `Argument type mismatch: actual type is 'List<Feature<ScreenTestAction, Int, ScreenTestAction, News>>', but 'List<Feature<*, *, *, out ScreenNews>>' was expected` и `Type argument is not within its bounds … must be subtype of 'News', but actual: 'String'`. Затем удалить `LostNewsCheck.kt`
-- [ ] Критерии цели из «Обзора» закрыты: 1 и 2 — разовой проверкой выше, 3 — приёмкой PR 2, 4 — `./gradlew build`
+- [x] Критерии цели из «Обзора» закрыты: 1 и 2 — разовой проверкой выше, 3 — приёмкой PR 2, 4 — `./gradlew build`
 
 ## Открыто
 Нет.

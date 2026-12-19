@@ -2,6 +2,7 @@ package io.github.nakulov.strata.core.test
 
 import io.github.nakulov.strata.core.Feature
 import io.github.nakulov.strata.core.action.Action
+import io.github.nakulov.strata.core.news.News
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
@@ -26,7 +27,7 @@ import kotlinx.coroutines.test.UnconfinedTestDispatcher
  * ```
  */
 @OptIn(ExperimentalCoroutinesApi::class)
-public fun <ACTION : Action, STATE, EFFECT : Any, NEWS : Any> Feature<ACTION, STATE, EFFECT, NEWS>.test(
+public fun <ACTION : Action, STATE, EFFECT : Any, NEWS : News> Feature<ACTION, STATE, EFFECT, NEWS>.test(
     scope: TestScope,
     scenarioConsumer: Feature<ACTION, STATE, EFFECT, NEWS>.(news: List<NEWS>) -> Unit,
 ) {
