@@ -96,7 +96,7 @@ PR 2 — экран на общей фиче:
 - PR 1: экран без переходов обходится без своего Router
   - [x] Задача 1: `NoNavigation` и `NoNavigationRouter`
   - [x] Задача 2: экран без переходов в README
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 2: экран внутри контейнера строит состояние из общей фичи
   - [ ] Задача 3: `sharedFeatures` и `viewStateOf` для `FeatureHandle`
   - [ ] Задача 4: общая фича в README и SCREEN-9
@@ -380,11 +380,11 @@ PR 2 — экран на общей фиче:
 - [x] 2. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `git diff --quiet origin/dev...HEAD -- sample` — код выхода 0: сэмплы не изменены
-- [ ] Что даёт этот PR — проверено: К1, К2
-- [ ] Крайние случаи обработаны: чужая News, результат сверху
-- [ ] Документация: раздел «Router» в `strata-screen/README.md`
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Запустить `git diff --quiet origin/dev...HEAD -- sample` — код выхода 0: сэмплы не изменены
+- [x] Что даёт этот PR — проверено: К1, К2
+- [x] Крайние случаи обработаны: чужая News, результат сверху
+- [x] Документация: раздел «Router» в `strata-screen/README.md`
 
 ## PR 2: экран внутри контейнера строит состояние из общей фичи
 **Объём:** `StrataViewModel`, `StateSource`, `ViewStateOf`, их тесты, README, `screen-layout.md`, описание API; ≈ 11 файлов
