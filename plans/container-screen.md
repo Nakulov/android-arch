@@ -143,7 +143,7 @@
   - [x] Задача 11: Экран страницы
   - [x] Приёмка
 - PR 6: оболочка вкладок на `StrataContainerScreen`
-  - [ ] Задача 12: Фича и Router оболочки
+  - [x] Задача 12: Фича и Router оболочки
   - [ ] Задача 13: Панель вкладок
   - [ ] Задача 14: Экран оболочки
   - [ ] Приёмка
@@ -2438,7 +2438,7 @@
 - Создать: `<tabs>/shell/router/TabsNavigation.kt`, `TabsRouter.kt`; `<tabs>/shell/view/TabsActions.kt`
 - Создать: `<tabsTest>/shell/feature/tabs/TabsFeatureSpec.kt`, `<tabsTest>/shell/router/TabsRouterSpec.kt`
 
-- [ ] 1. Тест: выбор вкладки.
+- [x] 1. Тест: выбор вкладки.
 
   `TabsFeatureSpec.kt`:
   ```kotlin
@@ -2524,7 +2524,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код.
+- [x] 2. Минимальный код.
 
   `TabItem.kt`:
   ```kotlin
@@ -2665,9 +2665,9 @@
       fun selectTab(tab: Route)
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:tabs:desktopTest --tests '*TabsFeatureSpec*' --tests '*TabsRouterSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:tabs:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Фича и Router оболочки вкладок»
+- [x] 3. Запустить `./gradlew :sample:tabs:desktopTest --tests '*TabsFeatureSpec*' --tests '*TabsRouterSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:tabs:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Фича и Router оболочки вкладок»
 
 ### Задача 13: Панель вкладок
 - Создать: `<tabs>/shell/view/TabsPanel.kt` — ряд вкладок с подсветкой
