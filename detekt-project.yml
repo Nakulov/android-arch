@@ -13,6 +13,7 @@ comments:
       - '**/strata-navigation-test/src/*Main/**'
       - '**/strata-navigation-adaptive/src/*Main/**'
       - '**/strata-navigation-material3/src/*Main/**'
+      - '**/strata-screen/src/*Main/**'
     excludes: []
     searchInProtectedClass: true
     ignoreDefaultCompanionObject: true
