@@ -11,7 +11,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".payment.PaymentActivity"
+            android:name=".payment.main.PaymentActivity"
             android:exported="false" />
     </application>
 </manifest>

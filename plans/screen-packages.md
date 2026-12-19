@@ -129,7 +129,7 @@
   - [x] Задача 11: Модуль `counter` со спеками
   - [x] Приёмка
 - PR 8: `payment` по правилу
-  - [ ] Задача 12: `payment` по правилу
+  - [x] Задача 12: `payment` по правилу
   - [ ] Приёмка
 - PR 9: `payment` отдельным модулем
   - [ ] Задача 13: Модуль `payment` со спеками
@@ -1948,7 +1948,7 @@ fun createCounterScreens(picker: CounterPickerContract): Set<ScreenFactory<*>> {
 - Изменить: `PaymentContract.kt` — остаётся в корне, публичный
 - Изменить: `sample/app-android/src/main/AndroidManifest.xml:14` — имя Activity
 
-- [ ] 1. Перенести файлы, добавить `internal`, создать и заменить:
+- [x] 1. Перенести файлы, добавить `internal`, создать и заменить:
 
 `main/router/PaymentIntentFormat.kt`:
 ```kotlin
@@ -2074,8 +2074,8 @@ internal fun PaymentConfirm() {
 
   - `main/router/PaymentRouter.kt`: `PaymentContract.createPaidIntent(news.orderId)` → `PaymentIntentFormat.createPaidIntent(news.orderId)`.
   - Манифест: `android:name=".payment.PaymentActivity"` → `android:name=".payment.main.PaymentActivity"`.
-- [ ] 2. Запустить `./gradlew :sample:app-android:build` — `BUILD SUCCESSFUL`
-- [ ] 3. Коммит
+- [x] 2. Запустить `./gradlew :sample:app-android:build` — `BUILD SUCCESSFUL`
+- [x] 3. Коммит
 
 ### Приёмка
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`

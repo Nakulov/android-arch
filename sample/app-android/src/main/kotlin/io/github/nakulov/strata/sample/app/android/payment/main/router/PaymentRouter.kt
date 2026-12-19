@@ -1,11 +1,12 @@
-package io.github.nakulov.strata.sample.app.android.payment
+package io.github.nakulov.strata.sample.app.android.payment.main.router
 
+import io.github.nakulov.strata.sample.app.android.payment.main.view.PaymentActions
 import io.github.nakulov.strata.screen.host.ActivityCloser
 import io.github.nakulov.strata.screen.log.StrataScreenLogger
 import io.github.nakulov.strata.screen.news.Router
 
 // Закрытие с результатом — через ActivityCloser: closer приходит заново с Router в каждом onCreate.
-class PaymentRouter(
+internal class PaymentRouter(
     private val closer: ActivityCloser,
     logger: StrataScreenLogger,
 ) : Router<PaymentNavigation, PaymentActions>(
@@ -15,7 +16,7 @@ class PaymentRouter(
 
     override fun onNavigation(news: PaymentNavigation) {
         when (news) {
-            is PaymentNavigation.Paid -> closer.close(PaymentContract.createPaidIntent(news.orderId))
+            is PaymentNavigation.Paid -> closer.close(PaymentIntentFormat.createPaidIntent(news.orderId))
             is PaymentNavigation.Cancelled -> closer.close()
         }
     }

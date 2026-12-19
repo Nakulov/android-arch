@@ -1,11 +1,12 @@
-package io.github.nakulov.strata.sample.app.android.payment
+package io.github.nakulov.strata.sample.app.android.payment.main.feature.payment
 
 import io.github.nakulov.strata.core.actor.Actor
 import io.github.nakulov.strata.core.actor.Strategy
+import io.github.nakulov.strata.sample.app.android.payment.main.feature.payment.model.PaymentAction
 import kotlinx.coroutines.flow.flowOf
 
 // Демо без оплаты: Effect — само действие.
-class PaymentActor : Actor<PaymentAction, Long, PaymentAction>() {
+internal class PaymentActor : Actor<PaymentAction, Long, PaymentAction>() {
 
     init {
         echo<PaymentAction.Pay>()
