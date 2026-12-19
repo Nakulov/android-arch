@@ -35,9 +35,12 @@ class SearchViewModel(
 ```
 
 - `features` — фичи экрана: библиотека восстанавливает их после убийства процесса, запускает в `viewModelScope` и
-  сохраняет; фича не из `features` в `viewStateOf` — ошибка при создании.
+  сохраняет.
+- `sharedFeatures` — общие фичи контейнера, по умолчанию пусто. Экран читает их состояние и отправляет им Wish;
+  запускает, сохраняет их и разводит их News только ViewModel контейнера. Своя фича здесь не запустится — её место в
+  `features`.
 - `actions` — действия экрана, которые вызывает View и в которые Router передаёт результат экрана сверху; тип — `ACTIONS` ViewModel. Обычно ViewModel реализует их сама: `override val actions get() = this`. Экран без действий — `override val actions: NoActions = NoActions`, Router — `Router<NAV, NoActions>`.
-- `viewStateOf(f1, …, f8) { s1, …, s8 -> … }` — состояние View из состояний фич. Преобразование пишется всегда: состояние фичи во View не уходит.
+- `viewStateOf(f1, …, f8) { s1, …, s8 -> … }` — состояние View из состояний фич. Преобразование пишется всегда: состояние фичи во View не уходит. Фичи — из `features` и `sharedFeatures` в любом сочетании; фичи нет ни в одном списке — ошибка при создании.
 - `onCreate()` — один раз за жизнь ViewModel: одноразовая загрузка. `onVisible(reason)` / `onHidden(reason)` —
   каждый показ и скрытие: обновление и остановка.
 - Причина `VisibilityReason`: `Navigation` — переход по стеку, `AppForeground` — фон (десктоп — свёрнутое окно),
@@ -179,6 +182,29 @@ screen<AppRoute.EditStep> { route, parent ->
     stepScreen.Content()
 }
 ```
+
+ViewModel шага объявляет общую фичу в `sharedFeatures`; своих фич у шага нет — `features` пуст:
+
+```kotlin
+class EditStepViewModel(
+    private val edit: FeatureHandle<EditAction, EditState>,
+    mapper: EditStepViewStateMapper,
+) : StrataViewModel<EditStepViewState, NoEvents, EditStepActions, NoNavigationRouter>(
+    features = emptyList(),
+    sharedFeatures = listOf(edit),
+    eventClass = NoEvents::class,
+), EditStepActions {
+
+    override val viewState = viewStateOf(edit) { state -> mapper.map(state) }
+    override val actions: EditStepActions get() = this
+
+    override fun next() {
+        edit.accept(EditAction.Next)
+    }
+}
+```
+
+Переход ведёт Router оболочки по News общей фичи, поэтому Router шага — `NoNavigationRouter`.
 
 `requireViewModel` только достаёт: создаёт ViewModel один владелец — оболочка, у неё маршрут контейнера. Не
 создана — `IllegalStateException` при первом открытии шага.
