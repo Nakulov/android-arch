@@ -140,7 +140,7 @@
   - [x] Приёмка
 - PR 5: страница на `StrataScreen`
   - [x] Задача 10: Фича и Router страницы
-  - [ ] Задача 11: Экран страницы
+  - [x] Задача 11: Экран страницы
   - [ ] Приёмка
 - PR 6: оболочка вкладок на `StrataContainerScreen`
   - [ ] Задача 12: Фича и Router оболочки
@@ -2267,8 +2267,8 @@
 - Изменить: `<tabs>/TabsScreens.kt` — регистрация
 - Удалить: `<tabs>/TabPage.kt`
 
-- [ ] 1. Тест: новый не нужен — сценарии `TabsScreensSpec` про счёт, глубину и заметку закрывают экран.
-- [ ] 2. Минимальный код.
+- [x] 1. Тест: новый не нужен — сценарии `TabsScreensSpec` про счёт, глубину и заметку закрывают экран.
+- [x] 2. Минимальный код.
 
   `PageViewState.kt`:
   ```kotlin
@@ -2421,9 +2421,9 @@
   ```
 
   Удалить `<tabs>/TabPage.kt`.
-- [ ] 3. Запустить `./gradlew :sample:tabs:desktopTest --tests '*TabsScreensSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:tabs:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Страница вкладки — на StrataScreen»
+- [x] 3. Запустить `./gradlew :sample:tabs:desktopTest --tests '*TabsScreensSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:tabs:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Страница вкладки — на StrataScreen»
 
 ### Приёмка
 - [ ] Запустить `./gradlew :sample:tabs:check :sample:app-desktop:check :sample:app-android:compileDebugKotlin` — `BUILD SUCCESSFUL`
