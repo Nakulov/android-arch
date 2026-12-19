@@ -123,7 +123,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: свой маршрут у каждого экрана
-  - [ ] Задача 1: тесты окон на своём маршруте
+  - [x] Задача 1: тесты окон на своём маршруте
   - [ ] Задача 2: маршруты главного экрана и страницы
   - [ ] Приёмка
 - PR 2: страница на StrataScreen
@@ -152,7 +152,7 @@
 
 Рефакторинг тестов: сценарии и проверки прежние.
 
-- [ ] 1. Маршрут `DT/WindowTestRoute.kt`:
+- [x] 1. Маршрут `DT/WindowTestRoute.kt`:
 
 ```kotlin
 package io.github.nakulov.strata.sample.app.desktop
@@ -170,7 +170,7 @@ data class WindowTestRoute(
 ) : Route
 ```
 
-- [ ] 2. Экран `DT/WindowTestScreen.kt`:
+- [x] 2. Экран `DT/WindowTestScreen.kt`:
 
 ```kotlin
 package io.github.nakulov.strata.sample.app.desktop
@@ -199,7 +199,7 @@ fun WindowTestScreen(route: WindowTestRoute) {
 }
 ```
 
-- [ ] 3. Данные `DT/WindowContentSpecData.kt` — файл целиком:
+- [x] 3. Данные `DT/WindowContentSpecData.kt` — файл целиком:
 
 ```kotlin
 package io.github.nakulov.strata.sample.app.desktop
@@ -217,11 +217,11 @@ fun makeWindowTestScreens(): Screens {
 }
 ```
 
-- [ ] 4. Спеки:
+- [x] 4. Спеки:
   - `DT/WindowContentSpec.kt`: удалить импорты `StrataNavigationLogger`, `Screens`, `WindowOpener`, `WindowsRoute`, `createWindowsScreens`; строки `val opener…`, `val pageLogger…`, `val screens…` заменить на `val screens = makeWindowTestScreens()`; `WindowsRoute.Page(number = 1)` → `WindowTestRoute(number = 1)` в двух местах.
   - `DT/OpenWindowsSpec.kt` и `DT/OpenWindowsSpecData.kt`: удалить импорт `WindowsRoute`; `WindowsRoute.Page(number = 1)` → `WindowTestRoute(number = 1)` везде.
-- [ ] 5. Запустить `./gradlew :sample:app-desktop:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — «Тесты окон — на своём маршруте»
+- [x] 5. Запустить `./gradlew :sample:app-desktop:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — «Тесты окон — на своём маршруте»
 
 ### Задача 2: маршруты главного экрана и страницы
 - Создать: `W/main/router/WindowsRoute.kt`, `W/page/router/PageRoute.kt`; перенести `WindowOpener.kt`; удалить `W/WindowsRoute.kt`
