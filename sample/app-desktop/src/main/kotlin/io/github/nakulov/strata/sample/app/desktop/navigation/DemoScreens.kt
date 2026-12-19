@@ -16,9 +16,9 @@ import io.github.nakulov.strata.sample.sheet.createSheetScreens
 import io.github.nakulov.strata.sample.sheet.home.router.SheetHomeRoute
 import io.github.nakulov.strata.sample.tabs.TabsRoute
 import io.github.nakulov.strata.sample.tabs.createTabsScreens
-import io.github.nakulov.strata.sample.windows.WindowOpener
-import io.github.nakulov.strata.sample.windows.WindowsRoute
 import io.github.nakulov.strata.sample.windows.createWindowsScreens
+import io.github.nakulov.strata.sample.windows.main.router.WindowOpener
+import io.github.nakulov.strata.sample.windows.main.router.WindowsRoute
 import io.github.nakulov.strata.sample.wizard.createWizardScreens
 import io.github.nakulov.strata.sample.wizard.shell.router.WizardRoute
 
@@ -65,7 +65,7 @@ private fun createHomeScreen(): ScreenFactory<DemoRoute.Home> {
                 OPEN_MODULES_SAMPLE to NavigationCommand.Push(route = PaletteRoute),
                 OPEN_SHEET_SAMPLE to NavigationCommand.Push(route = SheetHomeRoute),
                 OPEN_LIST_DETAIL_SAMPLE to NavigationCommand.Push(route = ListDetailRoute.Container),
-                OPEN_WINDOWS_SAMPLE to NavigationCommand.Push(route = WindowsRoute.Home),
+                OPEN_WINDOWS_SAMPLE to NavigationCommand.Push(route = WindowsRoute),
             ),
         )
     }
