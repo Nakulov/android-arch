@@ -130,7 +130,7 @@ PR 3, сессия:
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: маршрут входа живёт в модуле `sample/session`
   - [x] Задача 1: Модуль `sample/session` с маршрутом входа
-  - [ ] Задача 2: Приложение открывает вход по `LoginRoute`
+  - [x] Задача 2: Приложение открывает вход по `LoginRoute`
   - [ ] Приёмка
 - PR 2: вход — экран на `StrataScreen`
   - [ ] Задача 3: Фича входа с сохранением
@@ -258,12 +258,12 @@ PR 3, сессия:
 
 Тест: не применим — логика не меняется, тестов в `app-android` нет; формат маршрута проверяет `LoginRouteSpec`.
 
-- [ ] 1. В `sample/app-android/build.gradle.kts` после `implementation(projects.sample.payment)`:
+- [x] 1. В `sample/app-android/build.gradle.kts` после `implementation(projects.sample.payment)`:
   ```kotlin
   implementation(projects.sample.session)
   ```
-- [ ] 2. В `DemoRoute.kt` удалить строки 15–18: `Login` с аннотациями и пустую строку после него
-- [ ] 3. В `DemoScreens.kt` добавить импорт между `sample.picker.createPickerScreens` и `sample.sheet.createSheetScreens` и заменить `createLoginScreen()`:
+- [x] 2. В `DemoRoute.kt` удалить строки 15–18: `Login` с аннотациями и пустую строку после него
+- [x] 3. В `DemoScreens.kt` добавить импорт между `sample.picker.createPickerScreens` и `sample.sheet.createSheetScreens` и заменить `createLoginScreen()`:
   ```kotlin
   import io.github.nakulov.strata.sample.session.login.router.LoginRoute
   ```
@@ -274,19 +274,19 @@ PR 3, сессия:
       }
   }
   ```
-- [ ] 4. В `MainActivity.kt` убрать импорт `DemoRoute`, добавить импорт `LoginRoute` после `sample.payment.PaymentContract` и заменить стартовый маршрут:
+- [x] 4. В `MainActivity.kt` убрать импорт `DemoRoute`, добавить импорт `LoginRoute` после `sample.payment.PaymentContract` и заменить стартовый маршрут:
   ```kotlin
   import io.github.nakulov.strata.sample.session.login.router.LoginRoute
   ```
   ```kotlin
   override val startRoute: Route = LoginRoute
   ```
-- [ ] 5. В `SessionRouter.kt` добавить тот же импорт после `sample.app.android.session.view.SessionActions` и заменить ветку:
+- [x] 5. В `SessionRouter.kt` добавить тот же импорт после `sample.app.android.session.view.SessionActions` и заменить ветку:
   ```kotlin
   is SessionNavigation.OpenLogin -> holder.execute(NavigationCommand.NewStack(routes = listOf(LoginRoute)))
   ```
-- [ ] 6. Запустить `./gradlew :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит
+- [x] 6. Запустить `./gradlew :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит
 
 ### Приёмка
 - [ ] Запустить `./gradlew :sample:session:check :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`

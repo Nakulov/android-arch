@@ -13,6 +13,7 @@ import io.github.nakulov.strata.sample.palette.createPaletteScreens
 import io.github.nakulov.strata.sample.palette.main.router.PaletteRoute
 import io.github.nakulov.strata.sample.picker.createPickerContract
 import io.github.nakulov.strata.sample.picker.createPickerScreens
+import io.github.nakulov.strata.sample.session.login.router.LoginRoute
 import io.github.nakulov.strata.sample.sheet.createSheetScreens
 import io.github.nakulov.strata.sample.sheet.home.router.SheetHomeRoute
 import io.github.nakulov.strata.sample.tabs.createTabsScreens
@@ -70,8 +71,8 @@ private fun createHomeScreen(): ScreenFactory<DemoRoute.Home> {
     }
 }
 
-private fun createLoginScreen(): ScreenFactory<DemoRoute.Login> {
-    return screen<DemoRoute.Login> { _ ->
+private fun createLoginScreen(): ScreenFactory<LoginRoute> {
+    return screen<LoginRoute> { _ ->
         DemoScreen(title = LOGIN_TITLE, actions = emptyMap())
     }
 }
