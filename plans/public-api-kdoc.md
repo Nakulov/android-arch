@@ -81,7 +81,7 @@
   - [x] Задача 2: `strata-core-test` описан и проверяется detekt
   - [x] Приёмка
 - PR 2: `strata-core` описан по правилу
-  - [ ] Задача 3: фича и её приём действий
+  - [x] Задача 3: фича и её приём действий
   - [ ] Задача 4: обработка действий
   - [ ] Задача 5: реакции, сохранение и лог; проверка модуля
   - [ ] Приёмка
@@ -346,7 +346,7 @@ comments:
 
 Тест: не применим — меняются только KDoc.
 
-- [ ] 1. Применить KDoc (формат блоков: KDoc и строка кода, перед которой он стоит; прежний KDoc заменяется, остальное не меняется):
+- [x] 1. Применить KDoc (формат блоков: KDoc и строка кода, перед которой он стоит; прежний KDoc заменяется, остальное не меняется):
 
 `strata-core/src/commonMain/kotlin/io/github/nakulov/strata/core/Feature.kt`
 ```kotlin
@@ -555,8 +555,8 @@ public interface Internal : Action
 public interface Wish : Action
 ```
 
-- [ ] 2. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`
-- [ ] 3. Коммит «KDoc фичи и её действий описан по правилу»
+- [x] 2. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`
+- [x] 3. Коммит «KDoc фичи и её действий описан по правилу»
 
 ### Задача 4: обработка действий
 - Изменить: `strata-core/src/commonMain/kotlin/io/github/nakulov/strata/core/actor/` — `Actor.kt`, `Handler.kt`, `Strategy.kt` — KDoc
