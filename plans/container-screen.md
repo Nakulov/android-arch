@@ -141,7 +141,7 @@
 - PR 5: страница на `StrataScreen`
   - [x] Задача 10: Фича и Router страницы
   - [x] Задача 11: Экран страницы
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 6: оболочка вкладок на `StrataContainerScreen`
   - [ ] Задача 12: Фича и Router оболочки
   - [ ] Задача 13: Панель вкладок
@@ -2426,9 +2426,9 @@
 - [x] 5. Коммит: «Страница вкладки — на StrataScreen»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :sample:tabs:check :sample:app-desktop:check :sample:app-android:compileDebugKotlin` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: счёт и переходы страницы идут через её фичу
-- [ ] Крайние случаи обработаны: счёт фоновой вкладки возвращается (прежний сценарий)
+- [x] Запустить `./gradlew :sample:tabs:check :sample:app-desktop:check :sample:app-android:compileDebugKotlin` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: счёт и переходы страницы идут через её фичу
+- [x] Крайние случаи обработаны: счёт фоновой вкладки возвращается (прежний сценарий)
 
 ## PR 6: оболочка вкладок на `StrataContainerScreen`
 **Объём:** `sample/tabs/shell/` — экран-контейнер с панелью и тестами; 20 файлов и 1 удалённый
