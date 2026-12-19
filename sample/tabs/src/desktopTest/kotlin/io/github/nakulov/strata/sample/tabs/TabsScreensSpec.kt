@@ -1,6 +1,5 @@
 package io.github.nakulov.strata.sample.tabs
 
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
@@ -13,6 +12,7 @@ import io.github.nakulov.strata.navigation.host.StrataNavHost
 import io.github.nakulov.strata.navigation.host.rememberNavigationHolder
 import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
 import io.github.nakulov.strata.navigation.screen.Screens
+import io.github.nakulov.strata.navigation.test.process.TestProcess
 import io.github.nakulov.strata.navigation.test.testNavigationHolder
 import io.github.nakulov.strata.sample.tabs.shell.router.TabsRoute
 import io.kotest.core.spec.IsolationMode
@@ -107,31 +107,23 @@ class TabsScreensSpec : BehaviorSpec({
     }
 
     given(name = "счёт на второй вкладке, затем процесс убит и восстановлен") {
+        val process = TestProcess()
         `when` {
-            val window = mutableStateOf<RestorableWindow?>(RestorableWindow())
             runComposeUiTest {
                 setContent {
-                    window.value
-                        ?.Content {
-                            StrataNavHost(
-                                rememberNavigationHolder(
-                                    Screens(createTabsScreens()),
-                                    TabsRoute,
-                                    logger,
-                                ),
-                            )
-                        }
+                    process.Content {
+                        StrataNavHost(
+                            rememberNavigationHolder(
+                                Screens(createTabsScreens()),
+                                TabsRoute,
+                                logger,
+                            ),
+                        )
+                    }
                 }
                 onNodeWithText(SECOND_TAB_TEXT).performClick()
                 onNodeWithText(INCREMENT_TEXT).performClick()
-                val restoredWindow = runOnIdle {
-                    window.value
-                        ?.recreate()
-                }
-                // Через пустое окно: прежние ViewModel и держатель уходят из композиции, остаётся только сохранённое.
-                window.value = null
-                waitForIdle()
-                window.value = restoredWindow
+                runOnIdle { process.restart() }
                 waitForIdle()
                 then {
                     onNodeWithText(SECOND_ROOT_TEXT).assertExists()

@@ -110,7 +110,7 @@ PR 2, главный экран `sheet`:
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: убийство процесса в UI-тестах моделирует один общий класс
   - [x] Задача 1: общий `TestProcess`
-  - [ ] Задача 2: замена трёх дублей
+  - [x] Задача 2: замена трёх дублей
   - [ ] Приёмка
 - PR 2: главный экран примера `sheet` работает на `StrataScreen`
   - [ ] Задача 3: фича с сохранением результата
@@ -550,7 +550,7 @@ PR 2, главный экран `sheet`:
 
 Рефакторинг тестов: имена сценариев и проверки в `then` прежние, меняется только подготовка.
 
-- [ ] 1. `WindowsScreensSpec.kt`: убрать `import androidx.compose.runtime.mutableStateOf`, добавить `import io.github.nakulov.strata.navigation.host.rememberNavigationHolder` и `import io.github.nakulov.strata.navigation.test.process.TestProcess`; сценарий целиком:
+- [x] 1. `WindowsScreensSpec.kt`: убрать `import androidx.compose.runtime.mutableStateOf`, добавить `import io.github.nakulov.strata.navigation.host.rememberNavigationHolder` и `import io.github.nakulov.strata.navigation.test.process.TestProcess`; сценарий целиком:
   ```kotlin
       given(name = "текст в поле после убийства процесса") {
           val process = TestProcess()
@@ -577,7 +577,7 @@ PR 2, главный экран `sheet`:
           }
       }
   ```
-- [ ] 2. `TabsScreensSpec.kt`: убрать `import androidx.compose.runtime.mutableStateOf`, добавить `import io.github.nakulov.strata.navigation.test.process.TestProcess`; сценарий целиком:
+- [x] 2. `TabsScreensSpec.kt`: убрать `import androidx.compose.runtime.mutableStateOf`, добавить `import io.github.nakulov.strata.navigation.test.process.TestProcess`; сценарий целиком:
   ```kotlin
       given(name = "счёт на второй вкладке, затем процесс убит и восстановлен") {
           val process = TestProcess()
@@ -608,7 +608,7 @@ PR 2, главный экран `sheet`:
           }
       }
   ```
-- [ ] 3. `StrataScreenSpec.kt`: добавить `import io.github.nakulov.strata.navigation.test.process.TestProcess` (`mutableStateOf` остаётся — нужен `isShown` и `homeScreen`); сценарий целиком:
+- [x] 3. `StrataScreenSpec.kt`: добавить `import io.github.nakulov.strata.navigation.test.process.TestProcess` (`mutableStateOf` остаётся — нужен `isShown` и `homeScreen`); сценарий целиком:
   ```kotlin
       given(name = "первый кадр после убийства процесса") {
           val homeScreen = mutableStateOf(makeSavedTestScreen(events))
@@ -638,9 +638,9 @@ PR 2, главный экран `sheet`:
           }
       }
   ```
-- [ ] 4. Удалить три файла-дубля из списка выше
-- [ ] 5. Запустить `./gradlew :sample:windows:check :sample:tabs:check :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — спеки и удаление дублей вместе
+- [x] 4. Удалить три файла-дубля из списка выше
+- [x] 5. Запустить `./gradlew :sample:windows:check :sample:tabs:check :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — спеки и удаление дублей вместе
 
 ### Приёмка
 - [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
