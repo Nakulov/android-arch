@@ -113,7 +113,7 @@ PR 4 — 20 файлов; перенос `PickerRoute.kt` и удаление с
   - [x] Приёмка
 - PR 4: выбор цвета на `StrataScreen`
   - [x] Задача 5: фича выбора
-  - [ ] Задача 6: маршрут в `main/router/`
+  - [x] Задача 6: маршрут в `main/router/`
   - [ ] Задача 7: Router выбора
   - [ ] Задача 8: экран на `StrataScreen`
   - [ ] Приёмка
@@ -770,7 +770,7 @@ internal class PickerFeature(
 - Изменить: `CreatePickerContract.kt:3`, `PickerScreens.kt:6` — импорт маршрута
 - Создать: `PickerRouteSpec.kt`, `PickerRouteSpecData.kt`, `sample/picker/src/desktopTest/resources/picker/route.json` — имя и поле маршрута
 
-- [ ] 1. Тест: маршрут в JSON — `color_picker` с полем `selected`
+- [x] 1. Тест: маршрут в JSON — `color_picker` с полем `selected`
 
 Файл `sample/picker/src/desktopTest/resources/picker/route.json`:
 ```json
@@ -826,7 +826,7 @@ class PickerRouteSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Перенос командой `git mv`, строка `package` и импорты
+- [x] 2. Перенос командой `git mv`, строка `package` и импорты
 
 Перенести `sample/picker/src/commonMain/kotlin/io/github/nakulov/strata/sample/picker/PickerRoute.kt` → `sample/picker/src/commonMain/kotlin/io/github/nakulov/strata/sample/picker/main/router/PickerRoute.kt`
 
@@ -852,9 +852,9 @@ import io.github.nakulov.strata.sample.picker.api.model.PickerResult
 import io.github.nakulov.strata.sample.picker.main.router.PickerRoute
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:picker:desktopTest --tests '*PickerRouteSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:picker:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и перенос вместе
+- [x] 3. Запустить `./gradlew :sample:picker:desktopTest --tests '*PickerRouteSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:picker:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и перенос вместе
 
 ### Задача 7: Router выбора
 - Создать: `main/view/PickerActions.kt` — действия экрана, их тип нужен Router
