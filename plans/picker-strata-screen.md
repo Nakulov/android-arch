@@ -115,7 +115,7 @@ PR 4 — 20 файлов; перенос `PickerRoute.kt` и удаление с
   - [x] Задача 5: фича выбора
   - [x] Задача 6: маршрут в `main/router/`
   - [x] Задача 7: Router выбора
-  - [ ] Задача 8: экран на `StrataScreen`
+  - [x] Задача 8: экран на `StrataScreen`
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -964,7 +964,7 @@ internal class PickerRouter(
 - Удалить: `sample/picker/src/commonMain/kotlin/io/github/nakulov/strata/sample/picker/PickerScreen.kt`
 - Изменить: `PickerScreensSpec.kt:17` — `Dispatchers.Main` для `StrataView`; сценарии прежние
 
-- [ ] 1. Тест: подготовка спеки; три сценария не меняются
+- [x] 1. Тест: подготовка спеки; три сценария не меняются
 
 Заменить в `sample/picker/src/desktopTest/kotlin/io/github/nakulov/strata/sample/picker/PickerScreensSpec.kt`:
 ```kotlin
@@ -994,7 +994,7 @@ class PickerScreensSpec : BehaviorSpec({
 
 ```
 
-- [ ] 2. Код: View, ViewModel, экран, регистрация; старый `PickerScreen.kt` удалить командой `git rm`
+- [x] 2. Код: View, ViewModel, экран, регистрация; старый `PickerScreen.kt` удалить командой `git rm`
 
 Файл `sample/picker/src/commonMain/kotlin/io/github/nakulov/strata/sample/picker/main/view/model/PickerViewState.kt`:
 ```kotlin
@@ -1154,9 +1154,9 @@ fun createPickerScreens(): Set<ScreenFactory<*>> {
 
 Удалить `sample/picker/src/commonMain/kotlin/io/github/nakulov/strata/sample/picker/PickerScreen.kt`
 
-- [ ] 3. Запустить `./gradlew :sample:picker:desktopTest --tests '*PickerScreensSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:picker:check :sample:palette:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :sample:picker:desktopTest --tests '*PickerScreensSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:picker:check :sample:palette:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Приёмка
 - [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
