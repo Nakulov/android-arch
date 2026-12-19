@@ -125,7 +125,7 @@
 - PR 1: свой маршрут у каждого экрана
   - [x] Задача 1: тесты окон на своём маршруте
   - [x] Задача 2: маршруты главного экрана и страницы
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 2: страница на StrataScreen
   - [ ] Задача 3: обработчик действий без загрузки
   - [ ] Задача 4: страница — экран с фичей
@@ -371,9 +371,9 @@ import io.github.nakulov.strata.sample.windows.main.router.WindowsRoute
 - [x] 6. Коммит — «У главного экрана и страницы окон — свои маршруты»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :sample:windows:check :sample:app-desktop:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: общего маршрута на модуль нет, `PageRoute` — `internal`
-- [ ] Крайние случаи обработаны: имена `windows_home` и `windows_page` прежние — сверяют спеки
+- [x] Запустить `./gradlew :sample:windows:check :sample:app-desktop:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: общего маршрута на модуль нет, `PageRoute` — `internal`
+- [x] Крайние случаи обработаны: имена `windows_home` и `windows_page` прежние — сверяют спеки
 
 ## PR 2: страница на StrataScreen
 **Объём:** папка `page/`, общий обработчик; ≈ 18 файлов
