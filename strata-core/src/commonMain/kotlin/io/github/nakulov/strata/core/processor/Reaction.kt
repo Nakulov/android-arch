@@ -5,20 +5,32 @@ import io.github.nakulov.strata.core.action.Internal
 import io.github.nakulov.strata.core.action.requireSingleMarker
 
 /**
- * Реакция Processor на Effect: [Out] — News за границу фичи, [Next] — внутреннее действие обратно в её Actor.
+ * Реакция процессора на Effect: сообщение наружу [Out] или следующее действие фичи [Next].
+ *
+ * @param ACTION тип действий фичи
+ * @param NEWS тип News фичи
  */
 public sealed interface Reaction<out ACTION : Action, out NEWS : Any> {
 
     /**
-     * News за границу фичи: навигация, View, другие фичи.
+     * Отправляет News наружу: владелец фичи получает её из `Feature.news`.
+     *
+     * @param NEWS тип News фичи
+     * @property news сообщение
      */
     public data class Out<out NEWS : Any>(
         public val news: NEWS,
     ) : Reaction<Nothing, NEWS>
 
     /**
-     * Внутреннее действие: встаёт в конец очереди фичи после уже отправленных. Wish не компилируется — граница
-     * [Internal]; действие с двумя маркерами — [IllegalArgumentException].
+     * Отправляет фиче следующее действие. Оно встаёт в конец очереди, после уже принятых.
+     *
+     * [io.github.nakulov.strata.core.action.Wish] здесь не компилируется: его отправляют только снаружи.
+     *
+     * @param ACTION тип действия
+     * @property action действие
+     * @throws IllegalArgumentException если действие помечено и [Internal], и
+     * [io.github.nakulov.strata.core.action.Wish]
      */
     public data class Next<out ACTION : Internal>(
         public val action: ACTION,

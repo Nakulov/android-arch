@@ -8,6 +8,7 @@ comments:
     active: true
     includes: &documentedModules # KDOC-1; модуль добавляется, когда его публичный API описан целиком
       - '**/strata-core-test/src/*Main/**'
+      - '**/strata-core/src/*Main/**'
     excludes: []
     searchInProtectedClass: true
     ignoreDefaultCompanionObject: true
