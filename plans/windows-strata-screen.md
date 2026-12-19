@@ -134,7 +134,7 @@
   - [x] Задача 5: диалог — экран с фичей
   - [x] Приёмка
 - PR 4: восстановление фич до первого кадра
-  - [ ] Задача 6: `restore` отдельно от `connect`
+  - [x] Задача 6: `restore` отдельно от `connect`
   - [ ] Приёмка
 - PR 5: главный экран на StrataScreen
   - [ ] Задача 7: главный экран — экран с фичей
@@ -1267,7 +1267,7 @@ internal class DialogScreen :
 
 До начала: `git ls-files strata-screen/src/commonMain/kotlin/io/github/nakulov/strata/screen/host/RememberConnectedViewModel.kt` печатает путь. Вывод пустой — #167 ещё нет в ветке: остановись и спроси пользователя, самому `dev` не вливать.
 
-- [ ] 1. Падающий тест. `ST/host/TestProcess.kt`:
+- [x] 1. Падающий тест. `ST/host/TestProcess.kt`:
 
 ```kotlin
 package io.github.nakulov.strata.screen.host
@@ -1388,8 +1388,8 @@ fun makeProcessTestHolder(homeScreen: State<TestScreen>, navigationLogger: Strat
     }
 ```
 
-- [ ] 2. Запустить `./gradlew :strata-screen:desktopTest --tests "*StrataScreenSpec*"` — падает: `AssertionError` в сценарии «первый кадр после убийства процесса» на строке с `SCREEN_FIRST_SAVED_TEXT`; строка с `SCREEN_SAVED_TEXT` проходит
-- [ ] 3. Остальные спеки — под новую сигнатуру; до кода шага 4 они не компилируются, отдельно не запускать:
+- [x] 2. Запустить `./gradlew :strata-screen:desktopTest --tests "*StrataScreenSpec*"` — падает: `AssertionError` в сценарии «первый кадр после убийства процесса» на строке с `SCREEN_FIRST_SAVED_TEXT`; строка с `SCREEN_SAVED_TEXT` проходит
+- [x] 3. Остальные спеки — под новую сигнатуру; до кода шага 4 они не компилируются, отдельно не запускать:
   - `ST/viewmodel/StrataViewModelSpecData.kt` — после `VIEW_MODEL_FOREIGN_COUNT`: `const val VIEW_MODEL_NOT_RESTORED = "TestViewModel: connect до restore"`.
   - `ST/viewmodel/StrataViewModelSpec.kt` — импорт `io.github.nakulov.strata.screen.fixture.viewmodel.TestViewState`. Каждый вызов `<vm>.connect(handle = SavedStateHandle(), router = <router>, logger = logger)` → две строки: `<vm>.restore(SavedStateHandle())` и `<vm>.connect(<router>, logger)`. Исключения: второй `connect` сценария с `nextNavigator` — только `viewModel.connect(TestRouter(nextNavigator, logger), logger)`; сценарий восстановления — ниже.
   - `ST/viewmodel/ViewStateOfSpec.kt:89` — та же замена.
@@ -1412,7 +1412,7 @@ fun makeProcessTestHolder(homeScreen: State<TestScreen>, navigationLogger: Strat
     }
 ```
 
-- [ ] 4. Код. `S/viewmodel/StrataViewModel.kt` — поле перед `isConnected` и два метода вместо прежнего `connect`:
+- [x] 4. Код. `S/viewmodel/StrataViewModel.kt` — поле перед `isConnected` и два метода вместо прежнего `connect`:
 
 ```kotlin
     private var isRestored = false
@@ -1504,7 +1504,7 @@ KDoc класса, раздел «Как работает», первый абз
     }
 ```
 
-- [ ] 5. README:
+- [x] 5. README:
   - `strata-screen/README.md:54` — абзац о служебных вызовах целиком:
 
 ```markdown
@@ -1514,9 +1514,9 @@ KDoc класса, раздел «Как работает», первый абз
 ```
 
   - `strata-screen/README.md:320` — «новая ViewModel восстанавливает фичи до запуска и получает `onCreate()`» → «новая ViewModel восстанавливает фичи до первой отрисовки: View сразу показывает сохранённое. Затем фичи запускаются, и ViewModel получает `onCreate()`».
-- [ ] 6. Запустить `./gradlew :strata-screen:updateKotlinAbi` — код выхода 0; в обоих дампах `connect` без `SavedStateHandle` и новая строка `restore (Landroidx/lifecycle/SavedStateHandle;)V`
-- [ ] 7. Запустить `./gradlew :strata-screen:check :strata-screen-test:check` — `BUILD SUCCESSFUL`
-- [ ] 8. Коммит — «Фичи восстанавливаются до первого кадра экрана»; дампы — в том же коммите
+- [x] 6. Запустить `./gradlew :strata-screen:updateKotlinAbi` — код выхода 0; в обоих дампах `connect` без `SavedStateHandle` и новая строка `restore (Landroidx/lifecycle/SavedStateHandle;)V`
+- [x] 7. Запустить `./gradlew :strata-screen:check :strata-screen-test:check` — `BUILD SUCCESSFUL`
+- [x] 8. Коммит — «Фичи восстанавливаются до первого кадра экрана»; дампы — в том же коммите
 
 ### Приёмка
 - [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`: `strata-screen` используют все примеры
