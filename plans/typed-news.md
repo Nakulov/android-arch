@@ -98,7 +98,7 @@ PR 3:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: у каждой News экрана есть тип получателя
-  - [ ] Задача 1: Маркер `News` в `strata-core`
+  - [x] Задача 1: Маркер `News` в `strata-core`
   - [ ] Задача 2: Типы получателей в `strata-screen`
   - [ ] Задача 3: Фикстуры `strata-screen` отправляют `ScreenNews`
   - [ ] Приёмка
@@ -123,7 +123,7 @@ PR 3:
 
 Тест: не применим — интерфейс без логики.
 
-- [ ] 1. Создать `News.kt`:
+- [x] 1. Создать `News.kt`:
   ```kotlin
   package io.github.nakulov.strata.core.news
 
@@ -132,9 +132,9 @@ PR 3:
    */
   public interface News
   ```
-- [ ] 2. Запустить `./gradlew :strata-core:updateLegacyAbi` — `BUILD SUCCESSFUL`, в обоих дампах появился `io/github/nakulov/strata/core/news/News`
-- [ ] 3. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит — код и дампы вместе
+- [x] 2. Запустить `./gradlew :strata-core:updateLegacyAbi` — `BUILD SUCCESSFUL`, в обоих дампах появился `io/github/nakulov/strata/core/news/News`
+- [x] 3. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит — код и дампы вместе
 
 ### Задача 2: Типы получателей в `strata-screen`
 - Создать: `strata-screen/src/commonMain/kotlin/io/github/nakulov/strata/screen/news/ScreenNews.kt` — общий тип News экрана
