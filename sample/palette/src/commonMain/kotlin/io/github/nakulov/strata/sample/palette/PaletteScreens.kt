@@ -3,6 +3,8 @@ package io.github.nakulov.strata.sample.palette
 import androidx.compose.runtime.remember
 import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import io.github.nakulov.strata.navigation.screen.screen
+import io.github.nakulov.strata.sample.palette.main.PaletteScreen
+import io.github.nakulov.strata.sample.palette.main.router.PaletteRoute
 import io.github.nakulov.strata.sample.picker.api.PickerContract
 
 /**

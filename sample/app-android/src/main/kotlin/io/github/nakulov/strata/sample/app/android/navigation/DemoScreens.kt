@@ -1,25 +1,26 @@
 package io.github.nakulov.strata.sample.app.android.navigation
 
-import androidx.compose.runtime.remember
-import androidx.compose.ui.platform.LocalContext
 import io.github.nakulov.strata.navigation.command.NavigationCommand
 import io.github.nakulov.strata.navigation.screen.DialogPresentation
 import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import io.github.nakulov.strata.navigation.screen.Screens
 import io.github.nakulov.strata.navigation.screen.screen
-import io.github.nakulov.strata.sample.app.android.counter.CounterScreen
+import io.github.nakulov.strata.sample.counter.api.CounterPickerContract
+import io.github.nakulov.strata.sample.counter.api.model.CounterPickerResult
+import io.github.nakulov.strata.sample.counter.createCounterScreens
+import io.github.nakulov.strata.sample.counter.main.router.CounterRoute
 import io.github.nakulov.strata.sample.list.detail.createListDetailScreens
 import io.github.nakulov.strata.sample.list.detail.navigation.ListDetailRoute
-import io.github.nakulov.strata.sample.palette.PaletteRoute
 import io.github.nakulov.strata.sample.palette.createPaletteScreens
+import io.github.nakulov.strata.sample.palette.main.router.PaletteRoute
 import io.github.nakulov.strata.sample.picker.createPickerContract
 import io.github.nakulov.strata.sample.picker.createPickerScreens
 import io.github.nakulov.strata.sample.sheet.createSheetScreens
-import io.github.nakulov.strata.sample.sheet.navigation.SheetRoute
+import io.github.nakulov.strata.sample.sheet.home.router.SheetHomeRoute
 import io.github.nakulov.strata.sample.tabs.TabsRoute
 import io.github.nakulov.strata.sample.tabs.createTabsScreens
-import io.github.nakulov.strata.sample.wizard.WizardRoute
 import io.github.nakulov.strata.sample.wizard.createWizardScreens
+import io.github.nakulov.strata.sample.wizard.shell.router.WizardRoute
 
 private const val ITEM_ID = 1L
 private const val PICKED_ID = 42L
@@ -45,10 +46,11 @@ fun createDemoScreens(): Screens {
         createHomeScreen(),
         createItemScreen(),
         createPickerScreen(),
-        createCounterScreen(),
+        createCounterPickerScreen(),
     )
-    // Контракт выбора приложение собирает само: палитра видит только api выбора.
-    val moduleScreens = createPickerScreens() + createPaletteScreens(createPickerContract())
+    // Контракты выбора приложение собирает само: палитра и счётчик видят только api выбора.
+    val moduleScreens = createPickerScreens() + createPaletteScreens(createPickerContract()) +
+        createCounterScreens(CounterPickerContract { _ -> DemoRoute.CounterPicker })
     val sampleScreens = createTabsScreens() + createWizardScreens() + createSheetScreens() +
         createListDetailScreens()
     return Screens(demoScreens + sampleScreens + moduleScreens)
@@ -61,11 +63,11 @@ private fun createHomeScreen(): ScreenFactory<DemoRoute.Home> {
             actions = mapOf(
                 OPEN_ITEM + ITEM_ID to NavigationCommand.Push(route = DemoRoute.Item(id = ITEM_ID)),
                 OPEN_PICKER to NavigationCommand.Push(route = DemoRoute.Picker),
-                OPEN_COUNTER to NavigationCommand.Push(route = DemoRoute.Counter),
+                OPEN_COUNTER to NavigationCommand.Push(route = CounterRoute),
                 OPEN_TABS_SAMPLE to NavigationCommand.Push(route = TabsRoute.Container),
-                OPEN_WIZARD_SAMPLE to NavigationCommand.Push(route = WizardRoute.Container),
+                OPEN_WIZARD_SAMPLE to NavigationCommand.Push(route = WizardRoute),
                 OPEN_MODULES_SAMPLE to NavigationCommand.Push(route = PaletteRoute),
-                OPEN_SHEET_SAMPLE to NavigationCommand.Push(route = SheetRoute.Home),
+                OPEN_SHEET_SAMPLE to NavigationCommand.Push(route = SheetHomeRoute),
                 OPEN_LIST_DETAIL_SAMPLE to NavigationCommand.Push(route = ListDetailRoute.Container),
             ),
         )
@@ -96,11 +98,14 @@ private fun createPickerScreen(): ScreenFactory<DemoRoute.Picker> {
     }
 }
 
-// Экран — в remember: при перекомпоновке родителя View не создаётся заново.
-private fun createCounterScreen(): ScreenFactory<DemoRoute.Counter> {
-    return screen<DemoRoute.Counter> { _ ->
-        val context = LocalContext.current
-        val counterScreen = remember(context) { CounterScreen(context) }
-        counterScreen.Content()
+// Выбор числа для счётчика: тот же диалог, что у главного экрана, но с результатом контракта счётчика.
+private fun createCounterPickerScreen(): ScreenFactory<DemoRoute.CounterPicker> {
+    return screen<DemoRoute.CounterPicker, CounterPickerResult>(presentation = DialogPresentation()) { _ ->
+        DemoScreen(
+            title = PICKER_TITLE,
+            actions = mapOf(
+                PICK + PICKED_ID to NavigationCommand.Pop(result = CounterPickerResult(id = PICKED_ID)),
+            ),
+        )
     }
 }
