@@ -128,7 +128,7 @@
   - [x] Задача 4: Документация экрана контейнера
   - [x] Приёмка
 - PR 2: мастер на экране контейнера
-  - [ ] Задача 5: Оболочка мастера
+  - [x] Задача 5: Оболочка мастера
   - [ ] Задача 6: SCREEN-2 без composable-оболочки
   - [ ] Приёмка
 - PR 3: у каждого экрана вкладок свой маршрут
@@ -1077,8 +1077,8 @@
 - Изменить: `sample/wizard/build.gradle.kts:31` — порог покрытия
 - Удалить: `<wizard>/shell/WizardShell.kt`
 
-- [ ] 1. Тест: новый не нужен — сценарии `WizardScreensSpec` закрывают заголовок, шаги и завершение.
-- [ ] 2. Минимальный код.
+- [x] 1. Тест: новый не нужен — сценарии `WizardScreensSpec` закрывают заголовок, шаги и завершение.
+- [x] 2. Минимальный код.
 
   `WizardShellScreen.kt`:
   ```diff
@@ -1171,9 +1171,9 @@
   -    coverageMinBound = 97
   +    coverageMinBound = 99
   ```
-- [ ] 3. Запустить `./gradlew :sample:wizard:desktopTest --tests '*WizardScreensSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Оболочка мастера — на StrataContainerScreen»
+- [x] 3. Запустить `./gradlew :sample:wizard:desktopTest --tests '*WizardScreensSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Оболочка мастера — на StrataContainerScreen»
 
 ### Задача 6: SCREEN-2 без composable-оболочки
 - Изменить: `docs/project/screen-layout.md:77`

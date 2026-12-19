@@ -28,5 +28,5 @@ kotlin {
 
 // Порог — замер (KT-TEST-7): поднимается каждым блоком, не снижается.
 standards {
-    coverageMinBound = 97
+    coverageMinBound = 99
 }
