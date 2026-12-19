@@ -135,9 +135,9 @@
   - [x] Задача 7: Маршруты по экранам и образцы формата
   - [x] Приёмка
 - PR 4: заметка на `StrataScreen`
-  - [ ] Задача 8: Фича и Router заметки
-  - [ ] Задача 9: Экран заметки
-  - [ ] Приёмка
+  - [x] Задача 8: Фича и Router заметки
+  - [x] Задача 9: Экран заметки
+  - [x] Приёмка
 - PR 5: страница на `StrataScreen`
   - [ ] Задача 10: Фича и Router страницы
   - [ ] Задача 11: Экран страницы
@@ -1458,7 +1458,7 @@
 - Создать: `<tabs>/note/view/NoteActions.kt` — действия экрана
 - Создать: `<tabsTest>/note/feature/note/NoteFeatureSpec.kt`, `<tabsTest>/note/router/NoteRouterSpec.kt`
 
-- [ ] 1. Тест: закрытие заметки.
+- [x] 1. Тест: закрытие заметки.
 
   `sample/tabs/build.gradle.kts` — блок `sourceSets` целиком:
   ```kotlin
@@ -1564,7 +1564,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код.
+- [x] 2. Минимальный код.
 
   `NoteAction.kt`:
   ```kotlin
@@ -1684,9 +1684,9 @@
       fun close()
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:tabs:desktopTest --tests '*NoteFeatureSpec*' --tests '*NoteRouterSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:tabs:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Фича и Router заметки»
+- [x] 3. Запустить `./gradlew :sample:tabs:desktopTest --tests '*NoteFeatureSpec*' --tests '*NoteRouterSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:tabs:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Фича и Router заметки»
 
 ### Задача 9: Экран заметки
 Рефакторинг: сценарии «заметка из вкладки» и «заметка закрыта» остаются с прежними проверками.
@@ -1695,7 +1695,7 @@
 - Удалить: `<tabs>/NoteDialog.kt`
 - Изменить: `<tabsTest>/TabsScreensSpec.kt` — подмена `Dispatchers.Main`
 
-- [ ] 1. Тест: `TabsScreensSpec.kt` — импорты `kotlinx.coroutines.Dispatchers`, `kotlinx.coroutines.ExperimentalCoroutinesApi`, `kotlinx.coroutines.test.UnconfinedTestDispatcher`, `kotlinx.coroutines.test.resetMain`, `kotlinx.coroutines.test.setMain`; сценарии не меняются:
+- [x] 1. Тест: `TabsScreensSpec.kt` — импорты `kotlinx.coroutines.Dispatchers`, `kotlinx.coroutines.ExperimentalCoroutinesApi`, `kotlinx.coroutines.test.UnconfinedTestDispatcher`, `kotlinx.coroutines.test.resetMain`, `kotlinx.coroutines.test.setMain`; сценарии не меняются:
   ```diff
   -@OptIn(ExperimentalTestApi::class)
   +@OptIn(ExperimentalTestApi::class, ExperimentalCoroutinesApi::class)
@@ -1707,7 +1707,7 @@
   +    afterSpec { Dispatchers.resetMain() }
   +
   ```
-- [ ] 2. Минимальный код.
+- [x] 2. Минимальный код.
 
   `NoteViewState.kt`:
   ```kotlin
@@ -1835,14 +1835,14 @@
   ```
 
   Удалить `<tabs>/NoteDialog.kt`.
-- [ ] 3. Запустить `./gradlew :sample:tabs:desktopTest --tests '*TabsScreensSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:tabs:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Заметка — на StrataScreen»
+- [x] 3. Запустить `./gradlew :sample:tabs:desktopTest --tests '*TabsScreensSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:tabs:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Заметка — на StrataScreen»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :sample:tabs:check :sample:app-desktop:check :sample:app-android:compileDebugKotlin` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: заметку закрывает News, а не View
-- [ ] Крайние случаи обработаны: после закрытия видна страница вкладки (прежний сценарий)
+- [x] Запустить `./gradlew :sample:tabs:check :sample:app-desktop:check :sample:app-android:compileDebugKotlin` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: заметку закрывает News, а не View
+- [x] Крайние случаи обработаны: после закрытия видна страница вкладки (прежний сценарий)
 
 ## PR 5: страница на `StrataScreen`
 **Объём:** `sample/tabs/page/` — экран с фичей, сохранением и тестами; 20 файлов и 1 удалённый
