@@ -77,9 +77,9 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: правило KDoc действует на первом модуле
-  - [ ] Задача 1: формат KDoc записан в правилах проекта
-  - [ ] Задача 2: `strata-core-test` описан и проверяется detekt
-  - [ ] Приёмка
+  - [x] Задача 1: формат KDoc записан в правилах проекта
+  - [x] Задача 2: `strata-core-test` описан и проверяется detekt
+  - [x] Приёмка
 - PR 2: `strata-core` описан по правилу
   - [ ] Задача 3: фича и её приём действий
   - [ ] Задача 4: обработка действий
@@ -121,7 +121,7 @@
 
 Тест: не применим — документация.
 
-- [ ] 1. Создать `docs/project/kdoc.md`:
+- [x] 1. Создать `docs/project/kdoc.md`:
 
 ````markdown
 # KDoc публичного API — KDOC
@@ -213,13 +213,13 @@
 ```
 ````
 
-- [ ] 2. В `docs/project/README.md` добавить строку таблицы после строки `screen-layout.md`:
+- [x] 2. В `docs/project/README.md` добавить строку таблицы после строки `screen-layout.md`:
 
 ```markdown
 | пишешь или правишь публичный API модуля `strata-*` | [kdoc.md](kdoc.md) | `./gradlew :<модуль>:check` — до коммита |
 ```
 
-- [ ] 3. Коммит «Формат KDoc публичного API записан в правилах проекта»
+- [x] 3. Коммит «Формат KDoc публичного API записан в правилах проекта»
 
 ### Задача 2: `strata-core-test` описан и проверяется detekt
 - Изменить: `detekt-project.yml:6` — правила набора `comments`
@@ -228,7 +228,7 @@
 
 Тест — сама проверка detekt: сначала красная, потом зелёная.
 
-- [ ] 1. В `detekt-project.yml` между разделами `ktlint` и `standards` добавить:
+- [x] 1. В `detekt-project.yml` между разделами `ktlint` и `standards` добавить:
 
 ```yaml
 comments:
@@ -254,8 +254,8 @@ comments:
     includes: *documentedModules
 ```
 
-- [ ] 2. Запустить `./gradlew :strata-core-test:detektMainDesktop` — падает: `The function setState is missing documentation. [UndocumentedPublicFunction]`
-- [ ] 3. Применить KDoc (формат блоков: KDoc и строка кода, перед которой он стоит; прежний KDoc заменяется, остальное не меняется). В `FakeFeatureHandle.kt` перед KDoc свойства `wishes` добавить пустую строку, иначе упадёт `SpacingBetweenDeclarationsWithComments`:
+- [x] 2. Запустить `./gradlew :strata-core-test:detektMainDesktop` — падает: `The function setState is missing documentation. [UndocumentedPublicFunction]`
+- [x] 3. Применить KDoc (формат блоков: KDoc и строка кода, перед которой он стоит; прежний KDoc заменяется, остальное не меняется). В `FakeFeatureHandle.kt` перед KDoc свойства `wishes` добавить пустую строку, иначе упадёт `SpacingBetweenDeclarationsWithComments`:
 
 `strata-core-test/src/commonMain/kotlin/io/github/nakulov/strata/core/test/FakeFeatureHandle.kt`
 ```kotlin
@@ -329,14 +329,14 @@ comments:
 @OptIn(ExperimentalCoroutinesApi::class)
 ```
 
-- [ ] 4. Запустить `./gradlew :strata-core-test:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит «KDoc strata-core-test описан по правилу, его наличие проверяет detekt»
+- [x] 4. Запустить `./gradlew :strata-core-test:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит «KDoc strata-core-test описан по правилу, его наличие проверяет detekt»
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: удалённый KDoc у `FakeFeatureHandle.setState` роняет `detektMainDesktop` (вернуть после проверки)
-- [ ] Крайние случаи обработаны: модули вне списка `includes` не проверяются
-- [ ] Документация: `docs/project/README.md` — строка о `kdoc.md` есть
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: удалённый KDoc у `FakeFeatureHandle.setState` роняет `detektMainDesktop` (вернуть после проверки)
+- [x] Крайние случаи обработаны: модули вне списка `includes` не проверяются
+- [x] Документация: `docs/project/README.md` — строка о `kdoc.md` есть
 
 ## PR 2: `strata-core` описан по правилу
 **Объём:** 17 файлов `strata-core/src/commonMain` — KDoc; `detekt-project.yml` — модуль в списке; ≈ 18 файлов

@@ -11,10 +11,13 @@ import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 
 /**
- * Запускает фичу в дочернем scope теста, записывает её News и выполняет сценарий: фича — получатель сценария
- * (`accept`, `state`), [TestScope] — снаружи (`advanceUntilIdle`), записанные News — параметр. Задачи фичи не
- * фоновые: `advanceUntilIdle` выполняет их вместе с задержками обработчиков. После сценария scope фичи отменяется.
+ * Запускает фичу в тесте, записывает её News и выполняет сценарий.
  *
+ * ### Как работает
+ * Фича работает в дочернем scope теста, после сценария он отменяется. `advanceUntilIdle` выполняет и задачи фичи,
+ * и задержки её обработчиков. Исключение фичи роняет тест.
+ *
+ * ### Пример
  * ```
  * runTest {
  *     feature.test(this) { news ->
@@ -24,6 +27,14 @@ import kotlinx.coroutines.test.UnconfinedTestDispatcher
  *     }
  * }
  * ```
+ *
+ * @param ACTION тип действий фичи
+ * @param STATE тип состояния фичи
+ * @param EFFECT тип Effect фичи
+ * @param NEWS тип News фичи
+ * @param scope scope из `runTest`
+ * @param scenarioConsumer шаги теста; получатель — сама фича, параметр — News, записанные к моменту чтения
+ * @throws IllegalStateException если фича уже запущена; исключение приходит из [Feature.start]
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 public fun <ACTION : Action, STATE, EFFECT : Any, NEWS : Any> Feature<ACTION, STATE, EFFECT, NEWS>.test(
