@@ -290,5 +290,7 @@ val holder = rememberNavigationHolder(
 `strata-navigation-test`:
 - `RecordingNavigator(resultFunction = …)` — записывает команды экрана: `LocalNavigator provides navigator`;
 - `testNavigationHolder(screens, start, logger)` — держатель без Activity для `StrataNavHost` в UI-тесте; `logger` — мок `StrataNavigationLogger`;
+- `TestProcess()` — убийство процесса в UI-тесте: содержимое — в `process.Content { … }`, перезапуск —
+  `runOnIdle { process.restart() }` и `waitForIdle()`; держатель — `rememberNavigationHolder` внутри `Content`;
 - `FakeContractRoute(input)` — маршрут фейкового контракта для теста Router:
   `ColorPickerContract { input -> FakeContractRoute(input) }`, проверка — `Push(route = FakeContractRoute(ColorPickerInput(…)))`.

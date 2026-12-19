@@ -23,3 +23,10 @@ public final class io/github/nakulov/strata/navigation/test/TestNavigationHolder
 	public static final fun testNavigationHolder (Lio/github/nakulov/strata/navigation/screen/Screens;Lio/github/nakulov/strata/navigation/Route;Lio/github/nakulov/strata/navigation/log/StrataNavigationLogger;)Lio/github/nakulov/strata/navigation/holder/NavigationHolder;
 }
 
+public final class io/github/nakulov/strata/navigation/test/process/TestProcess {
+	public static final field $stable I
+	public fun <init> ()V
+	public final fun Content (Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)V
+	public final fun restart ()V
+}
+

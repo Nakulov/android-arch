@@ -109,9 +109,9 @@ PR 2, главный экран `sheet`:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: убийство процесса в UI-тестах моделирует один общий класс
-  - [ ] Задача 1: общий `TestProcess`
-  - [ ] Задача 2: замена трёх дублей
-  - [ ] Приёмка
+  - [x] Задача 1: общий `TestProcess`
+  - [x] Задача 2: замена трёх дублей
+  - [x] Приёмка
 - PR 2: главный экран примера `sheet` работает на `StrataScreen`
   - [ ] Задача 3: фича с сохранением результата
   - [ ] Задача 4: Router экрана
@@ -132,7 +132,7 @@ PR 2, главный экран `sheet`:
 - Изменить: `strata-navigation/README.md:293` — упоминание класса
 - Создать: в `strata-navigation-test/src/desktopTest/kotlin/io/github/nakulov/strata/navigation/test/process/` — `TestProcessSpec.kt`, `TestProcessSpecData.kt`, `ProcessProbe.kt`, `ProbeViewModel.kt`
 
-- [ ] 1. Тест: `rememberSaveable` и стек восстанавливаются, `remember` и ViewModel создаются заново, второй перезапуск работает, перезапуск без кадра падает
+- [x] 1. Тест: `rememberSaveable` и стек восстанавливаются, `remember` и ViewModel создаются заново, второй перезапуск работает, перезапуск без кадра падает
 
   `strata-navigation-test/build.gradle.kts` — целиком:
   ```kotlin
@@ -365,7 +365,7 @@ PR 2, главный экран `sheet`:
       }
   })
   ```
-- [ ] 2. Минимальный код: класс, окно процесса, строка README
+- [x] 2. Минимальный код: класс, окно процесса, строка README
 
   `TestProcess.kt`:
   ```kotlin
@@ -535,10 +535,10 @@ PR 2, главный экран `sheet`:
   - `TestProcess()` — убийство процесса в UI-тесте: содержимое — в `process.Content { … }`, перезапуск —
     `runOnIdle { process.restart() }` и `waitForIdle()`; держатель — `rememberNavigationHolder` внутри `Content`;
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation-test:desktopTest --tests '*TestProcessSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation-test:updateLegacyAbi` — `BUILD SUCCESSFUL`, в обоих файлах `api/` появился `TestProcess`. Отдельным вызовом: вместе с `check` Gradle падает на «implicit dependency»
-- [ ] 5. Запустить `./gradlew :strata-navigation-test:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код, дампы и README вместе
+- [x] 3. Запустить `./gradlew :strata-navigation-test:desktopTest --tests '*TestProcessSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation-test:updateLegacyAbi` — `BUILD SUCCESSFUL`, в обоих файлах `api/` появился `TestProcess`. Отдельным вызовом: вместе с `check` Gradle падает на «implicit dependency»
+- [x] 5. Запустить `./gradlew :strata-navigation-test:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код, дампы и README вместе
 
 ### Задача 2: замена трёх дублей
 - Изменить: `sample/windows/src/desktopTest/kotlin/io/github/nakulov/strata/sample/windows/WindowsScreensSpec.kt:155` — сценарий на общем классе
@@ -550,7 +550,7 @@ PR 2, главный экран `sheet`:
 
 Рефакторинг тестов: имена сценариев и проверки в `then` прежние, меняется только подготовка.
 
-- [ ] 1. `WindowsScreensSpec.kt`: убрать `import androidx.compose.runtime.mutableStateOf`, добавить `import io.github.nakulov.strata.navigation.host.rememberNavigationHolder` и `import io.github.nakulov.strata.navigation.test.process.TestProcess`; сценарий целиком:
+- [x] 1. `WindowsScreensSpec.kt`: убрать `import androidx.compose.runtime.mutableStateOf`, добавить `import io.github.nakulov.strata.navigation.host.rememberNavigationHolder` и `import io.github.nakulov.strata.navigation.test.process.TestProcess`; сценарий целиком:
   ```kotlin
       given(name = "текст в поле после убийства процесса") {
           val process = TestProcess()
@@ -577,7 +577,7 @@ PR 2, главный экран `sheet`:
           }
       }
   ```
-- [ ] 2. `TabsScreensSpec.kt`: убрать `import androidx.compose.runtime.mutableStateOf`, добавить `import io.github.nakulov.strata.navigation.test.process.TestProcess`; сценарий целиком:
+- [x] 2. `TabsScreensSpec.kt`: убрать `import androidx.compose.runtime.mutableStateOf`, добавить `import io.github.nakulov.strata.navigation.test.process.TestProcess`; сценарий целиком:
   ```kotlin
       given(name = "счёт на второй вкладке, затем процесс убит и восстановлен") {
           val process = TestProcess()
@@ -608,7 +608,7 @@ PR 2, главный экран `sheet`:
           }
       }
   ```
-- [ ] 3. `StrataScreenSpec.kt`: добавить `import io.github.nakulov.strata.navigation.test.process.TestProcess` (`mutableStateOf` остаётся — нужен `isShown` и `homeScreen`); сценарий целиком:
+- [x] 3. `StrataScreenSpec.kt`: добавить `import io.github.nakulov.strata.navigation.test.process.TestProcess` (`mutableStateOf` остаётся — нужен `isShown` и `homeScreen`); сценарий целиком:
   ```kotlin
       given(name = "первый кадр после убийства процесса") {
           val homeScreen = mutableStateOf(makeSavedTestScreen(events))
@@ -638,14 +638,14 @@ PR 2, главный экран `sheet`:
           }
       }
   ```
-- [ ] 4. Удалить три файла-дубля из списка выше
-- [ ] 5. Запустить `./gradlew :sample:windows:check :sample:tabs:check :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — спеки и удаление дублей вместе
+- [x] 4. Удалить три файла-дубля из списка выше
+- [x] 5. Запустить `./gradlew :sample:windows:check :sample:tabs:check :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — спеки и удаление дублей вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `git grep -nwE "class TestProcess|RestorableWindow" -- "*.kt"` выводит одну строку — объявление в `strata-navigation-test/.../process/TestProcess.kt`
-- [ ] Крайние случаи обработаны: второй перезапуск подряд, перезапуск без кадра
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `git grep -nwE "class TestProcess|RestorableWindow" -- "*.kt"` выводит одну строку — объявление в `strata-navigation-test/.../process/TestProcess.kt`
+- [x] Крайние случаи обработаны: второй перезапуск подряд, перезапуск без кадра
 
 ## PR 2: главный экран примера `sheet` работает на `StrataScreen`
 **Объём:** `sample/sheet/.../home/` — экран, фича, Router, View, тесты; `SheetScreens.kt` — регистрация; `SheetScreensSpec.kt` — сценарий; ≈ 18 файлов

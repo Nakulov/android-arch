@@ -9,6 +9,7 @@ import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
 import io.github.nakulov.strata.navigation.command.NavigationCommand
 import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
+import io.github.nakulov.strata.navigation.test.process.TestProcess
 import io.github.nakulov.strata.screen.fixture.feature.ScreenTestFeature
 import io.github.nakulov.strata.screen.fixture.feature.ScreenTestNews
 import io.github.nakulov.strata.screen.fixture.news.ScreenTestResult
@@ -70,27 +71,22 @@ class StrataScreenSpec : BehaviorSpec({
     given(name = "первый кадр после убийства процесса") {
         val homeScreen = mutableStateOf(makeSavedTestScreen(events))
         val holder = makeProcessTestHolder(homeScreen, navigationLogger)
-        val firstProcess = TestProcess(saved = emptyMap())
-        val process = mutableStateOf<TestProcess?>(firstProcess)
+        val process = TestProcess()
         `when` {
             runComposeUiTest {
                 setContent {
-                    process.value
-                        ?.Content {
-                            TestHost(
-                                holder = holder,
-                                logger = logger,
-                                isShown = true,
-                            )
-                        }
+                    process.Content {
+                        TestHost(
+                            holder = holder,
+                            logger = logger,
+                            isShown = true,
+                        )
+                    }
                 }
-                waitForIdle()
-                val secondProcess = firstProcess.restart()
-                // Пауза между процессами: без неё Compose оставил бы состояние первого.
-                process.value = null
-                waitForIdle()
-                homeScreen.value = makeTestScreen(events)
-                process.value = secondProcess
+                runOnIdle {
+                    process.restart()
+                    homeScreen.value = makeTestScreen(events)
+                }
                 waitForIdle()
                 then {
                     onNodeWithText(SCREEN_SAVED_TEXT).assertExists()
