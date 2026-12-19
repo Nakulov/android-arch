@@ -1,4 +1,4 @@
-package io.github.nakulov.strata.sample.app.android.payment
+package io.github.nakulov.strata.sample.app.android.payment.main.view
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -14,6 +14,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import io.github.nakulov.strata.navigation.holder.NavigationHolder
 import io.github.nakulov.strata.navigation.host.StrataNavHost
+import io.github.nakulov.strata.sample.app.android.payment.main.view.model.PaymentViewState
 import io.github.nakulov.strata.screen.news.NoEvents
 import io.github.nakulov.strata.screen.view.StrataView
 
@@ -23,7 +24,7 @@ private const val PAY = "Оплатить"
 private const val CANCEL = "Отменить"
 
 // View Activity оплаты: панель заказа, свой стек под ней.
-class PaymentView(
+internal class PaymentView(
     private val holder: NavigationHolder,
 ) : StrataView<PaymentViewState, NoEvents, PaymentActions>() {
 
