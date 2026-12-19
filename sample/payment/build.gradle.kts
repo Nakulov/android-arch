@@ -29,10 +29,9 @@ kotlin {
     }
 }
 
-// Порог — замер (KT-TEST-7): поднимается, не снижается. Не покрыты errorFunction актора и два конструктора Intent:
-// в host-тестах без Robolectric они падают.
+// Порог — замер (KT-TEST-7): поднимается, не снижается. Не покрыт errorFunction актора.
 standards {
-    coverageMinBound = 95
+    coverageMinBound = 98
 }
 
 kover {
