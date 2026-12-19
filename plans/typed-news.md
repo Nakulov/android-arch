@@ -109,7 +109,7 @@ PR 3:
 - PR 3: News любой фичи ограничены маркером `News`
   - [x] Задача 6: Граница `NEWS : News`
   - [x] Задача 7: README ядра
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Нет.
@@ -654,8 +654,8 @@ PR 3:
 - [x] 3. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] News без получателя не компилируется — разовая проверка, файл не коммитить. Создать `strata-screen/src/desktopTest/kotlin/io/github/nakulov/strata/screen/viewmodel/LostNewsCheck.kt`:
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] News без получателя не компилируется — разовая проверка, файл не коммитить. Создать `strata-screen/src/desktopTest/kotlin/io/github/nakulov/strata/screen/viewmodel/LostNewsCheck.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.viewmodel
 
@@ -679,7 +679,7 @@ PR 3:
   }
   ```
   Выполнить `./gradlew :strata-screen:compileTestKotlinDesktop` — сборка падает с двумя ошибками: `Argument type mismatch: actual type is 'List<Feature<ScreenTestAction, Int, ScreenTestAction, News>>', but 'List<Feature<*, *, *, out ScreenNews>>' was expected` и `Type argument is not within its bounds … must be subtype of 'News', but actual: 'String'`. Затем удалить `LostNewsCheck.kt`
-- [ ] Критерии цели из «Обзора» закрыты: 1 и 2 — разовой проверкой выше, 3 — приёмкой PR 2, 4 — `./gradlew build`
+- [x] Критерии цели из «Обзора» закрыты: 1 и 2 — разовой проверкой выше, 3 — приёмкой PR 2, 4 — `./gradlew build`
 
 ## Открыто
 Нет.
