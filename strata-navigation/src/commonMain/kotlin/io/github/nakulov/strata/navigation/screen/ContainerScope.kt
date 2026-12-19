@@ -8,7 +8,7 @@ import io.github.nakulov.strata.navigation.Route
  *
  * ### Как работает
  * Все значения взяты из дерева навигации, поэтому подсветка вкладки не отстаёт от показанного экрана. Во время
- * перехода оболочка рисуется дважды: у уходящей и у новой свои значения.
+ * перехода оболочка рисуется дважды. У уходящей и у новой свои значения.
  *
  * ### Пример
  * ```
@@ -16,7 +16,7 @@ import io.github.nakulov.strata.navigation.Route
  * fun HomeShell(scope: ContainerScope) {
  *     val navigator = LocalNavigator.current
  *     Column {
- *         Box(modifier = Modifier.weight(1f)) { scope.Content() }
+ *         Box(modifier = Modifier.weight(weight = 1f)) { scope.Content() }
  *         HomeTabs(
  *             tabs = scope.tabs,
  *             activeTab = scope.activeTab,

@@ -9,6 +9,13 @@ import androidx.navigation3.scene.DialogSceneStrategy
  * ### Как работает
  * Экран под диалогом остаётся виден. Если диалог закрыл пользователь, результата нет.
  *
+ * ### Пример
+ * ```
+ * screen<FilterRoute, FilterResult>(presentation = DialogPresentation(isDismissibleOnBack = false)) { _ ->
+ *     FilterScreen()
+ * }
+ * ```
+ *
  * @property isDismissibleOnBack закрывается ли диалог по «назад»; по умолчанию — да
  * @property isDismissibleOnClickOutside закрывается ли диалог касанием вне его; по умолчанию — да
  */
