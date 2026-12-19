@@ -2,6 +2,7 @@ package io.github.nakulov.strata.sample.sheet.navigation
 
 import io.github.nakulov.strata.navigation.ResultRoute
 import io.github.nakulov.strata.navigation.Route
+import io.github.nakulov.strata.sample.sheet.api.model.SheetResult
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 

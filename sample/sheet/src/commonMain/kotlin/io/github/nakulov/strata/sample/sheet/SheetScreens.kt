@@ -4,8 +4,8 @@ import androidx.compose.runtime.remember
 import io.github.nakulov.strata.navigation.material3.presentation.BottomSheetPresentation
 import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import io.github.nakulov.strata.navigation.screen.screen
+import io.github.nakulov.strata.sample.sheet.api.model.SheetResult
 import io.github.nakulov.strata.sample.sheet.home.SheetHome
-import io.github.nakulov.strata.sample.sheet.navigation.SheetResult
 import io.github.nakulov.strata.sample.sheet.navigation.SheetRoute
 import io.github.nakulov.strata.sample.sheet.screen.SheetScreen
 

@@ -105,7 +105,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: правило раскладки с первым образцом `sheet`
   - [x] Задача 1: Правило раскладки экрана
-  - [ ] Задача 2: Модуль `sheet-api`
+  - [x] Задача 2: Модуль `sheet-api`
   - [ ] Задача 3: `sheet` по правилу
   - [ ] Приёмка
 - PR 2: `palette` по правилу
@@ -293,15 +293,27 @@ Screen → viewmodel → feature → router → view → view/model
 - Изменить: `sample/sheet/build.gradle.kts` — зависимость
 - Изменить импорт `SheetResult`: `SheetScreens.kt`, `home/SheetHome.kt`, `navigation/SheetRoute.kt`, `screen/SheetRouter.kt`, `screen/SheetRouterSpec.kt`
 
-- [ ] 1. Тест: результат читается и пишется в прежнем формате
+- [x] 1. Тест: результат читается и пишется в прежнем формате
 
 ```kotlin
 package io.github.nakulov.strata.sample.sheet.api.model
 
 import io.github.nakulov.kotestkit.serialization.withJson
+import io.github.nakulov.kotestkit.then
+import io.github.nakulov.kotestkit.`when`
 import io.kotest.core.spec.style.BehaviorSpec
+import io.kotest.matchers.shouldBe
 
 class SheetResultSpec : BehaviorSpec({
+    given(name = "результат с числом 2") {
+        `when` {
+            val result = SheetResult(count = 2)
+            then {
+                result.count shouldBe 2
+            }
+        }
+    }
+
     // Незабранный результат попадает в сохранённое дерево: образец ловит смену формата.
     withJson {
         shouldDecodeTest(resource = "sheet/result.json", expected = SheetResult(count = 2))
@@ -317,7 +329,7 @@ class SheetResultSpec : BehaviorSpec({
 }
 ```
 
-- [ ] 2. Минимальный код
+- [x] 2. Минимальный код
   - В `settings.gradle.kts` после `include(":sample:sheet")` добавить `include(":sample:sheet-api")`.
   - `sample/sheet-api/build.gradle.kts`:
 
@@ -355,9 +367,9 @@ standards {
 ```
 
   - В пяти файлах заменить импорт на `io.github.nakulov.strata.sample.sheet.api.model.SheetResult`. В `SheetRoute.kt` его раньше не было — добавить.
-- [ ] 3. Запустить `./gradlew :sample:sheet-api:check` — `BUILD SUCCESSFUL`; порог — по «Техническим деталям»
-- [ ] 4. Запустить `./gradlew :sample:sheet:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :sample:sheet-api:check` — `BUILD SUCCESSFUL`; порог — по «Техническим деталям»
+- [x] 4. Запустить `./gradlew :sample:sheet:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 3: `sheet` по правилу
 Базовая папка кода — `sample/sheet/src/commonMain/kotlin/io/github/nakulov/strata/sample/sheet/`, тестов — `sample/sheet/src/desktopTest/kotlin/io/github/nakulov/strata/sample/sheet/`.

@@ -2,8 +2,8 @@ package io.github.nakulov.strata.sample.sheet.screen
 
 import io.github.nakulov.strata.navigation.command.NavigationCommand
 import io.github.nakulov.strata.navigation.holder.Navigator
+import io.github.nakulov.strata.sample.sheet.api.model.SheetResult
 import io.github.nakulov.strata.sample.sheet.navigation.SheetNavigation
-import io.github.nakulov.strata.sample.sheet.navigation.SheetResult
 import io.github.nakulov.strata.screen.log.StrataScreenLogger
 import io.github.nakulov.strata.screen.news.Router
 

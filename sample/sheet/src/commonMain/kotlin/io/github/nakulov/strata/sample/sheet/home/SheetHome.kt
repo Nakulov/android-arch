@@ -18,7 +18,7 @@ import androidx.compose.ui.unit.dp
 import io.github.nakulov.strata.navigation.command.NavigationCommand
 import io.github.nakulov.strata.navigation.host.LocalNavigator
 import io.github.nakulov.strata.navigation.host.LocalResultReceiver
-import io.github.nakulov.strata.sample.sheet.navigation.SheetResult
+import io.github.nakulov.strata.sample.sheet.api.model.SheetResult
 import io.github.nakulov.strata.sample.sheet.navigation.SheetRoute
 import kotlinx.coroutines.flow.filter
 

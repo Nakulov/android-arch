@@ -1,4 +1,4 @@
-package io.github.nakulov.strata.sample.sheet.navigation
+package io.github.nakulov.strata.sample.sheet.api.model
 
 import io.github.nakulov.strata.navigation.NavigationResult
 import kotlinx.serialization.SerialName
