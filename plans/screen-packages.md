@@ -107,7 +107,7 @@
   - [x] Задача 1: Правило раскладки экрана
   - [x] Задача 2: Модуль `sheet-api`
   - [x] Задача 3: `sheet` по правилу
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 2: `palette` по правилу
   - [ ] Задача 4: `palette` по правилу
   - [ ] Приёмка
@@ -470,9 +470,9 @@ fun createSheetScreens(): Set<ScreenFactory<*>> {
 - [x] 5. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: папки `feature`, `screen` и `navigation` в корне `sheet` исчезли, `docs/project/README.md` ведёт к раскладке
-- [ ] Крайние случаи обработаны: `@SerialName` маршрутов и результата прежние (`sheet_home`, `sheet_counter`, `sheet_result`)
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: папки `feature`, `screen` и `navigation` в корне `sheet` исчезли, `docs/project/README.md` ведёт к раскладке
+- [x] Крайние случаи обработаны: `@SerialName` маршрутов и результата прежние (`sheet_home`, `sheet_counter`, `sheet_result`)
 
 ## PR 2: `palette` по правилу
 **Объём:** `sample/palette` — перенос; ≈ 4 файла без чистых переносов
