@@ -8,6 +8,7 @@ import kotlinx.serialization.modules.polymorphic
 import kotlinx.serialization.modules.subclass
 
 const val PICKER_ROUTE_RESOURCE = "picker/route.json"
+const val PICKER_EMPTY_ROUTE_RESOURCE = "picker/route_without_selected.json"
 
 // Как в сохранённом дереве: маршрут — полиморфный Route, его имя — в поле type.
 fun makePickerRouteJson(): Json {
@@ -22,4 +23,8 @@ fun makePickerRouteJson(): Json {
 
 internal fun makeRedPickerRoute(): PickerRoute {
     return PickerRoute(selected = "красный")
+}
+
+internal fun makeEmptyPickerRoute(): PickerRoute {
+    return PickerRoute(selected = null)
 }

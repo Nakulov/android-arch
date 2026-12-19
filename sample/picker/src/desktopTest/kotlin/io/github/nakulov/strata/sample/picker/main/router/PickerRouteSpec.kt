@@ -9,5 +9,7 @@ class PickerRouteSpec : BehaviorSpec({
     withJson(json = makePickerRouteJson()) {
         shouldDecodeTest<Route>(resource = PICKER_ROUTE_RESOURCE, expected = makeRedPickerRoute())
         shouldEncodeTest<Route>(value = makeRedPickerRoute(), resource = PICKER_ROUTE_RESOURCE)
+        shouldDecodeTest<Route>(resource = PICKER_EMPTY_ROUTE_RESOURCE, expected = makeEmptyPickerRoute())
+        shouldEncodeTest<Route>(value = makeEmptyPickerRoute(), resource = PICKER_EMPTY_ROUTE_RESOURCE)
     }
 })

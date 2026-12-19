@@ -1,6 +1,5 @@
 package io.github.nakulov.strata.sample.picker.main.feature.picker
 
-import io.github.nakulov.kotestkit.TestOptions
 import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.then
@@ -32,11 +31,20 @@ class PickerFeatureSpec : BehaviorSpec({
     }
     val feature = PickerFeature(selected = RED_COLOR)
 
-    shouldReturnTest(
-        expected = PickerState(colors = listOf(RED_COLOR, GREEN_COLOR), selected = RED_COLOR),
-        options = TestOptions(name = "текущий цвет — в начальном состоянии"),
-    ) {
-        feature.state.value
+    withGivens(
+        nameFn = { case -> "начальное состояние, текущий цвет: ${case.arg1}" },
+        case(
+            arg1 = RED_COLOR,
+            arg2 = PickerState(colors = listOf(RED_COLOR, GREEN_COLOR), selected = RED_COLOR),
+        ),
+        case(
+            arg1 = null,
+            arg2 = PickerState(colors = listOf(RED_COLOR, GREEN_COLOR), selected = null),
+        ),
+    ) { selected, expected ->
+        shouldReturnTest(expected) {
+            PickerFeature(selected).state.value
+        }
     }
 
     withGivens(
