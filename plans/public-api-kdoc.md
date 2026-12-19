@@ -101,7 +101,7 @@
   - [x] Задача 14: README навигации совпадает с кодом
   - [x] Приёмка
 - PR 6: `strata-screen` описан по правилу
-  - [ ] Задача 15: ViewModel экрана
+  - [x] Задача 15: ViewModel экрана
   - [ ] Задача 16: News, View и лог
   - [ ] Задача 17: хосты экрана; проверка модуля
   - [ ] Приёмка
@@ -2432,7 +2432,7 @@ public class RecordingNavigator(
 
 Тест: не применим — меняются только KDoc.
 
-- [ ] 1. Применить KDoc (формат блоков: KDoc и строка кода, перед которой он стоит; прежний KDoc заменяется, остальное не меняется):
+- [x] 1. Применить KDoc (формат блоков: KDoc и строка кода, перед которой он стоит; прежний KDoc заменяется, остальное не меняется):
 
 `strata-screen/src/commonMain/kotlin/io/github/nakulov/strata/screen/viewmodel/RequireViewModel.kt`
 ```kotlin
@@ -2781,8 +2781,8 @@ public enum class VisibilityReason {
     ConfigurationChange,
 ```
 
-- [ ] 2. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 3. Коммит «KDoc ViewModel экрана описан по правилу»
+- [x] 2. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 3. Коммит «KDoc ViewModel экрана описан по правилу»
 
 ### Задача 16: News, View и лог
 - Изменить: `strata-screen/src/commonMain/kotlin/io/github/nakulov/strata/screen/` — `news/NavigationNews.kt`, `news/NoEvents.kt`, `news/Router.kt`, `news/ViewNews.kt`, `view/NoActions.kt`, `view/StrataView.kt`, `view/ViewActions.kt`, `view/ViewState.kt`, `log/LocalStrataScreenLogger.kt`, `log/StrataScreenLogger.kt` — KDoc

@@ -1,8 +1,8 @@
 package io.github.nakulov.strata.screen.viewmodel
 
 /**
- * Согласие на служебные вызовы хоста экрана: подключение ViewModel, видимость, события View. Их вызывает хост —
- * `StrataScreen`, `StrataActivity`, сценарий `strata-screen-test`; код экрана их не вызывает.
+ * Помечает служебные вызовы ViewModel: подключение, видимость, события View. Их делает хост экрана: `StrataScreen`,
+ * `StrataActivity` или `runScreenTest`. Код экрана их не вызывает.
  */
 @RequiresOptIn(
     message = "Служебный вызов хоста экрана: StrataScreen, StrataActivity, strata-screen-test",

@@ -9,9 +9,22 @@ import kotlin.reflect.KClass
 private const val NOT_CREATED = "ViewModel контейнера не создана: оболочка мастера — StrataScreen"
 
 /**
- * ViewModel [VM], которую уже создал владелец хранилища: шаг мастера берёт ViewModel контейнера —
- * `parent.requireViewModel<EditViewModel>()`. Ключ — тот же, что у `StrataScreen`. Не создана — ошибка: создаёт её
- * только оболочка контейнера, у неё маршрут контейнера.
+ * Достаёт ViewModel, которую уже создал владелец хранилища. Сама её не создаёт.
+ *
+ * ### Когда
+ * Шаг мастера берёт общую ViewModel контейнера. Создаёт её оболочка контейнера, которая наследует `StrataScreen`.
+ *
+ * ### Пример
+ * ```
+ * screen<CategoryStepRoute> { route, parent ->
+ *     val wizard = remember(parent) { parent.requireViewModel<FilterWizardViewModel>() }
+ *     CategoryStepScreen(route.category, wizard.handle)
+ * }
+ * ```
+ *
+ * @param VM класс ViewModel, с которым её создал владелец
+ * @return ViewModel владельца
+ * @throws IllegalStateException если владелец её ещё не создал
  */
 public inline fun <reified VM : ViewModel> ViewModelStoreOwner.requireViewModel(): VM {
     return requireViewModel(VM::class)
