@@ -102,8 +102,8 @@ PR 4 — 20 файлов; перенос `PickerRoute.kt` и удаление с
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: готовый обработчик `PassThroughHandler` в `strata-core`
-  - [ ] Задача 1: `PassThroughHandler`
-  - [ ] Приёмка
+  - [x] Задача 1: `PassThroughHandler`
+  - [x] Приёмка
 - PR 2: акторы примеров без своих копий обработчика
   - [ ] Задача 2: акторы модулей с порогом ниже 100
   - [ ] Задача 3: акторы `tabs` и `app-android`
@@ -130,7 +130,7 @@ PR 4 — 20 файлов; перенос `PickerRoute.kt` и удаление с
 - Изменить: `strata-core/api/android/strata-core.api`, `strata-core/api/desktop/strata-core.api`
 - Изменить: `strata-core/README.md:56` — абзац о готовом обработчике перед этим заголовком
 
-- [ ] 1. Тест: `handle` отдаёт то же действие, `onError` — `null`
+- [x] 1. Тест: `handle` отдаёт то же действие, `onError` — `null`
 
 Файл `strata-core/src/commonTest/kotlin/io/github/nakulov/strata/core/actor/PassThroughHandlerSpec.kt`:
 ```kotlin
@@ -161,7 +161,7 @@ class PassThroughHandlerSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Минимальный код: класс с KDoc (KDOC-1…4) и абзац в README
+- [x] 2. Минимальный код: класс с KDoc (KDOC-1…4) и абзац в README
 
 Файл `strata-core/src/commonMain/kotlin/io/github/nakulov/strata/core/actor/PassThroughHandler.kt`:
 ```kotlin
@@ -219,15 +219,15 @@ public class PassThroughHandler<A : Action> : Handler<A, Any?, A>(Strategy.Seque
 ## Соглашение: наследник только передаёт части
 ```
 
-- [ ] 3. Запустить `./gradlew :strata-core:updateLegacyAbi` — `BUILD SUCCESSFUL`, в обоих дампах появился `PassThroughHandler`
-- [ ] 4. Запустить `./gradlew :strata-core:desktopTest --tests '*PassThroughHandlerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код, дампы и README вместе
+- [x] 3. Запустить `./gradlew :strata-core:updateLegacyAbi` — `BUILD SUCCESSFUL`, в обоих дампах появился `PassThroughHandler`
+- [x] 4. Запустить `./gradlew :strata-core:desktopTest --tests '*PassThroughHandlerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код, дампы и README вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: обработчик доступен из `strata-core`
-- [ ] Крайние случаи обработаны: состояние `null` допустимо (`Any?`)
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: обработчик доступен из `strata-core`
+- [x] Крайние случаи обработаны: состояние `null` допустимо (`Any?`)
 
 ## PR 2: акторы примеров без своих копий обработчика
 **Объём:** 10 акторов, 5 порогов покрытия; 15 файлов

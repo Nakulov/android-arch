@@ -49,6 +49,13 @@ public abstract class io/github/nakulov/strata/core/actor/Handler {
 	public abstract fun onError (Lio/github/nakulov/strata/core/action/Action;Ljava/lang/Throwable;)Ljava/lang/Object;
 }
 
+public final class io/github/nakulov/strata/core/actor/PassThroughHandler : io/github/nakulov/strata/core/actor/Handler {
+	public fun <init> ()V
+	public fun handle (Lio/github/nakulov/strata/core/action/Action;Ljava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+	public fun onError (Lio/github/nakulov/strata/core/action/Action;Ljava/lang/Throwable;)Lio/github/nakulov/strata/core/action/Action;
+	public synthetic fun onError (Lio/github/nakulov/strata/core/action/Action;Ljava/lang/Throwable;)Ljava/lang/Object;
+}
+
 public final class io/github/nakulov/strata/core/actor/Strategy : java/lang/Enum {
 	public static final field Latest Lio/github/nakulov/strata/core/actor/Strategy;
 	public static final field Merge Lio/github/nakulov/strata/core/actor/Strategy;
