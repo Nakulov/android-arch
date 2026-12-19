@@ -10,12 +10,14 @@ import io.github.nakulov.strata.navigation.screen.screen
 import io.github.nakulov.strata.navigation.test.testNavigationHolder
 import io.github.nakulov.strata.screen.fixture.feature.ScreenTestNews
 import io.github.nakulov.strata.screen.fixture.news.ScreenTestResult
+import io.github.nakulov.strata.screen.fixture.view.NoNavigationScreen
 import io.github.nakulov.strata.screen.fixture.view.ScreenTestRoute
 import io.github.nakulov.strata.screen.fixture.view.TestScreen
 import io.github.nakulov.strata.screen.fixture.viewmodel.ScreenTestEvents
 
 const val SCREEN_INITIAL_COUNT = 4
 const val SCREEN_RESULT_COUNT = 3
+const val SCREEN_INITIAL_TEXT = "Счёт: 4"
 const val SCREEN_FEATURE_KEY = "strata.feature.io.github.nakulov.strata.screen.fixture.feature.ScreenTestFeature#0"
 const val SCREEN_NEXT_TITLE = "Следующий"
 const val SCREEN_PICKER_TITLE = "Выбор"
@@ -37,6 +39,17 @@ fun makeHiddenNewsScreen(events: ScreenTestEvents): TestScreen {
 }
 
 fun makeTestHolder(homeScreen: TestScreen, navigationLogger: StrataNavigationLogger): NavigationHolder {
+    return testNavigationHolder(
+        makeScreens { homeScreen.Content() },
+        ScreenTestRoute.Home,
+        navigationLogger,
+    )
+}
+
+fun makeNoNavigationHolder(
+    homeScreen: NoNavigationScreen,
+    navigationLogger: StrataNavigationLogger,
+): NavigationHolder {
     return testNavigationHolder(
         makeScreens { homeScreen.Content() },
         ScreenTestRoute.Home,

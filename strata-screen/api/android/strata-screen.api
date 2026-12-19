@@ -44,6 +44,16 @@ public abstract interface class io/github/nakulov/strata/screen/news/NavigationN
 public abstract interface class io/github/nakulov/strata/screen/news/NoEvents : io/github/nakulov/strata/screen/news/ViewNews {
 }
 
+public abstract interface class io/github/nakulov/strata/screen/news/NoNavigation : io/github/nakulov/strata/screen/news/NavigationNews {
+}
+
+public final class io/github/nakulov/strata/screen/news/NoNavigationRouter : io/github/nakulov/strata/screen/news/Router {
+	public static final field $stable I
+	public fun <init> (Lio/github/nakulov/strata/screen/log/StrataScreenLogger;)V
+	public synthetic fun onNavigation (Lio/github/nakulov/strata/screen/news/NavigationNews;)V
+	public fun onNavigation (Lio/github/nakulov/strata/screen/news/NoNavigation;)V
+}
+
 public abstract class io/github/nakulov/strata/screen/news/Router {
 	public static final field $stable I
 	public fun <init> (Lkotlin/reflect/KClass;Lio/github/nakulov/strata/screen/log/StrataScreenLogger;)V
