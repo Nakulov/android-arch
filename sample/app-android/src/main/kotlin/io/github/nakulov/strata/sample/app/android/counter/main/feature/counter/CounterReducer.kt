@@ -1,8 +1,10 @@
-package io.github.nakulov.strata.sample.app.android.counter
+package io.github.nakulov.strata.sample.app.android.counter.main.feature.counter
 
 import io.github.nakulov.strata.core.Reducer
+import io.github.nakulov.strata.sample.app.android.counter.main.feature.counter.model.CounterAction
+import io.github.nakulov.strata.sample.app.android.counter.main.feature.counter.model.CounterState
 
-object CounterReducer : Reducer<CounterState, CounterAction> {
+internal object CounterReducer : Reducer<CounterState, CounterAction> {
 
     override fun reduce(state: CounterState, effect: CounterAction): CounterState {
         return when (effect) {

@@ -7,7 +7,8 @@ import io.github.nakulov.strata.navigation.screen.DialogPresentation
 import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import io.github.nakulov.strata.navigation.screen.Screens
 import io.github.nakulov.strata.navigation.screen.screen
-import io.github.nakulov.strata.sample.app.android.counter.CounterScreen
+import io.github.nakulov.strata.sample.app.android.counter.main.CounterScreen
+import io.github.nakulov.strata.sample.app.android.counter.main.view.ToastSavedCountNotice
 import io.github.nakulov.strata.sample.counter.api.CounterPickerContract
 import io.github.nakulov.strata.sample.counter.api.model.CounterPickerResult
 import io.github.nakulov.strata.sample.list.detail.createListDetailScreens
@@ -116,7 +117,7 @@ private fun createCounterScreen(): ScreenFactory<DemoRoute.Counter> {
     val picker = CounterPickerContract { _ -> DemoRoute.CounterPicker }
     return screen<DemoRoute.Counter> { _ ->
         val context = LocalContext.current
-        val counterScreen = remember(context) { CounterScreen(context, picker) }
+        val counterScreen = remember(context) { CounterScreen(picker, ToastSavedCountNotice(context)) }
         counterScreen.Content()
     }
 }

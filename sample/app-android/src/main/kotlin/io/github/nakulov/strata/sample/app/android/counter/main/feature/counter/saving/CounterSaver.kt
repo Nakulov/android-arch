@@ -1,10 +1,11 @@
-package io.github.nakulov.strata.sample.app.android.counter
+package io.github.nakulov.strata.sample.app.android.counter.main.feature.counter.saving
 
 import io.github.nakulov.strata.core.saving.Saver
+import io.github.nakulov.strata.sample.app.android.counter.main.feature.counter.model.CounterState
 import kotlinx.serialization.serializer
 
 // Журнал видимости не сохраняется: после убийства процесса виден только счёт.
-class CounterSaver : Saver<CounterState, CounterSaved>(serializer<CounterSaved>()) {
+internal class CounterSaver : Saver<CounterState, CounterSaved>(serializer<CounterSaved>()) {
 
     override fun save(state: CounterState): CounterSaved {
         return CounterSaved(count = state.count)

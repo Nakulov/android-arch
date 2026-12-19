@@ -1,16 +1,17 @@
-package io.github.nakulov.strata.sample.app.android.counter
+package io.github.nakulov.strata.sample.app.android.counter.main.router
 
 import io.github.nakulov.strata.navigation.NavigationResult
 import io.github.nakulov.strata.navigation.command.NavigationCommand
 import io.github.nakulov.strata.navigation.contract.createRoute
 import io.github.nakulov.strata.navigation.holder.Navigator
+import io.github.nakulov.strata.sample.app.android.counter.main.view.CounterActions
 import io.github.nakulov.strata.sample.counter.api.CounterPickerContract
 import io.github.nakulov.strata.sample.counter.api.model.CounterPickerResult
 import io.github.nakulov.strata.screen.log.StrataScreenLogger
 import io.github.nakulov.strata.screen.news.Router
 
 // Router счётчика: выбор числа — экран приложения, открывается через контракт; его результат — в действия.
-class CounterRouter(
+internal class CounterRouter(
     private val navigator: Navigator,
     logger: StrataScreenLogger,
     private val picker: CounterPickerContract,
@@ -21,7 +22,7 @@ class CounterRouter(
 
     override fun onNavigation(news: CounterNavigation) {
         when (news) {
-            is CounterNews.OpenPicker -> navigator.execute(NavigationCommand.Push(route = picker.createRoute()))
+            is CounterNavigation.OpenPicker -> navigator.execute(NavigationCommand.Push(route = picker.createRoute()))
         }
     }
 
