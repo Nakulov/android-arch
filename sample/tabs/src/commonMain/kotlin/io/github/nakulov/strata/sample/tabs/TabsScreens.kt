@@ -9,6 +9,8 @@ import io.github.nakulov.strata.sample.tabs.note.NoteScreen
 import io.github.nakulov.strata.sample.tabs.note.router.NoteRoute
 import io.github.nakulov.strata.sample.tabs.page.PageScreen
 import io.github.nakulov.strata.sample.tabs.page.router.PageRoute
+import io.github.nakulov.strata.sample.tabs.shell.TabsShellScreen
+import io.github.nakulov.strata.sample.tabs.shell.feature.tabs.model.TabItem
 import io.github.nakulov.strata.sample.tabs.shell.router.TabsRoute
 
 private const val FIRST_TAB = "Первая"
@@ -21,7 +23,7 @@ private const val ROOT_DEPTH = 0
  */
 fun createTabsScreens(): Set<ScreenFactory<*>> {
     return setOf(
-        createContainer(),
+        createContainer(listOf(createTabItem(FIRST_TAB), createTabItem(SECOND_TAB))),
         screen<PageRoute> { route ->
             val pageScreen = remember { PageScreen(route) }
             pageScreen.Content()
@@ -33,13 +35,14 @@ fun createTabsScreens(): Set<ScreenFactory<*>> {
     )
 }
 
-private fun createContainer(): ScreenFactory<TabsRoute> {
-    return container<TabsRoute>(
-        tabsFunction = { _ ->
-            listOf(
-                PageRoute(title = FIRST_TAB, depth = ROOT_DEPTH),
-                PageRoute(title = SECOND_TAB, depth = ROOT_DEPTH),
-            )
-        },
-    ) { _, scope -> TabsShell(scope) }
+// Один список на вкладки контейнера и на надписи панели: разойтись они не могут.
+private fun createContainer(tabs: List<TabItem>): ScreenFactory<TabsRoute> {
+    return container<TabsRoute>(tabsFunction = { _ -> tabs.map { item -> item.route } }) { _, scope ->
+        val shellScreen = remember { TabsShellScreen(tabs) }
+        shellScreen.Content(scope)
+    }
+}
+
+private fun createTabItem(title: String): TabItem {
+    return TabItem(title = title, route = PageRoute(title = title, depth = ROOT_DEPTH))
 }

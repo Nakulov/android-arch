@@ -145,7 +145,7 @@
 - PR 6: оболочка вкладок на `StrataContainerScreen`
   - [x] Задача 12: Фича и Router оболочки
   - [x] Задача 13: Панель вкладок
-  - [ ] Задача 14: Экран оболочки
+  - [x] Задача 14: Экран оболочки
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -2820,7 +2820,7 @@
 - Создать: `<tabsTest>/RestorableWindow.kt` — окно, которое переживает убийство процесса
 - Изменить: `<tabsTest>/TabsScreensSpec.kt` — подсветка после «назад» и после восстановления
 
-- [ ] 1. Падающий тест.
+- [x] 1. Падающий тест.
 
   `RestorableWindow.kt`:
   ```kotlin
@@ -2957,8 +2957,8 @@
           }
       }
   ```
-- [ ] 2. Запустить `./gradlew :sample:tabs:desktopTest --tests '*TabsScreensSpec*'` — падают два сценария (после «назад» и после восстановления): `Failed to assert the following: (Selected = 'true')`
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `./gradlew :sample:tabs:desktopTest --tests '*TabsScreensSpec*'` — падают два сценария (после «назад» и после восстановления): `Failed to assert the following: (Selected = 'true')`
+- [x] 3. Минимальный код.
 
   `TabsViewState.kt`:
   ```kotlin
@@ -3141,9 +3141,9 @@
   ```
 
   Удалить `<tabs>/TabsShell.kt`.
-- [ ] 4. Запустить `./gradlew :sample:tabs:desktopTest --tests '*TabsScreensSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :sample:tabs:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит: «Оболочка вкладок — на StrataContainerScreen»
+- [x] 4. Запустить `./gradlew :sample:tabs:desktopTest --tests '*TabsScreensSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :sample:tabs:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит: «Оболочка вкладок — на StrataContainerScreen»
 
 ### Приёмка
 - [ ] Запустить `./gradlew :strata-navigation:check :strata-screen:check :strata-screen-test:check :sample:wizard:check :sample:tabs:check :sample:app-desktop:check :sample:app-android:compileDebugKotlin` — `BUILD SUCCESSFUL`
