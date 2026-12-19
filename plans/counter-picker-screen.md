@@ -122,7 +122,7 @@ PR 2 — удаление контракта:
 - PR 2: счётчик открывает свой диалог напрямую
   - [x] Задача 4: Прямой переход из счётчика
   - [x] Задача 5: Удаление `CounterPickerContract`
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - ручная проверка диалога на устройстве
@@ -774,13 +774,13 @@ fun createCounterScreens(): Set<ScreenFactory<*>> {
 - [x] 4. Коммит: «Удалить контракт выбора числа»
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `CounterRouterSpec` ждёт `Push(CounterPickerRoute)`
-- [ ] Крайние случаи обработаны: имя `counter_picker` в `sample/` объявлено один раз
-- [ ] Критерий: `CounterPickerContract`, `DemoRoute.CounterPicker`, `CounterPickerTestRoute` не упоминаются в `sample/`
-- [ ] Критерий: «Выбрать 42» даёт «Счёт: 42» — `CounterScreenSpec`
-- [ ] Критерий: в `CounterPickerView` только «Выбор» и «Выбрать 42»
-- [ ] Критерий: есть `CounterPickerFeatureSpec` и `CounterPickerRouterSpec`
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `CounterRouterSpec` ждёт `Push(CounterPickerRoute)`
+- [x] Крайние случаи обработаны: имя `counter_picker` в `sample/` объявлено один раз
+- [x] Критерий: `CounterPickerContract`, `DemoRoute.CounterPicker`, `CounterPickerTestRoute` не упоминаются в `sample/`
+- [x] Критерий: «Выбрать 42» даёт «Счёт: 42» — `CounterScreenSpec`
+- [x] Критерий: в `CounterPickerView` только «Выбор» и «Выбрать 42»
+- [x] Критерий: есть `CounterPickerFeatureSpec` и `CounterPickerRouterSpec`
 
 ## Открыто
 - нет
