@@ -113,10 +113,10 @@ PR 2, главный экран `sheet`:
   - [x] Задача 2: замена трёх дублей
   - [x] Приёмка
 - PR 2: главный экран примера `sheet` работает на `StrataScreen`
-  - [ ] Задача 3: фича с сохранением результата
-  - [ ] Задача 4: Router экрана
-  - [ ] Задача 5: экран вместо composable
-  - [ ] Приёмка
+  - [x] Задача 3: фича с сохранением результата
+  - [x] Задача 4: Router экрана
+  - [x] Задача 5: экран вместо composable
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - ручная проверка примера `sheet` на Android
@@ -660,7 +660,7 @@ PR 2, главный экран `sheet`:
 - Создать: `<test>/home/feature/home/SheetHomeFeatureSpec.kt` — переход и замена результата
 - Создать: `<test>/home/feature/home/saving/SheetHomeSaverSpec.kt` — сохранение с результатом и без него
 
-- [ ] 1. Тест: открытие шторки, второй результат заменяет первый, `Saver` в обе стороны
+- [x] 1. Тест: открытие шторки, второй результат заменяет первый, `Saver` в обе стороны
 
   `SheetHomeFeatureSpec.kt`:
   ```kotlin
@@ -756,7 +756,7 @@ PR 2, главный экран `sheet`:
       }
   })
   ```
-- [ ] 2. Минимальный код: фича, её данные и сохранение
+- [x] 2. Минимальный код: фича, её данные и сохранение
 
   `SheetHomeNavigation.kt`:
   ```kotlin
@@ -883,16 +883,16 @@ PR 2, главный экран `sheet`:
           saver = SheetHomeSaver(),
       )
   ```
-- [ ] 3. Запустить `./gradlew :sample:sheet:desktopTest --tests '*SheetHome*Spec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:sheet:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :sample:sheet:desktopTest --tests '*SheetHome*Spec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:sheet:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 4: Router экрана
 - Создать: `<main>/home/router/SheetHomeRouter.kt` — переход в шторку, приём результата
 - Создать: `<main>/home/view/SheetHomeActions.kt` — действия экрана
 - Создать: `<test>/home/router/SheetHomeRouterSpec.kt` — переход, свой и чужой результат
 
-- [ ] 1. Тест: открытие шторки, её результат, результат чужого экрана
+- [x] 1. Тест: открытие шторки, её результат, результат чужого экрана
   ```kotlin
   package io.github.nakulov.strata.sample.sheet.home.router
 
@@ -951,7 +951,7 @@ PR 2, главный экран `sheet`:
       }
   })
   ```
-- [ ] 2. Минимальный код: действия и Router
+- [x] 2. Минимальный код: действия и Router
 
   `SheetHomeActions.kt`:
   ```kotlin
@@ -1004,9 +1004,9 @@ PR 2, главный экран `sheet`:
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:sheet:desktopTest --tests '*SheetHomeRouterSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:sheet:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :sample:sheet:desktopTest --tests '*SheetHomeRouterSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:sheet:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 5: экран вместо composable
 - Создать: `<main>/home/SheetHomeScreen.kt` — точка входа экрана
@@ -1018,7 +1018,7 @@ PR 2, главный экран `sheet`:
 
 Красного прогона нет: на старом экране сценарий тоже проходит, его `rememberSaveable` переживает процесс. Сценарий защищает от забытого `Saver`.
 
-- [ ] 1. Тест: в `SheetScreensSpec.kt` добавить `import io.github.nakulov.strata.navigation.host.rememberNavigationHolder` и `import io.github.nakulov.strata.navigation.test.process.TestProcess`; после сценария «sheet завершён — экран под ним показывает результат» — новый:
+- [x] 1. Тест: в `SheetScreensSpec.kt` добавить `import io.github.nakulov.strata.navigation.host.rememberNavigationHolder` и `import io.github.nakulov.strata.navigation.test.process.TestProcess`; после сценария «sheet завершён — экран под ним показывает результат» — новый:
   ```kotlin
       given(name = "sheet завершён, затем процесс убит и восстановлен") {
           val process = TestProcess()
@@ -1048,7 +1048,7 @@ PR 2, главный экран `sheet`:
           }
       }
   ```
-- [ ] 2. Минимальный код: экран, регистрация, удаление `SheetHome.kt`
+- [x] 2. Минимальный код: экран, регистрация, удаление `SheetHome.kt`
 
   `SheetHomeViewState.kt`:
   ```kotlin
@@ -1182,15 +1182,15 @@ PR 2, главный экран `sheet`:
               homeScreen.Content()
           },
   ```
-- [ ] 3. Запустить `./gradlew :sample:sheet:desktopTest --tests '*SheetScreensSpec*'` — `BUILD SUCCESSFUL`, три сценария
-- [ ] 4. Запустить `./gradlew :sample:sheet:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест, код и удаление `SheetHome.kt` вместе
+- [x] 3. Запустить `./gradlew :sample:sheet:desktopTest --tests '*SheetScreensSpec*'` — `BUILD SUCCESSFUL`, три сценария
+- [x] 4. Запустить `./gradlew :sample:sheet:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест, код и удаление `SheetHome.kt` вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `git grep -nE "LocalResultReceiver|rememberSaveable" -- sample/sheet/src` ничего не выводит (код выхода 1 — так и должно быть)
-- [ ] Крайние случаи обработаны: результата ещё нет, второй результат, результат чужого экрана, убийство процесса
-- [ ] Критерии цели из «Обзора» — по пунктам
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `git grep -nE "LocalResultReceiver|rememberSaveable" -- sample/sheet/src` ничего не выводит (код выхода 1 — так и должно быть)
+- [x] Крайние случаи обработаны: результата ещё нет, второй результат, результат чужого экрана, убийство процесса
+- [x] Критерии цели из «Обзора» — по пунктам
 
 ## Открыто
 - Нет

@@ -7,7 +7,7 @@ import io.github.nakulov.strata.navigation.screen.screen
 import io.github.nakulov.strata.sample.sheet.api.model.SheetResult
 import io.github.nakulov.strata.sample.sheet.counter.SheetScreen
 import io.github.nakulov.strata.sample.sheet.counter.router.SheetRoute
-import io.github.nakulov.strata.sample.sheet.home.SheetHome
+import io.github.nakulov.strata.sample.sheet.home.SheetHomeScreen
 import io.github.nakulov.strata.sample.sheet.home.router.SheetHomeRoute
 
 /**
@@ -16,7 +16,10 @@ import io.github.nakulov.strata.sample.sheet.home.router.SheetHomeRoute
  */
 fun createSheetScreens(): Set<ScreenFactory<*>> {
     return setOf(
-        screen<SheetHomeRoute> { _ -> SheetHome() },
+        screen<SheetHomeRoute> { _ ->
+            val homeScreen = remember { SheetHomeScreen() }
+            homeScreen.Content()
+        },
         screen<SheetRoute, SheetResult>(presentation = BottomSheetPresentation()) { _ ->
             val sheetScreen = remember { SheetScreen() }
             sheetScreen.Content()
