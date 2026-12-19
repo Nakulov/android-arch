@@ -94,9 +94,9 @@ PR 2 — экран на общей фиче:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: экран без переходов обходится без своего Router
-  - [ ] Задача 1: `NoNavigation` и `NoNavigationRouter`
-  - [ ] Задача 2: экран без переходов в README
-  - [ ] Приёмка
+  - [x] Задача 1: `NoNavigation` и `NoNavigationRouter`
+  - [x] Задача 2: экран без переходов в README
+  - [x] Приёмка
 - PR 2: экран внутри контейнера строит состояние из общей фичи
   - [ ] Задача 3: `sharedFeatures` и `viewStateOf` для `FeatureHandle`
   - [ ] Задача 4: общая фича в README и SCREEN-9
@@ -115,7 +115,7 @@ PR 2 — экран на общей фиче:
 - Изменить: `strata-screen/api/android/strata-screen.api`, `strata-screen/api/desktop/strata-screen.api`
 - Изменить, только если не прошёл порог покрытия (шаг 5): `strata-screen/build.gradle.kts`
 
-- [ ] 1. Тесты: чужая News, результат сверху, экран без переходов меняет состояние
+- [x] 1. Тесты: чужая News, результат сверху, экран без переходов меняет состояние
 
   `common/news/NoNavigationRouterSpecData.kt`:
   ```kotlin
@@ -310,7 +310,7 @@ PR 2 — экран на общей фиче:
           }
       }
   ```
-- [ ] 2. Минимальный код: пустой тип навигации и его Router
+- [x] 2. Минимальный код: пустой тип навигации и его Router
 
   `main/news/NoNavigation.kt`:
   ```kotlin
@@ -346,9 +346,9 @@ PR 2 — экран на общей фиче:
       }
   }
   ```
-- [ ] 3. Обновить описание API: `./gradlew :strata-screen:updateLegacyAbi` — `BUILD SUCCESSFUL`, в обоих файлах `strata-screen/api/*/strata-screen.api` появились `NoNavigation` и `NoNavigationRouter`
-- [ ] 4. Запустить `./gradlew :strata-screen:desktopTest --tests '*NoNavigationRouterSpec*' --tests '*StrataScreenSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 3. Обновить описание API: `./gradlew :strata-screen:updateLegacyAbi` — `BUILD SUCCESSFUL`, в обоих файлах `strata-screen/api/*/strata-screen.api` появились `NoNavigation` и `NoNavigationRouter`
+- [x] 4. Запустить `./gradlew :strata-screen:desktopTest --tests '*NoNavigationRouterSpec*' --tests '*StrataScreenSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
 
   Порог покрытия должен пройти: на копии проекта с кодом обоих PR — 99,48 % при пороге 99. Только если упал именно `koverVerify` модуля `strata-screen` — в `strata-screen/build.gradle.kts`, в конец блока `excludes`, добавить исключение (согласовано на груминге) и запустить снова; порог не снижать:
   ```kotlin
@@ -356,14 +356,14 @@ PR 2 — экран на общей фиче:
                   // проверяет NoNavigationRouterSpec.
                   classes("io.github.nakulov.strata.screen.news.NoNavigationRouter")
   ```
-- [ ] 6. Коммит — тест, код и описание API вместе
+- [x] 6. Коммит — тест, код и описание API вместе
 
 ### Задача 2: экран без переходов в README
 - Изменить: `strata-screen/README.md:103` — раздел «Router»
 
 Тест: не применим — текст документации.
 
-- [ ] 1. После абзаца «Результат экрана сверху…», который заканчивается строкой «Activity и `actions`: после поворота экран создаёт новый.», добавить:
+- [x] 1. После абзаца «Результат экрана сверху…», который заканчивается строкой «Activity и `actions`: после поворота экран создаёт новый.», добавить:
   ````markdown
 
   Экран никуда не переходит — свой Router не нужен, готовый `NoNavigationRouter` подходит к любым действиям:
@@ -377,14 +377,14 @@ PR 2 — экран на общей фиче:
   `NavigationNews` от фичи такого экрана — ошибка, результат экрана сверху — предупреждение в лог. Экран без переходов
   ждёт результат — свой `Router<NoNavigation, SearchActions>(NoNavigation::class, logger)` с `onResult`.
   ````
-- [ ] 2. Коммит
+- [x] 2. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `git diff --quiet origin/dev...HEAD -- sample` — код выхода 0: сэмплы не изменены
-- [ ] Что даёт этот PR — проверено: К1, К2
-- [ ] Крайние случаи обработаны: чужая News, результат сверху
-- [ ] Документация: раздел «Router» в `strata-screen/README.md`
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Запустить `git diff --quiet origin/dev...HEAD -- sample` — код выхода 0: сэмплы не изменены
+- [x] Что даёт этот PR — проверено: К1, К2
+- [x] Крайние случаи обработаны: чужая News, результат сверху
+- [x] Документация: раздел «Router» в `strata-screen/README.md`
 
 ## PR 2: экран внутри контейнера строит состояние из общей фичи
 **Объём:** `StrataViewModel`, `StateSource`, `ViewStateOf`, их тесты, README, `screen-layout.md`, описание API; ≈ 11 файлов

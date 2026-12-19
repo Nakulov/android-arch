@@ -102,6 +102,17 @@ class SearchRouter(
 сигналу записи (закрылся диалог над ним). Необработанный результат — предупреждение в лог. Router не хранит
 Activity и `actions`: после поворота экран создаёт новый.
 
+Экран никуда не переходит — свой Router не нужен, готовый `NoNavigationRouter` подходит к любым действиям:
+
+```kotlin
+override fun createRouter(navigator: Navigator, logger: StrataScreenLogger): NoNavigationRouter {
+    return NoNavigationRouter(logger)
+}
+```
+
+`NavigationNews` от фичи такого экрана — ошибка, результат экрана сверху — предупреждение в лог. Экран без переходов
+ждёт результат — свой `Router<NoNavigation, SearchActions>(NoNavigation::class, logger)` с `onResult`.
+
 ## View
 
 ```kotlin
