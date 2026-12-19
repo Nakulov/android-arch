@@ -1,14 +1,23 @@
 package io.github.nakulov.strata.navigation.command
 
-/** Стек, в котором [NavigationCommand.OnTop] открывает экран, — относительно записи-источника. */
+/**
+ * Стек, в котором [NavigationCommand.OnTop] открывает экран. Отсчитывается от экрана-источника.
+ */
 public sealed interface TargetStack {
 
-    /** Стек источника. */
+    /**
+     * Стек, в котором лежит источник.
+     */
     public data object Self : TargetStack
 
-    /** Стек, где лежит контейнер стека источника; источник в корневом стеке — ошибка. */
+    /**
+     * Стек уровнем выше: в нём лежит контейнер источника. Если источник в корневом стеке — ошибка
+     * [IllegalStateException] при выполнении команды.
+     */
     public data object Parent : TargetStack
 
-    /** Корневой стек: экран на всё окно поверх вкладок. */
+    /**
+     * Корневой стек: экран откроется на всё окно, поверх вкладок.
+     */
     public data object Root : TargetStack
 }
