@@ -135,8 +135,8 @@ PR 3, сессия:
 - PR 2: вход — экран на `StrataScreen`
   - [x] Задача 3: Фича входа с сохранением
   - [x] Задача 4: ViewModel входа
-  - [ ] Задача 5: Экран входа в приложении
-  - [ ] Приёмка
+  - [x] Задача 5: Экран входа в приложении
+  - [x] Приёмка
 - PR 3: сессия живёт в модуле `sample/session`
   - [ ] Задача 6: View сессии
   - [ ] Задача 7: Router сессии
@@ -658,7 +658,7 @@ PR 3, сессия:
 - Создать: `<test>/SessionScreensSpec.kt`, `SessionScreensSpecData.kt` — вход целиком на десктопе
 - Изменить: `<app>/navigation/DemoScreens.kt` — берёт экраны модуля
 
-- [ ] 1. Зависимости в `sample/session/build.gradle.kts`: блок `sourceSets` целиком
+- [x] 1. Зависимости в `sample/session/build.gradle.kts`: блок `sourceSets` целиком
   ```kotlin
   sourceSets {
       commonMain.dependencies {
@@ -681,7 +681,7 @@ PR 3, сессия:
       }
   }
   ```
-- [ ] 2. Тесты: раскрыть, спрятать, восстановить после убийства процесса.
+- [x] 2. Тесты: раскрыть, спрятать, восстановить после убийства процесса.
   `SessionScreensSpecData.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.session
@@ -791,7 +791,7 @@ PR 3, сессия:
       }
   })
   ```
-- [ ] 3. Минимальный код.
+- [x] 3. Минимальный код.
   `LoginView.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.session.login.view
@@ -888,8 +888,8 @@ PR 3, сессия:
       )
   }
   ```
-- [ ] 4. Запустить `./gradlew :sample:session:desktopTest --tests '*SessionScreensSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Подключить экран в `DemoScreens.kt`: удалить `LOGIN_TITLE`, функцию `createLoginScreen()`, её вызов в `demoScreens` и импорт `LoginRoute`; на место импорта — `createSessionScreens`:
+- [x] 4. Запустить `./gradlew :sample:session:desktopTest --tests '*SessionScreensSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Подключить экран в `DemoScreens.kt`: удалить `LOGIN_TITLE`, функцию `createLoginScreen()`, её вызов в `demoScreens` и импорт `LoginRoute`; на место импорта — `createSessionScreens`:
   ```kotlin
   import io.github.nakulov.strata.sample.session.createSessionScreens
   ```
@@ -897,13 +897,13 @@ PR 3, сессия:
   val sampleScreens = createTabsScreens() + createWizardScreens() + createSheetScreens() +
       createListDetailScreens() + createSessionScreens()
   ```
-- [ ] 6. Запустить `./gradlew :sample:session:check :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит — тесты и код вместе
+- [x] 6. Запустить `./gradlew :sample:session:check :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит — тесты и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :sample:session:check :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: приложение открывает вход из `createSessionScreens()`
-- [ ] Крайние случаи обработаны: повторное касание прячет пояснение; убийство процесса сохраняет раскрытие
+- [x] Запустить `./gradlew :sample:session:check :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: приложение открывает вход из `createSessionScreens()`
+- [x] Крайние случаи обработаны: повторное касание прячет пояснение; убийство процесса сохраняет раскрытие
 
 ## PR 3: сессия живёт в модуле `sample/session`
 **Объём:** 14 файлов сессии из `app-android` (7 — без правок, в лимит не входят), тесты, `MainActivity.kt`, `screen-layout.md`; ≈ 19 файлов
