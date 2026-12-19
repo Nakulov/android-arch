@@ -15,6 +15,8 @@ comments:
       - '**/strata-navigation/src/*Main/**/strata/navigation/holder/**'
       - '**/strata-navigation/src/*Main/**/strata/navigation/tree/**'
       - '**/strata-navigation/src/*Main/**/strata/navigation/screen/**'
+      - '**/strata-navigation-adaptive/src/*Main/**'
+      - '**/strata-navigation-material3/src/*Main/**'
     excludes: []
     searchInProtectedClass: true
     ignoreDefaultCompanionObject: true

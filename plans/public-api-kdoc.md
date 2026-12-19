@@ -93,8 +93,8 @@
 - PR 4: регистрация и вид показа экранов описаны по правилу
   - [x] Задача 9: фабрики и реестр экранов
   - [x] Задача 10: виды показа
-  - [ ] Задача 11: стратегии показа `-adaptive` и `-material3`; проверка модулей
-  - [ ] Приёмка
+  - [x] Задача 11: стратегии показа `-adaptive` и `-material3`; проверка модулей
+  - [x] Приёмка
 - PR 5: хост навигации описан по правилу
   - [ ] Задача 12: хост и его значения
   - [ ] Задача 13: `strata-navigation-test`; проверка модулей
@@ -1926,7 +1926,7 @@ public interface Presentation {
 
 Тест — проверка detekt для обоих модулей.
 
-- [ ] 1. Применить KDoc (формат блоков: KDoc и строка кода, перед которой он стоит; прежний KDoc заменяется, остальное не меняется):
+- [x] 1. Применить KDoc (формат блоков: KDoc и строка кода, перед которой он стоит; прежний KDoc заменяется, остальное не меняется):
 
 `strata-navigation-adaptive/src/commonMain/kotlin/io/github/nakulov/strata/navigation/adaptive/presentation/DetailPanePresentation.kt`
 ```kotlin
@@ -2032,20 +2032,20 @@ public data class BottomSheetPresentation(
 @OptIn(ExperimentalMaterial3Api::class)
 ```
 
-- [ ] 2. В `detekt-project.yml` добавить модули в список `documentedModules` после пакета `screen`:
+- [x] 2. В `detekt-project.yml` добавить модули в список `documentedModules` после пакета `screen`:
 
 ```yaml
       - '**/strata-navigation-adaptive/src/*Main/**'
       - '**/strata-navigation-material3/src/*Main/**'
 ```
 
-- [ ] 3. Запустить `./gradlew :strata-navigation-adaptive:check :strata-navigation-material3:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит «KDoc стратегий показа описан по правилу, его наличие проверяет detekt»
+- [x] 3. Запустить `./gradlew :strata-navigation-adaptive:check :strata-navigation-material3:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит «KDoc стратегий показа описан по правилу, его наличие проверяет detekt»
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `strata-navigation-adaptive` и `strata-navigation-material3` в списке `documentedModules`, находок правил `comments` нет
-- [ ] Крайние случаи обработаны: у каждого вида показа описано, что будет без его стратегии
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `strata-navigation-adaptive` и `strata-navigation-material3` в списке `documentedModules`, находок правил `comments` нет
+- [x] Крайние случаи обработаны: у каждого вида показа описано, что будет без его стратегии
 
 ## PR 5: хост навигации описан по правилу
 **Объём:** 10 файлов `strata-navigation/.../host` и `log/StrataNavigationLogger.kt`, 3 файла `strata-navigation-test` — KDoc; `detekt-project.yml` — два модуля в списке; `strata-navigation/README.md` — сверка; ≈ 16 файлов
