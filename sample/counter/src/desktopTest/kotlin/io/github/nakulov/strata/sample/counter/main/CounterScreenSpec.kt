@@ -59,6 +59,7 @@ class CounterScreenSpec : BehaviorSpec({
                 setContent { StrataNavHost(holder) }
                 onNodeWithText(OPEN_PICKER_TEXT).performClick()
                 waitForIdle()
+                onNodeWithText(PICKER_TITLE_TEXT).assertExists()
                 onNodeWithText(PICK_TEXT).performClick()
                 waitForIdle()
                 then {
