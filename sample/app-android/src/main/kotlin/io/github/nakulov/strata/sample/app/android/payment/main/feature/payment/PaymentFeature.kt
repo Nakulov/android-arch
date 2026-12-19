@@ -14,8 +14,8 @@ internal class PaymentFeature(
     reducer = { state, _ -> state },
     postProcessor = { state, effect ->
         when (effect) {
-            is PaymentAction.Pay -> listOf(Reaction.Out(news = PaymentNavigation.Paid(orderId = state)))
-            is PaymentAction.Cancel -> listOf(Reaction.Out(news = PaymentNavigation.Cancelled))
+            is PaymentAction.Pay -> listOf(Reaction.Out(PaymentNavigation.Paid(orderId = state)))
+            is PaymentAction.Cancel -> listOf(Reaction.Out(PaymentNavigation.Cancelled))
         }
     },
 )
