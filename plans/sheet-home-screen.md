@@ -115,7 +115,7 @@ PR 2, главный экран `sheet`:
 - PR 2: главный экран примера `sheet` работает на `StrataScreen`
   - [x] Задача 3: фича с сохранением результата
   - [x] Задача 4: Router экрана
-  - [ ] Задача 5: экран вместо composable
+  - [x] Задача 5: экран вместо composable
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -1018,7 +1018,7 @@ PR 2, главный экран `sheet`:
 
 Красного прогона нет: на старом экране сценарий тоже проходит, его `rememberSaveable` переживает процесс. Сценарий защищает от забытого `Saver`.
 
-- [ ] 1. Тест: в `SheetScreensSpec.kt` добавить `import io.github.nakulov.strata.navigation.host.rememberNavigationHolder` и `import io.github.nakulov.strata.navigation.test.process.TestProcess`; после сценария «sheet завершён — экран под ним показывает результат» — новый:
+- [x] 1. Тест: в `SheetScreensSpec.kt` добавить `import io.github.nakulov.strata.navigation.host.rememberNavigationHolder` и `import io.github.nakulov.strata.navigation.test.process.TestProcess`; после сценария «sheet завершён — экран под ним показывает результат» — новый:
   ```kotlin
       given(name = "sheet завершён, затем процесс убит и восстановлен") {
           val process = TestProcess()
@@ -1048,7 +1048,7 @@ PR 2, главный экран `sheet`:
           }
       }
   ```
-- [ ] 2. Минимальный код: экран, регистрация, удаление `SheetHome.kt`
+- [x] 2. Минимальный код: экран, регистрация, удаление `SheetHome.kt`
 
   `SheetHomeViewState.kt`:
   ```kotlin
@@ -1182,9 +1182,9 @@ PR 2, главный экран `sheet`:
               homeScreen.Content()
           },
   ```
-- [ ] 3. Запустить `./gradlew :sample:sheet:desktopTest --tests '*SheetScreensSpec*'` — `BUILD SUCCESSFUL`, три сценария
-- [ ] 4. Запустить `./gradlew :sample:sheet:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест, код и удаление `SheetHome.kt` вместе
+- [x] 3. Запустить `./gradlew :sample:sheet:desktopTest --tests '*SheetScreensSpec*'` — `BUILD SUCCESSFUL`, три сценария
+- [x] 4. Запустить `./gradlew :sample:sheet:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест, код и удаление `SheetHome.kt` вместе
 
 ### Приёмка
 - [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
