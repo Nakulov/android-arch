@@ -96,10 +96,10 @@
   - [x] Задача 11: стратегии показа `-adaptive` и `-material3`; проверка модулей
   - [x] Приёмка
 - PR 5: хост навигации описан по правилу
-  - [ ] Задача 12: хост и его значения
-  - [ ] Задача 13: `strata-navigation-test`; проверка модулей
-  - [ ] Задача 14: README навигации совпадает с кодом
-  - [ ] Приёмка
+  - [x] Задача 12: хост и его значения
+  - [x] Задача 13: `strata-navigation-test`; проверка модулей
+  - [x] Задача 14: README навигации совпадает с кодом
+  - [x] Приёмка
 - PR 6: `strata-screen` описан по правилу
   - [ ] Задача 15: ViewModel экрана
   - [ ] Задача 16: News, View и лог
@@ -2056,7 +2056,7 @@ public data class BottomSheetPresentation(
 
 Тест: не применим — меняются только KDoc.
 
-- [ ] 1. Применить KDoc (формат блоков: KDoc и строка кода, перед которой он стоит; прежний KDoc заменяется, остальное не меняется):
+- [x] 1. Применить KDoc (формат блоков: KDoc и строка кода, перед которой он стоит; прежний KDoc заменяется, остальное не меняется):
 
 `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/host/ContainerPanel.kt`
 ```kotlin
@@ -2293,8 +2293,8 @@ public fun interface StrataNavigationLogger {
     public fun warn(message: String)
 ```
 
-- [ ] 2. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 3. Коммит «KDoc хоста навигации описан по правилу»
+- [x] 2. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 3. Коммит «KDoc хоста навигации описан по правилу»
 
 ### Задача 13: `strata-navigation-test`; проверка модулей
 - Изменить: `strata-navigation-test/src/commonMain/kotlin/io/github/nakulov/strata/navigation/test/` — `FakeContractRoute.kt`, `RecordingNavigator.kt`, `TestNavigationHolder.kt` — KDoc
@@ -2302,7 +2302,7 @@ public fun interface StrataNavigationLogger {
 
 Тест — проверка detekt для обоих модулей.
 
-- [ ] 1. Применить KDoc (формат блоков: KDoc и строка кода, перед которой он стоит; прежний KDoc заменяется, остальное не меняется):
+- [x] 1. Применить KDoc (формат блоков: KDoc и строка кода, перед которой он стоит; прежний KDoc заменяется, остальное не меняется):
 
 `strata-navigation-test/src/commonMain/kotlin/io/github/nakulov/strata/navigation/test/FakeContractRoute.kt`
 ```kotlin
@@ -2385,22 +2385,22 @@ public class RecordingNavigator(
 @OptIn(StrataNavigationTestApi::class)
 ```
 
-- [ ] 2. В `detekt-project.yml` заменить в списке `documentedModules` шесть строк с пакетами `strata-navigation` на строки модулей:
+- [x] 2. В `detekt-project.yml` заменить в списке `documentedModules` шесть строк с пакетами `strata-navigation` на строки модулей:
 
 ```yaml
       - '**/strata-navigation/src/*Main/**'
       - '**/strata-navigation-test/src/*Main/**'
 ```
 
-- [ ] 3. Запустить `./gradlew :strata-navigation:check :strata-navigation-test:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит «KDoc strata-navigation-test описан по правилу, навигацию проверяет detekt»
+- [x] 3. Запустить `./gradlew :strata-navigation:check :strata-navigation-test:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит «KDoc strata-navigation-test описан по правилу, навигацию проверяет detekt»
 
 ### Задача 14: README навигации совпадает с кодом
 - Изменить: `strata-navigation/README.md:128` — восстановление стека и параметры хоста
 
 Тест: не применим — документация. Основание: `CreateNavigationHolder.kt:47` — нечитаемое дерево даёт предупреждение и стартовый экран, а README обещает ошибку.
 
-- [ ] 1. Заменить абзац `strata-navigation/README.md:128-130`:
+- [x] 1. Заменить абзац `strata-navigation/README.md:128-130`:
 
 ```markdown
 `start` используется только при первом создании: после поворота и убийства процесса берётся сохранённое дерево,
@@ -2409,20 +2409,20 @@ public class RecordingNavigator(
 `start`, а в лог пишется предупреждение.
 ```
 
-- [ ] 2. Заменить абзац `strata-navigation/README.md:132-134` (перечисление параметров есть в KDoc `StrataNavHost`):
+- [x] 2. Заменить абзац `strata-navigation/README.md:132-134` (перечисление параметров есть в KDoc `StrataNavHost`):
 
 ```markdown
 Свои `SceneStrategy` проверяются после диалога, свои переходы задаёт `StrataTransitions`; по умолчанию экраны
 растворяются друг в друге.
 ```
 
-- [ ] 3. Коммит «README навигации описывает восстановление стека как в коде»
+- [x] 3. Коммит «README навигации описывает восстановление стека как в коде»
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `strata-navigation` и `strata-navigation-test` в списке `documentedModules`, находок правил `comments` нет
-- [ ] Крайние случаи обработаны: у каждого `Local…` описано значение вне хоста
-- [ ] Документация: `strata-navigation/README.md` не противоречит `CreateNavigationHolder.kt`
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `strata-navigation` и `strata-navigation-test` в списке `documentedModules`, находок правил `comments` нет
+- [x] Крайние случаи обработаны: у каждого `Local…` описано значение вне хоста
+- [x] Документация: `strata-navigation/README.md` не противоречит `CreateNavigationHolder.kt`
 
 ## PR 6: `strata-screen` описан по правилу
 **Объём:** 18 файлов `strata-screen/src/commonMain` и `androidMain` — KDoc; `detekt-project.yml` — модуль в списке; ≈ 19 файлов

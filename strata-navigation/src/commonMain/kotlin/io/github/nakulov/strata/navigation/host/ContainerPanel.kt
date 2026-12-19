@@ -5,8 +5,19 @@ import androidx.compose.ui.Modifier
 import io.github.nakulov.strata.navigation.screen.ContainerScope
 
 /**
- * Помечает панель оболочки контейнера [scope]: при смене вкладки и переходе внутри вкладки панель стоит на месте,
- * а экран вкладки анимируется. Работает только в оболочке, которую рисует `StrataNavHost`.
+ * Оставляет панель контейнера на месте, пока экран вкладки сменяется с анимацией.
+ *
+ * ### Когда
+ * Панель вкладок или общий заголовок в оболочке контейнера. Работает только внутри `StrataNavHost`.
+ *
+ * ### Пример
+ * ```
+ * HomeTabs(modifier = Modifier.containerPanel(scope))
+ * ```
+ *
+ * @param scope область контейнера, которую получила оболочка
+ * @return модификатор для панели
+ * @throws IllegalStateException если вызван вне `StrataNavHost`
  */
 @Composable
 public fun Modifier.containerPanel(scope: ContainerScope): Modifier {
