@@ -4,6 +4,7 @@ import io.github.nakulov.strata.navigation.screen.DialogPresentation
 import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import io.github.nakulov.strata.navigation.screen.container
 import io.github.nakulov.strata.navigation.screen.screen
+import io.github.nakulov.strata.sample.wizard.api.model.WizardResult
 
 private const val FIRST_TITLE = "Шаг 1"
 private const val SECOND_TITLE = "Шаг 2"

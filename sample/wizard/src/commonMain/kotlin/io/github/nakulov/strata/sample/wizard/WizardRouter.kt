@@ -2,6 +2,7 @@ package io.github.nakulov.strata.sample.wizard
 
 import io.github.nakulov.strata.navigation.command.NavigationCommand
 import io.github.nakulov.strata.navigation.holder.Navigator
+import io.github.nakulov.strata.sample.wizard.api.model.WizardResult
 import io.github.nakulov.strata.screen.log.StrataScreenLogger
 import io.github.nakulov.strata.screen.news.Router
 import io.github.nakulov.strata.screen.view.NoActions

@@ -1,4 +1,4 @@
-package io.github.nakulov.strata.sample.wizard
+package io.github.nakulov.strata.sample.wizard.api.model
 
 import io.github.nakulov.strata.navigation.NavigationResult
 import kotlinx.serialization.SerialName

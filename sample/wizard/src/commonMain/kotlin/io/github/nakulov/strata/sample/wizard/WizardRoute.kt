@@ -2,6 +2,7 @@ package io.github.nakulov.strata.sample.wizard
 
 import io.github.nakulov.strata.navigation.ResultRoute
 import io.github.nakulov.strata.navigation.Route
+import io.github.nakulov.strata.sample.wizard.api.model.WizardResult
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 

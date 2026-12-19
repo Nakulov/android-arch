@@ -8,6 +8,8 @@ kotlin {
         commonMain.dependencies {
             // ScreenFactory, Route и NavigationResult — в API модуля: приложение кладёт фабрики в свой Screens.
             api(projects.strataNavigation)
+            // WizardResult приходит экрану, который открыл мастер.
+            api(projects.sample.wizardApi)
             implementation(projects.strataCore)
             implementation(projects.strataScreen)
             implementation(libs.compose.foundation)

@@ -112,7 +112,7 @@
   - [x] Задача 4: `palette` по правилу
   - [x] Приёмка
 - PR 3: оболочка `wizard` по правилу
-  - [ ] Задача 5: Модуль `wizard-api`
+  - [x] Задача 5: Модуль `wizard-api`
   - [ ] Задача 6: `wizard` по правилу
   - [ ] Приёмка
 - PR 4: `session` по правилу
@@ -536,15 +536,27 @@ import io.github.nakulov.strata.sample.palette.main.router.PaletteRoute
 - Изменить: `settings.gradle.kts`, `sample/wizard/build.gradle.kts` — модуль и зависимость
 - Изменить (добавить импорт `WizardResult`): `WizardRoute.kt`, `WizardRouter.kt`, `WizardScreens.kt`, `WizardRouterSpec.kt`
 
-- [ ] 1. Тест: результат читается и пишется в прежнем формате
+- [x] 1. Тест: результат читается и пишется в прежнем формате
 
 ```kotlin
 package io.github.nakulov.strata.sample.wizard.api.model
 
 import io.github.nakulov.kotestkit.serialization.withJson
+import io.github.nakulov.kotestkit.then
+import io.github.nakulov.kotestkit.`when`
 import io.kotest.core.spec.style.BehaviorSpec
+import io.kotest.matchers.shouldBe
 
 class WizardResultSpec : BehaviorSpec({
+    given(name = "результат с двумя отметками") {
+        `when` {
+            val result = WizardResult(marks = 2)
+            then {
+                result.marks shouldBe 2
+            }
+        }
+    }
+
     // Незабранный результат попадает в сохранённое дерево: образец ловит смену формата.
     withJson {
         shouldDecodeTest(resource = "wizard/result.json", expected = WizardResult(marks = 2))
@@ -560,7 +572,7 @@ class WizardResultSpec : BehaviorSpec({
 }
 ```
 
-- [ ] 2. Минимальный код
+- [x] 2. Минимальный код
   - В `settings.gradle.kts` после `include(":sample:wizard")` добавить `include(":sample:wizard-api")`.
   - `sample/wizard-api/build.gradle.kts`:
 
@@ -598,9 +610,9 @@ standards {
 ```
 
   - В четырёх файлах добавить импорт `io.github.nakulov.strata.sample.wizard.api.model.WizardResult`.
-- [ ] 3. Запустить `./gradlew :sample:wizard-api:check` — `BUILD SUCCESSFUL`; порог — по «Техническим деталям»
-- [ ] 4. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :sample:wizard-api:check` — `BUILD SUCCESSFUL`; порог — по «Техническим деталям»
+- [x] 4. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 6: `wizard` по правилу
 Базовая папка кода — `sample/wizard/src/commonMain/kotlin/io/github/nakulov/strata/sample/wizard/`, тестов — `sample/wizard/src/desktopTest/kotlin/io/github/nakulov/strata/sample/wizard/`.
