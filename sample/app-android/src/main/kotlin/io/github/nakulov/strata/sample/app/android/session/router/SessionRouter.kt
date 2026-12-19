@@ -4,6 +4,7 @@ import io.github.nakulov.strata.navigation.command.NavigationCommand
 import io.github.nakulov.strata.navigation.holder.NavigationHolder
 import io.github.nakulov.strata.sample.app.android.navigation.DemoRoute
 import io.github.nakulov.strata.sample.app.android.session.view.SessionActions
+import io.github.nakulov.strata.sample.session.login.router.LoginRoute
 import io.github.nakulov.strata.screen.log.StrataScreenLogger
 import io.github.nakulov.strata.screen.news.Router
 
@@ -20,9 +21,7 @@ class SessionRouter(
     override fun onNavigation(news: SessionNavigation) {
         when (news) {
             is SessionNavigation.OpenHome -> holder.execute(NavigationCommand.NewStack(routes = listOf(DemoRoute.Home)))
-            is SessionNavigation.OpenLogin -> holder.execute(
-                NavigationCommand.NewStack(routes = listOf(DemoRoute.Login)),
-            )
+            is SessionNavigation.OpenLogin -> holder.execute(NavigationCommand.NewStack(routes = listOf(LoginRoute)))
             is SessionNavigation.OpenPayment -> paymentLauncher.open(news.orderId)
         }
     }

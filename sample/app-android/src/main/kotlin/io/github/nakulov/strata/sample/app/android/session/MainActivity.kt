@@ -3,7 +3,6 @@ package io.github.nakulov.strata.sample.app.android.session
 import io.github.nakulov.strata.navigation.Route
 import io.github.nakulov.strata.navigation.holder.NavigationHolder
 import io.github.nakulov.strata.navigation.screen.Screens
-import io.github.nakulov.strata.sample.app.android.navigation.DemoRoute
 import io.github.nakulov.strata.sample.app.android.navigation.createDemoScreens
 import io.github.nakulov.strata.sample.app.android.session.feature.session.SessionFeature
 import io.github.nakulov.strata.sample.app.android.session.router.SessionRouter
@@ -12,6 +11,7 @@ import io.github.nakulov.strata.sample.app.android.session.view.SessionView
 import io.github.nakulov.strata.sample.app.android.session.view.model.SessionViewState
 import io.github.nakulov.strata.sample.app.android.session.viewmodel.SessionViewModel
 import io.github.nakulov.strata.sample.payment.PaymentContract
+import io.github.nakulov.strata.sample.session.login.router.LoginRoute
 import io.github.nakulov.strata.screen.host.ActivityCloser
 import io.github.nakulov.strata.screen.host.StrataActivity
 import io.github.nakulov.strata.screen.log.StrataScreenLogger
@@ -24,7 +24,7 @@ class MainActivity : StrataActivity<SessionViewState, NoEvents, SessionActions, 
 ) {
 
     override val screens: Screens = createDemoScreens()
-    override val startRoute: Route = DemoRoute.Login
+    override val startRoute: Route = LoginRoute
 
     // Лаунчер регистрируется до STARTED — полем; результат после убийства процесса приходит после onCreate, когда
     // actions уже доступны.
