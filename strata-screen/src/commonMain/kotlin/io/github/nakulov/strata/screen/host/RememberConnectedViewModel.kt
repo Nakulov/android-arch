@@ -34,7 +34,17 @@ internal fun <
     viewModelSupplier: () -> VM,
     routerFunction: (Navigator, StrataScreenLogger) -> ROUTER,
 ): VM {
-    val factory = remember { viewModelFactory { addInitializer(viewModelClass) { viewModelSupplier() } } }
+    val storage = viewModel { SavedStateHolder(createSavedStateHandle()) }
+    // Восстановление — в фабрике, а не в эффекте подключения: View читает состояние уже в первом кадре.
+    val factory = remember {
+        viewModelFactory {
+            addInitializer(viewModelClass) {
+                val createdViewModel = viewModelSupplier()
+                createdViewModel.restore(storage.handle)
+                createdViewModel
+            }
+        }
+    }
     val screenViewModel = viewModel(modelClass = viewModelClass, factory = factory)
     val router = rememberConnectedRouter(screenViewModel, routerFunction)
     var isVisible by remember { mutableStateOf(value = false) }
@@ -65,14 +75,9 @@ private fun <ACTIONS : ViewActions, ROUTER : Router<*, ACTIONS>> rememberConnect
 ): ROUTER {
     val logger = LocalStrataScreenLogger.current
     val navigator = LocalNavigator.current
-    val storage = viewModel { SavedStateHolder(createSavedStateHandle()) }
     val router = remember(navigator, logger) { routerFunction(navigator, logger) }
     DisposableEffect(screenViewModel, router) {
-        screenViewModel.connect(
-            handle = storage.handle,
-            router = router,
-            logger = logger,
-        )
+        screenViewModel.connect(router, logger)
         onDispose {
             // Router не отключается: News до следующего подключения уходят в Navigator записи.
         }

@@ -18,6 +18,7 @@ import io.github.nakulov.strata.screen.fixture.news.NoActionsRouter
 import io.github.nakulov.strata.screen.fixture.news.TestRouter
 import io.github.nakulov.strata.screen.fixture.viewmodel.ScreenTestEvents
 import io.github.nakulov.strata.screen.fixture.viewmodel.TestViewModel
+import io.github.nakulov.strata.screen.fixture.viewmodel.TestViewState
 import io.github.nakulov.strata.screen.log.StrataScreenLogger
 import io.github.nakulov.strata.screen.news.NoNavigationRouter
 import io.github.nakulov.strata.screen.news.ScreenNews
@@ -65,39 +66,33 @@ class StrataViewModelSpec : BehaviorSpec({
             ScreenTestFeature(initialCount = VIEW_MODEL_SAVED_COUNT, saver = ScreenTestSaver()),
             sourceEvents,
         )
-        source.connect(
-            handle = sourceHandle,
-            router = router,
-            logger = logger,
-        )
+        source.restore(sourceHandle)
         `when` {
             val restoredHandle = SavedStateHandle.createHandle(
                 restoredState = sourceHandle.savedStateProvider()
                     .saveState(),
                 defaultState = null,
             )
-            viewModel.connect(
-                handle = restoredHandle,
-                router = router,
-                logger = logger,
-            )
+            viewModel.restore(restoredHandle)
+            val restoredState = viewModel.viewState
+                .value
+            viewModel.connect(router, logger)
             then {
+                // Состояние View восстановлено до подключения: его видит первый кадр.
+                restoredState shouldBe TestViewState(count = VIEW_MODEL_SAVED_COUNT)
                 verifySequence { events.onCreate(count = VIEW_MODEL_SAVED_COUNT) }
             }
         }
     }
+    shouldThrowWithMessageTest<IllegalStateException>(message = VIEW_MODEL_NOT_RESTORED) {
+        viewModel.connect(router, logger)
+    }
     given(name = "повторное подключение") {
         `when` {
-            viewModel.connect(
-                handle = SavedStateHandle(),
-                router = router,
-                logger = logger,
-            )
-            viewModel.connect(
-                handle = SavedStateHandle(),
-                router = router,
-                logger = logger,
-            )
+            viewModel.restore(SavedStateHandle())
+            viewModel.connect(router, logger)
+            viewModel.restore(SavedStateHandle())
+            viewModel.connect(router, logger)
             then {
                 verifySequence { events.onCreate(count = VIEW_MODEL_INITIAL_COUNT) }
             }
@@ -105,11 +100,8 @@ class StrataViewModelSpec : BehaviorSpec({
     }
     given(name = "фича запущена при подключении") {
         `when` {
-            viewModel.connect(
-                handle = SavedStateHandle(),
-                router = router,
-                logger = logger,
-            )
+            viewModel.restore(SavedStateHandle())
+            viewModel.connect(router, logger)
             feature.accept(ScreenTestAction.Count(value = VIEW_MODEL_SAVED_COUNT))
             then {
                 feature.state
@@ -135,11 +127,8 @@ class StrataViewModelSpec : BehaviorSpec({
     }
     given(name = "News фичи разводятся по получателям") {
         `when` {
-            viewModel.connect(
-                handle = SavedStateHandle(),
-                router = router,
-                logger = logger,
-            )
+            viewModel.restore(SavedStateHandle())
+            viewModel.connect(router, logger)
             viewModel.emit(ScreenTestNews.Opened(command = NavigationCommand.Pop()))
             viewModel.emit(ScreenTestNews.Counted(count = VIEW_MODEL_COUNTED_COUNT))
             viewModel.emit(ScreenTestNews.Shown(count = VIEW_MODEL_SAVED_COUNT))
@@ -159,16 +148,9 @@ class StrataViewModelSpec : BehaviorSpec({
             every { execute(NavigationCommand.Pop()) } returns CommandResult.Executed
         }
         `when` {
-            viewModel.connect(
-                handle = SavedStateHandle(),
-                router = router,
-                logger = logger,
-            )
-            viewModel.connect(
-                handle = SavedStateHandle(),
-                router = TestRouter(nextNavigator, logger),
-                logger = logger,
-            )
+            viewModel.restore(SavedStateHandle())
+            viewModel.connect(router, logger)
+            viewModel.connect(TestRouter(nextNavigator, logger), logger)
             viewModel.emit(ScreenTestNews.Opened(command = NavigationCommand.Pop()))
             then {
                 verifySequence { nextNavigator.execute(NavigationCommand.Pop()) }
@@ -177,11 +159,8 @@ class StrataViewModelSpec : BehaviorSpec({
         }
     }
     given(name = "accept после отмены viewModelScope") {
-        viewModel.connect(
-            handle = SavedStateHandle(),
-            router = router,
-            logger = logger,
-        )
+        viewModel.restore(SavedStateHandle())
+        viewModel.connect(router, logger)
         viewModel.viewModelScope
             .cancel()
         `when` {
@@ -200,11 +179,8 @@ class StrataViewModelSpec : BehaviorSpec({
             feature2 = shared,
         )
         `when` {
-            step.connect(
-                handle = SavedStateHandle(),
-                router = NoNavigationRouter(logger),
-                logger = logger,
-            )
+            step.restore(SavedStateHandle())
+            step.connect(NoNavigationRouter(logger), logger)
             shared.accept(ScreenTestAction.Count(value = VIEW_MODEL_SAVED_COUNT))
             then {
                 // Wish ждёт в очереди, пока фичу не запустит контейнер.
@@ -225,11 +201,8 @@ class StrataViewModelSpec : BehaviorSpec({
         )
         shared.start(containerScope)
         `when` {
-            step.connect(
-                handle = SavedStateHandle(),
-                router = NoNavigationRouter(logger),
-                logger = logger,
-            )
+            step.restore(SavedStateHandle())
+            step.connect(NoNavigationRouter(logger), logger)
             shared.accept(ScreenTestAction.Emit(ScreenTestNews.Stray(count = VIEW_MODEL_COUNTED_COUNT)))
             // Контейнер подписан после экрана: подписка экрана забрала бы News раньше.
             shared.news
@@ -244,11 +217,8 @@ class StrataViewModelSpec : BehaviorSpec({
     // Ошибка в корутине viewModelScope приходит в runTest через обработчик kotlinx-coroutines-test.
     shouldThrowWithMessageTest<IllegalStateException>(message = VIEW_MODEL_FOREIGN_EVENT) {
         runTest {
-            viewModel.connect(
-                handle = SavedStateHandle(),
-                router = router,
-                logger = logger,
-            )
+            viewModel.restore(SavedStateHandle())
+            viewModel.connect(router, logger)
             viewModel.emit(ScreenTestNews.Foreign(count = VIEW_MODEL_FOREIGN_COUNT))
         }
     }
@@ -258,11 +228,8 @@ class StrataViewModelSpec : BehaviorSpec({
     ) {
         val noEvents = NoEventsViewModel(ScreenTestFeature(initialCount = VIEW_MODEL_INITIAL_COUNT))
         runTest {
-            noEvents.connect(
-                handle = SavedStateHandle(),
-                router = NoActionsRouter(navigator, logger),
-                logger = logger,
-            )
+            noEvents.restore(SavedStateHandle())
+            noEvents.connect(NoActionsRouter(navigator, logger), logger)
             noEvents.emit(ScreenTestNews.Shown(count = VIEW_MODEL_FOREIGN_COUNT))
         }
     }
