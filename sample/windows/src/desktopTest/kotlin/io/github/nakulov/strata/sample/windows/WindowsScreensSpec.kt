@@ -16,6 +16,9 @@ import io.github.nakulov.strata.navigation.host.StrataNavHost
 import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
 import io.github.nakulov.strata.navigation.screen.Screens
 import io.github.nakulov.strata.navigation.test.testNavigationHolder
+import io.github.nakulov.strata.sample.windows.main.router.WindowOpener
+import io.github.nakulov.strata.sample.windows.main.router.WindowsRoute
+import io.github.nakulov.strata.sample.windows.page.router.PageRoute
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.mockk.mockk
@@ -31,7 +34,7 @@ class WindowsScreensSpec : BehaviorSpec({
     val holderLogger = mockk<StrataNavigationLogger>()
     val holder = testNavigationHolder(
         Screens(createWindowsScreens(opener, pageLogger)),
-        WindowsRoute.Home,
+        WindowsRoute,
         holderLogger,
     )
 
@@ -43,7 +46,7 @@ class WindowsScreensSpec : BehaviorSpec({
                 waitForIdle()
             }
             then {
-                verifySequence { opener.open(WindowsRoute.Page(number = FIRST_PAGE)) }
+                verifySequence { opener.open(PageRoute(number = FIRST_PAGE)) }
             }
         }
     }

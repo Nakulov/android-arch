@@ -2,7 +2,7 @@ package io.github.nakulov.strata.sample.app.desktop
 
 import androidx.compose.runtime.mutableStateMapOf
 import io.github.nakulov.strata.navigation.Route
-import io.github.nakulov.strata.sample.windows.WindowOpener
+import io.github.nakulov.strata.sample.windows.main.router.WindowOpener
 
 // Дополнительные окна приложения: пример просит окно через WindowOpener, Main рисует Window на каждое. Ключ — номер
 // открытия: два окна с одним стартом — разные окна. Карта — snapshot: Main перерисовывает окна при открытии и

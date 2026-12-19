@@ -11,7 +11,7 @@ import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
 import io.github.nakulov.strata.sample.app.desktop.navigation.DemoResult
 import io.github.nakulov.strata.sample.app.desktop.navigation.DemoRoute
 import io.github.nakulov.strata.sample.app.desktop.navigation.createDemoScreens
-import io.github.nakulov.strata.sample.windows.WindowOpener
+import io.github.nakulov.strata.sample.windows.main.router.WindowOpener
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.mockk.mockk

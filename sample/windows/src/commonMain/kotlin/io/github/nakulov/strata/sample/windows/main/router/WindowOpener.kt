@@ -1,4 +1,4 @@
-package io.github.nakulov.strata.sample.windows
+package io.github.nakulov.strata.sample.windows.main.router
 
 import io.github.nakulov.strata.navigation.Route
 

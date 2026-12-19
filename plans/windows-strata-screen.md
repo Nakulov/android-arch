@@ -124,7 +124,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: свой маршрут у каждого экрана
   - [x] Задача 1: тесты окон на своём маршруте
-  - [ ] Задача 2: маршруты главного экрана и страницы
+  - [x] Задача 2: маршруты главного экрана и страницы
   - [ ] Приёмка
 - PR 2: страница на StrataScreen
   - [ ] Задача 3: обработчик действий без загрузки
@@ -228,7 +228,7 @@ fun makeWindowTestScreens(): Screens {
 - Изменить: `W/WindowsScreens.kt`, `W/WindowsHome.kt`, `W/WindowsPage.kt`, `sample/windows/build.gradle.kts`, `D/OpenWindows.kt:5`, `D/navigation/DemoScreens.kt:19`, `DT/DemoAppSpec.kt:14`, `WT/WindowsScreensSpec.kt`
 - Создать: `WT/main/router/WindowsRouteSpec.kt`, `WT/page/router/PageRouteSpec.kt`, `WT/page/router/PageRouteSpecData.kt`, `sample/windows/src/desktopTest/resources/windows/page_route.json`
 
-- [ ] 1. Тесты маршрутов. `sample/windows/build.gradle.kts` — в зависимости `desktopTest` после `implementation(projects.strataNavigationTest)`:
+- [x] 1. Тесты маршрутов. `sample/windows/build.gradle.kts` — в зависимости `desktopTest` после `implementation(projects.strataNavigationTest)`:
 
 ```kotlin
             implementation(libs.kotestkit.serialization)
@@ -293,7 +293,7 @@ const val PAGE_ROUTE_RESOURCE = "windows/page_route.json"
 }
 ```
 
-- [ ] 2. Код. `W/main/router/WindowsRoute.kt`:
+- [x] 2. Код. `W/main/router/WindowsRoute.kt`:
 
 ```kotlin
 package io.github.nakulov.strata.sample.windows.main.router
@@ -352,7 +352,7 @@ fun createWindowsScreens(opener: WindowOpener, logger: StrataNavigationLogger): 
 }
 ```
 
-- [ ] 3. Места использования:
+- [x] 3. Места использования:
   - `W/WindowsHome.kt`: `WindowsRoute.Page(` → `PageRoute(` в двух местах; после импорта `LocalNavigator` — импорты `io.github.nakulov.strata.sample.windows.main.router.WindowOpener` и `io.github.nakulov.strata.sample.windows.page.router.PageRoute`.
   - `W/WindowsPage.kt`: параметр `route: WindowsRoute.Page` → `route: PageRoute`; `WindowsRoute.Page(number = …)` → `PageRoute(number = …)`; после импорта `StrataNavigationLogger` — импорт `io.github.nakulov.strata.sample.windows.page.router.PageRoute`.
   - `D/OpenWindows.kt:5` и `DT/DemoAppSpec.kt:14`: импорт → `io.github.nakulov.strata.sample.windows.main.router.WindowOpener`.
@@ -366,9 +366,9 @@ import io.github.nakulov.strata.sample.windows.main.router.WindowsRoute
 
   - там же `NavigationCommand.Push(route = WindowsRoute.Home)` → `NavigationCommand.Push(route = WindowsRoute)`.
   - `WT/WindowsScreensSpec.kt`: `WindowsRoute.Home` → `WindowsRoute`; `WindowsRoute.Page(` → `PageRoute(`; после импорта `testNavigationHolder` — импорты `…windows.main.router.WindowOpener`, `…windows.main.router.WindowsRoute`, `…windows.page.router.PageRoute`.
-- [ ] 4. Запустить `./gradlew :sample:windows:desktopTest --tests "*RouteSpec*"` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :sample:windows:check :sample:app-desktop:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — «У главного экрана и страницы окон — свои маршруты»
+- [x] 4. Запустить `./gradlew :sample:windows:desktopTest --tests "*RouteSpec*"` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :sample:windows:check :sample:app-desktop:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — «У главного экрана и страницы окон — свои маршруты»
 
 ### Приёмка
 - [ ] Запустить `./gradlew :sample:windows:check :sample:app-desktop:check` — `BUILD SUCCESSFUL`

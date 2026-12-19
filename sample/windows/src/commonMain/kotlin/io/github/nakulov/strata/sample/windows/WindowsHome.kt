@@ -18,6 +18,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import io.github.nakulov.strata.navigation.command.NavigationCommand
 import io.github.nakulov.strata.navigation.host.LocalNavigator
+import io.github.nakulov.strata.sample.windows.main.router.WindowOpener
+import io.github.nakulov.strata.sample.windows.page.router.PageRoute
 
 private const val SCREEN_PADDING = 16
 private const val FIRST_PAGE = 1
@@ -45,12 +47,12 @@ internal fun WindowsHome(opener: WindowOpener) {
         BasicText(
             text = OPEN_PAGE,
             modifier = Modifier.clickable {
-                navigator.execute(NavigationCommand.Push(route = WindowsRoute.Page(number = FIRST_PAGE)))
+                navigator.execute(NavigationCommand.Push(route = PageRoute(number = FIRST_PAGE)))
             },
         )
         BasicText(
             text = OPEN_WINDOW,
-            modifier = Modifier.clickable { opener.open(WindowsRoute.Page(number = FIRST_PAGE)) },
+            modifier = Modifier.clickable { opener.open(PageRoute(number = FIRST_PAGE)) },
         )
     }
     if (isDialogShown) {

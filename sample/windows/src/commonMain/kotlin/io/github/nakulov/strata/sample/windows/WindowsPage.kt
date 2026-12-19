@@ -13,6 +13,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.nakulov.strata.navigation.command.NavigationCommand
 import io.github.nakulov.strata.navigation.host.LocalNavigator
 import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
+import io.github.nakulov.strata.sample.windows.page.router.PageRoute
 
 private const val SCREEN_PADDING = 16
 private const val PAGE_PREFIX = "Страница "
@@ -21,7 +22,7 @@ private const val NEXT = "Дальше"
 // Страница стека окна: следующая — в том же окне. ViewModel страницы пишет очистку в лог: при уходе «назад» и при
 // закрытии окна.
 @Composable
-internal fun WindowsPage(route: WindowsRoute.Page, logger: StrataNavigationLogger) {
+internal fun WindowsPage(route: PageRoute, logger: StrataNavigationLogger) {
     val navigator = LocalNavigator.current
     viewModel { PageViewModel(route.number, logger) }
     Column(
@@ -32,7 +33,7 @@ internal fun WindowsPage(route: WindowsRoute.Page, logger: StrataNavigationLogge
         BasicText(
             text = NEXT,
             modifier = Modifier.clickable {
-                navigator.execute(NavigationCommand.Push(route = WindowsRoute.Page(number = route.number + 1)))
+                navigator.execute(NavigationCommand.Push(route = PageRoute(number = route.number + 1)))
             },
         )
     }
