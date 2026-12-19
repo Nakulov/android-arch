@@ -137,7 +137,7 @@
   - [x] Задача 6: `restore` отдельно от `connect`
   - [x] Приёмка
 - PR 5: главный экран на StrataScreen
-  - [ ] Задача 7: главный экран — экран с фичей
+  - [x] Задача 7: главный экран — экран с фичей
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -1534,7 +1534,7 @@ KDoc класса, раздел «Как работает», первый абз
 
 Одной задачей — причина та же, что в задаче 4. Блок ровно на лимите: новый файл сюда не добавлять, не хватает — спросить пользователя.
 
-- [ ] 1. Тесты. `WT/TestProcess.kt` — код как в задаче 6, первая строка `package io.github.nakulov.strata.sample.windows`.
+- [x] 1. Тесты. `WT/TestProcess.kt` — код как в задаче 6, первая строка `package io.github.nakulov.strata.sample.windows`.
 
 `WT/main/feature/windows/WindowsFeatureSpec.kt`:
 
@@ -1757,7 +1757,7 @@ class WindowsRouterSpec : BehaviorSpec({
     }
 ```
 
-- [ ] 2. Фича. `W/main/feature/windows/model/WindowsAction.kt`:
+- [x] 2. Фича. `W/main/feature/windows/model/WindowsAction.kt`:
 
 ```kotlin
 package io.github.nakulov.strata.sample.windows.main.feature.windows.model
@@ -1908,7 +1908,7 @@ internal class WindowsFeature :
     )
 ```
 
-- [ ] 3. Навигация и View. `W/main/router/WindowsNavigation.kt`:
+- [x] 3. Навигация и View. `W/main/router/WindowsNavigation.kt`:
 
 ```kotlin
 package io.github.nakulov.strata.sample.windows.main.router
@@ -2059,7 +2059,7 @@ internal class WindowsView : StrataView<WindowsViewState, NoEvents, WindowsActio
 }
 ```
 
-- [ ] 4. Сборка экрана. `W/main/viewmodel/WindowsViewModel.kt`:
+- [x] 4. Сборка экрана. `W/main/viewmodel/WindowsViewModel.kt`:
 
 ```kotlin
 package io.github.nakulov.strata.sample.windows.main.viewmodel
@@ -2160,8 +2160,8 @@ internal class WindowsScreen(
 
 Удалить `W/WindowsHome.kt`.
 
-- [ ] 5. Запустить `./gradlew :sample:windows:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — «Главный экран примера окон — экран Strata с фичей»
+- [x] 5. Запустить `./gradlew :sample:windows:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — «Главный экран примера окон — экран Strata с фичей»
 
 ### Приёмка
 - [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
