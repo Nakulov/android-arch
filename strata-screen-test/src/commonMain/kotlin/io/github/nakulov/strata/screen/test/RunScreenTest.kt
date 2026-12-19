@@ -16,20 +16,39 @@ import kotlinx.coroutines.test.setMain
 private const val NO_SNAPSHOT = "Сценарий экрана не завершился: runTest вернулся без снимка"
 
 /**
- * Сценарий ViewModel экрана без Compose и записи стека: подключает фичи, [router] и [logger], как `StrataScreen`,
- * и возвращает снимок того, что видит View в конце. ViewModel создаёт [viewModelSupplier] — после подмены
- * `Dispatchers.Main`: `viewStateOf` запускает сбор в `viewModelScope` уже в конструкторе. Router — настоящий, с
- * `RecordingNavigator` из `strata-navigation-test`: навигация проверяется списком команд. `SavedStateHandle` на
- * Android — `Bundle`: `saveAndRecreate` — в тестах десктопа или с Robolectric.
+ * Выполняет сценарий экрана без Compose и возвращает то, что увидела бы View.
  *
+ * ### Когда
+ * Тест проверяет ViewModel вместе с настоящими фичами и Router. Навигацию проверяют по командам `RecordingNavigator`
+ * из `strata-navigation-test`.
+ *
+ * ### Как работает
+ * На время сценария `Dispatchers.Main` заменён тестовым. Поэтому ViewModel создаёт сам сценарий, а не тест заранее.
+ *
+ * ### Пример
  * ```
- * val snapshot = runScreenTest(router, logger, viewModelSupplier = { SearchViewModel(search, mapper) }) {
+ * val snapshot = runScreenTest(
+ *     router = SearchRouter(navigator, logger),
+ *     logger = logger,
+ *     viewModelSupplier = { SearchViewModel(SearchFeature(repository)) },
+ * ) {
  *     create()
  *     visible()
  *     viewModel.search(query = "kotlin")
  * }
  * snapshot.viewState shouldBe expectedState
  * ```
+ *
+ * @param STATE состояние View
+ * @param EVENT события View
+ * @param ACTIONS действия экрана
+ * @param ROUTER Router экрана
+ * @param VM ViewModel экрана
+ * @param router Router, который получает News навигации
+ * @param logger лог экрана; обычно мок
+ * @param viewModelSupplier создаёт ViewModel с новыми фичами; вызывается ещё раз при `saveAndRecreate`
+ * @param scenarioConsumer шаги сценария
+ * @return состояние View и все её события к концу сценария
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 public fun <

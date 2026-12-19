@@ -106,7 +106,7 @@
   - [x] Задача 17: хосты экрана; проверка модуля
   - [x] Приёмка
 - PR 7: `strata-screen-test` описан, проверка действует на всех модулях
-  - [ ] Задача 18: сценарий экрана; проверка модуля
+  - [x] Задача 18: сценарий экрана; проверка модуля
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -3212,7 +3212,7 @@ public abstract class StrataActivity<
 
 Тест — проверка detekt для всего модуля.
 
-- [ ] 1. Применить KDoc (формат блоков: KDoc и строка кода, перед которой он стоит; прежний KDoc заменяется, остальное не меняется):
+- [x] 1. Применить KDoc (формат блоков: KDoc и строка кода, перед которой он стоит; прежний KDoc заменяется, остальное не меняется):
 
 `strata-screen-test/src/commonMain/kotlin/io/github/nakulov/strata/screen/test/RunScreenTest.kt`
 ```kotlin
@@ -3326,14 +3326,14 @@ public data class ScreenSnapshot<STATE : ViewState, EVENT : ViewNews>(
     public fun saveAndRecreate() {
 ```
 
-- [ ] 2. В `detekt-project.yml` добавить модуль в список `documentedModules` после `strata-screen`:
+- [x] 2. В `detekt-project.yml` добавить модуль в список `documentedModules` после `strata-screen`:
 
 ```yaml
       - '**/strata-screen-test/src/*Main/**'
 ```
 
-- [ ] 3. Запустить `./gradlew :strata-screen-test:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит «KDoc strata-screen-test описан по правилу, его наличие проверяет detekt»
+- [x] 3. Запустить `./gradlew :strata-screen-test:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит «KDoc strata-screen-test описан по правилу, его наличие проверяет detekt»
 
 ### Приёмка
 - [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
