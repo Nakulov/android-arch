@@ -19,8 +19,8 @@ import io.github.nakulov.strata.sample.tabs.createTabsScreens
 import io.github.nakulov.strata.sample.windows.WindowOpener
 import io.github.nakulov.strata.sample.windows.WindowsRoute
 import io.github.nakulov.strata.sample.windows.createWindowsScreens
-import io.github.nakulov.strata.sample.wizard.WizardRoute
 import io.github.nakulov.strata.sample.wizard.createWizardScreens
+import io.github.nakulov.strata.sample.wizard.shell.router.WizardRoute
 
 private const val ITEM_ID = 1L
 private const val PICKED_ID = 42L
@@ -61,7 +61,7 @@ private fun createHomeScreen(): ScreenFactory<DemoRoute.Home> {
                 OPEN_ITEM + ITEM_ID to NavigationCommand.Push(route = DemoRoute.Item(id = ITEM_ID)),
                 OPEN_PICKER to NavigationCommand.Push(route = DemoRoute.Picker),
                 OPEN_TABS_SAMPLE to NavigationCommand.Push(route = TabsRoute.Container),
-                OPEN_WIZARD_SAMPLE to NavigationCommand.Push(route = WizardRoute.Container),
+                OPEN_WIZARD_SAMPLE to NavigationCommand.Push(route = WizardRoute),
                 OPEN_MODULES_SAMPLE to NavigationCommand.Push(route = PaletteRoute),
                 OPEN_SHEET_SAMPLE to NavigationCommand.Push(route = SheetHomeRoute),
                 OPEN_LIST_DETAIL_SAMPLE to NavigationCommand.Push(route = ListDetailRoute.Container),

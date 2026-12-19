@@ -13,6 +13,7 @@ import io.github.nakulov.strata.navigation.NavigationResult
 import io.github.nakulov.strata.navigation.command.NavigationCommand
 import io.github.nakulov.strata.navigation.host.LocalNavigator
 import io.github.nakulov.strata.navigation.host.LocalResultReceiver
+import io.github.nakulov.strata.sample.wizard.shell.router.WizardRoute
 
 private const val RESULT_PREFIX = "Результат: "
 
@@ -26,7 +27,7 @@ internal fun ResultTestScreen() {
     Column {
         BasicText(
             text = OPEN_WIZARD_TEXT,
-            modifier = Modifier.clickable { navigator.execute(NavigationCommand.Push(route = WizardRoute.Container)) },
+            modifier = Modifier.clickable { navigator.execute(NavigationCommand.Push(route = WizardRoute)) },
         )
         BasicText(text = TAKE_RESULT_TEXT, modifier = Modifier.clickable { result = receiver.takeResult() })
         BasicText(text = RESULT_PREFIX + result)

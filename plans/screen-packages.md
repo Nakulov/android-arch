@@ -112,9 +112,9 @@
   - [x] Задача 4: `palette` по правилу
   - [x] Приёмка
 - PR 3: оболочка `wizard` по правилу
-  - [ ] Задача 5: Модуль `wizard-api`
-  - [ ] Задача 6: `wizard` по правилу
-  - [ ] Приёмка
+  - [x] Задача 5: Модуль `wizard-api`
+  - [x] Задача 6: `wizard` по правилу
+  - [x] Приёмка
 - PR 4: `session` по правилу
   - [ ] Задача 7: `session` по правилу
   - [ ] Приёмка
@@ -536,15 +536,27 @@ import io.github.nakulov.strata.sample.palette.main.router.PaletteRoute
 - Изменить: `settings.gradle.kts`, `sample/wizard/build.gradle.kts` — модуль и зависимость
 - Изменить (добавить импорт `WizardResult`): `WizardRoute.kt`, `WizardRouter.kt`, `WizardScreens.kt`, `WizardRouterSpec.kt`
 
-- [ ] 1. Тест: результат читается и пишется в прежнем формате
+- [x] 1. Тест: результат читается и пишется в прежнем формате
 
 ```kotlin
 package io.github.nakulov.strata.sample.wizard.api.model
 
 import io.github.nakulov.kotestkit.serialization.withJson
+import io.github.nakulov.kotestkit.then
+import io.github.nakulov.kotestkit.`when`
 import io.kotest.core.spec.style.BehaviorSpec
+import io.kotest.matchers.shouldBe
 
 class WizardResultSpec : BehaviorSpec({
+    given(name = "результат с двумя отметками") {
+        `when` {
+            val result = WizardResult(marks = 2)
+            then {
+                result.marks shouldBe 2
+            }
+        }
+    }
+
     // Незабранный результат попадает в сохранённое дерево: образец ловит смену формата.
     withJson {
         shouldDecodeTest(resource = "wizard/result.json", expected = WizardResult(marks = 2))
@@ -560,7 +572,7 @@ class WizardResultSpec : BehaviorSpec({
 }
 ```
 
-- [ ] 2. Минимальный код
+- [x] 2. Минимальный код
   - В `settings.gradle.kts` после `include(":sample:wizard")` добавить `include(":sample:wizard-api")`.
   - `sample/wizard-api/build.gradle.kts`:
 
@@ -598,9 +610,9 @@ standards {
 ```
 
   - В четырёх файлах добавить импорт `io.github.nakulov.strata.sample.wizard.api.model.WizardResult`.
-- [ ] 3. Запустить `./gradlew :sample:wizard-api:check` — `BUILD SUCCESSFUL`; порог — по «Техническим деталям»
-- [ ] 4. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :sample:wizard-api:check` — `BUILD SUCCESSFUL`; порог — по «Техническим деталям»
+- [x] 4. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 6: `wizard` по правилу
 Базовая папка кода — `sample/wizard/src/commonMain/kotlin/io/github/nakulov/strata/sample/wizard/`, тестов — `sample/wizard/src/desktopTest/kotlin/io/github/nakulov/strata/sample/wizard/`.
@@ -637,10 +649,10 @@ standards {
 - Изменить: `WizardScreens.kt`, тест `ResultTestScreen.kt`, два `DemoScreens.kt` — новые маршруты
 - Остаются в корне тестов: `WizardScreensSpec.kt`, `WizardScreensSpecData.kt`, `HostTestRoute.kt`
 
-- [ ] 1. Тест: перенести спеки и сменить маршруты, проверки прежние
+- [x] 1. Тест: перенести спеки и сменить маршруты, проверки прежние
   - `WizardFeatureSpec.kt`, `WizardRouterSpec.kt`: `WizardRoute.Second` → `WizardStepRoute.Second`, импорт `io.github.nakulov.strata.sample.wizard.step.router.WizardStepRoute`.
   - `ResultTestScreen.kt`: `WizardRoute.Container` → `WizardRoute`, импорт `io.github.nakulov.strata.sample.wizard.shell.router.WizardRoute`.
-- [ ] 2. Минимальный код: перенести файлы, затем правки
+- [x] 2. Минимальный код: перенести файлы, затем правки
 
 `shell/router/WizardRoute.kt`:
 ```kotlin
@@ -784,14 +796,14 @@ private fun createContainer(): ScreenFactory<WizardRoute> {
 ```
 
   - Оба `DemoScreens.kt`: импорт `…wizard.WizardRoute` → `…wizard.shell.router.WizardRoute`; `WizardRoute.Container` → `WizardRoute`.
-- [ ] 3. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:app-desktop:check :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:app-desktop:check :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: в корне `wizard` остался только `WizardScreens.kt`
-- [ ] Крайние случаи обработаны: в `shell/` нет импортов из `step/`; `@SerialName` маршрутов прежние (`wizard`, `wizard_first`, `wizard_second`, `wizard_third`)
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: в корне `wizard` остался только `WizardScreens.kt`
+- [x] Крайние случаи обработаны: в `shell/` нет импортов из `step/`; `@SerialName` маршрутов прежние (`wizard`, `wizard_first`, `wizard_second`, `wizard_third`)
 
 ## PR 4: `session` по правилу
 **Объём:** `sample/app-android` — перенос сессии и `MainActivity`; ≈ 1 файл без чистых переносов
