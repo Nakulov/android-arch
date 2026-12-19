@@ -1,9 +1,11 @@
 package io.github.nakulov.strata.sample.tabs
 
+import androidx.compose.runtime.remember
 import io.github.nakulov.strata.navigation.screen.DialogPresentation
 import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import io.github.nakulov.strata.navigation.screen.container
 import io.github.nakulov.strata.navigation.screen.screen
+import io.github.nakulov.strata.sample.tabs.note.NoteScreen
 import io.github.nakulov.strata.sample.tabs.note.router.NoteRoute
 import io.github.nakulov.strata.sample.tabs.page.router.PageRoute
 import io.github.nakulov.strata.sample.tabs.shell.router.TabsRoute
@@ -20,7 +22,10 @@ fun createTabsScreens(): Set<ScreenFactory<*>> {
     return setOf(
         createContainer(),
         screen<PageRoute> { route -> TabPage(route) },
-        screen<NoteRoute>(presentation = DialogPresentation()) { _ -> NoteDialog() },
+        screen<NoteRoute>(presentation = DialogPresentation()) { _ ->
+            val noteScreen = remember { NoteScreen() }
+            noteScreen.Content()
+        },
     )
 }
 
