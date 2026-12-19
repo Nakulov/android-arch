@@ -105,9 +105,9 @@ PR 4 — 20 файлов; перенос `PickerRoute.kt` и удаление с
   - [x] Задача 1: `PassThroughHandler`
   - [x] Приёмка
 - PR 2: акторы примеров без своих копий обработчика
-  - [ ] Задача 2: акторы модулей с порогом ниже 100
-  - [ ] Задача 3: акторы `tabs` и `app-android`
-  - [ ] Приёмка
+  - [x] Задача 2: акторы модулей с порогом ниже 100
+  - [x] Задача 3: акторы `tabs` и `app-android`
+  - [x] Приёмка
 - PR 3: данные контракта выбора цвета в `api/model/`
   - [ ] Задача 4: перенос `PickerInput` и `PickerResult`
   - [ ] Приёмка
@@ -237,8 +237,8 @@ public class PassThroughHandler<A : Action> : Handler<A, Any?, A>(Strategy.Seque
 - Изменить: `build.gradle.kts` тех же пяти модулей — порог по замеру
 - Тест: новых нет — поведение не меняется, его проверяют прежние спеки фич
 
-- [ ] 1. Запустить `./gradlew :sample:counter:check :sample:palette:check :sample:sheet:check :sample:wizard:check :sample:payment:check` до правки — `BUILD SUCCESSFUL`
-- [ ] 2. Код акторов
+- [x] 1. Запустить `./gradlew :sample:counter:check :sample:palette:check :sample:sheet:check :sample:wizard:check :sample:payment:check` до правки — `BUILD SUCCESSFUL`
+- [x] 2. Код акторов
 
 Файл `sample/counter/src/commonMain/kotlin/io/github/nakulov/strata/sample/counter/main/feature/counter/CounterActor.kt`:
 ```kotlin
@@ -357,7 +357,7 @@ internal class PaymentActor : Actor<PaymentAction, Long, PaymentAction>() {
 }
 ```
 
-- [ ] 3. Пороги покрытия. 100 — замер пробной сборки этого кода 2026-12-19: `koverVerify` прошёл у всех пяти модулей. Порог упал — остановись и найди непокрытую строку в `build/reports/kover/html`, не снижай его (KT-TEST-7)
+- [x] 3. Пороги покрытия. 100 — замер пробной сборки этого кода 2026-12-19: `koverVerify` прошёл у всех пяти модулей. Порог упал — остановись и найди непокрытую строку в `build/reports/kover/html`, не снижай его (KT-TEST-7)
 
 Заменить в `sample/counter/build.gradle.kts`:
 ```kotlin
@@ -422,15 +422,15 @@ standards {
 }
 ```
 
-- [ ] 4. Запустить `./gradlew :sample:counter:check :sample:palette:check :sample:sheet:check :sample:wizard:check :sample:payment:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — акторы и пороги вместе
+- [x] 4. Запустить `./gradlew :sample:counter:check :sample:palette:check :sample:sheet:check :sample:wizard:check :sample:payment:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — акторы и пороги вместе
 
 ### Задача 3: акторы `tabs` и `app-android`
 - Изменить: `NoteActor.kt`, `PageActor.kt`, `TabsActor.kt`, `SessionActor.kt` — обработчик из `strata-core`
 - Тест: новых нет — поведение не меняется; порог `tabs` уже 100, у `app-android` порога нет
 
-- [ ] 1. Запустить `./gradlew :sample:tabs:check :sample:app-android:check` до правки — `BUILD SUCCESSFUL`
-- [ ] 2. Код акторов
+- [x] 1. Запустить `./gradlew :sample:tabs:check :sample:app-android:check` до правки — `BUILD SUCCESSFUL`
+- [x] 2. Код акторов
 
 Файл `sample/tabs/src/commonMain/kotlin/io/github/nakulov/strata/sample/tabs/note/feature/note/NoteActor.kt`:
 ```kotlin
@@ -511,13 +511,13 @@ class SessionActor : Actor<SessionAction, SessionState, SessionAction>() {
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:tabs:check :sample:app-android:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит — четыре актора
+- [x] 3. Запустить `./gradlew :sample:tabs:check :sample:app-android:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит — четыре актора
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `! git grep -nE 'fun <reified A.*(passThrough|echo)\(|flowOf\(action\)' -- sample ':!sample/windows'` — пустой вывод, код выхода 0
-- [ ] Что даёт этот PR — проверено: локальных `passThrough` и `echo` в примерах нет
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Запустить `! git grep -nE 'fun <reified A.*(passThrough|echo)\(|flowOf\(action\)' -- sample ':!sample/windows'` — пустой вывод, код выхода 0
+- [x] Что даёт этот PR — проверено: локальных `passThrough` и `echo` в примерах нет
 
 ## PR 3: данные контракта выбора цвета в `api/model/`
 **Объём:** перенос 5 файлов, импорты в 8 файлах
