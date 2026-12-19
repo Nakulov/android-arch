@@ -86,7 +86,7 @@
   - [x] Задача 5: реакции, сохранение и лог; проверка модуля
   - [x] Приёмка
 - PR 3: маршруты, команды и держатель навигации описаны по правилу
-  - [ ] Задача 6: маршруты и контракты
+  - [x] Задача 6: маршруты и контракты
   - [ ] Задача 7: команды
   - [ ] Задача 8: дерево и держатель
   - [ ] Приёмка
@@ -970,7 +970,7 @@ public fun interface StrataCoreLogger {
 
 Тест: не применим — меняются только KDoc.
 
-- [ ] 1. Применить KDoc (формат блоков: KDoc и строка кода, перед которой он стоит; прежний KDoc заменяется, остальное не меняется):
+- [x] 1. Применить KDoc (формат блоков: KDoc и строка кода, перед которой он стоит; прежний KDoc заменяется, остальное не меняется):
 
 `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/NavigationResult.kt`
 ```kotlin
@@ -1096,8 +1096,8 @@ public fun ScreenContract<Unit>.createRoute(): Route {
 public fun interface ResultScreenContract<I, O : NavigationResult> : ScreenContract<I> {
 ```
 
-- [ ] 2. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 3. Коммит «KDoc маршрутов и контрактов навигации описан по правилу»
+- [x] 2. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 3. Коммит «KDoc маршрутов и контрактов навигации описан по правилу»
 
 ### Задача 7: команды
 - Изменить: `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/command/` — `CommandResult.kt`, `IfExists.kt`, `NavigationCommand.kt`, `TargetStack.kt` — KDoc

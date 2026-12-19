@@ -1,8 +1,17 @@
 package io.github.nakulov.strata.navigation
 
 /**
- * Маршрут экрана с результатом: [O] — тип результата `Pop(result = …)` экрану под ним; несколько результатов —
- * `sealed`-родитель. Регистрация берёт тип отсюда: `screen<PickerRoute, PickerResult> { … }` — другой тип не
- * компилируется.
+ * Маршрут экрана, который возвращает результат.
+ *
+ * ### Пример
+ * ```
+ * @Serializable
+ * @SerialName("filter")
+ * data object FilterRoute : ResultRoute<FilterResult>
+ *
+ * screen<FilterRoute, FilterResult> { _ -> FilterScreen() }
+ * ```
+ *
+ * @param O тип результата; если результатов несколько — их общий `sealed`-родитель
  */
 public interface ResultRoute<out O : NavigationResult> : Route
