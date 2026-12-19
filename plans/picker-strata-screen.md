@@ -109,8 +109,8 @@ PR 4 — 20 файлов; перенос `PickerRoute.kt` и удаление с
   - [x] Задача 3: акторы `tabs` и `app-android`
   - [x] Приёмка
 - PR 3: данные контракта выбора цвета в `api/model/`
-  - [ ] Задача 4: перенос `PickerInput` и `PickerResult`
-  - [ ] Приёмка
+  - [x] Задача 4: перенос `PickerInput` и `PickerResult`
+  - [x] Приёмка
 - PR 4: выбор цвета на `StrataScreen`
   - [ ] Задача 5: фича выбора
   - [ ] Задача 6: маршрут в `main/router/`
@@ -527,7 +527,7 @@ class SessionActor : Actor<SessionAction, SessionState, SessionAction>() {
 - Изменить: импорты в 8 файлах
 - Тест: новых нет — формат и вход проверяют перенесённые спеки; образцы `resources/picker/*.json` на месте
 
-- [ ] 1. Перенести пять файлов командой `git mv`, каждому — строка `package`
+- [x] 1. Перенести пять файлов командой `git mv`, каждому — строка `package`
 
 Перенести `sample/picker-api/src/commonMain/kotlin/io/github/nakulov/strata/sample/picker/api/PickerInput.kt` → `sample/picker-api/src/commonMain/kotlin/io/github/nakulov/strata/sample/picker/api/model/PickerInput.kt`
 Перенести `sample/picker-api/src/commonMain/kotlin/io/github/nakulov/strata/sample/picker/api/PickerResult.kt` → `sample/picker-api/src/commonMain/kotlin/io/github/nakulov/strata/sample/picker/api/model/PickerResult.kt`
@@ -537,7 +537,7 @@ class SessionActor : Actor<SessionAction, SessionState, SessionAction>() {
 
 В каждом из пяти: `package io.github.nakulov.strata.sample.picker.api` → `package io.github.nakulov.strata.sample.picker.api.model`.
 
-- [ ] 2. Импорты
+- [x] 2. Импорты
 
 Заменить в `sample/picker-api/src/commonMain/kotlin/io/github/nakulov/strata/sample/picker/api/PickerContract.kt`:
 ```kotlin
@@ -559,13 +559,13 @@ import io.github.nakulov.strata.sample.picker.api.model.PickerResult
 - `sample/palette/src/desktopTest/kotlin/io/github/nakulov/strata/sample/palette/main/router/PaletteRouterSpec.kt:9` — `PickerResult`
 - `sample/palette/src/desktopTest/kotlin/io/github/nakulov/strata/sample/palette/main/router/PaletteRouterSpecData.kt:5` — `PickerInput`
 
-- [ ] 3. Запустить `./gradlew :sample:picker-api:check :sample:picker:check :sample:palette:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит — перенос и импорты вместе
+- [x] 3. Запустить `./gradlew :sample:picker-api:check :sample:picker:check :sample:palette:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит — перенос и импорты вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: в `api/` остался только `PickerContract`
-- [ ] Крайние случаи обработаны: `PickerResultSpec` подтверждает прежний JSON
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: в `api/` остался только `PickerContract`
+- [x] Крайние случаи обработаны: `PickerResultSpec` подтверждает прежний JSON
 
 ## PR 4: выбор цвета на `StrataScreen`
 **Объём:** 20 файлов — экран, его тесты, сборка модуля

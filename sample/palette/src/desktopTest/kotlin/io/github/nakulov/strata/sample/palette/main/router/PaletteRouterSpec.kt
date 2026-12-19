@@ -6,7 +6,7 @@ import io.github.nakulov.strata.navigation.test.FakeContractRoute
 import io.github.nakulov.strata.navigation.test.RecordingNavigator
 import io.github.nakulov.strata.sample.palette.main.view.PaletteActions
 import io.github.nakulov.strata.sample.picker.api.PickerContract
-import io.github.nakulov.strata.sample.picker.api.PickerResult
+import io.github.nakulov.strata.sample.picker.api.model.PickerResult
 import io.github.nakulov.strata.screen.log.StrataScreenLogger
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec

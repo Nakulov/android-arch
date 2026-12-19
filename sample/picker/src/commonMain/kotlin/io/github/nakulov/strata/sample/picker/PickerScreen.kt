@@ -12,7 +12,7 @@ import androidx.compose.ui.unit.dp
 import io.github.nakulov.strata.navigation.command.NavigationCommand
 import io.github.nakulov.strata.navigation.holder.Navigator
 import io.github.nakulov.strata.navigation.host.LocalNavigator
-import io.github.nakulov.strata.sample.picker.api.PickerResult
+import io.github.nakulov.strata.sample.picker.api.model.PickerResult
 
 private const val SCREEN_PADDING = 16
 private const val TITLE_PREFIX = "Выбор цвета · сейчас: "

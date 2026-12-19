@@ -3,7 +3,7 @@ package io.github.nakulov.strata.sample.picker
 import io.github.nakulov.strata.navigation.screen.DialogPresentation
 import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import io.github.nakulov.strata.navigation.screen.screen
-import io.github.nakulov.strata.sample.picker.api.PickerResult
+import io.github.nakulov.strata.sample.picker.api.model.PickerResult
 
 /**
  * Экраны выбора цвета для `Screens` приложения: выбор — диалог, открывается через `createPickerContract()`. Без
