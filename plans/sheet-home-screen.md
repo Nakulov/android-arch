@@ -113,7 +113,7 @@ PR 2, главный экран `sheet`:
   - [x] Задача 2: замена трёх дублей
   - [x] Приёмка
 - PR 2: главный экран примера `sheet` работает на `StrataScreen`
-  - [ ] Задача 3: фича с сохранением результата
+  - [x] Задача 3: фича с сохранением результата
   - [ ] Задача 4: Router экрана
   - [ ] Задача 5: экран вместо composable
   - [ ] Приёмка
@@ -660,7 +660,7 @@ PR 2, главный экран `sheet`:
 - Создать: `<test>/home/feature/home/SheetHomeFeatureSpec.kt` — переход и замена результата
 - Создать: `<test>/home/feature/home/saving/SheetHomeSaverSpec.kt` — сохранение с результатом и без него
 
-- [ ] 1. Тест: открытие шторки, второй результат заменяет первый, `Saver` в обе стороны
+- [x] 1. Тест: открытие шторки, второй результат заменяет первый, `Saver` в обе стороны
 
   `SheetHomeFeatureSpec.kt`:
   ```kotlin
@@ -756,7 +756,7 @@ PR 2, главный экран `sheet`:
       }
   })
   ```
-- [ ] 2. Минимальный код: фича, её данные и сохранение
+- [x] 2. Минимальный код: фича, её данные и сохранение
 
   `SheetHomeNavigation.kt`:
   ```kotlin
@@ -883,9 +883,9 @@ PR 2, главный экран `sheet`:
           saver = SheetHomeSaver(),
       )
   ```
-- [ ] 3. Запустить `./gradlew :sample:sheet:desktopTest --tests '*SheetHome*Spec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:sheet:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :sample:sheet:desktopTest --tests '*SheetHome*Spec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:sheet:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 4: Router экрана
 - Создать: `<main>/home/router/SheetHomeRouter.kt` — переход в шторку, приём результата
