@@ -79,7 +79,7 @@
 - PR 1: правило KDoc действует на первом модуле
   - [x] Задача 1: формат KDoc записан в правилах проекта
   - [x] Задача 2: `strata-core-test` описан и проверяется detekt
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 2: `strata-core` описан по правилу
   - [ ] Задача 3: фича и её приём действий
   - [ ] Задача 4: обработка действий
@@ -333,10 +333,10 @@ comments:
 - [x] 5. Коммит «KDoc strata-core-test описан по правилу, его наличие проверяет detekt»
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: удалённый KDoc у `FakeFeatureHandle.setState` роняет `detektMainDesktop` (вернуть после проверки)
-- [ ] Крайние случаи обработаны: модули вне списка `includes` не проверяются
-- [ ] Документация: `docs/project/README.md` — строка о `kdoc.md` есть
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: удалённый KDoc у `FakeFeatureHandle.setState` роняет `detektMainDesktop` (вернуть после проверки)
+- [x] Крайние случаи обработаны: модули вне списка `includes` не проверяются
+- [x] Документация: `docs/project/README.md` — строка о `kdoc.md` есть
 
 ## PR 2: `strata-core` описан по правилу
 **Объём:** 17 файлов `strata-core/src/commonMain` — KDoc; `detekt-project.yml` — модуль в списке; ≈ 18 файлов
