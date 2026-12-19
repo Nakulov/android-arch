@@ -37,8 +37,8 @@ import kotlin.reflect.KClass
  * class MainActivity :
  *     StrataActivity<MainViewState, NoEvents, MainActions, MainRouter, MainViewModel>(MainViewModel::class) {
  *
- *     override val screens = createAppScreens()
- *     override val startRoute = SearchRoute
+ *     override val screens: Screens = createAppScreens()
+ *     override val startRoute: Route = SearchRoute
  *
  *     override fun createViewModel(): MainViewModel = MainViewModel(createSessionFeature())
  *     override fun createRouter(

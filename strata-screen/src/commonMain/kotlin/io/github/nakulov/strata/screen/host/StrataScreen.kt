@@ -43,7 +43,7 @@ import kotlin.reflect.KClass
  *     viewModelClass = SearchViewModel::class,
  * ) {
  *
- *     override val view = SearchView()
+ *     override val view: StrataView<SearchViewState, SearchEvent, SearchActions> = SearchView()
  *     override fun createViewModel(): SearchViewModel = SearchViewModel(SearchFeature(SearchActor(repository)))
  *     override fun createRouter(navigator: Navigator, logger: StrataScreenLogger): SearchRouter {
  *         return SearchRouter(navigator, logger)

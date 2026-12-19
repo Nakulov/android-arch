@@ -42,7 +42,9 @@ import kotlin.reflect.safeCast
  *     eventClass = SearchEvent::class,
  * ), SearchActions {
  *
- *     override val viewState = viewStateOf(search) { state -> SearchViewState(state.results) }
+ *     override val viewState: StateFlow<SearchViewState> = viewStateOf(search) { state ->
+ *         SearchViewState(state.results)
+ *     }
  *     override val actions: SearchActions get() = this
  *
  *     override fun search(query: String) {

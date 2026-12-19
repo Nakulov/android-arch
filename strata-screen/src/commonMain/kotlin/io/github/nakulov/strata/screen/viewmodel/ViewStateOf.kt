@@ -13,7 +13,9 @@ import kotlinx.coroutines.flow.StateFlow
  *
  * ### Пример
  * ```
- * override val viewState = viewStateOf(search) { state -> SearchViewState(results = state.results) }
+ * override val viewState: StateFlow<SearchViewState> = viewStateOf(search) { state ->
+ *     SearchViewState(results = state.results)
+ * }
  * ```
  *
  * @param S1 состояние фичи
@@ -37,7 +39,7 @@ public fun <S1, VS : ViewState> StrataViewModel<*, *, *, *>.viewStateOf(
  *
  * ### Пример
  * ```
- * override val viewState = viewStateOf(search, filter) { searchState, filterState ->
+ * override val viewState: StateFlow<SearchViewState> = viewStateOf(search, filter) { searchState, filterState ->
  *     SearchViewState(results = searchState.results, category = filterState.category)
  * }
  * ```
