@@ -109,7 +109,7 @@ PR 2, главный экран `sheet`:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: убийство процесса в UI-тестах моделирует один общий класс
-  - [ ] Задача 1: общий `TestProcess`
+  - [x] Задача 1: общий `TestProcess`
   - [ ] Задача 2: замена трёх дублей
   - [ ] Приёмка
 - PR 2: главный экран примера `sheet` работает на `StrataScreen`
@@ -132,7 +132,7 @@ PR 2, главный экран `sheet`:
 - Изменить: `strata-navigation/README.md:293` — упоминание класса
 - Создать: в `strata-navigation-test/src/desktopTest/kotlin/io/github/nakulov/strata/navigation/test/process/` — `TestProcessSpec.kt`, `TestProcessSpecData.kt`, `ProcessProbe.kt`, `ProbeViewModel.kt`
 
-- [ ] 1. Тест: `rememberSaveable` и стек восстанавливаются, `remember` и ViewModel создаются заново, второй перезапуск работает, перезапуск без кадра падает
+- [x] 1. Тест: `rememberSaveable` и стек восстанавливаются, `remember` и ViewModel создаются заново, второй перезапуск работает, перезапуск без кадра падает
 
   `strata-navigation-test/build.gradle.kts` — целиком:
   ```kotlin
@@ -365,7 +365,7 @@ PR 2, главный экран `sheet`:
       }
   })
   ```
-- [ ] 2. Минимальный код: класс, окно процесса, строка README
+- [x] 2. Минимальный код: класс, окно процесса, строка README
 
   `TestProcess.kt`:
   ```kotlin
@@ -535,10 +535,10 @@ PR 2, главный экран `sheet`:
   - `TestProcess()` — убийство процесса в UI-тесте: содержимое — в `process.Content { … }`, перезапуск —
     `runOnIdle { process.restart() }` и `waitForIdle()`; держатель — `rememberNavigationHolder` внутри `Content`;
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation-test:desktopTest --tests '*TestProcessSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation-test:updateLegacyAbi` — `BUILD SUCCESSFUL`, в обоих файлах `api/` появился `TestProcess`. Отдельным вызовом: вместе с `check` Gradle падает на «implicit dependency»
-- [ ] 5. Запустить `./gradlew :strata-navigation-test:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код, дампы и README вместе
+- [x] 3. Запустить `./gradlew :strata-navigation-test:desktopTest --tests '*TestProcessSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation-test:updateLegacyAbi` — `BUILD SUCCESSFUL`, в обоих файлах `api/` появился `TestProcess`. Отдельным вызовом: вместе с `check` Gradle падает на «implicit dependency»
+- [x] 5. Запустить `./gradlew :strata-navigation-test:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код, дампы и README вместе
 
 ### Задача 2: замена трёх дублей
 - Изменить: `sample/windows/src/desktopTest/kotlin/io/github/nakulov/strata/sample/windows/WindowsScreensSpec.kt:155` — сценарий на общем классе
