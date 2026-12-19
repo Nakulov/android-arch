@@ -4,10 +4,19 @@ import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.runtime.staticCompositionLocalOf
 
 /**
- * Лог экранов приложения — в корне композиции рядом со `StrataNavHost`: `CompositionLocalProvider(
- * LocalStrataScreenLogger provides StrataScreenLogger { message -> appLog.warn(message) })`. `StrataScreen` читает
- * его при подключении ViewModel и передаёт ей и Router. По умолчанию — лог платформы: Android `Log.w` с тегом
- * `Strata`, десктоп `System.err`.
+ * Лог, в который пишут экраны. По умолчанию — лог платформы: `Log.w` с тегом `Strata` на Android, `System.err` на
+ * десктопе.
+ *
+ * ### Когда
+ * Предупреждения нужны в логе приложения. Значение задают в корне композиции, вокруг `StrataNavHost`.
+ *
+ * ### Пример
+ * ```
+ * val logger = StrataScreenLogger { message -> appLog.warn(message) }
+ * CompositionLocalProvider(LocalStrataScreenLogger provides logger) {
+ *     StrataNavHost(holder)
+ * }
+ * ```
  */
 public val LocalStrataScreenLogger: ProvidableCompositionLocal<StrataScreenLogger> =
     staticCompositionLocalOf { createPlatformLogger() }

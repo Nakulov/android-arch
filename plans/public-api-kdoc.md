@@ -102,7 +102,7 @@
   - [x] Приёмка
 - PR 6: `strata-screen` описан по правилу
   - [x] Задача 15: ViewModel экрана
-  - [ ] Задача 16: News, View и лог
+  - [x] Задача 16: News, View и лог
   - [ ] Задача 17: хосты экрана; проверка модуля
   - [ ] Приёмка
 - PR 7: `strata-screen-test` описан, проверка действует на всех модулях
@@ -2789,7 +2789,7 @@ public enum class VisibilityReason {
 
 Тест: не применим — меняются только KDoc.
 
-- [ ] 1. Применить KDoc (формат блоков: KDoc и строка кода, перед которой он стоит; прежний KDoc заменяется, остальное не меняется):
+- [x] 1. Применить KDoc (формат блоков: KDoc и строка кода, перед которой он стоит; прежний KDoc заменяется, остальное не меняется):
 
 `strata-screen/src/commonMain/kotlin/io/github/nakulov/strata/screen/news/NavigationNews.kt`
 ```kotlin
@@ -2992,8 +2992,8 @@ public fun interface StrataScreenLogger {
     public fun warn(message: String)
 ```
 
-- [ ] 2. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 3. Коммит «KDoc News, View и лога экрана описан по правилу»
+- [x] 2. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 3. Коммит «KDoc News, View и лога экрана описан по правилу»
 
 ### Задача 17: хосты экрана; проверка модуля
 - Изменить: `strata-screen/src/commonMain/kotlin/io/github/nakulov/strata/screen/host/StrataScreen.kt` — KDoc
