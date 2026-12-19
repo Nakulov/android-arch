@@ -139,9 +139,9 @@
   - [x] Задача 9: Экран заметки
   - [x] Приёмка
 - PR 5: страница на `StrataScreen`
-  - [ ] Задача 10: Фича и Router страницы
-  - [ ] Задача 11: Экран страницы
-  - [ ] Приёмка
+  - [x] Задача 10: Фича и Router страницы
+  - [x] Задача 11: Экран страницы
+  - [x] Приёмка
 - PR 6: оболочка вкладок на `StrataContainerScreen`
   - [ ] Задача 12: Фича и Router оболочки
   - [ ] Задача 13: Панель вкладок
@@ -1853,7 +1853,7 @@
 - Создать: `<tabs>/page/router/PageNavigation.kt`, `PageRouter.kt`; `<tabs>/page/view/PageActions.kt`
 - Создать: `<tabsTest>/page/feature/page/PageFeatureSpec.kt`, `PageFeatureSpecData.kt`, `<tabsTest>/page/feature/page/saving/PageSaverSpec.kt`, `PageSaverSpecData.kt`, `<tabsTest>/page/router/PageRouterSpec.kt`
 
-- [ ] 1. Тест: счёт, глубина следующей страницы, заметка, сохранение.
+- [x] 1. Тест: счёт, глубина следующей страницы, заметка, сохранение.
 
   `PageFeatureSpecData.kt`:
   ```kotlin
@@ -2046,7 +2046,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код.
+- [x] 2. Минимальный код.
 
   `PageAction.kt`:
   ```kotlin
@@ -2257,9 +2257,9 @@
       fun openNote()
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:tabs:desktopTest --tests '*PageFeatureSpec*' --tests '*PageSaverSpec*' --tests '*PageRouterSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:tabs:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Фича и Router страницы вкладки»
+- [x] 3. Запустить `./gradlew :sample:tabs:desktopTest --tests '*PageFeatureSpec*' --tests '*PageSaverSpec*' --tests '*PageRouterSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:tabs:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Фича и Router страницы вкладки»
 
 ### Задача 11: Экран страницы
 Рефакторинг: сценарии счёта и перехода вглубь остаются с прежними проверками.
@@ -2267,8 +2267,8 @@
 - Изменить: `<tabs>/TabsScreens.kt` — регистрация
 - Удалить: `<tabs>/TabPage.kt`
 
-- [ ] 1. Тест: новый не нужен — сценарии `TabsScreensSpec` про счёт, глубину и заметку закрывают экран.
-- [ ] 2. Минимальный код.
+- [x] 1. Тест: новый не нужен — сценарии `TabsScreensSpec` про счёт, глубину и заметку закрывают экран.
+- [x] 2. Минимальный код.
 
   `PageViewState.kt`:
   ```kotlin
@@ -2421,14 +2421,14 @@
   ```
 
   Удалить `<tabs>/TabPage.kt`.
-- [ ] 3. Запустить `./gradlew :sample:tabs:desktopTest --tests '*TabsScreensSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:tabs:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Страница вкладки — на StrataScreen»
+- [x] 3. Запустить `./gradlew :sample:tabs:desktopTest --tests '*TabsScreensSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:tabs:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Страница вкладки — на StrataScreen»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :sample:tabs:check :sample:app-desktop:check :sample:app-android:compileDebugKotlin` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: счёт и переходы страницы идут через её фичу
-- [ ] Крайние случаи обработаны: счёт фоновой вкладки возвращается (прежний сценарий)
+- [x] Запустить `./gradlew :sample:tabs:check :sample:app-desktop:check :sample:app-android:compileDebugKotlin` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: счёт и переходы страницы идут через её фичу
+- [x] Крайние случаи обработаны: счёт фоновой вкладки возвращается (прежний сценарий)
 
 ## PR 6: оболочка вкладок на `StrataContainerScreen`
 **Объём:** `sample/tabs/shell/` — экран-контейнер с панелью и тестами; 20 файлов и 1 удалённый

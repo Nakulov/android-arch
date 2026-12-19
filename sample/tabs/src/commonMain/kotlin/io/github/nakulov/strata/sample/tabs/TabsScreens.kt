@@ -7,6 +7,7 @@ import io.github.nakulov.strata.navigation.screen.container
 import io.github.nakulov.strata.navigation.screen.screen
 import io.github.nakulov.strata.sample.tabs.note.NoteScreen
 import io.github.nakulov.strata.sample.tabs.note.router.NoteRoute
+import io.github.nakulov.strata.sample.tabs.page.PageScreen
 import io.github.nakulov.strata.sample.tabs.page.router.PageRoute
 import io.github.nakulov.strata.sample.tabs.shell.router.TabsRoute
 
@@ -21,7 +22,10 @@ private const val ROOT_DEPTH = 0
 fun createTabsScreens(): Set<ScreenFactory<*>> {
     return setOf(
         createContainer(),
-        screen<PageRoute> { route -> TabPage(route) },
+        screen<PageRoute> { route ->
+            val pageScreen = remember { PageScreen(route) }
+            pageScreen.Content()
+        },
         screen<NoteRoute>(presentation = DialogPresentation()) { _ ->
             val noteScreen = remember { NoteScreen() }
             noteScreen.Content()
