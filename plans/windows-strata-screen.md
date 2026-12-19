@@ -132,7 +132,7 @@
   - [x] Приёмка
 - PR 3: диалог на StrataScreen
   - [x] Задача 5: диалог — экран с фичей
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 4: восстановление фич до первого кадра
   - [ ] Задача 6: `restore` отдельно от `connect`
   - [ ] Приёмка
@@ -1253,9 +1253,9 @@ internal class DialogScreen :
 - [x] 6. Коммит — «Диалог примера окон — экран Strata с фичей»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :sample:windows:check :sample:app-desktop:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: обычного Compose `Dialog` в `sample/windows` нет
-- [ ] Крайние случаи обработаны: касание вне диалога закрывает только диалог — прежний сценарий зелёный
+- [x] Запустить `./gradlew :sample:windows:check :sample:app-desktop:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: обычного Compose `Dialog` в `sample/windows` нет
+- [x] Крайние случаи обработаны: касание вне диалога закрывает только диалог — прежний сценарий зелёный
 
 ## PR 4: восстановление фич до первого кадра
 **Объём:** `strata-screen` и `strata-screen-test`; ≈ 15 файлов
