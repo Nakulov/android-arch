@@ -13,10 +13,19 @@ import io.github.nakulov.strata.navigation.test.testNavigationHolder
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.mockk.mockk
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.setMain
 
-@OptIn(ExperimentalTestApi::class)
+@OptIn(ExperimentalTestApi::class, ExperimentalCoroutinesApi::class)
 class PickerScreensSpec : BehaviorSpec({
     isolationMode = IsolationMode.InstancePerRoot
+
+    // Main нужен StrataView и viewModelScope; на десктопе его нет — подмена до теста, как в WizardScreensSpec.
+    Dispatchers.setMain(UnconfinedTestDispatcher())
+    afterSpec { Dispatchers.resetMain() }
 
     // Мок без заглушек: предупреждение держателя роняет тест.
     val logger = mockk<StrataNavigationLogger>()

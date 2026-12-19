@@ -1,4 +1,4 @@
-package io.github.nakulov.strata.sample.picker.api
+package io.github.nakulov.strata.sample.picker.api.model
 
 const val PICKED_COLOR = "зелёный"
 const val PICKED_RESOURCE = "picker/picked.json"

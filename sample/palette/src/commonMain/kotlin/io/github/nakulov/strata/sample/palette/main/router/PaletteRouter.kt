@@ -5,8 +5,8 @@ import io.github.nakulov.strata.navigation.command.NavigationCommand
 import io.github.nakulov.strata.navigation.holder.Navigator
 import io.github.nakulov.strata.sample.palette.main.view.PaletteActions
 import io.github.nakulov.strata.sample.picker.api.PickerContract
-import io.github.nakulov.strata.sample.picker.api.PickerInput
-import io.github.nakulov.strata.sample.picker.api.PickerResult
+import io.github.nakulov.strata.sample.picker.api.model.PickerInput
+import io.github.nakulov.strata.sample.picker.api.model.PickerResult
 import io.github.nakulov.strata.screen.log.StrataScreenLogger
 import io.github.nakulov.strata.screen.news.Router
 

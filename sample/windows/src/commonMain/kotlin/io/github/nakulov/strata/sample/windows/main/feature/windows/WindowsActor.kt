@@ -1,7 +1,7 @@
 package io.github.nakulov.strata.sample.windows.main.feature.windows
 
 import io.github.nakulov.strata.core.actor.Actor
-import io.github.nakulov.strata.sample.windows.handler.PassThroughHandler
+import io.github.nakulov.strata.core.actor.PassThroughHandler
 import io.github.nakulov.strata.sample.windows.main.feature.windows.model.WindowsAction
 import io.github.nakulov.strata.sample.windows.main.feature.windows.model.WindowsState
 
