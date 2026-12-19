@@ -96,7 +96,7 @@
   - [x] Задача 11: стратегии показа `-adaptive` и `-material3`; проверка модулей
   - [x] Приёмка
 - PR 5: хост навигации описан по правилу
-  - [ ] Задача 12: хост и его значения
+  - [x] Задача 12: хост и его значения
   - [ ] Задача 13: `strata-navigation-test`; проверка модулей
   - [ ] Задача 14: README навигации совпадает с кодом
   - [ ] Приёмка
@@ -2056,7 +2056,7 @@ public data class BottomSheetPresentation(
 
 Тест: не применим — меняются только KDoc.
 
-- [ ] 1. Применить KDoc (формат блоков: KDoc и строка кода, перед которой он стоит; прежний KDoc заменяется, остальное не меняется):
+- [x] 1. Применить KDoc (формат блоков: KDoc и строка кода, перед которой он стоит; прежний KDoc заменяется, остальное не меняется):
 
 `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/host/ContainerPanel.kt`
 ```kotlin
@@ -2293,8 +2293,8 @@ public fun interface StrataNavigationLogger {
     public fun warn(message: String)
 ```
 
-- [ ] 2. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 3. Коммит «KDoc хоста навигации описан по правилу»
+- [x] 2. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 3. Коммит «KDoc хоста навигации описан по правилу»
 
 ### Задача 13: `strata-navigation-test`; проверка модулей
 - Изменить: `strata-navigation-test/src/commonMain/kotlin/io/github/nakulov/strata/navigation/test/` — `FakeContractRoute.kt`, `RecordingNavigator.kt`, `TestNavigationHolder.kt` — KDoc

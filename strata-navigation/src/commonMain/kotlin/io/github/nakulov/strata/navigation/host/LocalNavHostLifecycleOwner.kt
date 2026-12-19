@@ -5,8 +5,11 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.lifecycle.LifecycleOwner
 
 /**
- * Lifecycle владельца `StrataNavHost` — Activity или окна. `LocalLifecycleOwner` записи Navigation 3 останавливает и
- * при переходах; этот останавливается, только когда остановлен сам владелец. Вне `StrataNavHost` — `null`.
+ * Lifecycle Activity или окна, в котором работает [StrataNavHost]. Вне хоста — `null`.
+ *
+ * ### Когда
+ * Нужно отличить уход приложения в фон от перехода на другой экран. `LocalLifecycleOwner` экрана для этого не подходит:
+ * он останавливается и при переходе.
  */
 public val LocalNavHostLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner?> =
     staticCompositionLocalOf { null }

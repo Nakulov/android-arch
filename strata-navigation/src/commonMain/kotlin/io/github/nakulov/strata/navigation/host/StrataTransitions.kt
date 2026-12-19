@@ -10,8 +10,27 @@ import androidx.compose.animation.togetherWith
 private const val FADE_MILLIS = 300
 
 /**
- * Переходы `StrataNavHost`: [forwardFunction] — вперёд, [backwardFunction] — назад, [predictiveBackFunction] — жест
- * predictive back (вход — край экрана, с которого начат жест). По умолчанию — [default], растворение.
+ * Анимации переходов между экранами в [StrataNavHost].
+ *
+ * ### Когда
+ * Переход по умолчанию, растворение, не подходит. Настройка общая для всех экранов хоста.
+ *
+ * ### Как работает
+ * Если верхний экран тот же, а изменилась только раскладка, например окно стало шире, перехода нет.
+ *
+ * ### Пример
+ * ```
+ * StrataTransitions(
+ *     forwardFunction = { slideInHorizontally { width -> width } togetherWith fadeOut() },
+ *     backwardFunction = { fadeIn() togetherWith slideOutHorizontally { width -> width } },
+ *     predictiveBackFunction = { _ -> fadeIn() togetherWith fadeOut() },
+ * )
+ * ```
+ *
+ * @property forwardFunction переход при открытии экрана
+ * @property backwardFunction переход при возврате
+ * @property predictiveBackFunction переход, пока пользователь ведёт жест «назад»; получает край экрана, с которого
+ * начат жест
  */
 public class StrataTransitions(
     public val forwardFunction: AnimatedContentTransitionScope<*>.() -> ContentTransform,
@@ -21,7 +40,9 @@ public class StrataTransitions(
 
     public companion object {
 
-        /** Растворение старого экрана в новом во все стороны. */
+        /**
+         * Растворение: новый экран проступает на месте старого. Одинаково для всех направлений.
+         */
         public val default: StrataTransitions = StrataTransitions(
             forwardFunction = { createFade() },
             backwardFunction = { createFade() },
