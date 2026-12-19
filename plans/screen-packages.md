@@ -106,7 +106,7 @@
 - PR 1: правило раскладки с первым образцом `sheet`
   - [x] Задача 1: Правило раскладки экрана
   - [x] Задача 2: Модуль `sheet-api`
-  - [ ] Задача 3: `sheet` по правилу
+  - [x] Задача 3: `sheet` по правилу
   - [ ] Приёмка
 - PR 2: `palette` по правилу
   - [ ] Задача 4: `palette` по правилу
@@ -402,8 +402,8 @@ standards {
 - Изменить: `SheetScreens.kt`, `home/SheetHome.kt`, тест `SheetScreensSpec.kt` — новые маршруты
 - Изменить: `DemoScreens.kt` в `sample/app-android/src/main/kotlin/io/github/nakulov/strata/sample/app/android/navigation/` и `sample/app-desktop/src/main/kotlin/io/github/nakulov/strata/sample/app/desktop/navigation/`
 
-- [ ] 1. Тест: перенести две спеки; в `SheetScreensSpec.kt` импорт `…sheet.navigation.SheetRoute` заменить на `…sheet.home.router.SheetHomeRoute`, старт держателя `SheetRoute.Home` — на `SheetHomeRoute`. Проверки не меняются
-- [ ] 2. Минимальный код: перенести файлы по таблице, затем правки
+- [x] 1. Тест: перенести две спеки; в `SheetScreensSpec.kt` импорт `…sheet.navigation.SheetRoute` заменить на `…sheet.home.router.SheetHomeRoute`, старт держателя `SheetRoute.Home` — на `SheetHomeRoute`. Проверки не меняются
+- [x] 2. Минимальный код: перенести файлы по таблице, затем правки
 
 `counter/router/SheetRoute.kt`:
 ```kotlin
@@ -465,9 +465,9 @@ fun createSheetScreens(): Set<ScreenFactory<*>> {
 
   - `home/SheetHome.kt`: импорт `…sheet.navigation.SheetRoute` → `…sheet.counter.router.SheetRoute`; `Push(route = SheetRoute.Counter)` → `Push(route = SheetRoute)`.
   - Оба `DemoScreens.kt`: импорт `…sheet.navigation.SheetRoute` → `…sheet.home.router.SheetHomeRoute`; `Push(route = SheetRoute.Home)` → `Push(route = SheetHomeRoute)`.
-- [ ] 3. Запустить `./gradlew :sample:sheet:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:app-desktop:check :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :sample:sheet:check` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:app-desktop:check :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Приёмка
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`

@@ -19,7 +19,7 @@ import io.github.nakulov.strata.navigation.command.NavigationCommand
 import io.github.nakulov.strata.navigation.host.LocalNavigator
 import io.github.nakulov.strata.navigation.host.LocalResultReceiver
 import io.github.nakulov.strata.sample.sheet.api.model.SheetResult
-import io.github.nakulov.strata.sample.sheet.navigation.SheetRoute
+import io.github.nakulov.strata.sample.sheet.counter.router.SheetRoute
 import kotlinx.coroutines.flow.filter
 
 private const val SCREEN_PADDING = 16
@@ -50,7 +50,7 @@ internal fun SheetHome() {
     ) {
         BasicText(
             text = OPEN_SHEET,
-            modifier = Modifier.clickable { navigator.execute(NavigationCommand.Push(route = SheetRoute.Counter)) },
+            modifier = Modifier.clickable { navigator.execute(NavigationCommand.Push(route = SheetRoute)) },
         )
         BasicText(text = RESULT_PREFIX + resultText)
     }
