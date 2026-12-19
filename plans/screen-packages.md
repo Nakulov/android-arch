@@ -114,7 +114,7 @@
 - PR 3: оболочка `wizard` по правилу
   - [x] Задача 5: Модуль `wizard-api`
   - [x] Задача 6: `wizard` по правилу
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 4: `session` по правилу
   - [ ] Задача 7: `session` по правилу
   - [ ] Приёмка
@@ -801,9 +801,9 @@ private fun createContainer(): ScreenFactory<WizardRoute> {
 - [x] 5. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: в корне `wizard` остался только `WizardScreens.kt`
-- [ ] Крайние случаи обработаны: в `shell/` нет импортов из `step/`; `@SerialName` маршрутов прежние (`wizard`, `wizard_first`, `wizard_second`, `wizard_third`)
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: в корне `wizard` остался только `WizardScreens.kt`
+- [x] Крайние случаи обработаны: в `shell/` нет импортов из `step/`; `@SerialName` маршрутов прежние (`wizard`, `wizard_first`, `wizard_second`, `wizard_third`)
 
 ## PR 4: `session` по правилу
 **Объём:** `sample/app-android` — перенос сессии и `MainActivity`; ≈ 1 файл без чистых переносов
