@@ -40,6 +40,7 @@ kover {
                 classes(
                     "io.github.nakulov.strata.sample.counter.CounterScreensKt",
                     "io.github.nakulov.strata.sample.counter.CounterScreensKt\$*",
+                    "io.github.nakulov.strata.sample.counter.ComposableSingletons\$CounterScreensKt",
                 )
                 // Обёртка системного вызова без логики — тест проверял бы Android.
                 classes("io.github.nakulov.strata.sample.counter.main.view.ToastSavedCountNotice")

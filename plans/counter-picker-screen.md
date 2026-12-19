@@ -78,6 +78,7 @@ PR 2 — прямой переход:
 - Изменить: `<counter-test>/main/router/CounterRouterSpec.kt` — команда `Push(CounterPickerRoute)`
 - Изменить: `<counter-test>/main/viewmodel/CounterViewModelSpec.kt:27-31` — Router без контракта
 - Изменить: `<counter-test>/main/CounterScreenSpecData.kt` — экран без контракта
+- Изменить: `sample/counter/build.gradle.kts` — `kover`: исключён `ComposableSingletons$CounterScreensKt`
 
 PR 2 — удаление контракта:
 - Удалить: `sample/counter-api/src/commonMain/kotlin/io/github/nakulov/strata/sample/counter/api/CounterPickerContract.kt`
@@ -119,7 +120,7 @@ PR 2 — удаление контракта:
   - [x] Задача 3: Экран диалога
   - [x] Приёмка
 - PR 2: счётчик открывает свой диалог напрямую
-  - [ ] Задача 4: Прямой переход из счётчика
+  - [x] Задача 4: Прямой переход из счётчика
   - [ ] Задача 5: Удаление `CounterPickerContract`
   - [ ] Приёмка
 
@@ -581,11 +582,12 @@ internal class CounterPickerScreen :
 ### Задача 4: Прямой переход из счётчика
 - Изменить: `<counter>/main/router/CounterRouter.kt`, `CounterRoute.kt:7`, `<counter>/main/CounterScreen.kt`, `<counter-android>/CounterScreens.kt`
 - Изменить: `<app>/DemoScreens.kt`, `DemoRoute.kt`
+- Изменить: `sample/counter/build.gradle.kts` (исключение `ComposableSingletons$CounterScreensKt` из `kover`)
 - Изменить: `<counter-test>/main/router/CounterRouterSpec.kt`, `<counter-test>/main/viewmodel/CounterViewModelSpec.kt`, `<counter-test>/main/CounterScreenSpecData.kt`
 
 Сигнатура конструктора меняется, поэтому на старом коде тест не компилируется — шаги как у нового кода.
 
-- [ ] 1. Тест: счётчик кладёт в стек `CounterPickerRoute`
+- [x] 1. Тест: счётчик кладёт в стек `CounterPickerRoute`
 
 `CounterRouterSpec.kt` — удалить импорты `FakeContractRoute` и `CounterPickerContract`, добавить:
 ```kotlin
@@ -628,7 +630,7 @@ internal fun makeCounterWithPickerScreens(notice: SavedCountNotice): Screens {
 }
 ```
 
-- [ ] 2. Минимальный код: переход без контракта, регистрация обоих экранов, приложение без своего диалога
+- [x] 2. Минимальный код: переход без контракта, регистрация обоих экранов, приложение без своего диалога
 
 `CounterRouter.kt` — целиком:
 ```kotlin
@@ -735,9 +737,18 @@ fun createCounterScreens(): Set<ScreenFactory<*>> {
 ```
 
 `DemoRoute.kt` — удалить импорт `CounterPickerResult` и маршрут `CounterPicker` (`:31-33`) с пустой строкой перед ним.
-- [ ] 3. Запустить `./gradlew :sample:counter:desktopTest` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:counter:check :sample:app-android:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе: «Счётчик открывает выбор числа напрямую»
+
+`sample/counter/build.gradle.kts` — в `kover.reports.filters.excludes` к исключениям `CounterScreensKt` добавить `ComposableSingletons` (лямбда без захвата `context` лежит в нём; порог 98 не меняется):
+```kotlin
+                classes(
+                    "io.github.nakulov.strata.sample.counter.CounterScreensKt",
+                    "io.github.nakulov.strata.sample.counter.CounterScreensKt\$*",
+                    "io.github.nakulov.strata.sample.counter.ComposableSingletons\$CounterScreensKt",
+                )
+```
+- [x] 3. Запустить `./gradlew :sample:counter:desktopTest` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:counter:check :sample:app-android:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе: «Счётчик открывает выбор числа напрямую»
 
 ### Задача 5: Удаление `CounterPickerContract`
 - Удалить: `sample/counter-api/src/commonMain/kotlin/io/github/nakulov/strata/sample/counter/api/CounterPickerContract.kt`
