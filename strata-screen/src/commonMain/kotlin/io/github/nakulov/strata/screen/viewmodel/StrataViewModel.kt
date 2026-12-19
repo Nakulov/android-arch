@@ -4,6 +4,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.nakulov.strata.core.Feature
+import io.github.nakulov.strata.core.FeatureHandle
 import io.github.nakulov.strata.core.log.StrataCoreLogger
 import io.github.nakulov.strata.screen.log.StrataScreenLogger
 import io.github.nakulov.strata.screen.news.FeatureNews
@@ -29,7 +30,9 @@ import kotlin.reflect.safeCast
  * База ViewModel экрана: фичи из [features] восстанавливает, запускает и сохраняет библиотека, их News разводит
  * сама — [NavigationNews] в Router экрана, [ViewNews] во View, [FeatureNews] — в [onNews]. При первом подключении к
  * экрану — восстановление фич, запуск в `viewModelScope`, [onCreate]; дальше — [onVisible] и [onHidden] при
- * каждом показе и скрытии экрана. [eventClass] — тип событий View: `SearchEvent::class`, без событий —
+ * каждом показе и скрытии экрана. [sharedFeatures] — только фичи, которыми владеет контейнер: экран читает их
+ * состояние и отправляет им Wish, а запускает, сохраняет их и разводит их News ViewModel контейнера; своя фича в
+ * этом списке не запустится. [eventClass] — тип событий View: `SearchEvent::class`, без событий —
  * `NoEvents::class`. Действия экрана — [actions]. Методы жизненного цикла вызывает только хост экрана.
  */
 // Подавление согласовано в плане: у базы ViewModel одна ответственность, функции — её жизненный цикл и состояние.
@@ -42,6 +45,7 @@ public abstract class StrataViewModel<
     ROUTER : Router<*, ACTIONS>,
     >(
     private val features: List<Feature<*, *, *, out ScreenNews>>,
+    private val sharedFeatures: List<FeatureHandle<*, *>> = emptyList(),
     private val eventClass: KClass<EVENT>,
 ) : ViewModel() {
 
@@ -166,8 +170,12 @@ public abstract class StrataViewModel<
         }
     }
 
-    private fun requireFeatures(used: List<Feature<*, *, *, *>>) {
-        val missing = used.filterNot { feature -> feature in features }
-        require(missing.isEmpty()) { "${this::class.simpleName}: фичи не в features — $missing" }
+    private fun requireFeatures(used: List<FeatureHandle<*, *>>) {
+        val available = features + sharedFeatures
+        val missing = used.filterNot { feature -> feature in available }
+            .map { feature -> feature::class.simpleName }
+        require(missing.isEmpty()) {
+            "${this::class.simpleName}: фичи не в features и не в sharedFeatures — $missing"
+        }
     }
 }

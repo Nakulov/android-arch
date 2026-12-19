@@ -98,9 +98,9 @@ PR 2 — экран на общей фиче:
   - [x] Задача 2: экран без переходов в README
   - [x] Приёмка
 - PR 2: экран внутри контейнера строит состояние из общей фичи
-  - [ ] Задача 3: `sharedFeatures` и `viewStateOf` для `FeatureHandle`
-  - [ ] Задача 4: общая фича в README и SCREEN-9
-  - [ ] Приёмка
+  - [x] Задача 3: `sharedFeatures` и `viewStateOf` для `FeatureHandle`
+  - [x] Задача 4: общая фича в README и SCREEN-9
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов): нет.
 
@@ -395,7 +395,7 @@ PR 2 — экран на общей фиче:
 - Изменить: `desktop/viewmodel/ViewStateOfSpec.kt`, `desktop/viewmodel/ViewStateOfSpecData.kt`, `desktop/viewmodel/StrataViewModelSpec.kt`
 - Изменить: `strata-screen/api/android/strata-screen.api`, `strata-screen/api/desktop/strata-screen.api`
 
-- [ ] 1. Тесты: свои и общие фичи вместе, только общие, забытая фича, общую фичу экран не запускает и News не забирает
+- [x] 1. Тесты: свои и общие фичи вместе, только общие, забытая фича, общую фичу экран не запускает и News не забирает
 
   `desktop/viewmodel/SharedFeatureViewModel.kt`:
   ```kotlin
@@ -542,7 +542,7 @@ PR 2 — экран на общей фиче:
           }
       }
   ```
-- [ ] 2. Минимальный код: `sharedFeatures`, источники и перегрузки — `FeatureHandle`
+- [x] 2. Минимальный код: `sharedFeatures`, источники и перегрузки — `FeatureHandle`
 
   `main/viewmodel/StrataViewModel.kt` — импорт `io.github.nakulov.strata.core.FeatureHandle` после `Feature`. KDoc класса, было:
   ```kotlin
@@ -599,10 +599,10 @@ PR 2 — экран на общей фиче:
       mapFunction: (S1) -> VS,
   ): StateFlow<VS> {
   ```
-- [ ] 3. Обновить описание API: `./gradlew :strata-screen:updateLegacyAbi` — `BUILD SUCCESSFUL`, в обоих файлах `strata-screen/api/*/strata-screen.api` `viewStateOf` принимает `FeatureHandle`
-- [ ] 4. Запустить `./gradlew :strata-screen:desktopTest --tests '*ViewStateOfSpec*' --tests '*StrataViewModelSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и описание API вместе
+- [x] 3. Обновить описание API: `./gradlew :strata-screen:updateLegacyAbi` — `BUILD SUCCESSFUL`, в обоих файлах `strata-screen/api/*/strata-screen.api` `viewStateOf` принимает `FeatureHandle`
+- [x] 4. Запустить `./gradlew :strata-screen:desktopTest --tests '*ViewStateOfSpec*' --tests '*StrataViewModelSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и описание API вместе
 
 ### Задача 4: общая фича в README и SCREEN-9
 - Изменить: `strata-screen/README.md:37,40,162`
@@ -610,7 +610,7 @@ PR 2 — экран на общей фиче:
 
 Тест: не применим — текст документации.
 
-- [ ] 1. `strata-screen/README.md` — пункт `features`, было:
+- [x] 1. `strata-screen/README.md` — пункт `features`, было:
   ```markdown
   - `features` — фичи экрана: библиотека восстанавливает их после убийства процесса, запускает в `viewModelScope` и
     сохраняет; фича не из `features` в `viewStateOf` — ошибка при создании.
@@ -623,8 +623,8 @@ PR 2 — экран на общей фиче:
     запускает, сохраняет их и разводит их News только ViewModel контейнера. Своя фича здесь не запустится — её место в
     `features`.
   ```
-- [ ] 2. `strata-screen/README.md` — пункт `viewStateOf`, в конец строки добавить: « Фичи — из `features` и `sharedFeatures` в любом сочетании; фичи нет ни в одном списке — ошибка при создании.»
-- [ ] 3. `strata-screen/README.md`, «Контейнер с общей фичей» — после блока кода с `screen<AppRoute.EditStep>` добавить:
+- [x] 2. `strata-screen/README.md` — пункт `viewStateOf`, в конец строки добавить: « Фичи — из `features` и `sharedFeatures` в любом сочетании; фичи нет ни в одном списке — ошибка при создании.»
+- [x] 3. `strata-screen/README.md`, «Контейнер с общей фичей» — после блока кода с `screen<AppRoute.EditStep>` добавить:
   ````markdown
 
   ViewModel шага объявляет общую фичу в `sharedFeatures`; своих фич у шага нет — `features` пуст:
@@ -650,8 +650,8 @@ PR 2 — экран на общей фиче:
 
   Переход ведёт Router оболочки по News общей фичи, поэтому Router шага — `NoNavigationRouter`.
   ````
-- [ ] 4. `docs/project/screen-layout.md`, SCREEN-1 — было: «- В модуле один или несколько экранов этой фичи, у экрана одна или несколько MVI-фич.», стало: «- В модуле один или несколько экранов этой фичи.»
-- [ ] 5. `docs/project/screen-layout.md` — в конец файла:
+- [x] 4. `docs/project/screen-layout.md`, SCREEN-1 — было: «- В модуле один или несколько экранов этой фичи, у экрана одна или несколько MVI-фич.», стало: «- В модуле один или несколько экранов этой фичи.»
+- [x] 5. `docs/project/screen-layout.md` — в конец файла:
   ```markdown
 
   ### SCREEN-9. У каждого экрана есть хотя бы одна MVI-фича
@@ -661,15 +661,15 @@ PR 2 — экран на общей фиче:
   - Общая фича лежит у контейнера, в его `feature/<имя>/`. Вложенный экран зависит от контейнера, контейнер от него — нет.
   - Экран никуда не переходит — фича всё равно есть, Router — `NoNavigationRouter`.
   ```
-- [ ] 6. Коммит
+- [x] 6. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `git diff --quiet origin/dev...HEAD -- sample` — код выхода 0: сэмплы не изменены
-- [ ] Что даёт этот PR — проверено: К3, К4, К5
-- [ ] Крайние случаи обработаны: только общие фичи, забытая фича, общая фича ещё не запущена
-- [ ] Критерии цели из «Обзора» — по пунктам К1–К7
-- [ ] Документация: `strata-screen/README.md`, `docs/project/screen-layout.md`
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Запустить `git diff --quiet origin/dev...HEAD -- sample` — код выхода 0: сэмплы не изменены
+- [x] Что даёт этот PR — проверено: К3, К4, К5
+- [x] Крайние случаи обработаны: только общие фичи, забытая фича, общая фича ещё не запущена
+- [x] Критерии цели из «Обзора» — по пунктам К1–К7
+- [x] Документация: `strata-screen/README.md`, `docs/project/screen-layout.md`
 
 ## Открыто
 - Нет.
