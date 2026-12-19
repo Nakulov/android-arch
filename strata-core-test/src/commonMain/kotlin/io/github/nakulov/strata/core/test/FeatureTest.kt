@@ -34,7 +34,7 @@ import kotlinx.coroutines.test.UnconfinedTestDispatcher
  * @param NEWS тип News фичи
  * @param scope scope из `runTest`
  * @param scenarioConsumer шаги теста; получатель — сама фича, параметр — News, записанные к моменту чтения
- * @throws IllegalStateException если фича уже запущена
+ * @throws IllegalStateException если фича уже запущена; исключение приходит из [Feature.start]
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 public fun <ACTION : Action, STATE, EFFECT : Any, NEWS : Any> Feature<ACTION, STATE, EFFECT, NEWS>.test(
