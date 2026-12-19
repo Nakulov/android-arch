@@ -104,7 +104,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: правило раскладки с первым образцом `sheet`
-  - [ ] Задача 1: Правило раскладки экрана
+  - [x] Задача 1: Правило раскладки экрана
   - [ ] Задача 2: Модуль `sheet-api`
   - [ ] Задача 3: `sheet` по правилу
   - [ ] Приёмка
@@ -147,7 +147,7 @@
 
 Тест: не применим — документация. Проверки языка не применимы.
 
-- [ ] 1. Создать `docs/project/README.md`:
+- [x] 1. Создать `docs/project/README.md`:
 
 ```markdown
 # Правила проекта
@@ -159,7 +159,7 @@
 | создаёшь или переносишь файл экрана на Strata, его фичи или `api`-модуля | [screen-layout.md](screen-layout.md) | — |
 ```
 
-- [ ] 2. Создать `docs/project/screen-layout.md`:
+- [x] 2. Создать `docs/project/screen-layout.md`:
 
 ````markdown
 # Раскладка экрана на Strata — SCREEN
@@ -282,7 +282,7 @@ Screen → viewmodel → feature → router → view → view/model
 - Спека — в пакете своего кода: для `commonMain` — `desktopTest`, для `androidMain` — `androidHostTest`.
 ````
 
-- [ ] 3. Коммит
+- [x] 3. Коммит
 
 ### Задача 2: Модуль `sheet-api`
 - Создать: `sample/sheet-api/build.gradle.kts` — сборка модуля
