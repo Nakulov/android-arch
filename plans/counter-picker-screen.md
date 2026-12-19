@@ -114,10 +114,10 @@ PR 2 — удаление контракта:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: экран выбора числа в модуле `sample/counter`
-  - [ ] Задача 1: Фича выбора числа
-  - [ ] Задача 2: Закрытие диалога с результатом
-  - [ ] Задача 3: Экран диалога
-  - [ ] Приёмка
+  - [x] Задача 1: Фича выбора числа
+  - [x] Задача 2: Закрытие диалога с результатом
+  - [x] Задача 3: Экран диалога
+  - [x] Приёмка
 - PR 2: счётчик открывает свой диалог напрямую
   - [ ] Задача 4: Прямой переход из счётчика
   - [ ] Задача 5: Удаление `CounterPickerContract`
@@ -134,7 +134,7 @@ PR 2 — удаление контракта:
 - Создать: `<counter>/picker/router/CounterPickerNavigation.kt`
 - Создать: `<counter-test>/picker/feature/picker/CounterPickerFeatureSpec.kt`
 
-- [ ] 1. Тест: выбор отправляет News с числом, состояние не меняется
+- [x] 1. Тест: выбор отправляет News с числом, состояние не меняется
 
 `CounterPickerFeatureSpec.kt`:
 ```kotlin
@@ -185,7 +185,7 @@ class CounterPickerFeatureSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Минимальный код: фича с одним действием
+- [x] 2. Минимальный код: фича с одним действием
 
 `model/CounterPickerAction.kt`:
 ```kotlin
@@ -271,16 +271,16 @@ internal class CounterPickerFeature :
         },
     )
 ```
-- [ ] 3. Запустить `./gradlew :sample:counter:desktopTest --tests '*CounterPickerFeatureSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:counter:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе: «Фича выбора числа для счётчика»
+- [x] 3. Запустить `./gradlew :sample:counter:desktopTest --tests '*CounterPickerFeatureSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:counter:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе: «Фича выбора числа для счётчика»
 
 ### Задача 2: Закрытие диалога с результатом
 - Создать: `<counter>/picker/router/CounterPickerRouter.kt`
 - Создать: `<counter>/picker/view/CounterPickerActions.kt`
 - Создать: `<counter-test>/picker/router/CounterPickerRouterSpec.kt`
 
-- [ ] 1. Тест: выбранное число уходит результатом `Pop`
+- [x] 1. Тест: выбранное число уходит результатом `Pop`
 
 `CounterPickerRouterSpec.kt`:
 ```kotlin
@@ -316,7 +316,7 @@ class CounterPickerRouterSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Минимальный код: действия View и Router
+- [x] 2. Минимальный код: действия View и Router
 
 `view/CounterPickerActions.kt`:
 ```kotlin
@@ -361,16 +361,16 @@ internal class CounterPickerRouter(
     }
 }
 ```
-- [ ] 3. Запустить `./gradlew :sample:counter:desktopTest --tests '*CounterPickerRouterSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:counter:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе: «Выбор числа закрывается с результатом»
+- [x] 3. Запустить `./gradlew :sample:counter:desktopTest --tests '*CounterPickerRouterSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:counter:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе: «Выбор числа закрывается с результатом»
 
 ### Задача 3: Экран диалога
 - Создать: `<counter>/picker/router/CounterPickerRoute.kt`, `<counter>/picker/view/model/CounterPickerViewState.kt`, `<counter>/picker/view/CounterPickerView.kt`, `<counter>/picker/viewmodel/CounterPickerViewModel.kt`, `<counter>/picker/CounterPickerScreen.kt`
 - Изменить: `<counter-test>/main/CounterScreenSpec.kt:58-72`, `CounterScreenSpecData.kt`
 - Удалить: `<counter-test>/main/CounterPickerTestRoute.kt`
 
-- [ ] 1. Тест: число выбирается кликом в настоящем диалоге
+- [x] 1. Тест: число выбирается кликом в настоящем диалоге
 
 `CounterScreenSpec.kt` — удалить импорты `io.github.nakulov.strata.navigation.command.NavigationCommand` и `io.github.nakulov.strata.sample.counter.api.model.CounterPickerResult`, второй сценарий заменить на:
 ```kotlin
@@ -433,7 +433,7 @@ internal fun makeCounterWithPickerScreens(notice: SavedCountNotice): Screens {
 
 Удалить `CounterPickerTestRoute.kt`.
 
-- [ ] 2. Минимальный код: маршрут, View, ViewModel и Screen
+- [x] 2. Минимальный код: маршрут, View, ViewModel и Screen
 
 `router/CounterPickerRoute.kt`:
 ```kotlin
@@ -566,14 +566,14 @@ internal class CounterPickerScreen :
     }
 }
 ```
-- [ ] 3. Запустить `./gradlew :sample:counter:desktopTest --tests '*CounterScreenSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:counter:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе: «Экран выбора числа в модуле counter»
+- [x] 3. Запустить `./gradlew :sample:counter:desktopTest --tests '*CounterScreenSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:counter:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе: «Экран выбора числа в модуле counter»
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `CounterScreenSpec` выбирает число в `CounterPickerScreen`
-- [ ] Крайние случаи обработаны: в `picker/` нет импортов из `main/` (SCREEN-7)
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `CounterScreenSpec` выбирает число в `CounterPickerScreen`
+- [x] Крайние случаи обработаны: в `picker/` нет импортов из `main/` (SCREEN-7)
 
 ## PR 2: счётчик открывает свой диалог напрямую
 **Объём:** 4 файла кода `sample/counter`, 2 файла `app-android`, 2 `build.gradle.kts`, 3 файла тестов; ≈ 11 файлов, удалённый контракт не считается
