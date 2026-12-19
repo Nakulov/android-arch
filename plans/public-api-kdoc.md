@@ -81,10 +81,10 @@
   - [x] Задача 2: `strata-core-test` описан и проверяется detekt
   - [x] Приёмка
 - PR 2: `strata-core` описан по правилу
-  - [ ] Задача 3: фича и её приём действий
-  - [ ] Задача 4: обработка действий
-  - [ ] Задача 5: реакции, сохранение и лог; проверка модуля
-  - [ ] Приёмка
+  - [x] Задача 3: фича и её приём действий
+  - [x] Задача 4: обработка действий
+  - [x] Задача 5: реакции, сохранение и лог; проверка модуля
+  - [x] Приёмка
 - PR 3: маршруты, команды и держатель навигации описаны по правилу
   - [ ] Задача 6: маршруты и контракты
   - [ ] Задача 7: команды
@@ -346,7 +346,7 @@ comments:
 
 Тест: не применим — меняются только KDoc.
 
-- [ ] 1. Применить KDoc (формат блоков: KDoc и строка кода, перед которой он стоит; прежний KDoc заменяется, остальное не меняется):
+- [x] 1. Применить KDoc (формат блоков: KDoc и строка кода, перед которой он стоит; прежний KDoc заменяется, остальное не меняется):
 
 `strata-core/src/commonMain/kotlin/io/github/nakulov/strata/core/Feature.kt`
 ```kotlin
@@ -555,15 +555,15 @@ public interface Internal : Action
 public interface Wish : Action
 ```
 
-- [ ] 2. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`
-- [ ] 3. Коммит «KDoc фичи и её действий описан по правилу»
+- [x] 2. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`
+- [x] 3. Коммит «KDoc фичи и её действий описан по правилу»
 
 ### Задача 4: обработка действий
 - Изменить: `strata-core/src/commonMain/kotlin/io/github/nakulov/strata/core/actor/` — `Actor.kt`, `Handler.kt`, `Strategy.kt` — KDoc
 
 Тест: не применим — меняются только KDoc.
 
-- [ ] 1. Применить KDoc (формат блоков: KDoc и строка кода, перед которой он стоит; прежний KDoc заменяется, остальное не меняется):
+- [x] 1. Применить KDoc (формат блоков: KDoc и строка кода, перед которой он стоит; прежний KDoc заменяется, остальное не меняется):
 
 `strata-core/src/commonMain/kotlin/io/github/nakulov/strata/core/actor/Actor.kt`
 ```kotlin
@@ -718,8 +718,8 @@ public enum class Strategy {
     Merge,
 ```
 
-- [ ] 2. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`
-- [ ] 3. Коммит «KDoc обработчиков действий описан по правилу»
+- [x] 2. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`
+- [x] 3. Коммит «KDoc обработчиков действий описан по правилу»
 
 ### Задача 5: реакции, сохранение и лог; проверка модуля
 - Изменить: `strata-core/src/commonMain/kotlin/io/github/nakulov/strata/core/` — `processor/PreProcessor.kt`, `processor/PostProcessor.kt`, `processor/Reaction.kt`, `saving/Saver.kt`, `saving/StateDecoder.kt`, `saving/StateEncoder.kt`, `log/StrataCoreLogger.kt` — KDoc
@@ -727,7 +727,7 @@ public enum class Strategy {
 
 Тест — проверка detekt для всего модуля.
 
-- [ ] 1. Применить KDoc (формат блоков: KDoc и строка кода, перед которой он стоит; прежний KDoc заменяется, остальное не меняется):
+- [x] 1. Применить KDoc (формат блоков: KDoc и строка кода, перед которой он стоит; прежний KDoc заменяется, остальное не меняется):
 
 `strata-core/src/commonMain/kotlin/io/github/nakulov/strata/core/processor/PreProcessor.kt`
 ```kotlin
@@ -948,19 +948,19 @@ public fun interface StrataCoreLogger {
     public fun warn(message: String)
 ```
 
-- [ ] 2. В `detekt-project.yml` добавить модуль в список `documentedModules` после `strata-core-test`:
+- [x] 2. В `detekt-project.yml` добавить модуль в список `documentedModules` после `strata-core-test`:
 
 ```yaml
       - '**/strata-core/src/*Main/**'
 ```
 
-- [ ] 3. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит «KDoc strata-core описан по правилу, его наличие проверяет detekt»
+- [x] 3. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит «KDoc strata-core описан по правилу, его наличие проверяет detekt»
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `strata-core` в списке `documentedModules`, находок правил `comments` нет
-- [ ] Крайние случаи обработаны: у каждого `null`, значения по умолчанию и исключения публичного API модуля есть описание
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `strata-core` в списке `documentedModules`, находок правил `comments` нет
+- [x] Крайние случаи обработаны: у каждого `null`, значения по умолчанию и исключения публичного API модуля есть описание
 
 ## PR 3: маршруты, команды и держатель навигации описаны по правилу
 **Объём:** 19 файлов `strata-navigation/src/commonMain` — KDoc; `detekt-project.yml` — готовые пакеты в списке; ≈ 20 файлов

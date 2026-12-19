@@ -1,7 +1,8 @@
 package io.github.nakulov.strata.core.action
 
 /**
- * Маркер внутреннего действия: его порождает только Processor через
- * [io.github.nakulov.strata.core.processor.Reaction.Next], снаружи его не отправить.
+ * Маркер действия, которое фича отправляет себе сама: процессор возвращает его в
+ * [io.github.nakulov.strata.core.processor.Reaction.Next]. Отправить его снаружи через `accept` нельзя, код не
+ * скомпилируется.
  */
 public interface Internal : Action
