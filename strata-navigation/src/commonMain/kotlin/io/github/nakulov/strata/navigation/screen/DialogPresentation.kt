@@ -4,8 +4,13 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.navigation3.scene.DialogSceneStrategy
 
 /**
- * Экран-диалог поверх предыдущего экрана: [isDismissibleOnBack] — закрывается «назад», [isDismissibleOnClickOutside] —
- * касанием вне диалога. Закрытие снимает запись диалога без результата.
+ * Показывает экран диалогом поверх предыдущего.
+ *
+ * ### Как работает
+ * Экран под диалогом остаётся виден. Если диалог закрыл пользователь, результата нет.
+ *
+ * @property isDismissibleOnBack закрывается ли диалог по «назад»; по умолчанию — да
+ * @property isDismissibleOnClickOutside закрывается ли диалог касанием вне его; по умолчанию — да
  */
 public data class DialogPresentation(
     public val isDismissibleOnBack: Boolean = true,

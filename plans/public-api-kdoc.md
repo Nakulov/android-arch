@@ -92,7 +92,7 @@
   - [x] Приёмка
 - PR 4: регистрация и вид показа экранов описаны по правилу
   - [x] Задача 9: фабрики и реестр экранов
-  - [ ] Задача 10: виды показа
+  - [x] Задача 10: виды показа
   - [ ] Задача 11: стратегии показа `-adaptive` и `-material3`; проверка модулей
   - [ ] Приёмка
 - PR 5: хост навигации описан по правилу
@@ -1865,7 +1865,7 @@ public class Screens(
 
 Тест — проверка detekt для пакета `screen`.
 
-- [ ] 1. Применить KDoc (формат блоков: KDoc и строка кода, перед которой он стоит; прежний KDoc заменяется, остальное не меняется):
+- [x] 1. Применить KDoc (формат блоков: KDoc и строка кода, перед которой он стоит; прежний KDoc заменяется, остальное не меняется):
 
 `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/screen/DialogPresentation.kt`
 ```kotlin
@@ -1910,14 +1910,14 @@ public interface Presentation {
     public val metadata: Map<String, Any>
 ```
 
-- [ ] 2. В `detekt-project.yml` добавить пакет в список `documentedModules` после пакета `tree`:
+- [x] 2. В `detekt-project.yml` добавить пакет в список `documentedModules` после пакета `tree`:
 
 ```yaml
       - '**/strata-navigation/src/*Main/**/strata/navigation/screen/**'
 ```
 
-- [ ] 3. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит «KDoc видов показа экрана описан по правилу, его наличие проверяет detekt»
+- [x] 3. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит «KDoc видов показа экрана описан по правилу, его наличие проверяет detekt»
 
 ### Задача 11: стратегии показа `-adaptive` и `-material3`; проверка модулей
 - Изменить: `strata-navigation-adaptive/src/commonMain/kotlin/io/github/nakulov/strata/navigation/adaptive/` — `presentation/DetailPanePresentation.kt`, `presentation/ListPanePresentation.kt`, `scene/RememberListDetailStrategy.kt` — KDoc
