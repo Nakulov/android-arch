@@ -5,6 +5,7 @@ import io.github.nakulov.strata.screen.fixture.feature.ScreenTestFeature
 import io.github.nakulov.strata.screen.fixture.feature.ScreenTestNews
 import io.github.nakulov.strata.screen.fixture.news.TestRouter
 import io.github.nakulov.strata.screen.fixture.viewmodel.ScreenTestActions
+import io.github.nakulov.strata.screen.news.ScreenNews
 import kotlinx.coroutines.flow.StateFlow
 
 // Все перегрузки viewStateOf; состояние View — значения фич по порядку одной строкой.
@@ -28,7 +29,7 @@ class ArityViewModel(
 
     // Действия не проверяются: тест — про состояние View.
     override val actions: ScreenTestActions = object : ScreenTestActions {
-        override fun emit(news: ScreenTestNews) {
+        override fun emit(news: ScreenNews) {
             // Тест — про состояние View: News действие не выпускает.
         }
     }

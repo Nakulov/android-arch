@@ -98,10 +98,10 @@ PR 3:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: у каждой News экрана есть тип получателя
-  - [ ] Задача 1: Маркер `News` в `strata-core`
-  - [ ] Задача 2: Типы получателей в `strata-screen`
-  - [ ] Задача 3: Фикстуры `strata-screen` отправляют `ScreenNews`
-  - [ ] Приёмка
+  - [x] Задача 1: Маркер `News` в `strata-core`
+  - [x] Задача 2: Типы получателей в `strata-screen`
+  - [x] Задача 3: Фикстуры `strata-screen` отправляют `ScreenNews`
+  - [x] Приёмка
 - PR 2: `StrataViewModel` принимает только News с получателем
   - [ ] Задача 4: `StrataViewModel` разводит `ScreenNews` без `else`
   - [ ] Задача 5: Документация экрана
@@ -123,7 +123,7 @@ PR 3:
 
 Тест: не применим — интерфейс без логики.
 
-- [ ] 1. Создать `News.kt`:
+- [x] 1. Создать `News.kt`:
   ```kotlin
   package io.github.nakulov.strata.core.news
 
@@ -132,9 +132,9 @@ PR 3:
    */
   public interface News
   ```
-- [ ] 2. Запустить `./gradlew :strata-core:updateLegacyAbi` — `BUILD SUCCESSFUL`, в обоих дампах появился `io/github/nakulov/strata/core/news/News`
-- [ ] 3. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит — код и дампы вместе
+- [x] 2. Запустить `./gradlew :strata-core:updateLegacyAbi` — `BUILD SUCCESSFUL`, в обоих дампах появился `io/github/nakulov/strata/core/news/News`
+- [x] 3. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит — код и дампы вместе
 
 ### Задача 2: Типы получателей в `strata-screen`
 - Создать: `strata-screen/src/commonMain/kotlin/io/github/nakulov/strata/screen/news/ScreenNews.kt` — общий тип News экрана
@@ -144,7 +144,7 @@ PR 3:
 
 Тест: не применим — интерфейсы без логики; разводку проверяет `StrataViewModelSpec`.
 
-- [ ] 1. Создать `ScreenNews.kt`:
+- [x] 1. Создать `ScreenNews.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.news
 
@@ -157,7 +157,7 @@ PR 3:
    */
   public sealed interface ScreenNews : News
   ```
-- [ ] 2. Создать `FeatureNews.kt`:
+- [x] 2. Создать `FeatureNews.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.news
 
@@ -167,7 +167,7 @@ PR 3:
    */
   public interface FeatureNews : ScreenNews
   ```
-- [ ] 3. Унаследовать существующие маркеры, KDoc не менять:
+- [x] 3. Унаследовать существующие маркеры, KDoc не менять:
   ```diff
   -public interface NavigationNews
   +public interface NavigationNews : ScreenNews
@@ -176,9 +176,9 @@ PR 3:
   -public interface ViewNews
   +public interface ViewNews : ScreenNews
   ```
-- [ ] 4. Запустить `./gradlew :strata-screen:updateLegacyAbi` — `BUILD SUCCESSFUL`, в обоих дампах появились `ScreenNews` и `FeatureNews`
-- [ ] 5. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — код и дампы вместе
+- [x] 4. Запустить `./gradlew :strata-screen:updateLegacyAbi` — `BUILD SUCCESSFUL`, в обоих дампах появились `ScreenNews` и `FeatureNews`
+- [x] 5. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — код и дампы вместе
 
 ### Задача 3: Фикстуры `strata-screen` отправляют `ScreenNews`
 - Изменить: `strata-screen/src/commonTest/kotlin/io/github/nakulov/strata/screen/fixture/feature/` — `ScreenTestNews.kt`, `ScreenTestAction.kt`, `ScreenTestFeature.kt`
@@ -188,7 +188,7 @@ PR 3:
 
 Рефакторинг без изменения поведения: проверки в спеках прежние, новых случаев нет.
 
-- [ ] 1. Фича и её News. `ScreenTestNews.kt`:
+- [x] 1. Фича и её News. `ScreenTestNews.kt`:
   ```diff
    import io.github.nakulov.strata.navigation.command.NavigationCommand
   +import io.github.nakulov.strata.screen.news.FeatureNews
@@ -224,7 +224,7 @@ PR 3:
   -) : Feature<ScreenTestAction, Int, ScreenTestAction, ScreenTestNews>(
   +) : Feature<ScreenTestAction, Int, ScreenTestAction, ScreenNews>(
   ```
-- [ ] 2. Действия и ViewModel. `ScreenTestActions.kt`:
+- [x] 2. Действия и ViewModel. `ScreenTestActions.kt`:
   ```diff
   -import io.github.nakulov.strata.screen.fixture.feature.ScreenTestNews
   +import io.github.nakulov.strata.screen.news.ScreenNews
@@ -274,7 +274,7 @@ PR 3:
   -    fun emit(news: ScreenTestNews) {
   +    fun emit(news: ScreenNews) {
   ```
-- [ ] 3. View и экран. `TestView.kt` (импорт `ScreenTestNews` остаётся):
+- [x] 3. View и экран. `TestView.kt` (импорт `ScreenTestNews` остаётся):
   ```diff
    import io.github.nakulov.strata.screen.fixture.viewmodel.TestViewState
   +import io.github.nakulov.strata.screen.news.ScreenNews
@@ -294,14 +294,14 @@ PR 3:
   -    private val newsOnHidden: ScreenTestNews?,
   +    private val newsOnHidden: ScreenNews?,
   ```
-- [ ] 4. Запустить `./gradlew :strata-screen:desktopTest --tests '*StrataViewModelSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит
+- [x] 4. Запустить `./gradlew :strata-screen:desktopTest --tests '*StrataViewModelSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] У каждой News экрана есть тип получателя: `NavigationNews`, `ViewNews` и `FeatureNews` наследуют `ScreenNews`, `ScreenTestNews.Counted` — `FeatureNews`
-- [ ] Крайний случай: `NoEvents` не изменён и остаётся `ViewNews`
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] У каждой News экрана есть тип получателя: `NavigationNews`, `ViewNews` и `FeatureNews` наследуют `ScreenNews`, `ScreenTestNews.Counted` — `FeatureNews`
+- [x] Крайний случай: `NoEvents` не изменён и остаётся `ViewNews`
 
 ## PR 2: `StrataViewModel` принимает только News с получателем
 **Объём:** `StrataViewModel`, дампы API, фикстуры `strata-screen-test`, сэмпл `counter`, документация экрана; 11 файлов

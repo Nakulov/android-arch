@@ -62,6 +62,9 @@ public abstract interface class io/github/nakulov/strata/core/log/StrataCoreLogg
 	public abstract fun warn (Ljava/lang/String;)V
 }
 
+public abstract interface class io/github/nakulov/strata/core/news/News {
+}
+
 public abstract interface class io/github/nakulov/strata/core/processor/PostProcessor {
 	public abstract fun process (Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
 }
