@@ -133,7 +133,7 @@ PR 3, сессия:
   - [x] Задача 2: Приложение открывает вход по `LoginRoute`
   - [x] Приёмка
 - PR 2: вход — экран на `StrataScreen`
-  - [ ] Задача 3: Фича входа с сохранением
+  - [x] Задача 3: Фича входа с сохранением
   - [ ] Задача 4: ViewModel входа
   - [ ] Задача 5: Экран входа в приложении
   - [ ] Приёмка
@@ -303,7 +303,7 @@ PR 3, сессия:
 - Создать: `<main>/login/feature/login/saving/LoginSaver.kt`, `LoginSaved.kt` — сохранение раскрытия
 - Создать: `<test>/login/feature/login/LoginFeatureSpec.kt`, `<test>/login/feature/login/saving/LoginSaverSpec.kt` — фича и сохранение
 
-- [ ] 1. Зависимости в `sample/session/build.gradle.kts`: блок `sourceSets` целиком
+- [x] 1. Зависимости в `sample/session/build.gradle.kts`: блок `sourceSets` целиком
   ```kotlin
   sourceSets {
       commonMain.dependencies {
@@ -320,7 +320,7 @@ PR 3, сессия:
       }
   }
   ```
-- [ ] 2. Тесты: пояснение раскрывается, прячется, сохраняется.
+- [x] 2. Тесты: пояснение раскрывается, прячется, сохраняется.
   `LoginFeatureSpec.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.session.login.feature.login
@@ -406,7 +406,7 @@ PR 3, сессия:
       }
   })
   ```
-- [ ] 3. Минимальный код.
+- [x] 3. Минимальный код.
   `LoginAction.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.session.login.feature.login.model
@@ -500,9 +500,9 @@ PR 3, сессия:
           saver = LoginSaver(),
       )
   ```
-- [ ] 4. Запустить `./gradlew :sample:session:desktopTest --tests '*LoginFeatureSpec*' --tests '*LoginSaverSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :sample:session:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тесты и код вместе
+- [x] 4. Запустить `./gradlew :sample:session:desktopTest --tests '*LoginFeatureSpec*' --tests '*LoginSaverSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :sample:session:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тесты и код вместе
 
 ### Задача 4: ViewModel входа
 - Изменить: `sample/session/build.gradle.kts` — `strata-screen-test`

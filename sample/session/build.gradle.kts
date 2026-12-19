@@ -8,9 +8,13 @@ kotlin {
         commonMain.dependencies {
             // ScreenFactory и Route — в API модуля: приложение кладёт фабрики в свой Screens.
             api(projects.strataNavigation)
+            implementation(projects.strataCore)
+            implementation(projects.strataScreen)
         }
         getByName(/* name = */ "desktopTest").dependencies {
+            implementation(projects.strataCoreTest)
             implementation(libs.kotestkit.serialization)
+            implementation(libs.kotlinx.coroutines.test)
             implementation(libs.kotlinx.serialization.json)
         }
     }
