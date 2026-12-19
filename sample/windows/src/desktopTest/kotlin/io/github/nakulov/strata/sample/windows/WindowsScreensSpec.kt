@@ -1,6 +1,5 @@
 package io.github.nakulov.strata.sample.windows
 
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.click
@@ -14,8 +13,10 @@ import androidx.compose.ui.test.runComposeUiTest
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
 import io.github.nakulov.strata.navigation.host.StrataNavHost
+import io.github.nakulov.strata.navigation.host.rememberNavigationHolder
 import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
 import io.github.nakulov.strata.navigation.screen.Screens
+import io.github.nakulov.strata.navigation.test.process.TestProcess
 import io.github.nakulov.strata.navigation.test.testNavigationHolder
 import io.github.nakulov.strata.sample.windows.main.router.WindowOpener
 import io.github.nakulov.strata.sample.windows.main.router.WindowsRoute
@@ -153,21 +154,22 @@ class WindowsScreensSpec : BehaviorSpec({
     }
 
     given(name = "текст в поле после убийства процесса") {
-        val firstProcess = TestProcess(saved = emptyMap())
-        val process = mutableStateOf<TestProcess?>(firstProcess)
+        val process = TestProcess()
         `when` {
             runComposeUiTest {
                 setContent {
-                    process.value
-                        ?.Content { StrataNavHost(holder) }
+                    process.Content {
+                        StrataNavHost(
+                            rememberNavigationHolder(
+                                Screens(createWindowsScreens(opener, pageLogger)),
+                                WindowsRoute,
+                                holderLogger,
+                            ),
+                        )
+                    }
                 }
                 onNodeWithText(INPUT_HINT_TEXT).performTextReplacement(TYPED_TEXT)
-                waitForIdle()
-                val secondProcess = firstProcess.restart()
-                // Пауза между процессами: без неё Compose оставил бы состояние первого.
-                process.value = null
-                waitForIdle()
-                process.value = secondProcess
+                runOnIdle { process.restart() }
                 waitForIdle()
                 then {
                     onNodeWithText(TYPED_TEXT).assertExists()

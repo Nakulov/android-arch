@@ -7,9 +7,11 @@ import androidx.compose.ui.test.runComposeUiTest
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
 import io.github.nakulov.strata.navigation.host.StrataNavHost
+import io.github.nakulov.strata.navigation.host.rememberNavigationHolder
 import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
 import io.github.nakulov.strata.navigation.material3.scene.rememberBottomSheetStrategy
 import io.github.nakulov.strata.navigation.screen.Screens
+import io.github.nakulov.strata.navigation.test.process.TestProcess
 import io.github.nakulov.strata.navigation.test.testNavigationHolder
 import io.github.nakulov.strata.sample.sheet.home.router.SheetHomeRoute
 import io.kotest.core.spec.IsolationMode
@@ -62,6 +64,34 @@ class SheetScreensSpec : BehaviorSpec({
                 waitForIdle()
                 then {
                     onNodeWithText(COUNT_ONE_TEXT).assertDoesNotExist()
+                    onNodeWithText(RESULT_ONE_TEXT).assertExists()
+                }
+            }
+        }
+    }
+
+    given(name = "sheet завершён, затем процесс убит и восстановлен") {
+        val process = TestProcess()
+        `when` {
+            runComposeUiTest {
+                setContent {
+                    process.Content {
+                        StrataNavHost(
+                            rememberNavigationHolder(
+                                Screens(createSheetScreens()),
+                                SheetHomeRoute,
+                                logger,
+                            ),
+                            sceneStrategies = listOf(rememberBottomSheetStrategy()),
+                        )
+                    }
+                }
+                onNodeWithText(OPEN_SHEET_TEXT).performClick()
+                onNodeWithText(INCREMENT_TEXT).performClick()
+                onNodeWithText(FINISH_TEXT).performClick()
+                runOnIdle { process.restart() }
+                waitForIdle()
+                then {
                     onNodeWithText(RESULT_ONE_TEXT).assertExists()
                 }
             }

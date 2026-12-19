@@ -1,4 +1,4 @@
-package io.github.nakulov.strata.sample.tabs
+package io.github.nakulov.strata.navigation.test.process
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -24,9 +24,9 @@ import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.compose.LocalSavedStateRegistryOwner
 import androidx.savedstate.savedState
 
-// Исключение KT-TEST-6: окно, которое переживает убийство процесса. Готового способа на десктопе нет:
-// testNavigationHolder дерево не сохраняет. recreate() отдаёт новое окно с тем, что сохранило прежнее.
-class RestorableWindow(
+// Окно одного процесса: хранит всё, что процесс теряет, и сохраняет то, что получит следующий. Готового способа на
+// десктопе нет: StateRestorationTester из Compose там не реализован (CMP-7992).
+internal class ProcessWindow(
     savedRegistry: SavedState? = null,
     savedValues: Map<String, List<Any?>>? = null,
 ) : ViewModelStoreOwner,
@@ -67,10 +67,10 @@ class RestorableWindow(
         )
     }
 
-    fun recreate(): RestorableWindow {
+    fun recreate(): ProcessWindow {
         val savedRegistry = savedState()
         controller.performSave(savedRegistry)
-        return RestorableWindow(savedRegistry, valuesRegistry.performSave())
+        return ProcessWindow(savedRegistry, valuesRegistry.performSave())
     }
 
     private fun createExtras(): CreationExtras {
