@@ -22,11 +22,11 @@ const val CONTAINER_COUNT = 4
 const val CONTAINER_RESULT_COUNT = 3
 const val CONTAINER_HOME_SHOWN = "Вкладка: Home"
 const val CONTAINER_SECOND_SHOWN = "Вкладка: SecondTab"
-const val CONTAINER_HOME_TITLE = "Экран: Home"
 const val CONTAINER_SECOND_TITLE = "Экран: SecondTab"
-const val CONTAINER_PICKER_TITLE = "Выбор"
 const val CONTAINER_COUNT_SHOWN = "Счёт контейнера: 4"
 
+private const val CONTAINER_HOME_TITLE = "Экран: Home"
+private const val CONTAINER_PICKER_TITLE = "Выбор"
 private const val CONTAINER_COUNT_PREFIX = "Счёт контейнера: "
 
 fun makeContainerHolder(events: ScreenTestEvents, navigationLogger: StrataNavigationLogger): NavigationHolder {
