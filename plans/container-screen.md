@@ -125,7 +125,7 @@
   - [x] Задача 1: Общая часть хостов экрана
   - [x] Задача 2: `StrataContainerScreen` и `StrataContainerView`
   - [x] Задача 3: Сообщения называют экран контейнера
-  - [ ] Задача 4: Документация экрана контейнера
+  - [x] Задача 4: Документация экрана контейнера
   - [ ] Приёмка
 - PR 2: мастер на экране контейнера
   - [ ] Задача 5: Оболочка мастера
@@ -912,8 +912,8 @@
 - Изменить: `strata-navigation/README.md:47-105` — норма для оболочки
 - Изменить: `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/screen/ContainerScope.kt` — KDoc
 
-- [ ] 1. Тест: не применим — только документация.
-- [ ] 2. Правки.
+- [x] 1. Тест: не применим — только документация.
+- [x] 2. Правки.
 
   `strata-screen/README.md` — хосты:
   ```diff
@@ -1059,8 +1059,8 @@
    * }
    * ```
   ````
-- [ ] 3. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит: «Документация экрана контейнера»
+- [x] 3. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит: «Документация экрана контейнера»
 
 ### Приёмка
 - [ ] Запустить `./gradlew :strata-screen:check :strata-navigation:check :strata-screen-test:check :sample:wizard:check` — `BUILD SUCCESSFUL`
