@@ -133,7 +133,7 @@
   - [x] Приёмка
 - PR 3: у каждого экрана вкладок свой маршрут
   - [x] Задача 7: Маршруты по экранам и образцы формата
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 4: заметка на `StrataScreen`
   - [ ] Задача 8: Фича и Router заметки
   - [ ] Задача 9: Экран заметки
@@ -1444,9 +1444,9 @@
 - [x] 5. Коммит: «Маршруты примера вкладок — по экранам»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :sample:tabs:check :sample:app-desktop:check :sample:app-android:compileDebugKotlin` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: маршрут каждого экрана лежит в его `router/`
-- [ ] Крайние случаи обработаны: имена в JSON-образцах — `tabs`, `tabs_page`, `tabs_note`, как до правки
+- [x] Запустить `./gradlew :sample:tabs:check :sample:app-desktop:check :sample:app-android:compileDebugKotlin` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: маршрут каждого экрана лежит в его `router/`
+- [x] Крайние случаи обработаны: имена в JSON-образцах — `tabs`, `tabs_page`, `tabs_note`, как до правки
 
 ## PR 4: заметка на `StrataScreen`
 **Объём:** `sample/tabs/note/` — экран с фичей и тестами; 16 файлов и 1 удалённый
