@@ -11,7 +11,7 @@ import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
 import io.github.nakulov.strata.navigation.material3.scene.rememberBottomSheetStrategy
 import io.github.nakulov.strata.navigation.screen.Screens
 import io.github.nakulov.strata.navigation.test.testNavigationHolder
-import io.github.nakulov.strata.sample.sheet.navigation.SheetRoute
+import io.github.nakulov.strata.sample.sheet.home.router.SheetHomeRoute
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.mockk.mockk
@@ -33,7 +33,7 @@ class SheetScreensSpec : BehaviorSpec({
     val logger = mockk<StrataNavigationLogger>()
     val holder = testNavigationHolder(
         Screens(createSheetScreens()),
-        SheetRoute.Home,
+        SheetHomeRoute,
         logger,
     )
 
