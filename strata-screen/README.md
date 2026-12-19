@@ -52,8 +52,8 @@ class SearchViewModel(
 `onVisible(A)`. Экран под диалогом виден — `onHidden` не получает.
 
 Служебные вызовы ViewModel (`connect`, `dispatchVisible`, `dispatchHidden`, `events`) помечены
-`@StrataScreenHostApi`: их вызывает хост экрана — `StrataScreen`, `StrataActivity`, `strata-screen-test`; код
-экрана их не вызывает.
+`@StrataScreenHostApi`: их вызывает хост экрана — `StrataScreen`, `StrataContainerScreen`, `StrataActivity`,
+`strata-screen-test`; код экрана их не вызывает.
 
 ## Контракт View
 
@@ -169,9 +169,71 @@ val screens = Screens(
 
 Экран — в `remember`: при перекомпоновке родителя View с её состоянием не создаётся заново.
 
+### Контейнер с вкладками
+
+Экран контейнера — `StrataContainerScreen`, его View — `StrataContainerView`. Отличие от обычного экрана одно: и
+экран, и View получают `ContainerScope` — вкладки, активную вкладку и место вложенного экрана.
+
+```kotlin
+class HomeView : StrataContainerView<HomeViewState, NoEvents, HomeActions>() {
+
+    @Composable
+    override fun Content(scope: ContainerScope, state: HomeViewState, actions: HomeActions) {
+        Column {
+            Box(modifier = Modifier.weight(1f)) { scope.Content() }
+            HomeTabs(
+                tabs = scope.tabs,
+                activeTab = scope.activeTab,
+                titles = state.titles,
+                tabConsumer = { tab -> actions.selectTab(tab) },
+                modifier = Modifier.containerPanel(scope),
+            )
+        }
+    }
+}
+
+class HomeRouter(
+    private val navigator: Navigator,
+    logger: StrataScreenLogger,
+) : Router<HomeNavigation, HomeActions>(HomeNavigation::class, logger) {
+
+    override fun onNavigation(news: HomeNavigation) {
+        when (news) {
+            is HomeNavigation.SelectTab -> navigator.execute(NavigationCommand.SelectTab(tab = news.tab))
+        }
+    }
+}
+
+class HomeScreen(
+    private val tabs: List<HomeTab>,
+) : StrataContainerScreen<HomeViewState, NoEvents, HomeActions, HomeRouter, HomeViewModel>(HomeViewModel::class) {
+
+    override val view = HomeView()
+
+    override fun createViewModel(): HomeViewModel {
+        return HomeViewModel(HomeFeature(tabs))
+    }
+
+    override fun createRouter(navigator: Navigator, logger: StrataScreenLogger): HomeRouter {
+        return HomeRouter(navigator, logger)
+    }
+}
+
+container<AppRoute.Home>(tabsFunction = { _ -> tabs.map { tab -> tab.route } }) { _, scope ->
+    val homeScreen = remember { HomeScreen(tabs) }
+    homeScreen.Content(scope)
+}
+```
+
+- Тап по вкладке: `actions.selectTab(tab)` → Wish фичи → News `HomeNavigation.SelectTab` → Router → `SelectTab`.
+- Активная вкладка — из `scope`, в состоянии фичи её нет: «назад», ссылка и восстановление меняют дерево мимо фичи.
+- `scope` — параметр, в поле и в `remember` не сохраняется: после смены вкладки приходит новый.
+- ViewModel контейнера создаётся раньше вложенного экрана, где бы во View ни стоял `scope.Content()`, и одна на все
+  вкладки.
+
 ### Контейнер с общей фичей
 
-Мастер — контейнер с общей фичей шагов. Оболочка контейнера — `StrataScreen`, даже без видимого UI: она создаёт
+Мастер — контейнер с общей фичей шагов. Оболочка — тоже `StrataContainerScreen`, даже без видимого UI: она создаёт
 ViewModel с общей фичей в хранилище записи-контейнера, её Router ведёт шаги — `OnChild(Push(step))`, завершает —
 `Pop(result = …)`. Шаг достаёт эту ViewModel из `parent` и передаёт своей ViewModel `FeatureHandle` общей фичи:
 

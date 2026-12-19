@@ -1,33 +1,48 @@
 package io.github.nakulov.strata.sample.tabs
 
+import androidx.compose.runtime.remember
 import io.github.nakulov.strata.navigation.screen.DialogPresentation
 import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import io.github.nakulov.strata.navigation.screen.container
 import io.github.nakulov.strata.navigation.screen.screen
+import io.github.nakulov.strata.sample.tabs.note.NoteScreen
+import io.github.nakulov.strata.sample.tabs.note.router.NoteRoute
+import io.github.nakulov.strata.sample.tabs.page.PageScreen
+import io.github.nakulov.strata.sample.tabs.page.router.PageRoute
+import io.github.nakulov.strata.sample.tabs.shell.TabsShellScreen
+import io.github.nakulov.strata.sample.tabs.shell.feature.tabs.model.TabItem
+import io.github.nakulov.strata.sample.tabs.shell.router.TabsRoute
 
 private const val FIRST_TAB = "Первая"
 private const val SECOND_TAB = "Вторая"
 private const val ROOT_DEPTH = 0
 
 /**
- * Экраны примера «вкладки» для `Screens` приложения; пример открывается маршрутом [TabsRoute.Container]: две вкладки
+ * Экраны примера «вкладки» для `Screens` приложения; пример открывается маршрутом [TabsRoute]: две вкладки
  * со своими стеками, панель вкладок и диалог из вкладки.
  */
 fun createTabsScreens(): Set<ScreenFactory<*>> {
     return setOf(
-        createContainer(),
-        screen<TabsRoute.Page> { route -> TabPage(route) },
-        screen<TabsRoute.Note>(presentation = DialogPresentation()) { _ -> NoteDialog() },
+        createContainer(listOf(createTabItem(FIRST_TAB), createTabItem(SECOND_TAB))),
+        screen<PageRoute> { route ->
+            val pageScreen = remember { PageScreen(route) }
+            pageScreen.Content()
+        },
+        screen<NoteRoute>(presentation = DialogPresentation()) { _ ->
+            val noteScreen = remember { NoteScreen() }
+            noteScreen.Content()
+        },
     )
 }
 
-private fun createContainer(): ScreenFactory<TabsRoute.Container> {
-    return container<TabsRoute.Container>(
-        tabsFunction = { _ ->
-            listOf(
-                TabsRoute.Page(title = FIRST_TAB, depth = ROOT_DEPTH),
-                TabsRoute.Page(title = SECOND_TAB, depth = ROOT_DEPTH),
-            )
-        },
-    ) { _, scope -> TabsShell(scope) }
+// Один список на вкладки контейнера и на надписи панели: разойтись они не могут.
+private fun createContainer(tabs: List<TabItem>): ScreenFactory<TabsRoute> {
+    return container<TabsRoute>(tabsFunction = { _ -> tabs.map { item -> item.route } }) { _, scope ->
+        val shellScreen = remember { TabsShellScreen(tabs) }
+        shellScreen.Content(scope)
+    }
+}
+
+private fun createTabItem(title: String): TabItem {
+    return TabItem(title = title, route = PageRoute(title = title, depth = ROOT_DEPTH))
 }

@@ -6,13 +6,13 @@ import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.viewmodel.CreationExtras
 import kotlin.reflect.KClass
 
-private const val NOT_CREATED = "ViewModel контейнера не создана: оболочка мастера — StrataScreen"
+private const val NOT_CREATED = "ViewModel контейнера не создана: оболочка мастера — StrataContainerScreen"
 
 /**
  * Достаёт ViewModel, которую уже создал владелец хранилища. Сама её не создаёт.
  *
  * ### Когда
- * Шаг мастера берёт общую ViewModel контейнера. Создаёт её оболочка контейнера, которая наследует `StrataScreen`.
+ * Шаг мастера берёт общую ViewModel контейнера. Создаёт её экран контейнера — наследник `StrataContainerScreen`.
  *
  * ### Пример
  * ```
