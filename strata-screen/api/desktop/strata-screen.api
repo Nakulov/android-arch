@@ -15,7 +15,10 @@ public abstract interface class io/github/nakulov/strata/screen/log/StrataScreen
 	public abstract fun warn (Ljava/lang/String;)V
 }
 
-public abstract interface class io/github/nakulov/strata/screen/news/NavigationNews {
+public abstract interface class io/github/nakulov/strata/screen/news/FeatureNews : io/github/nakulov/strata/screen/news/ScreenNews {
+}
+
+public abstract interface class io/github/nakulov/strata/screen/news/NavigationNews : io/github/nakulov/strata/screen/news/ScreenNews {
 }
 
 public abstract interface class io/github/nakulov/strata/screen/news/NoEvents : io/github/nakulov/strata/screen/news/ViewNews {
@@ -28,7 +31,10 @@ public abstract class io/github/nakulov/strata/screen/news/Router {
 	public fun onResult (Lio/github/nakulov/strata/navigation/NavigationResult;Ljava/lang/Object;)V
 }
 
-public abstract interface class io/github/nakulov/strata/screen/news/ViewNews {
+public abstract interface class io/github/nakulov/strata/screen/news/ScreenNews : io/github/nakulov/strata/core/news/News {
+}
+
+public abstract interface class io/github/nakulov/strata/screen/news/ViewNews : io/github/nakulov/strata/screen/news/ScreenNews {
 }
 
 public final class io/github/nakulov/strata/screen/view/NoActions : io/github/nakulov/strata/screen/view/ViewActions {
