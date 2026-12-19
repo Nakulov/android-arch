@@ -114,7 +114,7 @@ PR 4 — 20 файлов; перенос `PickerRoute.kt` и удаление с
 - PR 4: выбор цвета на `StrataScreen`
   - [x] Задача 5: фича выбора
   - [x] Задача 6: маршрут в `main/router/`
-  - [ ] Задача 7: Router выбора
+  - [x] Задача 7: Router выбора
   - [ ] Задача 8: экран на `StrataScreen`
   - [ ] Приёмка
 
@@ -861,7 +861,7 @@ import io.github.nakulov.strata.sample.picker.main.router.PickerRoute
 - Создать: `main/router/PickerRouter.kt` — закрытие с результатом контракта
 - Создать: `PickerRouterSpec.kt` — News → команда навигации
 
-- [ ] 1. Тест: выбор и сброс закрывают экран своим результатом
+- [x] 1. Тест: выбор и сброс закрывают экран своим результатом
 
 Файл `sample/picker/src/desktopTest/kotlin/io/github/nakulov/strata/sample/picker/main/router/PickerRouterSpec.kt`:
 ```kotlin
@@ -905,7 +905,7 @@ class PickerRouterSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Минимальный код: действия и Router
+- [x] 2. Минимальный код: действия и Router
 
 Файл `sample/picker/src/commonMain/kotlin/io/github/nakulov/strata/sample/picker/main/view/PickerActions.kt`:
 ```kotlin
@@ -954,9 +954,9 @@ internal class PickerRouter(
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:picker:desktopTest --tests '*PickerRouterSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:picker:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :sample:picker:desktopTest --tests '*PickerRouterSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:picker:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 8: экран на `StrataScreen`
 - Создать: `PickerViewState.kt`, `PickerView.kt`, `PickerViewModel.kt`, `main/PickerScreen.kt`
