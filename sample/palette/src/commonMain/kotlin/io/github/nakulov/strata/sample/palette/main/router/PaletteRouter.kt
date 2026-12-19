@@ -1,8 +1,9 @@
-package io.github.nakulov.strata.sample.palette
+package io.github.nakulov.strata.sample.palette.main.router
 
 import io.github.nakulov.strata.navigation.NavigationResult
 import io.github.nakulov.strata.navigation.command.NavigationCommand
 import io.github.nakulov.strata.navigation.holder.Navigator
+import io.github.nakulov.strata.sample.palette.main.view.PaletteActions
 import io.github.nakulov.strata.sample.picker.api.PickerContract
 import io.github.nakulov.strata.sample.picker.api.PickerInput
 import io.github.nakulov.strata.sample.picker.api.PickerResult

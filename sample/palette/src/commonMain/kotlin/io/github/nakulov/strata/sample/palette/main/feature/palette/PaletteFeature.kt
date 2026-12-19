@@ -1,7 +1,10 @@
-package io.github.nakulov.strata.sample.palette
+package io.github.nakulov.strata.sample.palette.main.feature.palette
 
 import io.github.nakulov.strata.core.Feature
 import io.github.nakulov.strata.core.processor.Reaction
+import io.github.nakulov.strata.sample.palette.main.feature.palette.model.PaletteAction
+import io.github.nakulov.strata.sample.palette.main.feature.palette.model.PaletteState
+import io.github.nakulov.strata.sample.palette.main.router.PaletteNavigation
 
 // Фича палитры: выбранный цвет; открытие выбора — News в Router с текущим цветом.
 internal class PaletteFeature :
