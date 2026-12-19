@@ -60,20 +60,8 @@ class StrataViewModelSpec : BehaviorSpec({
     val viewModel = TestViewModel(feature, events)
 
     given(name = "подключение после убийства процесса") {
-        val sourceHandle = SavedStateHandle()
-        val sourceEvents = mockk<ScreenTestEvents>(relaxUnitFun = true)
-        val source = TestViewModel(
-            ScreenTestFeature(initialCount = VIEW_MODEL_SAVED_COUNT, saver = ScreenTestSaver()),
-            sourceEvents,
-        )
-        source.restore(sourceHandle)
         `when` {
-            val restoredHandle = SavedStateHandle.createHandle(
-                restoredState = sourceHandle.savedStateProvider()
-                    .saveState(),
-                defaultState = null,
-            )
-            viewModel.restore(restoredHandle)
+            viewModel.restore(makeSavedHandle())
             val restoredState = viewModel.viewState
                 .value
             viewModel.connect(router, logger)
@@ -93,7 +81,13 @@ class StrataViewModelSpec : BehaviorSpec({
             viewModel.connect(router, logger)
             viewModel.restore(SavedStateHandle())
             viewModel.connect(router, logger)
+            // Второй restore (поворот) с другим сохранённым состоянием ничего не меняет.
+            viewModel.restore(makeSavedHandle())
+            viewModel.connect(router, logger)
+            val state = viewModel.viewState
+                .value
             then {
+                state shouldBe TestViewState(count = VIEW_MODEL_INITIAL_COUNT)
                 verifySequence { events.onCreate(count = VIEW_MODEL_INITIAL_COUNT) }
             }
         }

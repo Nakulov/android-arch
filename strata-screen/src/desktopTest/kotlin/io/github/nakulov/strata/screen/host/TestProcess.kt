@@ -20,12 +20,12 @@ class TestProcess(
     private val registry = SaveableStateRegistry(restoredValues = saved, canBeSaved = { _ -> true })
 
     @Composable
-    fun Content(content: @Composable () -> Unit) {
+    fun Content(contentAction: @Composable () -> Unit) {
         CompositionLocalProvider(
             LocalViewModelStoreOwner provides this,
             LocalSaveableStateRegistry provides registry,
         ) {
-            content()
+            contentAction()
         }
     }
 
