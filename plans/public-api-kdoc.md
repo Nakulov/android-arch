@@ -91,7 +91,7 @@
   - [x] Задача 8: дерево и держатель
   - [x] Приёмка
 - PR 4: регистрация и вид показа экранов описаны по правилу
-  - [ ] Задача 9: фабрики и реестр экранов
+  - [x] Задача 9: фабрики и реестр экранов
   - [ ] Задача 10: виды показа
   - [ ] Задача 11: стратегии показа `-adaptive` и `-material3`; проверка модулей
   - [ ] Приёмка
@@ -1569,7 +1569,7 @@ public fun interface Navigator {
 
 Тест: не применим — меняются только KDoc.
 
-- [ ] 1. Применить KDoc (формат блоков: KDoc и строка кода, перед которой он стоит; прежний KDoc заменяется, остальное не меняется):
+- [x] 1. Применить KDoc (формат блоков: KDoc и строка кода, перед которой он стоит; прежний KDoc заменяется, остальное не меняется):
 
 `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/screen/ContainerBuilder.kt`
 ```kotlin
@@ -1856,8 +1856,8 @@ public abstract class ScreenFactory<R : Route>(
 public class Screens(
 ```
 
-- [ ] 2. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 3. Коммит «KDoc фабрик и реестра экранов описан по правилу»
+- [x] 2. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 3. Коммит «KDoc фабрик и реестра экранов описан по правилу»
 
 ### Задача 10: виды показа
 - Изменить: `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/screen/` — `DialogPresentation.kt`, `FullScreenPresentation.kt`, `Presentation.kt` — KDoc

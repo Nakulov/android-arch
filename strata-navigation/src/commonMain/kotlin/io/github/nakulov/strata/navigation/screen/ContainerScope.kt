@@ -4,12 +4,34 @@ import androidx.compose.runtime.Composable
 import io.github.nakulov.strata.navigation.Route
 
 /**
- * Область оболочки контейнера: [tabs] — вкладки в порядке регистрации, [activeTab] — показанная, [Content] — её
- * экран. Всё — из дерева навигации: подсветка вкладки не отстаёт от содержимого. Область даёт хост.
+ * Что знает оболочка контейнера о своих вкладках. Её создаёт `StrataNavHost` и передаёт в `container`.
  *
- * [shownRoutes] — маршруты стека этого контейнера, которые видны внутри оболочки, снизу вверх: один экран или
- * несколько рядом, если так решила `SceneStrategy`. Вложенный контейнер — своим маршрутом, диалог не входит. Во
- * время перехода у уходящей и приходящей оболочки — свои значения.
+ * ### Как работает
+ * Все значения взяты из дерева навигации, поэтому подсветка вкладки не отстаёт от показанного экрана. Во время
+ * перехода оболочка рисуется дважды: у уходящей и у новой свои значения.
+ *
+ * ### Пример
+ * ```
+ * @Composable
+ * fun HomeShell(scope: ContainerScope) {
+ *     val navigator = LocalNavigator.current
+ *     Column {
+ *         Box(modifier = Modifier.weight(1f)) { scope.Content() }
+ *         HomeTabs(
+ *             tabs = scope.tabs,
+ *             activeTab = scope.activeTab,
+ *             tabConsumer = { tab -> navigator.execute(NavigationCommand.SelectTab(tab)) },
+ *         )
+ *     }
+ * }
+ * ```
+ *
+ * @property containerId id записи контейнера
+ * @property tabs маршруты вкладок в порядке регистрации
+ * @property activeTab маршрут показанной вкладки
+ * @property shownRoutes маршруты стека контейнера, которые сейчас видны, снизу вверх; их несколько, когда экраны стоят
+ * рядом. Вложенный контейнер представлен своим маршрутом, диалог сюда не входит
+ * @param contentAction рисует экран активной вкладки
  */
 public class ContainerScope
 internal constructor(
@@ -20,6 +42,9 @@ internal constructor(
     private val contentAction: @Composable () -> Unit,
 ) {
 
+    /**
+     * Рисует экран показанной вкладки. Оболочка вызывает его там, где должен быть экран.
+     */
     @Composable
     public fun Content() {
         contentAction()

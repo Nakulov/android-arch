@@ -9,8 +9,20 @@ import kotlinx.serialization.serializer
 import kotlin.jvm.JvmName
 
 /**
- * Фабрика экрана без зависимостей: `screen<Item> { route -> ItemScreen(route.id) }`. [presentation] — вид показа.
- * Экран с результатом — `screen<R, O>`.
+ * Описывает экран: какой маршрут его открывает и что он рисует.
+ *
+ * ### Когда
+ * Подходит большинству экранов. Если фабрике нужны зависимости из DI, наследуют [ScreenFactory].
+ *
+ * ### Пример
+ * ```
+ * screen<FoundItemRoute> { route -> FoundItemScreen(route.id) }
+ * ```
+ *
+ * @param R маршрут экрана, класс с `@Serializable`
+ * @param presentation как показать экран; по умолчанию — на всё окно
+ * @param contentConsumer рисует экран по его маршруту
+ * @return фабрика для [Screens]
  */
 public inline fun <reified R : Route> screen(
     presentation: Presentation = FullScreenPresentation,
@@ -20,9 +32,24 @@ public inline fun <reified R : Route> screen(
 }
 
 /**
- * Фабрика шага контейнера: `screen<EditStep> { route, parent -> EditStepScreen(route, parent) }`. [parent] —
- * хранилище ViewModel ближайшего контейнера записи, и у шага-диалога тоже: шаг мастера берёт из него ViewModel
- * оболочки. Запись не в контейнере — ошибка при обращении к [parent].
+ * Описывает экран внутри контейнера, которому нужна ViewModel контейнера.
+ *
+ * ### Когда
+ * Шаги мастера работают с общими данными: их держит ViewModel контейнера, шаг её только достаёт.
+ *
+ * ### Пример
+ * ```
+ * screen<CategoryStepRoute> { route, parent ->
+ *     val wizard = remember(parent) { parent.requireViewModel<FilterWizardViewModel>() }
+ *     CategoryStepScreen(route.category, wizard.handle)
+ * }
+ * ```
+ *
+ * @param R маршрут экрана, класс с `@Serializable`
+ * @param presentation как показать экран; по умолчанию — на всё окно
+ * @param contentConsumer рисует экран; получает маршрут и хранилище ViewModel ближайшего контейнера. Если экран не в
+ * контейнере, обращение к хранилищу — ошибка [IllegalStateException]
+ * @return фабрика для [Screens]
  */
 public inline fun <reified R : Route> screen(
     presentation: Presentation = FullScreenPresentation,
@@ -40,9 +67,22 @@ public inline fun <reified R : Route> screen(
 // JvmName: сигнатура на JVM та же, что у screen<R>, — тип результата лишь параметр типа.
 
 /**
- * Фабрика экрана с результатом: тип результата [O] — с маршрута `ResultRoute<O>`, другой тип не компилируется:
- * `screen<PickerRoute, PickerResult>(presentation = DialogPresentation()) { _ -> PickerScreen() }`. Без [O]
- * (`screen<PickerRoute>`) результат не объявлен — `Pop(result = …)` падает при выполнении.
+ * Описывает экран, который возвращает результат при закрытии.
+ *
+ * ### Когда
+ * Экран закрывается командой `Pop(result = …)`. Если описать его как `screen<R>`, результат не объявлен и такая команда
+ * упадёт с [IllegalStateException].
+ *
+ * ### Пример
+ * ```
+ * screen<FilterRoute, FilterResult>(presentation = DialogPresentation()) { _ -> FilterScreen() }
+ * ```
+ *
+ * @param R маршрут экрана; он же объявляет тип результата
+ * @param O тип результата; должен совпадать с типом в маршруте, иначе код не скомпилируется
+ * @param presentation как показать экран; по умолчанию — на всё окно
+ * @param contentConsumer рисует экран по его маршруту
+ * @return фабрика для [Screens]
  */
 @JvmName("screenWithResult")
 public inline fun <reified R : ResultRoute<O>, reified O : NavigationResult> screen(
@@ -55,8 +95,22 @@ public inline fun <reified R : ResultRoute<O>, reified O : NavigationResult> scr
 // JvmName — как у перегрузки выше.
 
 /**
- * Шаг контейнера с результатом: `screen<EditStep, EditResult> { route, parent -> … }`, [O] — с маршрута
- * `ResultRoute<O>`; второй параметр лямбды — хранилище ViewModel ближайшего контейнера, как у `screen<R>`.
+ * Описывает экран внутри контейнера, который возвращает результат и которому нужна ViewModel контейнера.
+ *
+ * ### Пример
+ * ```
+ * screen<CategoryStepRoute, CategoryResult> { route, parent ->
+ *     val wizard = remember(parent) { parent.requireViewModel<FilterWizardViewModel>() }
+ *     CategoryStepScreen(route.category, wizard.handle)
+ * }
+ * ```
+ *
+ * @param R маршрут экрана; он же объявляет тип результата
+ * @param O тип результата; должен совпадать с типом в маршруте, иначе код не скомпилируется
+ * @param presentation как показать экран; по умолчанию — на всё окно
+ * @param contentConsumer рисует экран; получает маршрут и хранилище ViewModel ближайшего контейнера. Если экран не в
+ * контейнере, обращение к хранилищу — ошибка [IllegalStateException]
+ * @return фабрика для [Screens]
  */
 @JvmName("screenWithResult")
 public inline fun <reified R : ResultRoute<O>, reified O : NavigationResult> screen(
