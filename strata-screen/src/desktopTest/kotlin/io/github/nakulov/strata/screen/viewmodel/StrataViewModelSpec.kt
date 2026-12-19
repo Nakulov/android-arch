@@ -19,6 +19,8 @@ import io.github.nakulov.strata.screen.fixture.news.TestRouter
 import io.github.nakulov.strata.screen.fixture.viewmodel.ScreenTestEvents
 import io.github.nakulov.strata.screen.fixture.viewmodel.TestViewModel
 import io.github.nakulov.strata.screen.log.StrataScreenLogger
+import io.github.nakulov.strata.screen.news.NoNavigationRouter
+import io.github.nakulov.strata.screen.news.ScreenNews
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.kotest.matchers.shouldBe
@@ -26,10 +28,13 @@ import io.mockk.confirmVerified
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verifySequence
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
@@ -183,6 +188,56 @@ class StrataViewModelSpec : BehaviorSpec({
             feature.accept(ScreenTestAction.Count(value = VIEW_MODEL_SAVED_COUNT))
             then {
                 verifySequence { logger.warn(VIEW_MODEL_CANCELLED_ACCEPT) }
+            }
+        }
+    }
+    given(name = "общую фичу при подключении экран не запускает") {
+        val shared = ScreenTestFeature(initialCount = VIEW_MODEL_INITIAL_COUNT)
+        val step = SharedFeatureViewModel(
+            registered = listOf(feature),
+            shared = listOf(shared),
+            feature1 = feature,
+            feature2 = shared,
+        )
+        `when` {
+            step.connect(
+                handle = SavedStateHandle(),
+                router = NoNavigationRouter(logger),
+                logger = logger,
+            )
+            shared.accept(ScreenTestAction.Count(value = VIEW_MODEL_SAVED_COUNT))
+            then {
+                // Wish ждёт в очереди, пока фичу не запустит контейнер.
+                shared.state
+                    .value shouldBe VIEW_MODEL_INITIAL_COUNT
+            }
+        }
+    }
+    given(name = "News общей фичи остаются контейнеру") {
+        val newsConsumer = mockk<(ScreenNews) -> Unit>(relaxed = true)
+        val containerScope = CoroutineScope(UnconfinedTestDispatcher())
+        val shared = ScreenTestFeature(initialCount = VIEW_MODEL_INITIAL_COUNT)
+        val step = SharedFeatureViewModel(
+            registered = emptyList(),
+            shared = listOf(shared),
+            feature1 = shared,
+            feature2 = shared,
+        )
+        shared.start(containerScope)
+        `when` {
+            step.connect(
+                handle = SavedStateHandle(),
+                router = NoNavigationRouter(logger),
+                logger = logger,
+            )
+            shared.accept(ScreenTestAction.Emit(ScreenTestNews.Stray(count = VIEW_MODEL_COUNTED_COUNT)))
+            // Контейнер подписан после экрана: подписка экрана забрала бы News раньше.
+            shared.news
+                .onEach { news -> newsConsumer(news) }
+                .launchIn(containerScope)
+            containerScope.cancel()
+            then {
+                verifySequence { newsConsumer(ScreenTestNews.Stray(count = VIEW_MODEL_COUNTED_COUNT)) }
             }
         }
     }

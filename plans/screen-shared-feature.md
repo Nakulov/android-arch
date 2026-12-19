@@ -98,7 +98,7 @@ PR 2 — экран на общей фиче:
   - [x] Задача 2: экран без переходов в README
   - [x] Приёмка
 - PR 2: экран внутри контейнера строит состояние из общей фичи
-  - [ ] Задача 3: `sharedFeatures` и `viewStateOf` для `FeatureHandle`
+  - [x] Задача 3: `sharedFeatures` и `viewStateOf` для `FeatureHandle`
   - [ ] Задача 4: общая фича в README и SCREEN-9
   - [ ] Приёмка
 
@@ -395,7 +395,7 @@ PR 2 — экран на общей фиче:
 - Изменить: `desktop/viewmodel/ViewStateOfSpec.kt`, `desktop/viewmodel/ViewStateOfSpecData.kt`, `desktop/viewmodel/StrataViewModelSpec.kt`
 - Изменить: `strata-screen/api/android/strata-screen.api`, `strata-screen/api/desktop/strata-screen.api`
 
-- [ ] 1. Тесты: свои и общие фичи вместе, только общие, забытая фича, общую фичу экран не запускает и News не забирает
+- [x] 1. Тесты: свои и общие фичи вместе, только общие, забытая фича, общую фичу экран не запускает и News не забирает
 
   `desktop/viewmodel/SharedFeatureViewModel.kt`:
   ```kotlin
@@ -542,7 +542,7 @@ PR 2 — экран на общей фиче:
           }
       }
   ```
-- [ ] 2. Минимальный код: `sharedFeatures`, источники и перегрузки — `FeatureHandle`
+- [x] 2. Минимальный код: `sharedFeatures`, источники и перегрузки — `FeatureHandle`
 
   `main/viewmodel/StrataViewModel.kt` — импорт `io.github.nakulov.strata.core.FeatureHandle` после `Feature`. KDoc класса, было:
   ```kotlin
@@ -599,10 +599,10 @@ PR 2 — экран на общей фиче:
       mapFunction: (S1) -> VS,
   ): StateFlow<VS> {
   ```
-- [ ] 3. Обновить описание API: `./gradlew :strata-screen:updateLegacyAbi` — `BUILD SUCCESSFUL`, в обоих файлах `strata-screen/api/*/strata-screen.api` `viewStateOf` принимает `FeatureHandle`
-- [ ] 4. Запустить `./gradlew :strata-screen:desktopTest --tests '*ViewStateOfSpec*' --tests '*StrataViewModelSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и описание API вместе
+- [x] 3. Обновить описание API: `./gradlew :strata-screen:updateLegacyAbi` — `BUILD SUCCESSFUL`, в обоих файлах `strata-screen/api/*/strata-screen.api` `viewStateOf` принимает `FeatureHandle`
+- [x] 4. Запустить `./gradlew :strata-screen:desktopTest --tests '*ViewStateOfSpec*' --tests '*StrataViewModelSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и описание API вместе
 
 ### Задача 4: общая фича в README и SCREEN-9
 - Изменить: `strata-screen/README.md:37,40,162`
