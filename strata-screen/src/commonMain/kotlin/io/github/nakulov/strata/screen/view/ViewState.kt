@@ -1,7 +1,7 @@
 package io.github.nakulov.strata.screen.view
 
 /**
- * Маркер состояния View экрана: то, что рисует `StrataView.Content`. Строит его ViewModel из состояний фич —
- * `viewStateOf(search) { state -> mapper.map(state) }`; фича маркер не реализует и о слое экрана не знает.
+ * Маркер состояния View: всего, что нужно, чтобы нарисовать экран. ViewModel строит его из состояний фич через
+ * `viewStateOf`. Само состояние фичи сюда не передают.
  */
 public interface ViewState

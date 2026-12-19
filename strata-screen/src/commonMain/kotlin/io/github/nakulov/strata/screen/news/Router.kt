@@ -6,21 +6,53 @@ import kotlin.reflect.KClass
 import kotlin.reflect.safeCast
 
 /**
- * Навигация экрана: News фичи типа [NAV] переводит в команды `Navigator` ([onNavigation]), результат экрана сверху —
- * в действия экрана [ACTIONS] ([onResult]). Создаёт его `StrataScreen` с `Navigator` записи и логом экрана:
- * `class SearchRouter(navigator, logger) : Router<SearchNavigation, SearchActions>(SearchNavigation::class, logger)`.
- * Router не хранит Activity и `actions`: после поворота экран создаёт новый.
+ * Базовый класс навигации экрана: переводит News фич в команды навигации, а результат закрытого экрана — в действия.
+ *
+ * ### Когда
+ * У каждого экрана на `StrataScreen` или `StrataActivity` свой Router.
+ *
+ * ### Как работает
+ * После поворота экран создаёт новый Router. Поэтому в нём не хранят состояние, а Activity и действия экрана не
+ * сохраняют в полях.
+ *
+ * ### Пример
+ * ```
+ * class SearchRouter(
+ *     private val navigator: Navigator,
+ *     logger: StrataScreenLogger,
+ * ) : Router<SearchNavigation, SearchActions>(SearchNavigation::class, logger) {
+ *
+ *     override fun onNavigation(news: SearchNavigation) {
+ *         when (news) {
+ *             is SearchNavigation.OpenItem -> navigator.execute(Push(route = FoundItemRoute(news.id)))
+ *         }
+ *     }
+ * }
+ * ```
+ *
+ * @param NAV тип News для навигации
+ * @param ACTIONS действия экрана
+ * @param navigationClass класс [NAV]; другая [NavigationNews] — ошибка [IllegalStateException]
+ * @param logger лог экрана
  */
 public abstract class Router<NAV : NavigationNews, in ACTIONS>(
     private val navigationClass: KClass<NAV>,
     private val logger: StrataScreenLogger,
 ) {
 
+    /**
+     * Выполняет переход по News фичи.
+     *
+     * @param news News одной из фич экрана
+     */
     public abstract fun onNavigation(news: NAV)
 
     /**
-     * Результат экрана, снятого над этим (`Pop(result = …)`): переводится в вызов [actions]. По умолчанию
-     * не обработан — предупреждение в лог экрана.
+     * Получает результат закрытого экрана. Вызывается, когда этот экран виден, один раз на результат. Реализация по
+     * умолчанию пишет предупреждение в лог: результат никто не обработал.
+     *
+     * @param result результат из команды `Pop(result = …)`
+     * @param actions действия экрана, в которые результат передают дальше
      */
     public open fun onResult(result: NavigationResult, actions: ACTIONS) {
         logger.warn(message = "${this::class.simpleName}: результат не обработан — $result")

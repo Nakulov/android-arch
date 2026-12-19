@@ -1,7 +1,7 @@
 package io.github.nakulov.strata.screen.view
 
 /**
- * Маркер действий экрана: их вызывает View, в них Router передаёт результат экрана сверху. Обычно ViewModel
- * реализует их сама — `override val actions: SearchActions get() = this`; экран без действий — `NoActions`.
+ * Маркер действий экрана. Это интерфейс с методами, которые View вызывает по действиям пользователя, например
+ * `search(query)`. Обычно его реализует ViewModel. Экран без действий берёт [NoActions].
  */
 public interface ViewActions

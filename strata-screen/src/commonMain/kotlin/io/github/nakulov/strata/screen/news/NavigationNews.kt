@@ -1,7 +1,7 @@
 package io.github.nakulov.strata.screen.news
 
 /**
- * Маркер News фичи для навигации: `StrataViewModel` передаёт её Router экрана. Тип навигации экрана — наследник:
- * `sealed interface SearchNavigation : NavigationNews`.
+ * Маркер News, по которой экран куда-то переходит. Её получает [Router.onNavigation]. У экрана один общий тип таких
+ * News, обычно `sealed interface`.
  */
 public interface NavigationNews

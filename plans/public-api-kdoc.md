@@ -101,10 +101,10 @@
   - [x] Задача 14: README навигации совпадает с кодом
   - [x] Приёмка
 - PR 6: `strata-screen` описан по правилу
-  - [ ] Задача 15: ViewModel экрана
-  - [ ] Задача 16: News, View и лог
-  - [ ] Задача 17: хосты экрана; проверка модуля
-  - [ ] Приёмка
+  - [x] Задача 15: ViewModel экрана
+  - [x] Задача 16: News, View и лог
+  - [x] Задача 17: хосты экрана; проверка модуля
+  - [x] Приёмка
 - PR 7: `strata-screen-test` описан, проверка действует на всех модулях
   - [ ] Задача 18: сценарий экрана; проверка модуля
   - [ ] Приёмка
@@ -2432,7 +2432,7 @@ public class RecordingNavigator(
 
 Тест: не применим — меняются только KDoc.
 
-- [ ] 1. Применить KDoc (формат блоков: KDoc и строка кода, перед которой он стоит; прежний KDoc заменяется, остальное не меняется):
+- [x] 1. Применить KDoc (формат блоков: KDoc и строка кода, перед которой он стоит; прежний KDoc заменяется, остальное не меняется):
 
 `strata-screen/src/commonMain/kotlin/io/github/nakulov/strata/screen/viewmodel/RequireViewModel.kt`
 ```kotlin
@@ -2781,15 +2781,15 @@ public enum class VisibilityReason {
     ConfigurationChange,
 ```
 
-- [ ] 2. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 3. Коммит «KDoc ViewModel экрана описан по правилу»
+- [x] 2. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 3. Коммит «KDoc ViewModel экрана описан по правилу»
 
 ### Задача 16: News, View и лог
 - Изменить: `strata-screen/src/commonMain/kotlin/io/github/nakulov/strata/screen/` — `news/NavigationNews.kt`, `news/NoEvents.kt`, `news/Router.kt`, `news/ViewNews.kt`, `view/NoActions.kt`, `view/StrataView.kt`, `view/ViewActions.kt`, `view/ViewState.kt`, `log/LocalStrataScreenLogger.kt`, `log/StrataScreenLogger.kt` — KDoc
 
 Тест: не применим — меняются только KDoc.
 
-- [ ] 1. Применить KDoc (формат блоков: KDoc и строка кода, перед которой он стоит; прежний KDoc заменяется, остальное не меняется):
+- [x] 1. Применить KDoc (формат блоков: KDoc и строка кода, перед которой он стоит; прежний KDoc заменяется, остальное не меняется):
 
 `strata-screen/src/commonMain/kotlin/io/github/nakulov/strata/screen/news/NavigationNews.kt`
 ```kotlin
@@ -2992,8 +2992,8 @@ public fun interface StrataScreenLogger {
     public fun warn(message: String)
 ```
 
-- [ ] 2. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 3. Коммит «KDoc News, View и лога экрана описан по правилу»
+- [x] 2. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 3. Коммит «KDoc News, View и лога экрана описан по правилу»
 
 ### Задача 17: хосты экрана; проверка модуля
 - Изменить: `strata-screen/src/commonMain/kotlin/io/github/nakulov/strata/screen/host/StrataScreen.kt` — KDoc
@@ -3002,7 +3002,7 @@ public fun interface StrataScreenLogger {
 
 Тест — проверка detekt для всего модуля.
 
-- [ ] 1. Применить KDoc (формат блоков: KDoc и строка кода, перед которой он стоит; прежний KDoc заменяется, остальное не меняется):
+- [x] 1. Применить KDoc (формат блоков: KDoc и строка кода, перед которой он стоит; прежний KDoc заменяется, остальное не меняется):
 
 `strata-screen/src/commonMain/kotlin/io/github/nakulov/strata/screen/host/StrataScreen.kt`
 ```kotlin
@@ -3189,19 +3189,19 @@ public abstract class StrataActivity<
     protected open fun onActivityCreated(savedInstanceState: Bundle?) {
 ```
 
-- [ ] 2. В `detekt-project.yml` добавить модуль в список `documentedModules` после `strata-navigation-test`:
+- [x] 2. В `detekt-project.yml` добавить модуль в список `documentedModules` после `strata-navigation-test`:
 
 ```yaml
       - '**/strata-screen/src/*Main/**'
 ```
 
-- [ ] 3. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит «KDoc strata-screen описан по правилу, его наличие проверяет detekt»
+- [x] 3. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит «KDoc strata-screen описан по правилу, его наличие проверяет detekt»
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `strata-screen` в списке `documentedModules`, находок правил `comments` нет ни в `detektMainDesktop`, ни в `detektMainAndroid`
-- [ ] Крайние случаи обработаны: у методов жизненного цикла ViewModel описано, когда и сколько раз они вызываются
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `strata-screen` в списке `documentedModules`, находок правил `comments` нет ни в `detektMainDesktop`, ни в `detektMainAndroid`
+- [x] Крайние случаи обработаны: у методов жизненного цикла ViewModel описано, когда и сколько раз они вызываются
 
 ## PR 7: `strata-screen-test` описан, проверка действует на всех модулях
 **Объём:** 3 файла `strata-screen-test` — KDoc; `detekt-project.yml` — последний модуль в списке; ≈ 4 файла
