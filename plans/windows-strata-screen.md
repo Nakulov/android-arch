@@ -127,7 +127,7 @@
   - [x] Задача 2: маршруты главного экрана и страницы
   - [x] Приёмка
 - PR 2: страница на StrataScreen
-  - [ ] Задача 3: обработчик действий без загрузки
+  - [x] Задача 3: обработчик действий без загрузки
   - [ ] Задача 4: страница — экран с фичей
   - [ ] Приёмка
 - PR 3: диалог на StrataScreen
@@ -382,7 +382,7 @@ import io.github.nakulov.strata.sample.windows.main.router.WindowsRoute
 - Создать: `W/handler/PassThroughHandler.kt`, `WT/handler/PassThroughHandlerSpec.kt`
 - Изменить: `sample/windows/build.gradle.kts` — `strata-core`
 
-- [ ] 1. Тест `WT/handler/PassThroughHandlerSpec.kt`:
+- [x] 1. Тест `WT/handler/PassThroughHandlerSpec.kt`:
 
 ```kotlin
 package io.github.nakulov.strata.sample.windows.handler
@@ -409,7 +409,7 @@ class PassThroughHandlerSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Код. `sample/windows/build.gradle.kts` — в `commonMain` после `api(projects.strataNavigation)`:
+- [x] 2. Код. `sample/windows/build.gradle.kts` — в `commonMain` после `api(projects.strataNavigation)`:
 
 ```kotlin
             implementation(projects.strataCore)
@@ -440,9 +440,9 @@ internal class PassThroughHandler<A : Action> : Handler<A, Any, A>(strategy = St
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:windows:desktopTest --tests "*PassThroughHandlerSpec*"` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:windows:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — «Обработчик действий без загрузки в примере окон»
+- [x] 3. Запустить `./gradlew :sample:windows:desktopTest --tests "*PassThroughHandlerSpec*"` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:windows:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — «Обработчик действий без загрузки в примере окон»
 
 ### Задача 4: страница — экран с фичей
 - Создать: файлы `W/page/…` из карты, `WT/page/feature/page/PageFeatureSpec.kt`, `WT/page/router/PageRouterSpec.kt`
