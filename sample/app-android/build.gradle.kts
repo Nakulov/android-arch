@@ -16,6 +16,7 @@ dependencies {
     implementation(projects.sample.wizard)
     implementation(projects.sample.picker)
     implementation(projects.sample.palette)
+    implementation(projects.sample.payment)
     implementation(libs.androidx.activity.compose)
     implementation(libs.compose.foundation)
 }
