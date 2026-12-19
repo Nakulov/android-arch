@@ -123,8 +123,8 @@
   - [x] Задача 9: `CounterRouter` на контракте
   - [x] Приёмка
 - PR 6: `counter` по правилу
-  - [ ] Задача 10: `counter` по правилу
-  - [ ] Приёмка
+  - [x] Задача 10: `counter` по правилу
+  - [x] Приёмка
 - PR 7: `counter` отдельным модулем
   - [ ] Задача 11: Модуль `counter` со спеками
   - [ ] Приёмка
@@ -1092,7 +1092,7 @@ private fun createCounterScreen(): ScreenFactory<DemoRoute.Counter> {
 - Удалить: `CounterNews.kt`
 - Изменить: `../navigation/DemoScreens.kt` — сборка `CounterScreen` с обёрткой тоста
 
-- [ ] 1. Перенести файлы, добавить `internal`, создать и заменить:
+- [x] 1. Перенести файлы, добавить `internal`, создать и заменить:
 
 `main/router/CounterNavigation.kt`:
 ```kotlin
@@ -1341,13 +1341,13 @@ internal class CounterView(
         val counterScreen = remember(context) { CounterScreen(picker, ToastSavedCountNotice(context)) }
 ```
 
-- [ ] 2. Запустить `./gradlew :sample:app-android:build` — `BUILD SUCCESSFUL`
-- [ ] 3. Коммит
+- [x] 2. Запустить `./gradlew :sample:app-android:build` — `BUILD SUCCESSFUL`
+- [x] 3. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: в папке `counter` только `main/`, `CounterNews` нет, `Context` и `Toast` — только в `ToastSavedCountNotice`
-- [ ] Крайние случаи обработаны: `when` по `CounterNavigation` и `CounterEvent` без `else`
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: в папке `counter` только `main/`, `CounterNews` нет, `Context` и `Toast` — только в `ToastSavedCountNotice`
+- [x] Крайние случаи обработаны: `when` по `CounterNavigation` и `CounterEvent` без `else`
 
 ## PR 7: `counter` отдельным модулем
 **Объём:** `sample/counter` — модуль, спеки; `sample/app-android` — подключение; ≈ 17 файлов без чистых переносов

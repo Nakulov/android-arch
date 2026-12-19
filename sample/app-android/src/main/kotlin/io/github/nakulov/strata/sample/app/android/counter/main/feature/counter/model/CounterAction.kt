@@ -1,19 +1,21 @@
-package io.github.nakulov.strata.sample.app.android.counter
+package io.github.nakulov.strata.sample.app.android.counter.main.feature.counter.model
 
 import io.github.nakulov.strata.core.action.Action
 import io.github.nakulov.strata.core.action.Wish
 
-sealed interface CounterAction : Action {
+internal sealed interface CounterAction : Action {
 
     data object Increment : CounterAction, Wish
 
     data class Pick(
         val count: Int,
-    ) : CounterAction, Wish
+    ) : CounterAction,
+        Wish
 
     data class Record(
         val entry: String,
-    ) : CounterAction, Wish
+    ) : CounterAction,
+        Wish
 
     data object Save : CounterAction, Wish
 

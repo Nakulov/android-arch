@@ -1,17 +1,23 @@
-package io.github.nakulov.strata.sample.app.android.counter
+package io.github.nakulov.strata.sample.app.android.counter.main.viewmodel
 
 import io.github.nakulov.strata.core.accept
+import io.github.nakulov.strata.sample.app.android.counter.main.feature.counter.CounterFeature
+import io.github.nakulov.strata.sample.app.android.counter.main.feature.counter.model.CounterAction
+import io.github.nakulov.strata.sample.app.android.counter.main.router.CounterRouter
+import io.github.nakulov.strata.sample.app.android.counter.main.view.CounterActions
+import io.github.nakulov.strata.sample.app.android.counter.main.view.model.CounterEvent
+import io.github.nakulov.strata.sample.app.android.counter.main.view.model.CounterViewState
 import io.github.nakulov.strata.screen.viewmodel.StrataViewModel
 import io.github.nakulov.strata.screen.viewmodel.VisibilityReason
 import io.github.nakulov.strata.screen.viewmodel.viewStateOf
 import kotlinx.coroutines.flow.StateFlow
 
 // Журнал видимости — для ручной проверки причин onCreate / onVisible / onHidden на устройстве.
-class CounterViewModel(
+internal class CounterViewModel(
     private val feature: CounterFeature,
-) : StrataViewModel<CounterViewState, CounterNews.Saved, CounterActions, CounterRouter>(
+) : StrataViewModel<CounterViewState, CounterEvent, CounterActions, CounterRouter>(
     features = listOf(feature),
-    eventClass = CounterNews.Saved::class,
+    eventClass = CounterEvent::class,
 ),
     CounterActions {
 
