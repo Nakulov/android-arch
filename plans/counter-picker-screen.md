@@ -114,7 +114,7 @@ PR 2 — удаление контракта:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: экран выбора числа в модуле `sample/counter`
-  - [ ] Задача 1: Фича выбора числа
+  - [x] Задача 1: Фича выбора числа
   - [ ] Задача 2: Закрытие диалога с результатом
   - [ ] Задача 3: Экран диалога
   - [ ] Приёмка
@@ -134,7 +134,7 @@ PR 2 — удаление контракта:
 - Создать: `<counter>/picker/router/CounterPickerNavigation.kt`
 - Создать: `<counter-test>/picker/feature/picker/CounterPickerFeatureSpec.kt`
 
-- [ ] 1. Тест: выбор отправляет News с числом, состояние не меняется
+- [x] 1. Тест: выбор отправляет News с числом, состояние не меняется
 
 `CounterPickerFeatureSpec.kt`:
 ```kotlin
@@ -185,7 +185,7 @@ class CounterPickerFeatureSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Минимальный код: фича с одним действием
+- [x] 2. Минимальный код: фича с одним действием
 
 `model/CounterPickerAction.kt`:
 ```kotlin
@@ -271,9 +271,9 @@ internal class CounterPickerFeature :
         },
     )
 ```
-- [ ] 3. Запустить `./gradlew :sample:counter:desktopTest --tests '*CounterPickerFeatureSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:counter:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе: «Фича выбора числа для счётчика»
+- [x] 3. Запустить `./gradlew :sample:counter:desktopTest --tests '*CounterPickerFeatureSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:counter:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе: «Фича выбора числа для счётчика»
 
 ### Задача 2: Закрытие диалога с результатом
 - Создать: `<counter>/picker/router/CounterPickerRouter.kt`
