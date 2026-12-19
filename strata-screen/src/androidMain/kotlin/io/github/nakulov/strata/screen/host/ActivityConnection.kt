@@ -20,11 +20,8 @@ internal class ActivityConnection(
         logger: StrataScreenLogger,
         createdAction: () -> Unit,
     ) {
-        viewModel.connect(
-            port.getSavedStateHandle(),
-            router,
-            logger,
-        )
+        viewModel.restore(port.getSavedStateHandle())
+        viewModel.connect(router, logger)
         val tracker = VisibilityTracker(
             reasonSource = port.getHideReasonSource(),
             hostLifecycle = port.lifecycle,

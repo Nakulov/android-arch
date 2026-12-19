@@ -116,7 +116,7 @@ public abstract class io/github/nakulov/strata/screen/viewmodel/StrataViewModel 
 	public static final field $stable I
 	public fun <init> (Ljava/util/List;Ljava/util/List;Lkotlin/reflect/KClass;)V
 	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Lkotlin/reflect/KClass;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun connect (Landroidx/lifecycle/SavedStateHandle;Lio/github/nakulov/strata/screen/news/Router;Lio/github/nakulov/strata/screen/log/StrataScreenLogger;)V
+	public final fun connect (Lio/github/nakulov/strata/screen/news/Router;Lio/github/nakulov/strata/screen/log/StrataScreenLogger;)V
 	public final fun dispatchHidden (Lio/github/nakulov/strata/screen/viewmodel/VisibilityReason;)V
 	public final fun dispatchVisible ()V
 	public abstract fun getActions ()Lio/github/nakulov/strata/screen/view/ViewActions;
@@ -126,6 +126,7 @@ public abstract class io/github/nakulov/strata/screen/viewmodel/StrataViewModel 
 	protected fun onHidden (Lio/github/nakulov/strata/screen/viewmodel/VisibilityReason;)V
 	protected fun onNews (Lio/github/nakulov/strata/screen/news/FeatureNews;)V
 	protected fun onVisible (Lio/github/nakulov/strata/screen/viewmodel/VisibilityReason;)V
+	public final fun restore (Landroidx/lifecycle/SavedStateHandle;)V
 }
 
 public final class io/github/nakulov/strata/screen/viewmodel/ViewStateOfKt {

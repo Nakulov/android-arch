@@ -1,5 +1,6 @@
 package io.github.nakulov.strata.sample.windows
 
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.click
@@ -16,14 +17,26 @@ import io.github.nakulov.strata.navigation.host.StrataNavHost
 import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
 import io.github.nakulov.strata.navigation.screen.Screens
 import io.github.nakulov.strata.navigation.test.testNavigationHolder
+import io.github.nakulov.strata.sample.windows.main.router.WindowOpener
+import io.github.nakulov.strata.sample.windows.main.router.WindowsRoute
+import io.github.nakulov.strata.sample.windows.page.router.PageRoute
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.mockk.mockk
 import io.mockk.verifySequence
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.setMain
 
-@OptIn(ExperimentalTestApi::class)
+@OptIn(ExperimentalTestApi::class, ExperimentalCoroutinesApi::class)
 class WindowsScreensSpec : BehaviorSpec({
     isolationMode = IsolationMode.InstancePerRoot
+
+    // Main нужен StrataView и viewModelScope; на десктопе его нет — подмена до теста, как в CounterScreenSpec.
+    Dispatchers.setMain(UnconfinedTestDispatcher())
+    afterSpec { Dispatchers.resetMain() }
 
     val opener = mockk<WindowOpener>(relaxUnitFun = true)
     val pageLogger = mockk<StrataNavigationLogger>(relaxUnitFun = true)
@@ -31,7 +44,7 @@ class WindowsScreensSpec : BehaviorSpec({
     val holderLogger = mockk<StrataNavigationLogger>()
     val holder = testNavigationHolder(
         Screens(createWindowsScreens(opener, pageLogger)),
-        WindowsRoute.Home,
+        WindowsRoute,
         holderLogger,
     )
 
@@ -43,7 +56,7 @@ class WindowsScreensSpec : BehaviorSpec({
                 waitForIdle()
             }
             then {
-                verifySequence { opener.open(WindowsRoute.Page(number = FIRST_PAGE)) }
+                verifySequence { opener.open(PageRoute(number = FIRST_PAGE)) }
             }
         }
     }
@@ -95,11 +108,66 @@ class WindowsScreensSpec : BehaviorSpec({
         }
     }
 
+    given(name = "диалог закрыт кнопкой") {
+        `when` {
+            runComposeUiTest {
+                setContent { StrataNavHost(holder) }
+                onNodeWithText(SHOW_DIALOG_TEXT).performClick()
+                onNodeWithText(CLOSE_TEXT).performClick()
+                waitForIdle()
+                then {
+                    onNodeWithText(DIALOG_TEXT).assertDoesNotExist()
+                    onNodeWithText(SHOW_DIALOG_TEXT).assertExists()
+                }
+            }
+        }
+    }
+
     given(name = "текст в поле ввода") {
         `when` {
             runComposeUiTest {
                 setContent { StrataNavHost(holder) }
                 onNodeWithText(INPUT_HINT_TEXT).performTextReplacement(TYPED_TEXT)
+                waitForIdle()
+                then {
+                    onNodeWithText(TYPED_TEXT).assertExists()
+                }
+            }
+        }
+    }
+
+    given(name = "текст в поле после возврата со страницы") {
+        `when` {
+            runComposeUiTest {
+                setContent { StrataNavHost(holder) }
+                onNodeWithText(INPUT_HINT_TEXT).performTextReplacement(TYPED_TEXT)
+                onNodeWithText(OPEN_PAGE_TEXT).performClick()
+                waitForIdle()
+                holder.back()
+                waitForIdle()
+                then {
+                    onNodeWithText(TYPED_TEXT).assertExists()
+                }
+            }
+        }
+    }
+
+    given(name = "текст в поле после убийства процесса") {
+        val firstProcess = TestProcess(saved = emptyMap())
+        val process = mutableStateOf<TestProcess?>(firstProcess)
+        `when` {
+            runComposeUiTest {
+                setContent {
+                    process.value
+                        ?.Content { StrataNavHost(holder) }
+                }
+                onNodeWithText(INPUT_HINT_TEXT).performTextReplacement(TYPED_TEXT)
+                waitForIdle()
+                val secondProcess = firstProcess.restart()
+                // Пауза между процессами: без неё Compose оставил бы состояние первого.
+                process.value = null
+                waitForIdle()
+                process.value = secondProcess
                 waitForIdle()
                 then {
                     onNodeWithText(TYPED_TEXT).assertExists()

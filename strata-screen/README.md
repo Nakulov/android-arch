@@ -51,7 +51,7 @@ class SearchViewModel(
 `onHidden(A)`: A скрывается после конца анимации; при возврате B скрывается сразу, в начале анимации, раньше
 `onVisible(A)`. Экран под диалогом виден — `onHidden` не получает.
 
-Служебные вызовы ViewModel (`connect`, `dispatchVisible`, `dispatchHidden`, `events`) помечены
+Служебные вызовы ViewModel (`restore`, `connect`, `dispatchVisible`, `dispatchHidden`, `events`) помечены
 `@StrataScreenHostApi`: их вызывает хост экрана — `StrataScreen`, `StrataContainerScreen`, `StrataActivity`,
 `strata-screen-test`; код экрана их не вызывает.
 
@@ -317,7 +317,8 @@ class MainActivity : StrataActivity<SessionViewState, NoEvents, SessionActions, 
 ## Сохранение
 
 Фича с `Saver` сохраняется в `SavedStateHandle` записи стека: ключ — `strata.feature.<класс>#<номер среди фич
-класса>`; после убийства процесса новая ViewModel восстанавливает фичи до запуска и получает `onCreate()`.
+класса>`; после убийства процесса новая ViewModel восстанавливает фичи до первой отрисовки: View сразу показывает
+сохранённое. Затем фичи запускаются, и ViewModel получает `onCreate()`.
 
 ## Лог
 

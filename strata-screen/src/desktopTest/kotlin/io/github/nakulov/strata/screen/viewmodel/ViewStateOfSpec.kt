@@ -86,11 +86,8 @@ class ViewStateOfSpec : BehaviorSpec({
     }
     given(name = "изменилось состояние последней фичи") {
         `when` {
-            viewModel.connect(
-                handle = SavedStateHandle(),
-                router = router,
-                logger = logger,
-            )
+            viewModel.restore(SavedStateHandle())
+            viewModel.connect(router, logger)
             feature8.accept(ScreenTestAction.Count(value = ARITY_CHANGED_VALUE))
             then {
                 viewModel.eight
