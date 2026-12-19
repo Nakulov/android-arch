@@ -129,7 +129,7 @@ PR 3, сессия:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: маршрут входа живёт в модуле `sample/session`
-  - [ ] Задача 1: Модуль `sample/session` с маршрутом входа
+  - [x] Задача 1: Модуль `sample/session` с маршрутом входа
   - [ ] Задача 2: Приложение открывает вход по `LoginRoute`
   - [ ] Приёмка
 - PR 2: вход — экран на `StrataScreen`
@@ -157,7 +157,7 @@ PR 3, сессия:
 - Создать: `<main>/login/router/LoginRoute.kt` — маршрут входа
 - Создать: `<test>/login/router/LoginRouteSpec.kt`, `LoginRouteSpecData.kt`, `sample/session/src/desktopTest/resources/session/login_route.json` — формат маршрута
 
-- [ ] 1. Подключить модуль. В `settings.gradle.kts` после `include(":sample:picker-api")`:
+- [x] 1. Подключить модуль. В `settings.gradle.kts` после `include(":sample:picker-api")`:
   ```kotlin
   include(":sample:session")
   ```
@@ -186,7 +186,7 @@ PR 3, сессия:
       coverageMinBound = 100
   }
   ```
-- [ ] 2. Тест: маршрут читается и пишется под прежним именем.
+- [x] 2. Тест: маршрут читается и пишется под прежним именем.
   `login_route.json`:
   ```json
   {
@@ -233,7 +233,7 @@ PR 3, сессия:
       }
   })
   ```
-- [ ] 3. Минимальный код: `LoginRoute.kt`
+- [x] 3. Минимальный код: `LoginRoute.kt`
   ```kotlin
   package io.github.nakulov.strata.sample.session.login.router
 
@@ -246,9 +246,9 @@ PR 3, сессия:
   @SerialName("login")
   data object LoginRoute : Route
   ```
-- [ ] 4. Запустить `./gradlew :sample:session:desktopTest --tests '*LoginRouteSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :sample:session:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — модуль, маршрут и тест вместе
+- [x] 4. Запустить `./gradlew :sample:session:desktopTest --tests '*LoginRouteSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :sample:session:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — модуль, маршрут и тест вместе
 
 ### Задача 2: Приложение открывает вход по `LoginRoute`
 - Изменить: `sample/app-android/build.gradle.kts` — зависимость от модуля
