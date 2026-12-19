@@ -111,7 +111,7 @@ PR 2, главный экран `sheet`:
 - PR 1: убийство процесса в UI-тестах моделирует один общий класс
   - [x] Задача 1: общий `TestProcess`
   - [x] Задача 2: замена трёх дублей
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 2: главный экран примера `sheet` работает на `StrataScreen`
   - [ ] Задача 3: фича с сохранением результата
   - [ ] Задача 4: Router экрана
@@ -643,9 +643,9 @@ PR 2, главный экран `sheet`:
 - [x] 6. Коммит — спеки и удаление дублей вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `git grep -nwE "class TestProcess|RestorableWindow" -- "*.kt"` выводит одну строку — объявление в `strata-navigation-test/.../process/TestProcess.kt`
-- [ ] Крайние случаи обработаны: второй перезапуск подряд, перезапуск без кадра
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `git grep -nwE "class TestProcess|RestorableWindow" -- "*.kt"` выводит одну строку — объявление в `strata-navigation-test/.../process/TestProcess.kt`
+- [x] Крайние случаи обработаны: второй перезапуск подряд, перезапуск без кадра
 
 ## PR 2: главный экран примера `sheet` работает на `StrataScreen`
 **Объём:** `sample/sheet/.../home/` — экран, фича, Router, View, тесты; `SheetScreens.kt` — регистрация; `SheetScreensSpec.kt` — сценарий; ≈ 18 файлов
