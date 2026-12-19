@@ -134,7 +134,7 @@ PR 3, сессия:
   - [x] Приёмка
 - PR 2: вход — экран на `StrataScreen`
   - [x] Задача 3: Фича входа с сохранением
-  - [ ] Задача 4: ViewModel входа
+  - [x] Задача 4: ViewModel входа
   - [ ] Задача 5: Экран входа в приложении
   - [ ] Приёмка
 - PR 3: сессия живёт в модуле `sample/session`
@@ -511,11 +511,11 @@ PR 3, сессия:
 - Создать: `<main>/login/viewmodel/LoginViewModel.kt` — связка фичи с View
 - Создать: `<test>/login/viewmodel/LoginViewModelSpec.kt` — состояние View и восстановление
 
-- [ ] 1. В `desktopTest` файла `sample/session/build.gradle.kts` после `implementation(projects.strataCoreTest)`:
+- [x] 1. В `desktopTest` файла `sample/session/build.gradle.kts` после `implementation(projects.strataCoreTest)`:
   ```kotlin
   implementation(projects.strataScreenTest)
   ```
-- [ ] 2. Тест: пояснение видно во View и переживает убийство процесса
+- [x] 2. Тест: пояснение видно во View и переживает убийство процесса
   ```kotlin
   package io.github.nakulov.strata.sample.session.login.viewmodel
 
@@ -589,7 +589,7 @@ PR 3, сессия:
       }
   })
   ```
-- [ ] 3. Минимальный код.
+- [x] 3. Минимальный код.
   `LoginActions.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.session.login.view
@@ -646,9 +646,9 @@ PR 3, сессия:
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :sample:session:desktopTest --tests '*LoginViewModelSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :sample:session:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :sample:session:desktopTest --tests '*LoginViewModelSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :sample:session:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 5: Экран входа в приложении
 - Изменить: `sample/session/build.gradle.kts` — Compose и UI-тесты
