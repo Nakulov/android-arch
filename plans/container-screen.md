@@ -124,7 +124,7 @@
 - PR 1: экран контейнера в `strata-screen`
   - [x] Задача 1: Общая часть хостов экрана
   - [x] Задача 2: `StrataContainerScreen` и `StrataContainerView`
-  - [ ] Задача 3: Сообщения называют экран контейнера
+  - [x] Задача 3: Сообщения называют экран контейнера
   - [ ] Задача 4: Документация экрана контейнера
   - [ ] Приёмка
 - PR 2: мастер на экране контейнера
@@ -877,12 +877,12 @@
 - Изменить: `<screen>/viewmodel/RequireViewModel.kt:9` — сообщение и KDoc
 - Изменить: `<screen>/viewmodel/StrataScreenHostApi.kt` — KDoc и сообщение
 
-- [ ] 1. Падающий тест: ViewModel контейнера не создана. `RequireViewModelSpecData.kt`:
+- [x] 1. Падающий тест: ViewModel контейнера не создана. `RequireViewModelSpecData.kt`:
   ```kotlin
   const val NOT_CREATED_MESSAGE = "ViewModel контейнера не создана: оболочка мастера — StrataContainerScreen"
   ```
-- [ ] 2. Запустить `./gradlew :strata-screen:desktopTest --tests '*RequireViewModelSpec*'` — падает: `Unexpected exception message: expected:<"…оболочка мастера — StrataContainerScreen"> but was:<"…оболочка мастера — StrataScreen">`
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `./gradlew :strata-screen:desktopTest --tests '*RequireViewModelSpec*'` — падает: `Unexpected exception message: expected:<"…оболочка мастера — StrataContainerScreen"> but was:<"…оболочка мастера — StrataScreen">`
+- [x] 3. Минимальный код.
 
   `RequireViewModel.kt`:
   ```diff
@@ -903,9 +903,9 @@
   -    message = "Служебный вызов хоста экрана: StrataScreen, StrataActivity, strata-screen-test",
   +    message = "Служебный вызов хоста экрана: StrataScreen, StrataContainerScreen, StrataActivity, strata-screen-test",
   ```
-- [ ] 4. Запустить `./gradlew :strata-screen:desktopTest --tests '*RequireViewModelSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит: «Сообщения strata-screen называют экран контейнера»
+- [x] 4. Запустить `./gradlew :strata-screen:desktopTest --tests '*RequireViewModelSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит: «Сообщения strata-screen называют экран контейнера»
 
 ### Задача 4: Документация экрана контейнера
 - Изменить: `strata-screen/README.md` — раздел «Контейнер с вкладками», хосты, мастер

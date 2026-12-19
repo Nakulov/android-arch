@@ -2,10 +2,10 @@ package io.github.nakulov.strata.screen.viewmodel
 
 /**
  * Помечает служебные вызовы ViewModel: подключение, видимость, события View. Их делает хост экрана: `StrataScreen`,
- * `StrataActivity` или `runScreenTest`. Код экрана их не вызывает.
+ * `StrataContainerScreen`, `StrataActivity` или `runScreenTest`. Код экрана их не вызывает.
  */
 @RequiresOptIn(
-    message = "Служебный вызов хоста экрана: StrataScreen, StrataActivity, strata-screen-test",
+    message = "Служебный вызов хоста экрана: StrataScreen, StrataContainerScreen, StrataActivity, strata-screen-test",
     level = RequiresOptIn.Level.ERROR,
 )
 @Retention(AnnotationRetention.BINARY)
