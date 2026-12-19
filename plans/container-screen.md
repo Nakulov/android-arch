@@ -146,7 +146,7 @@
   - [x] Задача 12: Фича и Router оболочки
   - [x] Задача 13: Панель вкладок
   - [x] Задача 14: Экран оболочки
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - ручная проверка вкладок и мастера на Android и десктопе — раздел «После завершения»
@@ -3146,12 +3146,12 @@
 - [x] 6. Коммит: «Оболочка вкладок — на StrataContainerScreen»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-navigation:check :strata-screen:check :strata-screen-test:check :sample:wizard:check :sample:tabs:check :sample:app-desktop:check :sample:app-android:compileDebugKotlin` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: вкладку переключает News, подсветка идёт за деревом
-- [ ] Крайние случаи обработаны: «назад» на корне второй вкладки; восстановление на второй вкладке; вкладка без надписи
-- [ ] Критерий цели: 6 прежних сценариев `TabsScreensSpec` и спеки `wizard` зелёные, прежние проверки в них не изменены
-- [ ] Критерий цели: новые спеки зелёные — экран контейнера, три фичи, три Router, `PageSaver`, маршруты, панель, подсветка
-- [ ] Критерий цели, навигацию вызывают только Router: Запустить `! grep -rnE 'navigator\.execute|LocalNavigator' sample/tabs/src/commonMain --include='*.kt' --exclude='*Router.kt'` — пустой вывод, код выхода 0
+- [x] Запустить `./gradlew :strata-navigation:check :strata-screen:check :strata-screen-test:check :sample:wizard:check :sample:tabs:check :sample:app-desktop:check :sample:app-android:compileDebugKotlin` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: вкладку переключает News, подсветка идёт за деревом
+- [x] Крайние случаи обработаны: «назад» на корне второй вкладки; восстановление на второй вкладке; вкладка без надписи
+- [x] Критерий цели: 6 прежних сценариев `TabsScreensSpec` и спеки `wizard` зелёные, прежние проверки в них не изменены
+- [x] Критерий цели: новые спеки зелёные — экран контейнера, три фичи, три Router, `PageSaver`, маршруты, панель, подсветка
+- [x] Критерий цели, навигацию вызывают только Router: Запустить `! grep -rnE 'navigator\.execute|LocalNavigator' sample/tabs/src/commonMain --include='*.kt' --exclude='*Router.kt'` — пустой вывод, код выхода 0
 
 ## Открыто
 - нет
