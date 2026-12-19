@@ -1,4 +1,4 @@
-package io.github.nakulov.strata.sample.picker.api
+package io.github.nakulov.strata.sample.picker.api.model
 
 import io.github.nakulov.kotestkit.serialization.withJson
 import io.kotest.core.spec.style.BehaviorSpec

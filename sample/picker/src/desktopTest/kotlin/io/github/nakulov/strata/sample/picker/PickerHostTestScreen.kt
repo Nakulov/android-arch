@@ -15,7 +15,7 @@ import io.github.nakulov.strata.navigation.holder.Navigator
 import io.github.nakulov.strata.navigation.host.LocalNavigator
 import io.github.nakulov.strata.navigation.host.LocalResultReceiver
 import io.github.nakulov.strata.sample.picker.api.PickerContract
-import io.github.nakulov.strata.sample.picker.api.PickerInput
+import io.github.nakulov.strata.sample.picker.api.model.PickerInput
 
 private const val RESULT_PREFIX = "Результат: "
 

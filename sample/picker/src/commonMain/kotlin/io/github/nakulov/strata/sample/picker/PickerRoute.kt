@@ -1,7 +1,7 @@
 package io.github.nakulov.strata.sample.picker
 
 import io.github.nakulov.strata.navigation.ResultRoute
-import io.github.nakulov.strata.sample.picker.api.PickerResult
+import io.github.nakulov.strata.sample.picker.api.model.PickerResult
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
