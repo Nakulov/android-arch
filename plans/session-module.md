@@ -131,7 +131,7 @@ PR 3, сессия:
 - PR 1: маршрут входа живёт в модуле `sample/session`
   - [x] Задача 1: Модуль `sample/session` с маршрутом входа
   - [x] Задача 2: Приложение открывает вход по `LoginRoute`
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 2: вход — экран на `StrataScreen`
   - [ ] Задача 3: Фича входа с сохранением
   - [ ] Задача 4: ViewModel входа
@@ -289,9 +289,9 @@ PR 3, сессия:
 - [x] 7. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew :sample:session:check :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: маршрут входа объявлен только в `sample/session`
-- [ ] Крайние случаи обработаны: имя маршрута в JSON прежнее — `login`
+- [x] Запустить `./gradlew :sample:session:check :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: маршрут входа объявлен только в `sample/session`
+- [x] Крайние случаи обработаны: имя маршрута в JSON прежнее — `login`
 
 ## PR 2: вход — экран на `StrataScreen`
 **Объём:** `sample/session/` — экран входа с тестами; `DemoScreens.kt` — регистрация; ≈ 19 файлов
