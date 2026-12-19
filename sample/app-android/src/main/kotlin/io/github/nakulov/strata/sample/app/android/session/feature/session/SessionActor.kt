@@ -1,7 +1,9 @@
-package io.github.nakulov.strata.sample.app.android.session
+package io.github.nakulov.strata.sample.app.android.session.feature.session
 
 import io.github.nakulov.strata.core.actor.Actor
 import io.github.nakulov.strata.core.actor.Strategy
+import io.github.nakulov.strata.sample.app.android.session.feature.session.model.SessionAction
+import io.github.nakulov.strata.sample.app.android.session.feature.session.model.SessionState
 import kotlinx.coroutines.flow.flowOf
 
 // Демо без загрузки: Effect — само действие.

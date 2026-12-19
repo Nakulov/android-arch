@@ -1,4 +1,4 @@
-package io.github.nakulov.strata.sample.app.android.session
+package io.github.nakulov.strata.sample.app.android.session.view
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -18,6 +18,7 @@ import io.github.nakulov.strata.navigation.adaptive.scene.rememberListDetailStra
 import io.github.nakulov.strata.navigation.holder.NavigationHolder
 import io.github.nakulov.strata.navigation.host.StrataNavHost
 import io.github.nakulov.strata.navigation.material3.scene.rememberBottomSheetStrategy
+import io.github.nakulov.strata.sample.app.android.session.view.model.SessionViewState
 import io.github.nakulov.strata.screen.news.NoEvents
 import io.github.nakulov.strata.screen.view.StrataView
 

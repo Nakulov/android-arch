@@ -1,4 +1,4 @@
-package io.github.nakulov.strata.sample.app.android.session
+package io.github.nakulov.strata.sample.app.android.session.feature.session.model
 
 import io.github.nakulov.strata.core.action.Action
 import io.github.nakulov.strata.core.action.Wish

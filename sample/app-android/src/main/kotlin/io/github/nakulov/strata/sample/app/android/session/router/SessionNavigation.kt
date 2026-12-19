@@ -1,4 +1,4 @@
-package io.github.nakulov.strata.sample.app.android.session
+package io.github.nakulov.strata.sample.app.android.session.router
 
 import io.github.nakulov.strata.screen.news.NavigationNews
 

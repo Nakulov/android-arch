@@ -1,7 +1,11 @@
-package io.github.nakulov.strata.sample.app.android.session
+package io.github.nakulov.strata.sample.app.android.session.feature.session
 
 import io.github.nakulov.strata.core.Feature
 import io.github.nakulov.strata.core.processor.Reaction
+import io.github.nakulov.strata.sample.app.android.session.feature.session.model.SessionAction
+import io.github.nakulov.strata.sample.app.android.session.feature.session.model.SessionState
+import io.github.nakulov.strata.sample.app.android.session.feature.session.saving.SessionSaver
+import io.github.nakulov.strata.sample.app.android.session.router.SessionNavigation
 
 // Сессия Activity: вход и выход меняют стек целиком (News → NewStack), ошибка — попап поверх стека.
 class SessionFeature : Feature<SessionAction, SessionState, SessionAction, SessionNavigation>(

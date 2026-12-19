@@ -1,6 +1,8 @@
-package io.github.nakulov.strata.sample.app.android.session
+package io.github.nakulov.strata.sample.app.android.session.feature.session
 
 import io.github.nakulov.strata.core.Reducer
+import io.github.nakulov.strata.sample.app.android.session.feature.session.model.SessionAction
+import io.github.nakulov.strata.sample.app.android.session.feature.session.model.SessionState
 
 object SessionReducer : Reducer<SessionState, SessionAction> {
 

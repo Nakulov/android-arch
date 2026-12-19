@@ -1,8 +1,9 @@
-package io.github.nakulov.strata.sample.app.android.session
+package io.github.nakulov.strata.sample.app.android.session.router
 
 import io.github.nakulov.strata.navigation.command.NavigationCommand
 import io.github.nakulov.strata.navigation.holder.NavigationHolder
 import io.github.nakulov.strata.sample.app.android.navigation.DemoRoute
+import io.github.nakulov.strata.sample.app.android.session.view.SessionActions
 import io.github.nakulov.strata.screen.log.StrataScreenLogger
 import io.github.nakulov.strata.screen.news.Router
 

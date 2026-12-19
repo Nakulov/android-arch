@@ -1,6 +1,7 @@
-package io.github.nakulov.strata.sample.app.android.session
+package io.github.nakulov.strata.sample.app.android.session.feature.session.saving
 
 import io.github.nakulov.strata.core.saving.Saver
+import io.github.nakulov.strata.sample.app.android.session.feature.session.model.SessionState
 import kotlinx.serialization.serializer
 
 // Журнал и ошибка не сохраняются: после убийства процесса — только вход; дерево стека хранит держатель.

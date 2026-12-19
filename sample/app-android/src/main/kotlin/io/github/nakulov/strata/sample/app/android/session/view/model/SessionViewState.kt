@@ -1,4 +1,4 @@
-package io.github.nakulov.strata.sample.app.android.session
+package io.github.nakulov.strata.sample.app.android.session.view.model
 
 import io.github.nakulov.strata.screen.view.ViewState
 
