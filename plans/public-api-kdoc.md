@@ -99,7 +99,7 @@
   - [x] Задача 12: хост и его значения
   - [x] Задача 13: `strata-navigation-test`; проверка модулей
   - [x] Задача 14: README навигации совпадает с кодом
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 6: `strata-screen` описан по правилу
   - [ ] Задача 15: ViewModel экрана
   - [ ] Задача 16: News, View и лог
@@ -2419,10 +2419,10 @@ public class RecordingNavigator(
 - [x] 3. Коммит «README навигации описывает восстановление стека как в коде»
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `strata-navigation` и `strata-navigation-test` в списке `documentedModules`, находок правил `comments` нет
-- [ ] Крайние случаи обработаны: у каждого `Local…` описано значение вне хоста
-- [ ] Документация: `strata-navigation/README.md` не противоречит `CreateNavigationHolder.kt`
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `strata-navigation` и `strata-navigation-test` в списке `documentedModules`, находок правил `comments` нет
+- [x] Крайние случаи обработаны: у каждого `Local…` описано значение вне хоста
+- [x] Документация: `strata-navigation/README.md` не противоречит `CreateNavigationHolder.kt`
 
 ## PR 6: `strata-screen` описан по правилу
 **Объём:** 18 файлов `strata-screen/src/commonMain` и `androidMain` — KDoc; `detekt-project.yml` — модуль в списке; ≈ 19 файлов
