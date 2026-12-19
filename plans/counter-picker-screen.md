@@ -115,7 +115,7 @@ PR 2 — удаление контракта:
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: экран выбора числа в модуле `sample/counter`
   - [x] Задача 1: Фича выбора числа
-  - [ ] Задача 2: Закрытие диалога с результатом
+  - [x] Задача 2: Закрытие диалога с результатом
   - [ ] Задача 3: Экран диалога
   - [ ] Приёмка
 - PR 2: счётчик открывает свой диалог напрямую
@@ -280,7 +280,7 @@ internal class CounterPickerFeature :
 - Создать: `<counter>/picker/view/CounterPickerActions.kt`
 - Создать: `<counter-test>/picker/router/CounterPickerRouterSpec.kt`
 
-- [ ] 1. Тест: выбранное число уходит результатом `Pop`
+- [x] 1. Тест: выбранное число уходит результатом `Pop`
 
 `CounterPickerRouterSpec.kt`:
 ```kotlin
@@ -316,7 +316,7 @@ class CounterPickerRouterSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Минимальный код: действия View и Router
+- [x] 2. Минимальный код: действия View и Router
 
 `view/CounterPickerActions.kt`:
 ```kotlin
@@ -361,9 +361,9 @@ internal class CounterPickerRouter(
     }
 }
 ```
-- [ ] 3. Запустить `./gradlew :sample:counter:desktopTest --tests '*CounterPickerRouterSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:counter:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе: «Выбор числа закрывается с результатом»
+- [x] 3. Запустить `./gradlew :sample:counter:desktopTest --tests '*CounterPickerRouterSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:counter:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе: «Выбор числа закрывается с результатом»
 
 ### Задача 3: Экран диалога
 - Создать: `<counter>/picker/router/CounterPickerRoute.kt`, `<counter>/picker/view/model/CounterPickerViewState.kt`, `<counter>/picker/view/CounterPickerView.kt`, `<counter>/picker/viewmodel/CounterPickerViewModel.kt`, `<counter>/picker/CounterPickerScreen.kt`
