@@ -2,9 +2,7 @@ package io.github.nakulov.strata.sample.counter.main.viewmodel
 
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
-import io.github.nakulov.strata.navigation.test.FakeContractRoute
 import io.github.nakulov.strata.navigation.test.RecordingNavigator
-import io.github.nakulov.strata.sample.counter.api.CounterPickerContract
 import io.github.nakulov.strata.sample.counter.main.feature.counter.CREATED_ENTRY
 import io.github.nakulov.strata.sample.counter.main.feature.counter.CounterFeature
 import io.github.nakulov.strata.sample.counter.main.router.CounterRouter
@@ -24,11 +22,7 @@ class CounterViewModelSpec : BehaviorSpec({
 
     // Мок без заглушек: предупреждение экрана роняет тест.
     val logger = mockk<StrataScreenLogger>()
-    val router = CounterRouter(
-        RecordingNavigator(),
-        logger,
-        CounterPickerContract { input -> FakeContractRoute(input = input) },
-    )
+    val router = CounterRouter(RecordingNavigator(), logger)
 
     given(name = "плюс один и показ счёта") {
         `when` {

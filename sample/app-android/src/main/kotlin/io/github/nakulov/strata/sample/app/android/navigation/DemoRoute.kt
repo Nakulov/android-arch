@@ -2,7 +2,6 @@ package io.github.nakulov.strata.sample.app.android.navigation
 
 import io.github.nakulov.strata.navigation.ResultRoute
 import io.github.nakulov.strata.navigation.Route
-import io.github.nakulov.strata.sample.counter.api.model.CounterPickerResult
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -27,8 +26,4 @@ sealed interface DemoRoute : Route {
     @Serializable
     @SerialName("picker")
     data object Picker : DemoRoute, ResultRoute<DemoResult>
-
-    @Serializable
-    @SerialName("counter_picker")
-    data object CounterPicker : DemoRoute, ResultRoute<CounterPickerResult>
 }
