@@ -13,6 +13,8 @@ kotlin {
         // UI-тесты Compose — только на десктопе: Android host-тестам нужен Robolectric.
         getByName(/* name = */ "desktopTest").dependencies {
             implementation(projects.strataNavigationTest)
+            implementation(libs.kotestkit.serialization)
+            implementation(libs.kotlinx.serialization.json)
             implementation(libs.compose.ui.test)
             implementation(compose.desktop.currentOs)
         }
