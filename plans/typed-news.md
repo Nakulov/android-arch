@@ -104,7 +104,7 @@ PR 3:
   - [x] Приёмка
 - PR 2: `StrataViewModel` принимает только News с получателем
   - [x] Задача 4: `StrataViewModel` разводит `ScreenNews` без `else`
-  - [ ] Задача 5: Документация экрана
+  - [x] Задача 5: Документация экрана
   - [ ] Приёмка
 - PR 3: News любой фичи ограничены маркером `News`
   - [ ] Задача 6: Граница `NEWS : News`
@@ -420,7 +420,7 @@ PR 3:
 
 Тест: не применим — текст.
 
-- [ ] 1. `strata-screen/README.md`, раздел «News»:
+- [x] 1. `strata-screen/README.md`, раздел «News»:
   ```diff
    ## News
 
@@ -441,7 +441,7 @@ PR 3:
   -            is SearchNews.OpenItem -> navigator.execute(NavigationCommand.Push(route = AppRoute.Item(news.id)))
   +            is SearchNavigation.OpenItem -> navigator.execute(NavigationCommand.Push(route = AppRoute.Item(news.id)))
   ```
-- [ ] 2. `docs/project/screen-layout.md`:
+- [x] 2. `docs/project/screen-layout.md`:
   ```diff
   -          ProductsNews           только News для onNews()
   +          ProductsNews           : FeatureNews, только для onNews()
@@ -450,7 +450,7 @@ PR 3:
   -- Фича отправляет `NavigationNews` экрана из `router/` и `ViewNews` из `view/model/`, их разводит `StrataViewModel`. Своя `XNews` — только для `onNews()`.
   +- Фича отправляет `NavigationNews` экрана из `router/` и `ViewNews` из `view/model/`, их разводит `StrataViewModel`. Своя `XNews : FeatureNews` — только для `onNews()`. News разных получателей — `Feature<…, ScreenNews>`.
   ```
-- [ ] 3. Коммит
+- [x] 3. Коммит
 
 ### Приёмка
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
