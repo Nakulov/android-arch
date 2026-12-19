@@ -112,7 +112,7 @@ PR 4 — 20 файлов; перенос `PickerRoute.kt` и удаление с
   - [x] Задача 4: перенос `PickerInput` и `PickerResult`
   - [x] Приёмка
 - PR 4: выбор цвета на `StrataScreen`
-  - [ ] Задача 5: фича выбора
+  - [x] Задача 5: фича выбора
   - [ ] Задача 6: маршрут в `main/router/`
   - [ ] Задача 7: Router выбора
   - [ ] Задача 8: экран на `StrataScreen`
@@ -575,7 +575,7 @@ import io.github.nakulov.strata.sample.picker.api.model.PickerResult
 - Создать: `PickerFeatureSpec.kt` — начальное состояние и News
 - Изменить: `sample/picker/build.gradle.kts:8` — зависимости экрана и тестов; `kotestkit.serialization` и `kotlinx.serialization.json` нужны задаче 6
 
-- [ ] 1. Тест: текущий цвет — в начальном состоянии; выбор и сброс — News
+- [x] 1. Тест: текущий цвет — в начальном состоянии; выбор и сброс — News
 
 Файл `sample/picker/src/desktopTest/kotlin/io/github/nakulov/strata/sample/picker/main/feature/picker/PickerFeatureSpec.kt`:
 ```kotlin
@@ -641,7 +641,7 @@ class PickerFeatureSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Минимальный код: зависимости, данные, News, актор, фича
+- [x] 2. Минимальный код: зависимости, данные, News, актор, фича
 
 Заменить в `sample/picker/build.gradle.kts`:
 ```kotlin
@@ -761,9 +761,9 @@ internal class PickerFeature(
 )
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:picker:desktopTest --tests '*PickerFeatureSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:picker:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :sample:picker:desktopTest --tests '*PickerFeatureSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:picker:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 6: маршрут в `main/router/`
 - Перенести: `PickerRoute.kt` → `main/router/PickerRoute.kt`
