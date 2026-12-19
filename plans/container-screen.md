@@ -135,7 +135,7 @@
   - [x] Задача 7: Маршруты по экранам и образцы формата
   - [x] Приёмка
 - PR 4: заметка на `StrataScreen`
-  - [ ] Задача 8: Фича и Router заметки
+  - [x] Задача 8: Фича и Router заметки
   - [ ] Задача 9: Экран заметки
   - [ ] Приёмка
 - PR 5: страница на `StrataScreen`
@@ -1458,7 +1458,7 @@
 - Создать: `<tabs>/note/view/NoteActions.kt` — действия экрана
 - Создать: `<tabsTest>/note/feature/note/NoteFeatureSpec.kt`, `<tabsTest>/note/router/NoteRouterSpec.kt`
 
-- [ ] 1. Тест: закрытие заметки.
+- [x] 1. Тест: закрытие заметки.
 
   `sample/tabs/build.gradle.kts` — блок `sourceSets` целиком:
   ```kotlin
@@ -1564,7 +1564,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код.
+- [x] 2. Минимальный код.
 
   `NoteAction.kt`:
   ```kotlin
@@ -1684,9 +1684,9 @@
       fun close()
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:tabs:desktopTest --tests '*NoteFeatureSpec*' --tests '*NoteRouterSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:tabs:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Фича и Router заметки»
+- [x] 3. Запустить `./gradlew :sample:tabs:desktopTest --tests '*NoteFeatureSpec*' --tests '*NoteRouterSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:tabs:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Фича и Router заметки»
 
 ### Задача 9: Экран заметки
 Рефакторинг: сценарии «заметка из вкладки» и «заметка закрыта» остаются с прежними проверками.
