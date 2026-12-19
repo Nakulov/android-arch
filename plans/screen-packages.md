@@ -119,7 +119,7 @@
   - [x] Задача 7: `session` по правилу
   - [x] Приёмка
 - PR 5: счётчик открывает выбор через контракт
-  - [ ] Задача 8: Модуль `counter-api`
+  - [x] Задача 8: Модуль `counter-api`
   - [ ] Задача 9: `CounterRouter` на контракте
   - [ ] Приёмка
 - PR 6: `counter` по правилу
@@ -856,15 +856,27 @@ private fun createContainer(): ScreenFactory<WizardRoute> {
 - Создать: `sample/counter-api/src/desktopTest/resources/counter/picked.json` — образец
 - Изменить: `settings.gradle.kts` — модуль
 
-- [ ] 1. Тест: формат результата
+- [x] 1. Тест: формат результата
 
 ```kotlin
 package io.github.nakulov.strata.sample.counter.api.model
 
 import io.github.nakulov.kotestkit.serialization.withJson
+import io.github.nakulov.kotestkit.then
+import io.github.nakulov.kotestkit.`when`
 import io.kotest.core.spec.style.BehaviorSpec
+import io.kotest.matchers.shouldBe
 
 class CounterPickerResultSpec : BehaviorSpec({
+    given(name = "результат с числом 2") {
+        `when` {
+            val result = CounterPickerResult(id = 2L)
+            then {
+                result.id shouldBe 2L
+            }
+        }
+    }
+
     // Незабранный результат попадает в сохранённое дерево: образец ловит смену формата.
     withJson {
         shouldDecodeTest(resource = "counter/picked.json", expected = CounterPickerResult(id = 42L))
@@ -880,7 +892,7 @@ class CounterPickerResultSpec : BehaviorSpec({
 }
 ```
 
-- [ ] 2. Минимальный код
+- [x] 2. Минимальный код
   - В `settings.gradle.kts` после `include(":sample:app-desktop")` добавить `include(":sample:counter-api")`.
   - `sample/counter-api/build.gradle.kts`:
 
@@ -940,8 +952,8 @@ data class CounterPickerResult(
 ) : NavigationResult
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:counter-api:check` — `BUILD SUCCESSFUL`; порог — по «Техническим деталям»
-- [ ] 4. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :sample:counter-api:check` — `BUILD SUCCESSFUL`; порог — по «Техническим деталям»
+- [x] 4. Коммит — тест и код вместе
 
 ### Задача 9: `CounterRouter` на контракте
 Базовая папка — `sample/app-android/src/main/kotlin/io/github/nakulov/strata/sample/app/android/`.
