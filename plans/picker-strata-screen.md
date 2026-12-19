@@ -105,7 +105,7 @@ PR 4 — 20 файлов; перенос `PickerRoute.kt` и удаление с
   - [x] Задача 1: `PassThroughHandler`
   - [x] Приёмка
 - PR 2: акторы примеров без своих копий обработчика
-  - [ ] Задача 2: акторы модулей с порогом ниже 100
+  - [x] Задача 2: акторы модулей с порогом ниже 100
   - [ ] Задача 3: акторы `tabs` и `app-android`
   - [ ] Приёмка
 - PR 3: данные контракта выбора цвета в `api/model/`
@@ -237,8 +237,8 @@ public class PassThroughHandler<A : Action> : Handler<A, Any?, A>(Strategy.Seque
 - Изменить: `build.gradle.kts` тех же пяти модулей — порог по замеру
 - Тест: новых нет — поведение не меняется, его проверяют прежние спеки фич
 
-- [ ] 1. Запустить `./gradlew :sample:counter:check :sample:palette:check :sample:sheet:check :sample:wizard:check :sample:payment:check` до правки — `BUILD SUCCESSFUL`
-- [ ] 2. Код акторов
+- [x] 1. Запустить `./gradlew :sample:counter:check :sample:palette:check :sample:sheet:check :sample:wizard:check :sample:payment:check` до правки — `BUILD SUCCESSFUL`
+- [x] 2. Код акторов
 
 Файл `sample/counter/src/commonMain/kotlin/io/github/nakulov/strata/sample/counter/main/feature/counter/CounterActor.kt`:
 ```kotlin
@@ -357,7 +357,7 @@ internal class PaymentActor : Actor<PaymentAction, Long, PaymentAction>() {
 }
 ```
 
-- [ ] 3. Пороги покрытия. 100 — замер пробной сборки этого кода 2026-12-19: `koverVerify` прошёл у всех пяти модулей. Порог упал — остановись и найди непокрытую строку в `build/reports/kover/html`, не снижай его (KT-TEST-7)
+- [x] 3. Пороги покрытия. 100 — замер пробной сборки этого кода 2026-12-19: `koverVerify` прошёл у всех пяти модулей. Порог упал — остановись и найди непокрытую строку в `build/reports/kover/html`, не снижай его (KT-TEST-7)
 
 Заменить в `sample/counter/build.gradle.kts`:
 ```kotlin
@@ -422,8 +422,8 @@ standards {
 }
 ```
 
-- [ ] 4. Запустить `./gradlew :sample:counter:check :sample:palette:check :sample:sheet:check :sample:wizard:check :sample:payment:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — акторы и пороги вместе
+- [x] 4. Запустить `./gradlew :sample:counter:check :sample:palette:check :sample:sheet:check :sample:wizard:check :sample:payment:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — акторы и пороги вместе
 
 ### Задача 3: акторы `tabs` и `app-android`
 - Изменить: `NoteActor.kt`, `PageActor.kt`, `TabsActor.kt`, `SessionActor.kt` — обработчик из `strata-core`

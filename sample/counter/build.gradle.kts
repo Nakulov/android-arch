@@ -25,9 +25,9 @@ kotlin {
     }
 }
 
-// Порог — замер (KT-TEST-7): поднимается, не снижается. Не покрыт errorFunction актора: действия без загрузки не падают.
+// Порог — замер (KT-TEST-7): поднимается, не снижается.
 standards {
-    coverageMinBound = 98
+    coverageMinBound = 100
 }
 
 kover {
