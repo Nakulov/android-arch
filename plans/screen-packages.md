@@ -116,7 +116,7 @@
   - [x] Задача 6: `wizard` по правилу
   - [x] Приёмка
 - PR 4: `session` по правилу
-  - [ ] Задача 7: `session` по правилу
+  - [x] Задача 7: `session` по правилу
   - [ ] Приёмка
 - PR 5: счётчик открывает выбор через контракт
   - [ ] Задача 8: Модуль `counter-api`
@@ -835,10 +835,10 @@ private fun createContainer(): ScreenFactory<WizardRoute> {
 
 - Изменить: `sample/app-android/src/main/AndroidManifest.xml:6` — имя Activity
 
-- [ ] 1. Перенести файлы по таблице
-- [ ] 2. В манифесте `android:name=".MainActivity"` → `android:name=".session.MainActivity"`
-- [ ] 3. Запустить `./gradlew :sample:app-android:build` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит
+- [x] 1. Перенести файлы по таблице
+- [x] 2. В манифесте `android:name=".MainActivity"` → `android:name=".session.MainActivity"`
+- [x] 3. Запустить `./gradlew :sample:app-android:build` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит
 
 ### Приёмка
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`

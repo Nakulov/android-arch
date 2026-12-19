@@ -1,4 +1,4 @@
-package io.github.nakulov.strata.sample.app.android
+package io.github.nakulov.strata.sample.app.android.session
 
 import io.github.nakulov.strata.navigation.Route
 import io.github.nakulov.strata.navigation.holder.NavigationHolder
@@ -6,12 +6,12 @@ import io.github.nakulov.strata.navigation.screen.Screens
 import io.github.nakulov.strata.sample.app.android.navigation.DemoRoute
 import io.github.nakulov.strata.sample.app.android.navigation.createDemoScreens
 import io.github.nakulov.strata.sample.app.android.payment.PaymentContract
-import io.github.nakulov.strata.sample.app.android.session.SessionActions
-import io.github.nakulov.strata.sample.app.android.session.SessionFeature
-import io.github.nakulov.strata.sample.app.android.session.SessionRouter
-import io.github.nakulov.strata.sample.app.android.session.SessionView
-import io.github.nakulov.strata.sample.app.android.session.SessionViewModel
-import io.github.nakulov.strata.sample.app.android.session.SessionViewState
+import io.github.nakulov.strata.sample.app.android.session.feature.session.SessionFeature
+import io.github.nakulov.strata.sample.app.android.session.router.SessionRouter
+import io.github.nakulov.strata.sample.app.android.session.view.SessionActions
+import io.github.nakulov.strata.sample.app.android.session.view.SessionView
+import io.github.nakulov.strata.sample.app.android.session.view.model.SessionViewState
+import io.github.nakulov.strata.sample.app.android.session.viewmodel.SessionViewModel
 import io.github.nakulov.strata.screen.host.ActivityCloser
 import io.github.nakulov.strata.screen.host.StrataActivity
 import io.github.nakulov.strata.screen.log.StrataScreenLogger
