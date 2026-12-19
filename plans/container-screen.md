@@ -143,10 +143,10 @@
   - [x] Задача 11: Экран страницы
   - [x] Приёмка
 - PR 6: оболочка вкладок на `StrataContainerScreen`
-  - [ ] Задача 12: Фича и Router оболочки
-  - [ ] Задача 13: Панель вкладок
-  - [ ] Задача 14: Экран оболочки
-  - [ ] Приёмка
+  - [x] Задача 12: Фича и Router оболочки
+  - [x] Задача 13: Панель вкладок
+  - [x] Задача 14: Экран оболочки
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - ручная проверка вкладок и мастера на Android и десктопе — раздел «После завершения»
@@ -2438,7 +2438,7 @@
 - Создать: `<tabs>/shell/router/TabsNavigation.kt`, `TabsRouter.kt`; `<tabs>/shell/view/TabsActions.kt`
 - Создать: `<tabsTest>/shell/feature/tabs/TabsFeatureSpec.kt`, `<tabsTest>/shell/router/TabsRouterSpec.kt`
 
-- [ ] 1. Тест: выбор вкладки.
+- [x] 1. Тест: выбор вкладки.
 
   `TabsFeatureSpec.kt`:
   ```kotlin
@@ -2524,7 +2524,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код.
+- [x] 2. Минимальный код.
 
   `TabItem.kt`:
   ```kotlin
@@ -2665,15 +2665,15 @@
       fun selectTab(tab: Route)
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:tabs:desktopTest --tests '*TabsFeatureSpec*' --tests '*TabsRouterSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:tabs:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Фича и Router оболочки вкладок»
+- [x] 3. Запустить `./gradlew :sample:tabs:desktopTest --tests '*TabsFeatureSpec*' --tests '*TabsRouterSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:tabs:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Фича и Router оболочки вкладок»
 
 ### Задача 13: Панель вкладок
 - Создать: `<tabs>/shell/view/TabsPanel.kt` — ряд вкладок с подсветкой
 - Создать: `<tabsTest>/shell/view/TabsPanelSpec.kt`, `TabsPanelSpecData.kt` — вкладка без надписи не показана
 
-- [ ] 1. Тест: у одной из двух вкладок нет надписи.
+- [x] 1. Тест: у одной из двух вкладок нет надписи.
 
   `TabsPanelSpecData.kt`:
   ```kotlin
@@ -2744,7 +2744,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код. `TabsPanel.kt`:
+- [x] 2. Минимальный код. `TabsPanel.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.tabs.shell.view
 
@@ -2808,9 +2808,9 @@
       )
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:tabs:desktopTest --tests '*TabsPanelSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:tabs:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Панель вкладок»
+- [x] 3. Запустить `./gradlew :sample:tabs:desktopTest --tests '*TabsPanelSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:tabs:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Панель вкладок»
 
 ### Задача 14: Экран оболочки
 Изменение поведения: активная вкладка сообщает о выборе (`Selected`), надписи — не из маршрута.
@@ -2820,7 +2820,7 @@
 - Создать: `<tabsTest>/RestorableWindow.kt` — окно, которое переживает убийство процесса
 - Изменить: `<tabsTest>/TabsScreensSpec.kt` — подсветка после «назад» и после восстановления
 
-- [ ] 1. Падающий тест.
+- [x] 1. Падающий тест.
 
   `RestorableWindow.kt`:
   ```kotlin
@@ -2957,8 +2957,8 @@
           }
       }
   ```
-- [ ] 2. Запустить `./gradlew :sample:tabs:desktopTest --tests '*TabsScreensSpec*'` — падают два сценария (после «назад» и после восстановления): `Failed to assert the following: (Selected = 'true')`
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `./gradlew :sample:tabs:desktopTest --tests '*TabsScreensSpec*'` — падают два сценария (после «назад» и после восстановления): `Failed to assert the following: (Selected = 'true')`
+- [x] 3. Минимальный код.
 
   `TabsViewState.kt`:
   ```kotlin
@@ -3141,17 +3141,17 @@
   ```
 
   Удалить `<tabs>/TabsShell.kt`.
-- [ ] 4. Запустить `./gradlew :sample:tabs:desktopTest --tests '*TabsScreensSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :sample:tabs:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит: «Оболочка вкладок — на StrataContainerScreen»
+- [x] 4. Запустить `./gradlew :sample:tabs:desktopTest --tests '*TabsScreensSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :sample:tabs:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит: «Оболочка вкладок — на StrataContainerScreen»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-navigation:check :strata-screen:check :strata-screen-test:check :sample:wizard:check :sample:tabs:check :sample:app-desktop:check :sample:app-android:compileDebugKotlin` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: вкладку переключает News, подсветка идёт за деревом
-- [ ] Крайние случаи обработаны: «назад» на корне второй вкладки; восстановление на второй вкладке; вкладка без надписи
-- [ ] Критерий цели: 6 прежних сценариев `TabsScreensSpec` и спеки `wizard` зелёные, прежние проверки в них не изменены
-- [ ] Критерий цели: новые спеки зелёные — экран контейнера, три фичи, три Router, `PageSaver`, маршруты, панель, подсветка
-- [ ] Критерий цели, навигацию вызывают только Router: Запустить `! grep -rnE 'navigator\.execute|LocalNavigator' sample/tabs/src/commonMain --include='*.kt' --exclude='*Router.kt'` — пустой вывод, код выхода 0
+- [x] Запустить `./gradlew :strata-navigation:check :strata-screen:check :strata-screen-test:check :sample:wizard:check :sample:tabs:check :sample:app-desktop:check :sample:app-android:compileDebugKotlin` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: вкладку переключает News, подсветка идёт за деревом
+- [x] Крайние случаи обработаны: «назад» на корне второй вкладки; восстановление на второй вкладке; вкладка без надписи
+- [x] Критерий цели: 6 прежних сценариев `TabsScreensSpec` и спеки `wizard` зелёные, прежние проверки в них не изменены
+- [x] Критерий цели: новые спеки зелёные — экран контейнера, три фичи, три Router, `PageSaver`, маршруты, панель, подсветка
+- [x] Критерий цели, навигацию вызывают только Router: Запустить `! grep -rnE 'navigator\.execute|LocalNavigator' sample/tabs/src/commonMain --include='*.kt' --exclude='*Router.kt'` — пустой вывод, код выхода 0
 
 ## Открыто
 - нет
