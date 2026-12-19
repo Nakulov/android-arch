@@ -1,9 +1,12 @@
 package io.github.nakulov.strata.sample.picker
 
+import androidx.compose.runtime.remember
 import io.github.nakulov.strata.navigation.screen.DialogPresentation
 import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import io.github.nakulov.strata.navigation.screen.screen
 import io.github.nakulov.strata.sample.picker.api.model.PickerResult
+import io.github.nakulov.strata.sample.picker.main.PickerScreen
+import io.github.nakulov.strata.sample.picker.main.router.PickerRoute
 
 /**
  * Экраны выбора цвета для `Screens` приложения: выбор — диалог, открывается через `createPickerContract()`. Без
@@ -11,8 +14,10 @@ import io.github.nakulov.strata.sample.picker.api.model.PickerResult
  */
 fun createPickerScreens(): Set<ScreenFactory<*>> {
     return setOf(
+        // Экран — в remember: при перекомпоновке родителя View не создаётся заново.
         screen<PickerRoute, PickerResult>(presentation = DialogPresentation()) { route ->
-            PickerScreen(route.selected)
+            val pickerScreen = remember(route) { PickerScreen(route.selected) }
+            pickerScreen.Content()
         },
     )
 }

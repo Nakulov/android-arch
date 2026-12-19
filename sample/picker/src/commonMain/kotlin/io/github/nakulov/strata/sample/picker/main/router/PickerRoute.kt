@@ -1,4 +1,4 @@
-package io.github.nakulov.strata.sample.picker
+package io.github.nakulov.strata.sample.picker.main.router
 
 import io.github.nakulov.strata.navigation.ResultRoute
 import io.github.nakulov.strata.sample.picker.api.model.PickerResult
