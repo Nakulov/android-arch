@@ -1,16 +1,17 @@
 package io.github.nakulov.strata.screen.viewmodel
 
-import io.github.nakulov.strata.core.Feature
+import io.github.nakulov.strata.core.FeatureHandle
 import io.github.nakulov.strata.screen.view.ViewState
 import kotlinx.coroutines.flow.StateFlow
 
 /**
  * Состояние View из состояния фичи: `override val viewState = viewStateOf(search) { state -> mapper.map(state) }`.
- * Начальное значение — из текущего состояния, дальше — при каждом изменении. Фича не из `features` ViewModel —
+ * Начальное значение — из текущего состояния, дальше — при каждом изменении. Фичи — свои (`features`) и общие от
+ * контейнера (`sharedFeatures`) в любом сочетании; фичи нет ни в одном списке ViewModel —
  * [IllegalArgumentException] при создании.
  */
 public fun <S1, VS : ViewState> StrataViewModel<*, *, *, *>.viewStateOf(
-    feature1: Feature<*, S1, *, *>,
+    feature1: FeatureHandle<*, S1>,
     mapFunction: (S1) -> VS,
 ): StateFlow<VS> {
     val source = StateSource(feature1)
@@ -20,8 +21,8 @@ public fun <S1, VS : ViewState> StrataViewModel<*, *, *, *>.viewStateOf(
 
 /** Состояние View из состояний двух фич; см. `viewStateOf` для одной. */
 public fun <S1, S2, VS : ViewState> StrataViewModel<*, *, *, *>.viewStateOf(
-    feature1: Feature<*, S1, *, *>,
-    feature2: Feature<*, S2, *, *>,
+    feature1: FeatureHandle<*, S1>,
+    feature2: FeatureHandle<*, S2>,
     mapFunction: (S1, S2) -> VS,
 ): StateFlow<VS> {
     val source = StateSource(feature1)
@@ -31,9 +32,9 @@ public fun <S1, S2, VS : ViewState> StrataViewModel<*, *, *, *>.viewStateOf(
 
 /** Состояние View из состояний трёх фич; см. `viewStateOf` для одной. */
 public fun <S1, S2, S3, VS : ViewState> StrataViewModel<*, *, *, *>.viewStateOf(
-    feature1: Feature<*, S1, *, *>,
-    feature2: Feature<*, S2, *, *>,
-    feature3: Feature<*, S3, *, *>,
+    feature1: FeatureHandle<*, S1>,
+    feature2: FeatureHandle<*, S2>,
+    feature3: FeatureHandle<*, S3>,
     mapFunction: (S1, S2, S3) -> VS,
 ): StateFlow<VS> {
     val source = StateSource(feature1)
@@ -47,10 +48,10 @@ public fun <S1, S2, S3, VS : ViewState> StrataViewModel<*, *, *, *>.viewStateOf(
 
 /** Состояние View из состояний четырёх фич; см. `viewStateOf` для одной. */
 public fun <S1, S2, S3, S4, VS : ViewState> StrataViewModel<*, *, *, *>.viewStateOf(
-    feature1: Feature<*, S1, *, *>,
-    feature2: Feature<*, S2, *, *>,
-    feature3: Feature<*, S3, *, *>,
-    feature4: Feature<*, S4, *, *>,
+    feature1: FeatureHandle<*, S1>,
+    feature2: FeatureHandle<*, S2>,
+    feature3: FeatureHandle<*, S3>,
+    feature4: FeatureHandle<*, S4>,
     mapFunction: (S1, S2, S3, S4) -> VS,
 ): StateFlow<VS> {
     val first = StateSource(feature1)
@@ -72,11 +73,11 @@ public fun <S1, S2, S3, S4, VS : ViewState> StrataViewModel<*, *, *, *>.viewStat
 // Подавление согласовано в плане: параметров столько, сколько фич плюс функция сборки.
 @Suppress("LongParameterList")
 public fun <S1, S2, S3, S4, S5, VS : ViewState> StrataViewModel<*, *, *, *>.viewStateOf(
-    feature1: Feature<*, S1, *, *>,
-    feature2: Feature<*, S2, *, *>,
-    feature3: Feature<*, S3, *, *>,
-    feature4: Feature<*, S4, *, *>,
-    feature5: Feature<*, S5, *, *>,
+    feature1: FeatureHandle<*, S1>,
+    feature2: FeatureHandle<*, S2>,
+    feature3: FeatureHandle<*, S3>,
+    feature4: FeatureHandle<*, S4>,
+    feature5: FeatureHandle<*, S5>,
     mapFunction: (S1, S2, S3, S4, S5) -> VS,
 ): StateFlow<VS> {
     val first = StateSource(feature1)
@@ -102,12 +103,12 @@ public fun <S1, S2, S3, S4, S5, VS : ViewState> StrataViewModel<*, *, *, *>.view
 // Подавление согласовано в плане: параметров столько, сколько фич плюс функция сборки.
 @Suppress("LongParameterList")
 public fun <S1, S2, S3, S4, S5, S6, VS : ViewState> StrataViewModel<*, *, *, *>.viewStateOf(
-    feature1: Feature<*, S1, *, *>,
-    feature2: Feature<*, S2, *, *>,
-    feature3: Feature<*, S3, *, *>,
-    feature4: Feature<*, S4, *, *>,
-    feature5: Feature<*, S5, *, *>,
-    feature6: Feature<*, S6, *, *>,
+    feature1: FeatureHandle<*, S1>,
+    feature2: FeatureHandle<*, S2>,
+    feature3: FeatureHandle<*, S3>,
+    feature4: FeatureHandle<*, S4>,
+    feature5: FeatureHandle<*, S5>,
+    feature6: FeatureHandle<*, S6>,
     mapFunction: (S1, S2, S3, S4, S5, S6) -> VS,
 ): StateFlow<VS> {
     val first = StateSource(feature1)
@@ -137,13 +138,13 @@ public fun <S1, S2, S3, S4, S5, S6, VS : ViewState> StrataViewModel<*, *, *, *>.
 // Подавление согласовано в плане: параметров столько, сколько фич плюс функция сборки.
 @Suppress("LongParameterList")
 public fun <S1, S2, S3, S4, S5, S6, S7, VS : ViewState> StrataViewModel<*, *, *, *>.viewStateOf(
-    feature1: Feature<*, S1, *, *>,
-    feature2: Feature<*, S2, *, *>,
-    feature3: Feature<*, S3, *, *>,
-    feature4: Feature<*, S4, *, *>,
-    feature5: Feature<*, S5, *, *>,
-    feature6: Feature<*, S6, *, *>,
-    feature7: Feature<*, S7, *, *>,
+    feature1: FeatureHandle<*, S1>,
+    feature2: FeatureHandle<*, S2>,
+    feature3: FeatureHandle<*, S3>,
+    feature4: FeatureHandle<*, S4>,
+    feature5: FeatureHandle<*, S5>,
+    feature6: FeatureHandle<*, S6>,
+    feature7: FeatureHandle<*, S7>,
     mapFunction: (S1, S2, S3, S4, S5, S6, S7) -> VS,
 ): StateFlow<VS> {
     val first = StateSource(feature1)
@@ -174,14 +175,14 @@ public fun <S1, S2, S3, S4, S5, S6, S7, VS : ViewState> StrataViewModel<*, *, *,
 // Подавление согласовано в плане: параметров столько, сколько фич плюс функция сборки.
 @Suppress("LongParameterList")
 public fun <S1, S2, S3, S4, S5, S6, S7, S8, VS : ViewState> StrataViewModel<*, *, *, *>.viewStateOf(
-    feature1: Feature<*, S1, *, *>,
-    feature2: Feature<*, S2, *, *>,
-    feature3: Feature<*, S3, *, *>,
-    feature4: Feature<*, S4, *, *>,
-    feature5: Feature<*, S5, *, *>,
-    feature6: Feature<*, S6, *, *>,
-    feature7: Feature<*, S7, *, *>,
-    feature8: Feature<*, S8, *, *>,
+    feature1: FeatureHandle<*, S1>,
+    feature2: FeatureHandle<*, S2>,
+    feature3: FeatureHandle<*, S3>,
+    feature4: FeatureHandle<*, S4>,
+    feature5: FeatureHandle<*, S5>,
+    feature6: FeatureHandle<*, S6>,
+    feature7: FeatureHandle<*, S7>,
+    feature8: FeatureHandle<*, S8>,
     mapFunction: (S1, S2, S3, S4, S5, S6, S7, S8) -> VS,
 ): StateFlow<VS> {
     val first = StateSource(feature1)

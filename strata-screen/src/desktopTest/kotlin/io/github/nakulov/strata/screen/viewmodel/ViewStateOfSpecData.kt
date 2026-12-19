@@ -18,3 +18,6 @@ const val ARITY_STATE_6 = "123456"
 const val ARITY_STATE_7 = "1234567"
 const val ARITY_STATE_8 = "12345678"
 const val ARITY_CHANGED_STATE = "123456780"
+const val SHARED_CHANGED_STATE = "180"
+const val SHARED_MISSING_FEATURE =
+    "SharedFeatureViewModel: фичи не в features и не в sharedFeatures — [ScreenTestFeature]"
