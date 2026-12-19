@@ -1,11 +1,12 @@
 package io.github.nakulov.strata.sample.wizard
 
+import androidx.compose.runtime.remember
 import io.github.nakulov.strata.navigation.screen.DialogPresentation
 import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import io.github.nakulov.strata.navigation.screen.container
 import io.github.nakulov.strata.navigation.screen.screen
 import io.github.nakulov.strata.sample.wizard.api.model.WizardResult
-import io.github.nakulov.strata.sample.wizard.shell.WizardShell
+import io.github.nakulov.strata.sample.wizard.shell.WizardShellScreen
 import io.github.nakulov.strata.sample.wizard.shell.router.WizardRoute
 import io.github.nakulov.strata.sample.wizard.step.WizardStep
 import io.github.nakulov.strata.sample.wizard.step.router.WizardStepRoute
@@ -48,5 +49,8 @@ fun createWizardScreens(): Set<ScreenFactory<*>> {
 private fun createContainer(): ScreenFactory<WizardRoute> {
     return container<WizardRoute, WizardResult>(
         tabsFunction = { _ -> listOf(WizardStepRoute.First) },
-    ) { _, scope -> WizardShell(scope) }
+    ) { _, scope ->
+        val shellScreen = remember { WizardShellScreen() }
+        shellScreen.Content(scope)
+    }
 }
