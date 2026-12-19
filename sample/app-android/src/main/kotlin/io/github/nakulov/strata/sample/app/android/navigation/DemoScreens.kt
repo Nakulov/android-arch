@@ -1,16 +1,14 @@
 package io.github.nakulov.strata.sample.app.android.navigation
 
-import androidx.compose.runtime.remember
-import androidx.compose.ui.platform.LocalContext
 import io.github.nakulov.strata.navigation.command.NavigationCommand
 import io.github.nakulov.strata.navigation.screen.DialogPresentation
 import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import io.github.nakulov.strata.navigation.screen.Screens
 import io.github.nakulov.strata.navigation.screen.screen
-import io.github.nakulov.strata.sample.app.android.counter.main.CounterScreen
-import io.github.nakulov.strata.sample.app.android.counter.main.view.ToastSavedCountNotice
 import io.github.nakulov.strata.sample.counter.api.CounterPickerContract
 import io.github.nakulov.strata.sample.counter.api.model.CounterPickerResult
+import io.github.nakulov.strata.sample.counter.createCounterScreens
+import io.github.nakulov.strata.sample.counter.main.router.CounterRoute
 import io.github.nakulov.strata.sample.list.detail.createListDetailScreens
 import io.github.nakulov.strata.sample.list.detail.navigation.ListDetailRoute
 import io.github.nakulov.strata.sample.palette.createPaletteScreens
@@ -49,10 +47,10 @@ fun createDemoScreens(): Screens {
         createItemScreen(),
         createPickerScreen(),
         createCounterPickerScreen(),
-        createCounterScreen(),
     )
-    // Контракт выбора приложение собирает само: палитра видит только api выбора.
-    val moduleScreens = createPickerScreens() + createPaletteScreens(createPickerContract())
+    // Контракты выбора приложение собирает само: палитра и счётчик видят только api выбора.
+    val moduleScreens = createPickerScreens() + createPaletteScreens(createPickerContract()) +
+        createCounterScreens(CounterPickerContract { _ -> DemoRoute.CounterPicker })
     val sampleScreens = createTabsScreens() + createWizardScreens() + createSheetScreens() +
         createListDetailScreens()
     return Screens(demoScreens + sampleScreens + moduleScreens)
@@ -65,7 +63,7 @@ private fun createHomeScreen(): ScreenFactory<DemoRoute.Home> {
             actions = mapOf(
                 OPEN_ITEM + ITEM_ID to NavigationCommand.Push(route = DemoRoute.Item(id = ITEM_ID)),
                 OPEN_PICKER to NavigationCommand.Push(route = DemoRoute.Picker),
-                OPEN_COUNTER to NavigationCommand.Push(route = DemoRoute.Counter),
+                OPEN_COUNTER to NavigationCommand.Push(route = CounterRoute),
                 OPEN_TABS_SAMPLE to NavigationCommand.Push(route = TabsRoute.Container),
                 OPEN_WIZARD_SAMPLE to NavigationCommand.Push(route = WizardRoute),
                 OPEN_MODULES_SAMPLE to NavigationCommand.Push(route = PaletteRoute),
@@ -109,15 +107,5 @@ private fun createCounterPickerScreen(): ScreenFactory<DemoRoute.CounterPicker> 
                 PICK + PICKED_ID to NavigationCommand.Pop(result = CounterPickerResult(id = PICKED_ID)),
             ),
         )
-    }
-}
-
-// Экран — в remember: при перекомпоновке родителя View не создаётся заново.
-private fun createCounterScreen(): ScreenFactory<DemoRoute.Counter> {
-    val picker = CounterPickerContract { _ -> DemoRoute.CounterPicker }
-    return screen<DemoRoute.Counter> { _ ->
-        val context = LocalContext.current
-        val counterScreen = remember(context) { CounterScreen(picker, ToastSavedCountNotice(context)) }
-        counterScreen.Content()
     }
 }

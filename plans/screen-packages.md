@@ -126,8 +126,8 @@
   - [x] Задача 10: `counter` по правилу
   - [x] Приёмка
 - PR 7: `counter` отдельным модулем
-  - [ ] Задача 11: Модуль `counter` со спеками
-  - [ ] Приёмка
+  - [x] Задача 11: Модуль `counter` со спеками
+  - [x] Приёмка
 - PR 8: `payment` по правилу
   - [ ] Задача 12: `payment` по правилу
   - [ ] Приёмка
@@ -1363,7 +1363,7 @@ internal class CounterView(
 - Создать: `T/main/feature/counter/CounterFeatureSpec.kt`, `T/main/feature/counter/CounterFeatureSpecData.kt`, `T/main/feature/counter/saving/CounterSaverSpec.kt`, `T/main/router/CounterRouterSpec.kt`, `T/main/router/CounterRouterSpecData.kt`, `T/main/router/CounterForeignResult.kt`, `T/main/viewmodel/CounterViewModelSpec.kt`, `T/main/CounterScreenSpec.kt`, `T/main/CounterScreenSpecData.kt`, `T/main/CounterPickerTestRoute.kt`
 - Изменить: `settings.gradle.kts`, `sample/app-android/build.gradle.kts`, `A/navigation/DemoRoute.kt`, `A/navigation/DemoScreens.kt`
 
-- [ ] 1. Тесты
+- [x] 1. Тесты
 
 `CounterFeatureSpecData.kt`:
 ```kotlin
@@ -1797,7 +1797,7 @@ class CounterScreenSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Минимальный код
+- [x] 2. Минимальный код
   - `settings.gradle.kts`: перед `include(":sample:counter-api")` добавить `include(":sample:counter")`.
   - `sample/counter/build.gradle.kts`:
 
@@ -1910,14 +1910,14 @@ fun createCounterScreens(picker: CounterPickerContract): Set<ScreenFactory<*>> {
         createCounterScreens(CounterPickerContract { _ -> DemoRoute.CounterPicker })
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:counter:check` — `BUILD SUCCESSFUL`; порог — по «Техническим деталям»
-- [ ] 4. Запустить `./gradlew :sample:app-android:build` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :sample:counter:check` — `BUILD SUCCESSFUL`; порог — по «Техническим деталям»
+- [x] 4. Запустить `./gradlew :sample:app-android:build` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: папки `counter` в `app-android` нет, приложение открывает счётчик через `createCounterScreens`
-- [ ] Крайние случаи обработаны: чужой результат — предупреждение; после убийства процесса остаётся только счёт
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: папки `counter` в `app-android` нет, приложение открывает счётчик через `createCounterScreens`
+- [x] Крайние случаи обработаны: чужой результат — предупреждение; после убийства процесса остаётся только счёт
 
 ## PR 8: `payment` по правилу
 **Объём:** `sample/app-android/.../payment` — пакеты, `internal`, свой экран подтверждения; ≈ 16 файлов

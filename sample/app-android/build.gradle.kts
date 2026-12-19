@@ -9,7 +9,7 @@ dependencies {
     implementation(projects.strataNavigationMaterial3)
     implementation(projects.strataScreen)
     implementation(projects.strataNavigationAdaptive)
-    implementation(projects.sample.counterApi)
+    implementation(projects.sample.counter)
     implementation(projects.sample.listDetail)
     implementation(projects.sample.sheet)
     implementation(projects.sample.tabs)

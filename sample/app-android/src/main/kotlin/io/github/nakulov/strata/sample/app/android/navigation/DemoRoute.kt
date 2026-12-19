@@ -31,8 +31,4 @@ sealed interface DemoRoute : Route {
     @Serializable
     @SerialName("counter_picker")
     data object CounterPicker : DemoRoute, ResultRoute<CounterPickerResult>
-
-    @Serializable
-    @SerialName("counter")
-    data object Counter : DemoRoute
 }
