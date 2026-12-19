@@ -2,10 +2,11 @@ package io.github.nakulov.strata.screen.test.fixture.feature
 
 import io.github.nakulov.strata.core.Feature
 import io.github.nakulov.strata.core.processor.Reaction
+import io.github.nakulov.strata.screen.news.ScreenNews
 
 class SampleFeature(
     initialCount: Int,
-) : Feature<SampleAction, Int, SampleAction, SampleNews>(
+) : Feature<SampleAction, Int, SampleAction, ScreenNews>(
     initialState = initialCount,
     actor = SampleActor(),
     reducer = { state, effect ->

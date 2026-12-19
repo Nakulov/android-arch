@@ -6,8 +6,10 @@ import androidx.lifecycle.viewModelScope
 import io.github.nakulov.strata.core.Feature
 import io.github.nakulov.strata.core.log.StrataCoreLogger
 import io.github.nakulov.strata.screen.log.StrataScreenLogger
+import io.github.nakulov.strata.screen.news.FeatureNews
 import io.github.nakulov.strata.screen.news.NavigationNews
 import io.github.nakulov.strata.screen.news.Router
+import io.github.nakulov.strata.screen.news.ScreenNews
 import io.github.nakulov.strata.screen.news.ViewNews
 import io.github.nakulov.strata.screen.saving.FeatureStorage
 import io.github.nakulov.strata.screen.view.ViewActions
@@ -25,7 +27,7 @@ import kotlin.reflect.safeCast
 
 /**
  * База ViewModel экрана: фичи из [features] восстанавливает, запускает и сохраняет библиотека, их News разводит
- * сама — [NavigationNews] в Router экрана, [ViewNews] во View, остальные — в [onNews]. При первом подключении к
+ * сама — [NavigationNews] в Router экрана, [ViewNews] во View, [FeatureNews] — в [onNews]. При первом подключении к
  * экрану — восстановление фич, запуск в `viewModelScope`, [onCreate]; дальше — [onVisible] и [onHidden] при
  * каждом показе и скрытии экрана. [eventClass] — тип событий View: `SearchEvent::class`, без событий —
  * `NoEvents::class`. Действия экрана — [actions]. Методы жизненного цикла вызывает только хост экрана.
@@ -39,7 +41,7 @@ public abstract class StrataViewModel<
     ACTIONS : ViewActions,
     ROUTER : Router<*, ACTIONS>,
     >(
-    private val features: List<Feature<*, *, *, *>>,
+    private val features: List<Feature<*, *, *, out ScreenNews>>,
     private val eventClass: KClass<EVENT>,
 ) : ViewModel() {
 
@@ -133,23 +135,23 @@ public abstract class StrataViewModel<
         // Экрану без реакции на скрытие делать нечего.
     }
 
-    /** News без маркера: связь между фичами — `stats.accept(…)`. По умолчанию — предупреждение в лог экрана. */
-    protected open fun onNews(news: Any) {
+    /** News для ViewModel: связь между фичами — `stats.accept(…)`. По умолчанию — предупреждение в лог экрана. */
+    protected open fun onNews(news: FeatureNews) {
         logger.warn(message = "${this::class.simpleName}: News без получателя — $news")
     }
 
-    private fun start(feature: Feature<*, *, *, *>) {
+    private fun start(feature: Feature<*, *, *, out ScreenNews>) {
         feature.start(viewModelScope, StrataCoreLogger { message -> logger.warn(message) })
         feature.news
             .onEach { news -> deliver(news) }
             .launchIn(viewModelScope)
     }
 
-    private fun deliver(news: Any) {
+    private fun deliver(news: ScreenNews) {
         when (news) {
             is NavigationNews -> dispatchNavigation(news)
             is ViewNews -> eventQueue.trySend(requireEvent(news))
-            else -> onNews(news)
+            is FeatureNews -> onNews(news)
         }
     }
 

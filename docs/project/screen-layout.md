@@ -31,7 +31,7 @@ catalog/
           ProductsAction         : Action
           ProductsState
           ProductsEffect
-          ProductsNews           только News для onNews()
+          ProductsNews           : FeatureNews, только для onNews()
         saving/
           ProductsSaver          : Saver
           ProductsSaved
@@ -81,7 +81,7 @@ catalog/
 Почему: у экрана бывает несколько фич, и части одной меняются вместе.
 Проверка: ревью
 - `Saver` и `Saved` — у фичи, в `saving/`: в `viewmodel/` они дали бы цикл `feature ↔ viewmodel`.
-- Фича отправляет `NavigationNews` экрана из `router/` и `ViewNews` из `view/model/`, их разводит `StrataViewModel`. Своя `XNews` — только для `onNews()`.
+- Фича отправляет `NavigationNews` экрана из `router/` и `ViewNews` из `view/model/`, их разводит `StrataViewModel`. Своя `XNews : FeatureNews` — только для `onNews()`. News разных получателей — `Feature<…, ScreenNews>`.
 
 ### SCREEN-4. `router/` — навигация экрана, без `model/`
 Почему: файлов мало, и все меняются вместе с переходами.

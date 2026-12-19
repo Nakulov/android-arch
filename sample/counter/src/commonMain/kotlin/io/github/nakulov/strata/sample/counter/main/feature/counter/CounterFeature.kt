@@ -7,10 +7,10 @@ import io.github.nakulov.strata.sample.counter.main.feature.counter.model.Counte
 import io.github.nakulov.strata.sample.counter.main.feature.counter.saving.CounterSaver
 import io.github.nakulov.strata.sample.counter.main.router.CounterNavigation
 import io.github.nakulov.strata.sample.counter.main.view.model.CounterEvent
+import io.github.nakulov.strata.screen.news.ScreenNews
 
-// News — Any: навигация и событие View — разные типы, общий маркер News появится в #144.
 internal class CounterFeature :
-    Feature<CounterAction, CounterState, CounterAction, Any>(
+    Feature<CounterAction, CounterState, CounterAction, ScreenNews>(
         initialState = CounterState(count = 0, visibilityLog = emptyList()),
         actor = CounterActor(),
         reducer = CounterReducer,

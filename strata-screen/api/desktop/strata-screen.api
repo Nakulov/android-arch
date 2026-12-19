@@ -77,7 +77,7 @@ public abstract class io/github/nakulov/strata/screen/viewmodel/StrataViewModel 
 	public abstract fun getViewState ()Lkotlinx/coroutines/flow/StateFlow;
 	protected fun onCreate ()V
 	protected fun onHidden (Lio/github/nakulov/strata/screen/viewmodel/VisibilityReason;)V
-	protected fun onNews (Ljava/lang/Object;)V
+	protected fun onNews (Lio/github/nakulov/strata/screen/news/FeatureNews;)V
 	protected fun onVisible (Lio/github/nakulov/strata/screen/viewmodel/VisibilityReason;)V
 }
 

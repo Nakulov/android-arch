@@ -13,7 +13,7 @@ import kotlinx.coroutines.flow.StateFlow
 // Подавление согласовано в плане: по параметру на каждую фичу и вызовы viewStateOf с их перечислением.
 @Suppress("LongParameterList", "NamedArguments")
 class ArityViewModel(
-    registered: List<Feature<*, *, *, *>>,
+    registered: List<Feature<*, *, *, out ScreenNews>>,
     feature1: ScreenTestFeature,
     feature2: ScreenTestFeature,
     feature3: ScreenTestFeature,
