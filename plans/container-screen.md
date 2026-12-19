@@ -128,9 +128,9 @@
   - [x] Задача 4: Документация экрана контейнера
   - [x] Приёмка
 - PR 2: мастер на экране контейнера
-  - [ ] Задача 5: Оболочка мастера
-  - [ ] Задача 6: SCREEN-2 без composable-оболочки
-  - [ ] Приёмка
+  - [x] Задача 5: Оболочка мастера
+  - [x] Задача 6: SCREEN-2 без composable-оболочки
+  - [x] Приёмка
 - PR 3: у каждого экрана вкладок свой маршрут
   - [ ] Задача 7: Маршруты по экранам и образцы формата
   - [ ] Приёмка
@@ -1077,8 +1077,8 @@
 - Изменить: `sample/wizard/build.gradle.kts:31` — порог покрытия
 - Удалить: `<wizard>/shell/WizardShell.kt`
 
-- [ ] 1. Тест: новый не нужен — сценарии `WizardScreensSpec` закрывают заголовок, шаги и завершение.
-- [ ] 2. Минимальный код.
+- [x] 1. Тест: новый не нужен — сценарии `WizardScreensSpec` закрывают заголовок, шаги и завершение.
+- [x] 2. Минимальный код.
 
   `WizardShellScreen.kt`:
   ```diff
@@ -1171,25 +1171,25 @@
   -    coverageMinBound = 97
   +    coverageMinBound = 99
   ```
-- [ ] 3. Запустить `./gradlew :sample:wizard:desktopTest --tests '*WizardScreensSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Оболочка мастера — на StrataContainerScreen»
+- [x] 3. Запустить `./gradlew :sample:wizard:desktopTest --tests '*WizardScreensSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Оболочка мастера — на StrataContainerScreen»
 
 ### Задача 6: SCREEN-2 без composable-оболочки
 - Изменить: `docs/project/screen-layout.md:77`
 
-- [ ] 1. Тест: не применим — только документация.
-- [ ] 2. Правка:
+- [x] 1. Тест: не применим — только документация.
+- [x] 2. Правка:
   ```diff
   -- В корне папки — `Screen` или `Activity`. У контейнера (вкладки, мастер) там же composable-оболочка: она ставит `Screen` и место вложенного экрана.
   +- В корне папки — `Screen` или `Activity`. У контейнера (вкладки, мастер) это `StrataContainerScreen`, а его View — `StrataContainerView`: панель и место вложенного экрана рисует она, отдельной composable-оболочки нет.
   ```
-- [ ] 3. Коммит: «SCREEN-2: контейнер — экран без отдельной оболочки»
+- [x] 3. Коммит: «SCREEN-2: контейнер — экран без отдельной оболочки»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :sample:wizard:check :sample:app-desktop:check :sample:app-android:compileDebugKotlin` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: ожидания спек `wizard` не менялись
-- [ ] Крайние случаи обработаны: шаг-диалог находит ViewModel оболочки (прежний сценарий)
+- [x] Запустить `./gradlew :sample:wizard:check :sample:app-desktop:check :sample:app-android:compileDebugKotlin` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: ожидания спек `wizard` не менялись
+- [x] Крайние случаи обработаны: шаг-диалог находит ViewModel оболочки (прежний сценарий)
 
 ## PR 3: у каждого экрана вкладок свой маршрут
 **Объём:** `sample/tabs` — маршруты и образцы; `DemoScreens.kt` двух приложений — новое имя; 17 файлов и 1 удалённый
