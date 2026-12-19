@@ -105,7 +105,7 @@ PR 3:
 - PR 2: `StrataViewModel` принимает только News с получателем
   - [x] Задача 4: `StrataViewModel` разводит `ScreenNews` без `else`
   - [x] Задача 5: Документация экрана
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 3: News любой фичи ограничены маркером `News`
   - [ ] Задача 6: Граница `NEWS : News`
   - [ ] Задача 7: README ядра
@@ -453,9 +453,9 @@ PR 3:
 - [x] 3. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] `StrataViewModel` принимает только News с получателем: в `deliver` нет `else`, `onNews` принимает `FeatureNews`
-- [ ] Крайние случаи проходят в `StrataViewModelSpec` без правки спеки: чужой `ViewNews` и экран без событий — исключение, `onNews` не переопределён — предупреждение `TestViewModel: News без получателя — Counted(count=2)`
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] `StrataViewModel` принимает только News с получателем: в `deliver` нет `else`, `onNews` принимает `FeatureNews`
+- [x] Крайние случаи проходят в `StrataViewModelSpec` без правки спеки: чужой `ViewNews` и экран без событий — исключение, `onNews` не переопределён — предупреждение `TestViewModel: News без получателя — Counted(count=2)`
 
 ## PR 3: News любой фичи ограничены маркером `News`
 **Объём:** `strata-core`, `strata-core-test`, их тесты, дампы API, README ядра; 15 файлов
