@@ -106,7 +106,7 @@ PR 4 — 20 файлов; перенос `PickerRoute.kt` и удаление с
   - [x] Приёмка
 - PR 2: акторы примеров без своих копий обработчика
   - [x] Задача 2: акторы модулей с порогом ниже 100
-  - [ ] Задача 3: акторы `tabs` и `app-android`
+  - [x] Задача 3: акторы `tabs` и `app-android`
   - [ ] Приёмка
 - PR 3: данные контракта выбора цвета в `api/model/`
   - [ ] Задача 4: перенос `PickerInput` и `PickerResult`
@@ -429,8 +429,8 @@ standards {
 - Изменить: `NoteActor.kt`, `PageActor.kt`, `TabsActor.kt`, `SessionActor.kt` — обработчик из `strata-core`
 - Тест: новых нет — поведение не меняется; порог `tabs` уже 100, у `app-android` порога нет
 
-- [ ] 1. Запустить `./gradlew :sample:tabs:check :sample:app-android:check` до правки — `BUILD SUCCESSFUL`
-- [ ] 2. Код акторов
+- [x] 1. Запустить `./gradlew :sample:tabs:check :sample:app-android:check` до правки — `BUILD SUCCESSFUL`
+- [x] 2. Код акторов
 
 Файл `sample/tabs/src/commonMain/kotlin/io/github/nakulov/strata/sample/tabs/note/feature/note/NoteActor.kt`:
 ```kotlin
@@ -511,8 +511,8 @@ class SessionActor : Actor<SessionAction, SessionState, SessionAction>() {
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:tabs:check :sample:app-android:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит — четыре актора
+- [x] 3. Запустить `./gradlew :sample:tabs:check :sample:app-android:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит — четыре актора
 
 ### Приёмка
 - [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
