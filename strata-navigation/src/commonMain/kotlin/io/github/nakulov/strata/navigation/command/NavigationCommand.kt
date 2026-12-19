@@ -5,38 +5,69 @@ import io.github.nakulov.strata.navigation.Route
 import kotlin.reflect.KClass
 
 /**
- * Команда навигации — данные без логики: Router отдаёт её `Navigator.execute`, тест Router сравнивает команды через
- * `equals`. Применяется к стеку записи, от которой пришла; [OnParent] и [OnRoot] — к стеку выше и к корню,
- * [OnChild] — к активному стеку контейнера на вершине, [OnSelf] и [OnTop] — к стеку записи, даже если она не на
- * вершине.
+ * Команда навигации: описывает, как изменить стек экранов.
+ *
+ * ### Когда
+ * Экран отправляет команду через `Navigator.execute`, приложение — через `NavigationHolder.execute`.
+ *
+ * ### Как работает
+ * Команда экрана применяется к стеку, в котором он лежит. [OnParent], [OnChild] и [OnRoot] направляют её в другой стек.
+ * Обычная команда принимается, только пока экран на вершине своего стека. [OnSelf] и [OnTop] принимаются и от экрана
+ * под другими экранами.
+ *
+ * ### Пример
+ * ```
+ * navigator.execute(NavigationCommand.Push(route = FoundItemRoute(id = 7)))
+ * navigator.execute(NavigationCommand.Pop(result = FilterResult(category)))
+ * ```
  */
 public sealed interface NavigationCommand {
 
     /**
-     * Команда стеку: ей нужен только стек, а не запись-источник. Обёртки и `NavigationHolder.execute` принимают
-     * только её: [OnSelf] и [OnTop] без источника или внутри другой команды не компилируются.
+     * Команда, которой нужен только стек, а не экран-источник. Только такие команды принимают обёртки, например
+     * [OnRoot], и `NavigationHolder.execute`.
      */
     public sealed interface StackCommand : NavigationCommand
 
-    /** Открывает [route]; [ifExists] — что делать, если равный маршрут уже в стеке (ближайший сверху). */
+    /**
+     * Открывает экран поверх текущего.
+     *
+     * @property route маршрут экрана
+     * @property ifExists что делать, если равный маршрут уже в стеке; по умолчанию открывается ещё один экран
+     */
     public data class Push(
         public val route: Route,
         public val ifExists: IfExists = IfExists.Add,
     ) : StackCommand
 
-    /** Снимает верхнюю запись; [result] получает запись, ставшая верхней. В стеке одна запись — не выполнено. */
+    /**
+     * Закрывает верхний экран. Не выполняется, если он в стеке один.
+     *
+     * Результат, который маршрут экрана не объявил, — ошибка [IllegalStateException].
+     *
+     * @property result результат для экрана под закрытым или для открывшего через [OnTop]; `null` — результата нет
+     */
     public data class Pop(
         public val result: NavigationResult? = null,
     ) : StackCommand
 
-    /** Заменяет верхнюю запись новой — со своим id и ViewModel. */
+    /**
+     * Заменяет верхний экран новым. У нового своя ViewModel.
+     *
+     * @property route маршрут нового экрана
+     */
     public data class Replace(
         public val route: Route,
     ) : StackCommand
 
     /**
-     * Снимает записи над ближайшей сверху записью класса [routeClass], [isInclusive] — и её; [result] получает
-     * запись, ставшая верхней. Записи этого класса нет — не выполнено.
+     * Возвращается к экрану нужного класса, закрывая всё над ним. Если таких экранов несколько, берётся ближайший к
+     * вершине. Не выполняется, если такого экрана нет или закрылся бы весь стек.
+     *
+     * @property routeClass класс маршрута, к которому вернуться
+     * @property isInclusive `true` — закрыть и сам найденный экран; по умолчанию он остаётся
+     * @property result результат для экрана, который станет верхним; `null` — результата нет. Если закрывать нечего,
+     * результат не доставляется, в лог пишется предупреждение
      */
     public data class PopTo(
         public val routeClass: KClass<out Route>,
@@ -44,56 +75,123 @@ public sealed interface NavigationCommand {
         public val result: NavigationResult? = null,
     ) : StackCommand
 
-    /** Заменяет весь стек записями [routes], не пустой. */
+    /**
+     * Заменяет весь стек новыми экранами. Пустой список — ошибка [IllegalArgumentException] при выполнении.
+     *
+     * @property routes маршруты снизу вверх, хотя бы один
+     */
     public data class NewStack(
         public val routes: List<Route>,
     ) : StackCommand
 
-    /** Применяет [commands] по очереди как одну: шаг не выполнен — дерево не меняется. */
+    /**
+     * Выполняет несколько команд как одну. Если один шаг отклонён, стек не меняется совсем.
+     *
+     * ### Как работает
+     * Все шаги применяются к одному и тому же стеку, даже если один из них закрыл экран-источник.
+     *
+     * @property commands команды по порядку
+     */
     public data class Sequence(
         public val commands: List<StackCommand>,
     ) : StackCommand
 
-    /** [command] — стеку, где лежит контейнер этого стека; в корне — ошибка. */
+    /**
+     * Применяет команду уровнем выше: к стеку, где лежит контейнер этого стека. В корневом стеке — ошибка
+     * [IllegalStateException].
+     *
+     * @property command команда для стека уровнем выше
+     */
     public data class OnParent(
         public val command: StackCommand,
     ) : StackCommand
 
-    /** [command] — корневому стеку. */
+    /**
+     * Применяет команду к корневому стеку. Так открывают экран на всё окно поверх вкладок.
+     *
+     * @property command команда для корневого стека
+     */
     public data class OnRoot(
         public val command: StackCommand,
     ) : StackCommand
 
     /**
-     * [command] — активному стеку контейнера на вершине стека: Router мастера кладёт шаг `OnChild(Push(step))`.
-     * Адрес — от дерева на этом шаге `Sequence`: после `SelectTab` — выбранная вкладка. Не контейнер — ошибка.
+     * Применяет команду к активной вкладке контейнера, который лежит на вершине стека. Если на вершине не контейнер —
+     * ошибка [IllegalStateException].
+     *
+     * ### Пример
+     * ```
+     * NavigationCommand.Sequence(
+     *     commands = listOf(
+     *         NavigationCommand.SelectTab(tab = SearchRoute),
+     *         NavigationCommand.OnChild(NavigationCommand.Push(route = FoundItemRoute(id = 7))),
+     *     ),
+     * )
+     * ```
+     *
+     * @property command команда для стека активной вкладки
      */
     public data class OnChild(
         public val command: StackCommand,
     ) : StackCommand
 
-    /** Показывает вкладку [tab] контейнера на вершине стека; повтор активной — снимает её стек до корня. */
+    /**
+     * Показывает вкладку контейнера, который лежит на вершине стека. Если вкладка уже показана, закрывает в ней всё до
+     * первого экрана.
+     *
+     * На вершине не контейнер — ошибка [IllegalStateException]. Вкладки нет в контейнере — ошибка
+     * [IllegalArgumentException].
+     *
+     * @property tab маршрут вкладки из списка, с которым контейнер зарегистрирован
+     */
     public data class SelectTab(
         public val tab: Route,
     ) : StackCommand
 
     /**
-     * Снимает всё над записью-источником и выполняет [command] на её стеке — список рядом с деталью меняет деталь:
-     * `OnSelf(Push(Item(2)))`. Если [command] — сразу [Push] с [IfExists.PopTo] или [IfExists.MoveToTop], ближайшая
-     * сверху равная запись над источником остаётся со своей ViewModel. [command] не выполнена — дерево не меняется.
-     * Источника нет в дереве или его стек закрыт экраном другого стека — не выполнено. Экран поверх детали, не закрывая
-     * её, открывает [OnTop].
+     * Закрывает всё над экраном-источником и выполняет команду в его стеке.
+     *
+     * ### Когда
+     * Список и открытый элемент стоят рядом, и нажатие в списке меняет элемент.
+     *
+     * ### Как работает
+     * Внутри сразу [Push] с [IfExists.PopTo] или [IfExists.MoveToTop] — уже открытый равный экран остаётся со своей
+     * ViewModel. Не выполняется, если источник уже закрыт, его стек закрыт экраном другого стека или отклонена
+     * [command].
+     *
+     * ### Пример
+     * ```
+     * NavigationCommand.OnSelf(
+     *     command = NavigationCommand.Push(route = FoundItemRoute(id = 8), ifExists = IfExists.PopTo),
+     * )
+     * ```
+     *
+     * @property command команда, которая выполнится в стеке источника
      */
     public data class OnSelf(
         public val command: StackCommand,
     ) : NavigationCommand
 
     /**
-     * Открывает [push] в стеке [stack] от записи-источника, ничего не снимая: список рядом с деталью открывает фильтр,
-     * деталь остаётся — `OnTop(Push(Filter))`. Результат открытого экрана получает источник, в каком бы стеке он ни
-     * лежал; источника уже нет — результат отбрасывается с предупреждением. [IfExists] ищет равную запись только над
-     * источником, в стеке выше — над его контейнером. Не выполнено: источника нет в дереве, его стек закрыт экраном
-     * другого стека, открытый им экран ещё не закрыт.
+     * Открывает экран поверх всего, ничего не закрывая над экраном-источником.
+     *
+     * ### Когда
+     * Список и открытый элемент стоят рядом, и список открывает фильтр, не закрывая элемент.
+     *
+     * ### Как работает
+     * Результат открытого экрана получает источник, в каком бы стеке он ни лежал. Если источник к тому времени закрыт,
+     * результат не доставляется, в лог пишется предупреждение. [IfExists] ищет равный экран только над источником.
+     *
+     * Не выполняется, если источник уже закрыт, его стек закрыт экраном другого стека или источник уже открыл так
+     * другой экран и тот ещё не закрыт.
+     *
+     * ### Пример
+     * ```
+     * NavigationCommand.OnTop(push = NavigationCommand.Push(route = FilterRoute))
+     * ```
+     *
+     * @property push какой экран открыть
+     * @property stack в каком стеке открыть; по умолчанию — в стеке источника
      */
     public data class OnTop(
         public val push: Push,

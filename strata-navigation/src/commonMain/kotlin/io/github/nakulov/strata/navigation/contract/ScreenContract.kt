@@ -3,17 +3,42 @@ package io.github.nakulov.strata.navigation.contract
 import io.github.nakulov.strata.navigation.Route
 
 /**
- * Открытие экрана другого модуля: по входу [I] создаёт маршрут, класс которого вызывающий не видит — маршрут
- * `internal` в модуле экрана, реализация контракта там же. Контракт и вход объявляются в api-модуле экрана:
- * `fun interface ItemContract : ScreenContract<ItemInput>`; экран без входа — `ScreenContract<Unit>`. Вызывающий
- * получает контракт параметром и открывает экран командой `Push(route = contract.createRoute(input))`.
+ * Открывает экран другого модуля, не показывая вызывающему его маршрут.
+ *
+ * ### Когда
+ * Модули экранов не зависят друг от друга. Контракт и его вход лежат в отдельном api-модуле, а маршрут и реализация
+ * контракта — в модуле экрана.
+ *
+ * ### Пример
+ * ```
+ * // api-модуль фильтра
+ * fun interface FilterContract : ScreenContract<FilterInput>
+ *
+ * // модуль фильтра: FilterRoute — internal
+ * fun createFilterContract(): FilterContract = FilterContract { input -> FilterRoute(input.category) }
+ *
+ * // модуль поиска получает контракт параметром
+ * navigator.execute(NavigationCommand.Push(route = filter.createRoute(FilterInput(category))))
+ * ```
+ *
+ * @param I вход экрана; экран без входа — `Unit`
  */
 public fun interface ScreenContract<I> {
 
+    /**
+     * Создаёт маршрут экрана.
+     *
+     * @param input с чем открыть экран
+     * @return маршрут для команды навигации
+     */
     public fun createRoute(input: I): Route
 }
 
-/** Маршрут экрана без входа: `aboutContract.createRoute()`. */
+/**
+ * Создаёт маршрут экрана без входа: `history.createRoute()`.
+ *
+ * @return маршрут для команды навигации
+ */
 public fun ScreenContract<Unit>.createRoute(): Route {
     return createRoute(Unit)
 }

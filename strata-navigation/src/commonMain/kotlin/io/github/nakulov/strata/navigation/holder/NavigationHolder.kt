@@ -21,9 +21,20 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 
 /**
- * Держатель дерева навигации Activity или окна: [state] — дерево только на чтение, [execute] — команда приложения
- * корневому стеку (ссылка, уведомление), [back] — «назад» по активному пути. Создаётся `navigationHolder(owner, …)`
- * или `rememberNavigationHolder(…)`, рисует его `StrataNavHost`; экран получает `Navigator` своей записи.
+ * Хранит стек экранов Activity или окна и применяет к нему команды.
+ *
+ * ### Когда
+ * Держатель один на Activity или окно. В композиции его создаёт `rememberNavigationHolder`, вне её —
+ * [navigationHolder]. Рисует его `StrataNavHost`. Экран с держателем не работает, у него есть свой [Navigator].
+ *
+ * ### Как работает
+ * Держатель переживает поворот, а стек — ещё и убийство процесса. Команды можно отправлять с любого потока.
+ *
+ * ### Пример
+ * ```
+ * val holder = navigationHolder(owner = activity, screens = screens, start = SearchRoute)
+ * holder.execute(NavigationCommand.Push(route = FoundItemRoute(id = 7)))
+ * ```
  */
 public class NavigationHolder internal constructor(
     internal val screens: Screens,
@@ -34,7 +45,9 @@ public class NavigationHolder internal constructor(
     private val logger: StrataNavigationLogger,
 ) {
 
-    /** Дерево навигации; меняется только командами. */
+    /**
+     * Все открытые экраны. Меняется после каждой выполненной команды и когда экран забрал результат.
+     */
     public val state: StateFlow<NavigationState>
 
     private val mutableState = MutableStateFlow(initialState)
@@ -44,7 +57,16 @@ public class NavigationHolder internal constructor(
         state = mutableState.asStateFlow()
     }
 
-    /** Команда приложения корневому стеку: ссылка, уведомление, сброс стека после выхода из аккаунта. */
+    /**
+     * Выполняет команду приложения в корневом стеке: открыть экран по ссылке или уведомлению, сбросить стек после
+     * выхода из аккаунта.
+     *
+     * @param command команда; [NavigationCommand.OnSelf] и [NavigationCommand.OnTop] не подходят, им нужен
+     * экран-источник
+     * @return выполнена ли команда
+     * @throws IllegalStateException если команде не подходит стек: например, `SelectTab`, когда на вершине не контейнер
+     * @throws IllegalArgumentException если `NewStack` пуст или вкладки нет в контейнере
+     */
     public fun execute(command: NavigationCommand.StackCommand): CommandResult {
         return update { current ->
             commandReducer.reduceAt(StackTarget(state = current, address = StackAddress.Root), command)
@@ -52,11 +74,14 @@ public class NavigationHolder internal constructor(
     }
 
     /**
-     * «Назад» по активному пути: снимает верхнюю запись или возвращает на стартовую вкладку. Вызов идёт мимо
-     * диспетчера `navigationevent`: обработчики поверх экрана — обычный Compose `Dialog`, свой
-     * `NavigationBackHandler` — его не получают, и пользователь уходит с экрана вместо закрытия диалога. «Назад» от
-     * пользователя — клавишу, кнопку мыши — приложение отправляет в диспетчер своим `NavigationEventInput`, а не
-     * вызовом `back()`.
+     * Возвращается на шаг назад: закрывает верхний экран, а с первого экрана вкладки переходит на стартовую вкладку.
+     *
+     * ### Когда
+     * «Назад» решило само приложение. Нажатие клавиши или кнопки мыши сюда не передают: вызов идёт мимо обработчиков
+     * поверх экрана, например диалога Compose, и вместо диалога закроется экран. Нажатие отправляют в диспетчер
+     * `navigationevent` своим `NavigationEventInput`.
+     *
+     * @return [CommandResult.NotExecuted], если возвращаться некуда
      */
     public fun back(): CommandResult {
         return update { current -> backReducer.back(current) }

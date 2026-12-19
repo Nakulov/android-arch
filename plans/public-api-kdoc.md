@@ -86,10 +86,10 @@
   - [x] Задача 5: реакции, сохранение и лог; проверка модуля
   - [x] Приёмка
 - PR 3: маршруты, команды и держатель навигации описаны по правилу
-  - [ ] Задача 6: маршруты и контракты
-  - [ ] Задача 7: команды
-  - [ ] Задача 8: дерево и держатель
-  - [ ] Приёмка
+  - [x] Задача 6: маршруты и контракты
+  - [x] Задача 7: команды
+  - [x] Задача 8: дерево и держатель
+  - [x] Приёмка
 - PR 4: регистрация и вид показа экранов описаны по правилу
   - [ ] Задача 9: фабрики и реестр экранов
   - [ ] Задача 10: виды показа
@@ -970,7 +970,7 @@ public fun interface StrataCoreLogger {
 
 Тест: не применим — меняются только KDoc.
 
-- [ ] 1. Применить KDoc (формат блоков: KDoc и строка кода, перед которой он стоит; прежний KDoc заменяется, остальное не меняется):
+- [x] 1. Применить KDoc (формат блоков: KDoc и строка кода, перед которой он стоит; прежний KDoc заменяется, остальное не меняется):
 
 `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/NavigationResult.kt`
 ```kotlin
@@ -1096,15 +1096,15 @@ public fun ScreenContract<Unit>.createRoute(): Route {
 public fun interface ResultScreenContract<I, O : NavigationResult> : ScreenContract<I> {
 ```
 
-- [ ] 2. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 3. Коммит «KDoc маршрутов и контрактов навигации описан по правилу»
+- [x] 2. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 3. Коммит «KDoc маршрутов и контрактов навигации описан по правилу»
 
 ### Задача 7: команды
 - Изменить: `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/command/` — `CommandResult.kt`, `IfExists.kt`, `NavigationCommand.kt`, `TargetStack.kt` — KDoc
 
 Тест: не применим — меняются только KDoc.
 
-- [ ] 1. Применить KDoc (формат блоков: KDoc и строка кода, перед которой он стоит; прежний KDoc заменяется, остальное не меняется):
+- [x] 1. Применить KDoc (формат блоков: KDoc и строка кода, перед которой он стоит; прежний KDoc заменяется, остальное не меняется):
 
 `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/command/CommandResult.kt`
 ```kotlin
@@ -1342,8 +1342,8 @@ public sealed interface TargetStack {
     public data object Root : TargetStack
 ```
 
-- [ ] 2. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 3. Коммит «KDoc команд навигации описан по правилу»
+- [x] 2. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 3. Коммит «KDoc команд навигации описан по правилу»
 
 ### Задача 8: дерево и держатель
 - Изменить: `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/tree/` — `EntryContainer.kt`, `NavigationState.kt`, `StackEntry.kt`, `TabStack.kt` — KDoc
@@ -1352,7 +1352,7 @@ public sealed interface TargetStack {
 
 Тест — проверка detekt для пакетов этого PR.
 
-- [ ] 1. Применить KDoc (формат блоков: KDoc и строка кода, перед которой он стоит; прежний KDoc заменяется, остальное не меняется):
+- [x] 1. Применить KDoc (формат блоков: KDoc и строка кода, перед которой он стоит; прежний KDoc заменяется, остальное не меняется):
 
 `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/tree/EntryContainer.kt`
 ```kotlin
@@ -1543,7 +1543,7 @@ public fun interface Navigator {
     public fun execute(command: NavigationCommand): CommandResult
 ```
 
-- [ ] 2. В `detekt-project.yml` добавить готовые пакеты в список `documentedModules` после `strata-core`:
+- [x] 2. В `detekt-project.yml` добавить готовые пакеты в список `documentedModules` после `strata-core`:
 
 ```yaml
       - '**/strata-navigation/src/*Main/**/strata/navigation/*.kt'
@@ -1553,13 +1553,13 @@ public fun interface Navigator {
       - '**/strata-navigation/src/*Main/**/strata/navigation/tree/**'
 ```
 
-- [ ] 3. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит «KDoc дерева и держателя навигации описан по правилу, его наличие проверяет detekt»
+- [x] 3. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит «KDoc дерева и держателя навигации описан по правилу, его наличие проверяет detekt»
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: пакеты `command`, `contract`, `holder`, `tree` и корень `navigation` в списке `documentedModules`, находок правил `comments` нет
-- [ ] Крайние случаи обработаны: у каждой команды описано, когда она не выполняется и когда бросает исключение
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: пакеты `command`, `contract`, `holder`, `tree` и корень `navigation` в списке `documentedModules`, находок правил `comments` нет
+- [x] Крайние случаи обработаны: у каждой команды описано, когда она не выполняется и когда бросает исключение
 
 ## PR 4: регистрация и вид показа экранов описаны по правилу
 **Объём:** 9 файлов `strata-navigation/.../screen`, 3 файла `strata-navigation-adaptive`, 2 файла `strata-navigation-material3` — KDoc; `detekt-project.yml` — пакет `screen` и два модуля в списке; ≈ 15 файлов
