@@ -78,7 +78,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: правило KDoc действует на первом модуле
   - [x] Задача 1: формат KDoc записан в правилах проекта
-  - [ ] Задача 2: `strata-core-test` описан и проверяется detekt
+  - [x] Задача 2: `strata-core-test` описан и проверяется detekt
   - [ ] Приёмка
 - PR 2: `strata-core` описан по правилу
   - [ ] Задача 3: фича и её приём действий
@@ -228,7 +228,7 @@
 
 Тест — сама проверка detekt: сначала красная, потом зелёная.
 
-- [ ] 1. В `detekt-project.yml` между разделами `ktlint` и `standards` добавить:
+- [x] 1. В `detekt-project.yml` между разделами `ktlint` и `standards` добавить:
 
 ```yaml
 comments:
@@ -254,8 +254,8 @@ comments:
     includes: *documentedModules
 ```
 
-- [ ] 2. Запустить `./gradlew :strata-core-test:detektMainDesktop` — падает: `The function setState is missing documentation. [UndocumentedPublicFunction]`
-- [ ] 3. Применить KDoc (формат блоков: KDoc и строка кода, перед которой он стоит; прежний KDoc заменяется, остальное не меняется). В `FakeFeatureHandle.kt` перед KDoc свойства `wishes` добавить пустую строку, иначе упадёт `SpacingBetweenDeclarationsWithComments`:
+- [x] 2. Запустить `./gradlew :strata-core-test:detektMainDesktop` — падает: `The function setState is missing documentation. [UndocumentedPublicFunction]`
+- [x] 3. Применить KDoc (формат блоков: KDoc и строка кода, перед которой он стоит; прежний KDoc заменяется, остальное не меняется). В `FakeFeatureHandle.kt` перед KDoc свойства `wishes` добавить пустую строку, иначе упадёт `SpacingBetweenDeclarationsWithComments`:
 
 `strata-core-test/src/commonMain/kotlin/io/github/nakulov/strata/core/test/FakeFeatureHandle.kt`
 ```kotlin
@@ -329,8 +329,8 @@ comments:
 @OptIn(ExperimentalCoroutinesApi::class)
 ```
 
-- [ ] 4. Запустить `./gradlew :strata-core-test:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит «KDoc strata-core-test описан по правилу, его наличие проверяет detekt»
+- [x] 4. Запустить `./gradlew :strata-core-test:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит «KDoc strata-core-test описан по правилу, его наличие проверяет detekt»
 
 ### Приёмка
 - [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`

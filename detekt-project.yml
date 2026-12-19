@@ -3,6 +3,28 @@ ktlint:
     forceMultilineWhenParameterCountGreaterOrEqualThan: '1'
     excludes: ['**/test/**', '**/*Test/**']
 
+comments:
+  UndocumentedPublicClass: # KDOC-1; excludes пуст: маска `**/test/**` стандарта исключила бы пакеты модулей strata-*-test
+    active: true
+    includes: &documentedModules # KDOC-1; модуль добавляется, когда его публичный API описан целиком
+      - '**/strata-core-test/src/*Main/**'
+    excludes: []
+    searchInProtectedClass: true
+    ignoreDefaultCompanionObject: true
+  UndocumentedPublicFunction: # KDOC-1
+    active: true
+    includes: *documentedModules
+    excludes: []
+    searchProtectedFunction: true
+  UndocumentedPublicProperty: # KDOC-1
+    active: true
+    includes: *documentedModules
+    excludes: []
+    searchProtectedProperty: true
+  OutdatedDocumentation: # KDOC-2, KDOC-3
+    active: true
+    includes: *documentedModules
+
 standards:
   BehaviorSpecOnly: # KT-KIT-1; тесты KMP лежат в commonTest, desktopTest
     includes: ['**/test/**', '**/*Test/**']
