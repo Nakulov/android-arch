@@ -1,19 +1,13 @@
 package io.github.nakulov.strata.sample.counter.api.model
 
+import io.github.nakulov.kotestkit.TestOptions
 import io.github.nakulov.kotestkit.serialization.withJson
-import io.github.nakulov.kotestkit.then
-import io.github.nakulov.kotestkit.`when`
+import io.github.nakulov.kotestkit.shouldReturnTest
 import io.kotest.core.spec.style.BehaviorSpec
-import io.kotest.matchers.shouldBe
 
 class CounterPickerResultSpec : BehaviorSpec({
-    given(name = "результат с числом 2") {
-        `when` {
-            val result = CounterPickerResult(id = 2L)
-            then {
-                result.id shouldBe 2L
-            }
-        }
+    shouldReturnTest(expected = 2L, options = TestOptions(name = "id результата с числом 2")) {
+        CounterPickerResult(id = 2L).id
     }
 
     // Незабранный результат попадает в сохранённое дерево: образец ловит смену формата.
