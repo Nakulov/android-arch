@@ -1,10 +1,12 @@
 package io.github.nakulov.strata.sample.windows
 
+import androidx.compose.runtime.remember
 import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
 import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import io.github.nakulov.strata.navigation.screen.screen
 import io.github.nakulov.strata.sample.windows.main.router.WindowOpener
 import io.github.nakulov.strata.sample.windows.main.router.WindowsRoute
+import io.github.nakulov.strata.sample.windows.page.PageScreen
 import io.github.nakulov.strata.sample.windows.page.router.PageRoute
 
 /**
@@ -14,6 +16,9 @@ import io.github.nakulov.strata.sample.windows.page.router.PageRoute
 fun createWindowsScreens(opener: WindowOpener, logger: StrataNavigationLogger): Set<ScreenFactory<*>> {
     return setOf(
         screen<WindowsRoute> { _ -> WindowsHome(opener) },
-        screen<PageRoute> { route -> WindowsPage(route, logger) },
+        screen<PageRoute> { route ->
+            val pageScreen = remember { PageScreen(route, logger) }
+            pageScreen.Content()
+        },
     )
 }

@@ -127,9 +127,9 @@
   - [x] Задача 2: маршруты главного экрана и страницы
   - [x] Приёмка
 - PR 2: страница на StrataScreen
-  - [ ] Задача 3: обработчик действий без загрузки
-  - [ ] Задача 4: страница — экран с фичей
-  - [ ] Приёмка
+  - [x] Задача 3: обработчик действий без загрузки
+  - [x] Задача 4: страница — экран с фичей
+  - [x] Приёмка
 - PR 3: диалог на StrataScreen
   - [ ] Задача 5: диалог — экран с фичей
   - [ ] Приёмка
@@ -382,7 +382,7 @@ import io.github.nakulov.strata.sample.windows.main.router.WindowsRoute
 - Создать: `W/handler/PassThroughHandler.kt`, `WT/handler/PassThroughHandlerSpec.kt`
 - Изменить: `sample/windows/build.gradle.kts` — `strata-core`
 
-- [ ] 1. Тест `WT/handler/PassThroughHandlerSpec.kt`:
+- [x] 1. Тест `WT/handler/PassThroughHandlerSpec.kt`:
 
 ```kotlin
 package io.github.nakulov.strata.sample.windows.handler
@@ -409,7 +409,7 @@ class PassThroughHandlerSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Код. `sample/windows/build.gradle.kts` — в `commonMain` после `api(projects.strataNavigation)`:
+- [x] 2. Код. `sample/windows/build.gradle.kts` — в `commonMain` после `api(projects.strataNavigation)`:
 
 ```kotlin
             implementation(projects.strataCore)
@@ -440,9 +440,9 @@ internal class PassThroughHandler<A : Action> : Handler<A, Any, A>(strategy = St
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:windows:desktopTest --tests "*PassThroughHandlerSpec*"` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:windows:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — «Обработчик действий без загрузки в примере окон»
+- [x] 3. Запустить `./gradlew :sample:windows:desktopTest --tests "*PassThroughHandlerSpec*"` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:windows:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — «Обработчик действий без загрузки в примере окон»
 
 ### Задача 4: страница — экран с фичей
 - Создать: файлы `W/page/…` из карты, `WT/page/feature/page/PageFeatureSpec.kt`, `WT/page/router/PageRouterSpec.kt`
@@ -451,7 +451,7 @@ internal class PassThroughHandler<A : Action> : Handler<A, Any, A>(strategy = St
 
 Одной задачей: экран без регистрации не покрыт тестами, `check` упал бы на пороге 100.
 
-- [ ] 1. Тесты. `sample/windows/build.gradle.kts`: в `commonMain` после `strataCore` — `implementation(projects.strataScreen)`; в `desktopTest` перед `strataNavigationTest` — `implementation(projects.strataCoreTest)`, перед `kotlinx.serialization.json` — `implementation(libs.kotlinx.coroutines.test)`.
+- [x] 1. Тесты. `sample/windows/build.gradle.kts`: в `commonMain` после `strataCore` — `implementation(projects.strataScreen)`; в `desktopTest` перед `strataNavigationTest` — `implementation(projects.strataCoreTest)`, перед `kotlinx.serialization.json` — `implementation(libs.kotlinx.coroutines.test)`.
 
 `WT/page/feature/page/PageFeatureSpec.kt`:
 
@@ -549,7 +549,7 @@ class WindowsScreensSpec : BehaviorSpec({
     afterSpec { Dispatchers.resetMain() }
 ```
 
-- [ ] 2. Фича. `W/page/feature/page/model/PageAction.kt`:
+- [x] 2. Фича. `W/page/feature/page/model/PageAction.kt`:
 
 ```kotlin
 package io.github.nakulov.strata.sample.windows.page.feature.page.model
@@ -618,7 +618,7 @@ internal class PageFeature(
 )
 ```
 
-- [ ] 3. Навигация и View. `W/page/router/PageNavigation.kt`:
+- [x] 3. Навигация и View. `W/page/router/PageNavigation.kt`:
 
 ```kotlin
 package io.github.nakulov.strata.sample.windows.page.router
@@ -727,7 +727,7 @@ internal class PageView : StrataView<PageViewState, NoEvents, PageActions>() {
 }
 ```
 
-- [ ] 4. Сборка экрана. `W/page/viewmodel/PageViewModel.kt`:
+- [x] 4. Сборка экрана. `W/page/viewmodel/PageViewModel.kt`:
 
 ```kotlin
 package io.github.nakulov.strata.sample.windows.page.viewmodel
@@ -828,13 +828,13 @@ internal class PageScreen(
 
 Удалить `W/WindowsPage.kt` и `W/PageViewModel.kt`.
 
-- [ ] 5. Запустить `./gradlew :sample:windows:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — «Страница окна — экран Strata с фичей»
+- [x] 5. Запустить `./gradlew :sample:windows:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — «Страница окна — экран Strata с фичей»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :sample:windows:check :sample:app-desktop:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: сценарии «страница и следующая страница» и «страница закрыта «назад»» зелёные без правок в их шагах
-- [ ] Крайние случаи обработаны: очистка страницы пишется в лог приложения
+- [x] Запустить `./gradlew :sample:windows:check :sample:app-desktop:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: сценарии «страница и следующая страница» и «страница закрыта «назад»» зелёные без правок в их шагах
+- [x] Крайние случаи обработаны: очистка страницы пишется в лог приложения
 
 ## PR 3: диалог на StrataScreen
 **Объём:** папка `dialog/`; ≈ 19 файлов
