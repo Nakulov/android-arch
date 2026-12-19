@@ -1,4 +1,4 @@
-package io.github.nakulov.strata.sample.wizard
+package io.github.nakulov.strata.sample.wizard.shell
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box

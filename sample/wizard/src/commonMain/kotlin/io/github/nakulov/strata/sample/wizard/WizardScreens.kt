@@ -5,33 +5,37 @@ import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import io.github.nakulov.strata.navigation.screen.container
 import io.github.nakulov.strata.navigation.screen.screen
 import io.github.nakulov.strata.sample.wizard.api.model.WizardResult
+import io.github.nakulov.strata.sample.wizard.shell.WizardShell
+import io.github.nakulov.strata.sample.wizard.shell.router.WizardRoute
+import io.github.nakulov.strata.sample.wizard.step.WizardStep
+import io.github.nakulov.strata.sample.wizard.step.router.WizardStepRoute
 
 private const val FIRST_TITLE = "Шаг 1"
 private const val SECOND_TITLE = "Шаг 2"
 private const val THIRD_TITLE = "Шаг 3"
 
 /**
- * Экраны примера «мастер» для `Screens` приложения; пример открывается маршрутом [WizardRoute.Container] и
- * закрывается результатом [WizardResult] экрану под ним: три шага на общей фиче, второй — диалог.
+ * Экраны примера «мастер» для `Screens` приложения; пример открывается маршрутом [WizardRoute] и закрывается
+ * результатом [WizardResult] экрану под ним: три шага на общей фиче, второй — диалог.
  */
 fun createWizardScreens(): Set<ScreenFactory<*>> {
     return setOf(
         createContainer(),
-        screen<WizardRoute.First> { _, parent ->
+        screen<WizardStepRoute.First> { _, parent ->
             WizardStep(
                 title = FIRST_TITLE,
-                next = WizardRoute.Second,
+                next = WizardStepRoute.Second,
                 parent = parent,
             )
         },
-        screen<WizardRoute.Second>(presentation = DialogPresentation()) { _, parent ->
+        screen<WizardStepRoute.Second>(presentation = DialogPresentation()) { _, parent ->
             WizardStep(
                 title = SECOND_TITLE,
-                next = WizardRoute.Third,
+                next = WizardStepRoute.Third,
                 parent = parent,
             )
         },
-        screen<WizardRoute.Third> { _, parent ->
+        screen<WizardStepRoute.Third> { _, parent ->
             WizardStep(
                 title = THIRD_TITLE,
                 next = null,
@@ -41,8 +45,8 @@ fun createWizardScreens(): Set<ScreenFactory<*>> {
     )
 }
 
-private fun createContainer(): ScreenFactory<WizardRoute.Container> {
-    return container<WizardRoute.Container, WizardResult>(
-        tabsFunction = { _ -> listOf(WizardRoute.First) },
+private fun createContainer(): ScreenFactory<WizardRoute> {
+    return container<WizardRoute, WizardResult>(
+        tabsFunction = { _ -> listOf(WizardStepRoute.First) },
     ) { _, scope -> WizardShell(scope) }
 }

@@ -1,4 +1,4 @@
-package io.github.nakulov.strata.sample.wizard
+package io.github.nakulov.strata.sample.wizard.shell.feature.wizard.model
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable

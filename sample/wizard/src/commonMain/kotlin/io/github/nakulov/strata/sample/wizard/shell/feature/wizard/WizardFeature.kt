@@ -1,7 +1,11 @@
-package io.github.nakulov.strata.sample.wizard
+package io.github.nakulov.strata.sample.wizard.shell.feature.wizard
 
 import io.github.nakulov.strata.core.Feature
 import io.github.nakulov.strata.core.processor.Reaction
+import io.github.nakulov.strata.sample.wizard.shell.feature.wizard.model.WizardAction
+import io.github.nakulov.strata.sample.wizard.shell.feature.wizard.model.WizardState
+import io.github.nakulov.strata.sample.wizard.shell.feature.wizard.saving.WizardSaver
+import io.github.nakulov.strata.sample.wizard.shell.router.WizardNavigation
 
 // Общая фича шагов мастера: живёт во ViewModel оболочки, шаги видят её как FeatureHandle; переход и завершение —
 // News в Router оболочки.

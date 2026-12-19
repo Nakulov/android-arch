@@ -1,7 +1,8 @@
-package io.github.nakulov.strata.sample.wizard
+package io.github.nakulov.strata.sample.wizard.shell.feature.wizard.saving
 
 import io.github.nakulov.kotestkit.TestOptions
 import io.github.nakulov.kotestkit.shouldReturnTest
+import io.github.nakulov.strata.sample.wizard.shell.feature.wizard.model.WizardState
 import io.kotest.core.spec.style.BehaviorSpec
 
 class WizardSaverSpec : BehaviorSpec({

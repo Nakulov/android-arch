@@ -1,6 +1,7 @@
-package io.github.nakulov.strata.sample.wizard
+package io.github.nakulov.strata.sample.wizard.shell.feature.wizard.saving
 
 import io.github.nakulov.strata.core.saving.Saver
+import io.github.nakulov.strata.sample.wizard.shell.feature.wizard.model.WizardState
 import kotlinx.serialization.serializer
 
 // Состояние сохраняется как есть: после убийства процесса шаг мастера видит прежний счёт.

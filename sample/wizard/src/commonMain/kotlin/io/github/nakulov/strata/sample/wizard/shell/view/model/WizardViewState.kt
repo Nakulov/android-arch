@@ -1,4 +1,4 @@
-package io.github.nakulov.strata.sample.wizard
+package io.github.nakulov.strata.sample.wizard.shell.view.model
 
 import io.github.nakulov.strata.screen.view.ViewState
 

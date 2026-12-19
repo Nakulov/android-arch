@@ -113,7 +113,7 @@
   - [x] Приёмка
 - PR 3: оболочка `wizard` по правилу
   - [x] Задача 5: Модуль `wizard-api`
-  - [ ] Задача 6: `wizard` по правилу
+  - [x] Задача 6: `wizard` по правилу
   - [ ] Приёмка
 - PR 4: `session` по правилу
   - [ ] Задача 7: `session` по правилу
@@ -649,10 +649,10 @@ standards {
 - Изменить: `WizardScreens.kt`, тест `ResultTestScreen.kt`, два `DemoScreens.kt` — новые маршруты
 - Остаются в корне тестов: `WizardScreensSpec.kt`, `WizardScreensSpecData.kt`, `HostTestRoute.kt`
 
-- [ ] 1. Тест: перенести спеки и сменить маршруты, проверки прежние
+- [x] 1. Тест: перенести спеки и сменить маршруты, проверки прежние
   - `WizardFeatureSpec.kt`, `WizardRouterSpec.kt`: `WizardRoute.Second` → `WizardStepRoute.Second`, импорт `io.github.nakulov.strata.sample.wizard.step.router.WizardStepRoute`.
   - `ResultTestScreen.kt`: `WizardRoute.Container` → `WizardRoute`, импорт `io.github.nakulov.strata.sample.wizard.shell.router.WizardRoute`.
-- [ ] 2. Минимальный код: перенести файлы, затем правки
+- [x] 2. Минимальный код: перенести файлы, затем правки
 
 `shell/router/WizardRoute.kt`:
 ```kotlin
@@ -796,9 +796,9 @@ private fun createContainer(): ScreenFactory<WizardRoute> {
 ```
 
   - Оба `DemoScreens.kt`: импорт `…wizard.WizardRoute` → `…wizard.shell.router.WizardRoute`; `WizardRoute.Container` → `WizardRoute`.
-- [ ] 3. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:app-desktop:check :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:app-desktop:check :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Приёмка
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`

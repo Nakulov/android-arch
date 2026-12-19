@@ -1,5 +1,6 @@
-package io.github.nakulov.strata.sample.wizard
+package io.github.nakulov.strata.sample.wizard.shell.router
 
+import io.github.nakulov.strata.navigation.Route
 import io.github.nakulov.strata.navigation.command.NavigationCommand
 import io.github.nakulov.strata.navigation.holder.Navigator
 import io.github.nakulov.strata.sample.wizard.api.model.WizardResult
@@ -23,7 +24,7 @@ internal class WizardRouter(
         }
     }
 
-    private fun openStep(step: WizardRoute) {
+    private fun openStep(step: Route) {
         navigator.execute(NavigationCommand.OnChild(command = NavigationCommand.Push(route = step)))
     }
 

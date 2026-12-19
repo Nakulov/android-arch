@@ -1,4 +1,4 @@
-package io.github.nakulov.strata.sample.wizard
+package io.github.nakulov.strata.sample.wizard.step
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -15,6 +15,10 @@ import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.nakulov.strata.core.FeatureHandle
 import io.github.nakulov.strata.core.accept
+import io.github.nakulov.strata.sample.wizard.shell.feature.wizard.model.WizardAction
+import io.github.nakulov.strata.sample.wizard.shell.feature.wizard.model.WizardState
+import io.github.nakulov.strata.sample.wizard.shell.viewmodel.WizardViewModel
+import io.github.nakulov.strata.sample.wizard.step.router.WizardStepRoute
 import io.github.nakulov.strata.screen.viewmodel.requireViewModel
 
 private const val STEP_PADDING = 16
@@ -29,7 +33,7 @@ private const val FINISH_SUFFIX = " · готово"
 @Composable
 internal fun WizardStep(
     title: String,
-    next: WizardRoute?,
+    next: WizardStepRoute?,
     parent: ViewModelStoreOwner,
 ) {
     val handle = remember(parent) {
@@ -50,7 +54,7 @@ internal fun WizardStep(
     }
 }
 
-private fun goNext(handle: FeatureHandle<WizardAction, WizardState>, next: WizardRoute?) {
+private fun goNext(handle: FeatureHandle<WizardAction, WizardState>, next: WizardStepRoute?) {
     if (next == null) {
         handle.accept(WizardAction.Finish)
     } else {

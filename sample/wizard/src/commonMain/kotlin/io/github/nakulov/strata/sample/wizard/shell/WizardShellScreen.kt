@@ -1,6 +1,11 @@
-package io.github.nakulov.strata.sample.wizard
+package io.github.nakulov.strata.sample.wizard.shell
 
 import io.github.nakulov.strata.navigation.holder.Navigator
+import io.github.nakulov.strata.sample.wizard.shell.feature.wizard.WizardFeature
+import io.github.nakulov.strata.sample.wizard.shell.router.WizardRouter
+import io.github.nakulov.strata.sample.wizard.shell.view.WizardShellView
+import io.github.nakulov.strata.sample.wizard.shell.view.model.WizardViewState
+import io.github.nakulov.strata.sample.wizard.shell.viewmodel.WizardViewModel
 import io.github.nakulov.strata.screen.host.StrataScreen
 import io.github.nakulov.strata.screen.log.StrataScreenLogger
 import io.github.nakulov.strata.screen.news.NoEvents
