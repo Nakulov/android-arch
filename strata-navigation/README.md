@@ -52,7 +52,8 @@ val screens = Screens(
 
 ```kotlin
 container<AppRoute.Tabs>(tabsFunction = { _ -> listOf(AppRoute.List, AppRoute.Settings) }) { _, scope ->
-    TabsShell(scope)
+    val tabsScreen = remember { TabsScreen() }
+    tabsScreen.Content(scope)
 }
 container<AppRoute.EditFlow, EditResult>(
     tabsFunction = { route -> listOf(AppRoute.EditStep(id = route.itemId)) },
@@ -64,25 +65,27 @@ container<AppRoute.EditFlow, EditResult>(
 `Modifier.containerPanel(scope)`, стоит на месте. Диалог из вкладки — поверх, без оболочки; вложенный контейнер —
 оболочка в оболочке.
 
+Оболочка — экран контейнера `StrataContainerScreen` из `strata-screen`, `scope` приходит в его View. Вёрстка:
+
 ```kotlin
-@Composable
-fun TabsShell(scope: ContainerScope) {
-    val navigator = LocalNavigator.current
-    Column {
-        Box(modifier = Modifier.weight(1f)) {
-            scope.Content()
-        }
-        Row(modifier = Modifier.containerPanel(scope)) {
-            scope.tabs.forEach { tab ->
-                TabButton(
-                    isSelected = tab == scope.activeTab,
-                    onClickAction = { navigator.execute(NavigationCommand.SelectTab(tab = tab)) },
-                )
-            }
+Column {
+    Box(modifier = Modifier.weight(1f)) {
+        scope.Content()
+    }
+    Row(modifier = Modifier.containerPanel(scope)) {
+        scope.tabs.forEach { tab ->
+            TabButton(
+                isSelected = tab == scope.activeTab,
+                onClickAction = { actions.selectTab(tab) },
+            )
         }
     }
 }
 ```
+
+Тап по вкладке — действие → News → Router контейнера → `NavigationCommand.SelectTab(tab)`. Navigator
+записи-контейнера выбирает вкладку в своём стеке, повторный выбор активной — корень вкладки. Экран целиком — раздел
+«Контейнер с вкладками» в README `strata-screen`.
 
 `scope.shownRoutes` — маршруты стека контейнера, видимые внутри оболочки: один экран или несколько рядом, если так
 решила `SceneStrategy`. Вложенный контейнер — своим маршрутом, диалог не входит. Ширину окна навигация не знает —
@@ -97,12 +100,9 @@ if (scope.activeTab in scope.shownRoutes) {
 На узком окне панель уезжает вместе со списком и возвращается с ним. Корень вкладки заменён (`Replace`, `NewStack`) —
 проверяется конкретный маршрут: `AppRoute.List in scope.shownRoutes`.
 
-Оболочка без логики — простой composable, как выше: Navigator записи-контейнера выбирает вкладку в своём стеке,
-повторный тап по активной — корень вкладки. Оболочка со своей логикой — `StrataScreen`: тап → действие → News →
-Router контейнера → `SelectTab(tab)`. Вкладки и активная вкладка идут в её View из `scope`, мимо `ViewState`, —
-осознанное исключение: источник правды — дерево, подсветка не отстаёт от экрана. У записи-контейнера нет
-`rememberSaveable`: во время перехода оболочка рисуется в двух сценах сразу. Состояние оболочки — из дерева или
-ViewModel контейнера.
+Вкладки и активная вкладка идут во View оболочки из `scope`, мимо `ViewState`, — осознанное исключение: источник
+правды — дерево, подсветка не отстаёт от экрана. У записи-контейнера нет `rememberSaveable`: во время перехода
+оболочка рисуется в двух сценах сразу. Состояние оболочки — из дерева или ViewModel контейнера.
 
 Шаг мастера получает хранилище ViewModel ближайшего контейнера вторым параметром — `parent`, и шаг-диалог тоже:
 

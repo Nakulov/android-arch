@@ -122,11 +122,11 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: экран контейнера в `strata-screen`
-  - [ ] Задача 1: Общая часть хостов экрана
-  - [ ] Задача 2: `StrataContainerScreen` и `StrataContainerView`
-  - [ ] Задача 3: Сообщения называют экран контейнера
-  - [ ] Задача 4: Документация экрана контейнера
-  - [ ] Приёмка
+  - [x] Задача 1: Общая часть хостов экрана
+  - [x] Задача 2: `StrataContainerScreen` и `StrataContainerView`
+  - [x] Задача 3: Сообщения называют экран контейнера
+  - [x] Задача 4: Документация экрана контейнера
+  - [x] Приёмка
 - PR 2: мастер на экране контейнера
   - [ ] Задача 5: Оболочка мастера
   - [ ] Задача 6: SCREEN-2 без composable-оболочки
@@ -160,8 +160,8 @@
 - Создать: `<screen>/host/RememberConnectedViewModel.kt` — ViewModel, Router, видимость, результат
 - Изменить: `<screen>/view/StrataView.kt`, `<screen>/host/StrataScreen.kt` — вызывают общую часть
 
-- [ ] 1. Тест: новый не нужен — поведение закрыто прежними спеками `strata-screen`, их не трогать.
-- [ ] 2. Минимальный код.
+- [x] 1. Тест: новый не нужен — поведение закрыто прежними спеками `strata-screen`, их не трогать.
+- [x] 2. Минимальный код.
 
   `<screen>/view/EventsEffect.kt`:
   ```kotlin
@@ -333,9 +333,9 @@
           )
       }
   ```
-- [ ] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*StrataScreenSpec*' --tests '*StrataViewSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL` (дампы API не изменились)
-- [ ] 5. Коммит: «Общая часть хостов экрана вынесена из StrataScreen и StrataView»
+- [x] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*StrataScreenSpec*' --tests '*StrataViewSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL` (дампы API не изменились)
+- [x] 5. Коммит: «Общая часть хостов экрана вынесена из StrataScreen и StrataView»
 
 ### Задача 2: `StrataContainerScreen` и `StrataContainerView`
 - Создать: `<screen>/host/StrataContainerScreen.kt`, `<screen>/view/StrataContainerView.kt`
@@ -347,7 +347,7 @@
 
 Отдельной спеки `StrataContainerView` нет: `ContainerScope` вне хоста не создать, View проверяется через экран.
 
-- [ ] 1. Тест: вкладку сменили News; вкладку сменили мимо фичи (ViewModel та же); результат диалога; вложенный экран над панелью находит ViewModel.
+- [x] 1. Тест: вкладку сменили News; вкладку сменили мимо фичи (ViewModel та же); результат диалога; вложенный экран над панелью находит ViewModel.
 
   `ScreenTestRoute.kt` — после `Picker`:
   ```kotlin
@@ -664,7 +664,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код.
+- [x] 2. Минимальный код.
 
   `<screen>/view/StrataContainerView.kt`:
   ````kotlin
@@ -867,22 +867,22 @@
   + * Экран открывается навигацией Strata. Для контейнера с вкладками или шагами есть [StrataContainerScreen], для целой
   + * Activity — `StrataActivity`.
   ```
-- [ ] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*StrataContainerScreenSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-screen:updateLegacyAbi` — `BUILD SUCCESSFUL`; в обоих `strata-screen.api` только добавленные строки: классы `StrataContainerScreen` и `StrataContainerView`. Есть удалённые или изменённые — остановиться: нарушено ограничение.
-- [ ] 5. Запустить `./gradlew :strata-screen:check` отдельным запуском — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит: «Экран контейнера StrataContainerScreen»
+- [x] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*StrataContainerScreenSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-screen:updateLegacyAbi` — `BUILD SUCCESSFUL`; в обоих `strata-screen.api` только добавленные строки: классы `StrataContainerScreen` и `StrataContainerView`. Есть удалённые или изменённые — остановиться: нарушено ограничение.
+- [x] 5. Запустить `./gradlew :strata-screen:check` отдельным запуском — `BUILD SUCCESSFUL`
+- [x] 6. Коммит: «Экран контейнера StrataContainerScreen»
 
 ### Задача 3: Сообщения называют экран контейнера
 - Изменить: `<screenCommonTest>/viewmodel/RequireViewModelSpecData.kt:3` — ожидаемое сообщение
 - Изменить: `<screen>/viewmodel/RequireViewModel.kt:9` — сообщение и KDoc
 - Изменить: `<screen>/viewmodel/StrataScreenHostApi.kt` — KDoc и сообщение
 
-- [ ] 1. Падающий тест: ViewModel контейнера не создана. `RequireViewModelSpecData.kt`:
+- [x] 1. Падающий тест: ViewModel контейнера не создана. `RequireViewModelSpecData.kt`:
   ```kotlin
   const val NOT_CREATED_MESSAGE = "ViewModel контейнера не создана: оболочка мастера — StrataContainerScreen"
   ```
-- [ ] 2. Запустить `./gradlew :strata-screen:desktopTest --tests '*RequireViewModelSpec*'` — падает: `Unexpected exception message: expected:<"…оболочка мастера — StrataContainerScreen"> but was:<"…оболочка мастера — StrataScreen">`
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `./gradlew :strata-screen:desktopTest --tests '*RequireViewModelSpec*'` — падает: `Unexpected exception message: expected:<"…оболочка мастера — StrataContainerScreen"> but was:<"…оболочка мастера — StrataScreen">`
+- [x] 3. Минимальный код.
 
   `RequireViewModel.kt`:
   ```diff
@@ -903,17 +903,17 @@
   -    message = "Служебный вызов хоста экрана: StrataScreen, StrataActivity, strata-screen-test",
   +    message = "Служебный вызов хоста экрана: StrataScreen, StrataContainerScreen, StrataActivity, strata-screen-test",
   ```
-- [ ] 4. Запустить `./gradlew :strata-screen:desktopTest --tests '*RequireViewModelSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит: «Сообщения strata-screen называют экран контейнера»
+- [x] 4. Запустить `./gradlew :strata-screen:desktopTest --tests '*RequireViewModelSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит: «Сообщения strata-screen называют экран контейнера»
 
 ### Задача 4: Документация экрана контейнера
 - Изменить: `strata-screen/README.md` — раздел «Контейнер с вкладками», хосты, мастер
 - Изменить: `strata-navigation/README.md:47-105` — норма для оболочки
 - Изменить: `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/screen/ContainerScope.kt` — KDoc
 
-- [ ] 1. Тест: не применим — только документация.
-- [ ] 2. Правки.
+- [x] 1. Тест: не применим — только документация.
+- [x] 2. Правки.
 
   `strata-screen/README.md` — хосты:
   ```diff
@@ -1059,14 +1059,14 @@
    * }
    * ```
   ````
-- [ ] 3. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит: «Документация экрана контейнера»
+- [x] 3. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит: «Документация экрана контейнера»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-screen:check :strata-navigation:check :strata-screen-test:check :sample:wizard:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: контейнер можно написать наследником `StrataContainerScreen`
-- [ ] Крайние случаи обработаны: вкладку сменили мимо фичи; вложенный экран выше панели; результат диалога над контейнером
-- [ ] В дампах API нет удалённых и изменённых строк
+- [x] Запустить `./gradlew :strata-screen:check :strata-navigation:check :strata-screen-test:check :sample:wizard:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: контейнер можно написать наследником `StrataContainerScreen`
+- [x] Крайние случаи обработаны: вкладку сменили мимо фичи; вложенный экран выше панели; результат диалога над контейнером
+- [x] В дампах API нет удалённых и изменённых строк
 
 ## PR 2: мастер на экране контейнера
 **Объём:** `sample/wizard` — оболочка; `screen-layout.md` — правило; 5 файлов и 1 удалённый
