@@ -1,4 +1,4 @@
-package io.github.nakulov.strata.sample.palette
+package io.github.nakulov.strata.sample.palette.main.feature.palette.model
 
 import io.github.nakulov.strata.core.action.Action
 import io.github.nakulov.strata.core.action.Wish

@@ -1,4 +1,4 @@
-package io.github.nakulov.strata.sample.palette
+package io.github.nakulov.strata.sample.palette.main.view.model
 
 import io.github.nakulov.strata.screen.view.ViewState
 

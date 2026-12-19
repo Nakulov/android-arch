@@ -1,7 +1,9 @@
-package io.github.nakulov.strata.sample.palette
+package io.github.nakulov.strata.sample.palette.main.feature.palette
 
 import io.github.nakulov.strata.core.actor.Actor
 import io.github.nakulov.strata.core.actor.Strategy
+import io.github.nakulov.strata.sample.palette.main.feature.palette.model.PaletteAction
+import io.github.nakulov.strata.sample.palette.main.feature.palette.model.PaletteState
 import kotlinx.coroutines.flow.flowOf
 
 // Пример без загрузки: Effect — само действие.

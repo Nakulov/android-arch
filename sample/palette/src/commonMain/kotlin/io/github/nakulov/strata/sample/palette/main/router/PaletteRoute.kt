@@ -1,4 +1,4 @@
-package io.github.nakulov.strata.sample.palette
+package io.github.nakulov.strata.sample.palette.main.router
 
 import io.github.nakulov.strata.navigation.Route
 import kotlinx.serialization.SerialName

@@ -109,8 +109,8 @@
   - [x] Задача 3: `sheet` по правилу
   - [x] Приёмка
 - PR 2: `palette` по правилу
-  - [ ] Задача 4: `palette` по правилу
-  - [ ] Приёмка
+  - [x] Задача 4: `palette` по правилу
+  - [x] Приёмка
 - PR 3: оболочка `wizard` по правилу
   - [ ] Задача 5: Модуль `wizard-api`
   - [ ] Задача 6: `wizard` по правилу
@@ -507,8 +507,8 @@ fun createSheetScreens(): Set<ScreenFactory<*>> {
 
 - Изменить: `PaletteScreens.kt` и тест `PaletteScreensSpec.kt` в корне, два `DemoScreens.kt` — импорты
 
-- [ ] 1. Тест: перенести спеки; в `PaletteScreensSpec.kt` добавить импорт `io.github.nakulov.strata.sample.palette.main.router.PaletteRoute`
-- [ ] 2. Минимальный код: перенести файлы; в `PaletteScreens.kt` добавить импорты
+- [x] 1. Тест: перенести спеки; в `PaletteScreensSpec.kt` добавить импорт `io.github.nakulov.strata.sample.palette.main.router.PaletteRoute`
+- [x] 2. Минимальный код: перенести файлы; в `PaletteScreens.kt` добавить импорты
 
 ```kotlin
 import io.github.nakulov.strata.sample.palette.main.PaletteScreen
@@ -516,14 +516,14 @@ import io.github.nakulov.strata.sample.palette.main.router.PaletteRoute
 ```
 
   В обоих `DemoScreens.kt` импорт `…palette.PaletteRoute` заменить на `…palette.main.router.PaletteRoute`.
-- [ ] 3. Запустить `./gradlew :sample:palette:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:app-desktop:check :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :sample:palette:check` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:app-desktop:check :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: в корне `palette` остался только `PaletteScreens.kt`
-- [ ] Крайние случаи обработаны: содержимое перенесённых файлов, кроме `package` и `import`, не менялось
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: в корне `palette` остался только `PaletteScreens.kt`
+- [x] Крайние случаи обработаны: содержимое перенесённых файлов, кроме `package` и `import`, не менялось
 
 ## PR 3: оболочка `wizard` по правилу
 **Объём:** `sample/wizard-api` — результат; `sample/wizard` — раскладка и маршруты; ≈ 18 файлов без чистых переносов

@@ -1,6 +1,12 @@
-package io.github.nakulov.strata.sample.palette
+package io.github.nakulov.strata.sample.palette.main
 
 import io.github.nakulov.strata.navigation.holder.Navigator
+import io.github.nakulov.strata.sample.palette.main.feature.palette.PaletteFeature
+import io.github.nakulov.strata.sample.palette.main.router.PaletteRouter
+import io.github.nakulov.strata.sample.palette.main.view.PaletteActions
+import io.github.nakulov.strata.sample.palette.main.view.PaletteView
+import io.github.nakulov.strata.sample.palette.main.view.model.PaletteViewState
+import io.github.nakulov.strata.sample.palette.main.viewmodel.PaletteViewModel
 import io.github.nakulov.strata.sample.picker.api.PickerContract
 import io.github.nakulov.strata.screen.host.StrataScreen
 import io.github.nakulov.strata.screen.log.StrataScreenLogger

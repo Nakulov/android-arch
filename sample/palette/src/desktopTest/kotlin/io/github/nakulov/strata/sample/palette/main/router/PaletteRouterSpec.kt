@@ -1,9 +1,10 @@
-package io.github.nakulov.strata.sample.palette
+package io.github.nakulov.strata.sample.palette.main.router
 
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
 import io.github.nakulov.strata.navigation.test.FakeContractRoute
 import io.github.nakulov.strata.navigation.test.RecordingNavigator
+import io.github.nakulov.strata.sample.palette.main.view.PaletteActions
 import io.github.nakulov.strata.sample.picker.api.PickerContract
 import io.github.nakulov.strata.sample.picker.api.PickerResult
 import io.github.nakulov.strata.screen.log.StrataScreenLogger

@@ -10,8 +10,8 @@ import io.github.nakulov.strata.navigation.screen.screen
 import io.github.nakulov.strata.sample.app.android.counter.CounterScreen
 import io.github.nakulov.strata.sample.list.detail.createListDetailScreens
 import io.github.nakulov.strata.sample.list.detail.navigation.ListDetailRoute
-import io.github.nakulov.strata.sample.palette.PaletteRoute
 import io.github.nakulov.strata.sample.palette.createPaletteScreens
+import io.github.nakulov.strata.sample.palette.main.router.PaletteRoute
 import io.github.nakulov.strata.sample.picker.createPickerContract
 import io.github.nakulov.strata.sample.picker.createPickerScreens
 import io.github.nakulov.strata.sample.sheet.createSheetScreens

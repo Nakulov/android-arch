@@ -1,4 +1,4 @@
-package io.github.nakulov.strata.sample.palette
+package io.github.nakulov.strata.sample.palette.main.router
 
 import io.github.nakulov.strata.screen.news.NavigationNews
 
