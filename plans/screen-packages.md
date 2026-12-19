@@ -130,7 +130,7 @@
   - [x] Приёмка
 - PR 8: `payment` по правилу
   - [x] Задача 12: `payment` по правилу
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 9: `payment` отдельным модулем
   - [ ] Задача 13: Модуль `payment` со спеками
   - [ ] Приёмка
@@ -2078,9 +2078,9 @@ internal fun PaymentConfirm() {
 - [x] 3. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: в корне `payment` только `PaymentContract.kt`, импорта `DemoScreen` нет
-- [ ] Крайние случаи обработаны: отмена и «назад» дают `null`; в `main/` и `confirm/` нет импорта `PaymentContract`
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: в корне `payment` только `PaymentContract.kt`, импорта `DemoScreen` нет
+- [x] Крайние случаи обработаны: отмена и «назад» дают `null`; в `main/` и `confirm/` нет импорта `PaymentContract`
 
 ## PR 9: `payment` отдельным модулем
 **Объём:** `sample/payment` — модуль и спеки; `sample/app-android` — подключение; ≈ 14 файлов без чистых переносов
