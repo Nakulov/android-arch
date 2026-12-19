@@ -104,7 +104,7 @@
   - [x] Задача 15: ViewModel экрана
   - [x] Задача 16: News, View и лог
   - [x] Задача 17: хосты экрана; проверка модуля
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 7: `strata-screen-test` описан, проверка действует на всех модулях
   - [ ] Задача 18: сценарий экрана; проверка модуля
   - [ ] Приёмка
@@ -3199,9 +3199,9 @@ public abstract class StrataActivity<
 - [x] 4. Коммит «KDoc strata-screen описан по правилу, его наличие проверяет detekt»
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `strata-screen` в списке `documentedModules`, находок правил `comments` нет ни в `detektMainDesktop`, ни в `detektMainAndroid`
-- [ ] Крайние случаи обработаны: у методов жизненного цикла ViewModel описано, когда и сколько раз они вызываются
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `strata-screen` в списке `documentedModules`, находок правил `comments` нет ни в `detektMainDesktop`, ни в `detektMainAndroid`
+- [x] Крайние случаи обработаны: у методов жизненного цикла ViewModel описано, когда и сколько раз они вызываются
 
 ## PR 7: `strata-screen-test` описан, проверка действует на всех модулях
 **Объём:** 3 файла `strata-screen-test` — KDoc; `detekt-project.yml` — последний модуль в списке; ≈ 4 файла
