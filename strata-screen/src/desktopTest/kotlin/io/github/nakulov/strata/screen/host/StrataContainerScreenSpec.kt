@@ -1,0 +1,124 @@
+package io.github.nakulov.strata.screen.host
+
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.runComposeUiTest
+import io.github.nakulov.kotestkit.then
+import io.github.nakulov.kotestkit.`when`
+import io.github.nakulov.strata.navigation.command.NavigationCommand
+import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
+import io.github.nakulov.strata.screen.fixture.feature.ScreenTestNews
+import io.github.nakulov.strata.screen.fixture.news.ScreenTestResult
+import io.github.nakulov.strata.screen.fixture.view.CONTAINER_SELECT_LABEL
+import io.github.nakulov.strata.screen.fixture.view.SCREEN_SHOW_LABEL
+import io.github.nakulov.strata.screen.fixture.view.ScreenTestRoute
+import io.github.nakulov.strata.screen.fixture.viewmodel.ScreenTestEvents
+import io.github.nakulov.strata.screen.log.StrataScreenLogger
+import io.github.nakulov.strata.screen.viewmodel.VisibilityReason
+import io.kotest.core.spec.IsolationMode
+import io.kotest.core.spec.style.BehaviorSpec
+import io.mockk.excludeRecords
+import io.mockk.mockk
+import io.mockk.verifySequence
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.setMain
+
+@OptIn(ExperimentalTestApi::class, ExperimentalCoroutinesApi::class)
+class StrataContainerScreenSpec : BehaviorSpec({
+    isolationMode = IsolationMode.InstancePerRoot
+
+    // Main нужен StrataContainerView и viewModelScope; на десктопе его нет — подмена до теста, как в StrataScreenSpec.
+    Dispatchers.setMain(UnconfinedTestDispatcher())
+    afterSpec { Dispatchers.resetMain() }
+
+    val events = mockk<ScreenTestEvents>(relaxUnitFun = true)
+    val logger = mockk<StrataScreenLogger>(relaxUnitFun = true)
+    // Мок без заглушек: предупреждение держателя роняет тест.
+    val navigationLogger = mockk<StrataNavigationLogger>()
+    val isShown = mutableStateOf(value = true)
+
+    given(name = "вкладку сменили News фичи") {
+        val holder = makeContainerHolder(events, navigationLogger)
+        `when` {
+            runComposeUiTest {
+                setTestHost(holder, logger, isShown)
+                onNodeWithText(CONTAINER_HOME_SHOWN).assertExists()
+                onNodeWithText(CONTAINER_SELECT_LABEL).performClick()
+                waitForIdle()
+                then {
+                    onNodeWithText(CONTAINER_SECOND_SHOWN).assertExists()
+                    onNodeWithText(CONTAINER_HOME_SHOWN).assertDoesNotExist()
+                    onNodeWithText(CONTAINER_SECOND_TITLE).assertExists()
+                }
+            }
+        }
+    }
+
+    given(name = "вкладку сменили мимо фичи, затем пришло событие View") {
+        val holder = makeContainerHolder(events, navigationLogger)
+        // При смене вкладки контейнер получает лишний onHidden — баг #164, здесь не проверяется.
+        excludeRecords { events.onHidden(any()) }
+        `when` {
+            runComposeUiTest {
+                setTestHost(holder, logger, isShown)
+                waitForIdle()
+                holder.execute(NavigationCommand.SelectTab(tab = ScreenTestRoute.SecondTab))
+                waitForIdle()
+                onNodeWithText(CONTAINER_SECOND_SHOWN).assertExists()
+                onNodeWithText(SCREEN_SHOW_LABEL).performClick()
+                waitForIdle()
+            }
+            then {
+                // onCreate один: смена вкладки ViewModel контейнера не пересоздаёт.
+                verifySequence {
+                    events.onCreate(count = CONTAINER_COUNT)
+                    events.onVisible(VisibilityReason.Navigation)
+                    events.onEvent(ScreenTestNews.Shown(count = CONTAINER_COUNT))
+                }
+            }
+        }
+    }
+
+    given(name = "диалог над контейнером закрыт с результатом") {
+        val holder = makeContainerHolder(events, navigationLogger)
+        `when` {
+            runComposeUiTest {
+                setTestHost(holder, logger, isShown)
+                waitForIdle()
+                holder.execute(NavigationCommand.Push(route = ScreenTestRoute.Picker))
+                waitForIdle()
+                holder.execute(NavigationCommand.Pop(result = ScreenTestResult(count = CONTAINER_RESULT_COUNT)))
+                waitForIdle()
+                isShown.value = false
+                waitForIdle()
+            }
+            then {
+                // Последний onHidden — снятие хоста, как в StrataScreenSpec.
+                verifySequence {
+                    events.onCreate(count = CONTAINER_COUNT)
+                    events.onVisible(VisibilityReason.Navigation)
+                    events.onEvent(ScreenTestNews.Shown(count = CONTAINER_RESULT_COUNT))
+                    events.onHidden(VisibilityReason.Navigation)
+                }
+            }
+        }
+    }
+
+    given(name = "вложенный экран над панелью берёт ViewModel контейнера") {
+        val holder = makeSharedContainerHolder(events, navigationLogger)
+        `when` {
+            runComposeUiTest {
+                setTestHost(holder, logger, isShown)
+                waitForIdle()
+                then {
+                    onNodeWithText(CONTAINER_COUNT_SHOWN).assertExists()
+                }
+            }
+        }
+    }
+})

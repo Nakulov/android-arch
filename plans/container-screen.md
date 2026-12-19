@@ -123,7 +123,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: экран контейнера в `strata-screen`
   - [x] Задача 1: Общая часть хостов экрана
-  - [ ] Задача 2: `StrataContainerScreen` и `StrataContainerView`
+  - [x] Задача 2: `StrataContainerScreen` и `StrataContainerView`
   - [ ] Задача 3: Сообщения называют экран контейнера
   - [ ] Задача 4: Документация экрана контейнера
   - [ ] Приёмка
@@ -347,7 +347,7 @@
 
 Отдельной спеки `StrataContainerView` нет: `ContainerScope` вне хоста не создать, View проверяется через экран.
 
-- [ ] 1. Тест: вкладку сменили News; вкладку сменили мимо фичи (ViewModel та же); результат диалога; вложенный экран над панелью находит ViewModel.
+- [x] 1. Тест: вкладку сменили News; вкладку сменили мимо фичи (ViewModel та же); результат диалога; вложенный экран над панелью находит ViewModel.
 
   `ScreenTestRoute.kt` — после `Picker`:
   ```kotlin
@@ -664,7 +664,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код.
+- [x] 2. Минимальный код.
 
   `<screen>/view/StrataContainerView.kt`:
   ````kotlin
@@ -867,10 +867,10 @@
   + * Экран открывается навигацией Strata. Для контейнера с вкладками или шагами есть [StrataContainerScreen], для целой
   + * Activity — `StrataActivity`.
   ```
-- [ ] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*StrataContainerScreenSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-screen:updateLegacyAbi` — `BUILD SUCCESSFUL`; в обоих `strata-screen.api` только добавленные строки: классы `StrataContainerScreen` и `StrataContainerView`. Есть удалённые или изменённые — остановиться: нарушено ограничение.
-- [ ] 5. Запустить `./gradlew :strata-screen:check` отдельным запуском — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит: «Экран контейнера StrataContainerScreen»
+- [x] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*StrataContainerScreenSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-screen:updateLegacyAbi` — `BUILD SUCCESSFUL`; в обоих `strata-screen.api` только добавленные строки: классы `StrataContainerScreen` и `StrataContainerView`. Есть удалённые или изменённые — остановиться: нарушено ограничение.
+- [x] 5. Запустить `./gradlew :strata-screen:check` отдельным запуском — `BUILD SUCCESSFUL`
+- [x] 6. Коммит: «Экран контейнера StrataContainerScreen»
 
 ### Задача 3: Сообщения называют экран контейнера
 - Изменить: `<screenCommonTest>/viewmodel/RequireViewModelSpecData.kt:3` — ожидаемое сообщение

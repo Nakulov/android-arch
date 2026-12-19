@@ -16,7 +16,8 @@ import kotlin.reflect.KClass
  * Базовый класс экрана: создаёт и связывает ViewModel, Router и View.
  *
  * ### Когда
- * Экран открывается навигацией Strata. Для целой Activity есть `StrataActivity`.
+ * Экран открывается навигацией Strata. Для контейнера с вкладками или шагами есть [StrataContainerScreen], для целой
+ * Activity — `StrataActivity`.
  *
  * ### Как работает
  * ViewModel живёт, пока экран есть в стеке. Экран сообщает ей о видимости, а Router передаёт результат закрытого

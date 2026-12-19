@@ -18,6 +18,15 @@ public abstract class io/github/nakulov/strata/screen/host/StrataActivity : andr
 	protected final fun onCreate (Landroid/os/Bundle;)V
 }
 
+public abstract class io/github/nakulov/strata/screen/host/StrataContainerScreen {
+	public static final field $stable I
+	public fun <init> (Lkotlin/reflect/KClass;)V
+	public final fun Content (Lio/github/nakulov/strata/navigation/screen/ContainerScope;Landroidx/compose/runtime/Composer;I)V
+	public abstract fun createRouter (Lio/github/nakulov/strata/navigation/holder/Navigator;Lio/github/nakulov/strata/screen/log/StrataScreenLogger;)Lio/github/nakulov/strata/screen/news/Router;
+	public abstract fun createViewModel ()Lio/github/nakulov/strata/screen/viewmodel/StrataViewModel;
+	public abstract fun getView ()Lio/github/nakulov/strata/screen/view/StrataContainerView;
+}
+
 public abstract class io/github/nakulov/strata/screen/host/StrataScreen {
 	public static final field $stable I
 	public fun <init> (Lkotlin/reflect/KClass;)V
@@ -73,6 +82,13 @@ public final class io/github/nakulov/strata/screen/view/NoActions : io/github/na
 	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class io/github/nakulov/strata/screen/view/StrataContainerView {
+	public static final field $stable I
+	public fun <init> ()V
+	public abstract fun Content (Lio/github/nakulov/strata/navigation/screen/ContainerScope;Lio/github/nakulov/strata/screen/view/ViewState;Lio/github/nakulov/strata/screen/view/ViewActions;Landroidx/compose/runtime/Composer;I)V
+	public fun onEvent (Lio/github/nakulov/strata/screen/news/ViewNews;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
 public abstract class io/github/nakulov/strata/screen/view/StrataView {

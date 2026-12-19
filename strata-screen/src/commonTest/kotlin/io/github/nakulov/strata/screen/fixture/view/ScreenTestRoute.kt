@@ -20,4 +20,12 @@ sealed interface ScreenTestRoute : Route {
     @Serializable
     @SerialName("picker")
     data object Picker : ScreenTestRoute, ResultRoute<ScreenTestResult>
+
+    @Serializable
+    @SerialName("container")
+    data object Container : ScreenTestRoute
+
+    @Serializable
+    @SerialName("second_tab")
+    data object SecondTab : ScreenTestRoute
 }
