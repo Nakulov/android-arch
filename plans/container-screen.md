@@ -122,7 +122,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: экран контейнера в `strata-screen`
-  - [ ] Задача 1: Общая часть хостов экрана
+  - [x] Задача 1: Общая часть хостов экрана
   - [ ] Задача 2: `StrataContainerScreen` и `StrataContainerView`
   - [ ] Задача 3: Сообщения называют экран контейнера
   - [ ] Задача 4: Документация экрана контейнера
@@ -160,8 +160,8 @@
 - Создать: `<screen>/host/RememberConnectedViewModel.kt` — ViewModel, Router, видимость, результат
 - Изменить: `<screen>/view/StrataView.kt`, `<screen>/host/StrataScreen.kt` — вызывают общую часть
 
-- [ ] 1. Тест: новый не нужен — поведение закрыто прежними спеками `strata-screen`, их не трогать.
-- [ ] 2. Минимальный код.
+- [x] 1. Тест: новый не нужен — поведение закрыто прежними спеками `strata-screen`, их не трогать.
+- [x] 2. Минимальный код.
 
   `<screen>/view/EventsEffect.kt`:
   ```kotlin
@@ -333,9 +333,9 @@
           )
       }
   ```
-- [ ] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*StrataScreenSpec*' --tests '*StrataViewSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL` (дампы API не изменились)
-- [ ] 5. Коммит: «Общая часть хостов экрана вынесена из StrataScreen и StrataView»
+- [x] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*StrataScreenSpec*' --tests '*StrataViewSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL` (дампы API не изменились)
+- [x] 5. Коммит: «Общая часть хостов экрана вынесена из StrataScreen и StrataView»
 
 ### Задача 2: `StrataContainerScreen` и `StrataContainerView`
 - Создать: `<screen>/host/StrataContainerScreen.kt`, `<screen>/view/StrataContainerView.kt`
