@@ -5,8 +5,6 @@ import io.github.nakulov.strata.navigation.screen.DialogPresentation
 import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import io.github.nakulov.strata.navigation.screen.Screens
 import io.github.nakulov.strata.navigation.screen.screen
-import io.github.nakulov.strata.sample.counter.api.CounterPickerContract
-import io.github.nakulov.strata.sample.counter.api.model.CounterPickerResult
 import io.github.nakulov.strata.sample.counter.createCounterScreens
 import io.github.nakulov.strata.sample.counter.main.router.CounterRoute
 import io.github.nakulov.strata.sample.list.detail.createListDetailScreens
@@ -46,11 +44,9 @@ fun createDemoScreens(): Screens {
         createHomeScreen(),
         createItemScreen(),
         createPickerScreen(),
-        createCounterPickerScreen(),
     )
-    // Контракты выбора приложение собирает само: палитра и счётчик видят только api выбора.
-    val moduleScreens = createPickerScreens() + createPaletteScreens(createPickerContract()) +
-        createCounterScreens(CounterPickerContract { _ -> DemoRoute.CounterPicker })
+    // Контракт выбора приложение собирает само: палитра видит только api выбора.
+    val moduleScreens = createPickerScreens() + createPaletteScreens(createPickerContract()) + createCounterScreens()
     val sampleScreens = createTabsScreens() + createWizardScreens() + createSheetScreens() +
         createListDetailScreens()
     return Screens(demoScreens + sampleScreens + moduleScreens)
@@ -94,18 +90,6 @@ private fun createPickerScreen(): ScreenFactory<DemoRoute.Picker> {
         DemoScreen(
             title = PICKER_TITLE,
             actions = mapOf(PICK + PICKED_ID to NavigationCommand.Pop(result = DemoResult(id = PICKED_ID))),
-        )
-    }
-}
-
-// Выбор числа для счётчика: тот же диалог, что у главного экрана, но с результатом контракта счётчика.
-private fun createCounterPickerScreen(): ScreenFactory<DemoRoute.CounterPicker> {
-    return screen<DemoRoute.CounterPicker, CounterPickerResult>(presentation = DialogPresentation()) { _ ->
-        DemoScreen(
-            title = PICKER_TITLE,
-            actions = mapOf(
-                PICK + PICKED_ID to NavigationCommand.Pop(result = CounterPickerResult(id = PICKED_ID)),
-            ),
         )
     }
 }

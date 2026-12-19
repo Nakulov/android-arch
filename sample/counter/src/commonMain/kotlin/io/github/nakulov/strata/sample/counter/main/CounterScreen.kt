@@ -1,7 +1,6 @@
 package io.github.nakulov.strata.sample.counter.main
 
 import io.github.nakulov.strata.navigation.holder.Navigator
-import io.github.nakulov.strata.sample.counter.api.CounterPickerContract
 import io.github.nakulov.strata.sample.counter.main.feature.counter.CounterFeature
 import io.github.nakulov.strata.sample.counter.main.router.CounterRouter
 import io.github.nakulov.strata.sample.counter.main.view.CounterActions
@@ -15,7 +14,6 @@ import io.github.nakulov.strata.screen.log.StrataScreenLogger
 import io.github.nakulov.strata.screen.view.StrataView
 
 internal class CounterScreen(
-    private val picker: CounterPickerContract,
     notice: SavedCountNotice,
 ) : StrataScreen<CounterViewState, CounterEvent, CounterActions, CounterRouter, CounterViewModel>(
     viewModelClass = CounterViewModel::class,
@@ -28,10 +26,6 @@ internal class CounterScreen(
     }
 
     override fun createRouter(navigator: Navigator, logger: StrataScreenLogger): CounterRouter {
-        return CounterRouter(
-            navigator,
-            logger,
-            picker,
-        )
+        return CounterRouter(navigator, logger)
     }
 }

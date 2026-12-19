@@ -6,10 +6,9 @@ plugins {
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            // ScreenFactory и Route — в API модуля: приложение кладёт фабрики в свой Screens; CounterPickerContract —
-            // в сигнатуре createCounterScreens.
+            // ScreenFactory и Route — в API модуля: приложение кладёт фабрики в свой Screens.
             api(projects.strataNavigation)
-            api(projects.sample.counterApi)
+            implementation(projects.sample.counterApi)
             implementation(projects.strataCore)
             implementation(projects.strataScreen)
             implementation(libs.compose.foundation)
@@ -40,6 +39,7 @@ kover {
                 classes(
                     "io.github.nakulov.strata.sample.counter.CounterScreensKt",
                     "io.github.nakulov.strata.sample.counter.CounterScreensKt\$*",
+                    "io.github.nakulov.strata.sample.counter.ComposableSingletons\$CounterScreensKt",
                 )
                 // Обёртка системного вызова без логики — тест проверял бы Android.
                 classes("io.github.nakulov.strata.sample.counter.main.view.ToastSavedCountNotice")
