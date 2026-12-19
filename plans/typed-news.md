@@ -101,7 +101,7 @@ PR 3:
   - [x] Задача 1: Маркер `News` в `strata-core`
   - [x] Задача 2: Типы получателей в `strata-screen`
   - [x] Задача 3: Фикстуры `strata-screen` отправляют `ScreenNews`
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 2: `StrataViewModel` принимает только News с получателем
   - [ ] Задача 4: `StrataViewModel` разводит `ScreenNews` без `else`
   - [ ] Задача 5: Документация экрана
@@ -299,9 +299,9 @@ PR 3:
 - [x] 6. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] У каждой News экрана есть тип получателя: `NavigationNews`, `ViewNews` и `FeatureNews` наследуют `ScreenNews`, `ScreenTestNews.Counted` — `FeatureNews`
-- [ ] Крайний случай: `NoEvents` не изменён и остаётся `ViewNews`
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] У каждой News экрана есть тип получателя: `NavigationNews`, `ViewNews` и `FeatureNews` наследуют `ScreenNews`, `ScreenTestNews.Counted` — `FeatureNews`
+- [x] Крайний случай: `NoEvents` не изменён и остаётся `ViewNews`
 
 ## PR 2: `StrataViewModel` принимает только News с получателем
 **Объём:** `StrataViewModel`, дампы API, фикстуры `strata-screen-test`, сэмпл `counter`, документация экрана; 11 файлов
