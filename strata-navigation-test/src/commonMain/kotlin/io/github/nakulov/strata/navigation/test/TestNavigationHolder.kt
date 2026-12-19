@@ -8,8 +8,24 @@ import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
 import io.github.nakulov.strata.navigation.screen.Screens
 
 /**
- * Держатель для теста навигации без Activity и окна: команды, «назад», результат — как у рабочего; дерево не
- * сохраняется. Для `StrataNavHost` в UI-тесте и проверки переходов.
+ * Создаёт держатель навигации для теста, без Activity и окна.
+ *
+ * ### Когда
+ * UI-тест рисует `StrataNavHost` или тест проверяет переходы между настоящими экранами.
+ *
+ * ### Как работает
+ * Команды, «назад» и результаты работают как обычно. Стек нигде не сохраняется.
+ *
+ * ### Пример
+ * ```
+ * val holder = testNavigationHolder(screens, start = SearchRoute, logger = logger)
+ * setContent { StrataNavHost(holder) }
+ * ```
+ *
+ * @param screens экраны, которые нужны тесту
+ * @param start маршрут первого экрана
+ * @param logger куда держатель пишет предупреждения; обычно мок, по нему проверяют отклонённые команды
+ * @return новый держатель с одним экраном [start]
  */
 @OptIn(StrataNavigationTestApi::class)
 public fun testNavigationHolder(

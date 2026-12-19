@@ -9,12 +9,8 @@ comments:
     includes: &documentedModules # KDOC-1; модуль добавляется, когда его публичный API описан целиком
       - '**/strata-core-test/src/*Main/**'
       - '**/strata-core/src/*Main/**'
-      - '**/strata-navigation/src/*Main/**/strata/navigation/*.kt'
-      - '**/strata-navigation/src/*Main/**/strata/navigation/command/**'
-      - '**/strata-navigation/src/*Main/**/strata/navigation/contract/**'
-      - '**/strata-navigation/src/*Main/**/strata/navigation/holder/**'
-      - '**/strata-navigation/src/*Main/**/strata/navigation/tree/**'
-      - '**/strata-navigation/src/*Main/**/strata/navigation/screen/**'
+      - '**/strata-navigation/src/*Main/**'
+      - '**/strata-navigation-test/src/*Main/**'
       - '**/strata-navigation-adaptive/src/*Main/**'
       - '**/strata-navigation-material3/src/*Main/**'
     excludes: []

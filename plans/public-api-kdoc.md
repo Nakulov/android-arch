@@ -97,7 +97,7 @@
   - [x] Приёмка
 - PR 5: хост навигации описан по правилу
   - [x] Задача 12: хост и его значения
-  - [ ] Задача 13: `strata-navigation-test`; проверка модулей
+  - [x] Задача 13: `strata-navigation-test`; проверка модулей
   - [ ] Задача 14: README навигации совпадает с кодом
   - [ ] Приёмка
 - PR 6: `strata-screen` описан по правилу
@@ -2302,7 +2302,7 @@ public fun interface StrataNavigationLogger {
 
 Тест — проверка detekt для обоих модулей.
 
-- [ ] 1. Применить KDoc (формат блоков: KDoc и строка кода, перед которой он стоит; прежний KDoc заменяется, остальное не меняется):
+- [x] 1. Применить KDoc (формат блоков: KDoc и строка кода, перед которой он стоит; прежний KDoc заменяется, остальное не меняется):
 
 `strata-navigation-test/src/commonMain/kotlin/io/github/nakulov/strata/navigation/test/FakeContractRoute.kt`
 ```kotlin
@@ -2385,15 +2385,15 @@ public class RecordingNavigator(
 @OptIn(StrataNavigationTestApi::class)
 ```
 
-- [ ] 2. В `detekt-project.yml` заменить в списке `documentedModules` шесть строк с пакетами `strata-navigation` на строки модулей:
+- [x] 2. В `detekt-project.yml` заменить в списке `documentedModules` шесть строк с пакетами `strata-navigation` на строки модулей:
 
 ```yaml
       - '**/strata-navigation/src/*Main/**'
       - '**/strata-navigation-test/src/*Main/**'
 ```
 
-- [ ] 3. Запустить `./gradlew :strata-navigation:check :strata-navigation-test:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит «KDoc strata-navigation-test описан по правилу, навигацию проверяет detekt»
+- [x] 3. Запустить `./gradlew :strata-navigation:check :strata-navigation-test:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит «KDoc strata-navigation-test описан по правилу, навигацию проверяет detekt»
 
 ### Задача 14: README навигации совпадает с кодом
 - Изменить: `strata-navigation/README.md:128` — восстановление стека и параметры хоста
