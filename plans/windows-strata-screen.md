@@ -131,7 +131,7 @@
   - [x] Задача 4: страница — экран с фичей
   - [x] Приёмка
 - PR 3: диалог на StrataScreen
-  - [ ] Задача 5: диалог — экран с фичей
+  - [x] Задача 5: диалог — экран с фичей
   - [ ] Приёмка
 - PR 4: восстановление фич до первого кадра
   - [ ] Задача 6: `restore` отдельно от `connect`
@@ -845,7 +845,7 @@ internal class PageScreen(
 
 Одной задачей — причина та же, что в задаче 4. До PR 5 `WindowsHome` открывает диалог через `Navigator`.
 
-- [ ] 1. Тесты. `WT/dialog/feature/dialog/DialogFeatureSpec.kt`:
+- [x] 1. Тесты. `WT/dialog/feature/dialog/DialogFeatureSpec.kt`:
 
 ```kotlin
 package io.github.nakulov.strata.sample.windows.dialog.feature.dialog
@@ -968,7 +968,7 @@ const val CLOSE_TEXT = "Закрыть"
     }
 ```
 
-- [ ] 2. Фича. `W/dialog/feature/dialog/model/DialogAction.kt`:
+- [x] 2. Фича. `W/dialog/feature/dialog/model/DialogAction.kt`:
 
 ```kotlin
 package io.github.nakulov.strata.sample.windows.dialog.feature.dialog.model
@@ -1038,7 +1038,7 @@ internal class DialogFeature :
     )
 ```
 
-- [ ] 3. Навигация и View. `W/dialog/router/DialogRoute.kt`:
+- [x] 3. Навигация и View. `W/dialog/router/DialogRoute.kt`:
 
 ```kotlin
 package io.github.nakulov.strata.sample.windows.dialog.router
@@ -1155,7 +1155,7 @@ internal class DialogView : StrataView<DialogViewState, NoEvents, DialogActions>
 }
 ```
 
-- [ ] 4. Сборка экрана. `W/dialog/viewmodel/DialogViewModel.kt`:
+- [x] 4. Сборка экрана. `W/dialog/viewmodel/DialogViewModel.kt`:
 
 ```kotlin
 package io.github.nakulov.strata.sample.windows.dialog.viewmodel
@@ -1249,8 +1249,8 @@ internal class DialogScreen :
         )
 ```
 
-- [ ] 5. Запустить `./gradlew :sample:windows:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — «Диалог примера окон — экран Strata с фичей»
+- [x] 5. Запустить `./gradlew :sample:windows:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — «Диалог примера окон — экран Strata с фичей»
 
 ### Приёмка
 - [ ] Запустить `./gradlew :sample:windows:check :sample:app-desktop:check` — `BUILD SUCCESSFUL`

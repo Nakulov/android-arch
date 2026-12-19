@@ -107,6 +107,21 @@ class WindowsScreensSpec : BehaviorSpec({
         }
     }
 
+    given(name = "диалог закрыт кнопкой") {
+        `when` {
+            runComposeUiTest {
+                setContent { StrataNavHost(holder) }
+                onNodeWithText(SHOW_DIALOG_TEXT).performClick()
+                onNodeWithText(CLOSE_TEXT).performClick()
+                waitForIdle()
+                then {
+                    onNodeWithText(DIALOG_TEXT).assertDoesNotExist()
+                    onNodeWithText(SHOW_DIALOG_TEXT).assertExists()
+                }
+            }
+        }
+    }
+
     given(name = "текст в поле ввода") {
         `when` {
             runComposeUiTest {
