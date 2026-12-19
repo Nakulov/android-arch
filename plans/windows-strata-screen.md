@@ -137,8 +137,8 @@
   - [x] Задача 6: `restore` отдельно от `connect`
   - [x] Приёмка
 - PR 5: главный экран на StrataScreen
-  - [ ] Задача 7: главный экран — экран с фичей
-  - [ ] Приёмка
+  - [x] Задача 7: главный экран — экран с фичей
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - ручная проверка на десктопе — раздел «После завершения»
@@ -1534,7 +1534,7 @@ KDoc класса, раздел «Как работает», первый абз
 
 Одной задачей — причина та же, что в задаче 4. Блок ровно на лимите: новый файл сюда не добавлять, не хватает — спросить пользователя.
 
-- [ ] 1. Тесты. `WT/TestProcess.kt` — код как в задаче 6, первая строка `package io.github.nakulov.strata.sample.windows`.
+- [x] 1. Тесты. `WT/TestProcess.kt` — код как в задаче 6, первая строка `package io.github.nakulov.strata.sample.windows`.
 
 `WT/main/feature/windows/WindowsFeatureSpec.kt`:
 
@@ -1757,7 +1757,7 @@ class WindowsRouterSpec : BehaviorSpec({
     }
 ```
 
-- [ ] 2. Фича. `W/main/feature/windows/model/WindowsAction.kt`:
+- [x] 2. Фича. `W/main/feature/windows/model/WindowsAction.kt`:
 
 ```kotlin
 package io.github.nakulov.strata.sample.windows.main.feature.windows.model
@@ -1908,7 +1908,7 @@ internal class WindowsFeature :
     )
 ```
 
-- [ ] 3. Навигация и View. `W/main/router/WindowsNavigation.kt`:
+- [x] 3. Навигация и View. `W/main/router/WindowsNavigation.kt`:
 
 ```kotlin
 package io.github.nakulov.strata.sample.windows.main.router
@@ -2059,7 +2059,7 @@ internal class WindowsView : StrataView<WindowsViewState, NoEvents, WindowsActio
 }
 ```
 
-- [ ] 4. Сборка экрана. `W/main/viewmodel/WindowsViewModel.kt`:
+- [x] 4. Сборка экрана. `W/main/viewmodel/WindowsViewModel.kt`:
 
 ```kotlin
 package io.github.nakulov.strata.sample.windows.main.viewmodel
@@ -2160,17 +2160,17 @@ internal class WindowsScreen(
 
 Удалить `W/WindowsHome.kt`.
 
-- [ ] 5. Запустить `./gradlew :sample:windows:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — «Главный экран примера окон — экран Strata с фичей»
+- [x] 5. Запустить `./gradlew :sample:windows:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — «Главный экран примера окон — экран Strata с фичей»
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: в корне `W` только `WindowsScreens.kt`, состояния в composable нет, кроме текста и курсора поля
-- [ ] Крайние случаи обработаны: пустая строка сохраняется как есть; «Новое окно» идёт в `opener`, а не в стек
-- [ ] Критерии цели:
-  - [ ] три экрана — `StrataScreen` с фичами, переходы через News
-  - [ ] сценарий «текст в поле после убийства процесса» зелёный
-  - [ ] прежние сценарии `WindowsScreensSpec` и `check` зелёные
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: в корне `W` только `WindowsScreens.kt`, состояния в composable нет, кроме текста и курсора поля
+- [x] Крайние случаи обработаны: пустая строка сохраняется как есть; «Новое окно» идёт в `opener`, а не в стек
+- [x] Критерии цели:
+  - [x] три экрана — `StrataScreen` с фичами, переходы через News
+  - [x] сценарий «текст в поле после убийства процесса» зелёный
+  - [x] прежние сценарии `WindowsScreensSpec` и `check` зелёные
 
 ## Открыто
 - нет

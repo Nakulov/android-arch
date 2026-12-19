@@ -1,5 +1,6 @@
 package io.github.nakulov.strata.sample.windows
 
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.click
@@ -127,6 +128,46 @@ class WindowsScreensSpec : BehaviorSpec({
             runComposeUiTest {
                 setContent { StrataNavHost(holder) }
                 onNodeWithText(INPUT_HINT_TEXT).performTextReplacement(TYPED_TEXT)
+                waitForIdle()
+                then {
+                    onNodeWithText(TYPED_TEXT).assertExists()
+                }
+            }
+        }
+    }
+
+    given(name = "текст в поле после возврата со страницы") {
+        `when` {
+            runComposeUiTest {
+                setContent { StrataNavHost(holder) }
+                onNodeWithText(INPUT_HINT_TEXT).performTextReplacement(TYPED_TEXT)
+                onNodeWithText(OPEN_PAGE_TEXT).performClick()
+                waitForIdle()
+                holder.back()
+                waitForIdle()
+                then {
+                    onNodeWithText(TYPED_TEXT).assertExists()
+                }
+            }
+        }
+    }
+
+    given(name = "текст в поле после убийства процесса") {
+        val firstProcess = TestProcess(saved = emptyMap())
+        val process = mutableStateOf<TestProcess?>(firstProcess)
+        `when` {
+            runComposeUiTest {
+                setContent {
+                    process.value
+                        ?.Content { StrataNavHost(holder) }
+                }
+                onNodeWithText(INPUT_HINT_TEXT).performTextReplacement(TYPED_TEXT)
+                waitForIdle()
+                val secondProcess = firstProcess.restart()
+                // Пауза между процессами: без неё Compose оставил бы состояние первого.
+                process.value = null
+                waitForIdle()
+                process.value = secondProcess
                 waitForIdle()
                 then {
                     onNodeWithText(TYPED_TEXT).assertExists()

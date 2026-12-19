@@ -7,6 +7,7 @@ import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import io.github.nakulov.strata.navigation.screen.screen
 import io.github.nakulov.strata.sample.windows.dialog.DialogScreen
 import io.github.nakulov.strata.sample.windows.dialog.router.DialogRoute
+import io.github.nakulov.strata.sample.windows.main.WindowsScreen
 import io.github.nakulov.strata.sample.windows.main.router.WindowOpener
 import io.github.nakulov.strata.sample.windows.main.router.WindowsRoute
 import io.github.nakulov.strata.sample.windows.page.PageScreen
@@ -18,7 +19,10 @@ import io.github.nakulov.strata.sample.windows.page.router.PageRoute
  */
 fun createWindowsScreens(opener: WindowOpener, logger: StrataNavigationLogger): Set<ScreenFactory<*>> {
     return setOf(
-        screen<WindowsRoute> { _ -> WindowsHome(opener) },
+        screen<WindowsRoute> { _ ->
+            val windowsScreen = remember { WindowsScreen(opener) }
+            windowsScreen.Content()
+        },
         screen<PageRoute> { route ->
             val pageScreen = remember { PageScreen(route, logger) }
             pageScreen.Content()
