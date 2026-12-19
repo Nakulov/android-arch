@@ -27,13 +27,48 @@ import kotlin.reflect.KClass
 import kotlin.reflect.safeCast
 
 /**
- * База ViewModel экрана: фичи из [features] восстанавливает, запускает и сохраняет библиотека, их News разводит
- * сама — [NavigationNews] в Router экрана, [ViewNews] во View, [FeatureNews] — в [onNews]. При первом подключении к
- * экрану — восстановление фич, запуск в `viewModelScope`, [onCreate]; дальше — [onVisible] и [onHidden] при
- * каждом показе и скрытии экрана. [sharedFeatures] — только фичи, которыми владеет контейнер: экран читает их
- * состояние и отправляет им Wish, а запускает, сохраняет их и разводит их News ViewModel контейнера; своя фича в
- * этом списке не запустится. [eventClass] — тип событий View: `SearchEvent::class`, без событий —
- * `NoEvents::class`. Действия экрана — [actions]. Методы жизненного цикла вызывает только хост экрана.
+ * Базовый класс ViewModel экрана: запускает фичи, собирает из них состояние View и разводит их News.
+ *
+ * ### Когда
+ * У каждого экрана на `StrataScreen` или `StrataActivity` своя ViewModel.
+ *
+ * ### Как работает
+ * При первом подключении экрана фичи из [features] восстанавливаются после убийства процесса, запускаются в
+ * `viewModelScope`, затем вызывается [onCreate]. [NavigationNews] уходят в Router, [ViewNews] — во View,
+ * [FeatureNews] — в [onNews]. Дальше [onVisible] и [onHidden] вызываются при каждом показе и скрытии экрана.
+ *
+ * Фичи из [sharedFeatures] принадлежат контейнеру: экран читает их состояние и отправляет им Wish. Запускает и
+ * сохраняет их, а также разводит их News ViewModel контейнера. Своя фича в этом списке не запустится.
+ *
+ * Методы жизненного цикла вызывает только хост экрана.
+ *
+ * ### Пример
+ * ```
+ * class SearchViewModel(
+ *     private val search: SearchFeature,
+ * ) : StrataViewModel<SearchViewState, SearchEvent, SearchActions, SearchRouter>(
+ *     features = listOf(search),
+ *     eventClass = SearchEvent::class,
+ * ), SearchActions {
+ *
+ *     override val viewState: StateFlow<SearchViewState> = viewStateOf(search) { state ->
+ *         SearchViewState(state.results)
+ *     }
+ *     override val actions: SearchActions get() = this
+ *
+ *     override fun search(query: String) {
+ *         search.accept(SearchAction.Query(query))
+ *     }
+ * }
+ * ```
+ *
+ * @param STATE состояние View
+ * @param EVENT события View; экран без событий — [io.github.nakulov.strata.screen.news.NoEvents]
+ * @param ACTIONS действия экрана; экран без действий — [io.github.nakulov.strata.screen.view.NoActions]
+ * @param ROUTER Router экрана
+ * @param features все фичи экрана; библиотека запускает, сохраняет и слушает только их
+ * @param sharedFeatures фичи контейнера, состояние которых читает экран; по умолчанию пусто — экран без общих фич
+ * @param eventClass класс [EVENT]; событие другого типа — ошибка [IllegalStateException]
  */
 // Подавление согласовано в плане: у базы ViewModel одна ответственность, функции — её жизненный цикл и состояние.
 @Suppress("TooManyFunctions")
@@ -49,17 +84,20 @@ public abstract class StrataViewModel<
     private val eventClass: KClass<EVENT>,
 ) : ViewModel() {
 
-    /** Состояние View — всегда своё, из состояний фич: `viewStateOf(feature) { state -> mapper.map(state) }`. */
+    /**
+     * Состояние View. Строится из состояний фич через `viewStateOf` и меняется вместе с ними.
+     */
     public abstract val viewState: StateFlow<STATE>
 
     /**
-     * Действия экрана: View вызывает их, Router передаёт в них результат экрана сверху. Обычно ViewModel
-     * реализует [ACTIONS] сама — `override val actions: SearchActions get() = this`; экран без действий —
-     * `override val actions: NoActions = NoActions`.
+     * Действия экрана. Их вызывает View, а Router передаёт в них результат закрытого экрана. Обычно ViewModel реализует
+     * их сама и возвращает `this`.
      */
     public abstract val actions: ACTIONS
 
-    /** События View по одному разу, по порядку; ждут, пока View их не прочитает. */
+    /**
+     * События View по порядку, каждое — один раз. Ждут в очереди, пока View их не прочитает.
+     */
     @StrataScreenHostApi
     public val events: Flow<EVENT>
 
@@ -77,8 +115,12 @@ public abstract class StrataViewModel<
     }
 
     /**
-     * Подключение экрана: Router — при каждом (после поворота экран создаёт новый), хранилище и лог — при первом:
-     * восстановление фич, запуск с логом экрана, [onCreate].
+     * Подключает экран. Первый вызов восстанавливает и запускает фичи, затем вызывает [onCreate]. Повторный, например
+     * после поворота, только заменяет Router.
+     *
+     * @param handle хранилище, из которого восстанавливаются и в которое сохраняются фичи
+     * @param router Router, который теперь получает [NavigationNews]
+     * @param logger лог экрана; действует лог первого подключения
      */
     @StrataScreenHostApi
     public fun connect(
@@ -97,7 +139,9 @@ public abstract class StrataViewModel<
         onCreate()
     }
 
-    /** Экран стал виден; причина — та, с которой он скрылся; первый показ — [VisibilityReason.Navigation]. */
+    /**
+     * Сообщает, что экран стал виден. Повторный вызов подряд ничего не делает.
+     */
     @StrataScreenHostApi
     public fun dispatchVisible() {
         if (isVisible) return
@@ -105,7 +149,11 @@ public abstract class StrataViewModel<
         onVisible(hiddenReason)
     }
 
-    /** Экран скрылся по [reason]. */
+    /**
+     * Сообщает, что экран скрылся. Ничего не делает, если экран и так скрыт.
+     *
+     * @param reason почему экран скрылся; с этой же причиной он потом станет виден
+     */
     @StrataScreenHostApi
     public fun dispatchHidden(reason: VisibilityReason) {
         if (!isVisible) return
@@ -124,22 +172,39 @@ public abstract class StrataViewModel<
             )
     }
 
-    /** Один раз за жизнь ViewModel, после запуска фич: одноразовая загрузка. */
+    /**
+     * Вызывается один раз за жизнь ViewModel, когда фичи уже запущены. Место для первой загрузки.
+     */
     protected open fun onCreate() {
         // Экрану без одноразовой загрузки делать нечего.
     }
 
-    /** Экран стал виден: обновление данных; при [VisibilityReason.ConfigurationChange] обычно ничего. */
+    /**
+     * Вызывается каждый раз, когда экран стал виден. Место для обновления данных.
+     *
+     * @param reason почему экран был скрыт; при первом показе — [VisibilityReason.Navigation]. При
+     * [VisibilityReason.ConfigurationChange] обновлять обычно нечего
+     */
     protected open fun onVisible(reason: VisibilityReason) {
         // Экрану без обновления при показе делать нечего.
     }
 
-    /** Экран скрылся: остановка того, что нужно только видимому экрану. */
+    /**
+     * Вызывается каждый раз, когда экран скрылся. Место, чтобы остановить нужное только видимому экрану. Экран под
+     * диалогом не скрывается.
+     *
+     * @param reason почему экран скрылся
+     */
     protected open fun onHidden(reason: VisibilityReason) {
         // Экрану без реакции на скрытие делать нечего.
     }
 
-    /** News для ViewModel: связь между фичами — `stats.accept(…)`. По умолчанию — предупреждение в лог экрана. */
+    /**
+     * Получает [FeatureNews], которые не предназначены ни Router, ни View. Здесь одну фичу связывают с другой.
+     * Реализация по умолчанию пишет предупреждение в лог.
+     *
+     * @param news [FeatureNews] одной из фич экрана
+     */
     protected open fun onNews(news: FeatureNews) {
         logger.warn(message = "${this::class.simpleName}: News без получателя — $news")
     }

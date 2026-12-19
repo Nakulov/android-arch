@@ -1,9 +1,23 @@
 package io.github.nakulov.strata.core.action
 
 /**
- * Действие фичи. Тип действий фичи — `sealed interface`, наследник [Action]; каждое действие помечено ровно одним
- * маркером: [Wish] приходит снаружи через `accept`, [Internal] порождает Processor через
- * [io.github.nakulov.strata.core.processor.Reaction.Next].
+ * Действие фичи: то, что она умеет выполнять.
+ *
+ * ### Как работает
+ * Действия фичи — один `sealed interface` от [Action]. Каждое действие помечено ровно одним маркером. [Wish]
+ * приходит снаружи, [Internal] фича отправляет себе сама.
+ *
+ * ### Пример
+ * ```
+ * sealed interface SearchAction : Action {
+ *
+ *     data class Query(
+ *         val text: String,
+ *     ) : SearchAction, Wish
+ *
+ *     data object Retry : SearchAction, Internal
+ * }
+ * ```
  */
 public interface Action
 

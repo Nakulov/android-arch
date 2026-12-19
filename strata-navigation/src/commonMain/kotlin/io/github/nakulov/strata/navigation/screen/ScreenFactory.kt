@@ -7,9 +7,32 @@ import kotlinx.serialization.modules.PolymorphicModuleBuilder
 import kotlin.reflect.KClass
 
 /**
- * Экран в реестре [Screens]: класс маршрута и его сериализатор (дерево переживает убийство процесса), вид показа и
- * объявленный результат. Простой экран — сборщик `screen<R> { route -> … }`; наследник — когда фабрике нужны
- * зависимости в конструкторе.
+ * Описание экрана для [Screens]: какой маршрут его открывает, как он показан и что рисует.
+ *
+ * ### Когда
+ * Фабрику создаёт DI, и ей нужны зависимости в конструкторе. В остальных случаях короче функция `screen`.
+ *
+ * ### Как работает
+ * Фабрика одна на все открытия экрана, поэтому данные одного открытия в ней не хранят.
+ *
+ * ### Пример
+ * ```
+ * class FoundItemScreenFactory(
+ *     private val repository: SearchRepository,
+ * ) : ScreenFactory<FoundItemRoute>(FoundItemRoute::class, serializer<FoundItemRoute>()) {
+ *
+ *     @Composable
+ *     override fun Content(route: FoundItemRoute) {
+ *         FoundItemScreen(route.id, repository)
+ *     }
+ * }
+ * ```
+ *
+ * @param R маршрут экрана
+ * @property routeClass класс маршрута; в [Screens] он не повторяется
+ * @property routeSerializer сериализатор маршрута: с ним стек переживает убийство процесса
+ * @property presentation как показать экран; по умолчанию — на всё окно
+ * @property resultType тип результата экрана; `null` — экран закрывается без результата
  */
 public abstract class ScreenFactory<R : Route>(
     public val routeClass: KClass<R>,
@@ -23,6 +46,11 @@ public abstract class ScreenFactory<R : Route>(
         return null
     }
 
+    /**
+     * Рисует экран.
+     *
+     * @param route маршрут, которым экран открыт
+     */
     @Composable
     public abstract fun Content(route: R)
 

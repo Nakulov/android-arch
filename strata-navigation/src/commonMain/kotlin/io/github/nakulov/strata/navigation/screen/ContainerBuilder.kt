@@ -8,10 +8,28 @@ import kotlinx.serialization.serializer
 import kotlin.jvm.JvmName
 
 /**
- * Фабрика контейнера: [tabsFunction] — вкладки от маршрута контейнера, первая — стартовая;
- * `container<Tabs>(tabsFunction = { _ -> listOf(Feed, Profile) }) { _, scope -> TabsShell(scope) }`. Оболочку
- * вокруг экрана вкладки рисует хост, `scope.Content()` — экран активной вкладки. Контейнер с результатом —
- * `container<R, O>`. Контейнер — всегда полный экран.
+ * Описывает контейнер: экран со вкладками, у каждой из которых свой стек.
+ *
+ * ### Когда
+ * Нужны вкладки с общей панелью или мастер из нескольких шагов. Мастер — контейнер с одной вкладкой.
+ *
+ * ### Как работает
+ * Контейнер рисует только оболочку, то есть панель вкладок и общий заголовок. Экран вкладки появляется там,
+ * где оболочка вызвала `scope.Content()`. Контейнер всегда занимает всё окно.
+ *
+ * Пустой список вкладок или повтор в нём — ошибка [IllegalArgumentException] при открытии контейнера.
+ *
+ * ### Пример
+ * ```
+ * container<HomeRoute>(
+ *     tabsFunction = { _ -> listOf(SearchRoute, FavoritesRoute) },
+ * ) { _, scope -> HomeShell(scope) }
+ * ```
+ *
+ * @param R маршрут контейнера
+ * @param tabsFunction по маршруту контейнера возвращает маршруты вкладок; первая — стартовая
+ * @param contentConsumer рисует оболочку; получает маршрут контейнера и область с вкладками
+ * @return фабрика для [Screens]
  */
 public inline fun <reified R : Route> container(
     noinline tabsFunction: (R) -> List<Route>,
@@ -29,8 +47,23 @@ public inline fun <reified R : Route> container(
 // JvmName: сигнатура на JVM та же, что у container<R>, — тип результата лишь параметр типа.
 
 /**
- * Фабрика контейнера с результатом: тип результата [O] для `Pop(result = …)`, снимающего контейнер, — с маршрута
- * `ResultRoute<O>`: `container<EditFlow, EditResult>(tabsFunction = { route -> listOf(EditStep(route.id)) }) { … }`.
+ * Описывает контейнер, который возвращает результат при закрытии.
+ *
+ * ### Когда
+ * Мастер из нескольких шагов отдаёт итог экрану, который его открыл. Контейнер без результата — `container<R>`.
+ *
+ * ### Пример
+ * ```
+ * container<FilterWizardRoute, FilterResult>(
+ *     tabsFunction = { route -> listOf(CategoryStepRoute(route.category)) },
+ * ) { _, scope -> scope.Content() }
+ * ```
+ *
+ * @param R маршрут контейнера; он же объявляет тип результата
+ * @param O тип результата; должен совпадать с типом в маршруте, иначе код не скомпилируется
+ * @param tabsFunction по маршруту контейнера возвращает маршруты вкладок; первая — стартовая
+ * @param contentConsumer рисует оболочку; получает маршрут контейнера и область с вкладками
+ * @return фабрика для [Screens]
  */
 @JvmName("containerWithResult")
 public inline fun <reified R : ResultRoute<O>, reified O : NavigationResult> container(

@@ -5,10 +5,25 @@ import io.github.nakulov.strata.screen.view.ViewState
 import kotlinx.coroutines.flow.StateFlow
 
 /**
- * Состояние View из состояния фичи: `override val viewState = viewStateOf(search) { state -> mapper.map(state) }`.
- * Начальное значение — из текущего состояния, дальше — при каждом изменении. Фичи — свои (`features`) и общие от
- * контейнера (`sharedFeatures`) в любом сочетании; фичи нет ни в одном списке ViewModel —
- * [IllegalArgumentException] при создании.
+ * Строит состояние View из состояния фичи.
+ *
+ * ### Как работает
+ * Значение есть сразу, дальше оно пересчитывается при каждом изменении фичи. Есть варианты для числа фич от одной до
+ * восьми. Фичи — свои (`features`) и общие от контейнера (`sharedFeatures`) в любом сочетании.
+ *
+ * ### Пример
+ * ```
+ * override val viewState: StateFlow<SearchViewState> = viewStateOf(search) { state ->
+ *     SearchViewState(results = state.results)
+ * }
+ * ```
+ *
+ * @param S1 состояние фичи
+ * @param VS состояние View
+ * @param feature1 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param mapFunction по состоянию фичи собирает состояние View
+ * @return состояние View для `viewState`
+ * @throws IllegalArgumentException если фичи нет ни в `features`, ни в `sharedFeatures`
  */
 public fun <S1, VS : ViewState> StrataViewModel<*, *, *, *>.viewStateOf(
     feature1: FeatureHandle<*, S1>,
@@ -19,7 +34,25 @@ public fun <S1, VS : ViewState> StrataViewModel<*, *, *, *>.viewStateOf(
     return createViewState(source)
 }
 
-/** Состояние View из состояний двух фич; см. `viewStateOf` для одной. */
+/**
+ * Строит состояние View из состояний двух фич. Пересчитывает его при изменении любой из них.
+ *
+ * ### Пример
+ * ```
+ * override val viewState: StateFlow<SearchViewState> = viewStateOf(search, filter) { searchState, filterState ->
+ *     SearchViewState(results = searchState.results, category = filterState.category)
+ * }
+ * ```
+ *
+ * @param S1 состояние первой фичи
+ * @param S2 состояние второй фичи
+ * @param VS состояние View
+ * @param feature1 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature2 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param mapFunction по состояниям фич собирает состояние View
+ * @return состояние View для `viewState`
+ * @throws IllegalArgumentException если какой-то фичи нет ни в `features`, ни в `sharedFeatures`
+ */
 public fun <S1, S2, VS : ViewState> StrataViewModel<*, *, *, *>.viewStateOf(
     feature1: FeatureHandle<*, S1>,
     feature2: FeatureHandle<*, S2>,
@@ -30,7 +63,20 @@ public fun <S1, S2, VS : ViewState> StrataViewModel<*, *, *, *>.viewStateOf(
     return createViewState(source)
 }
 
-/** Состояние View из состояний трёх фич; см. `viewStateOf` для одной. */
+/**
+ * Строит состояние View из состояний трёх фич. Пересчитывает его при изменении любой из них.
+ *
+ * @param S1 состояние первой фичи
+ * @param S2 состояние второй фичи
+ * @param S3 состояние третьей фичи
+ * @param VS состояние View
+ * @param feature1 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature2 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature3 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param mapFunction по состояниям фич собирает состояние View
+ * @return состояние View для `viewState`
+ * @throws IllegalArgumentException если какой-то фичи нет ни в `features`, ни в `sharedFeatures`
+ */
 public fun <S1, S2, S3, VS : ViewState> StrataViewModel<*, *, *, *>.viewStateOf(
     feature1: FeatureHandle<*, S1>,
     feature2: FeatureHandle<*, S2>,
@@ -46,7 +92,22 @@ public fun <S1, S2, S3, VS : ViewState> StrataViewModel<*, *, *, *>.viewStateOf(
     return createViewState(source)
 }
 
-/** Состояние View из состояний четырёх фич; см. `viewStateOf` для одной. */
+/**
+ * Строит состояние View из состояний четырёх фич. Пересчитывает его при изменении любой из них.
+ *
+ * @param S1 состояние первой фичи
+ * @param S2 состояние второй фичи
+ * @param S3 состояние третьей фичи
+ * @param S4 состояние четвёртой фичи
+ * @param VS состояние View
+ * @param feature1 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature2 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature3 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature4 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param mapFunction по состояниям фич собирает состояние View
+ * @return состояние View для `viewState`
+ * @throws IllegalArgumentException если какой-то фичи нет ни в `features`, ни в `sharedFeatures`
+ */
 public fun <S1, S2, S3, S4, VS : ViewState> StrataViewModel<*, *, *, *>.viewStateOf(
     feature1: FeatureHandle<*, S1>,
     feature2: FeatureHandle<*, S2>,
@@ -69,7 +130,24 @@ public fun <S1, S2, S3, S4, VS : ViewState> StrataViewModel<*, *, *, *>.viewStat
     return createViewState(source)
 }
 
-/** Состояние View из состояний пяти фич; см. `viewStateOf` для одной. */
+/**
+ * Строит состояние View из состояний пяти фич. Пересчитывает его при изменении любой из них.
+ *
+ * @param S1 состояние первой фичи
+ * @param S2 состояние второй фичи
+ * @param S3 состояние третьей фичи
+ * @param S4 состояние четвёртой фичи
+ * @param S5 состояние пятой фичи
+ * @param VS состояние View
+ * @param feature1 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature2 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature3 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature4 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature5 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param mapFunction по состояниям фич собирает состояние View
+ * @return состояние View для `viewState`
+ * @throws IllegalArgumentException если какой-то фичи нет ни в `features`, ни в `sharedFeatures`
+ */
 // Подавление согласовано в плане: параметров столько, сколько фич плюс функция сборки.
 @Suppress("LongParameterList")
 public fun <S1, S2, S3, S4, S5, VS : ViewState> StrataViewModel<*, *, *, *>.viewStateOf(
@@ -99,7 +177,26 @@ public fun <S1, S2, S3, S4, S5, VS : ViewState> StrataViewModel<*, *, *, *>.view
     return createViewState(source)
 }
 
-/** Состояние View из состояний шести фич; см. `viewStateOf` для одной. */
+/**
+ * Строит состояние View из состояний шести фич. Пересчитывает его при изменении любой из них.
+ *
+ * @param S1 состояние первой фичи
+ * @param S2 состояние второй фичи
+ * @param S3 состояние третьей фичи
+ * @param S4 состояние четвёртой фичи
+ * @param S5 состояние пятой фичи
+ * @param S6 состояние шестой фичи
+ * @param VS состояние View
+ * @param feature1 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature2 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature3 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature4 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature5 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature6 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param mapFunction по состояниям фич собирает состояние View
+ * @return состояние View для `viewState`
+ * @throws IllegalArgumentException если какой-то фичи нет ни в `features`, ни в `sharedFeatures`
+ */
 // Подавление согласовано в плане: параметров столько, сколько фич плюс функция сборки.
 @Suppress("LongParameterList")
 public fun <S1, S2, S3, S4, S5, S6, VS : ViewState> StrataViewModel<*, *, *, *>.viewStateOf(
@@ -134,7 +231,28 @@ public fun <S1, S2, S3, S4, S5, S6, VS : ViewState> StrataViewModel<*, *, *, *>.
     return createViewState(source)
 }
 
-/** Состояние View из состояний семи фич; см. `viewStateOf` для одной. */
+/**
+ * Строит состояние View из состояний семи фич. Пересчитывает его при изменении любой из них.
+ *
+ * @param S1 состояние первой фичи
+ * @param S2 состояние второй фичи
+ * @param S3 состояние третьей фичи
+ * @param S4 состояние четвёртой фичи
+ * @param S5 состояние пятой фичи
+ * @param S6 состояние шестой фичи
+ * @param S7 состояние седьмой фичи
+ * @param VS состояние View
+ * @param feature1 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature2 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature3 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature4 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature5 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature6 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature7 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param mapFunction по состояниям фич собирает состояние View
+ * @return состояние View для `viewState`
+ * @throws IllegalArgumentException если какой-то фичи нет ни в `features`, ни в `sharedFeatures`
+ */
 // Подавление согласовано в плане: параметров столько, сколько фич плюс функция сборки.
 @Suppress("LongParameterList")
 public fun <S1, S2, S3, S4, S5, S6, S7, VS : ViewState> StrataViewModel<*, *, *, *>.viewStateOf(
@@ -171,7 +289,30 @@ public fun <S1, S2, S3, S4, S5, S6, S7, VS : ViewState> StrataViewModel<*, *, *,
     return createViewState(source)
 }
 
-/** Состояние View из состояний восьми фич; см. `viewStateOf` для одной. */
+/**
+ * Строит состояние View из состояний восьми фич. Пересчитывает его при изменении любой из них.
+ *
+ * @param S1 состояние первой фичи
+ * @param S2 состояние второй фичи
+ * @param S3 состояние третьей фичи
+ * @param S4 состояние четвёртой фичи
+ * @param S5 состояние пятой фичи
+ * @param S6 состояние шестой фичи
+ * @param S7 состояние седьмой фичи
+ * @param S8 состояние восьмой фичи
+ * @param VS состояние View
+ * @param feature1 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature2 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature3 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature4 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature5 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature6 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature7 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param feature8 фича из `features` или `sharedFeatures` этой ViewModel
+ * @param mapFunction по состояниям фич собирает состояние View
+ * @return состояние View для `viewState`
+ * @throws IllegalArgumentException если какой-то фичи нет ни в `features`, ни в `sharedFeatures`
+ */
 // Подавление согласовано в плане: параметров столько, сколько фич плюс функция сборки.
 @Suppress("LongParameterList")
 public fun <S1, S2, S3, S4, S5, S6, S7, S8, VS : ViewState> StrataViewModel<*, *, *, *>.viewStateOf(
