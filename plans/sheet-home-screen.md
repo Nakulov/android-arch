@@ -114,7 +114,7 @@ PR 2, главный экран `sheet`:
   - [x] Приёмка
 - PR 2: главный экран примера `sheet` работает на `StrataScreen`
   - [x] Задача 3: фича с сохранением результата
-  - [ ] Задача 4: Router экрана
+  - [x] Задача 4: Router экрана
   - [ ] Задача 5: экран вместо composable
   - [ ] Приёмка
 
@@ -892,7 +892,7 @@ PR 2, главный экран `sheet`:
 - Создать: `<main>/home/view/SheetHomeActions.kt` — действия экрана
 - Создать: `<test>/home/router/SheetHomeRouterSpec.kt` — переход, свой и чужой результат
 
-- [ ] 1. Тест: открытие шторки, её результат, результат чужого экрана
+- [x] 1. Тест: открытие шторки, её результат, результат чужого экрана
   ```kotlin
   package io.github.nakulov.strata.sample.sheet.home.router
 
@@ -951,7 +951,7 @@ PR 2, главный экран `sheet`:
       }
   })
   ```
-- [ ] 2. Минимальный код: действия и Router
+- [x] 2. Минимальный код: действия и Router
 
   `SheetHomeActions.kt`:
   ```kotlin
@@ -1004,9 +1004,9 @@ PR 2, главный экран `sheet`:
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:sheet:desktopTest --tests '*SheetHomeRouterSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:sheet:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :sample:sheet:desktopTest --tests '*SheetHomeRouterSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:sheet:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 5: экран вместо composable
 - Создать: `<main>/home/SheetHomeScreen.kt` — точка входа экрана
