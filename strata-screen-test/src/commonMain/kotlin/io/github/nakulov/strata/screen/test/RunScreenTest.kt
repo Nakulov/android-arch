@@ -49,6 +49,7 @@ private const val NO_SNAPSHOT = "Сценарий экрана не заверш
  * @param viewModelSupplier создаёт ViewModel с новыми фичами; вызывается ещё раз при `saveAndRecreate`
  * @param scenarioConsumer шаги сценария
  * @return состояние View и все её события к концу сценария
+ * @throws IllegalStateException если сценарий не завершился и снимка нет
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 public fun <
