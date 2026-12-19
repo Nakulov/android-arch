@@ -62,6 +62,9 @@ public abstract interface class io/github/nakulov/strata/core/log/StrataCoreLogg
 	public abstract fun warn (Ljava/lang/String;)V
 }
 
+public abstract interface class io/github/nakulov/strata/core/news/News {
+}
+
 public abstract interface class io/github/nakulov/strata/core/processor/PostProcessor {
 	public abstract fun process (Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
 }
@@ -85,12 +88,12 @@ public final class io/github/nakulov/strata/core/processor/Reaction$Next : io/gi
 }
 
 public final class io/github/nakulov/strata/core/processor/Reaction$Out : io/github/nakulov/strata/core/processor/Reaction {
-	public fun <init> (Ljava/lang/Object;)V
-	public final fun component1 ()Ljava/lang/Object;
-	public final fun copy (Ljava/lang/Object;)Lio/github/nakulov/strata/core/processor/Reaction$Out;
-	public static synthetic fun copy$default (Lio/github/nakulov/strata/core/processor/Reaction$Out;Ljava/lang/Object;ILjava/lang/Object;)Lio/github/nakulov/strata/core/processor/Reaction$Out;
+	public fun <init> (Lio/github/nakulov/strata/core/news/News;)V
+	public final fun component1 ()Lio/github/nakulov/strata/core/news/News;
+	public final fun copy (Lio/github/nakulov/strata/core/news/News;)Lio/github/nakulov/strata/core/processor/Reaction$Out;
+	public static synthetic fun copy$default (Lio/github/nakulov/strata/core/processor/Reaction$Out;Lio/github/nakulov/strata/core/news/News;ILjava/lang/Object;)Lio/github/nakulov/strata/core/processor/Reaction$Out;
 	public fun equals (Ljava/lang/Object;)Z
-	public final fun getNews ()Ljava/lang/Object;
+	public final fun getNews ()Lio/github/nakulov/strata/core/news/News;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }

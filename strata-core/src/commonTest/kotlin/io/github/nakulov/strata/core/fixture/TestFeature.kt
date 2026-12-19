@@ -8,10 +8,10 @@ import io.github.nakulov.strata.core.saving.Saver
 
 class TestFeature(
     actor: Actor<TestAction, Int, Int>,
-    preProcessor: PreProcessor<Int, Int, TestAction, Int>? = null,
-    postProcessor: PostProcessor<Int, Int, TestAction, Int>? = null,
+    preProcessor: PreProcessor<Int, Int, TestAction, TestNews>? = null,
+    postProcessor: PostProcessor<Int, Int, TestAction, TestNews>? = null,
     saver: Saver<Int, *>? = null,
-) : Feature<TestAction, Int, Int, Int>(
+) : Feature<TestAction, Int, Int, TestNews>(
     initialState = INITIAL_STATE,
     actor = actor,
     reducer = { _, effect -> effect },

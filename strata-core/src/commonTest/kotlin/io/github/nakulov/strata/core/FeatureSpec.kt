@@ -10,6 +10,7 @@ import io.github.nakulov.strata.core.fixture.INITIAL_STATE
 import io.github.nakulov.strata.core.fixture.SECOND_ID
 import io.github.nakulov.strata.core.fixture.TestAction
 import io.github.nakulov.strata.core.fixture.TestFeature
+import io.github.nakulov.strata.core.fixture.TestNews
 import io.github.nakulov.strata.core.log.StrataCoreLogger
 import io.github.nakulov.strata.core.processor.PostProcessor
 import io.github.nakulov.strata.core.processor.PreProcessor
@@ -43,9 +44,9 @@ class FeatureSpec : BehaviorSpec({
 
     val loadFunction = mockk<(TestAction.Load) -> Flow<Int>>()
     val reloadFunction = mockk<(Int) -> Flow<Int>>()
-    val preProcessor = mockk<PreProcessor<Int, Int, TestAction, Int>>()
-    val postProcessor = mockk<PostProcessor<Int, Int, TestAction, Int>>()
-    val newsConsumer = mockk<(Int) -> Unit> {
+    val preProcessor = mockk<PreProcessor<Int, Int, TestAction, TestNews>>()
+    val postProcessor = mockk<PostProcessor<Int, Int, TestAction, TestNews>>()
+    val newsConsumer = mockk<(TestNews) -> Unit> {
         justRun { this@mockk(any()) }
     }
     val encoder = mockk<StateEncoder<String>>()
@@ -56,8 +57,12 @@ class FeatureSpec : BehaviorSpec({
     given(name = "два Load до старта и до подписки на News") {
         every { loadFunction(TestAction.Load(id = FIRST_ID)) } returns flowOf(FIRST_ID)
         every { loadFunction(TestAction.Load(id = SECOND_ID)) } returns flowOf(SECOND_ID)
-        every { postProcessor.process(FIRST_ID, FIRST_ID) } returns listOf(Reaction.Out(news = FIRST_ID))
-        every { postProcessor.process(SECOND_ID, SECOND_ID) } returns listOf(Reaction.Out(news = SECOND_ID))
+        every { postProcessor.process(FIRST_ID, FIRST_ID) } returns listOf(
+            Reaction.Out(news = TestNews(id = FIRST_ID)),
+        )
+        every { postProcessor.process(SECOND_ID, SECOND_ID) } returns listOf(
+            Reaction.Out(news = TestNews(id = SECOND_ID)),
+        )
         val feature = TestFeature(actor, postProcessor = postProcessor)
         `when` {
             feature.accept(TestAction.Load(id = FIRST_ID))
@@ -73,8 +78,8 @@ class FeatureSpec : BehaviorSpec({
             }
             then {
                 verifySequence {
-                    newsConsumer(FIRST_ID)
-                    newsConsumer(SECOND_ID)
+                    newsConsumer(TestNews(id = FIRST_ID))
+                    newsConsumer(TestNews(id = SECOND_ID))
                 }
                 feature.state
                     .value shouldBe SECOND_ID

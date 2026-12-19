@@ -63,11 +63,17 @@ class SearchViewModel(
 
 ## News
 
+Каждая News экрана — `ScreenNews` одного из трёх типов, по получателю. Фича, у News которой получателя нет, в
+`features` не компилируется.
+
 - `NavigationNews` — в Router экрана; тип навигации Router — `navigationClass`, другой — ошибка.
 - `ViewNews` — во View, один раз, когда экран виден; пока экран повёрнут, в фоне или скрыт переходом, событие ждёт.
   При возврате событие может быть давним: устаревающее событие — поле состояния, а не News. Событие, которое
   должно пережить убийство процесса, — поле состояния и Wish «показано».
-- Остальные — `onNews(news)` ViewModel: связь между фичами. Не переопределён — предупреждение в лог экрана.
+- `FeatureNews` — в `onNews(news)` ViewModel: связь между фичами. Не переопределён — предупреждение в лог экрана.
+
+Фича с News разных получателей объявляет `Feature<…, ScreenNews>`: `ScreenNews` — `sealed`, своего общего типа у таких
+News нет. Навигацию или событие другого экрана компилятор в ней не заметит — это ошибка при запуске.
 
 ## Router
 
@@ -79,7 +85,7 @@ class SearchRouter(
 
     override fun onNavigation(news: SearchNavigation) {
         when (news) {
-            is SearchNews.OpenItem -> navigator.execute(NavigationCommand.Push(route = AppRoute.Item(news.id)))
+            is SearchNavigation.OpenItem -> navigator.execute(NavigationCommand.Push(route = AppRoute.Item(news.id)))
         }
     }
 

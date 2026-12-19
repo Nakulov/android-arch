@@ -10,6 +10,7 @@ import io.github.nakulov.strata.screen.fixture.feature.ScreenTestNews
 import io.github.nakulov.strata.screen.fixture.viewmodel.ScreenTestActions
 import io.github.nakulov.strata.screen.fixture.viewmodel.ScreenTestEvents
 import io.github.nakulov.strata.screen.fixture.viewmodel.TestViewState
+import io.github.nakulov.strata.screen.news.ScreenNews
 import io.github.nakulov.strata.screen.view.StrataView
 
 class TestView(
@@ -35,7 +36,7 @@ class TestView(
         events.onEvent(event)
     }
 
-    private fun createOpenPicker(): ScreenTestNews {
+    private fun createOpenPicker(): ScreenNews {
         return ScreenTestNews.Opened(command = NavigationCommand.Push(route = ScreenTestRoute.Picker))
     }
 }
