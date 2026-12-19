@@ -116,7 +116,7 @@ PR 2 — удаление контракта:
 - PR 1: экран выбора числа в модуле `sample/counter`
   - [x] Задача 1: Фича выбора числа
   - [x] Задача 2: Закрытие диалога с результатом
-  - [ ] Задача 3: Экран диалога
+  - [x] Задача 3: Экран диалога
   - [ ] Приёмка
 - PR 2: счётчик открывает свой диалог напрямую
   - [ ] Задача 4: Прямой переход из счётчика
@@ -370,7 +370,7 @@ internal class CounterPickerRouter(
 - Изменить: `<counter-test>/main/CounterScreenSpec.kt:58-72`, `CounterScreenSpecData.kt`
 - Удалить: `<counter-test>/main/CounterPickerTestRoute.kt`
 
-- [ ] 1. Тест: число выбирается кликом в настоящем диалоге
+- [x] 1. Тест: число выбирается кликом в настоящем диалоге
 
 `CounterScreenSpec.kt` — удалить импорты `io.github.nakulov.strata.navigation.command.NavigationCommand` и `io.github.nakulov.strata.sample.counter.api.model.CounterPickerResult`, второй сценарий заменить на:
 ```kotlin
@@ -433,7 +433,7 @@ internal fun makeCounterWithPickerScreens(notice: SavedCountNotice): Screens {
 
 Удалить `CounterPickerTestRoute.kt`.
 
-- [ ] 2. Минимальный код: маршрут, View, ViewModel и Screen
+- [x] 2. Минимальный код: маршрут, View, ViewModel и Screen
 
 `router/CounterPickerRoute.kt`:
 ```kotlin
@@ -566,9 +566,9 @@ internal class CounterPickerScreen :
     }
 }
 ```
-- [ ] 3. Запустить `./gradlew :sample:counter:desktopTest --tests '*CounterScreenSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:counter:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе: «Экран выбора числа в модуле counter»
+- [x] 3. Запустить `./gradlew :sample:counter:desktopTest --tests '*CounterScreenSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:counter:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе: «Экран выбора числа в модуле counter»
 
 ### Приёмка
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`

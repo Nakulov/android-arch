@@ -6,11 +6,9 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.runComposeUiTest
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
-import io.github.nakulov.strata.navigation.command.NavigationCommand
 import io.github.nakulov.strata.navigation.host.StrataNavHost
 import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
 import io.github.nakulov.strata.navigation.test.testNavigationHolder
-import io.github.nakulov.strata.sample.counter.api.model.CounterPickerResult
 import io.github.nakulov.strata.sample.counter.main.router.CounterRoute
 import io.github.nakulov.strata.sample.counter.main.view.SavedCountNotice
 import io.kotest.core.spec.IsolationMode
@@ -61,7 +59,7 @@ class CounterScreenSpec : BehaviorSpec({
                 setContent { StrataNavHost(holder) }
                 onNodeWithText(OPEN_PICKER_TEXT).performClick()
                 waitForIdle()
-                holder.execute(NavigationCommand.Pop(result = CounterPickerResult(id = 42L)))
+                onNodeWithText(PICK_TEXT).performClick()
                 waitForIdle()
                 then {
                     onNodeWithText(COUNT_PICKED_TEXT).assertExists()
