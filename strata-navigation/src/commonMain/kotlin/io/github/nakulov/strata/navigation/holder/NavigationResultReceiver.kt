@@ -7,7 +7,8 @@ import kotlinx.coroutines.flow.Flow
  * Отдаёт экрану результат, который вернул закрытый экран.
  *
  * ### Когда
- * Экран не наследует `StrataScreen`, тот забирает результат сам. Приёмник своего экрана — `LocalResultReceiver`.
+ * Экран не использует готовый базовый экран из `strata-screen`, который забирает результат сам.
+ * Приёмник своего экрана — `LocalResultReceiver`.
  */
 public interface NavigationResultReceiver {
 
