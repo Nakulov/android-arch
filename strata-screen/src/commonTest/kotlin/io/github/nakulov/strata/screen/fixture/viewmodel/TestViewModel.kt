@@ -5,6 +5,7 @@ import io.github.nakulov.strata.screen.fixture.feature.ScreenTestAction
 import io.github.nakulov.strata.screen.fixture.feature.ScreenTestFeature
 import io.github.nakulov.strata.screen.fixture.feature.ScreenTestNews
 import io.github.nakulov.strata.screen.fixture.news.TestRouter
+import io.github.nakulov.strata.screen.news.ScreenNews
 import io.github.nakulov.strata.screen.viewmodel.StrataViewModel
 import io.github.nakulov.strata.screen.viewmodel.VisibilityReason
 import io.github.nakulov.strata.screen.viewmodel.viewStateOf
@@ -13,7 +14,7 @@ import kotlinx.coroutines.flow.StateFlow
 class TestViewModel(
     private val feature: ScreenTestFeature,
     private val screenEvents: ScreenTestEvents,
-    private val newsOnHidden: ScreenTestNews? = null,
+    private val newsOnHidden: ScreenNews? = null,
 ) : StrataViewModel<TestViewState, ScreenTestNews.Shown, ScreenTestActions, TestRouter>(
     features = listOf(feature),
     eventClass = ScreenTestNews.Shown::class,
@@ -25,7 +26,7 @@ class TestViewModel(
     override val actions: ScreenTestActions
         get() = this
 
-    override fun emit(news: ScreenTestNews) {
+    override fun emit(news: ScreenNews) {
         feature.accept(ScreenTestAction.Emit(news))
     }
 

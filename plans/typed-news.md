@@ -100,7 +100,7 @@ PR 3:
 - PR 1: у каждой News экрана есть тип получателя
   - [x] Задача 1: Маркер `News` в `strata-core`
   - [x] Задача 2: Типы получателей в `strata-screen`
-  - [ ] Задача 3: Фикстуры `strata-screen` отправляют `ScreenNews`
+  - [x] Задача 3: Фикстуры `strata-screen` отправляют `ScreenNews`
   - [ ] Приёмка
 - PR 2: `StrataViewModel` принимает только News с получателем
   - [ ] Задача 4: `StrataViewModel` разводит `ScreenNews` без `else`
@@ -188,7 +188,7 @@ PR 3:
 
 Рефакторинг без изменения поведения: проверки в спеках прежние, новых случаев нет.
 
-- [ ] 1. Фича и её News. `ScreenTestNews.kt`:
+- [x] 1. Фича и её News. `ScreenTestNews.kt`:
   ```diff
    import io.github.nakulov.strata.navigation.command.NavigationCommand
   +import io.github.nakulov.strata.screen.news.FeatureNews
@@ -224,7 +224,7 @@ PR 3:
   -) : Feature<ScreenTestAction, Int, ScreenTestAction, ScreenTestNews>(
   +) : Feature<ScreenTestAction, Int, ScreenTestAction, ScreenNews>(
   ```
-- [ ] 2. Действия и ViewModel. `ScreenTestActions.kt`:
+- [x] 2. Действия и ViewModel. `ScreenTestActions.kt`:
   ```diff
   -import io.github.nakulov.strata.screen.fixture.feature.ScreenTestNews
   +import io.github.nakulov.strata.screen.news.ScreenNews
@@ -274,7 +274,7 @@ PR 3:
   -    fun emit(news: ScreenTestNews) {
   +    fun emit(news: ScreenNews) {
   ```
-- [ ] 3. View и экран. `TestView.kt` (импорт `ScreenTestNews` остаётся):
+- [x] 3. View и экран. `TestView.kt` (импорт `ScreenTestNews` остаётся):
   ```diff
    import io.github.nakulov.strata.screen.fixture.viewmodel.TestViewState
   +import io.github.nakulov.strata.screen.news.ScreenNews
@@ -294,9 +294,9 @@ PR 3:
   -    private val newsOnHidden: ScreenTestNews?,
   +    private val newsOnHidden: ScreenNews?,
   ```
-- [ ] 4. Запустить `./gradlew :strata-screen:desktopTest --tests '*StrataViewModelSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит
+- [x] 4. Запустить `./gradlew :strata-screen:desktopTest --tests '*StrataViewModelSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит
 
 ### Приёмка
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
