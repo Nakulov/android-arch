@@ -15,4 +15,10 @@ internal sealed interface WizardAction : Action {
         Wish
 
     data object Finish : WizardAction, Wish
+
+    // Шаг называет себя, а следующий за ним выбирает фича.
+    data class Next(
+        val from: Route,
+    ) : WizardAction,
+        Wish
 }

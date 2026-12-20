@@ -1,6 +1,7 @@
 package io.github.nakulov.strata.sample.wizard
 
 import androidx.compose.runtime.remember
+import io.github.nakulov.strata.navigation.Route
 import io.github.nakulov.strata.navigation.screen.DialogPresentation
 import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import io.github.nakulov.strata.navigation.screen.container
@@ -20,8 +21,13 @@ private const val THIRD_TITLE = "Шаг 3"
  * результатом [WizardResult] экрану под ним: три шага на общей фиче, второй — диалог.
  */
 fun createWizardScreens(): Set<ScreenFactory<*>> {
+    val steps = listOf(
+        WizardStepRoute.First,
+        WizardStepRoute.Second,
+        WizardStepRoute.Third,
+    )
     return setOf(
-        createContainer(),
+        createContainer(steps),
         screen<WizardStepRoute.First> { _, parent ->
             WizardStep(
                 title = FIRST_TITLE,
@@ -46,11 +52,12 @@ fun createWizardScreens(): Set<ScreenFactory<*>> {
     )
 }
 
-private fun createContainer(): ScreenFactory<WizardRoute> {
+// Порядок шагов задаёт steps: первый — стартовый, после последнего мастер завершается.
+private fun createContainer(steps: List<Route>): ScreenFactory<WizardRoute> {
     return container<WizardRoute, WizardResult>(
-        tabsFunction = { _ -> listOf(WizardStepRoute.First) },
+        tabsFunction = { _ -> listOf(steps.first()) },
     ) { _, scope ->
-        val shellScreen = remember { WizardShellScreen() }
+        val shellScreen = remember { WizardShellScreen(steps) }
         shellScreen.Content(scope)
     }
 }

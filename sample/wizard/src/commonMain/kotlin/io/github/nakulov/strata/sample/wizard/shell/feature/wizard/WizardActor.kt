@@ -12,5 +12,6 @@ internal class WizardActor : Actor<WizardAction, WizardState, WizardAction>() {
         handle<WizardAction.Mark>(PassThroughHandler())
         handle<WizardAction.Open>(PassThroughHandler())
         handle<WizardAction.Finish>(PassThroughHandler())
+        handle<WizardAction.Next>(PassThroughHandler())
     }
 }

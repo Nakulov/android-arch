@@ -1,5 +1,6 @@
 package io.github.nakulov.strata.sample.wizard.shell.feature.wizard
 
+import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
 import io.github.nakulov.strata.core.accept
@@ -25,7 +26,8 @@ class WizardFeatureSpec : BehaviorSpec({
     val newsConsumer = mockk<(List<WizardNavigation>) -> Unit> {
         justRun { this@mockk(any()) }
     }
-    val feature = WizardFeature()
+    val steps = listOf(WizardStepRoute.First, WizardStepRoute.Second)
+    val feature = WizardFeature(steps)
 
     given(name = "шаг отметил") {
         `when` {
@@ -39,7 +41,7 @@ class WizardFeatureSpec : BehaviorSpec({
             then {
                 verifySequence { newsConsumer(emptyList()) }
                 feature.state
-                    .value shouldBe WizardState(marks = 1)
+                    .value shouldBe WizardState(steps = steps, marks = 1)
             }
         }
     }
@@ -56,7 +58,7 @@ class WizardFeatureSpec : BehaviorSpec({
             then {
                 verifySequence { newsConsumer(listOf(WizardNavigation.OpenStep(step = WizardStepRoute.Second))) }
                 feature.state
-                    .value shouldBe WizardState(marks = 0)
+                    .value shouldBe WizardState(steps = steps, marks = 0)
             }
         }
     }
@@ -76,18 +78,44 @@ class WizardFeatureSpec : BehaviorSpec({
         }
     }
 
-    given(name = "шаг отметил и завершил мастер") {
+    given(name = "«далее» от первого шага") {
+        `when` {
+            runTest {
+                feature.test(this) { news ->
+                    accept(WizardAction.Next(from = WizardStepRoute.First))
+                    advanceUntilIdle()
+                    newsConsumer(news)
+                }
+            }
+            then {
+                verifySequence { newsConsumer(listOf(WizardNavigation.OpenStep(step = WizardStepRoute.Second))) }
+                feature.state
+                    .value shouldBe WizardState(steps = steps, marks = 0)
+            }
+        }
+    }
+
+    given(name = "отметка и «далее» от последнего шага") {
         `when` {
             runTest {
                 feature.test(this) { news ->
                     accept(WizardAction.Mark)
-                    accept(WizardAction.Finish)
+                    accept(WizardAction.Next(from = WizardStepRoute.Second))
                     advanceUntilIdle()
                     newsConsumer(news)
                 }
             }
             then {
                 verifySequence { newsConsumer(listOf(WizardNavigation.Finished(marks = 1))) }
+            }
+        }
+    }
+
+    shouldThrowWithMessageTest<IllegalStateException>(message = "Шага нет в мастере: Third") {
+        runTest {
+            feature.test(this) {
+                accept(WizardAction.Next(from = WizardStepRoute.Third))
+                advanceUntilIdle()
             }
         }
     }

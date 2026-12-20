@@ -107,7 +107,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: шаги мастера — экраны Strata
   - [x] Задача 1: Сохраняется только счёт мастера
-  - [ ] Задача 2: Порядок шагов знает общая фича
+  - [x] Задача 2: Порядок шагов знает общая фича
   - [ ] Задача 3: Шаг — экран на StrataScreen
   - [ ] Задача 4: Старые действия фичи удалены
   - [ ] Приёмка
@@ -231,7 +231,7 @@
 - Изменить: `test/shell/feature/wizard/saving/WizardSaverSpec.kt` — состояние со списком
 - Изменить: `test/shell/viewmodel/WizardViewModelSpec.kt` — фича со списком
 
-- [ ] 1. Тест: `Next` от первого шага, от последнего и от шага не из списка
+- [x] 1. Тест: `Next` от первого шага, от последнего и от шага не из списка
 
   `WizardFeatureSpec.kt`:
   - добавить импорт `io.github.nakulov.kotestkit.shouldThrowWithMessageTest` (первым);
@@ -307,7 +307,7 @@
   - добавить импорт `io.github.nakulov.strata.sample.wizard.step.router.WizardStepRoute` (после `WizardViewState`);
   - после `val router = …` добавить `val steps = listOf(WizardStepRoute.First, WizardStepRoute.Second)`;
   - `WizardViewModel(WizardFeature())` → `WizardViewModel(WizardFeature(steps))`, два места.
-- [ ] 2. Минимальный код: фича находит следующий шаг по списку
+- [x] 2. Минимальный код: фича находит следующий шаг по списку
 
   `WizardState.kt` — целиком:
   ```kotlin
@@ -426,9 +426,9 @@
         }
     }
     ```
-- [ ] 3. Запустить `./gradlew :sample:wizard:desktopTest --tests '*WizardFeatureSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :sample:wizard:desktopTest --tests '*WizardFeatureSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 3: Шаг — экран на StrataScreen
 - Создать: `main/step/StepScreen.kt` — экран шага
