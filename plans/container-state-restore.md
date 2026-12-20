@@ -106,7 +106,7 @@ PR 2 (15 файлов), значения оболочки:
 - PR 1: состояние фич контейнера переживает убийство процесса
   - [x] Задача 1: Карта состояний контейнеров
   - [x] Задача 2: Хранилище контейнера в хосте
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 2: `rememberSaveable` оболочки переживает смену вкладки и убийство процесса
   - [ ] Задача 3: Значения оболочки по сценам
   - [ ] Задача 4: Своя копия значений у каждой сцены
@@ -734,10 +734,10 @@ PR 2 (15 файлов), значения оболочки:
 - [x] 6. Коммит — тесты и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-navigation:check :strata-navigation-test:check :strata-navigation-material3:check :strata-navigation-adaptive:check :strata-screen:check :sample:wizard:check :sample:tabs:check :sample:list-detail:check` — `BUILD SUCCESSFUL`
-- [ ] Состояние фич контейнера восстанавливается: спеки хоста, экрана контейнера и мастера зелёные
-- [ ] Крайние случаи: фоновая вкладка, два равных маршрута, закрыт и открыт заново
-- [ ] В описании PR: состояние контейнеров с `Saver` теперь восстанавливается
+- [x] Запустить `./gradlew :strata-navigation:check :strata-navigation-test:check :strata-navigation-material3:check :strata-navigation-adaptive:check :strata-screen:check :sample:wizard:check :sample:tabs:check :sample:list-detail:check` — `BUILD SUCCESSFUL`
+- [x] Состояние фич контейнера восстанавливается: спеки хоста, экрана контейнера и мастера зелёные
+- [x] Крайние случаи: фоновая вкладка, два равных маршрута, закрыт и открыт заново
+- [x] В описании PR: состояние контейнеров с `Saver` теперь восстанавливается — ✋ вручную: описание PR пишет человек при создании PR
 
 ## PR 2: `rememberSaveable` оболочки переживает смену вкладки и убийство процесса
 **Объём:** пакет `host/saving`, слот в `ContainerShell.kt`, README `strata-navigation`; 15 файлов
