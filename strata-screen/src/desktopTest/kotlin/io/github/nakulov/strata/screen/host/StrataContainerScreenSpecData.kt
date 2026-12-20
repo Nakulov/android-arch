@@ -37,7 +37,7 @@ fun makeContainerHolder(events: ScreenTestEvents, navigationLogger: StrataNaviga
     return testNavigationHolder(
         Screens(
             setOf(
-                makeContainer(containerScreen),
+                makeContainer { containerScreen },
                 screen<ScreenTestRoute.Home> { _ -> BasicText(text = CONTAINER_HOME_TITLE) },
                 screen<ScreenTestRoute.SecondTab> { _ -> BasicText(text = CONTAINER_SECOND_TITLE) },
                 makePicker(),
@@ -65,12 +65,7 @@ fun makeSharedContainerHolder(
     return testNavigationHolder(
         Screens(
             setOf(
-                container<ScreenTestRoute.Container>(
-                    tabsFunction = { _ -> listOf<Route>(ScreenTestRoute.Home, ScreenTestRoute.SecondTab) },
-                ) { _, scope ->
-                    containerScreen.value
-                        .Content(scope)
-                },
+                makeContainer { containerScreen.value },
                 screen<ScreenTestRoute.Home> { _, parent ->
                     val state = remember(parent) { parent.requireViewModel<TestViewModel>() }
                         .viewState
@@ -85,10 +80,12 @@ fun makeSharedContainerHolder(
     )
 }
 
-private fun makeContainer(containerScreen: TestContainerScreen): ScreenFactory<ScreenTestRoute.Container> {
+private fun makeContainer(
+    containerScreenSupplier: () -> TestContainerScreen,
+): ScreenFactory<ScreenTestRoute.Container> {
     return container<ScreenTestRoute.Container>(
         tabsFunction = { _ -> listOf<Route>(ScreenTestRoute.Home, ScreenTestRoute.SecondTab) },
-    ) { _, scope -> containerScreen.Content(scope) }
+    ) { _, scope -> containerScreenSupplier().Content(scope) }
 }
 
 private fun makePicker(): ScreenFactory<ScreenTestRoute.Picker> {

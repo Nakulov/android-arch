@@ -10,9 +10,10 @@ internal class ContainerStates(
     private val stateHolder: SaveableStateHolder,
 ) {
 
+    // Ключ — Any: декоратор берёт его из entry.contentKey, а SaveableStateHolder ключует состояния тоже по Any.
     private val statesById = mutableMapOf<Any, ContainerState>()
 
-    fun register(containerId: String, state: ContainerState) {
+    fun register(containerId: Any, state: ContainerState) {
         statesById[containerId] = state
     }
 
@@ -21,7 +22,7 @@ internal class ContainerStates(
     }
 
     // Ключи — из stateHolder, а не из карты: после убийства процесса в нём есть и ещё не показанные контейнеры.
-    fun retain(containerIds: Set<String>) {
+    fun retain(containerIds: Set<Any>) {
         statesById.keys.retainAll(containerIds)
         stateHolder.keys.filter { containerId -> containerId !in containerIds }
             .forEach { containerId -> stateHolder.removeState(containerId) }

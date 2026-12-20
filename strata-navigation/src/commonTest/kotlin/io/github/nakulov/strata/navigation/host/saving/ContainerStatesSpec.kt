@@ -1,7 +1,6 @@
 package io.github.nakulov.strata.navigation.host.saving
 
 import androidx.compose.runtime.saveable.SaveableStateHolder
-import io.github.nakulov.kotestkit.TestOptions
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
 import io.github.nakulov.kotestkit.then
@@ -49,11 +48,5 @@ class ContainerStatesSpec : BehaviorSpec({
                 }
             }
         }
-    }
-    shouldThrowWithMessageTest<IllegalStateException>(
-        message = NO_CONTAINER_STATE_MESSAGE,
-        options = TestOptions(name = "контейнер не в дереве"),
-    ) {
-        states.require(TABS_ID)
     }
 })

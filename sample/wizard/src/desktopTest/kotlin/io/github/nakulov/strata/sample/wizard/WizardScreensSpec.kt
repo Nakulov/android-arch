@@ -7,7 +7,6 @@ import androidx.compose.ui.test.runComposeUiTest
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
 import io.github.nakulov.strata.navigation.host.StrataNavHost
-import io.github.nakulov.strata.navigation.host.rememberNavigationHolder
 import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
 import io.github.nakulov.strata.navigation.screen.Screens
 import io.github.nakulov.strata.navigation.screen.screen
@@ -115,17 +114,7 @@ class WizardScreensSpec : BehaviorSpec({
         val process = TestProcess()
         `when` {
             runComposeUiTest {
-                setContent {
-                    process.Content {
-                        StrataNavHost(
-                            rememberNavigationHolder(
-                                screens,
-                                HostTestRoute,
-                                logger,
-                            ),
-                        )
-                    }
-                }
+                setProcessHost(process, screens, logger)
                 onNodeWithText(OPEN_WIZARD_TEXT).performClick()
                 onNodeWithText(FIRST_MARK_TEXT).performClick()
                 runOnIdle { process.restart() }
@@ -142,17 +131,7 @@ class WizardScreensSpec : BehaviorSpec({
         val process = TestProcess()
         `when` {
             runComposeUiTest {
-                setContent {
-                    process.Content {
-                        StrataNavHost(
-                            rememberNavigationHolder(
-                                screens,
-                                HostTestRoute,
-                                logger,
-                            ),
-                        )
-                    }
-                }
+                setProcessHost(process, screens, logger)
                 onNodeWithText(OPEN_WIZARD_TEXT).performClick()
                 onNodeWithText(FIRST_MARK_TEXT).performClick()
                 onNodeWithText(FIRST_NEXT_TEXT).performClick()
