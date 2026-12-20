@@ -1683,11 +1683,11 @@ PR 3, сессия:
 - [x] 2. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew :sample:session:check :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: в `<app>/session/` остался только `MainActivity.kt`
+- [x] Запустить `./gradlew :sample:session:check :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: в `<app>/session/` остался только `MainActivity.kt`
 - [ ] Крайние случаи обработаны: отмена оплаты, касание вне попапа, убийство процесса после входа
 - [ ] Критерии цели из «Обзора» — по пунктам; ручная проверка — в «После завершения»
-- [ ] Документация: `docs/project/screen-layout.md` — исключение SCREEN-2 на месте
+- [x] Документация: `docs/project/screen-layout.md` — исключение SCREEN-2 на месте
 
 ## Открыто
 - Нет
