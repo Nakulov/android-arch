@@ -116,7 +116,7 @@ PR 2, отвечает за экран подтверждения:
   - [x] Приёмка
 - PR 2: подтверждение оплаты — `StrataScreen` с пояснением
   - [x] Задача 3: фича пояснения с сохранением
-  - [ ] Задача 4: ViewModel экрана
+  - [x] Задача 4: ViewModel экрана
   - [ ] Задача 5: экран подтверждения в стеке
   - [ ] Приёмка
 
@@ -511,7 +511,7 @@ PR 2, отвечает за экран подтверждения:
 - Создать: `<test>/confirm/viewmodel/ConfirmViewModelSpec.kt` — состояние экрана
 - Изменить: `sample/payment/build.gradle.kts:19` — зависимость `strataScreenTest`
 
-- [ ] 1. Тест: начальное состояние, раскрытие, раскрытие после убийства процесса
+- [x] 1. Тест: начальное состояние, раскрытие, раскрытие после убийства процесса
 
   `build.gradle.kts`, зависимости `desktopTest` — после `strataNavigationTest`:
   ```kotlin
@@ -591,7 +591,7 @@ PR 2, отвечает за экран подтверждения:
       }
   })
   ```
-- [ ] 2. Минимальный код: вход View и ViewModel
+- [x] 2. Минимальный код: вход View и ViewModel
 
   `view/ConfirmActions.kt`:
   ```kotlin
@@ -649,9 +649,9 @@ PR 2, отвечает за экран подтверждения:
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:payment:desktopTest --tests '*ConfirmViewModelSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:payment:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит «ViewModel экрана подтверждения оплаты» — тест и код вместе
+- [x] 3. Запустить `./gradlew :sample:payment:desktopTest --tests '*ConfirmViewModelSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:payment:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит «ViewModel экрана подтверждения оплаты» — тест и код вместе
 
 ### Задача 5: экран подтверждения в стеке
 - Создать: `<main>/confirm/view/ConfirmView.kt` — отрисовка
