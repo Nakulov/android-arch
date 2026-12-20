@@ -1,4 +1,4 @@
-package io.github.nakulov.strata.sample.app.android.session.view
+package io.github.nakulov.strata.sample.session.main.view
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -14,11 +14,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import io.github.nakulov.strata.navigation.adaptive.scene.rememberListDetailStrategy
+import androidx.navigation3.scene.SceneStrategy
+import io.github.nakulov.strata.navigation.Route
 import io.github.nakulov.strata.navigation.holder.NavigationHolder
 import io.github.nakulov.strata.navigation.host.StrataNavHost
-import io.github.nakulov.strata.navigation.material3.scene.rememberBottomSheetStrategy
-import io.github.nakulov.strata.sample.app.android.session.view.model.SessionViewState
+import io.github.nakulov.strata.sample.session.main.view.model.SessionViewState
 import io.github.nakulov.strata.screen.news.NoEvents
 import io.github.nakulov.strata.screen.view.StrataView
 
@@ -32,9 +32,11 @@ private const val PAY = "Оплатить заказ"
 private const val DISMISS_ERROR = "Закрыть"
 
 // View Activity: панель сессии и журнал, стек под ними, попап ошибки поверх всего. Попап — не запись стека:
-// экраны под ним видны и onHidden не получают; касание вне попапа закрывает его.
+// экраны под ним видны и onHidden не получают; касание вне попапа закрывает его. Стратегии сцен передаёт
+// приложение: они нужны его экранам, а не сессии.
 class SessionView(
     private val holder: NavigationHolder,
+    private val sceneStrategiesSupplier: @Composable () -> List<SceneStrategy<Route>>,
 ) : StrataView<SessionViewState, NoEvents, SessionActions>() {
 
     @Composable
@@ -45,7 +47,7 @@ class SessionView(
                 StrataNavHost(
                     holder,
                     modifier = Modifier.weight(weight = 1f),
-                    sceneStrategies = listOf(rememberListDetailStrategy(), rememberBottomSheetStrategy()),
+                    sceneStrategies = sceneStrategiesSupplier(),
                 )
             }
             state.error?.let { message -> ErrorPopup(message, actions) }
@@ -80,7 +82,9 @@ class SessionView(
             contentAlignment = Alignment.Center,
         ) {
             Column(
-                modifier = Modifier.background(Color.White)
+                // Пустой clickable гасит касание: оно не доходит до скрима и не закрывает попап.
+                modifier = Modifier.clickable {}
+                    .background(Color.White)
                     .padding(all = POPUP_PADDING.dp),
             ) {
                 BasicText(text = message)

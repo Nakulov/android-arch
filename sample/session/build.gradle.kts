@@ -6,10 +6,11 @@ plugins {
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            // ScreenFactory и Route — в API модуля: приложение кладёт фабрики в свой Screens.
+            // ScreenFactory, Route и базовые классы сессии — в API модуля: приложение кладёт фабрики в свой Screens и
+            // собирает сессию в своей Activity.
+            api(projects.strataCore)
             api(projects.strataNavigation)
-            implementation(projects.strataCore)
-            implementation(projects.strataScreen)
+            api(projects.strataScreen)
             implementation(libs.compose.foundation)
         }
         // UI-тесты Compose — только на десктопе: Android host-тестам нужен Robolectric.

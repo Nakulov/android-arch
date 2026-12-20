@@ -1,11 +1,11 @@
-package io.github.nakulov.strata.sample.app.android.session.viewmodel
+package io.github.nakulov.strata.sample.session.main.viewmodel
 
 import io.github.nakulov.strata.core.accept
-import io.github.nakulov.strata.sample.app.android.session.feature.session.SessionFeature
-import io.github.nakulov.strata.sample.app.android.session.feature.session.model.SessionAction
-import io.github.nakulov.strata.sample.app.android.session.router.SessionRouter
-import io.github.nakulov.strata.sample.app.android.session.view.SessionActions
-import io.github.nakulov.strata.sample.app.android.session.view.model.SessionViewState
+import io.github.nakulov.strata.sample.session.main.feature.session.SessionFeature
+import io.github.nakulov.strata.sample.session.main.feature.session.model.SessionAction
+import io.github.nakulov.strata.sample.session.main.router.SessionRouter
+import io.github.nakulov.strata.sample.session.main.view.SessionActions
+import io.github.nakulov.strata.sample.session.main.view.model.SessionViewState
 import io.github.nakulov.strata.screen.news.NoEvents
 import io.github.nakulov.strata.screen.viewmodel.StrataViewModel
 import io.github.nakulov.strata.screen.viewmodel.VisibilityReason

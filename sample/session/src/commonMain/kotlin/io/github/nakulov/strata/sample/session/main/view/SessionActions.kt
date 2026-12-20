@@ -1,4 +1,4 @@
-package io.github.nakulov.strata.sample.app.android.session.view
+package io.github.nakulov.strata.sample.session.main.view
 
 import io.github.nakulov.strata.screen.view.ViewActions
 

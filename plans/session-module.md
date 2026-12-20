@@ -138,12 +138,12 @@ PR 3, сессия:
   - [x] Задача 5: Экран входа в приложении
   - [x] Приёмка
 - PR 3: сессия живёт в модуле `sample/session`
-  - [ ] Задача 6: View сессии
-  - [ ] Задача 7: Router сессии
-  - [ ] Задача 8: Фича сессии
-  - [ ] Задача 9: ViewModel сессии
-  - [ ] Задача 10: Исключение для Activity приложения в SCREEN-2
-  - [ ] Приёмка
+  - [x] Задача 6: View сессии
+  - [x] Задача 7: Router сессии
+  - [x] Задача 8: Фича сессии
+  - [x] Задача 9: ViewModel сессии
+  - [x] Задача 10: Исключение для Activity приложения в SCREEN-2
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - ручная проверка на Android — раздел «После завершения» в конце плана
@@ -919,7 +919,7 @@ PR 3, сессия:
 - Изменить: `<app>/session/MainActivity.kt` — стратегии сцен; `<app>/session/router/SessionRouter.kt`, `<app>/session/viewmodel/SessionViewModel.kt` — импорты
 - Создать: `<test>/main/view/SessionViewSpec.kt`, `SessionViewSpecData.kt` — панель, попап, стек под панелью
 
-- [ ] 1. В `commonMain` файла `sample/session/build.gradle.kts` заменить три строки зависимостей Strata:
+- [x] 1. В `commonMain` файла `sample/session/build.gradle.kts` заменить три строки зависимостей Strata:
   ```kotlin
   // ScreenFactory, Route и базовые классы сессии — в API модуля: приложение кладёт фабрики в свой Screens и
   // собирает сессию в своей Activity.
@@ -927,7 +927,7 @@ PR 3, сессия:
   api(projects.strataNavigation)
   api(projects.strataScreen)
   ```
-- [ ] 2. Тест под новую сигнатуру `SessionView`.
+- [x] 2. Тест под новую сигнатуру `SessionView`.
   `SessionViewSpecData.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.session.main.view
@@ -1086,11 +1086,11 @@ PR 3, сессия:
       }
   })
   ```
-- [ ] 3. Перенести файлы — по одной команде:
+- [x] 3. Перенести файлы — по одной команде:
   - `mkdir -p sample/session/src/commonMain/kotlin/io/github/nakulov/strata/sample/session/main`
   - `git mv sample/app-android/src/main/kotlin/io/github/nakulov/strata/sample/app/android/session/view sample/session/src/commonMain/kotlin/io/github/nakulov/strata/sample/session/main/view`
-- [ ] 4. Сменить `package` и `import` по правилу переноса: `SessionActions.kt`, `SessionView.kt`, `SessionViewState.kt`, а в `app-android` — импорты `SessionActions`, `SessionView`, `SessionViewState` в `MainActivity.kt`, `SessionRouter.kt`, `SessionViewModel.kt`
-- [ ] 5. Стратегии сцен — от приложения. В `SessionView.kt` удалить импорты `rememberListDetailStrategy` и `rememberBottomSheetStrategy`, добавить импорты, заменить конструктор и вызов `StrataNavHost`:
+- [x] 4. Сменить `package` и `import` по правилу переноса: `SessionActions.kt`, `SessionView.kt`, `SessionViewState.kt`, а в `app-android` — импорты `SessionActions`, `SessionView`, `SessionViewState` в `MainActivity.kt`, `SessionRouter.kt`, `SessionViewModel.kt`
+- [x] 5. Стратегии сцен — от приложения. В `SessionView.kt` удалить импорты `rememberListDetailStrategy` и `rememberBottomSheetStrategy`, добавить импорты, заменить конструктор и вызов `StrataNavHost`:
   ```kotlin
   import androidx.navigation3.scene.SceneStrategy
   import io.github.nakulov.strata.navigation.Route
@@ -1124,16 +1124,16 @@ PR 3, сессия:
       )
   }
   ```
-- [ ] 6. Запустить `./gradlew :sample:session:desktopTest --tests '*SessionViewSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 7. Запустить `./gradlew :sample:session:check :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
-- [ ] 8. Коммит — тесты и код вместе
+- [x] 6. Запустить `./gradlew :sample:session:desktopTest --tests '*SessionViewSpec*'` — `BUILD SUCCESSFUL`
+- [x] 7. Запустить `./gradlew :sample:session:check :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
+- [x] 8. Коммит — тесты и код вместе
 
 ### Задача 7: Router сессии
 - Перенести: `<app>/session/router/` → `<main>/main/router/` — `SessionRouter.kt`, `SessionNavigation.kt`, `PaymentLauncher.kt`
 - Изменить: `<app>/session/MainActivity.kt` — маршрут главного экрана; `<app>/session/feature/session/SessionFeature.kt`, `<app>/session/viewmodel/SessionViewModel.kt` — импорты
 - Создать: `<test>/main/router/SessionRouterSpec.kt` — переходы сессии
 
-- [ ] 1. Тест под новую сигнатуру `SessionRouter`
+- [x] 1. Тест под новую сигнатуру `SessionRouter`
   ```kotlin
   package io.github.nakulov.strata.sample.session.main.router
 
@@ -1196,9 +1196,9 @@ PR 3, сессия:
       }
   })
   ```
-- [ ] 2. Перенести файлы: `git mv sample/app-android/src/main/kotlin/io/github/nakulov/strata/sample/app/android/session/router sample/session/src/commonMain/kotlin/io/github/nakulov/strata/sample/session/main/router`
-- [ ] 3. Сменить `package` и `import` по правилу переноса: `SessionNavigation.kt`, `PaymentLauncher.kt`, а в `app-android` — импорты `SessionNavigation` в `SessionFeature.kt`, `SessionRouter` в `SessionViewModel.kt` и `MainActivity.kt`
-- [ ] 4. `SessionRouter.kt` целиком:
+- [x] 2. Перенести файлы: `git mv sample/app-android/src/main/kotlin/io/github/nakulov/strata/sample/app/android/session/router sample/session/src/commonMain/kotlin/io/github/nakulov/strata/sample/session/main/router`
+- [x] 3. Сменить `package` и `import` по правилу переноса: `SessionNavigation.kt`, `PaymentLauncher.kt`, а в `app-android` — импорты `SessionNavigation` в `SessionFeature.kt`, `SessionRouter` в `SessionViewModel.kt` и `MainActivity.kt`
+- [x] 4. `SessionRouter.kt` целиком:
   ```kotlin
   package io.github.nakulov.strata.sample.session.main.router
 
@@ -1244,9 +1244,9 @@ PR 3, сессия:
       logger = logger,
   )
   ```
-- [ ] 5. Запустить `./gradlew :sample:session:desktopTest --tests '*SessionRouterSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 6. Запустить `./gradlew :sample:session:check :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит — тест и код вместе
+- [x] 5. Запустить `./gradlew :sample:session:desktopTest --tests '*SessionRouterSpec*'` — `BUILD SUCCESSFUL`
+- [x] 6. Запустить `./gradlew :sample:session:check :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит — тест и код вместе
 
 ### Задача 8: Фича сессии
 - Перенести: `<app>/session/feature/` → `<main>/main/feature/` — 7 файлов `feature/session/`
@@ -1254,7 +1254,7 @@ PR 3, сессия:
 - Создать: `<test>/main/feature/session/SessionFeatureSpec.kt`, `SessionFeatureSpecData.kt` — логика сессии
 - Создать: `<test>/main/feature/session/saving/SessionSaverSpec.kt`, `SessionSaverSpecData.kt` — сохранение сессии
 
-- [ ] 1. Тесты.
+- [x] 1. Тесты.
   `SessionFeatureSpecData.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.session.main.feature.session
@@ -1429,9 +1429,9 @@ PR 3, сессия:
       }
   })
   ```
-- [ ] 2. Перенести файлы: `git mv sample/app-android/src/main/kotlin/io/github/nakulov/strata/sample/app/android/session/feature sample/session/src/commonMain/kotlin/io/github/nakulov/strata/sample/session/main/feature`
-- [ ] 3. Сменить `package` и `import` по правилу переноса во всех 7 файлах, а в `app-android` — импорты `SessionFeature`, `SessionAction` в `SessionViewModel.kt` и `SessionFeature` в `MainActivity.kt`
-- [ ] 4. Сузить видимость — первые строки объявлений:
+- [x] 2. Перенести файлы: `git mv sample/app-android/src/main/kotlin/io/github/nakulov/strata/sample/app/android/session/feature sample/session/src/commonMain/kotlin/io/github/nakulov/strata/sample/session/main/feature`
+- [x] 3. Сменить `package` и `import` по правилу переноса во всех 7 файлах, а в `app-android` — импорты `SessionFeature`, `SessionAction` в `SessionViewModel.kt` и `SessionFeature` в `MainActivity.kt`
+- [x] 4. Сузить видимость — первые строки объявлений:
   ```kotlin
   internal class SessionActor : Actor<SessionAction, SessionState, SessionAction>() {
   ```
@@ -1463,16 +1463,16 @@ PR 3, сессия:
           saver = SessionSaver(),
       )
   ```
-- [ ] 5. Запустить `./gradlew :sample:session:desktopTest --tests '*SessionFeatureSpec*' --tests '*SessionSaverSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 6. Запустить `./gradlew :sample:session:check :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит — тесты и код вместе
+- [x] 5. Запустить `./gradlew :sample:session:desktopTest --tests '*SessionFeatureSpec*' --tests '*SessionSaverSpec*'` — `BUILD SUCCESSFUL`
+- [x] 6. Запустить `./gradlew :sample:session:check :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит — тесты и код вместе
 
 ### Задача 9: ViewModel сессии
 - Перенести: `<app>/session/viewmodel/` → `<main>/main/viewmodel/` — `SessionViewModel.kt`
 - Изменить: `<app>/session/MainActivity.kt` — импорт
 - Создать: `<test>/main/viewmodel/SessionViewModelSpec.kt`, `SessionViewModelSpecData.kt` — сессия с настоящими фичей и Router
 
-- [ ] 1. Тест: вход и выход, попап, оплата, видимость, убийство процесса.
+- [x] 1. Тест: вход и выход, попап, оплата, видимость, убийство процесса.
   `SessionViewModelSpecData.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.session.main.viewmodel
@@ -1665,29 +1665,29 @@ PR 3, сессия:
       }
   })
   ```
-- [ ] 2. Перенести файл: `git mv sample/app-android/src/main/kotlin/io/github/nakulov/strata/sample/app/android/session/viewmodel sample/session/src/commonMain/kotlin/io/github/nakulov/strata/sample/session/main/viewmodel`
-- [ ] 3. Сменить `package` в `SessionViewModel.kt` и импорт `SessionViewModel` в `MainActivity.kt` по правилу переноса
-- [ ] 4. Запустить `./gradlew :sample:session:desktopTest --tests '*SessionViewModelSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :sample:session:check :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 2. Перенести файл: `git mv sample/app-android/src/main/kotlin/io/github/nakulov/strata/sample/app/android/session/viewmodel sample/session/src/commonMain/kotlin/io/github/nakulov/strata/sample/session/main/viewmodel`
+- [x] 3. Сменить `package` в `SessionViewModel.kt` и импорт `SessionViewModel` в `MainActivity.kt` по правилу переноса
+- [x] 4. Запустить `./gradlew :sample:session:desktopTest --tests '*SessionViewModelSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :sample:session:check :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 10: Исключение для Activity приложения в SCREEN-2
 - Изменить: `docs/project/screen-layout.md:77` — где лежит Activity, которая собирает экраны всего приложения
 
 Тест: не применим — документация.
 
-- [ ] 1. В SCREEN-2 после пункта «В корне папки — `Screen` или `Activity`…» добавить пункт:
+- [x] 1. В SCREEN-2 после пункта «В корне папки — `Screen` или `Activity`…» добавить пункт:
   ```markdown
   - Исключение — Activity, которая собирает экраны всего приложения: она лежит в модуле приложения, а фича, Router, View и ViewModel её экрана — в фича-модуле. Иначе фича-модуль зависел бы от остальных (SCREEN-1).
   ```
-- [ ] 2. Коммит
+- [x] 2. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew :sample:session:check :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: в `<app>/session/` остался только `MainActivity.kt`
-- [ ] Крайние случаи обработаны: отмена оплаты, касание вне попапа, убийство процесса после входа
-- [ ] Критерии цели из «Обзора» — по пунктам; ручная проверка — в «После завершения»
-- [ ] Документация: `docs/project/screen-layout.md` — исключение SCREEN-2 на месте
+- [x] Запустить `./gradlew :sample:session:check :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: в `<app>/session/` остался только `MainActivity.kt`
+- [x] Крайние случаи обработаны: отмена оплаты, касание вне попапа, убийство процесса после входа
+- [x] Критерии цели из «Обзора» — по пунктам; ручная проверка — в «После завершения»
+- [x] Документация: `docs/project/screen-layout.md` — исключение SCREEN-2 на месте
 
 ## Открыто
 - Нет

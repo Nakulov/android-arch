@@ -1,17 +1,20 @@
 package io.github.nakulov.strata.sample.app.android.session
 
 import io.github.nakulov.strata.navigation.Route
+import io.github.nakulov.strata.navigation.adaptive.scene.rememberListDetailStrategy
 import io.github.nakulov.strata.navigation.holder.NavigationHolder
+import io.github.nakulov.strata.navigation.material3.scene.rememberBottomSheetStrategy
 import io.github.nakulov.strata.navigation.screen.Screens
+import io.github.nakulov.strata.sample.app.android.navigation.DemoRoute
 import io.github.nakulov.strata.sample.app.android.navigation.createDemoScreens
-import io.github.nakulov.strata.sample.app.android.session.feature.session.SessionFeature
-import io.github.nakulov.strata.sample.app.android.session.router.SessionRouter
-import io.github.nakulov.strata.sample.app.android.session.view.SessionActions
-import io.github.nakulov.strata.sample.app.android.session.view.SessionView
-import io.github.nakulov.strata.sample.app.android.session.view.model.SessionViewState
-import io.github.nakulov.strata.sample.app.android.session.viewmodel.SessionViewModel
 import io.github.nakulov.strata.sample.payment.PaymentContract
 import io.github.nakulov.strata.sample.session.login.router.LoginRoute
+import io.github.nakulov.strata.sample.session.main.feature.session.SessionFeature
+import io.github.nakulov.strata.sample.session.main.router.SessionRouter
+import io.github.nakulov.strata.sample.session.main.view.SessionActions
+import io.github.nakulov.strata.sample.session.main.view.SessionView
+import io.github.nakulov.strata.sample.session.main.view.model.SessionViewState
+import io.github.nakulov.strata.sample.session.main.viewmodel.SessionViewModel
 import io.github.nakulov.strata.screen.host.ActivityCloser
 import io.github.nakulov.strata.screen.host.StrataActivity
 import io.github.nakulov.strata.screen.log.StrataScreenLogger
@@ -42,13 +45,17 @@ class MainActivity : StrataActivity<SessionViewState, NoEvents, SessionActions, 
         logger: StrataScreenLogger,
     ): SessionRouter {
         return SessionRouter(
-            holder,
+            holder = holder,
+            homeRoute = DemoRoute.Home,
             paymentLauncher = { orderId -> paymentLauncher.launch(orderId) },
-            logger,
+            logger = logger,
         )
     }
 
     override fun createView(holder: NavigationHolder): StrataView<SessionViewState, NoEvents, SessionActions> {
-        return SessionView(holder)
+        return SessionView(
+            holder,
+            sceneStrategiesSupplier = { listOf(rememberListDetailStrategy(), rememberBottomSheetStrategy()) },
+        )
     }
 }
