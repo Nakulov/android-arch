@@ -139,9 +139,9 @@
   - [x] Задача 5: маршруты контейнера и списка
   - [x] Приёмка
 - PR 4: настройки работают на `StrataScreen`
-  - [ ] Задача 6: фича и Router настроек
-  - [ ] Задача 7: экран настроек
-  - [ ] Приёмка
+  - [x] Задача 6: фича и Router настроек
+  - [x] Задача 7: экран настроек
+  - [x] Приёмка
 - PR 5: фильтр работает на `StrataScreen`
   - [ ] Задача 8: фича и Router фильтра
   - [ ] Задача 9: экран фильтра
@@ -1289,7 +1289,7 @@ NavigationCommand.Push(route = ListDetailRoute)
 - Создать: спеки фичи и Router
 - Изменить: `sample/list-detail/build.gradle.kts` — `strata-core`, `strata-screen` и тестовые зависимости
 
-- [ ] 1. Тест: закрытие — News, Router снимает экран
+- [x] 1. Тест: закрытие — News, Router снимает экран
 
 Создать `ТЕСТ/settings/feature/settings/ItemSettingsFeatureSpec.kt`:
 ```kotlin
@@ -1372,7 +1372,7 @@ class ItemSettingsRouterSpec : BehaviorSpec({
     }
 })
 ```
-- [ ] 2. Минимальный код: зависимости, фича, Router
+- [x] 2. Минимальный код: зависимости, фича, Router
 
 Заменить в `sample/list-detail/build.gradle.kts`:
 ```kotlin
@@ -1517,9 +1517,9 @@ internal interface ItemSettingsActions : ViewActions {
     fun close()
 }
 ```
-- [ ] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*ItemSettings*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Фича и Router настроек элемента»
+- [x] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*ItemSettings*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Фича и Router настроек элемента»
 
 ### Задача 7: экран настроек
 - Создать: `КОД/settings/ItemSettingsScreen.kt` — сборка экрана
@@ -1531,7 +1531,7 @@ internal interface ItemSettingsActions : ViewActions {
 
 Новый сценарий не нужен: экран проверяет «широкое окно: настройки поверх элемента и обратно».
 
-- [ ] 1. Тест: главный поток для `StrataView` и `viewModelScope`
+- [x] 1. Тест: главный поток для `StrataView` и `viewModelScope`
 
 Заменить в `ТЕСТ/ListDetailScreensSpec.kt`:
 ```kotlin
@@ -1560,7 +1560,7 @@ class ListDetailScreensSpec : BehaviorSpec({
     afterSpec { Dispatchers.resetMain() }
 
 ```
-- [ ] 2. Минимальный код: экран и регистрация
+- [x] 2. Минимальный код: экран и регистрация
 
 Создать `КОД/settings/view/model/ItemSettingsViewState.kt`:
 ```kotlin
@@ -1722,15 +1722,15 @@ import io.github.nakulov.strata.navigation.adaptive.presentation.DetailPanePrese
 ```
 
 Удалить `КОД/detail/ItemSettings.kt`
-- [ ] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*ListDetailScreensSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Настройки элемента работают на StrataScreen»
+- [x] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*ListDetailScreensSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Настройки элемента работают на StrataScreen»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `! grep -rq "LocalNavigator" sample/list-detail/src/commonMain/kotlin/io/github/nakulov/strata/sample/list/detail/settings` — код выхода 0
-- [ ] Что даёт этот PR — проверено: настройки закрываются через News
-- [ ] Крайние случаи обработаны: под настройками остаётся элемент и подсветка
+- [x] Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
+- [x] Запустить `! grep -rq "LocalNavigator" sample/list-detail/src/commonMain/kotlin/io/github/nakulov/strata/sample/list/detail/settings` — код выхода 0
+- [x] Что даёт этот PR — проверено: настройки закрываются через News
+- [x] Крайние случаи обработаны: под настройками остаётся элемент и подсветка
 
 ## PR 5: фильтр работает на `StrataScreen`
 **Объём:** `filter/` — экран; ≈ 14 файлов
