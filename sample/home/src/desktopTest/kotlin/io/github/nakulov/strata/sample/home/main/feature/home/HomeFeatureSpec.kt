@@ -1,7 +1,10 @@
 package io.github.nakulov.strata.sample.home.main.feature.home
 
+import io.github.nakulov.kotestkit.case
+import io.github.nakulov.kotestkit.shouldThrowTest
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
+import io.github.nakulov.kotestkit.withGivens
 import io.github.nakulov.strata.core.accept
 import io.github.nakulov.strata.core.test.test
 import io.github.nakulov.strata.sample.home.HomeTestRoute
@@ -27,21 +30,35 @@ class HomeFeatureSpec : BehaviorSpec({
     }
     val feature = HomeFeature(makeFeatureItems())
 
-    given(name = "нажат второй пункт") {
+    withGivens(
+        nameFn = { case -> "нажат пункт: ${case.arg1}" },
+        case(arg1 = FIRST_ITEM_ID, arg2 = HomeTestRoute(number = 1)),
+        case(arg1 = SECOND_ITEM_ID, arg2 = HomeTestRoute(number = 2)),
+    ) { id, route ->
         `when` {
             runTest {
                 feature.test(this) { news ->
-                    accept(HomeAction.OpenItem(id = SECOND_ITEM_ID))
+                    accept(HomeAction.OpenItem(id))
                     advanceUntilIdle()
                     newsConsumer(news)
                 }
             }
             then {
                 verifySequence {
-                    newsConsumer(listOf(HomeNavigation.OpenRoute(route = HomeTestRoute(number = 2))))
+                    newsConsumer(listOf(HomeNavigation.OpenRoute(route)))
                 }
                 feature.state
                     .value shouldBe HomeState(items = makeFeatureItems())
+            }
+        }
+    }
+
+    // Id не из списка — ошибка в коде: first бросает исключение, переход не выполняется.
+    shouldThrowTest<NoSuchElementException> {
+        runTest {
+            feature.test(this) { _ ->
+                accept(HomeAction.OpenItem(id = UNKNOWN_ITEM_ID))
+                advanceUntilIdle()
             }
         }
     }

@@ -1,12 +1,10 @@
 package io.github.nakulov.strata.sample.app.android.navigation
 
-import io.github.nakulov.strata.navigation.command.NavigationCommand
-import io.github.nakulov.strata.navigation.screen.DialogPresentation
-import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import io.github.nakulov.strata.navigation.screen.Screens
-import io.github.nakulov.strata.navigation.screen.screen
 import io.github.nakulov.strata.sample.counter.createCounterScreens
 import io.github.nakulov.strata.sample.counter.main.router.CounterRoute
+import io.github.nakulov.strata.sample.home.createHomeScreens
+import io.github.nakulov.strata.sample.home.main.feature.home.model.HomeItem
 import io.github.nakulov.strata.sample.list.detail.createListDetailScreens
 import io.github.nakulov.strata.sample.list.detail.shell.router.ListDetailRoute
 import io.github.nakulov.strata.sample.palette.createPaletteScreens
@@ -21,68 +19,45 @@ import io.github.nakulov.strata.sample.tabs.shell.router.TabsRoute
 import io.github.nakulov.strata.sample.wizard.createWizardScreens
 import io.github.nakulov.strata.sample.wizard.shell.router.WizardRoute
 
-private const val ITEM_ID = 1L
-private const val PICKED_ID = 42L
-private const val HOME_TITLE = "Главный"
-private const val ITEM_TITLE = "Элемент "
-private const val PICKER_TITLE = "Выбор"
-private const val OPEN_ITEM = "Открыть элемент "
-private const val OPEN_PICKER = "Выбрать в диалоге"
-private const val BACK = "Назад"
-private const val PICK = "Выбрать "
-private const val OPEN_COUNTER = "Экран Strata: счётчик"
-private const val OPEN_TABS_SAMPLE = "Пример: вкладки"
-private const val OPEN_WIZARD_SAMPLE = "Пример: мастер"
-private const val OPEN_MODULES_SAMPLE = "Пример: между модулями"
-private const val OPEN_SHEET_SAMPLE = "Пример: sheet"
-private const val OPEN_LIST_DETAIL_SAMPLE = "Пример: список и деталь"
-
 fun createDemoScreens(): Screens {
-    // Тип — явно: фабрики демо и примеров — одно множество ScreenFactory<*>.
-    val demoScreens: Set<ScreenFactory<*>> = setOf(
-        createHomeScreen(),
-        createItemScreen(),
-        createPickerScreen(),
-    )
     // Контракт выбора приложение собирает само: палитра видит только api выбора.
     val moduleScreens = createPickerScreens() + createPaletteScreens(createPickerContract()) + createCounterScreens()
     val sampleScreens = createTabsScreens() + createWizardScreens() + createSheetScreens() +
         createListDetailScreens() + createSessionScreens()
-    return Screens(demoScreens + sampleScreens + moduleScreens)
+    return Screens(createHomeScreens(createHomeItems()) + sampleScreens + moduleScreens)
 }
 
-private fun createHomeScreen(): ScreenFactory<DemoRoute.Home> {
-    return screen<DemoRoute.Home> { _ ->
-        DemoScreen(
-            title = HOME_TITLE,
-            actions = mapOf(
-                OPEN_ITEM + ITEM_ID to NavigationCommand.Push(route = DemoRoute.Item(id = ITEM_ID)),
-                OPEN_PICKER to NavigationCommand.Push(route = DemoRoute.Picker),
-                OPEN_COUNTER to NavigationCommand.Push(route = CounterRoute),
-                OPEN_TABS_SAMPLE to NavigationCommand.Push(route = TabsRoute),
-                OPEN_WIZARD_SAMPLE to NavigationCommand.Push(route = WizardRoute),
-                OPEN_MODULES_SAMPLE to NavigationCommand.Push(route = PaletteRoute),
-                OPEN_SHEET_SAMPLE to NavigationCommand.Push(route = SheetHomeRoute),
-                OPEN_LIST_DETAIL_SAMPLE to NavigationCommand.Push(route = ListDetailRoute),
-            ),
-        )
-    }
-}
-
-private fun createItemScreen(): ScreenFactory<DemoRoute.Item> {
-    return screen<DemoRoute.Item> { route ->
-        DemoScreen(
-            title = ITEM_TITLE + route.id,
-            actions = mapOf(BACK to NavigationCommand.Pop()),
-        )
-    }
-}
-
-private fun createPickerScreen(): ScreenFactory<DemoRoute.Picker> {
-    return screen<DemoRoute.Picker, DemoResult>(presentation = DialogPresentation()) { _ ->
-        DemoScreen(
-            title = PICKER_TITLE,
-            actions = mapOf(PICK + PICKED_ID to NavigationCommand.Pop(result = DemoResult(id = PICKED_ID))),
-        )
-    }
+private fun createHomeItems(): List<HomeItem> {
+    return listOf(
+        HomeItem(
+            id = "counter",
+            title = "Экран Strata: счётчик",
+            route = CounterRoute,
+        ),
+        HomeItem(
+            id = "tabs",
+            title = "Пример: вкладки",
+            route = TabsRoute,
+        ),
+        HomeItem(
+            id = "wizard",
+            title = "Пример: мастер",
+            route = WizardRoute,
+        ),
+        HomeItem(
+            id = "modules",
+            title = "Пример: между модулями",
+            route = PaletteRoute,
+        ),
+        HomeItem(
+            id = "sheet",
+            title = "Пример: sheet",
+            route = SheetHomeRoute,
+        ),
+        HomeItem(
+            id = "list_detail",
+            title = "Пример: список и деталь",
+            route = ListDetailRoute,
+        ),
+    )
 }

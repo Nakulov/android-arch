@@ -3,12 +3,14 @@ package io.github.nakulov.strata.sample.home.main.feature.home
 import io.github.nakulov.strata.sample.home.HomeTestRoute
 import io.github.nakulov.strata.sample.home.main.feature.home.model.HomeItem
 
+const val FIRST_ITEM_ID = "first"
 const val SECOND_ITEM_ID = "second"
+const val UNKNOWN_ITEM_ID = "unknown"
 
 fun makeFeatureItems(): List<HomeItem> {
     return listOf(
         HomeItem(
-            id = "first",
+            id = FIRST_ITEM_ID,
             title = "Первый",
             route = HomeTestRoute(number = 1),
         ),

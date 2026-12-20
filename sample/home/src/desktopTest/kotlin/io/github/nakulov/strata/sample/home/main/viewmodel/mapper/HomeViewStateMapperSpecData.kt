@@ -28,6 +28,14 @@ internal fun makeTwoItemsState(): HomeState {
     )
 }
 
+internal fun makeEmptyState(): HomeState {
+    return HomeState(items = emptyList())
+}
+
+internal fun makeEmptyViewState(): HomeViewState {
+    return HomeViewState(items = emptyList())
+}
+
 internal fun makeTwoItemsViewState(): HomeViewState {
     return HomeViewState(
         items = listOf(

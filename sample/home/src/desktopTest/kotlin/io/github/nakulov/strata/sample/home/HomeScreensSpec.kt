@@ -4,9 +4,11 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.runComposeUiTest
+import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
+import io.github.nakulov.kotestkit.withGivens
 import io.github.nakulov.strata.navigation.host.StrataNavHost
 import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
 import io.github.nakulov.strata.navigation.test.testNavigationHolder
@@ -63,7 +65,32 @@ class HomeScreensSpec : BehaviorSpec({
         }
     }
 
-    shouldThrowWithMessageTest<IllegalArgumentException>(message = REPEATED_IDS_MESSAGE) {
-        createHomeScreens(makeRepeatedItems())
+    given(name = "список пунктов пуст") {
+        val emptyHolder = testNavigationHolder(
+            makeEmptyHomeTestScreens(),
+            HomeRoute,
+            mockk<StrataNavigationLogger>(),
+        )
+        `when` {
+            runComposeUiTest {
+                setContent { StrataNavHost(emptyHolder) }
+                waitForIdle()
+                then {
+                    onNodeWithText(HOME_TITLE_TEXT).assertExists()
+                    onNodeWithText(FIRST_ITEM_TEXT).assertDoesNotExist()
+                    onNodeWithText(SECOND_ITEM_TEXT).assertDoesNotExist()
+                }
+            }
+        }
+    }
+
+    withGivens(
+        nameFn = { case -> "повторяющиеся id: ${case.arg1}" },
+        case(arg1 = "один", arg2 = makeRepeatedItems(), arg3 = REPEATED_IDS_MESSAGE),
+        case(arg1 = "несколько", arg2 = makeSeveralRepeatedItems(), arg3 = SEVERAL_REPEATED_IDS_MESSAGE),
+    ) { _, items, message ->
+        shouldThrowWithMessageTest<IllegalArgumentException>(message) {
+            createHomeScreens(items)
+        }
     }
 })
