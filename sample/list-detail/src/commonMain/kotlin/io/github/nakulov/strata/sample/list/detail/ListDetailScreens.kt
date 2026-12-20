@@ -9,7 +9,7 @@ import io.github.nakulov.strata.navigation.screen.container
 import io.github.nakulov.strata.navigation.screen.screen
 import io.github.nakulov.strata.sample.list.detail.api.model.FilterResult
 import io.github.nakulov.strata.sample.list.detail.detail.EmptyItem
-import io.github.nakulov.strata.sample.list.detail.detail.ItemDetail
+import io.github.nakulov.strata.sample.list.detail.detail.ItemDetailScreen
 import io.github.nakulov.strata.sample.list.detail.detail.router.ItemDetailRoute
 import io.github.nakulov.strata.sample.list.detail.filter.ItemFilterScreen
 import io.github.nakulov.strata.sample.list.detail.filter.router.ItemFilterRoute
@@ -35,7 +35,10 @@ fun createListDetailScreens(): Set<ScreenFactory<*>> {
         screen<ItemListRoute>(presentation = ListPanePresentation { EmptyItem() }) { route ->
             ItemList(route.title)
         },
-        screen<ItemDetailRoute>(presentation = DetailPanePresentation) { route -> ItemDetail(route.id) },
+        screen<ItemDetailRoute>(presentation = DetailPanePresentation) { route ->
+            val detailScreen = remember { ItemDetailScreen(route) }
+            detailScreen.Content()
+        },
         screen<ItemSettingsRoute>(presentation = DetailPanePresentation) { _ ->
             val settingsScreen = remember { ItemSettingsScreen() }
             settingsScreen.Content()

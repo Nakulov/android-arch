@@ -147,9 +147,9 @@
   - [x] Задача 9: экран фильтра
   - [x] Приёмка
 - PR 6: деталь работает на `StrataScreen`
-  - [ ] Задача 10: фича, `Saver` и Router детали
-  - [ ] Задача 11: экран детали
-  - [ ] Приёмка
+  - [x] Задача 10: фича, `Saver` и Router детали
+  - [x] Задача 11: экран детали
+  - [x] Приёмка
 - PR 7: список работает на `StrataScreen`
   - [ ] Задача 12: фича, `Saver` и Router списка
   - [ ] Задача 13: экран списка
@@ -2151,7 +2151,7 @@ import io.github.nakulov.strata.sample.list.detail.filter.ItemFilterScreen
 - Создать: `КОД/detail/view/ItemDetailActions.kt` — действия экрана
 - Создать: спеки фичи, `Saver` и Router
 
-- [ ] 1. Тест: счёт в состоянии, настройки — News, сохраняется только счёт
+- [x] 1. Тест: счёт в состоянии, настройки — News, сохраняется только счёт
 
 Создать `ТЕСТ/detail/feature/detail/ItemDetailFeatureSpec.kt`:
 ```kotlin
@@ -2280,7 +2280,7 @@ class ItemDetailRouterSpec : BehaviorSpec({
     }
 })
 ```
-- [ ] 2. Минимальный код: фича, `Saver`, Router
+- [x] 2. Минимальный код: фича, `Saver`, Router
 
 Создать `КОД/detail/feature/detail/model/ItemDetailAction.kt`:
 ```kotlin
@@ -2461,9 +2461,9 @@ internal interface ItemDetailActions : ViewActions {
     fun openSettings()
 }
 ```
-- [ ] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*ItemDetail*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Фича, Saver и Router элемента»
+- [x] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*ItemDetail*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Фича, Saver и Router элемента»
 
 ### Задача 11: экран детали
 - Создать: `КОД/detail/ItemDetailScreen.kt` — сборка экрана
@@ -2472,8 +2472,8 @@ internal interface ItemDetailActions : ViewActions {
 - Изменить: `КОД/ListDetailScreens.kt` — регистрация
 - Удалить: `КОД/detail/ItemDetail.kt`
 
-- [ ] 1. Тест: не применим новый — экран проверяют сценарии «тап по уже открытому элементу», «настройки поверх элемента и обратно» и «счёт элемента и фильтр, затем процесс убит» в `ListDetailScreensSpec`
-- [ ] 2. Минимальный код: экран и регистрация
+- [x] 1. Тест: не применим новый — экран проверяют сценарии «тап по уже открытому элементу», «настройки поверх элемента и обратно» и «счёт элемента и фильтр, затем процесс убит» в `ListDetailScreensSpec`
+- [x] 2. Минимальный код: экран и регистрация
 
 Создать `КОД/detail/view/model/ItemDetailViewState.kt`:
 ```kotlin
@@ -2626,15 +2626,15 @@ import io.github.nakulov.strata.sample.list.detail.detail.ItemDetailScreen
 ```
 
 Удалить `КОД/detail/ItemDetail.kt`
-- [ ] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*ListDetailScreensSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Элемент списка работает на StrataScreen»
+- [x] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*ListDetailScreensSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Элемент списка работает на StrataScreen»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `! grep -rq "LocalNavigator" sample/list-detail/src/commonMain/kotlin/io/github/nakulov/strata/sample/list/detail/detail` — код выхода 0
-- [ ] Что даёт этот PR — проверено: счёт сохраняет `ItemDetailSaver`
-- [ ] Крайние случаи обработаны: повторный тап и убийство процесса счёт не сбрасывают
+- [x] Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
+- [x] Запустить `! grep -rq "LocalNavigator" sample/list-detail/src/commonMain/kotlin/io/github/nakulov/strata/sample/list/detail/detail` — код выхода 0
+- [x] Что даёт этот PR — проверено: счёт сохраняет `ItemDetailSaver`
+- [x] Крайние случаи обработаны: повторный тап и убийство процесса счёт не сбрасывают
 
 ## PR 7: список работает на `StrataScreen`
 **Объём:** `list/` — экран, фильтр в `Saver`, подсветка из дерева; ≈ 20 файлов; `EmptyItem` — перенос без правок, не считается
