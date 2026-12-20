@@ -10,9 +10,11 @@ import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
 import io.github.nakulov.strata.navigation.adaptive.scene.rememberListDetailStrategy
 import io.github.nakulov.strata.navigation.host.StrataNavHost
+import io.github.nakulov.strata.navigation.host.rememberNavigationHolder
 import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
 import io.github.nakulov.strata.navigation.material3.scene.rememberBottomSheetStrategy
 import io.github.nakulov.strata.navigation.screen.Screens
+import io.github.nakulov.strata.navigation.test.process.TestProcess
 import io.github.nakulov.strata.navigation.test.testNavigationHolder
 import io.github.nakulov.strata.sample.list.detail.navigation.ListDetailRoute
 import io.kotest.core.spec.IsolationMode
@@ -117,6 +119,100 @@ class ListDetailScreensSpec : BehaviorSpec({
                 waitForIdle()
                 then {
                     onNodeWithText(SECOND_LIST_TEXT).assertExists()
+                }
+            }
+        }
+    }
+
+    given(name = "широкое окно: «назад» с элемента") {
+        `when` {
+            runSkikoComposeUiTest(size = makeWideWindow()) {
+                setContent { StrataNavHost(holder, sceneStrategies = listOf(rememberListDetailStrategy())) }
+                onNodeWithText(OPEN_FIRST_TEXT).performClick()
+                runOnIdle { holder.back() }
+                waitForIdle()
+                then {
+                    onNodeWithText(EMPTY_TEXT).assertExists()
+                    onNodeWithText(FIRST_ITEM_TEXT).assertDoesNotExist()
+                    onNodeWithText(OPEN_FIRST_TEXT).assertIsNotSelected()
+                }
+            }
+        }
+    }
+
+    given(name = "широкое окно: счёт элемента и фильтр, затем процесс убит и восстановлен") {
+        val process = TestProcess()
+        `when` {
+            runSkikoComposeUiTest(size = makeWideWindow()) {
+                setContent {
+                    process.Content {
+                        StrataNavHost(
+                            rememberNavigationHolder(
+                                Screens(createListDetailScreens()),
+                                ListDetailRoute.Container,
+                                logger,
+                            ),
+                            sceneStrategies = listOf(rememberListDetailStrategy(), rememberBottomSheetStrategy()),
+                        )
+                    }
+                }
+                onNodeWithText(OPEN_FIRST_TEXT).performClick()
+                onNodeWithText(INCREMENT_TEXT).performClick()
+                onNodeWithText(OPEN_FILTER_TEXT).performClick()
+                waitForIdle()
+                onNodeWithText(EVEN_FILTER_TEXT).performClick()
+                waitForIdle()
+                runOnIdle { process.restart() }
+                waitForIdle()
+                then {
+                    onNodeWithText(FIRST_ITEM_TEXT).assertExists()
+                    onNodeWithText(COUNT_ONE_TEXT).assertExists()
+                    onNodeWithText(EVEN_FILTER_SELECTED_TEXT).assertExists()
+                    onNodeWithText(OPEN_FIRST_TEXT).assertIsSelected()
+                }
+            }
+        }
+    }
+
+    given(name = "широкое окно: вторая вкладка, затем процесс убит и восстановлен") {
+        val process = TestProcess()
+        `when` {
+            runSkikoComposeUiTest(size = makeWideWindow()) {
+                setContent {
+                    process.Content {
+                        StrataNavHost(
+                            rememberNavigationHolder(
+                                Screens(createListDetailScreens()),
+                                ListDetailRoute.Container,
+                                logger,
+                            ),
+                            sceneStrategies = listOf(rememberListDetailStrategy()),
+                        )
+                    }
+                }
+                onNodeWithText(SECOND_TAB_TEXT).performClick()
+                waitForIdle()
+                runOnIdle { process.restart() }
+                waitForIdle()
+                then {
+                    onNodeWithText(SECOND_LIST_TEXT).assertExists()
+                }
+            }
+        }
+    }
+
+    given(name = "узкое окно: «назад» с элемента возвращает список и панель") {
+        `when` {
+            runSkikoComposeUiTest(size = makeNarrowWindow()) {
+                setContent { StrataNavHost(holder, sceneStrategies = listOf(rememberListDetailStrategy())) }
+                onNodeWithText(OPEN_FIRST_TEXT).performClick()
+                waitForIdle()
+                runOnIdle { holder.back() }
+                waitForIdle()
+                then {
+                    onNodeWithText(OPEN_FIRST_TEXT).assertExists()
+                    onNodeWithText(SECOND_TAB_TEXT).assertExists()
+                    onNodeWithText(FIRST_ITEM_TEXT).assertDoesNotExist()
                 }
             }
         }

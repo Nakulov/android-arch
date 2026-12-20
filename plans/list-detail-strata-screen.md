@@ -128,7 +128,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: результат фильтра несёт значение, а не надпись
-  - [ ] Задача 1: новые UI-сценарии на прежнем коде
+  - [x] Задача 1: новые UI-сценарии на прежнем коде
   - [ ] Задача 2: модуль `list-detail-api`
   - [ ] Задача 3: список и фильтр работают со значением
   - [ ] Приёмка
@@ -170,7 +170,7 @@
 
 Поведение не меняется: сценарии закрепляют его до перевода экранов, поэтому зелёные сразу.
 
-- [ ] 1. Тест: «назад» с детали, два убийства процесса, «назад» на узком окне
+- [x] 1. Тест: «назад» с детали, два убийства процесса, «назад» на узком окне
 
 Заменить в `ТЕСТ/ListDetailScreensSpec.kt`:
 ```kotlin
@@ -294,9 +294,9 @@ import io.github.nakulov.strata.navigation.test.testNavigationHolder
 
     given(name = "узкое окно: элемент на всё окно, панели вкладок нет") {
 ```
-- [ ] 2. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*ListDetailScreensSpec*'` — `BUILD SUCCESSFUL`, 10 сценариев
-- [ ] 3. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит: «UI-сценарии примера списка и детали: назад и убийство процесса»
+- [x] 2. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*ListDetailScreensSpec*'` — `BUILD SUCCESSFUL`, 10 сценариев
+- [x] 3. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит: «UI-сценарии примера списка и детали: назад и убийство процесса»
 
 ### Задача 2: модуль `list-detail-api`
 - Создать: `sample/list-detail-api/build.gradle.kts` — сборка модуля
