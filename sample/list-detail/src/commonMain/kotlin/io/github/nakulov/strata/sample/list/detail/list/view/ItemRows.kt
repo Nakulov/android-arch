@@ -11,7 +11,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
-private const val ITEM_PADDING = 16
 private const val ITEM_TITLE = "Открыть элемент "
 private val SELECTED_COLOR = Color.LightGray
 
@@ -29,7 +28,7 @@ internal fun ItemRows(
                 modifier = Modifier.fillMaxWidth()
                     .background(if (isOpen) SELECTED_COLOR else Color.White)
                     .selectable(selected = isOpen, onClick = { itemConsumer(id) })
-                    .padding(all = ITEM_PADDING.dp),
+                    .padding(all = ItemListView.ITEM_PADDING.dp),
             )
         }
     }

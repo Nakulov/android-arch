@@ -17,12 +17,16 @@ import io.github.nakulov.strata.sample.list.detail.list.view.model.ItemListViewS
 import io.github.nakulov.strata.screen.news.NoEvents
 import io.github.nakulov.strata.screen.view.StrataView
 
-private const val ITEM_PADDING = 16
 private const val FILTER_PREFIX = "Фильтр: "
 private const val OPEN_FILTER = "Выбрать фильтр"
 
 // Подсветка — из дерева: верна после «назад» и когда над элементом открыты настройки.
 internal class ItemListView : StrataView<ItemListViewState, NoEvents, ItemListActions>() {
+
+    companion object {
+
+        internal const val ITEM_PADDING = 16
+    }
 
     @Composable
     override fun Content(state: ItemListViewState, actions: ItemListActions) {
