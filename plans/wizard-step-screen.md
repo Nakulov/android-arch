@@ -108,7 +108,7 @@
 - PR 1: шаги мастера — экраны Strata
   - [x] Задача 1: Сохраняется только счёт мастера
   - [x] Задача 2: Порядок шагов знает общая фича
-  - [ ] Задача 3: Шаг — экран на StrataScreen
+  - [x] Задача 3: Шаг — экран на StrataScreen
   - [ ] Задача 4: Старые действия фичи удалены
   - [ ] Приёмка
 
@@ -441,7 +441,7 @@
 - Создать: `test/step/viewmodel/StepViewModelSpec.kt` — состояние и действия шага
 - Изменить: `test/WizardScreensSpec.kt:73` — сценарий «назад» → «далее»
 
-- [ ] 1. Тест: состояние и действия шага, возврат на шаг
+- [x] 1. Тест: состояние и действия шага, возврат на шаг
 
   `StepViewModelSpec.kt`:
   ```kotlin
@@ -571,7 +571,7 @@
         }
     }
   ```
-- [ ] 2. Минимальный код: экран шага и его регистрация
+- [x] 2. Минимальный код: экран шага и его регистрация
 
   `StepViewState.kt`:
   ```kotlin
@@ -821,9 +821,9 @@
   }
   ```
   Удалить `main/step/WizardStep.kt`.
-- [ ] 3. Запустить `./gradlew :sample:wizard:desktopTest --tests '*StepViewModelSpec*' --tests '*WizardScreensSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :sample:wizard:desktopTest --tests '*StepViewModelSpec*' --tests '*WizardScreensSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 4: Старые действия фичи удалены
 Рефакторинг: `Open` и `Finish` после задачи 3 никто не отправляет.

@@ -1,6 +1,8 @@
 package io.github.nakulov.strata.sample.wizard
 
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.lifecycle.ViewModelStoreOwner
 import io.github.nakulov.strata.navigation.Route
 import io.github.nakulov.strata.navigation.screen.DialogPresentation
 import io.github.nakulov.strata.navigation.screen.ScreenFactory
@@ -9,8 +11,10 @@ import io.github.nakulov.strata.navigation.screen.screen
 import io.github.nakulov.strata.sample.wizard.api.model.WizardResult
 import io.github.nakulov.strata.sample.wizard.shell.WizardShellScreen
 import io.github.nakulov.strata.sample.wizard.shell.router.WizardRoute
-import io.github.nakulov.strata.sample.wizard.step.WizardStep
+import io.github.nakulov.strata.sample.wizard.shell.viewmodel.WizardViewModel
+import io.github.nakulov.strata.sample.wizard.step.StepScreen
 import io.github.nakulov.strata.sample.wizard.step.router.WizardStepRoute
+import io.github.nakulov.strata.screen.viewmodel.requireViewModel
 
 private const val FIRST_TITLE = "Шаг 1"
 private const val SECOND_TITLE = "Шаг 2"
@@ -28,25 +32,25 @@ fun createWizardScreens(): Set<ScreenFactory<*>> {
     )
     return setOf(
         createContainer(steps),
-        screen<WizardStepRoute.First> { _, parent ->
-            WizardStep(
-                title = FIRST_TITLE,
-                next = WizardStepRoute.Second,
-                parent = parent,
+        screen<WizardStepRoute.First> { route, parent ->
+            StepContent(
+                route,
+                FIRST_TITLE,
+                parent,
             )
         },
-        screen<WizardStepRoute.Second>(presentation = DialogPresentation()) { _, parent ->
-            WizardStep(
-                title = SECOND_TITLE,
-                next = WizardStepRoute.Third,
-                parent = parent,
+        screen<WizardStepRoute.Second>(presentation = DialogPresentation()) { route, parent ->
+            StepContent(
+                route,
+                SECOND_TITLE,
+                parent,
             )
         },
-        screen<WizardStepRoute.Third> { _, parent ->
-            WizardStep(
-                title = THIRD_TITLE,
-                next = null,
-                parent = parent,
+        screen<WizardStepRoute.Third> { route, parent ->
+            StepContent(
+                route,
+                THIRD_TITLE,
+                parent,
             )
         },
     )
@@ -60,4 +64,22 @@ private fun createContainer(steps: List<Route>): ScreenFactory<WizardRoute> {
         val shellScreen = remember { WizardShellScreen(steps) }
         shellScreen.Content(scope)
     }
+}
+
+// Общую фичу шаг получает от ViewModel оболочки: parent — хранилище записи-контейнера.
+@Composable
+private fun StepContent(
+    route: Route,
+    title: String,
+    parent: ViewModelStoreOwner,
+) {
+    val wizard = remember(parent) { parent.requireViewModel<WizardViewModel>() }
+    val stepScreen = remember {
+        StepScreen(
+            route,
+            title,
+            wizard.handle,
+        )
+    }
+    stepScreen.Content()
 }
