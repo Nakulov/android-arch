@@ -8,6 +8,7 @@ dependencies {
     implementation(projects.strataNavigation)
     implementation(projects.strataNavigationMaterial3)
     implementation(projects.strataNavigationAdaptive)
+    implementation(projects.sample.home)
     implementation(projects.sample.listDetail)
     implementation(projects.sample.sheet)
     implementation(projects.sample.tabs)
@@ -18,8 +19,6 @@ dependencies {
     implementation(compose.desktop.currentOs)
     implementation(libs.kotlinx.coroutines.swing)
     implementation(libs.compose.foundation)
-    testImplementation(libs.kotestkit.serialization)
-    testImplementation(libs.kotlinx.serialization.json)
     testImplementation(libs.compose.ui.test)
     testImplementation(libs.mockk)
 }
