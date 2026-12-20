@@ -149,7 +149,7 @@
 - PR 6: деталь работает на `StrataScreen`
   - [x] Задача 10: фича, `Saver` и Router детали
   - [x] Задача 11: экран детали
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 7: список работает на `StrataScreen`
   - [ ] Задача 12: фича, `Saver` и Router списка
   - [ ] Задача 13: экран списка
@@ -2631,10 +2631,10 @@ import io.github.nakulov.strata.sample.list.detail.detail.ItemDetailScreen
 - [x] 5. Коммит: «Элемент списка работает на StrataScreen»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `! grep -rq "LocalNavigator" sample/list-detail/src/commonMain/kotlin/io/github/nakulov/strata/sample/list/detail/detail` — код выхода 0
-- [ ] Что даёт этот PR — проверено: счёт сохраняет `ItemDetailSaver`
-- [ ] Крайние случаи обработаны: повторный тап и убийство процесса счёт не сбрасывают
+- [x] Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
+- [x] Запустить `! grep -rq "LocalNavigator" sample/list-detail/src/commonMain/kotlin/io/github/nakulov/strata/sample/list/detail/detail` — код выхода 0
+- [x] Что даёт этот PR — проверено: счёт сохраняет `ItemDetailSaver`
+- [x] Крайние случаи обработаны: повторный тап и убийство процесса счёт не сбрасывают
 
 ## PR 7: список работает на `StrataScreen`
 **Объём:** `list/` — экран, фильтр в `Saver`, подсветка из дерева; ≈ 20 файлов; `EmptyItem` — перенос без правок, не считается
