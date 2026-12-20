@@ -129,7 +129,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: результат фильтра несёт значение, а не надпись
   - [x] Задача 1: новые UI-сценарии на прежнем коде
-  - [ ] Задача 2: модуль `list-detail-api`
+  - [x] Задача 2: модуль `list-detail-api`
   - [ ] Задача 3: список и фильтр работают со значением
   - [ ] Приёмка
 - PR 2: у детали, настроек и фильтра свои маршруты
@@ -305,7 +305,7 @@ import io.github.nakulov.strata.navigation.test.testNavigationHolder
 - Создать: `API_ТЕСТ/FilterResultSpec.kt`, `FilterResultSpecData.kt` и три образца — имя и формат результата
 - Изменить: `settings.gradle.kts:77` — подключение модуля
 
-- [ ] 1. Тест: образец на каждое значение фильтра
+- [x] 1. Тест: образец на каждое значение фильтра
 
 Создать `API_ТЕСТ/FilterResultSpec.kt`:
 ```kotlin
@@ -378,7 +378,7 @@ fun makeResultsJson(): Json {
   "filter": "odd"
 }
 ```
-- [ ] 2. Минимальный код: модуль с результатом
+- [x] 2. Минимальный код: модуль с результатом
 
 Заменить в `settings.gradle.kts`:
 ```kotlin
@@ -454,9 +454,9 @@ data class FilterResult(
     val filter: ItemFilter,
 ) : NavigationResult
 ```
-- [ ] 3. Запустить `./gradlew :sample:list-detail-api:desktopTest --tests '*FilterResultSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:list-detail-api:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Модуль list-detail-api с результатом фильтра»
+- [x] 3. Запустить `./gradlew :sample:list-detail-api:desktopTest --tests '*FilterResultSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:list-detail-api:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Модуль list-detail-api с результатом фильтра»
 
 ### Задача 3: список и фильтр работают со значением
 - Создать: `КОД/filter/view/GetFilterTitle.kt` — надпись значения фильтра
