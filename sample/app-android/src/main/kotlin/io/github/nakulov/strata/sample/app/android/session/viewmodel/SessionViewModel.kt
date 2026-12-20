@@ -1,8 +1,8 @@
 package io.github.nakulov.strata.sample.app.android.session.viewmodel
 
 import io.github.nakulov.strata.core.accept
-import io.github.nakulov.strata.sample.app.android.session.feature.session.SessionFeature
-import io.github.nakulov.strata.sample.app.android.session.feature.session.model.SessionAction
+import io.github.nakulov.strata.sample.session.main.feature.session.SessionFeature
+import io.github.nakulov.strata.sample.session.main.feature.session.model.SessionAction
 import io.github.nakulov.strata.sample.session.main.router.SessionRouter
 import io.github.nakulov.strata.sample.session.main.view.SessionActions
 import io.github.nakulov.strata.sample.session.main.view.model.SessionViewState

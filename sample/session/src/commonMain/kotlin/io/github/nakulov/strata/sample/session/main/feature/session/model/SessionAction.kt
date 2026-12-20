@@ -1,4 +1,4 @@
-package io.github.nakulov.strata.sample.app.android.session.feature.session.model
+package io.github.nakulov.strata.sample.session.main.feature.session.model
 
 import io.github.nakulov.strata.core.action.Action
 import io.github.nakulov.strata.core.action.Wish
@@ -11,15 +11,18 @@ sealed interface SessionAction : Action {
 
     data class ShowError(
         val message: String,
-    ) : SessionAction, Wish
+    ) : SessionAction,
+        Wish
 
     data object DismissError : SessionAction, Wish
 
     data class Record(
         val entry: String,
-    ) : SessionAction, Wish
+    ) : SessionAction,
+        Wish
 
     data class Pay(
         val orderId: Long,
-    ) : SessionAction, Wish
+    ) : SessionAction,
+        Wish
 }

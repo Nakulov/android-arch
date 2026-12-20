@@ -1,4 +1,4 @@
-package io.github.nakulov.strata.sample.app.android.session.feature.session.model
+package io.github.nakulov.strata.sample.session.main.feature.session.model
 
 data class SessionState(
     val isSignedIn: Boolean,

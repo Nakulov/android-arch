@@ -7,10 +7,10 @@ import io.github.nakulov.strata.navigation.material3.scene.rememberBottomSheetSt
 import io.github.nakulov.strata.navigation.screen.Screens
 import io.github.nakulov.strata.sample.app.android.navigation.DemoRoute
 import io.github.nakulov.strata.sample.app.android.navigation.createDemoScreens
-import io.github.nakulov.strata.sample.app.android.session.feature.session.SessionFeature
 import io.github.nakulov.strata.sample.app.android.session.viewmodel.SessionViewModel
 import io.github.nakulov.strata.sample.payment.PaymentContract
 import io.github.nakulov.strata.sample.session.login.router.LoginRoute
+import io.github.nakulov.strata.sample.session.main.feature.session.SessionFeature
 import io.github.nakulov.strata.sample.session.main.router.SessionRouter
 import io.github.nakulov.strata.sample.session.main.view.SessionActions
 import io.github.nakulov.strata.sample.session.main.view.SessionView

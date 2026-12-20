@@ -140,7 +140,7 @@ PR 3, сессия:
 - PR 3: сессия живёт в модуле `sample/session`
   - [x] Задача 6: View сессии
   - [x] Задача 7: Router сессии
-  - [ ] Задача 8: Фича сессии
+  - [x] Задача 8: Фича сессии
   - [ ] Задача 9: ViewModel сессии
   - [ ] Задача 10: Исключение для Activity приложения в SCREEN-2
   - [ ] Приёмка
@@ -1254,7 +1254,7 @@ PR 3, сессия:
 - Создать: `<test>/main/feature/session/SessionFeatureSpec.kt`, `SessionFeatureSpecData.kt` — логика сессии
 - Создать: `<test>/main/feature/session/saving/SessionSaverSpec.kt`, `SessionSaverSpecData.kt` — сохранение сессии
 
-- [ ] 1. Тесты.
+- [x] 1. Тесты.
   `SessionFeatureSpecData.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.session.main.feature.session
@@ -1429,9 +1429,9 @@ PR 3, сессия:
       }
   })
   ```
-- [ ] 2. Перенести файлы: `git mv sample/app-android/src/main/kotlin/io/github/nakulov/strata/sample/app/android/session/feature sample/session/src/commonMain/kotlin/io/github/nakulov/strata/sample/session/main/feature`
-- [ ] 3. Сменить `package` и `import` по правилу переноса во всех 7 файлах, а в `app-android` — импорты `SessionFeature`, `SessionAction` в `SessionViewModel.kt` и `SessionFeature` в `MainActivity.kt`
-- [ ] 4. Сузить видимость — первые строки объявлений:
+- [x] 2. Перенести файлы: `git mv sample/app-android/src/main/kotlin/io/github/nakulov/strata/sample/app/android/session/feature sample/session/src/commonMain/kotlin/io/github/nakulov/strata/sample/session/main/feature`
+- [x] 3. Сменить `package` и `import` по правилу переноса во всех 7 файлах, а в `app-android` — импорты `SessionFeature`, `SessionAction` в `SessionViewModel.kt` и `SessionFeature` в `MainActivity.kt`
+- [x] 4. Сузить видимость — первые строки объявлений:
   ```kotlin
   internal class SessionActor : Actor<SessionAction, SessionState, SessionAction>() {
   ```
@@ -1463,9 +1463,9 @@ PR 3, сессия:
           saver = SessionSaver(),
       )
   ```
-- [ ] 5. Запустить `./gradlew :sample:session:desktopTest --tests '*SessionFeatureSpec*' --tests '*SessionSaverSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 6. Запустить `./gradlew :sample:session:check :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит — тесты и код вместе
+- [x] 5. Запустить `./gradlew :sample:session:desktopTest --tests '*SessionFeatureSpec*' --tests '*SessionSaverSpec*'` — `BUILD SUCCESSFUL`
+- [x] 6. Запустить `./gradlew :sample:session:check :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит — тесты и код вместе
 
 ### Задача 9: ViewModel сессии
 - Перенести: `<app>/session/viewmodel/` → `<main>/main/viewmodel/` — `SessionViewModel.kt`
