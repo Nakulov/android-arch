@@ -109,7 +109,7 @@ PR 2 (15 файлов), значения оболочки:
   - [x] Приёмка
 - PR 2: `rememberSaveable` оболочки переживает смену вкладки и убийство процесса
   - [x] Задача 3: Значения оболочки по сценам
-  - [ ] Задача 4: Своя копия значений у каждой сцены
+  - [x] Задача 4: Своя копия значений у каждой сцены
   - [ ] Задача 5: README без ограничения
   - [ ] Приёмка
 
@@ -869,7 +869,7 @@ PR 2 (15 файлов), значения оболочки:
 - Создать: `nav-desktop/saving/CreateContainerStateDecoratorSpec.kt`, `CreateContainerStateDecoratorSpecData.kt`, `CountScene.kt`, `CountSceneStrategy.kt`
 - Изменить: `nav-desktop/saving/CountTestShell.kt`
 
-- [ ] 1. Падающие тесты: смена вкладки, перезапуск, экран сверху, фоновая вкладка, закрыт и открыт, слот
+- [x] 1. Падающие тесты: смена вкладки, перезапуск, экран сверху, фоновая вкладка, закрыт и открыт, слот
 
   `CountTestShell.kt` целиком:
   ```kotlin
@@ -1128,8 +1128,8 @@ PR 2 (15 файлов), значения оболочки:
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*CreateContainerStateDecoratorSpec*'` — падают четыре случая из семи на `assertExists`: «вкладка сменилась», «процесс убит сразу после смены вкладки», «контейнер закрыт экраном на всё окно…» — не найден «Внешний · rememberSaveable: 1»; «вложенный контейнер ушёл на фоновую вкладку…» — не найден «Внутренний · rememberSaveable: 1». Остальные три зелёные: «процесс убит» — тест идёт в той же JVM, и ключ сцены не меняется; «закрыт и открыт» и «слот» сторожат новый код
-- [ ] 3. Минимальный код
+- [x] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*CreateContainerStateDecoratorSpec*'` — падают четыре случая из семи на `assertExists`: «вкладка сменилась», «процесс убит сразу после смены вкладки», «контейнер закрыт экраном на всё окно…» — не найден «Внешний · rememberSaveable: 1»; «вложенный контейнер ушёл на фоновую вкладку…» — не найден «Внутренний · rememberSaveable: 1». Остальные три зелёные: «процесс убит» — тест идёт в той же JVM, и ключ сцены не меняется; «закрыт и открыт» и «слот» сторожат новый код
+- [x] 3. Минимальный код
 
   `ShellValues.kt` — импорт `androidx.compose.runtime.saveable.Saver` и первым в теле класса (в задаче 3 его нет: без вызова он роняет порог покрытия):
   ```kotlin
@@ -1294,9 +1294,9 @@ PR 2 (15 файлов), значения оболочки:
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*host.saving*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тесты и код вместе
+- [x] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*host.saving*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тесты и код вместе
 
 ### Задача 5: README без ограничения
 - Изменить: `strata-navigation/README.md:104` — `rememberSaveable` в оболочке работает
