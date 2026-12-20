@@ -10,9 +10,12 @@ import io.github.nakulov.strata.sample.list.detail.api.model.FilterResult
 import io.github.nakulov.strata.sample.list.detail.detail.EmptyItem
 import io.github.nakulov.strata.sample.list.detail.detail.ItemDetail
 import io.github.nakulov.strata.sample.list.detail.detail.ItemSettings
+import io.github.nakulov.strata.sample.list.detail.detail.router.ItemDetailRoute
 import io.github.nakulov.strata.sample.list.detail.filter.ItemFilter
+import io.github.nakulov.strata.sample.list.detail.filter.router.ItemFilterRoute
 import io.github.nakulov.strata.sample.list.detail.list.ItemList
 import io.github.nakulov.strata.sample.list.detail.navigation.ListDetailRoute
+import io.github.nakulov.strata.sample.list.detail.settings.router.ItemSettingsRoute
 import io.github.nakulov.strata.sample.list.detail.shell.ListDetailShell
 
 private const val FIRST_TAB = "Первый список"
@@ -30,9 +33,9 @@ fun createListDetailScreens(): Set<ScreenFactory<*>> {
         screen<ListDetailRoute.Items>(presentation = ListPanePresentation { EmptyItem() }) { route ->
             ItemList(route.title)
         },
-        screen<ListDetailRoute.Item>(presentation = DetailPanePresentation) { route -> ItemDetail(route.id) },
-        screen<ListDetailRoute.Settings>(presentation = DetailPanePresentation) { _ -> ItemSettings() },
-        screen<ListDetailRoute.Filter, FilterResult>(presentation = BottomSheetPresentation()) { _ -> ItemFilter() },
+        screen<ItemDetailRoute>(presentation = DetailPanePresentation) { route -> ItemDetail(route.id) },
+        screen<ItemSettingsRoute>(presentation = DetailPanePresentation) { _ -> ItemSettings() },
+        screen<ItemFilterRoute, FilterResult>(presentation = BottomSheetPresentation()) { _ -> ItemFilter() },
     )
 }
 

@@ -16,7 +16,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import io.github.nakulov.strata.navigation.command.NavigationCommand
 import io.github.nakulov.strata.navigation.host.LocalNavigator
-import io.github.nakulov.strata.sample.list.detail.navigation.ListDetailRoute
+import io.github.nakulov.strata.sample.list.detail.settings.router.ItemSettingsRoute
 
 private const val SCREEN_PADDING = 16
 private const val TITLE = "Элемент "
@@ -40,7 +40,7 @@ internal fun ItemDetail(id: Int) {
         BasicText(
             text = OPEN_SETTINGS,
             modifier = Modifier.clickable {
-                navigator.execute(NavigationCommand.Push(route = ListDetailRoute.Settings))
+                navigator.execute(NavigationCommand.Push(route = ItemSettingsRoute))
             },
         )
     }

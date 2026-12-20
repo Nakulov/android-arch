@@ -133,8 +133,8 @@
   - [x] Задача 3: список и фильтр работают со значением
   - [x] Приёмка
 - PR 2: у детали, настроек и фильтра свои маршруты
-  - [ ] Задача 4: маршруты трёх экранов
-  - [ ] Приёмка
+  - [x] Задача 4: маршруты трёх экранов
+  - [x] Приёмка
 - PR 3: у контейнера и списка свои маршруты
   - [ ] Задача 5: маршруты контейнера и списка
   - [ ] Приёмка
@@ -684,7 +684,7 @@ import io.github.nakulov.strata.sample.list.detail.api.model.FilterResult
 - Изменить: `КОД/navigation/ListDetailRoute.kt` — остаются контейнер и список
 - Изменить: `sample/list-detail/build.gradle.kts` — тестовые зависимости JSON
 
-- [ ] 1. Тест: образец JSON на каждый маршрут
+- [x] 1. Тест: образец JSON на каждый маршрут
 
 Создать `ТЕСТ/detail/router/ItemDetailRouteSpec.kt`:
 ```kotlin
@@ -819,7 +819,7 @@ fun makeRoutesJson(): Json {
             implementation(libs.kotestkit.serialization)
             implementation(libs.kotlinx.serialization.json)
 ```
-- [ ] 2. Минимальный код: три маршрута и их использование
+- [x] 2. Минимальный код: три маршрута и их использование
 
 Создать `КОД/detail/router/ItemDetailRoute.kt`:
 ```kotlin
@@ -998,14 +998,14 @@ private fun createOpenCommand(route: ItemDetailRoute): NavigationCommand {
 ```kotlin
     return NavigationCommand.OnTop(push = NavigationCommand.Push(route = ItemFilterRoute))
 ```
-- [ ] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*RouteSpec*' --tests '*ListDetailScreensSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «У детали, настроек и фильтра свои маршруты»
+- [x] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*RouteSpec*' --tests '*ListDetailScreensSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «У детали, настроек и фильтра свои маршруты»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: в `navigation/ListDetailRoute.kt` остались только контейнер и список
-- [ ] Крайние случаи обработаны: имена маршрутов в образцах JSON прежние
+- [x] Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: в `navigation/ListDetailRoute.kt` остались только контейнер и список
+- [x] Крайние случаи обработаны: имена маршрутов в образцах JSON прежние
 
 ## PR 3: у контейнера и списка свои маршруты
 **Объём:** `shell/router/`, `list/router/` — маршруты и образцы JSON; `DemoScreens.kt` двух приложений; ≈ 12 файлов

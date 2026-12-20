@@ -24,8 +24,9 @@ import io.github.nakulov.strata.navigation.host.LocalResultReceiver
 import io.github.nakulov.strata.navigation.host.LocalRoutesAbove
 import io.github.nakulov.strata.sample.list.detail.api.model.FilterResult
 import io.github.nakulov.strata.sample.list.detail.api.model.ItemFilter
+import io.github.nakulov.strata.sample.list.detail.detail.router.ItemDetailRoute
+import io.github.nakulov.strata.sample.list.detail.filter.router.ItemFilterRoute
 import io.github.nakulov.strata.sample.list.detail.filter.view.getFilterTitle
-import io.github.nakulov.strata.sample.list.detail.navigation.ListDetailRoute
 import kotlinx.coroutines.flow.filter
 
 private const val ITEM_COUNT = 5
@@ -43,7 +44,7 @@ internal fun ItemList(title: String) {
     val navigator = LocalNavigator.current
     val selectedFilter = rememberSelectedFilter()
     val openItem = LocalRoutesAbove.current
-        .filterIsInstance<ListDetailRoute.Item>()
+        .filterIsInstance<ItemDetailRoute>()
         .firstOrNull()
     Column(
         modifier = Modifier.fillMaxSize()
@@ -60,7 +61,7 @@ internal fun ItemList(title: String) {
                 .padding(all = ITEM_PADDING.dp),
         )
         repeat(ITEM_COUNT) { index ->
-            val route = ListDetailRoute.Item(id = index + 1)
+            val route = ItemDetailRoute(id = index + 1)
             val isOpen = route == openItem
             BasicText(
                 text = ITEM_TITLE + route.id,
@@ -94,12 +95,12 @@ private fun rememberSelectedFilter(): ItemFilter {
     return selectedFilter
 }
 
-private fun createOpenCommand(route: ListDetailRoute.Item): NavigationCommand {
+private fun createOpenCommand(route: ItemDetailRoute): NavigationCommand {
     return NavigationCommand.OnSelf(
         command = NavigationCommand.Push(route = route, ifExists = IfExists.PopTo),
     )
 }
 
 private fun createFilterCommand(): NavigationCommand {
-    return NavigationCommand.OnTop(push = NavigationCommand.Push(route = ListDetailRoute.Filter))
+    return NavigationCommand.OnTop(push = NavigationCommand.Push(route = ItemFilterRoute))
 }
