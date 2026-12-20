@@ -141,7 +141,7 @@ PR 3, сессия:
   - [x] Задача 6: View сессии
   - [x] Задача 7: Router сессии
   - [x] Задача 8: Фича сессии
-  - [ ] Задача 9: ViewModel сессии
+  - [x] Задача 9: ViewModel сессии
   - [ ] Задача 10: Исключение для Activity приложения в SCREEN-2
   - [ ] Приёмка
 
@@ -1472,7 +1472,7 @@ PR 3, сессия:
 - Изменить: `<app>/session/MainActivity.kt` — импорт
 - Создать: `<test>/main/viewmodel/SessionViewModelSpec.kt`, `SessionViewModelSpecData.kt` — сессия с настоящими фичей и Router
 
-- [ ] 1. Тест: вход и выход, попап, оплата, видимость, убийство процесса.
+- [x] 1. Тест: вход и выход, попап, оплата, видимость, убийство процесса.
   `SessionViewModelSpecData.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.session.main.viewmodel
@@ -1665,11 +1665,11 @@ PR 3, сессия:
       }
   })
   ```
-- [ ] 2. Перенести файл: `git mv sample/app-android/src/main/kotlin/io/github/nakulov/strata/sample/app/android/session/viewmodel sample/session/src/commonMain/kotlin/io/github/nakulov/strata/sample/session/main/viewmodel`
-- [ ] 3. Сменить `package` в `SessionViewModel.kt` и импорт `SessionViewModel` в `MainActivity.kt` по правилу переноса
-- [ ] 4. Запустить `./gradlew :sample:session:desktopTest --tests '*SessionViewModelSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :sample:session:check :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 2. Перенести файл: `git mv sample/app-android/src/main/kotlin/io/github/nakulov/strata/sample/app/android/session/viewmodel sample/session/src/commonMain/kotlin/io/github/nakulov/strata/sample/session/main/viewmodel`
+- [x] 3. Сменить `package` в `SessionViewModel.kt` и импорт `SessionViewModel` в `MainActivity.kt` по правилу переноса
+- [x] 4. Запустить `./gradlew :sample:session:desktopTest --tests '*SessionViewModelSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :sample:session:check :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 10: Исключение для Activity приложения в SCREEN-2
 - Изменить: `docs/project/screen-layout.md:77` — где лежит Activity, которая собирает экраны всего приложения

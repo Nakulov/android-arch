@@ -1,4 +1,4 @@
-package io.github.nakulov.strata.sample.app.android.session.viewmodel
+package io.github.nakulov.strata.sample.session.main.viewmodel
 
 import io.github.nakulov.strata.core.accept
 import io.github.nakulov.strata.sample.session.main.feature.session.SessionFeature
