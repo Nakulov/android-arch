@@ -6,4 +6,4 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 @SerialName("payment")
-internal data object PaymentRoute : Route
+internal data object ConfirmRoute : Route
