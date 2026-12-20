@@ -106,7 +106,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: шаги мастера — экраны Strata
-  - [ ] Задача 1: Сохраняется только счёт мастера
+  - [x] Задача 1: Сохраняется только счёт мастера
   - [ ] Задача 2: Порядок шагов знает общая фича
   - [ ] Задача 3: Шаг — экран на StrataScreen
   - [ ] Задача 4: Старые действия фичи удалены
@@ -127,7 +127,7 @@
 - Изменить: `test/shell/feature/wizard/saving/WizardSaverSpec.kt` — счёт и формат JSON
 - Создать: `sample/wizard/src/desktopTest/resources/wizard/wizard_saved.json` — образец
 
-- [ ] 1. Тест: сохраняется только счёт, прежний JSON читается
+- [x] 1. Тест: сохраняется только счёт, прежний JSON читается
 
   `sample/wizard/build.gradle.kts`, зависимости `desktopTest` — добавить две строки вокруг `kotlinx.coroutines.test`:
   ```kotlin
@@ -172,7 +172,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код: `WizardSaved` и перевод в него
+- [x] 2. Минимальный код: `WizardSaved` и перевод в него
 
   `WizardSaved.kt`:
   ```kotlin
@@ -215,9 +215,9 @@
       val marks: Int,
   )
   ```
-- [ ] 3. Запустить `./gradlew :sample:wizard:desktopTest --tests '*WizardSaverSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :sample:wizard:desktopTest --tests '*WizardSaverSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 2: Порядок шагов знает общая фича
 Новое действие `Next`; `Open` и `Finish` остаются до задачи 4, иначе не соберётся старый `WizardStep`.
