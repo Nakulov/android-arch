@@ -139,7 +139,7 @@ PR 3, сессия:
   - [x] Приёмка
 - PR 3: сессия живёт в модуле `sample/session`
   - [x] Задача 6: View сессии
-  - [ ] Задача 7: Router сессии
+  - [x] Задача 7: Router сессии
   - [ ] Задача 8: Фича сессии
   - [ ] Задача 9: ViewModel сессии
   - [ ] Задача 10: Исключение для Activity приложения в SCREEN-2
@@ -1133,7 +1133,7 @@ PR 3, сессия:
 - Изменить: `<app>/session/MainActivity.kt` — маршрут главного экрана; `<app>/session/feature/session/SessionFeature.kt`, `<app>/session/viewmodel/SessionViewModel.kt` — импорты
 - Создать: `<test>/main/router/SessionRouterSpec.kt` — переходы сессии
 
-- [ ] 1. Тест под новую сигнатуру `SessionRouter`
+- [x] 1. Тест под новую сигнатуру `SessionRouter`
   ```kotlin
   package io.github.nakulov.strata.sample.session.main.router
 
@@ -1196,9 +1196,9 @@ PR 3, сессия:
       }
   })
   ```
-- [ ] 2. Перенести файлы: `git mv sample/app-android/src/main/kotlin/io/github/nakulov/strata/sample/app/android/session/router sample/session/src/commonMain/kotlin/io/github/nakulov/strata/sample/session/main/router`
-- [ ] 3. Сменить `package` и `import` по правилу переноса: `SessionNavigation.kt`, `PaymentLauncher.kt`, а в `app-android` — импорты `SessionNavigation` в `SessionFeature.kt`, `SessionRouter` в `SessionViewModel.kt` и `MainActivity.kt`
-- [ ] 4. `SessionRouter.kt` целиком:
+- [x] 2. Перенести файлы: `git mv sample/app-android/src/main/kotlin/io/github/nakulov/strata/sample/app/android/session/router sample/session/src/commonMain/kotlin/io/github/nakulov/strata/sample/session/main/router`
+- [x] 3. Сменить `package` и `import` по правилу переноса: `SessionNavigation.kt`, `PaymentLauncher.kt`, а в `app-android` — импорты `SessionNavigation` в `SessionFeature.kt`, `SessionRouter` в `SessionViewModel.kt` и `MainActivity.kt`
+- [x] 4. `SessionRouter.kt` целиком:
   ```kotlin
   package io.github.nakulov.strata.sample.session.main.router
 
@@ -1244,9 +1244,9 @@ PR 3, сессия:
       logger = logger,
   )
   ```
-- [ ] 5. Запустить `./gradlew :sample:session:desktopTest --tests '*SessionRouterSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 6. Запустить `./gradlew :sample:session:check :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит — тест и код вместе
+- [x] 5. Запустить `./gradlew :sample:session:desktopTest --tests '*SessionRouterSpec*'` — `BUILD SUCCESSFUL`
+- [x] 6. Запустить `./gradlew :sample:session:check :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит — тест и код вместе
 
 ### Задача 8: Фича сессии
 - Перенести: `<app>/session/feature/` → `<main>/main/feature/` — 7 файлов `feature/session/`

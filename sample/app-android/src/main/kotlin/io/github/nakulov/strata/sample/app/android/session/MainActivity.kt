@@ -5,12 +5,13 @@ import io.github.nakulov.strata.navigation.adaptive.scene.rememberListDetailStra
 import io.github.nakulov.strata.navigation.holder.NavigationHolder
 import io.github.nakulov.strata.navigation.material3.scene.rememberBottomSheetStrategy
 import io.github.nakulov.strata.navigation.screen.Screens
+import io.github.nakulov.strata.sample.app.android.navigation.DemoRoute
 import io.github.nakulov.strata.sample.app.android.navigation.createDemoScreens
 import io.github.nakulov.strata.sample.app.android.session.feature.session.SessionFeature
-import io.github.nakulov.strata.sample.app.android.session.router.SessionRouter
 import io.github.nakulov.strata.sample.app.android.session.viewmodel.SessionViewModel
 import io.github.nakulov.strata.sample.payment.PaymentContract
 import io.github.nakulov.strata.sample.session.login.router.LoginRoute
+import io.github.nakulov.strata.sample.session.main.router.SessionRouter
 import io.github.nakulov.strata.sample.session.main.view.SessionActions
 import io.github.nakulov.strata.sample.session.main.view.SessionView
 import io.github.nakulov.strata.sample.session.main.view.model.SessionViewState
@@ -44,9 +45,10 @@ class MainActivity : StrataActivity<SessionViewState, NoEvents, SessionActions, 
         logger: StrataScreenLogger,
     ): SessionRouter {
         return SessionRouter(
-            holder,
+            holder = holder,
+            homeRoute = DemoRoute.Home,
             paymentLauncher = { orderId -> paymentLauncher.launch(orderId) },
-            logger,
+            logger = logger,
         )
     }
 
