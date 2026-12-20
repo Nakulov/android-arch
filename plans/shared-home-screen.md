@@ -122,7 +122,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: нажатие на пункт главного экрана открывает его маршрут
   - [x] Задача 1: модуль с маршрутом главного экрана
-  - [ ] Задача 2: фича находит маршрут пункта по id
+  - [x] Задача 2: фича находит маршрут пункта по id
   - [ ] Задача 3: Router открывает маршрут пункта
   - [ ] Приёмка
 - PR 2: экран показывает список пунктов, который передало приложение
@@ -263,7 +263,7 @@ data object HomeRoute : Route
 - Создать: `home-test/HomeTestRoute.kt` — маршрут пункта в тестах
 - Создать: `home-test/main/feature/home/HomeFeatureSpec.kt`, `HomeFeatureSpecData.kt` — нажатие на пункт
 
-- [ ] 1. Тест: нажат второй пункт из двух — уходит его маршрут, состояние прежнее
+- [x] 1. Тест: нажат второй пункт из двух — уходит его маршрут, состояние прежнее
 
 `sample/home/src/desktopTest/kotlin/io/github/nakulov/strata/sample/home/HomeTestRoute.kt`:
 ```kotlin
@@ -359,7 +359,7 @@ class HomeFeatureSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Минимальный код: модель, News и фича
+- [x] 2. Минимальный код: модель, News и фича
 
 `sample/home/src/commonMain/kotlin/io/github/nakulov/strata/sample/home/main/feature/home/model/HomeItem.kt`:
 ```kotlin
@@ -471,9 +471,9 @@ internal class HomeFeature(
 )
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:home:desktopTest --tests '*HomeFeatureSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:home:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — «Фича главного экрана находит маршрут пункта по id»
+- [x] 3. Запустить `./gradlew :sample:home:desktopTest --tests '*HomeFeatureSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:home:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — «Фича главного экрана находит маршрут пункта по id»
 
 ### Задача 3: Router открывает маршрут пункта
 - Создать: `home/main/view/HomeActions.kt` — действия View; нужны типу `Router`
