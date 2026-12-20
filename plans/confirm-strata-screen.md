@@ -117,7 +117,7 @@ PR 2, отвечает за экран подтверждения:
 - PR 2: подтверждение оплаты — `StrataScreen` с пояснением
   - [x] Задача 3: фича пояснения с сохранением
   - [x] Задача 4: ViewModel экрана
-  - [ ] Задача 5: экран подтверждения в стеке
+  - [x] Задача 5: экран подтверждения в стеке
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -661,7 +661,7 @@ PR 2, отвечает за экран подтверждения:
 - Создать: `<test>/main/PaymentScreensSpec.kt`, `PaymentScreensSpecData.kt` — экран в стеке
 - Изменить: `<test>/main/view/PaymentViewSpec.kt` — подмена `Dispatchers.Main`
 
-- [ ] 1. Падающий тест: раскрыть, спрятать, восстановить после убийства процесса
+- [x] 1. Падающий тест: раскрыть, спрятать, восстановить после убийства процесса
 
   `PaymentScreensSpecData.kt`:
   ```kotlin
@@ -773,8 +773,8 @@ PR 2, отвечает за экран подтверждения:
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :sample:payment:desktopTest --tests '*PaymentScreensSpec*'` — падает все три случая: на экране нет узла с текстом «Подробнее» (`could not find any node that satisfies: (Text + EditableText contains 'Подробнее' …)`)
-- [ ] 3. Минимальный код: View, экран, регистрация; `PaymentConfirm.kt` удалить (`git rm <путь>`)
+- [x] 2. Запустить `./gradlew :sample:payment:desktopTest --tests '*PaymentScreensSpec*'` — падает все три случая: на экране нет узла с текстом «Подробнее» (`could not find any node that satisfies: (Text + EditableText contains 'Подробнее' …)`)
+- [x] 3. Минимальный код: View, экран, регистрация; `PaymentConfirm.kt` удалить (`git rm <путь>`)
 
   `confirm/view/ConfirmView.kt`:
   ```kotlin
@@ -890,9 +890,9 @@ PR 2, отвечает за экран подтверждения:
       afterSpec { Dispatchers.resetMain() }
 
   ```
-- [ ] 4. Запустить `./gradlew :sample:payment:desktopTest --tests '*PaymentScreensSpec*' --tests '*PaymentViewSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :sample:payment:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит «Подтверждение оплаты — экран Strata с пояснением» — тест и код вместе
+- [x] 4. Запустить `./gradlew :sample:payment:desktopTest --tests '*PaymentScreensSpec*' --tests '*PaymentViewSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :sample:payment:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит «Подтверждение оплаты — экран Strata с пояснением» — тест и код вместе
 
 ### Приёмка
 - [ ] Запустить `./gradlew :sample:payment:check` — `BUILD SUCCESSFUL`
