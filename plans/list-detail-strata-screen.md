@@ -155,7 +155,7 @@
   - [x] Задача 13: экран списка
   - [x] Приёмка
 - PR 8: оболочка работает на `StrataContainerScreen`
-  - [ ] Задача 14: фича и Router оболочки
+  - [x] Задача 14: фича и Router оболочки
   - [ ] Задача 15: экран оболочки
   - [ ] Приёмка
 
@@ -3389,7 +3389,7 @@ import io.github.nakulov.strata.sample.list.detail.list.view.EmptyItem
 - Создать: `КОД/shell/view/ListDetailShellActions.kt` — действия экрана
 - Создать: спеки фичи и Router
 
-- [ ] 1. Тест: выбор вкладки — News, Router отправляет `SelectTab`
+- [x] 1. Тест: выбор вкладки — News, Router отправляет `SelectTab`
 
 Создать `ТЕСТ/shell/feature/shell/ListDetailShellFeatureSpec.kt`:
 ```kotlin
@@ -3475,7 +3475,7 @@ class ListDetailShellRouterSpec : BehaviorSpec({
     }
 })
 ```
-- [ ] 2. Минимальный код: фича и Router
+- [x] 2. Минимальный код: фича и Router
 
 Создать `КОД/shell/feature/shell/model/TabItem.kt`:
 ```kotlin
@@ -3617,9 +3617,9 @@ internal interface ListDetailShellActions : ViewActions {
     fun selectTab(tab: Route)
 }
 ```
-- [ ] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*ListDetailShell*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Фича и Router оболочки списка и детали»
+- [x] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*ListDetailShell*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Фича и Router оболочки списка и детали»
 
 ### Задача 15: экран оболочки
 - Создать: `КОД/shell/ListDetailShellScreen.kt` — сборка экрана-контейнера
