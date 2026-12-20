@@ -111,7 +111,7 @@ PR 2 (15 файлов), значения оболочки:
   - [x] Задача 3: Значения оболочки по сценам
   - [x] Задача 4: Своя копия значений у каждой сцены
   - [x] Задача 5: README без ограничения
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - ручная проверка на Android — раздел «После завершения»
@@ -1311,11 +1311,11 @@ PR 2 (15 файлов), значения оболочки:
 - [x] 2. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-navigation:check :strata-navigation-test:check :strata-navigation-material3:check :strata-navigation-adaptive:check :strata-screen:check :sample:wizard:check :sample:tabs:check :sample:list-detail:check` — `BUILD SUCCESSFUL`
-- [ ] `rememberSaveable` оболочки переживает смену вкладки и перезапуск: `CreateContainerStateDecoratorSpec` зелёная
-- [ ] Крайние случаи: отменённый «назад», нет живых сцен, закрыт и открыт заново, раскладка в слоте
-- [ ] Критерии цели из «Обзора» — по пунктам, кроме проверки на Android
-- [ ] Документация: `strata-navigation/README.md`
+- [x] Запустить `./gradlew :strata-navigation:check :strata-navigation-test:check :strata-navigation-material3:check :strata-navigation-adaptive:check :strata-screen:check :sample:wizard:check :sample:tabs:check :sample:list-detail:check` — `BUILD SUCCESSFUL`
+- [x] `rememberSaveable` оболочки переживает смену вкладки и перезапуск: `CreateContainerStateDecoratorSpec` зелёная
+- [x] Крайние случаи: отменённый «назад», нет живых сцен, закрыт и открыт заново, раскладка в слоте
+- [x] Критерии цели из «Обзора» — по пунктам, кроме проверки на Android
+- [x] Документация: `strata-navigation/README.md`
 
 ## Открыто
 - Нет
