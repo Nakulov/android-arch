@@ -18,15 +18,11 @@ internal class WizardFeature(
     reducer = { state, effect ->
         when (effect) {
             is WizardAction.Mark -> state.copy(marks = state.marks + 1)
-            is WizardAction.Open -> state
-            is WizardAction.Finish -> state
             is WizardAction.Next -> state
         }
     },
     postProcessor = { state, effect ->
         when (effect) {
-            is WizardAction.Open -> listOf(Reaction.Out(news = WizardNavigation.OpenStep(step = effect.step)))
-            is WizardAction.Finish -> listOf(Reaction.Out(news = WizardNavigation.Finished(marks = state.marks)))
             is WizardAction.Next -> listOf(Reaction.Out(news = createNextNavigation(state, effect.from)))
             is WizardAction.Mark -> emptyList()
         }

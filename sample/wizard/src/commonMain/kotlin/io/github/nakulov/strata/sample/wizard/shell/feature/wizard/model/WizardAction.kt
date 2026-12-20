@@ -8,15 +8,8 @@ internal sealed interface WizardAction : Action {
 
     data object Mark : WizardAction, Wish
 
-    // Route, а не маршрут шага: оболочка не зависит от экранов, которые стоят внутри неё.
-    data class Open(
-        val step: Route,
-    ) : WizardAction,
-        Wish
-
-    data object Finish : WizardAction, Wish
-
-    // Шаг называет себя, а следующий за ним выбирает фича.
+    // Шаг называет себя, а следующий за ним выбирает фича. Route, а не маршрут шага: оболочка не зависит от экранов,
+    // которые стоят внутри неё.
     data class Next(
         val from: Route,
     ) : WizardAction,

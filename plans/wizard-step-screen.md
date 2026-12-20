@@ -109,7 +109,7 @@
   - [x] Задача 1: Сохраняется только счёт мастера
   - [x] Задача 2: Порядок шагов знает общая фича
   - [x] Задача 3: Шаг — экран на StrataScreen
-  - [ ] Задача 4: Старые действия фичи удалены
+  - [x] Задача 4: Старые действия фичи удалены
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -832,8 +832,8 @@
 - Изменить: `main/shell/feature/wizard/WizardFeature.kt` — без веток `Open` и `Finish`
 - Изменить: `test/shell/feature/wizard/WizardFeatureSpec.kt` — без их случаев
 
-- [ ] 1. Тест: из `WizardFeatureSpec.kt` удалить случаи «шаг открыл следующий» и «мастер завершён без отметок» — их поведение проверяют случаи `Next` из задачи 2
-- [ ] 2. Минимальный код: удалить действия и их ветки
+- [x] 1. Тест: из `WizardFeatureSpec.kt` удалить случаи «шаг открыл следующий» и «мастер завершён без отметок» — их поведение проверяют случаи `Next` из задачи 2
+- [x] 2. Минимальный код: удалить действия и их ветки
 
   `WizardAction.kt` — целиком:
   ```kotlin
@@ -877,9 +877,9 @@
         }
     },
   ```
-- [ ] 3. Запустить `./gradlew :sample:wizard:desktopTest --tests '*WizardFeatureSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :sample:wizard:desktopTest --tests '*WizardFeatureSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Приёмка
 - [ ] Запустить `./gradlew :sample:wizard:check :sample:app-desktop:check :sample:app-android:compileDebugKotlin` — `BUILD SUCCESSFUL`
