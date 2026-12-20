@@ -6,10 +6,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.runComposeUiTest
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
-import io.github.nakulov.strata.navigation.StrataNavigationTestApi
-import io.github.nakulov.strata.navigation.TestRoute
 import io.github.nakulov.strata.navigation.command.NavigationCommand
-import io.github.nakulov.strata.navigation.holder.createDetachedNavigationHolder
 import io.github.nakulov.strata.navigation.host.StrataNavHost
 import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
 import io.github.nakulov.strata.navigation.test.process.TestProcess
@@ -18,22 +15,14 @@ import io.kotest.core.spec.style.BehaviorSpec
 import io.mockk.mockk
 
 // rememberSaveable оболочки. Смена вкладки — новая сцена: оболочка собирается заново, прежняя доигрывает анимацию.
-@OptIn(ExperimentalTestApi::class, StrataNavigationTestApi::class)
+@OptIn(ExperimentalTestApi::class)
 class CreateContainerStateDecoratorSpec : BehaviorSpec({
     isolationMode = IsolationMode.InstancePerRoot
 
     // Мок без заглушек: предупреждение держателя роняет тест.
     val logger = mockk<StrataNavigationLogger>()
-    val tabsHolder = createDetachedNavigationHolder(
-        makeSavingScreens(),
-        TestRoute.Tabs,
-        logger,
-    )
-    val homeHolder = createDetachedNavigationHolder(
-        makeSavingScreens(),
-        TestRoute.Home,
-        logger,
-    )
+    val tabsHolder = makeTabsHolder(logger)
+    val homeHolder = makeHomeHolder(logger)
     val process = TestProcess()
 
     given(name = "вкладка сменилась") {
@@ -49,11 +38,13 @@ class CreateContainerStateDecoratorSpec : BehaviorSpec({
             }
         }
     }
-    given(name = "процесс убит") {
+    given(name = "процесс убит после смены вкладки и возврата на прежнюю") {
         `when` {
             runComposeUiTest {
                 setContent { process.Content { StrataNavHost(tabsHolder) } }
                 onNodeWithText(OUTER_SAVEABLE_ZERO).performClick()
+                runOnIdle { tabsHolder.execute(makeSelectProfileCommand()) }
+                runOnIdle { tabsHolder.execute(makeSelectFeedCommand()) }
                 runOnIdle { process.restart() }
                 waitForIdle()
                 then {
