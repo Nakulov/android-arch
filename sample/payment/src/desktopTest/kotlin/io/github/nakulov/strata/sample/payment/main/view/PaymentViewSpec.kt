@@ -17,10 +17,19 @@ import io.kotest.core.spec.style.BehaviorSpec
 import io.mockk.excludeRecords
 import io.mockk.mockk
 import io.mockk.verifySequence
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.setMain
 
-@OptIn(ExperimentalTestApi::class)
+@OptIn(ExperimentalTestApi::class, ExperimentalCoroutinesApi::class)
 class PaymentViewSpec : BehaviorSpec({
     isolationMode = IsolationMode.InstancePerRoot
+
+    // Main нужен StrataView и viewModelScope; на десктопе его нет — подмена до теста.
+    Dispatchers.setMain(UnconfinedTestDispatcher())
+    afterSpec { Dispatchers.resetMain() }
 
     val actions = mockk<PaymentActions>(relaxUnitFun = true)
     // Действия — параметр composable: Compose сравнивает их equals, это не вызов действия.

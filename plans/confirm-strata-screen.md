@@ -115,10 +115,10 @@ PR 2, отвечает за экран подтверждения:
   - [x] Задача 2: регистрация экранов — `createPaymentScreens()`
   - [x] Приёмка
 - PR 2: подтверждение оплаты — `StrataScreen` с пояснением
-  - [ ] Задача 3: фича пояснения с сохранением
-  - [ ] Задача 4: ViewModel экрана
-  - [ ] Задача 5: экран подтверждения в стеке
-  - [ ] Приёмка
+  - [x] Задача 3: фича пояснения с сохранением
+  - [x] Задача 4: ViewModel экрана
+  - [x] Задача 5: экран подтверждения в стеке
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - ручная проверка на Android — раздел «После завершения» в конце
@@ -317,7 +317,7 @@ PR 2, отвечает за экран подтверждения:
 - Создать: `<test>/confirm/feature/confirm/ConfirmFeatureSpec.kt` — раскрыть, спрятать
 - Создать: `<test>/confirm/feature/confirm/saving/ConfirmSaverSpec.kt` — сохранить, восстановить
 
-- [ ] 1. Тест: пояснение раскрывается и прячется, раскрытие сохраняется
+- [x] 1. Тест: пояснение раскрывается и прячется, раскрытие сохраняется
 
   `ConfirmFeatureSpec.kt`:
   ```kotlin
@@ -405,7 +405,7 @@ PR 2, отвечает за экран подтверждения:
       }
   })
   ```
-- [ ] 2. Минимальный код: фича, её данные и сохранение
+- [x] 2. Минимальный код: фича, её данные и сохранение
 
   `model/ConfirmAction.kt`:
   ```kotlin
@@ -500,9 +500,9 @@ PR 2, отвечает за экран подтверждения:
           saver = ConfirmSaver(),
       )
   ```
-- [ ] 3. Запустить `./gradlew :sample:payment:desktopTest --tests '*ConfirmFeatureSpec*' --tests '*ConfirmSaverSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:payment:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит «Фича подтверждения оплаты раскрывает пояснение» — тест и код вместе
+- [x] 3. Запустить `./gradlew :sample:payment:desktopTest --tests '*ConfirmFeatureSpec*' --tests '*ConfirmSaverSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:payment:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит «Фича подтверждения оплаты раскрывает пояснение» — тест и код вместе
 
 ### Задача 4: ViewModel экрана
 - Создать: `<main>/confirm/view/ConfirmActions.kt` — действия View
@@ -511,7 +511,7 @@ PR 2, отвечает за экран подтверждения:
 - Создать: `<test>/confirm/viewmodel/ConfirmViewModelSpec.kt` — состояние экрана
 - Изменить: `sample/payment/build.gradle.kts:19` — зависимость `strataScreenTest`
 
-- [ ] 1. Тест: начальное состояние, раскрытие, раскрытие после убийства процесса
+- [x] 1. Тест: начальное состояние, раскрытие, раскрытие после убийства процесса
 
   `build.gradle.kts`, зависимости `desktopTest` — после `strataNavigationTest`:
   ```kotlin
@@ -591,7 +591,7 @@ PR 2, отвечает за экран подтверждения:
       }
   })
   ```
-- [ ] 2. Минимальный код: вход View и ViewModel
+- [x] 2. Минимальный код: вход View и ViewModel
 
   `view/ConfirmActions.kt`:
   ```kotlin
@@ -649,9 +649,9 @@ PR 2, отвечает за экран подтверждения:
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:payment:desktopTest --tests '*ConfirmViewModelSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:payment:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит «ViewModel экрана подтверждения оплаты» — тест и код вместе
+- [x] 3. Запустить `./gradlew :sample:payment:desktopTest --tests '*ConfirmViewModelSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:payment:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит «ViewModel экрана подтверждения оплаты» — тест и код вместе
 
 ### Задача 5: экран подтверждения в стеке
 - Создать: `<main>/confirm/view/ConfirmView.kt` — отрисовка
@@ -661,7 +661,7 @@ PR 2, отвечает за экран подтверждения:
 - Создать: `<test>/main/PaymentScreensSpec.kt`, `PaymentScreensSpecData.kt` — экран в стеке
 - Изменить: `<test>/main/view/PaymentViewSpec.kt` — подмена `Dispatchers.Main`
 
-- [ ] 1. Падающий тест: раскрыть, спрятать, восстановить после убийства процесса
+- [x] 1. Падающий тест: раскрыть, спрятать, восстановить после убийства процесса
 
   `PaymentScreensSpecData.kt`:
   ```kotlin
@@ -773,8 +773,8 @@ PR 2, отвечает за экран подтверждения:
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :sample:payment:desktopTest --tests '*PaymentScreensSpec*'` — падает все три случая: на экране нет узла с текстом «Подробнее» (`could not find any node that satisfies: (Text + EditableText contains 'Подробнее' …)`)
-- [ ] 3. Минимальный код: View, экран, регистрация; `PaymentConfirm.kt` удалить (`git rm <путь>`)
+- [x] 2. Запустить `./gradlew :sample:payment:desktopTest --tests '*PaymentScreensSpec*'` — падает все три случая: на экране нет узла с текстом «Подробнее» (`could not find any node that satisfies: (Text + EditableText contains 'Подробнее' …)`)
+- [x] 3. Минимальный код: View, экран, регистрация; `PaymentConfirm.kt` удалить (`git rm <путь>`)
 
   `confirm/view/ConfirmView.kt`:
   ```kotlin
@@ -890,15 +890,15 @@ PR 2, отвечает за экран подтверждения:
       afterSpec { Dispatchers.resetMain() }
 
   ```
-- [ ] 4. Запустить `./gradlew :sample:payment:desktopTest --tests '*PaymentScreensSpec*' --tests '*PaymentViewSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :sample:payment:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит «Подтверждение оплаты — экран Strata с пояснением» — тест и код вместе
+- [x] 4. Запустить `./gradlew :sample:payment:desktopTest --tests '*PaymentScreensSpec*' --tests '*PaymentViewSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :sample:payment:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит «Подтверждение оплаты — экран Strata с пояснением» — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :sample:payment:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `PaymentScreensSpec` раскрывает и прячет пояснение
-- [ ] Крайние случаи обработаны: раскрытое пояснение после убийства процесса (`PaymentScreensSpec`, `ConfirmViewModelSpec`)
-- [ ] Критерии цели из «Обзора» — по пунктам; `grep -rnE "PaymentConfirm\b|PaymentRoute\b" sample/payment/src` ничего не находит
+- [x] Запустить `./gradlew :sample:payment:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `PaymentScreensSpec` раскрывает и прячет пояснение
+- [x] Крайние случаи обработаны: раскрытое пояснение после убийства процесса (`PaymentScreensSpec`, `ConfirmViewModelSpec`)
+- [x] Критерии цели из «Обзора» — по пунктам; `grep -rnE "PaymentConfirm\b|PaymentRoute\b" sample/payment/src` ничего не находит
 
 ## Открыто
 - Нет.
