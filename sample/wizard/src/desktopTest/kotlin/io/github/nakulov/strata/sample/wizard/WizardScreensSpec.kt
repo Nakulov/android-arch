@@ -7,9 +7,11 @@ import androidx.compose.ui.test.runComposeUiTest
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
 import io.github.nakulov.strata.navigation.host.StrataNavHost
+import io.github.nakulov.strata.navigation.host.rememberNavigationHolder
 import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
 import io.github.nakulov.strata.navigation.screen.Screens
 import io.github.nakulov.strata.navigation.screen.screen
+import io.github.nakulov.strata.navigation.test.process.TestProcess
 import io.github.nakulov.strata.navigation.test.testNavigationHolder
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
@@ -31,8 +33,9 @@ class WizardScreensSpec : BehaviorSpec({
 
     // Мок без заглушек: предупреждение держателя роняет тест.
     val logger = mockk<StrataNavigationLogger>()
+    val screens = Screens(createWizardScreens() + screen<HostTestRoute> { _ -> ResultTestScreen() })
     val holder = testNavigationHolder(
-        Screens(createWizardScreens() + screen<HostTestRoute> { _ -> ResultTestScreen() }),
+        screens,
         HostTestRoute,
         logger,
     )
@@ -103,6 +106,62 @@ class WizardScreensSpec : BehaviorSpec({
                 then {
                     onNodeWithText(RESULT_TEXT).assertExists()
                     onNodeWithText(HEADER_MARKS_ONE_TEXT).assertDoesNotExist()
+                }
+            }
+        }
+    }
+
+    given(name = "отметка на первом шаге, затем процесс убит и восстановлен") {
+        val process = TestProcess()
+        `when` {
+            runComposeUiTest {
+                setContent {
+                    process.Content {
+                        StrataNavHost(
+                            rememberNavigationHolder(
+                                screens,
+                                HostTestRoute,
+                                logger,
+                            ),
+                        )
+                    }
+                }
+                onNodeWithText(OPEN_WIZARD_TEXT).performClick()
+                onNodeWithText(FIRST_MARK_TEXT).performClick()
+                runOnIdle { process.restart() }
+                waitForIdle()
+                then {
+                    onNodeWithText(FIRST_NEXT_TEXT).assertExists()
+                    onNodeWithText(HEADER_MARKS_ONE_TEXT).assertExists()
+                }
+            }
+        }
+    }
+
+    given(name = "отметки на двух шагах, затем процесс убит и восстановлен на шаге-диалоге") {
+        val process = TestProcess()
+        `when` {
+            runComposeUiTest {
+                setContent {
+                    process.Content {
+                        StrataNavHost(
+                            rememberNavigationHolder(
+                                screens,
+                                HostTestRoute,
+                                logger,
+                            ),
+                        )
+                    }
+                }
+                onNodeWithText(OPEN_WIZARD_TEXT).performClick()
+                onNodeWithText(FIRST_MARK_TEXT).performClick()
+                onNodeWithText(FIRST_NEXT_TEXT).performClick()
+                onNodeWithText(SECOND_MARK_TEXT).performClick()
+                runOnIdle { process.restart() }
+                waitForIdle()
+                then {
+                    onNodeWithText(SECOND_MARKS_TWO_TEXT).assertExists()
+                    onNodeWithText(HEADER_MARKS_TWO_TEXT).assertExists()
                 }
             }
         }

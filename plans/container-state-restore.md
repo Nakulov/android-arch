@@ -105,7 +105,7 @@ PR 2 (15 файлов), значения оболочки:
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: состояние фич контейнера переживает убийство процесса
   - [x] Задача 1: Карта состояний контейнеров
-  - [ ] Задача 2: Хранилище контейнера в хосте
+  - [x] Задача 2: Хранилище контейнера в хосте
   - [ ] Приёмка
 - PR 2: `rememberSaveable` оболочки переживает смену вкладки и убийство процесса
   - [ ] Задача 3: Значения оболочки по сценам
@@ -249,7 +249,7 @@ PR 2 (15 файлов), значения оболочки:
 - Создать: `nav-desktop/saving/RememberContainerStatesSpec.kt`, `RememberContainerStatesSpecData.kt`, `CountTestShell.kt`, `SavedCountViewModel.kt`
 - Изменить: `TestContainerScreen.kt`, `StrataContainerScreenSpec.kt`, `StrataContainerScreenSpecData.kt`, `WizardScreensSpec.kt`, `WizardScreensSpecData.kt`
 
-- [ ] 1. Падающие тесты: хост, экран контейнера, мастер
+- [x] 1. Падающие тесты: хост, экран контейнера, мастер
 
   `strata-navigation/build.gradle.kts`, первыми строками `getByName(/* name = */ "desktopTest").dependencies`:
   ```kotlin
@@ -651,8 +651,8 @@ PR 2 (15 файлов), значения оболочки:
           }
       }
   ```
-- [ ] 2. Запустить `./gradlew --continue :strata-navigation:desktopTest --tests '*RememberContainerStatesSpec*' :strata-screen:desktopTest --tests '*StrataContainerScreenSpec*' :sample:wizard:desktopTest --tests '*WizardScreensSpec*'` — падают шесть случаев на `assertExists`: не найдены «Внешний · SavedStateHandle: 1», «Внутренний · SavedStateHandle: 1», «Внутренний · SavedStateHandle: 2», «Счёт контейнера: 7», «Мастер · отметок: 1», «Шаг 2 · отметок: 2». Случай «контейнер закрыт и открыт заново» зелёный и до исправления — он сторожит очистку
-- [ ] 3. Минимальный код
+- [x] 2. Запустить `./gradlew --continue :strata-navigation:desktopTest --tests '*RememberContainerStatesSpec*' :strata-screen:desktopTest --tests '*StrataContainerScreenSpec*' :sample:wizard:desktopTest --tests '*WizardScreensSpec*'` — падают шесть случаев на `assertExists`: не найдены «Внешний · SavedStateHandle: 1», «Внутренний · SavedStateHandle: 1», «Внутренний · SavedStateHandle: 2», «Счёт контейнера: 7», «Мастер · отметок: 1», «Шаг 2 · отметок: 2». Случай «контейнер закрыт и открыт заново» зелёный и до исправления — он сторожит очистку
+- [x] 3. Минимальный код
 
   `RememberContainerStates.kt`:
   ```kotlin
@@ -729,9 +729,9 @@ PR 2 (15 файлов), значения оболочки:
           entryDecorators = listOf(containerStateDecorator, viewModelDecorator),
       )
   ```
-- [ ] 4. Запустить команду шага 2 — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-navigation:check :strata-screen:check :sample:wizard:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тесты и код вместе
+- [x] 4. Запустить команду шага 2 — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-navigation:check :strata-screen:check :sample:wizard:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тесты и код вместе
 
 ### Приёмка
 - [ ] Запустить `./gradlew :strata-navigation:check :strata-navigation-test:check :strata-navigation-material3:check :strata-navigation-adaptive:check :strata-screen:check :sample:wizard:check :sample:tabs:check :sample:list-detail:check` — `BUILD SUCCESSFUL`
