@@ -148,7 +148,7 @@
   - [x] Приёмка
 - PR 6: деталь работает на `StrataScreen`
   - [x] Задача 10: фича, `Saver` и Router детали
-  - [ ] Задача 11: экран детали
+  - [x] Задача 11: экран детали
   - [ ] Приёмка
 - PR 7: список работает на `StrataScreen`
   - [ ] Задача 12: фича, `Saver` и Router списка
@@ -2472,8 +2472,8 @@ internal interface ItemDetailActions : ViewActions {
 - Изменить: `КОД/ListDetailScreens.kt` — регистрация
 - Удалить: `КОД/detail/ItemDetail.kt`
 
-- [ ] 1. Тест: не применим новый — экран проверяют сценарии «тап по уже открытому элементу», «настройки поверх элемента и обратно» и «счёт элемента и фильтр, затем процесс убит» в `ListDetailScreensSpec`
-- [ ] 2. Минимальный код: экран и регистрация
+- [x] 1. Тест: не применим новый — экран проверяют сценарии «тап по уже открытому элементу», «настройки поверх элемента и обратно» и «счёт элемента и фильтр, затем процесс убит» в `ListDetailScreensSpec`
+- [x] 2. Минимальный код: экран и регистрация
 
 Создать `КОД/detail/view/model/ItemDetailViewState.kt`:
 ```kotlin
@@ -2626,9 +2626,9 @@ import io.github.nakulov.strata.sample.list.detail.detail.ItemDetailScreen
 ```
 
 Удалить `КОД/detail/ItemDetail.kt`
-- [ ] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*ListDetailScreensSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Элемент списка работает на StrataScreen»
+- [x] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*ListDetailScreensSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Элемент списка работает на StrataScreen»
 
 ### Приёмка
 - [ ] Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
