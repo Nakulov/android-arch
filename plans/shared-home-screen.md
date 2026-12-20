@@ -126,7 +126,7 @@
   - [x] Задача 3: Router открывает маршрут пункта
   - [x] Приёмка
 - PR 2: экран показывает список пунктов, который передало приложение
-  - [ ] Задача 4: состояние фичи переводится в состояние View
+  - [x] Задача 4: состояние фичи переводится в состояние View
   - [ ] Задача 5: экран со списком пунктов
   - [ ] Приёмка
 - PR 3: оба приложения открывают общий главный экран
@@ -574,7 +574,7 @@ internal class HomeRouter(
 - Создать: `home/main/viewmodel/mapper/HomeViewStateMapper.kt` — перевод состояния
 - Создать: `home-test/main/viewmodel/mapper/HomeViewStateMapperSpec.kt`, `HomeViewStateMapperSpecData.kt` — перевод списка
 
-- [ ] 1. Тест: пункты переводятся в строки без маршрута в том же порядке
+- [x] 1. Тест: пункты переводятся в строки без маршрута в том же порядке
 
 `sample/home/src/desktopTest/kotlin/io/github/nakulov/strata/sample/home/main/viewmodel/mapper/HomeViewStateMapperSpecData.kt`:
 ```kotlin
@@ -633,7 +633,7 @@ class HomeViewStateMapperSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Минимальный код: модели View и mapper
+- [x] 2. Минимальный код: модели View и mapper
 
 `sample/home/src/commonMain/kotlin/io/github/nakulov/strata/sample/home/main/view/model/HomeItemViewState.kt`:
 ```kotlin
@@ -675,9 +675,9 @@ internal class HomeViewStateMapper {
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:home:desktopTest --tests '*HomeViewStateMapperSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:home:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — «Состояние главного экрана переводится в строки списка»
+- [x] 3. Запустить `./gradlew :sample:home:desktopTest --tests '*HomeViewStateMapperSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:home:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — «Состояние главного экрана переводится в строки списка»
 
 ### Задача 5: экран со списком пунктов
 - Изменить: `sample/home/build.gradle.kts` — Compose Foundation и UI-тесты
