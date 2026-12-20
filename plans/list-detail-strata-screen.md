@@ -143,7 +143,7 @@
   - [x] Задача 7: экран настроек
   - [x] Приёмка
 - PR 5: фильтр работает на `StrataScreen`
-  - [ ] Задача 8: фича и Router фильтра
+  - [x] Задача 8: фича и Router фильтра
   - [ ] Задача 9: экран фильтра
   - [ ] Приёмка
 - PR 6: деталь работает на `StrataScreen`
@@ -1741,7 +1741,7 @@ import io.github.nakulov.strata.navigation.adaptive.presentation.DetailPanePrese
 - Создать: `КОД/filter/view/ItemFilterActions.kt` — действия экрана
 - Создать: спеки фичи и Router
 
-- [ ] 1. Тест: выбор — News со значением, Router закрывает экран с результатом
+- [x] 1. Тест: выбор — News со значением, Router закрывает экран с результатом
 
 Создать `ТЕСТ/filter/feature/filter/ItemFilterFeatureSpec.kt`:
 ```kotlin
@@ -1835,7 +1835,7 @@ class ItemFilterRouterSpec : BehaviorSpec({
     }
 })
 ```
-- [ ] 2. Минимальный код: фича и Router
+- [x] 2. Минимальный код: фича и Router
 
 Создать `КОД/filter/feature/filter/model/ItemFilterAction.kt`:
 ```kotlin
@@ -1971,9 +1971,9 @@ internal interface ItemFilterActions : ViewActions {
     fun select(filter: ItemFilter)
 }
 ```
-- [ ] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*ItemFilter*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Фича и Router фильтра списка»
+- [x] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*ItemFilter*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Фича и Router фильтра списка»
 
 ### Задача 9: экран фильтра
 - Создать: `КОД/filter/ItemFilterScreen.kt` — сборка экрана
