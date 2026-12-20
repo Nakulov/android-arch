@@ -1,4 +1,4 @@
-package io.github.nakulov.strata.sample.list.detail.detail
+package io.github.nakulov.strata.sample.list.detail.list.view
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box

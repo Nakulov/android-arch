@@ -8,13 +8,13 @@ import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import io.github.nakulov.strata.navigation.screen.container
 import io.github.nakulov.strata.navigation.screen.screen
 import io.github.nakulov.strata.sample.list.detail.api.model.FilterResult
-import io.github.nakulov.strata.sample.list.detail.detail.EmptyItem
 import io.github.nakulov.strata.sample.list.detail.detail.ItemDetailScreen
 import io.github.nakulov.strata.sample.list.detail.detail.router.ItemDetailRoute
 import io.github.nakulov.strata.sample.list.detail.filter.ItemFilterScreen
 import io.github.nakulov.strata.sample.list.detail.filter.router.ItemFilterRoute
-import io.github.nakulov.strata.sample.list.detail.list.ItemList
+import io.github.nakulov.strata.sample.list.detail.list.ItemListScreen
 import io.github.nakulov.strata.sample.list.detail.list.router.ItemListRoute
+import io.github.nakulov.strata.sample.list.detail.list.view.EmptyItem
 import io.github.nakulov.strata.sample.list.detail.settings.ItemSettingsScreen
 import io.github.nakulov.strata.sample.list.detail.settings.router.ItemSettingsRoute
 import io.github.nakulov.strata.sample.list.detail.shell.ListDetailShell
@@ -33,7 +33,8 @@ fun createListDetailScreens(): Set<ScreenFactory<*>> {
     return setOf(
         createContainer(),
         screen<ItemListRoute>(presentation = ListPanePresentation { EmptyItem() }) { route ->
-            ItemList(route.title)
+            val listScreen = remember { ItemListScreen(route) }
+            listScreen.Content()
         },
         screen<ItemDetailRoute>(presentation = DetailPanePresentation) { route ->
             val detailScreen = remember { ItemDetailScreen(route) }
