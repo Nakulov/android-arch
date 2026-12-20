@@ -155,9 +155,9 @@
   - [x] Задача 13: экран списка
   - [x] Приёмка
 - PR 8: оболочка работает на `StrataContainerScreen`
-  - [ ] Задача 14: фича и Router оболочки
-  - [ ] Задача 15: экран оболочки
-  - [ ] Приёмка
+  - [x] Задача 14: фича и Router оболочки
+  - [x] Задача 15: экран оболочки
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - ручная проверка на Android и десктопе — раздел «После завершения»
@@ -3389,7 +3389,7 @@ import io.github.nakulov.strata.sample.list.detail.list.view.EmptyItem
 - Создать: `КОД/shell/view/ListDetailShellActions.kt` — действия экрана
 - Создать: спеки фичи и Router
 
-- [ ] 1. Тест: выбор вкладки — News, Router отправляет `SelectTab`
+- [x] 1. Тест: выбор вкладки — News, Router отправляет `SelectTab`
 
 Создать `ТЕСТ/shell/feature/shell/ListDetailShellFeatureSpec.kt`:
 ```kotlin
@@ -3475,7 +3475,7 @@ class ListDetailShellRouterSpec : BehaviorSpec({
     }
 })
 ```
-- [ ] 2. Минимальный код: фича и Router
+- [x] 2. Минимальный код: фича и Router
 
 Создать `КОД/shell/feature/shell/model/TabItem.kt`:
 ```kotlin
@@ -3617,9 +3617,9 @@ internal interface ListDetailShellActions : ViewActions {
     fun selectTab(tab: Route)
 }
 ```
-- [ ] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*ListDetailShell*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Фича и Router оболочки списка и детали»
+- [x] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*ListDetailShell*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Фича и Router оболочки списка и детали»
 
 ### Задача 15: экран оболочки
 - Создать: `КОД/shell/ListDetailShellScreen.kt` — сборка экрана-контейнера
@@ -3633,7 +3633,7 @@ internal interface ListDetailShellActions : ViewActions {
 
 Поведение меняется: вкладка становится `selectable` с пометкой выбранной.
 
-- [ ] 1. Падающий тест: после убийства процесса вторая вкладка помечена выбранной
+- [x] 1. Падающий тест: после убийства процесса вторая вкладка помечена выбранной
 
 Заменить в `ТЕСТ/ListDetailScreensSpec.kt`:
 ```kotlin
@@ -3652,8 +3652,8 @@ internal interface ListDetailShellActions : ViewActions {
                     onNodeWithText(SECOND_TAB_TEXT).assertIsSelected()
                 }
 ```
-- [ ] 2. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*ListDetailScreensSpec*'` — падает сценарий «вторая вкладка, затем процесс убит и восстановлен»: `Failed to assert the following: (Selected = 'true')`
-- [ ] 3. Тест нового кода: панель не показывает вкладку без надписи (до шага 4 не компилируется — не запускать)
+- [x] 2. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*ListDetailScreensSpec*'` — падает сценарий «вторая вкладка, затем процесс убит и восстановлен»: `Failed to assert the following: (Selected = 'true')`
+- [x] 3. Тест нового кода: панель не показывает вкладку без надписи (до шага 4 не компилируется — не запускать)
 
 Создать `ТЕСТ/shell/view/TabsPanelSpecData.kt`:
 ```kotlin
@@ -3724,7 +3724,7 @@ class TabsPanelSpec : BehaviorSpec({
     }
 })
 ```
-- [ ] 4. Минимальный код: экран, панель и регистрация
+- [x] 4. Минимальный код: экран, панель и регистрация
 
 Создать `КОД/shell/view/model/ListDetailShellViewState.kt`:
 ```kotlin
@@ -3982,21 +3982,21 @@ import io.github.nakulov.strata.sample.list.detail.shell.feature.shell.model.Tab
 ```
 
 Удалить `КОД/shell/ListDetailShell.kt`
-- [ ] 5. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*TabsPanelSpec*' --tests '*ListDetailScreensSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 6. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит: «Оболочка списка и детали работает на StrataContainerScreen»
+- [x] 5. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*TabsPanelSpec*' --tests '*ListDetailScreensSpec*'` — `BUILD SUCCESSFUL`
+- [x] 6. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит: «Оболочка списка и детали работает на StrataContainerScreen»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :sample:list-detail:check :sample:list-detail-api:check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `./gradlew :sample:app-android:check :sample:app-desktop:check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `! grep -rqE "LocalNavigator|LocalResultReceiver" sample/list-detail/src/commonMain` — код выхода 0
-- [ ] Что даёт этот PR — проверено: вкладки и активная берутся из `scope`, надписи — из state фичи
-- [ ] Крайние случаи обработаны: вкладка без надписи не показывается; на узком окне с элементом панели нет
-- [ ] Критерии цели из «Обзора»:
-  - [ ] своя фича у каждого из пяти экранов, переходы только через News — команда `grep` выше
-  - [ ] 10 сценариев `ListDetailScreensSpec` зелёные
-  - [ ] есть тесты фич, Router, `Saver`, панели и образцы JSON
-  - [ ] `check` модулей и приложений проходит
+- [x] Запустить `./gradlew :sample:list-detail:check :sample:list-detail-api:check` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew :sample:app-android:check :sample:app-desktop:check` — `BUILD SUCCESSFUL`
+- [x] Запустить `! grep -rqE "LocalNavigator|LocalResultReceiver" sample/list-detail/src/commonMain` — код выхода 0
+- [x] Что даёт этот PR — проверено: вкладки и активная берутся из `scope`, надписи — из state фичи
+- [x] Крайние случаи обработаны: вкладка без надписи не показывается; на узком окне с элементом панели нет
+- [x] Критерии цели из «Обзора»:
+  - [x] своя фича у каждого из пяти экранов, переходы только через News — команда `grep` выше
+  - [x] 10 сценариев `ListDetailScreensSpec` зелёные
+  - [x] есть тесты фич, Router, `Saver`, панели и образцы JSON
+  - [x] `check` модулей и приложений проходит
 
 ## Открыто
 - Нет.

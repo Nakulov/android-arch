@@ -120,6 +120,30 @@ class ListDetailScreensSpec : BehaviorSpec({
         }
     }
 
+    given(name = "широкое окно: фильтр закрыт без выбора, список остаётся с прежним фильтром") {
+        `when` {
+            runSkikoComposeUiTest(size = makeWideWindow()) {
+                setContent {
+                    StrataNavHost(
+                        holder,
+                        sceneStrategies = listOf(rememberListDetailStrategy(), rememberBottomSheetStrategy()),
+                    )
+                }
+                onNodeWithText(OPEN_FIRST_TEXT).performClick()
+                onNodeWithText(OPEN_FILTER_TEXT).performClick()
+                waitForIdle()
+                onNodeWithText(EVEN_FILTER_TEXT).assertExists()
+                runOnIdle { holder.back() }
+                waitForIdle()
+                then {
+                    onNodeWithText(ALL_FILTER_SELECTED_TEXT).assertExists()
+                    onNodeWithText(EVEN_FILTER_TEXT).assertDoesNotExist()
+                    onNodeWithText(OPEN_FIRST_TEXT).assertIsSelected()
+                }
+            }
+        }
+    }
+
     given(name = "широкое окно: вторая вкладка") {
         `when` {
             runSkikoComposeUiTest(size = makeWideWindow()) {
@@ -205,6 +229,7 @@ class ListDetailScreensSpec : BehaviorSpec({
                 waitForIdle()
                 then {
                     onNodeWithText(SECOND_LIST_TEXT).assertExists()
+                    onNodeWithText(SECOND_TAB_TEXT).assertIsSelected()
                 }
             }
         }
