@@ -137,7 +137,7 @@
   - [x] Приёмка
 - PR 3: у контейнера и списка свои маршруты
   - [x] Задача 5: маршруты контейнера и списка
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 4: настройки работают на `StrataScreen`
   - [ ] Задача 6: фича и Router настроек
   - [ ] Задача 7: экран настроек
@@ -1274,10 +1274,10 @@ NavigationCommand.Push(route = ListDetailRoute)
 - [x] 5. Коммит: «У контейнера и списка свои маршруты»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `./gradlew :sample:app-android:check :sample:app-desktop:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: пакета `navigation/` в примере нет, публичный маршрут один — `ListDetailRoute`
-- [ ] Крайние случаи обработаны: имена маршрутов в образцах JSON прежние
+- [x] Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew :sample:app-android:check :sample:app-desktop:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: пакета `navigation/` в примере нет, публичный маршрут один — `ListDetailRoute`
+- [x] Крайние случаи обработаны: имена маршрутов в образцах JSON прежние
 
 ## PR 4: настройки работают на `StrataScreen`
 **Объём:** `settings/` — экран; `build.gradle.kts` — зависимости `strata-core` и `strata-screen`; `ListDetailScreensSpec.kt` — главный поток; ≈ 16 файлов
