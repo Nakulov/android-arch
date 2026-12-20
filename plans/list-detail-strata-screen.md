@@ -153,7 +153,7 @@
 - PR 7: список работает на `StrataScreen`
   - [x] Задача 12: фича, `Saver` и Router списка
   - [x] Задача 13: экран списка
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 8: оболочка работает на `StrataContainerScreen`
   - [ ] Задача 14: фича и Router оболочки
   - [ ] Задача 15: экран оболочки
@@ -3375,10 +3375,10 @@ import io.github.nakulov.strata.sample.list.detail.list.view.EmptyItem
 - [x] 5. Коммит: «Список работает на StrataScreen»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `! grep -rqE "LocalNavigator|LocalResultReceiver" sample/list-detail/src/commonMain/kotlin/io/github/nakulov/strata/sample/list/detail/list` — код выхода 0
-- [ ] Что даёт этот PR — проверено: результат фильтра принимает `ItemListRouter`
-- [ ] Крайние случаи обработаны: чужой результат — предупреждение в лог; фильтр переживает убийство процесса
+- [x] Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
+- [x] Запустить `! grep -rqE "LocalNavigator|LocalResultReceiver" sample/list-detail/src/commonMain/kotlin/io/github/nakulov/strata/sample/list/detail/list` — код выхода 0
+- [x] Что даёт этот PR — проверено: результат фильтра принимает `ItemListRouter`
+- [x] Крайние случаи обработаны: чужой результат — предупреждение в лог; фильтр переживает убийство процесса
 
 ## PR 8: оболочка работает на `StrataContainerScreen`
 **Объём:** `shell/` — экран-контейнер; ≈ 19 файлов
