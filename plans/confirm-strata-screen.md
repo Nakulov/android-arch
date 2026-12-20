@@ -115,7 +115,7 @@ PR 2, отвечает за экран подтверждения:
   - [x] Задача 2: регистрация экранов — `createPaymentScreens()`
   - [x] Приёмка
 - PR 2: подтверждение оплаты — `StrataScreen` с пояснением
-  - [ ] Задача 3: фича пояснения с сохранением
+  - [x] Задача 3: фича пояснения с сохранением
   - [ ] Задача 4: ViewModel экрана
   - [ ] Задача 5: экран подтверждения в стеке
   - [ ] Приёмка
@@ -317,7 +317,7 @@ PR 2, отвечает за экран подтверждения:
 - Создать: `<test>/confirm/feature/confirm/ConfirmFeatureSpec.kt` — раскрыть, спрятать
 - Создать: `<test>/confirm/feature/confirm/saving/ConfirmSaverSpec.kt` — сохранить, восстановить
 
-- [ ] 1. Тест: пояснение раскрывается и прячется, раскрытие сохраняется
+- [x] 1. Тест: пояснение раскрывается и прячется, раскрытие сохраняется
 
   `ConfirmFeatureSpec.kt`:
   ```kotlin
@@ -405,7 +405,7 @@ PR 2, отвечает за экран подтверждения:
       }
   })
   ```
-- [ ] 2. Минимальный код: фича, её данные и сохранение
+- [x] 2. Минимальный код: фича, её данные и сохранение
 
   `model/ConfirmAction.kt`:
   ```kotlin
@@ -500,9 +500,9 @@ PR 2, отвечает за экран подтверждения:
           saver = ConfirmSaver(),
       )
   ```
-- [ ] 3. Запустить `./gradlew :sample:payment:desktopTest --tests '*ConfirmFeatureSpec*' --tests '*ConfirmSaverSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:payment:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит «Фича подтверждения оплаты раскрывает пояснение» — тест и код вместе
+- [x] 3. Запустить `./gradlew :sample:payment:desktopTest --tests '*ConfirmFeatureSpec*' --tests '*ConfirmSaverSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:payment:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит «Фича подтверждения оплаты раскрывает пояснение» — тест и код вместе
 
 ### Задача 4: ViewModel экрана
 - Создать: `<main>/confirm/view/ConfirmActions.kt` — действия View
