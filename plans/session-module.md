@@ -138,7 +138,7 @@ PR 3, сессия:
   - [x] Задача 5: Экран входа в приложении
   - [x] Приёмка
 - PR 3: сессия живёт в модуле `sample/session`
-  - [ ] Задача 6: View сессии
+  - [x] Задача 6: View сессии
   - [ ] Задача 7: Router сессии
   - [ ] Задача 8: Фича сессии
   - [ ] Задача 9: ViewModel сессии
@@ -919,7 +919,7 @@ PR 3, сессия:
 - Изменить: `<app>/session/MainActivity.kt` — стратегии сцен; `<app>/session/router/SessionRouter.kt`, `<app>/session/viewmodel/SessionViewModel.kt` — импорты
 - Создать: `<test>/main/view/SessionViewSpec.kt`, `SessionViewSpecData.kt` — панель, попап, стек под панелью
 
-- [ ] 1. В `commonMain` файла `sample/session/build.gradle.kts` заменить три строки зависимостей Strata:
+- [x] 1. В `commonMain` файла `sample/session/build.gradle.kts` заменить три строки зависимостей Strata:
   ```kotlin
   // ScreenFactory, Route и базовые классы сессии — в API модуля: приложение кладёт фабрики в свой Screens и
   // собирает сессию в своей Activity.
@@ -927,7 +927,7 @@ PR 3, сессия:
   api(projects.strataNavigation)
   api(projects.strataScreen)
   ```
-- [ ] 2. Тест под новую сигнатуру `SessionView`.
+- [x] 2. Тест под новую сигнатуру `SessionView`.
   `SessionViewSpecData.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.session.main.view
@@ -1086,11 +1086,11 @@ PR 3, сессия:
       }
   })
   ```
-- [ ] 3. Перенести файлы — по одной команде:
+- [x] 3. Перенести файлы — по одной команде:
   - `mkdir -p sample/session/src/commonMain/kotlin/io/github/nakulov/strata/sample/session/main`
   - `git mv sample/app-android/src/main/kotlin/io/github/nakulov/strata/sample/app/android/session/view sample/session/src/commonMain/kotlin/io/github/nakulov/strata/sample/session/main/view`
-- [ ] 4. Сменить `package` и `import` по правилу переноса: `SessionActions.kt`, `SessionView.kt`, `SessionViewState.kt`, а в `app-android` — импорты `SessionActions`, `SessionView`, `SessionViewState` в `MainActivity.kt`, `SessionRouter.kt`, `SessionViewModel.kt`
-- [ ] 5. Стратегии сцен — от приложения. В `SessionView.kt` удалить импорты `rememberListDetailStrategy` и `rememberBottomSheetStrategy`, добавить импорты, заменить конструктор и вызов `StrataNavHost`:
+- [x] 4. Сменить `package` и `import` по правилу переноса: `SessionActions.kt`, `SessionView.kt`, `SessionViewState.kt`, а в `app-android` — импорты `SessionActions`, `SessionView`, `SessionViewState` в `MainActivity.kt`, `SessionRouter.kt`, `SessionViewModel.kt`
+- [x] 5. Стратегии сцен — от приложения. В `SessionView.kt` удалить импорты `rememberListDetailStrategy` и `rememberBottomSheetStrategy`, добавить импорты, заменить конструктор и вызов `StrataNavHost`:
   ```kotlin
   import androidx.navigation3.scene.SceneStrategy
   import io.github.nakulov.strata.navigation.Route
@@ -1124,9 +1124,9 @@ PR 3, сессия:
       )
   }
   ```
-- [ ] 6. Запустить `./gradlew :sample:session:desktopTest --tests '*SessionViewSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 7. Запустить `./gradlew :sample:session:check :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
-- [ ] 8. Коммит — тесты и код вместе
+- [x] 6. Запустить `./gradlew :sample:session:desktopTest --tests '*SessionViewSpec*'` — `BUILD SUCCESSFUL`
+- [x] 7. Запустить `./gradlew :sample:session:check :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
+- [x] 8. Коммит — тесты и код вместе
 
 ### Задача 7: Router сессии
 - Перенести: `<app>/session/router/` → `<main>/main/router/` — `SessionRouter.kt`, `SessionNavigation.kt`, `PaymentLauncher.kt`
