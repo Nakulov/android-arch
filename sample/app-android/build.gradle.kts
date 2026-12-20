@@ -1,6 +1,5 @@
 plugins {
     alias(libs.plugins.strata.sample.android)
-    alias(libs.plugins.strata.serialization)
 }
 
 dependencies {
@@ -10,6 +9,7 @@ dependencies {
     implementation(projects.strataScreen)
     implementation(projects.strataNavigationAdaptive)
     implementation(projects.sample.counter)
+    implementation(projects.sample.home)
     implementation(projects.sample.listDetail)
     implementation(projects.sample.sheet)
     implementation(projects.sample.tabs)
@@ -19,5 +19,4 @@ dependencies {
     implementation(projects.sample.payment)
     implementation(projects.sample.session)
     implementation(libs.androidx.activity.compose)
-    implementation(libs.compose.foundation)
 }

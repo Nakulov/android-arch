@@ -131,7 +131,7 @@
   - [x] Приёмка
 - PR 3: оба приложения открывают общий главный экран
   - [x] Задача 6: десктоп-приложение на общем главном экране
-  - [ ] Задача 7: Android-приложение на общем главном экране
+  - [x] Задача 7: Android-приложение на общем главном экране
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -1111,8 +1111,8 @@ private fun createHomeItems(): List<HomeItem> {
 - Изменить: `android/session/MainActivity.kt:49` — маршрут после входа
 - Удалить: `android/navigation/DemoRoute.kt`, `DemoResult.kt`, `DemoScreen.kt`
 
-- [ ] 1. Тест: не применим — в `app-android` нет тестов, состав пунктов по решению груминга (секция 5/5) закрывают сборка и ручной проход
-- [ ] 2. Код: пункты Android и общий экран
+- [x] 1. Тест: не применим — в `app-android` нет тестов, состав пунктов по решению груминга (секция 5/5) закрывают сборка и ручной проход
+- [x] 2. Код: пункты Android и общий экран
 
 В `sample/app-android/build.gradle.kts`:
 - перед `implementation(projects.sample.listDetail)` добавить `implementation(projects.sample.home)`
@@ -1194,9 +1194,9 @@ private fun createHomeItems(): List<HomeItem> {
 
 Удалить файлы `DemoRoute.kt`, `DemoResult.kt`, `DemoScreen.kt` в `sample/app-android/src/main/kotlin/io/github/nakulov/strata/sample/app/android/navigation/`.
 
-- [ ] 3. Запустить `./gradlew :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:app-android:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — «Android-приложение открывает общий главный экран»
+- [x] 3. Запустить `./gradlew :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:app-android:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — «Android-приложение открывает общий главный экран»
 
 ### Приёмка
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
