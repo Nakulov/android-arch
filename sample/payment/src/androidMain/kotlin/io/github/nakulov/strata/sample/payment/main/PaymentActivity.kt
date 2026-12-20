@@ -3,9 +3,7 @@ package io.github.nakulov.strata.sample.payment.main
 import io.github.nakulov.strata.navigation.Route
 import io.github.nakulov.strata.navigation.holder.NavigationHolder
 import io.github.nakulov.strata.navigation.screen.Screens
-import io.github.nakulov.strata.navigation.screen.screen
-import io.github.nakulov.strata.sample.payment.confirm.PaymentConfirm
-import io.github.nakulov.strata.sample.payment.confirm.router.PaymentRoute
+import io.github.nakulov.strata.sample.payment.confirm.router.ConfirmRoute
 import io.github.nakulov.strata.sample.payment.main.feature.payment.PaymentFeature
 import io.github.nakulov.strata.sample.payment.main.router.PaymentIntentFormat
 import io.github.nakulov.strata.sample.payment.main.router.PaymentRouter
@@ -25,8 +23,8 @@ internal class PaymentActivity :
         viewModelClass = PaymentViewModel::class,
     ) {
 
-    override val screens: Screens = Screens(setOf(screen<PaymentRoute> { _ -> PaymentConfirm() }))
-    override val startRoute: Route = PaymentRoute
+    override val screens: Screens = Screens(createPaymentScreens())
+    override val startRoute: Route = ConfirmRoute
 
     override fun createViewModel(): PaymentViewModel {
         return PaymentViewModel(PaymentFeature(orderId = PaymentIntentFormat.getOrderId(intent)))
