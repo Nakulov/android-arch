@@ -145,7 +145,7 @@
 - PR 5: фильтр работает на `StrataScreen`
   - [x] Задача 8: фича и Router фильтра
   - [x] Задача 9: экран фильтра
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 6: деталь работает на `StrataScreen`
   - [ ] Задача 10: фича, `Saver` и Router детали
   - [ ] Задача 11: экран детали
@@ -2137,10 +2137,10 @@ import io.github.nakulov.strata.sample.list.detail.filter.ItemFilterScreen
 - [x] 5. Коммит: «Фильтр списка работает на StrataScreen»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `! grep -rq "LocalNavigator" sample/list-detail/src/commonMain/kotlin/io/github/nakulov/strata/sample/list/detail/filter` — код выхода 0
-- [ ] Что даёт этот PR — проверено: выбор фильтра закрывает экран через News
-- [ ] Крайние случаи обработаны: результат получает список, элемент под sheet остаётся открытым; шторка закрыта без выбора — обработки нет, список результата не получает
+- [x] Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
+- [x] Запустить `! grep -rq "LocalNavigator" sample/list-detail/src/commonMain/kotlin/io/github/nakulov/strata/sample/list/detail/filter` — код выхода 0
+- [x] Что даёт этот PR — проверено: выбор фильтра закрывает экран через News
+- [x] Крайние случаи обработаны: результат получает список, элемент под sheet остаётся открытым; шторка закрыта без выбора — обработки нет, список результата не получает
 
 ## PR 6: деталь работает на `StrataScreen`
 **Объём:** `detail/` — экран, счёт в `Saver`; ≈ 18 файлов
