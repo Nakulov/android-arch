@@ -5,7 +5,9 @@ import io.github.nakulov.kotestkit.serialization.DefaultTestJson
 import io.github.nakulov.strata.navigation.Route
 import io.github.nakulov.strata.sample.list.detail.detail.router.ItemDetailRoute
 import io.github.nakulov.strata.sample.list.detail.filter.router.ItemFilterRoute
+import io.github.nakulov.strata.sample.list.detail.list.router.ItemListRoute
 import io.github.nakulov.strata.sample.list.detail.settings.router.ItemSettingsRoute
+import io.github.nakulov.strata.sample.list.detail.shell.router.ListDetailRoute
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.modules.polymorphic
@@ -27,6 +29,8 @@ const val OPEN_FILTER_TEXT = "Выбрать фильтр"
 const val EVEN_FILTER_TEXT = "Чётные"
 const val EVEN_FILTER_SELECTED_TEXT = "Фильтр: Чётные"
 
+const val LIST_DETAIL_ROUTE_RESOURCE = "list_detail/list_detail_route.json"
+const val ITEM_LIST_ROUTE_RESOURCE = "list_detail/item_list_route.json"
 const val ITEM_DETAIL_ROUTE_RESOURCE = "list_detail/item_detail_route.json"
 const val ITEM_SETTINGS_ROUTE_RESOURCE = "list_detail/item_settings_route.json"
 const val ITEM_FILTER_ROUTE_RESOURCE = "list_detail/item_filter_route.json"
@@ -36,6 +40,8 @@ fun makeRoutesJson(): Json {
     return Json(DefaultTestJson) {
         serializersModule = SerializersModule {
             polymorphic(Route::class) {
+                subclass(ListDetailRoute::class)
+                subclass(ItemListRoute::class)
                 subclass(ItemDetailRoute::class)
                 subclass(ItemSettingsRoute::class)
                 subclass(ItemFilterRoute::class)

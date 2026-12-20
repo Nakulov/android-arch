@@ -18,7 +18,7 @@ import io.github.nakulov.strata.navigation.command.NavigationCommand
 import io.github.nakulov.strata.navigation.host.LocalNavigator
 import io.github.nakulov.strata.navigation.host.containerPanel
 import io.github.nakulov.strata.navigation.screen.ContainerScope
-import io.github.nakulov.strata.sample.list.detail.navigation.ListDetailRoute
+import io.github.nakulov.strata.sample.list.detail.list.router.ItemListRoute
 
 private const val TAB_PADDING = 16
 private const val TAB_MARK = "Вкладка: "
@@ -60,5 +60,5 @@ private fun TabsPanel(scope: ContainerScope) {
 }
 
 private fun getTabTitle(tab: Route): String {
-    return if (tab is ListDetailRoute.Items) TAB_MARK + tab.title else ""
+    return if (tab is ItemListRoute) TAB_MARK + tab.title else ""
 }

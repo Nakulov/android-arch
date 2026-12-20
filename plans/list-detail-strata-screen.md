@@ -136,8 +136,8 @@
   - [x] Задача 4: маршруты трёх экранов
   - [x] Приёмка
 - PR 3: у контейнера и списка свои маршруты
-  - [ ] Задача 5: маршруты контейнера и списка
-  - [ ] Приёмка
+  - [x] Задача 5: маршруты контейнера и списка
+  - [x] Приёмка
 - PR 4: настройки работают на `StrataScreen`
   - [ ] Задача 6: фича и Router настроек
   - [ ] Задача 7: экран настроек
@@ -1018,7 +1018,7 @@ private fun createOpenCommand(route: ItemDetailRoute): NavigationCommand {
 - Изменить: `ТЕСТ/ListDetailScreensSpec.kt`, `ТЕСТ/ListDetailScreensSpecData.kt` — маршрут старта, образцы
 - Удалить: `КОД/navigation/ListDetailRoute.kt`
 
-- [ ] 1. Тест: образцы JSON двух маршрутов, старт UI-сценариев с `ListDetailRoute`
+- [x] 1. Тест: образцы JSON двух маршрутов, старт UI-сценариев с `ListDetailRoute`
 
 Создать `ТЕСТ/shell/router/ListDetailRouteSpec.kt`:
 ```kotlin
@@ -1124,7 +1124,7 @@ ListDetailRoute.Container,
 ```kotlin
 ListDetailRoute,
 ```
-- [ ] 2. Минимальный код: два маршрута и их использование
+- [x] 2. Минимальный код: два маршрута и их использование
 
 Создать `КОД/shell/router/ListDetailRoute.kt`:
 ```kotlin
@@ -1269,15 +1269,15 @@ NavigationCommand.Push(route = ListDetailRoute.Container)
 ```kotlin
 NavigationCommand.Push(route = ListDetailRoute)
 ```
-- [ ] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*RouteSpec*' --tests '*ListDetailScreensSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «У контейнера и списка свои маршруты»
+- [x] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*RouteSpec*' --tests '*ListDetailScreensSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «У контейнера и списка свои маршруты»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `./gradlew :sample:app-android:check :sample:app-desktop:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: пакета `navigation/` в примере нет, публичный маршрут один — `ListDetailRoute`
-- [ ] Крайние случаи обработаны: имена маршрутов в образцах JSON прежние
+- [x] Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew :sample:app-android:check :sample:app-desktop:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: пакета `navigation/` в примере нет, публичный маршрут один — `ListDetailRoute`
+- [x] Крайние случаи обработаны: имена маршрутов в образцах JSON прежние
 
 ## PR 4: настройки работают на `StrataScreen`
 **Объём:** `settings/` — экран; `build.gradle.kts` — зависимости `strata-core` и `strata-screen`; `ListDetailScreensSpec.kt` — главный поток; ≈ 16 файлов

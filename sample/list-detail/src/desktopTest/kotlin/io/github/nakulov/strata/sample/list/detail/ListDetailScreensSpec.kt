@@ -16,7 +16,7 @@ import io.github.nakulov.strata.navigation.material3.scene.rememberBottomSheetSt
 import io.github.nakulov.strata.navigation.screen.Screens
 import io.github.nakulov.strata.navigation.test.process.TestProcess
 import io.github.nakulov.strata.navigation.test.testNavigationHolder
-import io.github.nakulov.strata.sample.list.detail.navigation.ListDetailRoute
+import io.github.nakulov.strata.sample.list.detail.shell.router.ListDetailRoute
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.mockk.mockk
@@ -29,7 +29,7 @@ class ListDetailScreensSpec : BehaviorSpec({
     val logger = mockk<StrataNavigationLogger>()
     val holder = testNavigationHolder(
         Screens(createListDetailScreens()),
-        ListDetailRoute.Container,
+        ListDetailRoute,
         logger,
     )
 
@@ -149,7 +149,7 @@ class ListDetailScreensSpec : BehaviorSpec({
                         StrataNavHost(
                             rememberNavigationHolder(
                                 Screens(createListDetailScreens()),
-                                ListDetailRoute.Container,
+                                ListDetailRoute,
                                 logger,
                             ),
                             sceneStrategies = listOf(rememberListDetailStrategy(), rememberBottomSheetStrategy()),
@@ -183,7 +183,7 @@ class ListDetailScreensSpec : BehaviorSpec({
                         StrataNavHost(
                             rememberNavigationHolder(
                                 Screens(createListDetailScreens()),
-                                ListDetailRoute.Container,
+                                ListDetailRoute,
                                 logger,
                             ),
                             sceneStrategies = listOf(rememberListDetailStrategy()),
