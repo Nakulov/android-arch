@@ -25,6 +25,8 @@ kotlin {
         }
         // UI-тесты Compose — только на десктопе: Android host-тестам нужен Robolectric.
         getByName(/* name = */ "desktopTest").dependencies {
+            // TestProcess. Цикла нет: strata-navigation-test зависит от основного кода модуля, а не от его тестов.
+            implementation(projects.strataNavigationTest)
             implementation(libs.compose.ui.test)
             implementation(libs.kotlinx.coroutines.test)
             implementation(compose.desktop.currentOs)

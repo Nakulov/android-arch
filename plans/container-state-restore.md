@@ -104,9 +104,9 @@ PR 2 (15 файлов), значения оболочки:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: состояние фич контейнера переживает убийство процесса
-  - [ ] Задача 1: Карта состояний контейнеров
-  - [ ] Задача 2: Хранилище контейнера в хосте
-  - [ ] Приёмка
+  - [x] Задача 1: Карта состояний контейнеров
+  - [x] Задача 2: Хранилище контейнера в хосте
+  - [x] Приёмка
 - PR 2: `rememberSaveable` оболочки переживает смену вкладки и убийство процесса
   - [ ] Задача 3: Значения оболочки по сценам
   - [ ] Задача 4: Своя копия значений у каждой сцены
@@ -123,7 +123,7 @@ PR 2 (15 файлов), значения оболочки:
 - Создать: `nav-main/saving/ContainerState.kt`, `nav-main/saving/ContainerStates.kt`
 - Создать: `nav-common/saving/ContainerStatesSpec.kt`, `nav-common/saving/ContainerStatesSpecData.kt`
 
-- [ ] 1. Тест: контейнер в дереве, ушёл из дерева, ушёл один из двух, неизвестный id
+- [x] 1. Тест: контейнер в дереве, ушёл из дерева, ушёл один из двух, неизвестный id
 
   `ContainerStatesSpecData.kt`:
   ```kotlin
@@ -193,7 +193,7 @@ PR 2 (15 файлов), значения оболочки:
       }
   })
   ```
-- [ ] 2. Минимальный код
+- [x] 2. Минимальный код
 
   `ContainerState.kt`:
   ```kotlin
@@ -239,9 +239,9 @@ PR 2 (15 файлов), значения оболочки:
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ContainerStatesSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ContainerStatesSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 2: Хранилище контейнера в хосте
 - Создать: `nav-main/saving/RememberContainerStates.kt`, `nav-main/saving/CreateContainerStateDecorator.kt`
@@ -249,7 +249,7 @@ PR 2 (15 файлов), значения оболочки:
 - Создать: `nav-desktop/saving/RememberContainerStatesSpec.kt`, `RememberContainerStatesSpecData.kt`, `CountTestShell.kt`, `SavedCountViewModel.kt`
 - Изменить: `TestContainerScreen.kt`, `StrataContainerScreenSpec.kt`, `StrataContainerScreenSpecData.kt`, `WizardScreensSpec.kt`, `WizardScreensSpecData.kt`
 
-- [ ] 1. Падающие тесты: хост, экран контейнера, мастер
+- [x] 1. Падающие тесты: хост, экран контейнера, мастер
 
   `strata-navigation/build.gradle.kts`, первыми строками `getByName(/* name = */ "desktopTest").dependencies`:
   ```kotlin
@@ -651,8 +651,8 @@ PR 2 (15 файлов), значения оболочки:
           }
       }
   ```
-- [ ] 2. Запустить `./gradlew --continue :strata-navigation:desktopTest --tests '*RememberContainerStatesSpec*' :strata-screen:desktopTest --tests '*StrataContainerScreenSpec*' :sample:wizard:desktopTest --tests '*WizardScreensSpec*'` — падают шесть случаев на `assertExists`: не найдены «Внешний · SavedStateHandle: 1», «Внутренний · SavedStateHandle: 1», «Внутренний · SavedStateHandle: 2», «Счёт контейнера: 7», «Мастер · отметок: 1», «Шаг 2 · отметок: 2». Случай «контейнер закрыт и открыт заново» зелёный и до исправления — он сторожит очистку
-- [ ] 3. Минимальный код
+- [x] 2. Запустить `./gradlew --continue :strata-navigation:desktopTest --tests '*RememberContainerStatesSpec*' :strata-screen:desktopTest --tests '*StrataContainerScreenSpec*' :sample:wizard:desktopTest --tests '*WizardScreensSpec*'` — падают шесть случаев на `assertExists`: не найдены «Внешний · SavedStateHandle: 1», «Внутренний · SavedStateHandle: 1», «Внутренний · SavedStateHandle: 2», «Счёт контейнера: 7», «Мастер · отметок: 1», «Шаг 2 · отметок: 2». Случай «контейнер закрыт и открыт заново» зелёный и до исправления — он сторожит очистку
+- [x] 3. Минимальный код
 
   `RememberContainerStates.kt`:
   ```kotlin
@@ -729,15 +729,15 @@ PR 2 (15 файлов), значения оболочки:
           entryDecorators = listOf(containerStateDecorator, viewModelDecorator),
       )
   ```
-- [ ] 4. Запустить команду шага 2 — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-navigation:check :strata-screen:check :sample:wizard:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тесты и код вместе
+- [x] 4. Запустить команду шага 2 — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-navigation:check :strata-screen:check :sample:wizard:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тесты и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-navigation:check :strata-navigation-test:check :strata-navigation-material3:check :strata-navigation-adaptive:check :strata-screen:check :sample:wizard:check :sample:tabs:check :sample:list-detail:check` — `BUILD SUCCESSFUL`
-- [ ] Состояние фич контейнера восстанавливается: спеки хоста, экрана контейнера и мастера зелёные
-- [ ] Крайние случаи: фоновая вкладка, два равных маршрута, закрыт и открыт заново
-- [ ] В описании PR: состояние контейнеров с `Saver` теперь восстанавливается
+- [x] Запустить `./gradlew :strata-navigation:check :strata-navigation-test:check :strata-navigation-material3:check :strata-navigation-adaptive:check :strata-screen:check :sample:wizard:check :sample:tabs:check :sample:list-detail:check` — `BUILD SUCCESSFUL`
+- [x] Состояние фич контейнера восстанавливается: спеки хоста, экрана контейнера и мастера зелёные
+- [x] Крайние случаи: фоновая вкладка, два равных маршрута, закрыт и открыт заново
+- [x] В описании PR: состояние контейнеров с `Saver` теперь восстанавливается — ✋ вручную: описание PR пишет человек при создании PR
 
 ## PR 2: `rememberSaveable` оболочки переживает смену вкладки и убийство процесса
 **Объём:** пакет `host/saving`, слот в `ContainerShell.kt`, README `strata-navigation`; 15 файлов
