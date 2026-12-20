@@ -121,7 +121,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: нажатие на пункт главного экрана открывает его маршрут
-  - [ ] Задача 1: модуль с маршрутом главного экрана
+  - [x] Задача 1: модуль с маршрутом главного экрана
   - [ ] Задача 2: фича находит маршрут пункта по id
   - [ ] Задача 3: Router открывает маршрут пункта
   - [ ] Приёмка
@@ -146,7 +146,7 @@
 - Создать: `home/main/router/HomeRoute.kt` — маршрут экрана
 - Создать: `home-test/main/router/HomeRouteSpec.kt`, `HomeRouteSpecData.kt`, `sample/home/src/desktopTest/resources/home/home_route.json` — формат маршрута
 
-- [ ] 1. Тест: маршрут читается из образца и пишется в него
+- [x] 1. Тест: маршрут читается из образца и пишется в него
 
 `sample/home/src/desktopTest/resources/home/home_route.json`:
 ```json
@@ -197,7 +197,7 @@ class HomeRouteSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Минимальный код: модуль и маршрут
+- [x] 2. Минимальный код: модуль и маршрут
 
 В `settings.gradle.kts` после `include(":sample:counter-api")` (строка 76) добавить строку:
 ```text
@@ -249,9 +249,9 @@ import kotlinx.serialization.Serializable
 data object HomeRoute : Route
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:home:desktopTest --tests '*HomeRouteSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:home:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — «Модуль sample/home с маршрутом главного экрана»
+- [x] 3. Запустить `./gradlew :sample:home:desktopTest --tests '*HomeRouteSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:home:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — «Модуль sample/home с маршрутом главного экрана»
 
 ### Задача 2: фича находит маршрут пункта по id
 - Создать: `home/main/feature/home/model/HomeItem.kt` — пункт списка
