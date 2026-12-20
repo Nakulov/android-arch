@@ -139,7 +139,7 @@
   - [x] Задача 5: маршруты контейнера и списка
   - [x] Приёмка
 - PR 4: настройки работают на `StrataScreen`
-  - [ ] Задача 6: фича и Router настроек
+  - [x] Задача 6: фича и Router настроек
   - [ ] Задача 7: экран настроек
   - [ ] Приёмка
 - PR 5: фильтр работает на `StrataScreen`
@@ -1289,7 +1289,7 @@ NavigationCommand.Push(route = ListDetailRoute)
 - Создать: спеки фичи и Router
 - Изменить: `sample/list-detail/build.gradle.kts` — `strata-core`, `strata-screen` и тестовые зависимости
 
-- [ ] 1. Тест: закрытие — News, Router снимает экран
+- [x] 1. Тест: закрытие — News, Router снимает экран
 
 Создать `ТЕСТ/settings/feature/settings/ItemSettingsFeatureSpec.kt`:
 ```kotlin
@@ -1372,7 +1372,7 @@ class ItemSettingsRouterSpec : BehaviorSpec({
     }
 })
 ```
-- [ ] 2. Минимальный код: зависимости, фича, Router
+- [x] 2. Минимальный код: зависимости, фича, Router
 
 Заменить в `sample/list-detail/build.gradle.kts`:
 ```kotlin
@@ -1517,9 +1517,9 @@ internal interface ItemSettingsActions : ViewActions {
     fun close()
 }
 ```
-- [ ] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*ItemSettings*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Фича и Router настроек элемента»
+- [x] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*ItemSettings*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Фича и Router настроек элемента»
 
 ### Задача 7: экран настроек
 - Создать: `КОД/settings/ItemSettingsScreen.kt` — сборка экрана
