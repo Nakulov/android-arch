@@ -13,6 +13,7 @@ import io.github.nakulov.strata.sample.palette.createPaletteScreens
 import io.github.nakulov.strata.sample.palette.main.router.PaletteRoute
 import io.github.nakulov.strata.sample.picker.createPickerContract
 import io.github.nakulov.strata.sample.picker.createPickerScreens
+import io.github.nakulov.strata.sample.session.createSessionScreens
 import io.github.nakulov.strata.sample.sheet.createSheetScreens
 import io.github.nakulov.strata.sample.sheet.home.router.SheetHomeRoute
 import io.github.nakulov.strata.sample.tabs.createTabsScreens
@@ -23,7 +24,6 @@ import io.github.nakulov.strata.sample.wizard.shell.router.WizardRoute
 private const val ITEM_ID = 1L
 private const val PICKED_ID = 42L
 private const val HOME_TITLE = "Главный"
-private const val LOGIN_TITLE = "Вход: кнопка «Войти» на панели сверху"
 private const val ITEM_TITLE = "Элемент "
 private const val PICKER_TITLE = "Выбор"
 private const val OPEN_ITEM = "Открыть элемент "
@@ -40,7 +40,6 @@ private const val OPEN_LIST_DETAIL_SAMPLE = "Пример: список и де�
 fun createDemoScreens(): Screens {
     // Тип — явно: фабрики демо и примеров — одно множество ScreenFactory<*>.
     val demoScreens: Set<ScreenFactory<*>> = setOf(
-        createLoginScreen(),
         createHomeScreen(),
         createItemScreen(),
         createPickerScreen(),
@@ -48,7 +47,7 @@ fun createDemoScreens(): Screens {
     // Контракт выбора приложение собирает само: палитра видит только api выбора.
     val moduleScreens = createPickerScreens() + createPaletteScreens(createPickerContract()) + createCounterScreens()
     val sampleScreens = createTabsScreens() + createWizardScreens() + createSheetScreens() +
-        createListDetailScreens()
+        createListDetailScreens() + createSessionScreens()
     return Screens(demoScreens + sampleScreens + moduleScreens)
 }
 
@@ -67,12 +66,6 @@ private fun createHomeScreen(): ScreenFactory<DemoRoute.Home> {
                 OPEN_LIST_DETAIL_SAMPLE to NavigationCommand.Push(route = ListDetailRoute.Container),
             ),
         )
-    }
-}
-
-private fun createLoginScreen(): ScreenFactory<DemoRoute.Login> {
-    return screen<DemoRoute.Login> { _ ->
-        DemoScreen(title = LOGIN_TITLE, actions = emptyMap())
     }
 }
 

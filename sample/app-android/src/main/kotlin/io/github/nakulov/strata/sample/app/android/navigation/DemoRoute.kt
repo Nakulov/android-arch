@@ -13,10 +13,6 @@ sealed interface DemoRoute : Route {
     data object Home : DemoRoute
 
     @Serializable
-    @SerialName("login")
-    data object Login : DemoRoute
-
-    @Serializable
     @SerialName("item")
     data class Item(
         @SerialName("id")
