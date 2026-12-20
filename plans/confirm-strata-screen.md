@@ -112,8 +112,8 @@ PR 2, отвечает за экран подтверждения:
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: экраны стека оплаты регистрирует `createPaymentScreens()`
   - [x] Задача 1: маршрут подтверждения — `ConfirmRoute`
-  - [ ] Задача 2: регистрация экранов — `createPaymentScreens()`
-  - [ ] Приёмка
+  - [x] Задача 2: регистрация экранов — `createPaymentScreens()`
+  - [x] Приёмка
 - PR 2: подтверждение оплаты — `StrataScreen` с пояснением
   - [ ] Задача 3: фича пояснения с сохранением
   - [ ] Задача 4: ViewModel экрана
@@ -243,7 +243,7 @@ PR 2, отвечает за экран подтверждения:
 - Изменить: `sample/payment/build.gradle.kts:45` — убрать исключение
 - Изменить: `docs/project/screen-layout.md:79` — дополнить SCREEN-2
 
-- [ ] 1. Тест: оба сценария `PaymentViewSpec` работают на настоящей регистрации
+- [x] 1. Тест: оба сценария `PaymentViewSpec` работают на настоящей регистрации
 
   `PaymentViewSpec.kt` — добавить импорты и заменить `holder`:
   ```kotlin
@@ -266,7 +266,7 @@ PR 2, отвечает за экран подтверждения:
   const val CANCEL_TEXT = "Отменить"
   const val CONFIRM_TEXT = "Подтвердите оплату на панели сверху"
   ```
-- [ ] 2. Минимальный код: функция регистрации, Activity вызывает её
+- [x] 2. Минимальный код: функция регистрации, Activity вызывает её
 
   `PaymentScreens.kt`:
   ```kotlin
@@ -297,15 +297,15 @@ PR 2, отвечает за экран подтверждения:
   ```markdown
   - Экраны собственного стека Activity регистрирует `internal createXScreens()` в папке этой Activity: приложение её не вызывает, а в корне модуля она дала бы цикл с `ActivityResultContract`.
   ```
-- [ ] 3. Запустить `./gradlew :sample:payment:desktopTest --tests '*PaymentViewSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:payment:check` — `BUILD SUCCESSFUL`; порог покрытия держится без исключения
-- [ ] 5. Коммит «Экраны стека оплаты регистрирует createPaymentScreens» — тест и код вместе
+- [x] 3. Запустить `./gradlew :sample:payment:desktopTest --tests '*PaymentViewSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:payment:check` — `BUILD SUCCESSFUL`; порог покрытия держится без исключения
+- [x] 5. Коммит «Экраны стека оплаты регистрирует createPaymentScreens» — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :sample:payment:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `PaymentActivity` и `PaymentViewSpec` берут экраны из `createPaymentScreens()`
-- [ ] Крайние случаи обработаны: сохранённый стек с именем `payment` читается (`ConfirmRouteSpec`)
-- [ ] Документация: SCREEN-2 в `docs/project/screen-layout.md` дополнено
+- [x] Запустить `./gradlew :sample:payment:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `PaymentActivity` и `PaymentViewSpec` берут экраны из `createPaymentScreens()`
+- [x] Крайние случаи обработаны: сохранённый стек с именем `payment` читается (`ConfirmRouteSpec`)
+- [x] Документация: SCREEN-2 в `docs/project/screen-layout.md` дополнено
 
 ## PR 2: подтверждение оплаты — `StrataScreen` с пояснением
 **Объём:** фича, ViewModel, View и экран в `confirm/`, регистрация, тесты, `build.gradle.kts`; ≈ 19 файлов

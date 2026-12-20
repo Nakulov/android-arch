@@ -44,7 +44,6 @@ kover {
                 classes(
                     "io.github.nakulov.strata.sample.payment.main.PaymentActivity",
                     "io.github.nakulov.strata.sample.payment.main.PaymentActivity\$*",
-                    "io.github.nakulov.strata.sample.payment.main.ComposableSingletons\$PaymentActivityKt",
                 )
             }
         }
