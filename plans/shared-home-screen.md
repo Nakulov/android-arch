@@ -130,7 +130,7 @@
   - [x] Задача 5: экран со списком пунктов
   - [x] Приёмка
 - PR 3: оба приложения открывают общий главный экран
-  - [ ] Задача 6: десктоп-приложение на общем главном экране
+  - [x] Задача 6: десктоп-приложение на общем главном экране
   - [ ] Задача 7: Android-приложение на общем главном экране
   - [ ] Приёмка
 
@@ -1009,7 +1009,7 @@ fun createHomeScreens(items: List<HomeItem>): Set<ScreenFactory<*>> {
 
 Рефакторинг: поведение держат шесть сценариев пунктов, их код не меняется.
 
-- [ ] 1. Тест: убрать сценарий удалённых экранов
+- [x] 1. Тест: убрать сценарий удалённых экранов
 
 В `sample/app-desktop/src/test/kotlin/io/github/nakulov/strata/sample/app/desktop/DemoAppSpec.kt` удалить:
 - блок `given(name = "демо навигации") { … }` (строки 27–44) с пустой строкой после него
@@ -1020,7 +1020,7 @@ fun createHomeScreens(items: List<HomeItem>): Set<ScreenFactory<*>> {
 
 Удалить файлы `sample/app-desktop/src/test/resources/demo/item_route.json` и `sample/app-desktop/src/test/resources/demo/picked_result.json`.
 
-- [ ] 2. Минимальный код: пункты десктопа и общий экран
+- [x] 2. Минимальный код: пункты десктопа и общий экран
 
 В `sample/app-desktop/build.gradle.kts`:
 - перед `implementation(projects.sample.listDetail)` добавить `implementation(projects.sample.home)`
@@ -1101,9 +1101,9 @@ private fun createHomeItems(): List<HomeItem> {
 
 Удалить файлы `DemoRoute.kt`, `DemoResult.kt`, `DemoScreen.kt` в `sample/app-desktop/src/main/kotlin/io/github/nakulov/strata/sample/app/desktop/navigation/`.
 
-- [ ] 3. Запустить `./gradlew :sample:app-desktop:test --tests '*DemoAppSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:app-desktop:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — «Десктоп-приложение открывает общий главный экран»
+- [x] 3. Запустить `./gradlew :sample:app-desktop:test --tests '*DemoAppSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:app-desktop:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — «Десктоп-приложение открывает общий главный экран»
 
 ### Задача 7: Android-приложение на общем главном экране
 - Изменить: `sample/app-android/build.gradle.kts:3,13,22` — зависимость от `:sample:home`, без сериализации и Foundation
