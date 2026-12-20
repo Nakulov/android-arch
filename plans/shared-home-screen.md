@@ -127,7 +127,7 @@
   - [x] Приёмка
 - PR 2: экран показывает список пунктов, который передало приложение
   - [x] Задача 4: состояние фичи переводится в состояние View
-  - [ ] Задача 5: экран со списком пунктов
+  - [x] Задача 5: экран со списком пунктов
   - [ ] Приёмка
 - PR 3: оба приложения открывают общий главный экран
   - [ ] Задача 6: десктоп-приложение на общем главном экране
@@ -687,7 +687,7 @@ internal class HomeViewStateMapper {
 - Создать: `home/HomeScreens.kt` — регистрация экранов
 - Создать: `home-test/HomeScreensSpec.kt`, `HomeScreensSpecData.kt` — экран целиком
 
-- [ ] 1. Тест: пункты видны, нажатие открывает экран пункта, повтор id — ошибка
+- [x] 1. Тест: пункты видны, нажатие открывает экран пункта, повтор id — ошибка
 
 `sample/home/src/desktopTest/kotlin/io/github/nakulov/strata/sample/home/HomeScreensSpecData.kt`:
 ```kotlin
@@ -806,7 +806,7 @@ class HomeScreensSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Минимальный код: View, ViewModel, экран и его регистрация
+- [x] 2. Минимальный код: View, ViewModel, экран и его регистрация
 
 `sample/home/build.gradle.kts` — целиком:
 ```kotlin
@@ -986,9 +986,9 @@ fun createHomeScreens(items: List<HomeItem>): Set<ScreenFactory<*>> {
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:home:desktopTest --tests '*HomeScreensSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:home:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — «Главный экран показывает пункты приложения»
+- [x] 3. Запустить `./gradlew :sample:home:desktopTest --tests '*HomeScreensSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:home:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — «Главный экран показывает пункты приложения»
 
 ### Приёмка
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
