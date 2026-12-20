@@ -141,7 +141,7 @@
 - PR 4: настройки работают на `StrataScreen`
   - [x] Задача 6: фича и Router настроек
   - [x] Задача 7: экран настроек
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 5: фильтр работает на `StrataScreen`
   - [ ] Задача 8: фича и Router фильтра
   - [ ] Задача 9: экран фильтра
@@ -1727,10 +1727,10 @@ import io.github.nakulov.strata.navigation.adaptive.presentation.DetailPanePrese
 - [x] 5. Коммит: «Настройки элемента работают на StrataScreen»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `! grep -rq "LocalNavigator" sample/list-detail/src/commonMain/kotlin/io/github/nakulov/strata/sample/list/detail/settings` — код выхода 0
-- [ ] Что даёт этот PR — проверено: настройки закрываются через News
-- [ ] Крайние случаи обработаны: под настройками остаётся элемент и подсветка
+- [x] Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
+- [x] Запустить `! grep -rq "LocalNavigator" sample/list-detail/src/commonMain/kotlin/io/github/nakulov/strata/sample/list/detail/settings` — код выхода 0
+- [x] Что даёт этот PR — проверено: настройки закрываются через News
+- [x] Крайние случаи обработаны: под настройками остаётся элемент и подсветка
 
 ## PR 5: фильтр работает на `StrataScreen`
 **Объём:** `filter/` — экран; ≈ 14 файлов
