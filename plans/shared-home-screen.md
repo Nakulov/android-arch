@@ -126,9 +126,9 @@
   - [x] Задача 3: Router открывает маршрут пункта
   - [x] Приёмка
 - PR 2: экран показывает список пунктов, который передало приложение
-  - [ ] Задача 4: состояние фичи переводится в состояние View
-  - [ ] Задача 5: экран со списком пунктов
-  - [ ] Приёмка
+  - [x] Задача 4: состояние фичи переводится в состояние View
+  - [x] Задача 5: экран со списком пунктов
+  - [x] Приёмка
 - PR 3: оба приложения открывают общий главный экран
   - [ ] Задача 6: десктоп-приложение на общем главном экране
   - [ ] Задача 7: Android-приложение на общем главном экране
@@ -574,7 +574,7 @@ internal class HomeRouter(
 - Создать: `home/main/viewmodel/mapper/HomeViewStateMapper.kt` — перевод состояния
 - Создать: `home-test/main/viewmodel/mapper/HomeViewStateMapperSpec.kt`, `HomeViewStateMapperSpecData.kt` — перевод списка
 
-- [ ] 1. Тест: пункты переводятся в строки без маршрута в том же порядке
+- [x] 1. Тест: пункты переводятся в строки без маршрута в том же порядке
 
 `sample/home/src/desktopTest/kotlin/io/github/nakulov/strata/sample/home/main/viewmodel/mapper/HomeViewStateMapperSpecData.kt`:
 ```kotlin
@@ -633,7 +633,7 @@ class HomeViewStateMapperSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Минимальный код: модели View и mapper
+- [x] 2. Минимальный код: модели View и mapper
 
 `sample/home/src/commonMain/kotlin/io/github/nakulov/strata/sample/home/main/view/model/HomeItemViewState.kt`:
 ```kotlin
@@ -675,9 +675,9 @@ internal class HomeViewStateMapper {
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:home:desktopTest --tests '*HomeViewStateMapperSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:home:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — «Состояние главного экрана переводится в строки списка»
+- [x] 3. Запустить `./gradlew :sample:home:desktopTest --tests '*HomeViewStateMapperSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:home:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — «Состояние главного экрана переводится в строки списка»
 
 ### Задача 5: экран со списком пунктов
 - Изменить: `sample/home/build.gradle.kts` — Compose Foundation и UI-тесты
@@ -687,7 +687,7 @@ internal class HomeViewStateMapper {
 - Создать: `home/HomeScreens.kt` — регистрация экранов
 - Создать: `home-test/HomeScreensSpec.kt`, `HomeScreensSpecData.kt` — экран целиком
 
-- [ ] 1. Тест: пункты видны, нажатие открывает экран пункта, повтор id — ошибка
+- [x] 1. Тест: пункты видны, нажатие открывает экран пункта, повтор id — ошибка
 
 `sample/home/src/desktopTest/kotlin/io/github/nakulov/strata/sample/home/HomeScreensSpecData.kt`:
 ```kotlin
@@ -806,7 +806,7 @@ class HomeScreensSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Минимальный код: View, ViewModel, экран и его регистрация
+- [x] 2. Минимальный код: View, ViewModel, экран и его регистрация
 
 `sample/home/build.gradle.kts` — целиком:
 ```kotlin
@@ -986,14 +986,14 @@ fun createHomeScreens(items: List<HomeItem>): Set<ScreenFactory<*>> {
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:home:desktopTest --tests '*HomeScreensSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:home:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — «Главный экран показывает пункты приложения»
+- [x] 3. Запустить `./gradlew :sample:home:desktopTest --tests '*HomeScreensSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:home:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — «Главный экран показывает пункты приложения»
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `HomeScreensSpec` показывает переданные пункты и открывает нажатый
-- [ ] Крайние случаи обработаны: повтор id — ошибка «Повторяются id пунктов: …»
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `HomeScreensSpec` показывает переданные пункты и открывает нажатый
+- [x] Крайние случаи обработаны: повтор id — ошибка «Повторяются id пунктов: …»
 
 ## PR 3: оба приложения открывают общий главный экран
 **Объём:** `sample/app-desktop`, `sample/app-android` — пункты, стартовый маршрут, зависимости; ≈ 8 файлов и 8 удалённых
