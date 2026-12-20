@@ -157,7 +157,7 @@
 - PR 8: оболочка работает на `StrataContainerScreen`
   - [x] Задача 14: фича и Router оболочки
   - [x] Задача 15: экран оболочки
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - ручная проверка на Android и десктопе — раздел «После завершения»
@@ -3987,16 +3987,16 @@ import io.github.nakulov.strata.sample.list.detail.shell.feature.shell.model.Tab
 - [x] 7. Коммит: «Оболочка списка и детали работает на StrataContainerScreen»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :sample:list-detail:check :sample:list-detail-api:check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `./gradlew :sample:app-android:check :sample:app-desktop:check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `! grep -rqE "LocalNavigator|LocalResultReceiver" sample/list-detail/src/commonMain` — код выхода 0
-- [ ] Что даёт этот PR — проверено: вкладки и активная берутся из `scope`, надписи — из state фичи
-- [ ] Крайние случаи обработаны: вкладка без надписи не показывается; на узком окне с элементом панели нет
-- [ ] Критерии цели из «Обзора»:
-  - [ ] своя фича у каждого из пяти экранов, переходы только через News — команда `grep` выше
-  - [ ] 10 сценариев `ListDetailScreensSpec` зелёные
-  - [ ] есть тесты фич, Router, `Saver`, панели и образцы JSON
-  - [ ] `check` модулей и приложений проходит
+- [x] Запустить `./gradlew :sample:list-detail:check :sample:list-detail-api:check` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew :sample:app-android:check :sample:app-desktop:check` — `BUILD SUCCESSFUL`
+- [x] Запустить `! grep -rqE "LocalNavigator|LocalResultReceiver" sample/list-detail/src/commonMain` — код выхода 0
+- [x] Что даёт этот PR — проверено: вкладки и активная берутся из `scope`, надписи — из state фичи
+- [x] Крайние случаи обработаны: вкладка без надписи не показывается; на узком окне с элементом панели нет
+- [x] Критерии цели из «Обзора»:
+  - [x] своя фича у каждого из пяти экранов, переходы только через News — команда `grep` выше
+  - [x] 10 сценариев `ListDetailScreensSpec` зелёные
+  - [x] есть тесты фич, Router, `Saver`, панели и образцы JSON
+  - [x] `check` модулей и приложений проходит
 
 ## Открыто
 - Нет.
