@@ -151,9 +151,9 @@
   - [x] Задача 11: экран детали
   - [x] Приёмка
 - PR 7: список работает на `StrataScreen`
-  - [ ] Задача 12: фича, `Saver` и Router списка
-  - [ ] Задача 13: экран списка
-  - [ ] Приёмка
+  - [x] Задача 12: фича, `Saver` и Router списка
+  - [x] Задача 13: экран списка
+  - [x] Приёмка
 - PR 8: оболочка работает на `StrataContainerScreen`
   - [ ] Задача 14: фича и Router оболочки
   - [ ] Задача 15: экран оболочки
@@ -2645,7 +2645,7 @@ import io.github.nakulov.strata.sample.list.detail.detail.ItemDetailScreen
 - Создать: `КОД/list/view/ItemListActions.kt` — действия экрана
 - Создать: спеки фичи, `Saver` и Router
 
-- [ ] 1. Тест: фильтр в состоянии, переходы — News, чужой результат — в лог
+- [x] 1. Тест: фильтр в состоянии, переходы — News, чужой результат — в лог
 
 Создать `ТЕСТ/list/feature/list/ItemListFeatureSpecData.kt`:
 ```kotlin
@@ -2861,7 +2861,7 @@ class ItemListRouterSpec : BehaviorSpec({
     }
 })
 ```
-- [ ] 2. Минимальный код: фича, `Saver`, Router
+- [x] 2. Минимальный код: фича, `Saver`, Router
 
 Создать `КОД/list/feature/list/model/ItemListAction.kt`:
 ```kotlin
@@ -3097,9 +3097,9 @@ internal interface ItemListActions : ViewActions {
     fun applyFilter(filter: ItemFilter)
 }
 ```
-- [ ] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*ItemList*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Фича, Saver и Router списка»
+- [x] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*ItemList*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Фича, Saver и Router списка»
 
 ### Задача 13: экран списка
 - Создать: `КОД/list/ItemListScreen.kt` — сборка экрана
@@ -3110,8 +3110,8 @@ internal interface ItemListActions : ViewActions {
 - Изменить: `КОД/ListDetailScreens.kt` — регистрация
 - Удалить: `КОД/list/ItemList.kt`, `КОД/detail/EmptyItem.kt`
 
-- [ ] 1. Тест: не применим новый — экран проверяют все сценарии `ListDetailScreensSpec`: подсветка, «назад», фильтр, убийство процесса
-- [ ] 2. Минимальный код: экран и регистрация
+- [x] 1. Тест: не применим новый — экран проверяют все сценарии `ListDetailScreensSpec`: подсветка, «назад», фильтр, убийство процесса
+- [x] 2. Минимальный код: экран и регистрация
 
 Создать `КОД/list/view/model/ItemListViewState.kt`:
 ```kotlin
@@ -3370,15 +3370,15 @@ import io.github.nakulov.strata.sample.list.detail.list.view.EmptyItem
 Удалить `КОД/list/ItemList.kt`
 
 Удалить `КОД/detail/EmptyItem.kt`
-- [ ] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*ListDetailScreensSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Список работает на StrataScreen»
+- [x] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*ListDetailScreensSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Список работает на StrataScreen»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `! grep -rqE "LocalNavigator|LocalResultReceiver" sample/list-detail/src/commonMain/kotlin/io/github/nakulov/strata/sample/list/detail/list` — код выхода 0
-- [ ] Что даёт этот PR — проверено: результат фильтра принимает `ItemListRouter`
-- [ ] Крайние случаи обработаны: чужой результат — предупреждение в лог; фильтр переживает убийство процесса
+- [x] Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
+- [x] Запустить `! grep -rqE "LocalNavigator|LocalResultReceiver" sample/list-detail/src/commonMain/kotlin/io/github/nakulov/strata/sample/list/detail/list` — код выхода 0
+- [x] Что даёт этот PR — проверено: результат фильтра принимает `ItemListRouter`
+- [x] Крайние случаи обработаны: чужой результат — предупреждение в лог; фильтр переживает убийство процесса
 
 ## PR 8: оболочка работает на `StrataContainerScreen`
 **Объём:** `shell/` — экран-контейнер; ≈ 19 файлов
