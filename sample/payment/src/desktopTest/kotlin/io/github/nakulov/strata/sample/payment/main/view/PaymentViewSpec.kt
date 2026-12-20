@@ -8,7 +8,7 @@ import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
 import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
 import io.github.nakulov.strata.navigation.test.testNavigationHolder
-import io.github.nakulov.strata.sample.payment.confirm.router.PaymentRoute
+import io.github.nakulov.strata.sample.payment.confirm.router.ConfirmRoute
 import io.github.nakulov.strata.sample.payment.main.view.model.PaymentViewState
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
@@ -27,7 +27,7 @@ class PaymentViewSpec : BehaviorSpec({
     val logger = mockk<StrataNavigationLogger>()
     val holder = testNavigationHolder(
         makeConfirmScreens(),
-        PaymentRoute,
+        ConfirmRoute,
         logger,
     )
     val view = PaymentView(holder)

@@ -111,7 +111,7 @@ PR 2, отвечает за экран подтверждения:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: экраны стека оплаты регистрирует `createPaymentScreens()`
-  - [ ] Задача 1: маршрут подтверждения — `ConfirmRoute`
+  - [x] Задача 1: маршрут подтверждения — `ConfirmRoute`
   - [ ] Задача 2: регистрация экранов — `createPaymentScreens()`
   - [ ] Приёмка
 - PR 2: подтверждение оплаты — `StrataScreen` с пояснением
@@ -134,7 +134,7 @@ PR 2, отвечает за экран подтверждения:
 - Изменить: `<android>/main/PaymentActivity.kt:8`, `:28`, `:29`; `<test>/main/view/PaymentViewSpec.kt:11`, `:30`; `<test>/main/view/PaymentViewSpecData.kt:6`, `:14` — новое имя
 - Изменить: `sample/payment/build.gradle.kts:19` — зависимости теста
 
-- [ ] 1. Тест: маршрут читается из сохранённого стека и пишется под именем `payment`
+- [x] 1. Тест: маршрут читается из сохранённого стека и пишется под именем `payment`
 
   `sample/payment/src/desktopTest/resources/payment/confirm_route.json`:
   ```json
@@ -197,7 +197,7 @@ PR 2, отвечает за экран подтверждения:
               implementation(compose.desktop.currentOs)
           }
   ```
-- [ ] 2. Минимальный код: удалить `PaymentRoute.kt` (`git rm <путь>`), создать `ConfirmRoute.kt`
+- [x] 2. Минимальный код: удалить `PaymentRoute.kt` (`git rm <путь>`), создать `ConfirmRoute.kt`
   ```kotlin
   package io.github.nakulov.strata.sample.payment.confirm.router
 
@@ -232,9 +232,9 @@ PR 2, отвечает за экран подтверждения:
       return Screens(setOf(screen<ConfirmRoute> { _ -> PaymentConfirm() }))
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:payment:desktopTest --tests '*ConfirmRouteSpec*' --tests '*PaymentViewSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:payment:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит «Маршрут подтверждения оплаты — ConfirmRoute» — тест и код вместе
+- [x] 3. Запустить `./gradlew :sample:payment:desktopTest --tests '*ConfirmRouteSpec*' --tests '*PaymentViewSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:payment:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит «Маршрут подтверждения оплаты — ConfirmRoute» — тест и код вместе
 
 ### Задача 2: регистрация экранов — `createPaymentScreens()`
 - Создать: `<main>/main/PaymentScreens.kt` — перечень экранов стека
