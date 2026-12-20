@@ -82,7 +82,9 @@ class SessionView(
             contentAlignment = Alignment.Center,
         ) {
             Column(
-                modifier = Modifier.background(Color.White)
+                // Пустой clickable гасит касание: оно не доходит до скрима и не закрывает попап.
+                modifier = Modifier.clickable {}
+                    .background(Color.White)
                     .padding(all = POPUP_PADDING.dp),
             ) {
                 BasicText(text = message)

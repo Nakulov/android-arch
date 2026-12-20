@@ -19,6 +19,7 @@ import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.mockk.excludeRecords
 import io.mockk.mockk
+import io.mockk.verify
 import io.mockk.verifySequence
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -104,6 +105,21 @@ class SessionViewSpec : BehaviorSpec({
                     onNodeWithText(ERROR_TEXT).assertExists()
                     onNodeWithText(LOGIN_TITLE_TEXT).assertExists()
                     verifySequence { actions.dismissError() }
+                }
+            }
+        }
+    }
+
+    given(name = "касание по тексту попапа ошибки") {
+        `when` {
+            runComposeUiTest {
+                setContent { view.Content(makeErrorViewState(), actions) }
+                // Без объединения узлов: касание в центр самого текста, а не всей колонки попапа.
+                onNodeWithText(ERROR_TEXT, useUnmergedTree = true).performClick()
+                waitForIdle()
+                then {
+                    onNodeWithText(ERROR_TEXT).assertExists()
+                    verify(exactly = 0) { actions.dismissError() }
                 }
             }
         }
