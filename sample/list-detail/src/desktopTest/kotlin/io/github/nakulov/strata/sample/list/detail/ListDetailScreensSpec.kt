@@ -205,6 +205,7 @@ class ListDetailScreensSpec : BehaviorSpec({
                 waitForIdle()
                 then {
                     onNodeWithText(SECOND_LIST_TEXT).assertExists()
+                    onNodeWithText(SECOND_TAB_TEXT).assertIsSelected()
                 }
             }
         }

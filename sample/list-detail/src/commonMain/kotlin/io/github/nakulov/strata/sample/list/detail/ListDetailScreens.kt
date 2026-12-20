@@ -17,9 +17,11 @@ import io.github.nakulov.strata.sample.list.detail.list.router.ItemListRoute
 import io.github.nakulov.strata.sample.list.detail.list.view.EmptyItem
 import io.github.nakulov.strata.sample.list.detail.settings.ItemSettingsScreen
 import io.github.nakulov.strata.sample.list.detail.settings.router.ItemSettingsRoute
-import io.github.nakulov.strata.sample.list.detail.shell.ListDetailShell
+import io.github.nakulov.strata.sample.list.detail.shell.ListDetailShellScreen
+import io.github.nakulov.strata.sample.list.detail.shell.feature.shell.model.TabItem
 import io.github.nakulov.strata.sample.list.detail.shell.router.ListDetailRoute
 
+private const val TAB_PREFIX = "Вкладка: "
 private const val FIRST_TAB = "Первый список"
 private const val SECOND_TAB = "Второй список"
 
@@ -31,7 +33,7 @@ private const val SECOND_TAB = "Второй список"
  */
 fun createListDetailScreens(): Set<ScreenFactory<*>> {
     return setOf(
-        createContainer(),
+        createContainer(listOf(createTabItem(FIRST_TAB), createTabItem(SECOND_TAB))),
         screen<ItemListRoute>(presentation = ListPanePresentation { EmptyItem() }) { route ->
             val listScreen = remember { ItemListScreen(route) }
             listScreen.Content()
@@ -51,8 +53,14 @@ fun createListDetailScreens(): Set<ScreenFactory<*>> {
     )
 }
 
-private fun createContainer(): ScreenFactory<ListDetailRoute> {
-    return container<ListDetailRoute>(
-        tabsFunction = { _ -> listOf(ItemListRoute(title = FIRST_TAB), ItemListRoute(title = SECOND_TAB)) },
-    ) { _, scope -> ListDetailShell(scope) }
+// Один список на вкладки контейнера и на надписи панели: разойтись они не могут.
+private fun createContainer(tabs: List<TabItem>): ScreenFactory<ListDetailRoute> {
+    return container<ListDetailRoute>(tabsFunction = { _ -> tabs.map { item -> item.route } }) { _, scope ->
+        val shellScreen = remember { ListDetailShellScreen(tabs) }
+        shellScreen.Content(scope)
+    }
+}
+
+private fun createTabItem(title: String): TabItem {
+    return TabItem(title = TAB_PREFIX + title, route = ItemListRoute(title = title))
 }

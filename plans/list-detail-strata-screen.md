@@ -156,7 +156,7 @@
   - [x] Приёмка
 - PR 8: оболочка работает на `StrataContainerScreen`
   - [x] Задача 14: фича и Router оболочки
-  - [ ] Задача 15: экран оболочки
+  - [x] Задача 15: экран оболочки
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -3633,7 +3633,7 @@ internal interface ListDetailShellActions : ViewActions {
 
 Поведение меняется: вкладка становится `selectable` с пометкой выбранной.
 
-- [ ] 1. Падающий тест: после убийства процесса вторая вкладка помечена выбранной
+- [x] 1. Падающий тест: после убийства процесса вторая вкладка помечена выбранной
 
 Заменить в `ТЕСТ/ListDetailScreensSpec.kt`:
 ```kotlin
@@ -3652,8 +3652,8 @@ internal interface ListDetailShellActions : ViewActions {
                     onNodeWithText(SECOND_TAB_TEXT).assertIsSelected()
                 }
 ```
-- [ ] 2. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*ListDetailScreensSpec*'` — падает сценарий «вторая вкладка, затем процесс убит и восстановлен»: `Failed to assert the following: (Selected = 'true')`
-- [ ] 3. Тест нового кода: панель не показывает вкладку без надписи (до шага 4 не компилируется — не запускать)
+- [x] 2. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*ListDetailScreensSpec*'` — падает сценарий «вторая вкладка, затем процесс убит и восстановлен»: `Failed to assert the following: (Selected = 'true')`
+- [x] 3. Тест нового кода: панель не показывает вкладку без надписи (до шага 4 не компилируется — не запускать)
 
 Создать `ТЕСТ/shell/view/TabsPanelSpecData.kt`:
 ```kotlin
@@ -3724,7 +3724,7 @@ class TabsPanelSpec : BehaviorSpec({
     }
 })
 ```
-- [ ] 4. Минимальный код: экран, панель и регистрация
+- [x] 4. Минимальный код: экран, панель и регистрация
 
 Создать `КОД/shell/view/model/ListDetailShellViewState.kt`:
 ```kotlin
@@ -3982,9 +3982,9 @@ import io.github.nakulov.strata.sample.list.detail.shell.feature.shell.model.Tab
 ```
 
 Удалить `КОД/shell/ListDetailShell.kt`
-- [ ] 5. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*TabsPanelSpec*' --tests '*ListDetailScreensSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 6. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит: «Оболочка списка и детали работает на StrataContainerScreen»
+- [x] 5. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*TabsPanelSpec*' --tests '*ListDetailScreensSpec*'` — `BUILD SUCCESSFUL`
+- [x] 6. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит: «Оболочка списка и детали работает на StrataContainerScreen»
 
 ### Приёмка
 - [ ] Запустить `./gradlew :sample:list-detail:check :sample:list-detail-api:check` — `BUILD SUCCESSFUL`
