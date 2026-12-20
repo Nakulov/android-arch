@@ -70,6 +70,25 @@ class WizardScreensSpec : BehaviorSpec({
         }
     }
 
+    given(name = "«назад» со второго шага и снова «далее»") {
+        `when` {
+            runComposeUiTest {
+                setContent { StrataNavHost(holder) }
+                onNodeWithText(OPEN_WIZARD_TEXT).performClick()
+                onNodeWithText(FIRST_NEXT_TEXT).performClick()
+                onNodeWithText(SECOND_MARK_TEXT).performClick()
+                runOnIdle { holder.back() }
+                onNodeWithText(SECOND_MARKS_ONE_TEXT).assertDoesNotExist()
+                onNodeWithText(FIRST_NEXT_TEXT).performClick()
+                waitForIdle()
+                then {
+                    onNodeWithText(SECOND_MARKS_ONE_TEXT).assertExists()
+                    onNodeWithText(HEADER_MARKS_ONE_TEXT).assertExists()
+                }
+            }
+        }
+    }
+
     given(name = "мастер завершён, экран под ним забирает результат") {
         `when` {
             runComposeUiTest {
