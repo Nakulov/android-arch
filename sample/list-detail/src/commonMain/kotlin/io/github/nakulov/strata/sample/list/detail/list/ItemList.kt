@@ -22,8 +22,9 @@ import io.github.nakulov.strata.navigation.command.NavigationCommand
 import io.github.nakulov.strata.navigation.host.LocalNavigator
 import io.github.nakulov.strata.navigation.host.LocalResultReceiver
 import io.github.nakulov.strata.navigation.host.LocalRoutesAbove
-import io.github.nakulov.strata.sample.list.detail.filter.ALL_FILTER
-import io.github.nakulov.strata.sample.list.detail.navigation.FilterResult
+import io.github.nakulov.strata.sample.list.detail.api.model.FilterResult
+import io.github.nakulov.strata.sample.list.detail.api.model.ItemFilter
+import io.github.nakulov.strata.sample.list.detail.filter.view.getFilterTitle
 import io.github.nakulov.strata.sample.list.detail.navigation.ListDetailRoute
 import kotlinx.coroutines.flow.filter
 
@@ -40,7 +41,7 @@ private val SELECTED_COLOR = Color.LightGray
 @Composable
 internal fun ItemList(title: String) {
     val navigator = LocalNavigator.current
-    val filterName = rememberFilterName()
+    val selectedFilter = rememberSelectedFilter()
     val openItem = LocalRoutesAbove.current
         .filterIsInstance<ListDetailRoute.Item>()
         .firstOrNull()
@@ -49,7 +50,10 @@ internal fun ItemList(title: String) {
             .background(Color.White),
     ) {
         BasicText(text = title, modifier = Modifier.padding(all = ITEM_PADDING.dp))
-        BasicText(text = FILTER_PREFIX + filterName, modifier = Modifier.padding(all = ITEM_PADDING.dp))
+        BasicText(
+            text = FILTER_PREFIX + getFilterTitle(selectedFilter),
+            modifier = Modifier.padding(all = ITEM_PADDING.dp),
+        )
         BasicText(
             text = OPEN_FILTER,
             modifier = Modifier.clickable { navigator.execute(createFilterCommand()) }
@@ -74,20 +78,20 @@ internal fun ItemList(title: String) {
 
 // Фильтр — результат экрана, открытого OnTop: список забирает его по сигналу, пока sheet ещё уезжает.
 @Composable
-private fun rememberFilterName(): String {
+private fun rememberSelectedFilter(): ItemFilter {
     val receiver = LocalResultReceiver.current
-    var filterName by rememberSaveable { mutableStateOf(ALL_FILTER) }
+    var selectedFilter by rememberSaveable { mutableStateOf(ItemFilter.All) }
     LaunchedEffect(receiver) {
         receiver.hasPendingResult
             .filter { hasResult -> hasResult }
             .collect {
                 val result = receiver.takeResult()
                 if (result is FilterResult) {
-                    filterName = result.name
+                    selectedFilter = result.filter
                 }
             }
     }
-    return filterName
+    return selectedFilter
 }
 
 private fun createOpenCommand(route: ListDetailRoute.Item): NavigationCommand {

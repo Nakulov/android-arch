@@ -12,12 +12,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import io.github.nakulov.strata.navigation.command.NavigationCommand
 import io.github.nakulov.strata.navigation.host.LocalNavigator
-import io.github.nakulov.strata.sample.list.detail.navigation.FilterResult
+import io.github.nakulov.strata.sample.list.detail.api.model.FilterResult
+import io.github.nakulov.strata.sample.list.detail.api.model.ItemFilter
+import io.github.nakulov.strata.sample.list.detail.filter.view.getFilterTitle
 
 private const val SCREEN_PADDING = 16
 private const val TITLE = "Фильтр списка"
-internal const val ALL_FILTER = "Все"
-private val FILTER_NAMES = listOf(ALL_FILTER, "Чётные", "Нечётные")
 
 // Выбор закрывает sheet с результатом: его получает список, открывший фильтр, а не элемент под sheet.
 @Composable
@@ -29,11 +29,11 @@ internal fun ItemFilter() {
             .padding(all = SCREEN_PADDING.dp),
     ) {
         BasicText(text = TITLE)
-        FILTER_NAMES.forEach { name ->
+        ItemFilter.entries.forEach { filter ->
             BasicText(
-                text = name,
+                text = getFilterTitle(filter),
                 modifier = Modifier.clickable {
-                    navigator.execute(NavigationCommand.Pop(result = FilterResult(name = name)))
+                    navigator.execute(NavigationCommand.Pop(result = FilterResult(filter = filter)))
                 },
             )
         }

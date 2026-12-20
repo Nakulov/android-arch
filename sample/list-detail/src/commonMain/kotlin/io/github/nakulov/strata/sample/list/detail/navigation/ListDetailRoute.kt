@@ -2,6 +2,7 @@ package io.github.nakulov.strata.sample.list.detail.navigation
 
 import io.github.nakulov.strata.navigation.ResultRoute
 import io.github.nakulov.strata.navigation.Route
+import io.github.nakulov.strata.sample.list.detail.api.model.FilterResult
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 

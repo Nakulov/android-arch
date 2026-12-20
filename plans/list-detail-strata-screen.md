@@ -130,8 +130,8 @@
 - PR 1: результат фильтра несёт значение, а не надпись
   - [x] Задача 1: новые UI-сценарии на прежнем коде
   - [x] Задача 2: модуль `list-detail-api`
-  - [ ] Задача 3: список и фильтр работают со значением
-  - [ ] Приёмка
+  - [x] Задача 3: список и фильтр работают со значением
+  - [x] Приёмка
 - PR 2: у детали, настроек и фильтра свои маршруты
   - [ ] Задача 4: маршруты трёх экранов
   - [ ] Приёмка
@@ -467,7 +467,7 @@ data class FilterResult(
 - Изменить: `sample/list-detail/build.gradle.kts` — зависимость от `list-detail-api`
 - Удалить: `КОД/navigation/FilterResult.kt`
 
-- [ ] 1. Тест: надписи фильтра
+- [x] 1. Тест: надписи фильтра
 
 Создать `ТЕСТ/filter/view/GetFilterTitleSpec.kt`:
 ```kotlin
@@ -492,7 +492,7 @@ class GetFilterTitleSpec : BehaviorSpec({
     }
 })
 ```
-- [ ] 2. Минимальный код: функция надписи, экраны на значении
+- [x] 2. Минимальный код: функция надписи, экраны на значении
 
 Создать `КОД/filter/view/GetFilterTitle.kt`:
 ```kotlin
@@ -661,15 +661,15 @@ import io.github.nakulov.strata.sample.list.detail.api.model.FilterResult
 ```
 
 Удалить `КОД/navigation/FilterResult.kt`
-- [ ] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*GetFilterTitleSpec*' --tests '*ListDetailScreensSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Фильтр списка передаёт значение, а не надпись»
+- [x] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*GetFilterTitleSpec*' --tests '*ListDetailScreensSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Фильтр списка передаёт значение, а не надпись»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :sample:list-detail:check :sample:list-detail-api:check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `./gradlew :sample:app-android:check :sample:app-desktop:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: в `FilterResult` и в `rememberSaveable` списка лежит `ItemFilter`
-- [ ] Крайние случаи обработаны: образец JSON есть на каждое значение
+- [x] Запустить `./gradlew :sample:list-detail:check :sample:list-detail-api:check` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew :sample:app-android:check :sample:app-desktop:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: в `FilterResult` и в `rememberSaveable` списка лежит `ItemFilter`
+- [x] Крайние случаи обработаны: образец JSON есть на каждое значение
 
 ## PR 2: у детали, настроек и фильтра свои маршруты
 **Объём:** `detail/router/`, `settings/router/`, `filter/router/` — маршруты и образцы JSON; места использования; ≈ 15 файлов

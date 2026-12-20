@@ -6,12 +6,12 @@ import io.github.nakulov.strata.navigation.material3.presentation.BottomSheetPre
 import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import io.github.nakulov.strata.navigation.screen.container
 import io.github.nakulov.strata.navigation.screen.screen
+import io.github.nakulov.strata.sample.list.detail.api.model.FilterResult
 import io.github.nakulov.strata.sample.list.detail.detail.EmptyItem
 import io.github.nakulov.strata.sample.list.detail.detail.ItemDetail
 import io.github.nakulov.strata.sample.list.detail.detail.ItemSettings
 import io.github.nakulov.strata.sample.list.detail.filter.ItemFilter
 import io.github.nakulov.strata.sample.list.detail.list.ItemList
-import io.github.nakulov.strata.sample.list.detail.navigation.FilterResult
 import io.github.nakulov.strata.sample.list.detail.navigation.ListDetailRoute
 import io.github.nakulov.strata.sample.list.detail.shell.ListDetailShell
 
