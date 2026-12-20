@@ -123,7 +123,7 @@
 - PR 1: нажатие на пункт главного экрана открывает его маршрут
   - [x] Задача 1: модуль с маршрутом главного экрана
   - [x] Задача 2: фича находит маршрут пункта по id
-  - [ ] Задача 3: Router открывает маршрут пункта
+  - [x] Задача 3: Router открывает маршрут пункта
   - [ ] Приёмка
 - PR 2: экран показывает список пунктов, который передало приложение
   - [ ] Задача 4: состояние фичи переводится в состояние View
@@ -480,7 +480,7 @@ internal class HomeFeature(
 - Создать: `home/main/router/HomeRouter.kt` — перевод News в команды навигации
 - Создать: `home-test/main/router/HomeRouterSpec.kt` — команда `Push`
 
-- [ ] 1. Тест: News с маршрутом — команда `Push` с ним
+- [x] 1. Тест: News с маршрутом — команда `Push` с ним
 
 `sample/home/src/desktopTest/kotlin/io/github/nakulov/strata/sample/home/main/router/HomeRouterSpec.kt`:
 ```kotlin
@@ -515,7 +515,7 @@ class HomeRouterSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Минимальный код: действия View и Router
+- [x] 2. Минимальный код: действия View и Router
 
 `sample/home/src/commonMain/kotlin/io/github/nakulov/strata/sample/home/main/view/HomeActions.kt`:
 ```kotlin
@@ -556,9 +556,9 @@ internal class HomeRouter(
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:home:desktopTest --tests '*HomeRouterSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:home:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — «Router главного экрана открывает маршрут пункта»
+- [x] 3. Запустить `./gradlew :sample:home:desktopTest --tests '*HomeRouterSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:home:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — «Router главного экрана открывает маршрут пункта»
 
 ### Приёмка
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
