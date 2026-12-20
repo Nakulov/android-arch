@@ -8,7 +8,7 @@ import io.github.nakulov.strata.navigation.screen.screen
 import io.github.nakulov.strata.sample.counter.createCounterScreens
 import io.github.nakulov.strata.sample.counter.main.router.CounterRoute
 import io.github.nakulov.strata.sample.list.detail.createListDetailScreens
-import io.github.nakulov.strata.sample.list.detail.navigation.ListDetailRoute
+import io.github.nakulov.strata.sample.list.detail.shell.router.ListDetailRoute
 import io.github.nakulov.strata.sample.palette.createPaletteScreens
 import io.github.nakulov.strata.sample.palette.main.router.PaletteRoute
 import io.github.nakulov.strata.sample.picker.createPickerContract
@@ -63,7 +63,7 @@ private fun createHomeScreen(): ScreenFactory<DemoRoute.Home> {
                 OPEN_WIZARD_SAMPLE to NavigationCommand.Push(route = WizardRoute),
                 OPEN_MODULES_SAMPLE to NavigationCommand.Push(route = PaletteRoute),
                 OPEN_SHEET_SAMPLE to NavigationCommand.Push(route = SheetHomeRoute),
-                OPEN_LIST_DETAIL_SAMPLE to NavigationCommand.Push(route = ListDetailRoute.Container),
+                OPEN_LIST_DETAIL_SAMPLE to NavigationCommand.Push(route = ListDetailRoute),
             ),
         )
     }

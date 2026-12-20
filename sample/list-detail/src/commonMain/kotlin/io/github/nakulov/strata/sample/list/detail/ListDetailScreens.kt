@@ -14,23 +14,24 @@ import io.github.nakulov.strata.sample.list.detail.detail.router.ItemDetailRoute
 import io.github.nakulov.strata.sample.list.detail.filter.ItemFilter
 import io.github.nakulov.strata.sample.list.detail.filter.router.ItemFilterRoute
 import io.github.nakulov.strata.sample.list.detail.list.ItemList
-import io.github.nakulov.strata.sample.list.detail.navigation.ListDetailRoute
+import io.github.nakulov.strata.sample.list.detail.list.router.ItemListRoute
 import io.github.nakulov.strata.sample.list.detail.settings.router.ItemSettingsRoute
 import io.github.nakulov.strata.sample.list.detail.shell.ListDetailShell
+import io.github.nakulov.strata.sample.list.detail.shell.router.ListDetailRoute
 
 private const val FIRST_TAB = "Первый список"
 private const val SECOND_TAB = "Второй список"
 
 /**
- * Экраны примера «список + деталь» для `Screens` приложения; пример открывается маршрутом
- * [ListDetailRoute.Container]: две вкладки со списками, деталь и её настройки — справа на широком окне, фильтр списка
- * — в sheet поверх обеих панелей. Хосту нужны стратегии `rememberListDetailStrategy()` и
- * `rememberBottomSheetStrategy()`: без первой экраны открываются по одному, без второй фильтр займёт всё окно.
+ * Экраны примера «список + деталь» для `Screens` приложения; пример открывается маршрутом [ListDetailRoute]:
+ * две вкладки со списками, деталь и её настройки — справа на широком окне, фильтр списка — в sheet поверх обеих
+ * панелей. Хосту нужны стратегии `rememberListDetailStrategy()` и `rememberBottomSheetStrategy()`: без первой экраны
+ * открываются по одному, без второй фильтр займёт всё окно.
  */
 fun createListDetailScreens(): Set<ScreenFactory<*>> {
     return setOf(
         createContainer(),
-        screen<ListDetailRoute.Items>(presentation = ListPanePresentation { EmptyItem() }) { route ->
+        screen<ItemListRoute>(presentation = ListPanePresentation { EmptyItem() }) { route ->
             ItemList(route.title)
         },
         screen<ItemDetailRoute>(presentation = DetailPanePresentation) { route -> ItemDetail(route.id) },
@@ -39,10 +40,8 @@ fun createListDetailScreens(): Set<ScreenFactory<*>> {
     )
 }
 
-private fun createContainer(): ScreenFactory<ListDetailRoute.Container> {
-    return container<ListDetailRoute.Container>(
-        tabsFunction = { _ ->
-            listOf(ListDetailRoute.Items(title = FIRST_TAB), ListDetailRoute.Items(title = SECOND_TAB))
-        },
+private fun createContainer(): ScreenFactory<ListDetailRoute> {
+    return container<ListDetailRoute>(
+        tabsFunction = { _ -> listOf(ItemListRoute(title = FIRST_TAB), ItemListRoute(title = SECOND_TAB)) },
     ) { _, scope -> ListDetailShell(scope) }
 }

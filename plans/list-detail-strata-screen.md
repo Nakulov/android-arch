@@ -136,7 +136,7 @@
   - [x] Задача 4: маршруты трёх экранов
   - [x] Приёмка
 - PR 3: у контейнера и списка свои маршруты
-  - [ ] Задача 5: маршруты контейнера и списка
+  - [x] Задача 5: маршруты контейнера и списка
   - [ ] Приёмка
 - PR 4: настройки работают на `StrataScreen`
   - [ ] Задача 6: фича и Router настроек
@@ -1018,7 +1018,7 @@ private fun createOpenCommand(route: ItemDetailRoute): NavigationCommand {
 - Изменить: `ТЕСТ/ListDetailScreensSpec.kt`, `ТЕСТ/ListDetailScreensSpecData.kt` — маршрут старта, образцы
 - Удалить: `КОД/navigation/ListDetailRoute.kt`
 
-- [ ] 1. Тест: образцы JSON двух маршрутов, старт UI-сценариев с `ListDetailRoute`
+- [x] 1. Тест: образцы JSON двух маршрутов, старт UI-сценариев с `ListDetailRoute`
 
 Создать `ТЕСТ/shell/router/ListDetailRouteSpec.kt`:
 ```kotlin
@@ -1124,7 +1124,7 @@ ListDetailRoute.Container,
 ```kotlin
 ListDetailRoute,
 ```
-- [ ] 2. Минимальный код: два маршрута и их использование
+- [x] 2. Минимальный код: два маршрута и их использование
 
 Создать `КОД/shell/router/ListDetailRoute.kt`:
 ```kotlin
@@ -1269,9 +1269,9 @@ NavigationCommand.Push(route = ListDetailRoute.Container)
 ```kotlin
 NavigationCommand.Push(route = ListDetailRoute)
 ```
-- [ ] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*RouteSpec*' --tests '*ListDetailScreensSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «У контейнера и списка свои маршруты»
+- [x] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*RouteSpec*' --tests '*ListDetailScreensSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «У контейнера и списка свои маршруты»
 
 ### Приёмка
 - [ ] Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
