@@ -8,6 +8,7 @@ kotlin {
         commonMain.dependencies {
             // ScreenFactory и Route — в API модуля: приложение кладёт фабрики в свой Screens.
             api(projects.strataNavigation)
+            implementation(projects.sample.listDetailApi)
             implementation(projects.strataNavigationAdaptive)
             implementation(projects.strataNavigationMaterial3)
             implementation(libs.compose.foundation)

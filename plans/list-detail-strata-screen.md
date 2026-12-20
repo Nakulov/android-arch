@@ -128,10 +128,10 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: результат фильтра несёт значение, а не надпись
-  - [ ] Задача 1: новые UI-сценарии на прежнем коде
-  - [ ] Задача 2: модуль `list-detail-api`
-  - [ ] Задача 3: список и фильтр работают со значением
-  - [ ] Приёмка
+  - [x] Задача 1: новые UI-сценарии на прежнем коде
+  - [x] Задача 2: модуль `list-detail-api`
+  - [x] Задача 3: список и фильтр работают со значением
+  - [x] Приёмка
 - PR 2: у детали, настроек и фильтра свои маршруты
   - [ ] Задача 4: маршруты трёх экранов
   - [ ] Приёмка
@@ -170,7 +170,7 @@
 
 Поведение не меняется: сценарии закрепляют его до перевода экранов, поэтому зелёные сразу.
 
-- [ ] 1. Тест: «назад» с детали, два убийства процесса, «назад» на узком окне
+- [x] 1. Тест: «назад» с детали, два убийства процесса, «назад» на узком окне
 
 Заменить в `ТЕСТ/ListDetailScreensSpec.kt`:
 ```kotlin
@@ -294,9 +294,9 @@ import io.github.nakulov.strata.navigation.test.testNavigationHolder
 
     given(name = "узкое окно: элемент на всё окно, панели вкладок нет") {
 ```
-- [ ] 2. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*ListDetailScreensSpec*'` — `BUILD SUCCESSFUL`, 10 сценариев
-- [ ] 3. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит: «UI-сценарии примера списка и детали: назад и убийство процесса»
+- [x] 2. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*ListDetailScreensSpec*'` — `BUILD SUCCESSFUL`, 10 сценариев
+- [x] 3. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит: «UI-сценарии примера списка и детали: назад и убийство процесса»
 
 ### Задача 2: модуль `list-detail-api`
 - Создать: `sample/list-detail-api/build.gradle.kts` — сборка модуля
@@ -305,7 +305,7 @@ import io.github.nakulov.strata.navigation.test.testNavigationHolder
 - Создать: `API_ТЕСТ/FilterResultSpec.kt`, `FilterResultSpecData.kt` и три образца — имя и формат результата
 - Изменить: `settings.gradle.kts:77` — подключение модуля
 
-- [ ] 1. Тест: образец на каждое значение фильтра
+- [x] 1. Тест: образец на каждое значение фильтра
 
 Создать `API_ТЕСТ/FilterResultSpec.kt`:
 ```kotlin
@@ -378,7 +378,7 @@ fun makeResultsJson(): Json {
   "filter": "odd"
 }
 ```
-- [ ] 2. Минимальный код: модуль с результатом
+- [x] 2. Минимальный код: модуль с результатом
 
 Заменить в `settings.gradle.kts`:
 ```kotlin
@@ -454,9 +454,9 @@ data class FilterResult(
     val filter: ItemFilter,
 ) : NavigationResult
 ```
-- [ ] 3. Запустить `./gradlew :sample:list-detail-api:desktopTest --tests '*FilterResultSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:list-detail-api:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Модуль list-detail-api с результатом фильтра»
+- [x] 3. Запустить `./gradlew :sample:list-detail-api:desktopTest --tests '*FilterResultSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:list-detail-api:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Модуль list-detail-api с результатом фильтра»
 
 ### Задача 3: список и фильтр работают со значением
 - Создать: `КОД/filter/view/GetFilterTitle.kt` — надпись значения фильтра
@@ -467,7 +467,7 @@ data class FilterResult(
 - Изменить: `sample/list-detail/build.gradle.kts` — зависимость от `list-detail-api`
 - Удалить: `КОД/navigation/FilterResult.kt`
 
-- [ ] 1. Тест: надписи фильтра
+- [x] 1. Тест: надписи фильтра
 
 Создать `ТЕСТ/filter/view/GetFilterTitleSpec.kt`:
 ```kotlin
@@ -492,7 +492,7 @@ class GetFilterTitleSpec : BehaviorSpec({
     }
 })
 ```
-- [ ] 2. Минимальный код: функция надписи, экраны на значении
+- [x] 2. Минимальный код: функция надписи, экраны на значении
 
 Создать `КОД/filter/view/GetFilterTitle.kt`:
 ```kotlin
@@ -661,15 +661,15 @@ import io.github.nakulov.strata.sample.list.detail.api.model.FilterResult
 ```
 
 Удалить `КОД/navigation/FilterResult.kt`
-- [ ] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*GetFilterTitleSpec*' --tests '*ListDetailScreensSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Фильтр списка передаёт значение, а не надпись»
+- [x] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*GetFilterTitleSpec*' --tests '*ListDetailScreensSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Фильтр списка передаёт значение, а не надпись»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :sample:list-detail:check :sample:list-detail-api:check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `./gradlew :sample:app-android:check :sample:app-desktop:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: в `FilterResult` и в `rememberSaveable` списка лежит `ItemFilter`
-- [ ] Крайние случаи обработаны: образец JSON есть на каждое значение
+- [x] Запустить `./gradlew :sample:list-detail:check :sample:list-detail-api:check` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew :sample:app-android:check :sample:app-desktop:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: в `FilterResult` и в `rememberSaveable` списка лежит `ItemFilter`
+- [x] Крайние случаи обработаны: образец JSON есть на каждое значение
 
 ## PR 2: у детали, настроек и фильтра свои маршруты
 **Объём:** `detail/router/`, `settings/router/`, `filter/router/` — маршруты и образцы JSON; места использования; ≈ 15 файлов
