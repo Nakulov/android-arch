@@ -133,10 +133,10 @@ PR 3, сессия:
   - [x] Задача 2: Приложение открывает вход по `LoginRoute`
   - [x] Приёмка
 - PR 2: вход — экран на `StrataScreen`
-  - [ ] Задача 3: Фича входа с сохранением
-  - [ ] Задача 4: ViewModel входа
-  - [ ] Задача 5: Экран входа в приложении
-  - [ ] Приёмка
+  - [x] Задача 3: Фича входа с сохранением
+  - [x] Задача 4: ViewModel входа
+  - [x] Задача 5: Экран входа в приложении
+  - [x] Приёмка
 - PR 3: сессия живёт в модуле `sample/session`
   - [ ] Задача 6: View сессии
   - [ ] Задача 7: Router сессии
@@ -303,7 +303,7 @@ PR 3, сессия:
 - Создать: `<main>/login/feature/login/saving/LoginSaver.kt`, `LoginSaved.kt` — сохранение раскрытия
 - Создать: `<test>/login/feature/login/LoginFeatureSpec.kt`, `<test>/login/feature/login/saving/LoginSaverSpec.kt` — фича и сохранение
 
-- [ ] 1. Зависимости в `sample/session/build.gradle.kts`: блок `sourceSets` целиком
+- [x] 1. Зависимости в `sample/session/build.gradle.kts`: блок `sourceSets` целиком
   ```kotlin
   sourceSets {
       commonMain.dependencies {
@@ -320,7 +320,7 @@ PR 3, сессия:
       }
   }
   ```
-- [ ] 2. Тесты: пояснение раскрывается, прячется, сохраняется.
+- [x] 2. Тесты: пояснение раскрывается, прячется, сохраняется.
   `LoginFeatureSpec.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.session.login.feature.login
@@ -406,7 +406,7 @@ PR 3, сессия:
       }
   })
   ```
-- [ ] 3. Минимальный код.
+- [x] 3. Минимальный код.
   `LoginAction.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.session.login.feature.login.model
@@ -500,9 +500,9 @@ PR 3, сессия:
           saver = LoginSaver(),
       )
   ```
-- [ ] 4. Запустить `./gradlew :sample:session:desktopTest --tests '*LoginFeatureSpec*' --tests '*LoginSaverSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :sample:session:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тесты и код вместе
+- [x] 4. Запустить `./gradlew :sample:session:desktopTest --tests '*LoginFeatureSpec*' --tests '*LoginSaverSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :sample:session:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тесты и код вместе
 
 ### Задача 4: ViewModel входа
 - Изменить: `sample/session/build.gradle.kts` — `strata-screen-test`
@@ -511,11 +511,11 @@ PR 3, сессия:
 - Создать: `<main>/login/viewmodel/LoginViewModel.kt` — связка фичи с View
 - Создать: `<test>/login/viewmodel/LoginViewModelSpec.kt` — состояние View и восстановление
 
-- [ ] 1. В `desktopTest` файла `sample/session/build.gradle.kts` после `implementation(projects.strataCoreTest)`:
+- [x] 1. В `desktopTest` файла `sample/session/build.gradle.kts` после `implementation(projects.strataCoreTest)`:
   ```kotlin
   implementation(projects.strataScreenTest)
   ```
-- [ ] 2. Тест: пояснение видно во View и переживает убийство процесса
+- [x] 2. Тест: пояснение видно во View и переживает убийство процесса
   ```kotlin
   package io.github.nakulov.strata.sample.session.login.viewmodel
 
@@ -589,7 +589,7 @@ PR 3, сессия:
       }
   })
   ```
-- [ ] 3. Минимальный код.
+- [x] 3. Минимальный код.
   `LoginActions.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.session.login.view
@@ -646,9 +646,9 @@ PR 3, сессия:
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :sample:session:desktopTest --tests '*LoginViewModelSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :sample:session:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :sample:session:desktopTest --tests '*LoginViewModelSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :sample:session:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 5: Экран входа в приложении
 - Изменить: `sample/session/build.gradle.kts` — Compose и UI-тесты
@@ -658,7 +658,7 @@ PR 3, сессия:
 - Создать: `<test>/SessionScreensSpec.kt`, `SessionScreensSpecData.kt` — вход целиком на десктопе
 - Изменить: `<app>/navigation/DemoScreens.kt` — берёт экраны модуля
 
-- [ ] 1. Зависимости в `sample/session/build.gradle.kts`: блок `sourceSets` целиком
+- [x] 1. Зависимости в `sample/session/build.gradle.kts`: блок `sourceSets` целиком
   ```kotlin
   sourceSets {
       commonMain.dependencies {
@@ -681,7 +681,7 @@ PR 3, сессия:
       }
   }
   ```
-- [ ] 2. Тесты: раскрыть, спрятать, восстановить после убийства процесса.
+- [x] 2. Тесты: раскрыть, спрятать, восстановить после убийства процесса.
   `SessionScreensSpecData.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.session
@@ -791,7 +791,7 @@ PR 3, сессия:
       }
   })
   ```
-- [ ] 3. Минимальный код.
+- [x] 3. Минимальный код.
   `LoginView.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.session.login.view
@@ -888,8 +888,8 @@ PR 3, сессия:
       )
   }
   ```
-- [ ] 4. Запустить `./gradlew :sample:session:desktopTest --tests '*SessionScreensSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Подключить экран в `DemoScreens.kt`: удалить `LOGIN_TITLE`, функцию `createLoginScreen()`, её вызов в `demoScreens` и импорт `LoginRoute`; на место импорта — `createSessionScreens`:
+- [x] 4. Запустить `./gradlew :sample:session:desktopTest --tests '*SessionScreensSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Подключить экран в `DemoScreens.kt`: удалить `LOGIN_TITLE`, функцию `createLoginScreen()`, её вызов в `demoScreens` и импорт `LoginRoute`; на место импорта — `createSessionScreens`:
   ```kotlin
   import io.github.nakulov.strata.sample.session.createSessionScreens
   ```
@@ -897,13 +897,13 @@ PR 3, сессия:
   val sampleScreens = createTabsScreens() + createWizardScreens() + createSheetScreens() +
       createListDetailScreens() + createSessionScreens()
   ```
-- [ ] 6. Запустить `./gradlew :sample:session:check :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит — тесты и код вместе
+- [x] 6. Запустить `./gradlew :sample:session:check :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит — тесты и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :sample:session:check :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: приложение открывает вход из `createSessionScreens()`
-- [ ] Крайние случаи обработаны: повторное касание прячет пояснение; убийство процесса сохраняет раскрытие
+- [x] Запустить `./gradlew :sample:session:check :sample:app-android:assembleDebug` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: приложение открывает вход из `createSessionScreens()`
+- [x] Крайние случаи обработаны: повторное касание прячет пояснение; убийство процесса сохраняет раскрытие
 
 ## PR 3: сессия живёт в модуле `sample/session`
 **Объём:** 14 файлов сессии из `app-android` (7 — без правок, в лимит не входят), тесты, `MainActivity.kt`, `screen-layout.md`; ≈ 19 файлов
