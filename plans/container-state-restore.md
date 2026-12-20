@@ -108,7 +108,7 @@ PR 2 (15 файлов), значения оболочки:
   - [x] Задача 2: Хранилище контейнера в хосте
   - [x] Приёмка
 - PR 2: `rememberSaveable` оболочки переживает смену вкладки и убийство процесса
-  - [ ] Задача 3: Значения оболочки по сценам
+  - [x] Задача 3: Значения оболочки по сценам
   - [ ] Задача 4: Своя копия значений у каждой сцены
   - [ ] Задача 5: README без ограничения
   - [ ] Приёмка
@@ -746,7 +746,7 @@ PR 2 (15 файлов), значения оболочки:
 - Создать: `nav-main/saving/ShellValues.kt`
 - Создать: `nav-common/saving/ShellValuesSpec.kt`, `nav-common/saving/ShellValuesSpecData.kt`
 
-- [ ] 1. Тест: сцен не было, вошла вторая, ушла первая, «назад» отменён, ушли все
+- [x] 1. Тест: сцен не было, вошла вторая, ушла первая, «назад» отменён, ушли все
 
   `ShellValuesSpecData.kt`:
   ```kotlin
@@ -826,7 +826,7 @@ PR 2 (15 файлов), значения оболочки:
       }
   })
   ```
-- [ ] 2. Минимальный код — `ShellValues.kt`:
+- [x] 2. Минимальный код — `ShellValues.kt`:
   ```kotlin
   package io.github.nakulov.strata.navigation.host.saving
 
@@ -859,9 +859,9 @@ PR 2 (15 файлов), значения оболочки:
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ShellValuesSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ShellValuesSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 4: Своя копия значений у каждой сцены
 - Создать: `nav-main/saving/RememberContainerState.kt`, `nav-main/saving/SavedShell.kt`
