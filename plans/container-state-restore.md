@@ -104,7 +104,7 @@ PR 2 (15 файлов), значения оболочки:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: состояние фич контейнера переживает убийство процесса
-  - [ ] Задача 1: Карта состояний контейнеров
+  - [x] Задача 1: Карта состояний контейнеров
   - [ ] Задача 2: Хранилище контейнера в хосте
   - [ ] Приёмка
 - PR 2: `rememberSaveable` оболочки переживает смену вкладки и убийство процесса
@@ -123,7 +123,7 @@ PR 2 (15 файлов), значения оболочки:
 - Создать: `nav-main/saving/ContainerState.kt`, `nav-main/saving/ContainerStates.kt`
 - Создать: `nav-common/saving/ContainerStatesSpec.kt`, `nav-common/saving/ContainerStatesSpecData.kt`
 
-- [ ] 1. Тест: контейнер в дереве, ушёл из дерева, ушёл один из двух, неизвестный id
+- [x] 1. Тест: контейнер в дереве, ушёл из дерева, ушёл один из двух, неизвестный id
 
   `ContainerStatesSpecData.kt`:
   ```kotlin
@@ -193,7 +193,7 @@ PR 2 (15 файлов), значения оболочки:
       }
   })
   ```
-- [ ] 2. Минимальный код
+- [x] 2. Минимальный код
 
   `ContainerState.kt`:
   ```kotlin
@@ -239,9 +239,9 @@ PR 2 (15 файлов), значения оболочки:
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ContainerStatesSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ContainerStatesSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 2: Хранилище контейнера в хосте
 - Создать: `nav-main/saving/RememberContainerStates.kt`, `nav-main/saving/CreateContainerStateDecorator.kt`
