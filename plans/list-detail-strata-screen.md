@@ -147,7 +147,7 @@
   - [x] Задача 9: экран фильтра
   - [x] Приёмка
 - PR 6: деталь работает на `StrataScreen`
-  - [ ] Задача 10: фича, `Saver` и Router детали
+  - [x] Задача 10: фича, `Saver` и Router детали
   - [ ] Задача 11: экран детали
   - [ ] Приёмка
 - PR 7: список работает на `StrataScreen`
@@ -2151,7 +2151,7 @@ import io.github.nakulov.strata.sample.list.detail.filter.ItemFilterScreen
 - Создать: `КОД/detail/view/ItemDetailActions.kt` — действия экрана
 - Создать: спеки фичи, `Saver` и Router
 
-- [ ] 1. Тест: счёт в состоянии, настройки — News, сохраняется только счёт
+- [x] 1. Тест: счёт в состоянии, настройки — News, сохраняется только счёт
 
 Создать `ТЕСТ/detail/feature/detail/ItemDetailFeatureSpec.kt`:
 ```kotlin
@@ -2280,7 +2280,7 @@ class ItemDetailRouterSpec : BehaviorSpec({
     }
 })
 ```
-- [ ] 2. Минимальный код: фича, `Saver`, Router
+- [x] 2. Минимальный код: фича, `Saver`, Router
 
 Создать `КОД/detail/feature/detail/model/ItemDetailAction.kt`:
 ```kotlin
@@ -2461,9 +2461,9 @@ internal interface ItemDetailActions : ViewActions {
     fun openSettings()
 }
 ```
-- [ ] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*ItemDetail*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Фича, Saver и Router элемента»
+- [x] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*ItemDetail*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Фича, Saver и Router элемента»
 
 ### Задача 11: экран детали
 - Создать: `КОД/detail/ItemDetailScreen.kt` — сборка экрана
