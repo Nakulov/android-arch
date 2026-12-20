@@ -1,5 +1,6 @@
 package io.github.nakulov.strata.sample.list.detail
 
+import androidx.compose.runtime.remember
 import io.github.nakulov.strata.navigation.adaptive.presentation.DetailPanePresentation
 import io.github.nakulov.strata.navigation.adaptive.presentation.ListPanePresentation
 import io.github.nakulov.strata.navigation.material3.presentation.BottomSheetPresentation
@@ -9,12 +10,12 @@ import io.github.nakulov.strata.navigation.screen.screen
 import io.github.nakulov.strata.sample.list.detail.api.model.FilterResult
 import io.github.nakulov.strata.sample.list.detail.detail.EmptyItem
 import io.github.nakulov.strata.sample.list.detail.detail.ItemDetail
-import io.github.nakulov.strata.sample.list.detail.detail.ItemSettings
 import io.github.nakulov.strata.sample.list.detail.detail.router.ItemDetailRoute
 import io.github.nakulov.strata.sample.list.detail.filter.ItemFilter
 import io.github.nakulov.strata.sample.list.detail.filter.router.ItemFilterRoute
 import io.github.nakulov.strata.sample.list.detail.list.ItemList
 import io.github.nakulov.strata.sample.list.detail.list.router.ItemListRoute
+import io.github.nakulov.strata.sample.list.detail.settings.ItemSettingsScreen
 import io.github.nakulov.strata.sample.list.detail.settings.router.ItemSettingsRoute
 import io.github.nakulov.strata.sample.list.detail.shell.ListDetailShell
 import io.github.nakulov.strata.sample.list.detail.shell.router.ListDetailRoute
@@ -35,7 +36,10 @@ fun createListDetailScreens(): Set<ScreenFactory<*>> {
             ItemList(route.title)
         },
         screen<ItemDetailRoute>(presentation = DetailPanePresentation) { route -> ItemDetail(route.id) },
-        screen<ItemSettingsRoute>(presentation = DetailPanePresentation) { _ -> ItemSettings() },
+        screen<ItemSettingsRoute>(presentation = DetailPanePresentation) { _ ->
+            val settingsScreen = remember { ItemSettingsScreen() }
+            settingsScreen.Content()
+        },
         screen<ItemFilterRoute, FilterResult>(presentation = BottomSheetPresentation()) { _ -> ItemFilter() },
     )
 }
