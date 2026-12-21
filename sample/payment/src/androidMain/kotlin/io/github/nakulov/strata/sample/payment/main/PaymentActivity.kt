@@ -15,6 +15,7 @@ import io.github.nakulov.strata.screen.host.ActivityCloser
 import io.github.nakulov.strata.screen.host.StrataActivity
 import io.github.nakulov.strata.screen.log.StrataScreenLogger
 import io.github.nakulov.strata.screen.news.NoEvents
+import io.github.nakulov.strata.screen.view.StackSlot
 import io.github.nakulov.strata.screen.view.StrataView
 
 // Вторая Activity со своим стеком: открывается контрактом PaymentContract, закрывается с результатом через Router.
@@ -38,7 +39,7 @@ internal class PaymentActivity :
         return PaymentRouter(closer, logger)
     }
 
-    override fun createView(holder: NavigationHolder): StrataView<PaymentViewState, NoEvents, PaymentActions> {
-        return PaymentView(holder)
+    override fun createView(stack: StackSlot): StrataView<PaymentViewState, NoEvents, PaymentActions> {
+        return PaymentView(stack)
     }
 }

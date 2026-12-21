@@ -64,6 +64,10 @@ public final class io/github/nakulov/strata/screen/view/NoActions : io/github/na
 	public fun toString ()Ljava/lang/String;
 }
 
+public abstract interface class io/github/nakulov/strata/screen/view/StackSlot {
+	public abstract fun Content (Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;I)V
+}
+
 public abstract class io/github/nakulov/strata/screen/view/StrataContainerView {
 	public static final field $stable I
 	public fun <init> ()V

@@ -275,7 +275,9 @@ class EditStepViewModel(
 
 `StrataActivity` (только Android) — второй хост той же связки: ViewModel, Router и View те же, что у экрана. В
 `onCreate` база создаёт держатель навигации `navigationHolder(this, screens, startRoute)` и ViewModel в хранилище
-Activity и подключает их до первой композиции: News работают с первого `onCreate`. View Activity рисует стек сама.
+Activity и подключает их до первой композиции: News работают с первого `onCreate`. Стек экранов база собирает сама: View
+получает область `StackSlot` и вызывает `stack.Content(modifier)` там, где он стоит. Способы показа и анимации стека
+задают `createSceneStrategies()` и `transitions` Activity.
 
 ```kotlin
 class MainActivity : StrataActivity<SessionViewState, NoEvents, SessionActions, SessionRouter, SessionViewModel>(
@@ -297,8 +299,8 @@ class MainActivity : StrataActivity<SessionViewState, NoEvents, SessionActions, 
         return SessionRouter(holder, logger)
     }
 
-    override fun createView(holder: NavigationHolder): StrataView<SessionViewState, NoEvents, SessionActions> {
-        return SessionView(holder) // StrataNavHost(holder) внутри Content
+    override fun createView(stack: StackSlot): StrataView<SessionViewState, NoEvents, SessionActions> {
+        return SessionView(stack) // stack.Content(modifier) внутри Content
     }
 }
 ```

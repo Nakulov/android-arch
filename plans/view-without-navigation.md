@@ -103,11 +103,11 @@
   - [x] Задача 2: SCREEN-7 и README навигации без исключения для View
   - [x] Приёмка
 - PR 2: View Activity рисует стек через `StackSlot`
-  - [ ] Задача 3: область стека `StackSlot`
-  - [ ] Задача 4: View оплаты рисует стек через `StackSlot`
-  - [ ] Задача 5: View сессии рисует стек через `StackSlot`
-  - [ ] Задача 6: `StrataActivity` собирает стек и отдаёт его View
-  - [ ] Приёмка
+  - [x] Задача 3: область стека `StackSlot`
+  - [x] Задача 4: View оплаты рисует стек через `StackSlot`
+  - [x] Задача 5: View сессии рисует стек через `StackSlot`
+  - [x] Задача 6: `StrataActivity` собирает стек и отдаёт его View
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Ручная проверка на десктопе и эмуляторе — раздел «После завершения».
@@ -397,7 +397,7 @@ PR 2 идёт после слияния PR 1: задача 6 дописывае�
 
 Тест: не применим — `fun interface` без логики; SAM-заглушку `StackSlot { … }` компилируют и рисуют спеки задач 4–5.
 
-- [ ] 1. Создать `StackSlot.kt`:
+- [x] 1. Создать `StackSlot.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.view
 
@@ -422,9 +422,9 @@ PR 2 идёт после слияния PR 1: задача 6 дописывае�
       public fun Content(modifier: Modifier)
   }
   ```
-- [ ] 2. Запустить `./gradlew :strata-screen:updateLegacyAbi` — `BUILD SUCCESSFUL`; в обоих дампах появился класс `io/github/nakulov/strata/screen/view/StackSlot`
-- [ ] 3. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит — код и дампы вместе: «Область стека StackSlot для View Activity»
+- [x] 2. Запустить `./gradlew :strata-screen:updateLegacyAbi` — `BUILD SUCCESSFUL`; в обоих дампах появился класс `io/github/nakulov/strata/screen/view/StackSlot`
+- [x] 3. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит — код и дампы вместе: «Область стека StackSlot для View Activity»
 
 ### Задача 4: View оплаты рисует стек через `StackSlot`
 - Изменить: `sample/payment/src/commonMain/kotlin/io/github/nakulov/strata/sample/payment/main/view/PaymentView.kt:27,43` — `StackSlot` вместо `NavigationHolder`
@@ -436,7 +436,7 @@ PR 2 идёт после слияния PR 1: задача 6 дописывае�
 
 Рефакторинг — как новый код: спека под новую сигнатуру с прежними проверками; текст экрана подтверждения заменяет текст заглушки. Правило TEST-1 — в этой задаче: здесь появляется первая заглушка, которую оно разрешает.
 
-- [ ] 0. Правило проекта для заглушки.
+- [x] 0. Правило проекта для заглушки.
 
   `docs/project/testing.md` — создать:
   ```markdown
@@ -456,7 +456,7 @@ PR 2 идёт после слияния PR 1: задача 6 дописывае�
   ```markdown
   | пишешь или правишь спеку Kotlin | [testing.md](testing.md) | — |
   ```
-- [ ] 1. Тест под новую сигнатуру.
+- [x] 1. Тест под новую сигнатуру.
 
   `PaymentViewSpecData.kt` — целиком:
   ```kotlin
@@ -532,7 +532,7 @@ PR 2 идёт после слияния PR 1: задача 6 дописывае�
   })
   ```
   `Dispatchers.setMain` уходит: он был нужен экрану подтверждения из настоящего стека, заглушка `Main` не требует. Упал на `Module with the Main dispatcher is missing` — вернуть `Dispatchers.setMain(UnconfinedTestDispatcher())` и `afterSpec { Dispatchers.resetMain() }` с прежними импортами и комментарием «Main нужен StrataView и viewModelScope; на десктопе его нет — подмена до теста.».
-- [ ] 2. Минимальный код.
+- [x] 2. Минимальный код.
 
   `PaymentView.kt` — целиком:
   ```kotlin
@@ -589,9 +589,9 @@ PR 2 идёт после слияния PR 1: задача 6 дописывае�
           return PaymentView(StackSlot { modifier -> StrataNavHost(holder, modifier) })
       }
   ```
-- [ ] 3. Запустить `./gradlew :sample:payment:desktopTest --tests '*PaymentViewSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:payment:check` — `BUILD SUCCESSFUL`; `PaymentScreensSpec` проходит без изменений, `androidMain` с `PaymentActivity` компилируется
-- [ ] 5. Коммит — тест, код и правило TEST-1 вместе: «View оплаты рисует стек через StackSlot»
+- [x] 3. Запустить `./gradlew :sample:payment:desktopTest --tests '*PaymentViewSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:payment:check` — `BUILD SUCCESSFUL`; `PaymentScreensSpec` проходит без изменений, `androidMain` с `PaymentActivity` компилируется
+- [x] 5. Коммит — тест, код и правило TEST-1 вместе: «View оплаты рисует стек через StackSlot»
 
 ### Задача 5: View сессии рисует стек через `StackSlot`
 - Изменить: `sample/session/src/commonMain/kotlin/io/github/nakulov/strata/sample/session/main/view/SessionView.kt:37-51` — `StackSlot` вместо `holder` и `sceneStrategiesSupplier`
@@ -601,7 +601,7 @@ PR 2 идёт после слияния PR 1: задача 6 дописывае�
 
 Рефакторинг — как новый код, как в задаче 4.
 
-- [ ] 1. Тест под новую сигнатуру.
+- [x] 1. Тест под новую сигнатуру.
 
   `SessionViewSpecData.kt` — целиком:
   ```kotlin
@@ -673,7 +673,7 @@ PR 2 идёт после слияния PR 1: задача 6 дописывае�
       val view = SessionView(makeStackSlot())
   ```
   и в случаях «вход не выполнен, нажато «Войти»» (строка 59) и «попап ошибки закрыт кнопкой» (строка 106) заменить `onNodeWithText(LOGIN_TITLE_TEXT).assertExists()` на `onNodeWithText(STACK_TEXT).assertExists()`. Остальные случаи не меняются. `Dispatchers.setMain` уходит, как в задаче 4; упал на `Module with the Main dispatcher is missing` — вернуть с прежним комментарием «Main нужен экрану входа под панелью; на десктопе его нет — подмена до теста, как в CounterScreenSpec.».
-- [ ] 2. Минимальный код.
+- [x] 2. Минимальный код.
 
   `SessionView.kt` — заменить строки 1–55 (импорты, комментарий, объявление класса и `Content`) на:
   ```kotlin
@@ -741,9 +741,9 @@ PR 2 идёт после слияния PR 1: задача 6 дописывае�
           )
       }
   ```
-- [ ] 3. Запустить `./gradlew :sample:session:desktopTest --tests '*SessionViewSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:session:check :sample:app-android:compileDebugKotlin` — `BUILD SUCCESSFUL`; `SessionScreensSpec` проходит без изменений
-- [ ] 5. Коммит — тест и код вместе: «View сессии рисует стек через StackSlot»
+- [x] 3. Запустить `./gradlew :sample:session:desktopTest --tests '*SessionViewSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:session:check :sample:app-android:compileDebugKotlin` — `BUILD SUCCESSFUL`; `SessionScreensSpec` проходит без изменений
+- [x] 5. Коммит — тест и код вместе: «View сессии рисует стек через StackSlot»
 
 ### Задача 6: `StrataActivity` собирает стек и отдаёт его View
 - Изменить: `strata-screen/src/androidMain/kotlin/io/github/nakulov/strata/screen/host/StrataActivity.kt:25-58,83,120,136` — `createView(stack)`, `createSceneStrategies()`, `transitions`, сборка `StackSlot`, KDoc и пример
@@ -755,7 +755,7 @@ PR 2 идёт после слияния PR 1: задача 6 дописывае�
 
 Тест: не применим — автотеста на `StrataActivity` нет (ограничение плана); сборку проверяют `check` модулей и компиляция `app-android`, поведение — ручная проверка из «После завершения».
 
-- [ ] 1. `StrataActivity.kt`:
+- [x] 1. `StrataActivity.kt`:
   - импорты добавить: `androidx.compose.runtime.Composable`, `androidx.navigation3.scene.SceneStrategy`, `io.github.nakulov.strata.navigation.host.StrataNavHost`, `io.github.nakulov.strata.navigation.host.StrataTransitions`, `io.github.nakulov.strata.screen.view.StackSlot`;
   - в KDoc класса раздел «Как работает» — заменить строку `Всё связано до первой отрисовки, поэтому News работают сразу. Стек экранов View рисует сама через \`StrataNavHost\`.` на:
     ```kotlin
@@ -809,13 +809,13 @@ PR 2 идёт после слияния PR 1: задача 6 дописывае�
             }
         }
     ```
-- [ ] 2. `PaymentActivity.kt` — заменить `createView` на код ниже, убрать импорт `io.github.nakulov.strata.navigation.host.StrataNavHost` (импорт `StackSlot` остаётся из задачи 4):
+- [x] 2. `PaymentActivity.kt` — заменить `createView` на код ниже, убрать импорт `io.github.nakulov.strata.navigation.host.StrataNavHost` (импорт `StackSlot` остаётся из задачи 4):
   ```kotlin
       override fun createView(stack: StackSlot): StrataView<PaymentViewState, NoEvents, PaymentActions> {
           return PaymentView(stack)
       }
   ```
-- [ ] 3. `MainActivity.kt` — заменить `createView` на код ниже, убрать импорт `io.github.nakulov.strata.navigation.host.StrataNavHost`, добавить `androidx.compose.runtime.Composable`, `androidx.navigation3.scene.SceneStrategy`:
+- [x] 3. `MainActivity.kt` — заменить `createView` на код ниже, убрать импорт `io.github.nakulov.strata.navigation.host.StrataNavHost`, добавить `androidx.compose.runtime.Composable`, `androidx.navigation3.scene.SceneStrategy`:
   ```kotlin
       override fun createView(stack: StackSlot): StrataView<SessionViewState, NoEvents, SessionActions> {
           return SessionView(stack)
@@ -826,7 +826,7 @@ PR 2 идёт после слияния PR 1: задача 6 дописывае�
           return listOf(rememberListDetailStrategy(), rememberBottomSheetStrategy())
       }
   ```
-- [ ] 4. `strata-screen/README.md`, раздел «Activity»:
+- [x] 4. `strata-screen/README.md`, раздел «Activity»:
   - заменить предложение `View Activity рисует стек сама.` на `Стек экранов база собирает сама: View получает область \`StackSlot\` и вызывает \`stack.Content(modifier)\` там, где он стоит. Способы показа и анимации стека задают \`createSceneStrategies()\` и \`transitions\` Activity.` (перенос строк — по ширине 120, как в соседних абзацах);
   - в примере заменить
     ```kotlin
@@ -840,22 +840,22 @@ PR 2 идёт после слияния PR 1: задача 6 дописывае�
             return SessionView(stack) // stack.Content(modifier) внутри Content
         }
     ```
-- [ ] 5. `docs/project/screen-layout.md` — после строки про `Route`, добавленной в задаче 2, добавить:
+- [x] 5. `docs/project/screen-layout.md` — после строки про `Route`, добавленной в задаче 2, добавить:
   ```markdown
   - `NavigationHolder` до View не доходит: стек Activity View рисует через `StackSlot` из `createView(stack)`.
   ```
-- [ ] 6. Запустить `./gradlew :strata-screen:updateLegacyAbi` — `BUILD SUCCESSFUL`; в `api/android/strata-screen.api` у `StrataActivity` — `createView (Lio/github/nakulov/strata/screen/view/StackSlot;)`, `getTransitions`, `createSceneStrategies`
-- [ ] 7. Запустить `./gradlew :strata-screen:check :sample:payment:check :sample:session:check :sample:app-android:compileDebugKotlin` — `BUILD SUCCESSFUL`
-- [ ] 8. Коммит — код, дамп и документация вместе: «StrataActivity собирает стек и отдаёт его View через StackSlot»
+- [x] 6. Запустить `./gradlew :strata-screen:updateLegacyAbi` — `BUILD SUCCESSFUL`; в `api/android/strata-screen.api` у `StrataActivity` — `createView (Lio/github/nakulov/strata/screen/view/StackSlot;)`, `getTransitions`, `createSceneStrategies`
+- [x] 7. Запустить `./gradlew :strata-screen:check :sample:payment:check :sample:session:check :sample:app-android:compileDebugKotlin` — `BUILD SUCCESSFUL`
+- [x] 8. Коммит — код, дамп и документация вместе: «StrataActivity собирает стек и отдаёт его View через StackSlot»
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `! grep -rq "io.github.nakulov.strata.navigation" sample/payment/src/commonMain/kotlin/io/github/nakulov/strata/sample/payment/main/view sample/session/src/commonMain/kotlin/io/github/nakulov/strata/sample/session/main/view sample/list-detail/src/commonMain/kotlin/io/github/nakulov/strata/sample/list/detail/list/view` — код выхода 0
-- [ ] Что даёт этот PR — проверено: View оплаты и сессии получают `StackSlot`, стек собирает `StrataActivity`
-- [ ] Крайние случаи обработаны: пустые `createSceneStrategies()` — стек на всё окно (по умолчанию у `PaymentActivity`); поворот — `createView(stack)` в каждом `onCreate`, holder прежний
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам
-- [ ] Документация: `strata-screen/README.md`, KDoc `StrataActivity` и `StackSlot`, SCREEN-7 — обновлены в задачах 3 и 6; TEST-1 и строка `docs/project/README.md` — в задаче 4
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] Запустить `! grep -rq "io.github.nakulov.strata.navigation" sample/payment/src/commonMain/kotlin/io/github/nakulov/strata/sample/payment/main/view sample/session/src/commonMain/kotlin/io/github/nakulov/strata/sample/session/main/view sample/list-detail/src/commonMain/kotlin/io/github/nakulov/strata/sample/list/detail/list/view` — код выхода 0
+- [x] Что даёт этот PR — проверено: View оплаты и сессии получают `StackSlot`, стек собирает `StrataActivity`
+- [x] Крайние случаи обработаны: пустые `createSceneStrategies()` — стек на всё окно (по умолчанию у `PaymentActivity`); поворот — `createView(stack)` в каждом `onCreate`, holder прежний
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам
+- [x] Документация: `strata-screen/README.md`, KDoc `StrataActivity` и `StackSlot`, SCREEN-7 — обновлены в задачах 3 и 6; TEST-1 и строка `docs/project/README.md` — в задаче 4
 
 ## Открыто
 - Нет
