@@ -2,7 +2,9 @@ package io.github.nakulov.strata.navigation.host
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.saveable.LocalSaveableStateRegistry
 import androidx.navigation3.runtime.NavEntry
+import androidx.savedstate.compose.LocalSavedStateRegistryOwner
 import io.github.nakulov.strata.navigation.Route
 import io.github.nakulov.strata.navigation.screen.ContainerScope
 import io.github.nakulov.strata.navigation.screen.LocalContainerScope
@@ -11,7 +13,8 @@ import io.github.nakulov.strata.navigation.tree.StackEntry
 
 // Оболочка одного контейнера: запись-контейнер рисуется под своей областью — вкладки и активная из дерева, слот —
 // то, что внутри контейнера: следующая оболочка или экран вкладки. shownEntry — запись стека этого контейнера, через
-// которую виден экран: сам экран или вложенный контейнер.
+// которую виден экран: сам экран или вложенный контейнер. Слот получает хранилища, которые были снаружи оболочки:
+// состояние раскладки вокруг экранов — не состояние оболочки.
 internal class ContainerShell(
     val containerId: String,
     val shownEntry: StackEntry,
@@ -21,12 +24,20 @@ internal class ContainerShell(
 
     @Composable
     fun Content(shownRoutes: List<Route>, slotAction: @Composable () -> Unit) {
+        val outerRegistry = LocalSaveableStateRegistry.current
+        val outerRegistryOwner = LocalSavedStateRegistryOwner.current
         val scope = ContainerScope(
             containerId = containerId,
             tabs = container.tabs.map { stack -> stack.tab },
             activeTab = container.activeTab,
             shownRoutes = shownRoutes,
-            contentAction = slotAction,
+            contentAction = {
+                CompositionLocalProvider(
+                    LocalSaveableStateRegistry provides outerRegistry,
+                    LocalSavedStateRegistryOwner provides outerRegistryOwner,
+                    content = slotAction,
+                )
+            },
         )
         CompositionLocalProvider(LocalContainerScope provides scope) {
             entry.Content()

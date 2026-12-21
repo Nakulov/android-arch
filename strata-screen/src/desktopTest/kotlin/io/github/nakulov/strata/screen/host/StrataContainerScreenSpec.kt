@@ -9,6 +9,7 @@ import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
 import io.github.nakulov.strata.navigation.command.NavigationCommand
 import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
+import io.github.nakulov.strata.navigation.test.process.TestProcess
 import io.github.nakulov.strata.screen.fixture.feature.ScreenTestNews
 import io.github.nakulov.strata.screen.fixture.news.ScreenTestResult
 import io.github.nakulov.strata.screen.fixture.view.CONTAINER_SELECT_LABEL
@@ -110,13 +111,41 @@ class StrataContainerScreenSpec : BehaviorSpec({
     }
 
     given(name = "вложенный экран над панелью берёт ViewModel контейнера") {
-        val holder = makeSharedContainerHolder(events, navigationLogger)
+        val containerScreen = mutableStateOf(makeTestContainerScreen(events))
+        val holder = makeSharedContainerHolder(containerScreen, navigationLogger)
         `when` {
             runComposeUiTest {
                 setTestHost(holder, logger, isShown)
                 waitForIdle()
                 then {
                     onNodeWithText(CONTAINER_COUNT_SHOWN).assertExists()
+                }
+            }
+        }
+    }
+
+    given(name = "состояние фичи контейнера после убийства процесса") {
+        val containerScreen = mutableStateOf(makeSavedContainerScreen(events))
+        val holder = makeSharedContainerHolder(containerScreen, navigationLogger)
+        val process = TestProcess()
+        `when` {
+            runComposeUiTest {
+                setContent {
+                    process.Content {
+                        TestHost(
+                            holder,
+                            logger,
+                            isShown = true,
+                        )
+                    }
+                }
+                runOnIdle {
+                    process.restart()
+                    containerScreen.value = makeTestContainerScreen(events)
+                }
+                waitForIdle()
+                then {
+                    onNodeWithText(CONTAINER_SAVED_COUNT_SHOWN).assertExists()
                 }
             }
         }

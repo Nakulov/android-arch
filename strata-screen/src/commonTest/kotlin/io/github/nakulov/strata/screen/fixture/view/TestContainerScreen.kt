@@ -3,6 +3,7 @@ package io.github.nakulov.strata.screen.fixture.view
 import io.github.nakulov.strata.navigation.holder.Navigator
 import io.github.nakulov.strata.screen.fixture.feature.ScreenTestFeature
 import io.github.nakulov.strata.screen.fixture.feature.ScreenTestNews
+import io.github.nakulov.strata.screen.fixture.feature.ScreenTestSaver
 import io.github.nakulov.strata.screen.fixture.news.TestRouter
 import io.github.nakulov.strata.screen.fixture.viewmodel.ScreenTestActions
 import io.github.nakulov.strata.screen.fixture.viewmodel.ScreenTestEvents
@@ -23,7 +24,10 @@ class TestContainerScreen(
         TestContainerView(events)
 
     override fun createViewModel(): TestViewModel {
-        return TestViewModel(feature = ScreenTestFeature(initialCount = initialCount), screenEvents = events)
+        return TestViewModel(
+            feature = ScreenTestFeature(initialCount, saver = ScreenTestSaver()),
+            screenEvents = events,
+        )
     }
 
     override fun createRouter(navigator: Navigator, logger: StrataScreenLogger): TestRouter {
