@@ -1,8 +1,12 @@
 package io.github.nakulov.strata.navigation.host.saving
 
 import androidx.compose.foundation.text.BasicText
+import io.github.nakulov.strata.navigation.StrataNavigationTestApi
 import io.github.nakulov.strata.navigation.TestRoute
 import io.github.nakulov.strata.navigation.command.NavigationCommand
+import io.github.nakulov.strata.navigation.holder.NavigationHolder
+import io.github.nakulov.strata.navigation.holder.createDetachedNavigationHolder
+import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
 import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import io.github.nakulov.strata.navigation.screen.Screens
 import io.github.nakulov.strata.navigation.screen.container
@@ -34,6 +38,16 @@ fun makeSavingScreens(): Screens {
             screen<TestRoute.Item> { _ -> BasicText(text = ITEM_TEXT) },
         ),
     )
+}
+
+@OptIn(StrataNavigationTestApi::class)
+fun makeTabsHolder(logger: StrataNavigationLogger): NavigationHolder {
+    return createDetachedNavigationHolder(makeSavingScreens(), TestRoute.Tabs, logger)
+}
+
+@OptIn(StrataNavigationTestApi::class)
+fun makeHomeHolder(logger: StrataNavigationLogger): NavigationHolder {
+    return createDetachedNavigationHolder(makeSavingScreens(), TestRoute.Home, logger)
 }
 
 fun makeOpenInnerCommand(): NavigationCommand.StackCommand {

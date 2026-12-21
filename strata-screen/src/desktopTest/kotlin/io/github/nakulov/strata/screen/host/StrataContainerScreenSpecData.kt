@@ -33,7 +33,7 @@ private const val CONTAINER_COUNT_PREFIX = "Счёт контейнера: "
 private const val CONTAINER_SAVED_COUNT = 7
 
 fun makeContainerHolder(events: ScreenTestEvents, navigationLogger: StrataNavigationLogger): NavigationHolder {
-    val containerScreen = TestContainerScreen(events = events, initialCount = CONTAINER_COUNT)
+    val containerScreen = makeTestContainerScreen(events)
     return testNavigationHolder(
         Screens(
             setOf(

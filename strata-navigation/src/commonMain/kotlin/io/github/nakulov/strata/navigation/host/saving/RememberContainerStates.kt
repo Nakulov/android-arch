@@ -5,7 +5,6 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
-import androidx.savedstate.compose.LocalSavedStateRegistryOwner
 import io.github.nakulov.strata.navigation.tree.NavigationState
 
 // Вызывается до NavDisplay: SaveableStateProvider по одному ключу дважды падает, а оболочка при переходе рисуется в
@@ -21,7 +20,7 @@ internal fun rememberContainerStates(state: NavigationState): ContainerStates {
     containerIds.forEach { containerId ->
         key(containerId) {
             stateHolder.SaveableStateProvider(containerId) {
-                containerStates.register(containerId, ContainerState(LocalSavedStateRegistryOwner.current))
+                containerStates.register(containerId, rememberContainerState())
             }
         }
     }

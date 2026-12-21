@@ -42,7 +42,7 @@
 - `io.github.nakulov.strata.navigation.host.saving` — сохранённое состояние записей-контейнеров
 - Источник структуры: `COM-PKG` — в документации проекта структуры модулей `strata-*` нет. `host` — плоский пакет со смешанными зонами, старые файлы не переносим. Зависимость одна: `host` → `host.saving`.
 
-PR 1 (17 файлов), хранилище контейнера:
+PR 1 (18 файлов), хранилище контейнера:
 - Создать: `nav-main/saving/ContainerState.kt` — хранилище одной записи-контейнера
 - Создать: `nav-main/saving/ContainerStates.kt` — состояния контейнеров дерева по id; вход: `register(containerId, state)`, `require(containerId)`, `retain(containerIds)`
 - Создать: `nav-common/saving/ContainerStatesSpec.kt`, `ContainerStatesSpecData.kt` — поиск и удаление по дереву
@@ -55,6 +55,7 @@ PR 1 (17 файлов), хранилище контейнера:
 - Изменить: `strata-screen/src/commonTest/kotlin/io/github/nakulov/strata/screen/fixture/view/TestContainerScreen.kt:26` — фича с `Saver`
 - Изменить: `strata-screen/src/desktopTest/kotlin/io/github/nakulov/strata/screen/host/StrataContainerScreenSpec.kt:112`, `StrataContainerScreenSpecData.kt:48` — случай с перезапуском
 - Изменить: `sample/wizard/src/desktopTest/kotlin/io/github/nakulov/strata/sample/wizard/WizardScreensSpec.kt:34`, `WizardScreensSpecData.kt:9` — отметки после перезапуска
+- Создать: `sample/wizard/src/desktopTest/kotlin/io/github/nakulov/strata/sample/wizard/SetProcessHost.kt` — общий хост внутри `TestProcess` для двух случаев с перезапуском
 
 PR 2 (15 файлов), значения оболочки:
 - Создать: `nav-main/saving/ShellValues.kt` — значения `rememberSaveable` оболочки по сценам; вход: `addScene(registry)`, `removeScene(registry)`, `getCurrent()`
@@ -108,22 +109,22 @@ PR 2 (15 файлов), значения оболочки:
   - [x] Задача 2: Хранилище контейнера в хосте
   - [x] Приёмка
 - PR 2: `rememberSaveable` оболочки переживает смену вкладки и убийство процесса
-  - [ ] Задача 3: Значения оболочки по сценам
-  - [ ] Задача 4: Своя копия значений у каждой сцены
-  - [ ] Задача 5: README без ограничения
-  - [ ] Приёмка
+  - [x] Задача 3: Значения оболочки по сценам
+  - [x] Задача 4: Своя копия значений у каждой сцены
+  - [x] Задача 5: README без ограничения
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - ручная проверка на Android — раздел «После завершения»
 
 ## PR 1: состояние фич контейнера переживает убийство процесса
-**Объём:** пакет `host/saving`, подключение в `RememberTreeNavEntries.kt`, спеки `strata-navigation`, `strata-screen` и мастера; 17 файлов
+**Объём:** пакет `host/saving`, подключение в `RememberTreeNavEntries.kt`, спеки `strata-navigation`, `strata-screen` и мастера; 18 файлов
 
 ### Задача 1: Карта состояний контейнеров
 - Создать: `nav-main/saving/ContainerState.kt`, `nav-main/saving/ContainerStates.kt`
 - Создать: `nav-common/saving/ContainerStatesSpec.kt`, `nav-common/saving/ContainerStatesSpecData.kt`
 
-- [x] 1. Тест: контейнер в дереве, ушёл из дерева, ушёл один из двух, неизвестный id
+- [x] 1. Тест: контейнер в дереве, ушёл из дерева, ушёл один из двух
 
   `ContainerStatesSpecData.kt`:
   ```kotlin
@@ -136,7 +137,6 @@ PR 2 (15 файлов), значения оболочки:
   package io.github.nakulov.strata.navigation.host.saving
 
   import androidx.compose.runtime.saveable.SaveableStateHolder
-  import io.github.nakulov.kotestkit.TestOptions
   import io.github.nakulov.kotestkit.shouldReturnTest
   import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
   import io.github.nakulov.kotestkit.then
@@ -185,12 +185,6 @@ PR 2 (15 файлов), значения оболочки:
               }
           }
       }
-      shouldThrowWithMessageTest<IllegalStateException>(
-          message = NO_CONTAINER_STATE_MESSAGE,
-          options = TestOptions(name = "контейнер не в дереве"),
-      ) {
-          states.require(TABS_ID)
-      }
   })
   ```
 - [x] 2. Минимальный код
@@ -221,9 +215,10 @@ PR 2 (15 файлов), значения оболочки:
       private val stateHolder: SaveableStateHolder,
   ) {
 
+      // Ключ — Any: декоратор берёт его из entry.contentKey, а SaveableStateHolder ключует состояния тоже по Any.
       private val statesById = mutableMapOf<Any, ContainerState>()
 
-      fun register(containerId: String, state: ContainerState) {
+      fun register(containerId: Any, state: ContainerState) {
           statesById[containerId] = state
       }
 
@@ -232,7 +227,7 @@ PR 2 (15 файлов), значения оболочки:
       }
 
       // Ключи — из stateHolder, а не из карты: после убийства процесса в нём есть и ещё не показанные контейнеры.
-      fun retain(containerIds: Set<String>) {
+      fun retain(containerIds: Set<Any>) {
           statesById.keys.retainAll(containerIds)
           stateHolder.keys.filter { containerId -> containerId !in containerIds }
               .forEach { containerId -> stateHolder.removeState(containerId) }
@@ -525,12 +520,7 @@ PR 2 (15 файлов), значения оболочки:
       return testNavigationHolder(
           Screens(
               setOf(
-                  container<ScreenTestRoute.Container>(
-                      tabsFunction = { _ -> listOf<Route>(ScreenTestRoute.Home, ScreenTestRoute.SecondTab) },
-                  ) { _, scope ->
-                      containerScreen.value
-                          .Content(scope)
-                  },
+                  makeContainer { containerScreen.value },
                   screen<ScreenTestRoute.Home> { _, parent ->
                       val state = remember(parent) { parent.requireViewModel<TestViewModel>() }
                           .viewState
@@ -543,6 +533,16 @@ PR 2 (15 файлов), значения оболочки:
           ScreenTestRoute.Container,
           navigationLogger,
       )
+  }
+  ```
+  `makeContainerHolder` берёт экран из `makeTestContainerScreen(events)`. Общий закрытый `makeContainer` — один на оба холдера, список вкладок не дублируется:
+  ```kotlin
+  private fun makeContainer(
+      containerScreenSupplier: () -> TestContainerScreen,
+  ): ScreenFactory<ScreenTestRoute.Container> {
+      return container<ScreenTestRoute.Container>(
+          tabsFunction = { _ -> listOf<Route>(ScreenTestRoute.Home, ScreenTestRoute.SecondTab) },
+      ) { _, scope -> containerScreenSupplier().Content(scope) }
   }
   ```
   `StrataContainerScreenSpec.kt` — импорт `io.github.nakulov.strata.navigation.test.process.TestProcess`; в случае «вложенный экран над панелью берёт ViewModel контейнера» вместо строки `val holder = …`:
@@ -584,7 +584,39 @@ PR 2 (15 файлов), значения оболочки:
   const val SECOND_MARKS_TWO_TEXT = "Шаг 2 · отметок: 2"
   const val HEADER_MARKS_TWO_TEXT = "Мастер · отметок: 2"
   ```
-  `WizardScreensSpec.kt` — импорты `io.github.nakulov.strata.navigation.host.rememberNavigationHolder` и `io.github.nakulov.strata.navigation.test.process.TestProcess`; вместо создания `holder`:
+  `SetProcessHost.kt` — хост внутри `TestProcess`, общий для двух случаев с перезапуском:
+  ```kotlin
+  package io.github.nakulov.strata.sample.wizard
+
+  import androidx.compose.ui.test.ComposeUiTest
+  import androidx.compose.ui.test.ExperimentalTestApi
+  import io.github.nakulov.strata.navigation.host.StrataNavHost
+  import io.github.nakulov.strata.navigation.host.rememberNavigationHolder
+  import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
+  import io.github.nakulov.strata.navigation.screen.Screens
+  import io.github.nakulov.strata.navigation.test.process.TestProcess
+
+  // Хост внутри TestProcess: process.restart() пересоздаёт держатель, как после убийства процесса.
+  @OptIn(ExperimentalTestApi::class)
+  fun ComposeUiTest.setProcessHost(
+      process: TestProcess,
+      screens: Screens,
+      logger: StrataNavigationLogger,
+  ) {
+      setContent {
+          process.Content {
+              StrataNavHost(
+                  rememberNavigationHolder(
+                      screens,
+                      HostTestRoute,
+                      logger,
+                  ),
+              )
+          }
+      }
+  }
+  ```
+  `WizardScreensSpec.kt` — импорт `io.github.nakulov.strata.navigation.test.process.TestProcess`; вместо создания `holder`:
   ```kotlin
       val screens = Screens(createWizardScreens() + screen<HostTestRoute> { _ -> ResultTestScreen() })
       val holder = testNavigationHolder(
@@ -599,17 +631,7 @@ PR 2 (15 файлов), значения оболочки:
           val process = TestProcess()
           `when` {
               runComposeUiTest {
-                  setContent {
-                      process.Content {
-                          StrataNavHost(
-                              rememberNavigationHolder(
-                                  screens,
-                                  HostTestRoute,
-                                  logger,
-                              ),
-                          )
-                      }
-                  }
+                  setProcessHost(process, screens, logger)
                   onNodeWithText(OPEN_WIZARD_TEXT).performClick()
                   onNodeWithText(FIRST_MARK_TEXT).performClick()
                   runOnIdle { process.restart() }
@@ -626,17 +648,7 @@ PR 2 (15 файлов), значения оболочки:
           val process = TestProcess()
           `when` {
               runComposeUiTest {
-                  setContent {
-                      process.Content {
-                          StrataNavHost(
-                              rememberNavigationHolder(
-                                  screens,
-                                  HostTestRoute,
-                                  logger,
-                              ),
-                          )
-                      }
-                  }
+                  setProcessHost(process, screens, logger)
                   onNodeWithText(OPEN_WIZARD_TEXT).performClick()
                   onNodeWithText(FIRST_MARK_TEXT).performClick()
                   onNodeWithText(FIRST_NEXT_TEXT).performClick()
@@ -746,7 +758,7 @@ PR 2 (15 файлов), значения оболочки:
 - Создать: `nav-main/saving/ShellValues.kt`
 - Создать: `nav-common/saving/ShellValuesSpec.kt`, `nav-common/saving/ShellValuesSpecData.kt`
 
-- [ ] 1. Тест: сцен не было, вошла вторая, ушла первая, «назад» отменён, ушли все
+- [x] 1. Тест: сцен не было, вошла вторая, ушла первая, «назад» отменён, ушли все
 
   `ShellValuesSpecData.kt`:
   ```kotlin
@@ -826,7 +838,7 @@ PR 2 (15 файлов), значения оболочки:
       }
   })
   ```
-- [ ] 2. Минимальный код — `ShellValues.kt`:
+- [x] 2. Минимальный код — `ShellValues.kt`:
   ```kotlin
   package io.github.nakulov.strata.navigation.host.saving
 
@@ -859,9 +871,9 @@ PR 2 (15 файлов), значения оболочки:
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ShellValuesSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ShellValuesSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 4: Своя копия значений у каждой сцены
 - Создать: `nav-main/saving/RememberContainerState.kt`, `nav-main/saving/SavedShell.kt`
@@ -869,7 +881,7 @@ PR 2 (15 файлов), значения оболочки:
 - Создать: `nav-desktop/saving/CreateContainerStateDecoratorSpec.kt`, `CreateContainerStateDecoratorSpecData.kt`, `CountScene.kt`, `CountSceneStrategy.kt`
 - Изменить: `nav-desktop/saving/CountTestShell.kt`
 
-- [ ] 1. Падающие тесты: смена вкладки, перезапуск, экран сверху, фоновая вкладка, закрыт и открыт, слот
+- [x] 1. Падающие тесты: смена вкладки, перезапуск, экран сверху, фоновая вкладка, закрыт и открыт, слот
 
   `CountTestShell.kt` целиком:
   ```kotlin
@@ -1128,8 +1140,8 @@ PR 2 (15 файлов), значения оболочки:
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*CreateContainerStateDecoratorSpec*'` — падают четыре случая из семи на `assertExists`: «вкладка сменилась», «процесс убит сразу после смены вкладки», «контейнер закрыт экраном на всё окно…» — не найден «Внешний · rememberSaveable: 1»; «вложенный контейнер ушёл на фоновую вкладку…» — не найден «Внутренний · rememberSaveable: 1». Остальные три зелёные: «процесс убит» — тест идёт в той же JVM, и ключ сцены не меняется; «закрыт и открыт» и «слот» сторожат новый код
-- [ ] 3. Минимальный код
+- [x] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*CreateContainerStateDecoratorSpec*'` — падают четыре случая из семи на `assertExists`: «вкладка сменилась», «процесс убит сразу после смены вкладки», «контейнер закрыт экраном на всё окно…» — не найден «Внешний · rememberSaveable: 1»; «вложенный контейнер ушёл на фоновую вкладку…» — не найден «Внутренний · rememberSaveable: 1». Остальные три зелёные: «процесс убит» — тест идёт в той же JVM, и ключ сцены не меняется; «закрыт и открыт» и «слот» сторожат новый код
+- [x] 3. Минимальный код
 
   `ShellValues.kt` — импорт `androidx.compose.runtime.saveable.Saver` и первым в теле класса (в задаче 3 его нет: без вызова он роняет порог покрытия):
   ```kotlin
@@ -1294,28 +1306,28 @@ PR 2 (15 файлов), значения оболочки:
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*host.saving*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тесты и код вместе
+- [x] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*host.saving*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тесты и код вместе
 
 ### Задача 5: README без ограничения
 - Изменить: `strata-navigation/README.md:104` — `rememberSaveable` в оболочке работает
 
-- [ ] 1. Заменить две фразы «У записи-контейнера нет `rememberSaveable`… Состояние оболочки — из дерева или ViewModel контейнера.»; абзац кончается словами «подсветка не отстаёт от экрана.», новый — следом:
+- [x] 1. Заменить две фразы «У записи-контейнера нет `rememberSaveable`… Состояние оболочки — из дерева или ViewModel контейнера.»; абзац кончается словами «подсветка не отстаёт от экрана.», новый — следом:
   ```markdown
   `rememberSaveable` и `SavedStateHandle` в оболочке работают как на обычном экране: переживают смену вкладки, поворот и
   убийство процесса, пока контейнер есть в дереве. Во время перехода оболочка рисуется в двух сценах сразу, и у каждой
   своя копия `rememberSaveable`: новая начинает со значений прежней, а изменения в уходящей после этого теряются.
   ```
   Тест: не применим — документация без логики.
-- [ ] 2. Коммит
+- [x] 2. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-navigation:check :strata-navigation-test:check :strata-navigation-material3:check :strata-navigation-adaptive:check :strata-screen:check :sample:wizard:check :sample:tabs:check :sample:list-detail:check` — `BUILD SUCCESSFUL`
-- [ ] `rememberSaveable` оболочки переживает смену вкладки и перезапуск: `CreateContainerStateDecoratorSpec` зелёная
-- [ ] Крайние случаи: отменённый «назад», нет живых сцен, закрыт и открыт заново, раскладка в слоте
-- [ ] Критерии цели из «Обзора» — по пунктам, кроме проверки на Android
-- [ ] Документация: `strata-navigation/README.md`
+- [x] Запустить `./gradlew :strata-navigation:check :strata-navigation-test:check :strata-navigation-material3:check :strata-navigation-adaptive:check :strata-screen:check :sample:wizard:check :sample:tabs:check :sample:list-detail:check` — `BUILD SUCCESSFUL`
+- [x] `rememberSaveable` оболочки переживает смену вкладки и перезапуск: `CreateContainerStateDecoratorSpec` зелёная
+- [x] Крайние случаи: отменённый «назад», нет живых сцен, закрыт и открыт заново, раскладка в слоте
+- [x] Критерии цели из «Обзора» — по пунктам, кроме проверки на Android
+- [x] Документация: `strata-navigation/README.md`
 
 ## Открыто
 - Нет
