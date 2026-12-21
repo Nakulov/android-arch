@@ -103,7 +103,7 @@
   - [x] Задача 2: SCREEN-7 и README навигации без исключения для View
   - [x] Приёмка
 - PR 2: View Activity рисует стек через `StackSlot`
-  - [ ] Задача 3: область стека `StackSlot`
+  - [x] Задача 3: область стека `StackSlot`
   - [ ] Задача 4: View оплаты рисует стек через `StackSlot`
   - [ ] Задача 5: View сессии рисует стек через `StackSlot`
   - [ ] Задача 6: `StrataActivity` собирает стек и отдаёт его View
@@ -397,7 +397,7 @@ PR 2 идёт после слияния PR 1: задача 6 дописывае�
 
 Тест: не применим — `fun interface` без логики; SAM-заглушку `StackSlot { … }` компилируют и рисуют спеки задач 4–5.
 
-- [ ] 1. Создать `StackSlot.kt`:
+- [x] 1. Создать `StackSlot.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.view
 
@@ -422,9 +422,9 @@ PR 2 идёт после слияния PR 1: задача 6 дописывае�
       public fun Content(modifier: Modifier)
   }
   ```
-- [ ] 2. Запустить `./gradlew :strata-screen:updateLegacyAbi` — `BUILD SUCCESSFUL`; в обоих дампах появился класс `io/github/nakulov/strata/screen/view/StackSlot`
-- [ ] 3. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит — код и дампы вместе: «Область стека StackSlot для View Activity»
+- [x] 2. Запустить `./gradlew :strata-screen:updateLegacyAbi` — `BUILD SUCCESSFUL`; в обоих дампах появился класс `io/github/nakulov/strata/screen/view/StackSlot`
+- [x] 3. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит — код и дампы вместе: «Область стека StackSlot для View Activity»
 
 ### Задача 4: View оплаты рисует стек через `StackSlot`
 - Изменить: `sample/payment/src/commonMain/kotlin/io/github/nakulov/strata/sample/payment/main/view/PaymentView.kt:27,43` — `StackSlot` вместо `NavigationHolder`
