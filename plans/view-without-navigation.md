@@ -104,7 +104,7 @@
   - [x] Приёмка
 - PR 2: View Activity рисует стек через `StackSlot`
   - [x] Задача 3: область стека `StackSlot`
-  - [ ] Задача 4: View оплаты рисует стек через `StackSlot`
+  - [x] Задача 4: View оплаты рисует стек через `StackSlot`
   - [ ] Задача 5: View сессии рисует стек через `StackSlot`
   - [ ] Задача 6: `StrataActivity` собирает стек и отдаёт его View
   - [ ] Приёмка
@@ -436,7 +436,7 @@ PR 2 идёт после слияния PR 1: задача 6 дописывае�
 
 Рефакторинг — как новый код: спека под новую сигнатуру с прежними проверками; текст экрана подтверждения заменяет текст заглушки. Правило TEST-1 — в этой задаче: здесь появляется первая заглушка, которую оно разрешает.
 
-- [ ] 0. Правило проекта для заглушки.
+- [x] 0. Правило проекта для заглушки.
 
   `docs/project/testing.md` — создать:
   ```markdown
@@ -456,7 +456,7 @@ PR 2 идёт после слияния PR 1: задача 6 дописывае�
   ```markdown
   | пишешь или правишь спеку Kotlin | [testing.md](testing.md) | — |
   ```
-- [ ] 1. Тест под новую сигнатуру.
+- [x] 1. Тест под новую сигнатуру.
 
   `PaymentViewSpecData.kt` — целиком:
   ```kotlin
@@ -532,7 +532,7 @@ PR 2 идёт после слияния PR 1: задача 6 дописывае�
   })
   ```
   `Dispatchers.setMain` уходит: он был нужен экрану подтверждения из настоящего стека, заглушка `Main` не требует. Упал на `Module with the Main dispatcher is missing` — вернуть `Dispatchers.setMain(UnconfinedTestDispatcher())` и `afterSpec { Dispatchers.resetMain() }` с прежними импортами и комментарием «Main нужен StrataView и viewModelScope; на десктопе его нет — подмена до теста.».
-- [ ] 2. Минимальный код.
+- [x] 2. Минимальный код.
 
   `PaymentView.kt` — целиком:
   ```kotlin
@@ -589,9 +589,9 @@ PR 2 идёт после слияния PR 1: задача 6 дописывае�
           return PaymentView(StackSlot { modifier -> StrataNavHost(holder, modifier) })
       }
   ```
-- [ ] 3. Запустить `./gradlew :sample:payment:desktopTest --tests '*PaymentViewSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:payment:check` — `BUILD SUCCESSFUL`; `PaymentScreensSpec` проходит без изменений, `androidMain` с `PaymentActivity` компилируется
-- [ ] 5. Коммит — тест, код и правило TEST-1 вместе: «View оплаты рисует стек через StackSlot»
+- [x] 3. Запустить `./gradlew :sample:payment:desktopTest --tests '*PaymentViewSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:payment:check` — `BUILD SUCCESSFUL`; `PaymentScreensSpec` проходит без изменений, `androidMain` с `PaymentActivity` компилируется
+- [x] 5. Коммит — тест, код и правило TEST-1 вместе: «View оплаты рисует стек через StackSlot»
 
 ### Задача 5: View сессии рисует стек через `StackSlot`
 - Изменить: `sample/session/src/commonMain/kotlin/io/github/nakulov/strata/sample/session/main/view/SessionView.kt:37-51` — `StackSlot` вместо `holder` и `sceneStrategiesSupplier`
