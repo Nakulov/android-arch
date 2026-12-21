@@ -101,7 +101,7 @@
 - PR 1: View списка не знает о маршрутах
   - [x] Задача 1: номер открытого элемента читает экран
   - [x] Задача 2: SCREEN-7 и README навигации без исключения для View
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 2: View Activity рисует стек через `StackSlot`
   - [ ] Задача 3: область стека `StackSlot`
   - [ ] Задача 4: View оплаты рисует стек через `StackSlot`
@@ -379,12 +379,12 @@
 - [x] 4. Коммит: «SCREEN-7 и README навигации: маршрут до View не доходит»
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Запустить `! grep -rq "io.github.nakulov.strata.navigation" sample/list-detail/src/commonMain/kotlin/io/github/nakulov/strata/sample/list/detail/list/view` — код выхода 0
-- [ ] Запустить `! grep -rqE "LocalRoutesAbove|Route\b" sample/list-detail/src/commonMain/kotlin/io/github/nakulov/strata/sample/list/detail/list/view` — код выхода 0
-- [ ] Что даёт этот PR — проверено: View списка не импортирует навигацию, подсветку даёт экран
-- [ ] Крайние случаи обработаны: открытого элемента нет и вне хоста — `null`, подсветки нет; над деталью открыты настройки — `LocalRoutesAbove` содержит деталь, подсветка остаётся (`ListDetailScreensSpec`)
-- [ ] Документация: SCREEN-7, `strata-navigation/README.md` — обновлены в задаче 2
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Запустить `! grep -rq "io.github.nakulov.strata.navigation" sample/list-detail/src/commonMain/kotlin/io/github/nakulov/strata/sample/list/detail/list/view` — код выхода 0
+- [x] Запустить `! grep -rqE "LocalRoutesAbove|Route\b" sample/list-detail/src/commonMain/kotlin/io/github/nakulov/strata/sample/list/detail/list/view` — код выхода 0
+- [x] Что даёт этот PR — проверено: View списка не импортирует навигацию, подсветку даёт экран
+- [x] Крайние случаи обработаны: открытого элемента нет и вне хоста — `null`, подсветки нет; над деталью открыты настройки — `LocalRoutesAbove` содержит деталь, подсветка остаётся (`ListDetailScreensSpec`)
+- [x] Документация: SCREEN-7, `strata-navigation/README.md` — обновлены в задаче 2
 
 ## PR 2: View Activity рисует стек через `StackSlot`
 **Объём:** `strata-screen` — `StackSlot.kt`, `StrataActivity.kt`, два дампа `.api`, `README.md`; `sample/payment` — `PaymentActivity.kt`, `PaymentView.kt`, `PaymentViewSpec.kt`, `PaymentViewSpecData.kt`; `sample/session` — `SessionView.kt`, `SessionViewSpec.kt`, `SessionViewSpecData.kt`; `sample/app-android` — `MainActivity.kt`; `docs/project/screen-layout.md`, `docs/project/testing.md`, `docs/project/README.md`; ≈ 16 файлов
