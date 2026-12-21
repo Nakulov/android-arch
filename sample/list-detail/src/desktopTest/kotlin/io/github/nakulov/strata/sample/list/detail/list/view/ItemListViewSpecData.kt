@@ -7,6 +7,8 @@ import io.github.nakulov.strata.sample.list.detail.list.view.model.ItemListViewS
 const val LOW_WINDOW_WIDTH = 614
 const val LOW_WINDOW_HEIGHT = 280
 const val LAST_ITEM_TEXT = "Открыть элемент 5"
+const val SECOND_ROW_TEXT = "Открыть элемент 2"
+const val SECOND_ITEM = 2
 const val THIRD_ITEM = 3
 const val FOURTH_ITEM = 4
 const val FIFTH_ITEM = 5
@@ -16,7 +18,7 @@ internal fun makeFiveItemsViewState(): ItemListViewState {
         title = "Первый список",
         items = listOf(
             1,
-            2,
+            SECOND_ITEM,
             THIRD_ITEM,
             FOURTH_ITEM,
             FIFTH_ITEM,

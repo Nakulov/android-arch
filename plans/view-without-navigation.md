@@ -99,9 +99,9 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: View списка не знает о маршрутах
-  - [ ] Задача 1: номер открытого элемента читает экран
-  - [ ] Задача 2: SCREEN-7 и README навигации без исключения для View
-  - [ ] Приёмка
+  - [x] Задача 1: номер открытого элемента читает экран
+  - [x] Задача 2: SCREEN-7 и README навигации без исключения для View
+  - [x] Приёмка
 - PR 2: View Activity рисует стек через `StackSlot`
   - [ ] Задача 3: область стека `StackSlot`
   - [ ] Задача 4: View оплаты рисует стек через `StackSlot`
@@ -123,7 +123,7 @@
 
 Рефакторинг с новым параметром — как новый код: спека под новую сигнатуру не компилируется на старом коде.
 
-- [ ] 1. Тест: прежний случай прокрутки под новую сигнатуру; «открыт второй элемент» — выбрана ровно строка 2; «открытого элемента нет» — выбранных строк нет.
+- [x] 1. Тест: прежний случай прокрутки под новую сигнатуру; «открыт второй элемент» — выбрана ровно строка 2; «открытого элемента нет» — выбранных строк нет.
 
   `ItemListViewSpecData.kt` — целиком:
   ```kotlin
@@ -233,7 +233,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код: View получает функцию номера, экран читает маршруты.
+- [x] 2. Минимальный код: View получает функцию номера, экран читает маршруты.
 
   `ItemListView.kt` — целиком:
   ```kotlin
@@ -340,9 +340,9 @@
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*ItemListViewSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`; `ListDetailScreensSpec` (подсветка через хост) проходит без изменений
-- [ ] 5. Коммит — тест и код вместе: «Номер открытого элемента списка читает экран, а не View»
+- [x] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*ItemListViewSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`; `ListDetailScreensSpec` (подсветка через хост) проходит без изменений
+- [x] 5. Коммит — тест и код вместе: «Номер открытого элемента списка читает экран, а не View»
 
 ### Задача 2: SCREEN-7 и README навигации без исключения для View
 - Изменить: `docs/project/screen-layout.md:114` — уточнение SCREEN-7 про `Route`
@@ -350,12 +350,12 @@
 
 Тест: не применим — правка документации без логики; проверки языка — тоже не применимы.
 
-- [ ] 1. `docs/project/screen-layout.md` — после строки `Пакет может пропустить соседа, но не зависеть от того, кто левее. Экраны одного модуля тоже не образуют цикл.` добавить:
+- [x] 1. `docs/project/screen-layout.md` — после строки `Пакет может пропустить соседа, но не зависеть от того, кто левее. Экраны одного модуля тоже не образуют цикл.` добавить:
   ```markdown
   - `Route`, в том числе соседнего экрана, до View не доходит. Что View нужно из навигации, читает `Screen` и передаёт готовым значением: номер открытого элемента — функцией `@Composable () -> Int?`.
   - Исключение — View оболочки контейнера (`StrataContainerView`): вкладки и активную вкладку она получает маршрутами из `ContainerScope` и по ним подписывает и переключает вкладки.
   ```
-- [ ] 2. `strata-navigation/README.md` — заменить абзацы от `Открытый элемент список подсвечивает по \`LocalRoutesAbove\`` до `Вне хоста (превью, тест экрана) — пустой список.` включительно на:
+- [x] 2. `strata-navigation/README.md` — заменить абзацы от `Открытый элемент список подсвечивает по \`LocalRoutesAbove\`` до `Вне хоста (превью, тест экрана) — пустой список.` включительно на:
   ````markdown
   Открытый элемент список подсвечивает по `LocalRoutesAbove` — маршрутам над собой в своём стеке. Читает их тот, кто
   связывает экран с навигацией, — экран, а не View: View получает готовый номер.
@@ -375,16 +375,16 @@
   хоста (превью, тест экрана) — пустой список, подсветки нет. Маршруты во View получает только оболочка контейнера:
   вкладки и активную вкладку ей даёт `ContainerScope`.
   ````
-- [ ] 3. Запустить `grep -n "осознанное исключение" strata-navigation/README.md` — вывода нет, код выхода 1
-- [ ] 4. Коммит: «SCREEN-7 и README навигации: маршрут до View не доходит»
+- [x] 3. Запустить `grep -n "то же осознанное исключение" strata-navigation/README.md` — вывода нет, код выхода 1
+- [x] 4. Коммит: «SCREEN-7 и README навигации: маршрут до View не доходит»
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Запустить `! grep -rq "io.github.nakulov.strata.navigation" sample/list-detail/src/commonMain/kotlin/io/github/nakulov/strata/sample/list/detail/list/view` — код выхода 0
-- [ ] Запустить `! grep -rqE "LocalRoutesAbove|Route\b" sample/list-detail/src/commonMain/kotlin/io/github/nakulov/strata/sample/list/detail/list/view` — код выхода 0
-- [ ] Что даёт этот PR — проверено: View списка не импортирует навигацию, подсветку даёт экран
-- [ ] Крайние случаи обработаны: открытого элемента нет и вне хоста — `null`, подсветки нет; над деталью открыты настройки — `LocalRoutesAbove` содержит деталь, подсветка остаётся (`ListDetailScreensSpec`)
-- [ ] Документация: SCREEN-7, `strata-navigation/README.md` — обновлены в задаче 2
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Запустить `! grep -rq "io.github.nakulov.strata.navigation" sample/list-detail/src/commonMain/kotlin/io/github/nakulov/strata/sample/list/detail/list/view` — код выхода 0
+- [x] Запустить `! grep -rqE "LocalRoutesAbove|Route\b" sample/list-detail/src/commonMain/kotlin/io/github/nakulov/strata/sample/list/detail/list/view` — код выхода 0
+- [x] Что даёт этот PR — проверено: View списка не импортирует навигацию, подсветку даёт экран
+- [x] Крайние случаи обработаны: открытого элемента нет и вне хоста — `null`, подсветки нет; над деталью открыты настройки — `LocalRoutesAbove` содержит деталь, подсветка остаётся (`ListDetailScreensSpec`)
+- [x] Документация: SCREEN-7, `strata-navigation/README.md` — обновлены в задаче 2
 
 ## PR 2: View Activity рисует стек через `StackSlot`
 **Объём:** `strata-screen` — `StackSlot.kt`, `StrataActivity.kt`, два дампа `.api`, `README.md`; `sample/payment` — `PaymentActivity.kt`, `PaymentView.kt`, `PaymentViewSpec.kt`, `PaymentViewSpecData.kt`; `sample/session` — `SessionView.kt`, `SessionViewSpec.kt`, `SessionViewSpecData.kt`; `sample/app-android` — `MainActivity.kt`; `docs/project/screen-layout.md`, `docs/project/testing.md`, `docs/project/README.md`; ≈ 16 файлов

@@ -4,6 +4,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -21,9 +24,9 @@ class ItemListViewSpec : BehaviorSpec({
     isolationMode = IsolationMode.InstancePerRoot
 
     val actions = mockk<ItemListActions>(relaxUnitFun = true)
-    val view = ItemListView()
 
     given(name = "пять элементов в низком окне") {
+        val view = ItemListView(openItemIdSupplier = { null })
         `when` {
             runComposeUiTest {
                 setContent {
@@ -36,6 +39,33 @@ class ItemListViewSpec : BehaviorSpec({
                 waitForIdle()
                 then {
                     verifySequence { actions.openItem(id = FIFTH_ITEM) }
+                }
+            }
+        }
+    }
+
+    given(name = "открыт второй элемент") {
+        val view = ItemListView(openItemIdSupplier = { SECOND_ITEM })
+        `when` {
+            runComposeUiTest {
+                setContent { view.Content(state = makeFiveItemsViewState(), actions = actions) }
+                waitForIdle()
+                then {
+                    // onNode падает, если выбранных строк больше одной.
+                    onNode(isSelected()).assertTextEquals(SECOND_ROW_TEXT)
+                }
+            }
+        }
+    }
+
+    given(name = "открытого элемента нет") {
+        val view = ItemListView(openItemIdSupplier = { null })
+        `when` {
+            runComposeUiTest {
+                setContent { view.Content(state = makeFiveItemsViewState(), actions = actions) }
+                waitForIdle()
+                then {
+                    onAllNodes(isSelected()).assertCountEquals(expectedSize = 0)
                 }
             }
         }
