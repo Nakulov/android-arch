@@ -105,7 +105,7 @@
 - PR 2: View Activity рисует стек через `StackSlot`
   - [x] Задача 3: область стека `StackSlot`
   - [x] Задача 4: View оплаты рисует стек через `StackSlot`
-  - [ ] Задача 5: View сессии рисует стек через `StackSlot`
+  - [x] Задача 5: View сессии рисует стек через `StackSlot`
   - [ ] Задача 6: `StrataActivity` собирает стек и отдаёт его View
   - [ ] Приёмка
 
@@ -601,7 +601,7 @@ PR 2 идёт после слияния PR 1: задача 6 дописывае�
 
 Рефакторинг — как новый код, как в задаче 4.
 
-- [ ] 1. Тест под новую сигнатуру.
+- [x] 1. Тест под новую сигнатуру.
 
   `SessionViewSpecData.kt` — целиком:
   ```kotlin
@@ -673,7 +673,7 @@ PR 2 идёт после слияния PR 1: задача 6 дописывае�
       val view = SessionView(makeStackSlot())
   ```
   и в случаях «вход не выполнен, нажато «Войти»» (строка 59) и «попап ошибки закрыт кнопкой» (строка 106) заменить `onNodeWithText(LOGIN_TITLE_TEXT).assertExists()` на `onNodeWithText(STACK_TEXT).assertExists()`. Остальные случаи не меняются. `Dispatchers.setMain` уходит, как в задаче 4; упал на `Module with the Main dispatcher is missing` — вернуть с прежним комментарием «Main нужен экрану входа под панелью; на десктопе его нет — подмена до теста, как в CounterScreenSpec.».
-- [ ] 2. Минимальный код.
+- [x] 2. Минимальный код.
 
   `SessionView.kt` — заменить строки 1–55 (импорты, комментарий, объявление класса и `Content`) на:
   ```kotlin
@@ -741,9 +741,9 @@ PR 2 идёт после слияния PR 1: задача 6 дописывае�
           )
       }
   ```
-- [ ] 3. Запустить `./gradlew :sample:session:desktopTest --tests '*SessionViewSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:session:check :sample:app-android:compileDebugKotlin` — `BUILD SUCCESSFUL`; `SessionScreensSpec` проходит без изменений
-- [ ] 5. Коммит — тест и код вместе: «View сессии рисует стек через StackSlot»
+- [x] 3. Запустить `./gradlew :sample:session:desktopTest --tests '*SessionViewSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:session:check :sample:app-android:compileDebugKotlin` — `BUILD SUCCESSFUL`; `SessionScreensSpec` проходит без изменений
+- [x] 5. Коммит — тест и код вместе: «View сессии рисует стек через StackSlot»
 
 ### Задача 6: `StrataActivity` собирает стек и отдаёт его View
 - Изменить: `strata-screen/src/androidMain/kotlin/io/github/nakulov/strata/screen/host/StrataActivity.kt:25-58,83,120,136` — `createView(stack)`, `createSceneStrategies()`, `transitions`, сборка `StackSlot`, KDoc и пример

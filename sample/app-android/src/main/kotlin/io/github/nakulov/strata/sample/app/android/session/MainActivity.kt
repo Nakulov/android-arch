@@ -3,6 +3,7 @@ package io.github.nakulov.strata.sample.app.android.session
 import io.github.nakulov.strata.navigation.Route
 import io.github.nakulov.strata.navigation.adaptive.scene.rememberListDetailStrategy
 import io.github.nakulov.strata.navigation.holder.NavigationHolder
+import io.github.nakulov.strata.navigation.host.StrataNavHost
 import io.github.nakulov.strata.navigation.material3.scene.rememberBottomSheetStrategy
 import io.github.nakulov.strata.navigation.screen.Screens
 import io.github.nakulov.strata.sample.app.android.navigation.createDemoScreens
@@ -19,6 +20,7 @@ import io.github.nakulov.strata.screen.host.ActivityCloser
 import io.github.nakulov.strata.screen.host.StrataActivity
 import io.github.nakulov.strata.screen.log.StrataScreenLogger
 import io.github.nakulov.strata.screen.news.NoEvents
+import io.github.nakulov.strata.screen.view.StackSlot
 import io.github.nakulov.strata.screen.view.StrataView
 
 // Каталог примеров — задача #11; пока Activity показывает список примеров под панелью сессии.
@@ -54,8 +56,13 @@ class MainActivity : StrataActivity<SessionViewState, NoEvents, SessionActions, 
 
     override fun createView(holder: NavigationHolder): StrataView<SessionViewState, NoEvents, SessionActions> {
         return SessionView(
-            holder,
-            sceneStrategiesSupplier = { listOf(rememberListDetailStrategy(), rememberBottomSheetStrategy()) },
+            StackSlot { modifier ->
+                StrataNavHost(
+                    holder,
+                    modifier = modifier,
+                    sceneStrategies = listOf(rememberListDetailStrategy(), rememberBottomSheetStrategy()),
+                )
+            },
         )
     }
 }

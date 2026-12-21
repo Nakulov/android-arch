@@ -14,12 +14,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import androidx.navigation3.scene.SceneStrategy
-import io.github.nakulov.strata.navigation.Route
-import io.github.nakulov.strata.navigation.holder.NavigationHolder
-import io.github.nakulov.strata.navigation.host.StrataNavHost
 import io.github.nakulov.strata.sample.session.main.view.model.SessionViewState
 import io.github.nakulov.strata.screen.news.NoEvents
+import io.github.nakulov.strata.screen.view.StackSlot
 import io.github.nakulov.strata.screen.view.StrataView
 
 private const val BAR_PADDING = 8
@@ -32,11 +29,10 @@ private const val PAY = "Оплатить заказ"
 private const val DISMISS_ERROR = "Закрыть"
 
 // View Activity: панель сессии и журнал, стек под ними, попап ошибки поверх всего. Попап — не запись стека:
-// экраны под ним видны и onHidden не получают; касание вне попапа закрывает его. Стратегии сцен передаёт
-// приложение: они нужны его экранам, а не сессии.
+// экраны под ним видны и onHidden не получают; касание вне попапа закрывает его. Способы показа стека задаёт
+// Activity приложения: они нужны её экранам, а не сессии.
 class SessionView(
-    private val holder: NavigationHolder,
-    private val sceneStrategiesSupplier: @Composable () -> List<SceneStrategy<Route>>,
+    private val stack: StackSlot,
 ) : StrataView<SessionViewState, NoEvents, SessionActions>() {
 
     @Composable
@@ -44,11 +40,7 @@ class SessionView(
         Box(modifier = Modifier.fillMaxSize()) {
             Column(modifier = Modifier.fillMaxSize()) {
                 SessionBar(state, actions)
-                StrataNavHost(
-                    holder,
-                    modifier = Modifier.weight(weight = 1f),
-                    sceneStrategies = sceneStrategiesSupplier(),
-                )
+                stack.Content(modifier = Modifier.weight(weight = 1f))
             }
             state.error?.let { message -> ErrorPopup(message, actions) }
         }
