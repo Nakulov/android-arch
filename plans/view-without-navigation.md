@@ -107,7 +107,7 @@
   - [x] Задача 4: View оплаты рисует стек через `StackSlot`
   - [x] Задача 5: View сессии рисует стек через `StackSlot`
   - [x] Задача 6: `StrataActivity` собирает стек и отдаёт его View
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Ручная проверка на десктопе и эмуляторе — раздел «После завершения».
@@ -849,13 +849,13 @@ PR 2 идёт после слияния PR 1: задача 6 дописывае�
 - [x] 8. Коммит — код, дамп и документация вместе: «StrataActivity собирает стек и отдаёт его View через StackSlot»
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `! grep -rq "io.github.nakulov.strata.navigation" sample/payment/src/commonMain/kotlin/io/github/nakulov/strata/sample/payment/main/view sample/session/src/commonMain/kotlin/io/github/nakulov/strata/sample/session/main/view sample/list-detail/src/commonMain/kotlin/io/github/nakulov/strata/sample/list/detail/list/view` — код выхода 0
-- [ ] Что даёт этот PR — проверено: View оплаты и сессии получают `StackSlot`, стек собирает `StrataActivity`
-- [ ] Крайние случаи обработаны: пустые `createSceneStrategies()` — стек на всё окно (по умолчанию у `PaymentActivity`); поворот — `createView(stack)` в каждом `onCreate`, holder прежний
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам
-- [ ] Документация: `strata-screen/README.md`, KDoc `StrataActivity` и `StackSlot`, SCREEN-7 — обновлены в задачах 3 и 6; TEST-1 и строка `docs/project/README.md` — в задаче 4
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] Запустить `! grep -rq "io.github.nakulov.strata.navigation" sample/payment/src/commonMain/kotlin/io/github/nakulov/strata/sample/payment/main/view sample/session/src/commonMain/kotlin/io/github/nakulov/strata/sample/session/main/view sample/list-detail/src/commonMain/kotlin/io/github/nakulov/strata/sample/list/detail/list/view` — код выхода 0
+- [x] Что даёт этот PR — проверено: View оплаты и сессии получают `StackSlot`, стек собирает `StrataActivity`
+- [x] Крайние случаи обработаны: пустые `createSceneStrategies()` — стек на всё окно (по умолчанию у `PaymentActivity`); поворот — `createView(stack)` в каждом `onCreate`, holder прежний
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам
+- [x] Документация: `strata-screen/README.md`, KDoc `StrataActivity` и `StackSlot`, SCREEN-7 — обновлены в задачах 3 и 6; TEST-1 и строка `docs/project/README.md` — в задаче 4
 
 ## Открыто
 - Нет
