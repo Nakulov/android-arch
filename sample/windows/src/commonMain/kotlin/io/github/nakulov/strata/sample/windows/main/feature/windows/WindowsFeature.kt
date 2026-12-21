@@ -7,7 +7,7 @@ import io.github.nakulov.strata.sample.windows.main.feature.windows.model.Window
 import io.github.nakulov.strata.sample.windows.main.feature.windows.saving.WindowsSaver
 import io.github.nakulov.strata.sample.windows.main.router.WindowsNavigation
 
-private const val INITIAL_TEXT = "Esc в поле ввода не уводит назад"
+private const val INITIAL_TEXT = "Esc в поле ввода уводит назад — поведение Compose Multiplatform"
 private const val FIRST_PAGE = 1
 
 // Фича главного экрана: хранит текст поля ввода; диалог, страница и новое окно — News в Router.
