@@ -2,7 +2,6 @@ package io.github.nakulov.strata.sample.payment.main
 
 import io.github.nakulov.strata.navigation.Route
 import io.github.nakulov.strata.navigation.holder.NavigationHolder
-import io.github.nakulov.strata.navigation.host.StrataNavHost
 import io.github.nakulov.strata.navigation.screen.Screens
 import io.github.nakulov.strata.sample.payment.confirm.router.ConfirmRoute
 import io.github.nakulov.strata.sample.payment.main.feature.payment.PaymentFeature
@@ -40,7 +39,7 @@ internal class PaymentActivity :
         return PaymentRouter(closer, logger)
     }
 
-    override fun createView(holder: NavigationHolder): StrataView<PaymentViewState, NoEvents, PaymentActions> {
-        return PaymentView(StackSlot { modifier -> StrataNavHost(holder, modifier) })
+    override fun createView(stack: StackSlot): StrataView<PaymentViewState, NoEvents, PaymentActions> {
+        return PaymentView(stack)
     }
 }

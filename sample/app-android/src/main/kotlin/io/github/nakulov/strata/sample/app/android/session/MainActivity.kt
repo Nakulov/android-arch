@@ -1,9 +1,10 @@
 package io.github.nakulov.strata.sample.app.android.session
 
+import androidx.compose.runtime.Composable
+import androidx.navigation3.scene.SceneStrategy
 import io.github.nakulov.strata.navigation.Route
 import io.github.nakulov.strata.navigation.adaptive.scene.rememberListDetailStrategy
 import io.github.nakulov.strata.navigation.holder.NavigationHolder
-import io.github.nakulov.strata.navigation.host.StrataNavHost
 import io.github.nakulov.strata.navigation.material3.scene.rememberBottomSheetStrategy
 import io.github.nakulov.strata.navigation.screen.Screens
 import io.github.nakulov.strata.sample.app.android.navigation.createDemoScreens
@@ -54,15 +55,12 @@ class MainActivity : StrataActivity<SessionViewState, NoEvents, SessionActions, 
         )
     }
 
-    override fun createView(holder: NavigationHolder): StrataView<SessionViewState, NoEvents, SessionActions> {
-        return SessionView(
-            StackSlot { modifier ->
-                StrataNavHost(
-                    holder,
-                    modifier = modifier,
-                    sceneStrategies = listOf(rememberListDetailStrategy(), rememberBottomSheetStrategy()),
-                )
-            },
-        )
+    override fun createView(stack: StackSlot): StrataView<SessionViewState, NoEvents, SessionActions> {
+        return SessionView(stack)
+    }
+
+    @Composable
+    override fun createSceneStrategies(): List<SceneStrategy<Route>> {
+        return listOf(rememberListDetailStrategy(), rememberBottomSheetStrategy())
     }
 }

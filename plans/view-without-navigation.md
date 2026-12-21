@@ -106,7 +106,7 @@
   - [x] Задача 3: область стека `StackSlot`
   - [x] Задача 4: View оплаты рисует стек через `StackSlot`
   - [x] Задача 5: View сессии рисует стек через `StackSlot`
-  - [ ] Задача 6: `StrataActivity` собирает стек и отдаёт его View
+  - [x] Задача 6: `StrataActivity` собирает стек и отдаёт его View
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -755,7 +755,7 @@ PR 2 идёт после слияния PR 1: задача 6 дописывае�
 
 Тест: не применим — автотеста на `StrataActivity` нет (ограничение плана); сборку проверяют `check` модулей и компиляция `app-android`, поведение — ручная проверка из «После завершения».
 
-- [ ] 1. `StrataActivity.kt`:
+- [x] 1. `StrataActivity.kt`:
   - импорты добавить: `androidx.compose.runtime.Composable`, `androidx.navigation3.scene.SceneStrategy`, `io.github.nakulov.strata.navigation.host.StrataNavHost`, `io.github.nakulov.strata.navigation.host.StrataTransitions`, `io.github.nakulov.strata.screen.view.StackSlot`;
   - в KDoc класса раздел «Как работает» — заменить строку `Всё связано до первой отрисовки, поэтому News работают сразу. Стек экранов View рисует сама через \`StrataNavHost\`.` на:
     ```kotlin
@@ -809,13 +809,13 @@ PR 2 идёт после слияния PR 1: задача 6 дописывае�
             }
         }
     ```
-- [ ] 2. `PaymentActivity.kt` — заменить `createView` на код ниже, убрать импорт `io.github.nakulov.strata.navigation.host.StrataNavHost` (импорт `StackSlot` остаётся из задачи 4):
+- [x] 2. `PaymentActivity.kt` — заменить `createView` на код ниже, убрать импорт `io.github.nakulov.strata.navigation.host.StrataNavHost` (импорт `StackSlot` остаётся из задачи 4):
   ```kotlin
       override fun createView(stack: StackSlot): StrataView<PaymentViewState, NoEvents, PaymentActions> {
           return PaymentView(stack)
       }
   ```
-- [ ] 3. `MainActivity.kt` — заменить `createView` на код ниже, убрать импорт `io.github.nakulov.strata.navigation.host.StrataNavHost`, добавить `androidx.compose.runtime.Composable`, `androidx.navigation3.scene.SceneStrategy`:
+- [x] 3. `MainActivity.kt` — заменить `createView` на код ниже, убрать импорт `io.github.nakulov.strata.navigation.host.StrataNavHost`, добавить `androidx.compose.runtime.Composable`, `androidx.navigation3.scene.SceneStrategy`:
   ```kotlin
       override fun createView(stack: StackSlot): StrataView<SessionViewState, NoEvents, SessionActions> {
           return SessionView(stack)
@@ -826,7 +826,7 @@ PR 2 идёт после слияния PR 1: задача 6 дописывае�
           return listOf(rememberListDetailStrategy(), rememberBottomSheetStrategy())
       }
   ```
-- [ ] 4. `strata-screen/README.md`, раздел «Activity»:
+- [x] 4. `strata-screen/README.md`, раздел «Activity»:
   - заменить предложение `View Activity рисует стек сама.` на `Стек экранов база собирает сама: View получает область \`StackSlot\` и вызывает \`stack.Content(modifier)\` там, где он стоит. Способы показа и анимации стека задают \`createSceneStrategies()\` и \`transitions\` Activity.` (перенос строк — по ширине 120, как в соседних абзацах);
   - в примере заменить
     ```kotlin
@@ -840,13 +840,13 @@ PR 2 идёт после слияния PR 1: задача 6 дописывае�
             return SessionView(stack) // stack.Content(modifier) внутри Content
         }
     ```
-- [ ] 5. `docs/project/screen-layout.md` — после строки про `Route`, добавленной в задаче 2, добавить:
+- [x] 5. `docs/project/screen-layout.md` — после строки про `Route`, добавленной в задаче 2, добавить:
   ```markdown
   - `NavigationHolder` до View не доходит: стек Activity View рисует через `StackSlot` из `createView(stack)`.
   ```
-- [ ] 6. Запустить `./gradlew :strata-screen:updateLegacyAbi` — `BUILD SUCCESSFUL`; в `api/android/strata-screen.api` у `StrataActivity` — `createView (Lio/github/nakulov/strata/screen/view/StackSlot;)`, `getTransitions`, `createSceneStrategies`
-- [ ] 7. Запустить `./gradlew :strata-screen:check :sample:payment:check :sample:session:check :sample:app-android:compileDebugKotlin` — `BUILD SUCCESSFUL`
-- [ ] 8. Коммит — код, дамп и документация вместе: «StrataActivity собирает стек и отдаёт его View через StackSlot»
+- [x] 6. Запустить `./gradlew :strata-screen:updateLegacyAbi` — `BUILD SUCCESSFUL`; в `api/android/strata-screen.api` у `StrataActivity` — `createView (Lio/github/nakulov/strata/screen/view/StackSlot;)`, `getTransitions`, `createSceneStrategies`
+- [x] 7. Запустить `./gradlew :strata-screen:check :sample:payment:check :sample:session:check :sample:app-android:compileDebugKotlin` — `BUILD SUCCESSFUL`
+- [x] 8. Коммит — код, дамп и документация вместе: «StrataActivity собирает стек и отдаёт его View через StackSlot»
 
 ### Приёмка
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
