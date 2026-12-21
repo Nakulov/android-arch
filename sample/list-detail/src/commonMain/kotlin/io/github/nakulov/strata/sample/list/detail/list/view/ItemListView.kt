@@ -12,8 +12,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import io.github.nakulov.strata.navigation.host.LocalRoutesAbove
-import io.github.nakulov.strata.sample.list.detail.detail.router.ItemDetailRoute
 import io.github.nakulov.strata.sample.list.detail.filter.view.getFilterTitle
 import io.github.nakulov.strata.sample.list.detail.list.view.model.ItemListViewState
 import io.github.nakulov.strata.screen.news.NoEvents
@@ -22,8 +20,10 @@ import io.github.nakulov.strata.screen.view.StrataView
 private const val FILTER_PREFIX = "Фильтр: "
 private const val OPEN_FILTER = "Выбрать фильтр"
 
-// Подсветка — из дерева: верна после «назад» и когда над элементом открыты настройки.
-internal class ItemListView : StrataView<ItemListViewState, NoEvents, ItemListActions>() {
+// Номер открытого элемента даёт экран: маршруты до View не доходят (SCREEN-7).
+internal class ItemListView(
+    private val openItemIdSupplier: @Composable () -> Int?,
+) : StrataView<ItemListViewState, NoEvents, ItemListActions>() {
 
     companion object {
 
@@ -32,9 +32,6 @@ internal class ItemListView : StrataView<ItemListViewState, NoEvents, ItemListAc
 
     @Composable
     override fun Content(state: ItemListViewState, actions: ItemListActions) {
-        val openItem = LocalRoutesAbove.current
-            .filterIsInstance<ItemDetailRoute>()
-            .firstOrNull()
         Column(
             modifier = Modifier.fillMaxSize()
                 .background(Color.White)
@@ -52,7 +49,7 @@ internal class ItemListView : StrataView<ItemListViewState, NoEvents, ItemListAc
             )
             ItemRows(
                 items = state.items,
-                openItemId = openItem?.id,
+                openItemId = openItemIdSupplier(),
                 itemConsumer = { id -> actions.openItem(id) },
             )
         }

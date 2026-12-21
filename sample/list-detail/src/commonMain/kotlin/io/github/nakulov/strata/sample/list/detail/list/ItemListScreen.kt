@@ -1,6 +1,8 @@
 package io.github.nakulov.strata.sample.list.detail.list
 
 import io.github.nakulov.strata.navigation.holder.Navigator
+import io.github.nakulov.strata.navigation.host.LocalRoutesAbove
+import io.github.nakulov.strata.sample.list.detail.detail.router.ItemDetailRoute
 import io.github.nakulov.strata.sample.list.detail.list.feature.list.ItemListFeature
 import io.github.nakulov.strata.sample.list.detail.list.router.ItemListRoute
 import io.github.nakulov.strata.sample.list.detail.list.router.ItemListRouter
@@ -19,7 +21,15 @@ internal class ItemListScreen(
     viewModelClass = ItemListViewModel::class,
 ) {
 
-    override val view: StrataView<ItemListViewState, NoEvents, ItemListActions> = ItemListView()
+    // Подсветка — из дерева: верна после «назад» и когда над элементом открыты настройки.
+    override val view: StrataView<ItemListViewState, NoEvents, ItemListActions> = ItemListView(
+        openItemIdSupplier = {
+            LocalRoutesAbove.current
+                .filterIsInstance<ItemDetailRoute>()
+                .firstOrNull()
+                ?.id
+        },
+    )
 
     override fun createViewModel(): ItemListViewModel {
         return ItemListViewModel(ItemListFeature(route.title))
