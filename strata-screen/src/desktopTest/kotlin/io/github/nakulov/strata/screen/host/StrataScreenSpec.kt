@@ -14,6 +14,7 @@ import io.github.nakulov.strata.screen.fixture.feature.ScreenTestFeature
 import io.github.nakulov.strata.screen.fixture.feature.ScreenTestNews
 import io.github.nakulov.strata.screen.fixture.news.ScreenTestResult
 import io.github.nakulov.strata.screen.fixture.view.NoNavigationScreen
+import io.github.nakulov.strata.screen.fixture.view.SCREEN_NEXT_LABEL
 import io.github.nakulov.strata.screen.fixture.view.SCREEN_OPEN_LABEL
 import io.github.nakulov.strata.screen.fixture.view.SCREEN_SHOW_LABEL
 import io.github.nakulov.strata.screen.fixture.view.ScreenTestRoute
@@ -125,7 +126,7 @@ class StrataScreenSpec : BehaviorSpec({
         `when` {
             runComposeUiTest {
                 setTestHost(holder, logger, isShown)
-                holder.execute(NavigationCommand.Push(route = ScreenTestRoute.Next))
+                onNodeWithText(SCREEN_NEXT_LABEL).performClick()
                 waitForIdle()
                 holder.execute(NavigationCommand.Pop(result = ScreenTestResult(count = SCREEN_RESULT_COUNT)))
                 waitForIdle()

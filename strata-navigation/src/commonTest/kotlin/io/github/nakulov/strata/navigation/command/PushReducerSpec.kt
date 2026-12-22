@@ -7,6 +7,10 @@ import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
 import io.github.nakulov.kotestkit.withGivens
 import io.github.nakulov.strata.navigation.HOME_ID
 import io.github.nakulov.strata.navigation.TestRoute
+import io.github.nakulov.strata.navigation.screen.FullScreenPresentation
+import io.github.nakulov.strata.navigation.screen.OutsidePresentation
+import io.github.nakulov.strata.navigation.screen.ScreenFactory
+import io.github.nakulov.strata.navigation.screen.Screens
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.mockk.every
@@ -23,7 +27,20 @@ class PushReducerSpec : BehaviorSpec({
         every { createEntry(TestRoute.Picker) } returns pickerEntry
         every { createEntry(makePushItemRoute()) } returns secondItemEntry
     }
-    val reducer = PushReducer(entryFactory)
+    val insideFactory = mockk<ScreenFactory<*>> {
+        every { presentation } returns FullScreenPresentation
+    }
+    val outsideFactory = mockk<ScreenFactory<*>> {
+        every { presentation } returns OutsidePresentation()
+    }
+    // Profile в спеке — чужая Activity.
+    val screens = mockk<Screens> {
+        every { requireFactory(TestRoute.Home) } returns insideFactory
+        every { requireFactory(TestRoute.Picker) } returns insideFactory
+        every { requireFactory(makePushItemRoute()) } returns insideFactory
+        every { requireFactory(TestRoute.Profile) } returns outsideFactory
+    }
+    val reducer = PushReducer(entryFactory, screens)
 
     withGivens(
         nameFn = { case -> "${case.arg1}" },
@@ -105,5 +122,11 @@ class PushReducerSpec : BehaviorSpec({
     }
     shouldThrowWithMessageTest<IllegalArgumentException>(message = EMPTY_NEW_STACK_MESSAGE) {
         reducer.newStack(makeRootTarget(makePushHomeItemStack()), makePushEmptyNewStack())
+    }
+    shouldThrowWithMessageTest<IllegalStateException>(message = OUTSIDE_REPLACED_MESSAGE) {
+        reducer.replace(makeRootTarget(makePushHomeItemStack()), NavigationCommand.Replace(route = TestRoute.Profile))
+    }
+    shouldThrowWithMessageTest<IllegalStateException>(message = OUTSIDE_NEW_STACK_MESSAGE) {
+        reducer.newStack(makeRootTarget(makePushHomeItemStack()), makePushOutsideNewStack())
     }
 })

@@ -5,6 +5,7 @@ import io.github.nakulov.kotestkit.TestOptions
 import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.withGivens
+import io.github.nakulov.strata.navigation.NavigationResult
 import io.github.nakulov.strata.navigation.TABS_ID
 import io.github.nakulov.strata.navigation.TestRoute
 import io.github.nakulov.strata.navigation.holder.NavigationHolder
@@ -26,10 +27,12 @@ class HostEntryFactorySpec : BehaviorSpec({
 
     val navigator = mockk<Navigator>()
     val receiver = mockk<NavigationResultReceiver>()
+    val closeConsumer = mockk<(NavigationResult) -> Unit>()
     val holder = mockk<NavigationHolder> {
         every { screens } returns makeEntryFactoryScreens()
         every { createNavigator(ENTRY_FACTORY_ID) } returns navigator
         every { createResultReceiver(ENTRY_FACTORY_ID) } returns receiver
+        every { createEntryCloseConsumer(ENTRY_FACTORY_ID) } returns closeConsumer
     }
     val entryFactory = HostEntryFactory(holder, ContainerOwners())
 
@@ -58,6 +61,7 @@ class HostEntryFactorySpec : BehaviorSpec({
     ) { entry, expected ->
         every { holder.createNavigator(entry.id) } returns navigator
         every { holder.createResultReceiver(entry.id) } returns receiver
+        every { holder.createEntryCloseConsumer(entry.id) } returns closeConsumer
         shouldReturnTest<Any?>(expected) {
             entryFactory.createNavEntry(entry, makeTreeState())
                 .metadata[StackKey]

@@ -8,7 +8,9 @@ import io.github.nakulov.strata.navigation.TestResult
 import io.github.nakulov.strata.navigation.TestRoute
 import io.github.nakulov.strata.navigation.tree.EntryContainer
 import io.github.nakulov.strata.navigation.tree.NavigationState
+import io.github.nakulov.strata.navigation.tree.StackAddress
 import io.github.nakulov.strata.navigation.tree.StackEntry
+import io.github.nakulov.strata.navigation.tree.StackTarget
 import io.github.nakulov.strata.navigation.tree.TabStack
 
 const val POP_WITHOUT_TARGET_MESSAGE = "Pop без цели: в стеке одна запись — решает Router по CommandResult.NotExecuted"
@@ -23,6 +25,9 @@ const val POP_GONE_OPENER_ID = "missing"
 const val POP_PICKER_ID = "picker"
 const val POP_ITEM_ID = "item"
 const val POP_SECOND_ITEM_ID = "item-2"
+const val POP_CLOSED_INDEX = 1
+const val HOST_RESULT_REPLACED_MESSAGE =
+    "Новый результат заменил незабранный: Router Activity или окна не получил прошлый"
 
 fun makePopPickedResult(): TestResult {
     return TestResult.Picked(id = ITEM_KEY)
@@ -166,6 +171,33 @@ fun makePopTabsWithResultStack(): List<StackEntry> {
     return listOf(makePopTabsEntry(makePopFeedEntry(result = makePopPickedResult())))
 }
 
+// Выбор открыт командой держателя: его результат ждёт хоста, а не экрана под ним.
+fun makePopHostPickerStack(): List<StackEntry> {
+    return listOf(makePopHomeEntry(), makePopOpenedPickerEntry(openerId = PopReducer.HOST_OPENER_ID))
+}
+
+internal fun makePopHostPickerTarget(): StackTarget {
+    return makeRootTarget(makePopHostPickerStack())
+}
+
+internal fun makePopHostWaitingTarget(): StackTarget {
+    return StackTarget(
+        state = NavigationState(root = makePopHostPickerStack(), hostResult = makePopPickedResult()),
+        address = StackAddress.Root,
+    )
+}
+
+internal fun makePopHostDeliveredApplied(): Reduction {
+    return Reduction.Applied(state = NavigationState(root = makePopHomeStack(), hostResult = makePopPickedResult()))
+}
+
+internal fun makePopHostReplacedApplied(): Reduction {
+    return Reduction.Applied(
+        state = NavigationState(root = makePopHomeStack(), hostResult = makePopPickedResult()),
+        warnings = listOf(HOST_RESULT_REPLACED_MESSAGE),
+    )
+}
+
 private fun makePopFeedEntry(result: TestResult?): StackEntry {
     return StackEntry(
         id = FEED_ID,
@@ -182,5 +214,14 @@ private fun makePopTabsEntry(feedEntry: StackEntry): StackEntry {
             tabs = listOf(TabStack(tab = TestRoute.Feed, entries = listOf(feedEntry))),
             activeTab = TestRoute.Feed,
         ),
+    )
+}
+
+// Над выбором открыт ещё один экран (ссылка из onNewIntent): закрытие выбора его не снимает.
+fun makePopHomePickerItemStack(): List<StackEntry> {
+    return listOf(
+        makePopHomeEntry(),
+        makePopPickerEntry(),
+        makePopItemEntry(),
     )
 }

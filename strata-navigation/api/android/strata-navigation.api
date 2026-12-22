@@ -237,6 +237,7 @@ public final class io/github/nakulov/strata/navigation/holder/DetachedNavigation
 public final class io/github/nakulov/strata/navigation/holder/NavigationHolder {
 	public static final field $stable I
 	public final fun back ()Lio/github/nakulov/strata/navigation/command/CommandResult;
+	public final fun createHostResultReceiver ()Lio/github/nakulov/strata/navigation/holder/NavigationResultReceiver;
 	public final fun execute (Lio/github/nakulov/strata/navigation/command/NavigationCommand$StackCommand;)Lio/github/nakulov/strata/navigation/command/CommandResult;
 	public final fun getState ()Lkotlinx/coroutines/flow/StateFlow;
 }
@@ -308,6 +309,13 @@ public final class io/github/nakulov/strata/navigation/host/StrataTransitions$Co
 
 public abstract interface class io/github/nakulov/strata/navigation/log/StrataNavigationLogger {
 	public abstract fun warn (Ljava/lang/String;)V
+}
+
+public final class io/github/nakulov/strata/navigation/screen/ActivityScreenFactory : io/github/nakulov/strata/navigation/screen/ScreenFactory {
+	public static final field $stable I
+	public fun <init> (Lkotlin/reflect/KClass;Lkotlinx/serialization/KSerializer;Lio/github/nakulov/strata/navigation/screen/ResultType;Landroidx/activity/result/contract/ActivityResultContract;)V
+	public fun Content (Lio/github/nakulov/strata/navigation/ResultRoute;Landroidx/compose/runtime/Composer;I)V
+	public synthetic fun Content (Lio/github/nakulov/strata/navigation/Route;Landroidx/compose/runtime/Composer;I)V
 }
 
 public final class io/github/nakulov/strata/navigation/screen/ContainerScope {
@@ -421,11 +429,14 @@ public final class io/github/nakulov/strata/navigation/tree/EntryContainer$Compa
 public final class io/github/nakulov/strata/navigation/tree/NavigationState {
 	public static final field $stable I
 	public static final field Companion Lio/github/nakulov/strata/navigation/tree/NavigationState$Companion;
-	public fun <init> (Ljava/util/List;)V
+	public fun <init> (Ljava/util/List;Lio/github/nakulov/strata/navigation/NavigationResult;)V
+	public synthetic fun <init> (Ljava/util/List;Lio/github/nakulov/strata/navigation/NavigationResult;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/util/List;
-	public final fun copy (Ljava/util/List;)Lio/github/nakulov/strata/navigation/tree/NavigationState;
-	public static synthetic fun copy$default (Lio/github/nakulov/strata/navigation/tree/NavigationState;Ljava/util/List;ILjava/lang/Object;)Lio/github/nakulov/strata/navigation/tree/NavigationState;
+	public final fun component2 ()Lio/github/nakulov/strata/navigation/NavigationResult;
+	public final fun copy (Ljava/util/List;Lio/github/nakulov/strata/navigation/NavigationResult;)Lio/github/nakulov/strata/navigation/tree/NavigationState;
+	public static synthetic fun copy$default (Lio/github/nakulov/strata/navigation/tree/NavigationState;Ljava/util/List;Lio/github/nakulov/strata/navigation/NavigationResult;ILjava/lang/Object;)Lio/github/nakulov/strata/navigation/tree/NavigationState;
 	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHostResult ()Lio/github/nakulov/strata/navigation/NavigationResult;
 	public final fun getRoot ()Ljava/util/List;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;

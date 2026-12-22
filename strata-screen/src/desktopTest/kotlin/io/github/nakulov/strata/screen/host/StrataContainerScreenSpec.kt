@@ -13,6 +13,7 @@ import io.github.nakulov.strata.navigation.test.process.TestProcess
 import io.github.nakulov.strata.screen.fixture.feature.ScreenTestNews
 import io.github.nakulov.strata.screen.fixture.news.ScreenTestResult
 import io.github.nakulov.strata.screen.fixture.view.CONTAINER_SELECT_LABEL
+import io.github.nakulov.strata.screen.fixture.view.SCREEN_OPEN_LABEL
 import io.github.nakulov.strata.screen.fixture.view.SCREEN_SHOW_LABEL
 import io.github.nakulov.strata.screen.fixture.view.ScreenTestRoute
 import io.github.nakulov.strata.screen.fixture.viewmodel.ScreenTestEvents
@@ -91,7 +92,7 @@ class StrataContainerScreenSpec : BehaviorSpec({
             runComposeUiTest {
                 setTestHost(holder, logger, isShown)
                 waitForIdle()
-                holder.execute(NavigationCommand.Push(route = ScreenTestRoute.Picker))
+                onNodeWithText(SCREEN_OPEN_LABEL).performClick()
                 waitForIdle()
                 holder.execute(NavigationCommand.Pop(result = ScreenTestResult(count = CONTAINER_RESULT_COUNT)))
                 waitForIdle()

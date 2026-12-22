@@ -12,9 +12,11 @@ private const val RESULT_REPLACED = "Новый результат замени�
 private const val RESULT_DROPPED = "PopTo с результатом: цель уже на вершине — снимать нечего, результат не доставлен"
 private const val RESULT_OPENER_GONE =
     "Результат экрана, открытого OnTop: открывшего нет в дереве — результат не доставлен"
+private const val HOST_RESULT_REPLACED =
+    "Новый результат заменил незабранный: Router Activity или окна не получил прошлый"
 
-// Команды, которые снимают записи; результат получает открывший (OnTop) или запись, ставшая верхней, — он переживает
-// убийство процесса вместе с деревом.
+// Команды, которые снимают записи; результат получает открывший (OnTop), хост (экран открыт Push держателя) или
+// запись, ставшая верхней, — он переживает убийство процесса вместе с деревом.
 internal class PopReducer(
     private val screens: Screens,
 ) {
@@ -23,6 +25,10 @@ internal class PopReducer(
 
         // Результат indexOf* для записи, которой нет в стеке; общий для редьюсеров стека.
         const val NOT_FOUND = -1
+
+        // openerId записи, открытой командой держателя: результат получит хост — Router Activity или окна. id
+        // записей — UUID, с этим значением они не совпадают.
+        const val HOST_OPENER_ID = "strata.host"
     }
 
     fun pop(target: StackTarget, result: NavigationResult?): Reduction {
@@ -56,6 +62,25 @@ internal class PopReducer(
         }
     }
 
+    // Снимает одну запись, где бы она ни была в стеке: экраны над ней остаются. Получатель — как у Pop: открывший,
+    // хост или запись под ней. Индекс 0 сюда не приходит: его отклоняет CommandReducer.closeEntry.
+    fun dropEntry(
+        target: StackTarget,
+        index: Int,
+        result: NavigationResult,
+    ): Reduction {
+        val entries = target.entries
+        val entry = entries[index]
+        screens.requireDeclaredResult(entry.route, result)
+        val receiverId = entry.openerId ?: entries[index - 1].id
+        val keptEntries = entries.filterIndexed { position, _ -> position != index }
+        return deliverTo(
+            target.withEntries(keptEntries),
+            receiverId,
+            result,
+        )
+    }
+
     // Получатель — по нижней снятой записи: открытая OnTop отдаёт результат открывшему, в каком бы стеке он ни лежал,
     // остальные — записи под снятыми.
     private fun dropAbove(
@@ -70,11 +95,32 @@ internal class PopReducer(
         val entries = target.entries
         screens.requireDeclaredResult(entries.last().route, result)
         val receiverId = entries[keptCount].openerId ?: entries[keptCount - 1].id
-        return deliverResult(
+        return deliverTo(
             target.withEntries(entries.take(keptCount)),
             receiverId,
             result,
         )
+    }
+
+    private fun deliverTo(
+        state: NavigationState,
+        receiverId: String,
+        result: NavigationResult,
+    ): Reduction {
+        return if (receiverId == HOST_OPENER_ID) {
+            deliverHostResult(state, result)
+        } else {
+            deliverResult(
+                state,
+                receiverId,
+                result,
+            )
+        }
+    }
+
+    private fun deliverHostResult(state: NavigationState, result: NavigationResult): Reduction {
+        val warnings = if (state.hostResult != null) listOf(HOST_RESULT_REPLACED) else emptyList()
+        return Reduction.Applied(state = state.copy(hostResult = result), warnings = warnings)
     }
 
     private fun deliverResult(

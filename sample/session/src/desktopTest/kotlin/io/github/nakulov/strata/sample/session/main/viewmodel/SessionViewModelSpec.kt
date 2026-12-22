@@ -10,7 +10,7 @@ import io.github.nakulov.strata.navigation.command.NavigationCommand
 import io.github.nakulov.strata.navigation.holder.NavigationHolder
 import io.github.nakulov.strata.sample.session.login.router.LoginRoute
 import io.github.nakulov.strata.sample.session.main.feature.session.SessionFeature
-import io.github.nakulov.strata.sample.session.main.router.PaymentLauncher
+import io.github.nakulov.strata.sample.session.main.router.PaymentRoute
 import io.github.nakulov.strata.sample.session.main.router.SessionRouter
 import io.github.nakulov.strata.sample.session.main.view.model.SessionViewState
 import io.github.nakulov.strata.screen.log.StrataScreenLogger
@@ -32,11 +32,9 @@ class SessionViewModelSpec : BehaviorSpec({
     val holder = mockk<NavigationHolder> {
         every { execute(any()) } returns CommandResult.Executed
     }
-    val paymentLauncher = mockk<PaymentLauncher>(relaxUnitFun = true)
     val router = SessionRouter(
         holder = holder,
         homeRoute = homeRoute,
-        paymentLauncher = paymentLauncher,
         logger = logger,
     )
 
@@ -111,7 +109,7 @@ class SessionViewModelSpec : BehaviorSpec({
                 viewModel.pay()
             }
             then {
-                verifySequence { paymentLauncher.open(orderId = 7L) }
+                verifySequence { holder.execute(NavigationCommand.Push(route = PaymentRoute(orderId = 7L))) }
             }
         }
     }

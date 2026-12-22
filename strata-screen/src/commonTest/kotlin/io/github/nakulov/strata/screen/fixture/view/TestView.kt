@@ -33,6 +33,10 @@ class TestView(
                 text = SCREEN_OPEN_LABEL,
                 modifier = Modifier.clickable { actions.emit(createOpenPicker()) },
             )
+            BasicText(
+                text = SCREEN_NEXT_LABEL,
+                modifier = Modifier.clickable { actions.emit(createOpenNext()) },
+            )
         }
     }
 
@@ -42,5 +46,9 @@ class TestView(
 
     private fun createOpenPicker(): ScreenNews {
         return ScreenTestNews.Opened(command = NavigationCommand.Push(route = ScreenTestRoute.Picker))
+    }
+
+    private fun createOpenNext(): ScreenNews {
+        return ScreenTestNews.Opened(command = NavigationCommand.Push(route = ScreenTestRoute.Next))
     }
 }

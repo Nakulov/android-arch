@@ -5,6 +5,7 @@ import io.github.nakulov.strata.navigation.HOME_ID
 import io.github.nakulov.strata.navigation.ITEM_ID
 import io.github.nakulov.strata.navigation.ITEM_KEY
 import io.github.nakulov.strata.navigation.TABS_ID
+import io.github.nakulov.strata.navigation.TestResult
 import io.github.nakulov.strata.navigation.TestRoute
 import io.github.nakulov.strata.navigation.makeFeedEntry
 import io.github.nakulov.strata.navigation.makeHomeOnlyState
@@ -38,6 +39,9 @@ const val ON_TOP_ALREADY_OPEN_MESSAGE =
 const val ON_TOP_PARENT_AT_ROOT_MESSAGE = "OnTop(stack = Parent) в корневом стеке: у корня нет уровня выше"
 const val ON_TOP_FEED_BOUNDARY = 0
 const val ON_TOP_TABS_BOUNDARY = 1
+const val CLOSED_ENTRY_GONE_MESSAGE = "Запись чужой Activity уже снята: результат не доставлен"
+const val CLOSED_ENTRY_FIRST_MESSAGE = "Запись чужой Activity — первая в стеке: снять её нельзя, результат не доставлен"
+const val CLOSED_ITEM_INDEX = 1
 
 // Лента открыла выбор поверх элемента командой OnTop, выбор ещё не закрыт.
 fun makeCommandOpenedTreeState(): NavigationState {
@@ -199,4 +203,8 @@ fun makeSelectProfileThenStepSequence(): NavigationCommand.StackCommand {
             NavigationCommand.OnChild(command = NavigationCommand.Push(route = TestRoute.Picker)),
         ),
     )
+}
+
+fun makeCommandPickedResult(): TestResult {
+    return TestResult.Picked(id = ITEM_KEY)
 }

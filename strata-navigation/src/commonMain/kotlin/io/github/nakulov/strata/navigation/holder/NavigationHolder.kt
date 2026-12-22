@@ -10,8 +10,6 @@ import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
 import io.github.nakulov.strata.navigation.screen.Screens
 import io.github.nakulov.strata.navigation.tree.NavigationState
 import io.github.nakulov.strata.navigation.tree.NavigationStateCodec
-import io.github.nakulov.strata.navigation.tree.StackAddress
-import io.github.nakulov.strata.navigation.tree.StackTarget
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -61,16 +59,19 @@ public class NavigationHolder internal constructor(
      * Выполняет команду приложения в корневом стеке: открыть экран по ссылке или уведомлению, сбросить стек после
      * выхода из аккаунта.
      *
+     * ### Как работает
+     * Результат нового экрана, открытого командой `Push`, получает не экран под ним, а владелец держателя — Activity
+     * или окно. Они забирают его через [createHostResultReceiver].
+     *
      * @param command команда; [NavigationCommand.OnSelf] и [NavigationCommand.OnTop] не подходят, им нужен
      * экран-источник
      * @return выполнена ли команда
-     * @throws IllegalStateException если команде не подходит стек: например, `SelectTab`, когда на вершине не контейнер
+     * @throws IllegalStateException если команде не подходит стек: например, `SelectTab`, когда на вершине не
+     * контейнер. Или `Replace` либо `NewStack` открывают чужую Activity
      * @throws IllegalArgumentException если `NewStack` пуст или вкладки нет в контейнере
      */
     public fun execute(command: NavigationCommand.StackCommand): CommandResult {
-        return update { current ->
-            commandReducer.reduceAt(StackTarget(state = current, address = StackAddress.Root), command)
-        }
+        return update { current -> commandReducer.reduceFromHost(current, command) }
     }
 
     /**
@@ -85,6 +86,26 @@ public class NavigationHolder internal constructor(
      */
     public fun back(): CommandResult {
         return update { current -> backReducer.back(current) }
+    }
+
+    /**
+     * Создаёт приёмник результата экранов, открытых командой `Push` в [execute].
+     *
+     * ### Когда
+     * Activity или окну нужен результат такого экрана. `StrataActivity` из `strata-screen` забирает его сама.
+     *
+     * @return приёмник; незабранный результат в нём переживает поворот и убийство процесса
+     */
+    public fun createHostResultReceiver(): NavigationResultReceiver {
+        return object : NavigationResultReceiver {
+
+            override val hasPendingResult: Flow<Boolean> = state.map { current -> current.hostResult != null }
+                .distinctUntilChanged()
+
+            override fun takeResult(): NavigationResult? {
+                return this@NavigationHolder.takeHostResult()
+            }
+        }
     }
 
     // Хост спрашивает на каждой рекомпозиции: дерево не меняется, отказ не пишется в лог.
@@ -119,6 +140,20 @@ public class NavigationHolder internal constructor(
         }
     }
 
+    // Закрывает запись с результатом, где бы она ни была в стеке: так отвечает чужая Activity. Отказ пишется в лог,
+    // как у команды.
+    internal fun createEntryCloseConsumer(entryId: String): (NavigationResult) -> Unit {
+        return { result ->
+            update { current ->
+                commandReducer.closeEntry(
+                    current,
+                    entryId,
+                    result,
+                )
+            }
+        }
+    }
+
     internal fun encodeState(state: NavigationState): String {
         return codec.encode(state)
     }
@@ -130,6 +165,20 @@ public class NavigationHolder internal constructor(
                 ?.result
             result = taken
             if (taken == null) current else clearResult(current, entryId)
+        }
+        return result
+    }
+
+    private fun takeHostResult(): NavigationResult? {
+        var result: NavigationResult? = null
+        mutableState.update { current ->
+            val taken = current.hostResult
+            result = taken
+            if (taken == null) {
+                current
+            } else {
+                current.copy(hostResult = null)
+            }
         }
         return result
     }

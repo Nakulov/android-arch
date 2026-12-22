@@ -1,6 +1,7 @@
 package io.github.nakulov.strata.sample.app.android.navigation
 
 import io.github.nakulov.strata.navigation.screen.Screens
+import io.github.nakulov.strata.navigation.screen.activity
 import io.github.nakulov.strata.sample.counter.createCounterScreens
 import io.github.nakulov.strata.sample.counter.main.router.CounterRoute
 import io.github.nakulov.strata.sample.home.createHomeScreens
@@ -12,6 +13,8 @@ import io.github.nakulov.strata.sample.palette.main.router.PaletteRoute
 import io.github.nakulov.strata.sample.picker.createPickerContract
 import io.github.nakulov.strata.sample.picker.createPickerScreens
 import io.github.nakulov.strata.sample.session.createSessionScreens
+import io.github.nakulov.strata.sample.session.main.router.PaymentResult
+import io.github.nakulov.strata.sample.session.main.router.PaymentRoute
 import io.github.nakulov.strata.sample.sheet.createSheetScreens
 import io.github.nakulov.strata.sample.sheet.home.router.SheetHomeRoute
 import io.github.nakulov.strata.sample.tabs.createTabsScreens
@@ -24,7 +27,9 @@ fun createDemoScreens(): Screens {
     val moduleScreens = createPickerScreens() + createPaletteScreens(createPickerContract()) + createCounterScreens()
     val sampleScreens = createTabsScreens() + createWizardScreens() + createSheetScreens() +
         createListDetailScreens() + createSessionScreens()
-    return Screens(createHomeScreens(createHomeItems()) + sampleScreens + moduleScreens)
+    // Чужие Activity — только в Android-приложении: общий код сессии видит лишь маршрут оплаты.
+    val activityScreens = setOf(activity<PaymentRoute, PaymentResult>(contract = PaymentRouteContract()))
+    return Screens(createHomeScreens(createHomeItems()) + sampleScreens + moduleScreens + activityScreens)
 }
 
 private fun createHomeItems(): List<HomeItem> {

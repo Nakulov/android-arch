@@ -306,15 +306,15 @@ class MainActivity : StrataActivity<SessionViewState, NoEvents, SessionActions, 
 ```
 
 - Router Activity командует корнем держателя: `holder.execute(NavigationCommand.NewStack(…))`. Записи у Activity
-  нет — `OnSelf` не компилируется.
+  нет — `OnSelf` не компилируется. Результат экрана, открытого `Push` так, приходит в `onResult` Router Activity,
+  пока Activity видна.
 - `onCreate` закрыт: своя настройка — `onActivityCreated(savedInstanceState)`, после связки (`enableEdgeToEdge()`).
 - Лог — `screenLogger`; база отдаёт его экранам стека через `LocalStrataScreenLogger`.
 - Видимость Activity — её lifecycle: причины те же, `onVisible` после поворота получает `ConfigurationChange`.
 - Глобальная ошибка — поле состояния фичи Activity: View рисует попап поверх стека, экраны под ним видны.
-- Вторая Activity: открывает приложение — Router просит через свой интерфейс (`PaymentLauncher.open(order)`),
-  транспорт — Activity Result API, результат — в колбэке лаунчера в `actions`. Закрывает её Router через
-  `ActivityCloser`: `close()` — отмена, `close(resultIntent)` — результат; формат `resultIntent` — контракт
-  приложения.
+- Вторая Activity — маршрут: Router открывает её `Push(PaymentRoute(order))`, ответ приходит в `onResult` Router
+  Activity (`strata-navigation`, «Чужая Activity»). Закрывает её Router через `ActivityCloser`: `close()` —
+  отмена, `close(resultIntent)` — результат; формат `resultIntent` — контракт приложения.
 
 ## Сохранение
 

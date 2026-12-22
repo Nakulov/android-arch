@@ -127,4 +127,44 @@ class PopReducerSpec : BehaviorSpec({
             ),
         )
     }
+    withGivens(
+        nameFn = { case -> "Pop экрана, открытого держателем: ${case.arg1}" },
+        case(
+            arg1 = "хост ничего не ждёт",
+            arg2 = makePopHostPickerTarget(),
+            arg3 = makePopHostDeliveredApplied(),
+        ),
+        case(
+            arg1 = "поверх незабранного",
+            arg2 = makePopHostWaitingTarget(),
+            arg3 = makePopHostReplacedApplied(),
+        ),
+    ) { name, target, expected ->
+        shouldReturnTest(expected, options = TestOptions(name)) {
+            reducer.pop(target, makePopPickedResult())
+        }
+    }
+    withGivens(
+        nameFn = { case -> "закрытие записи: ${case.arg1}" },
+        case(arg1 = makePopHomePickerItemStack(), arg2 = makeApplied(makePopHomeWithResultItemStack())),
+        case(arg1 = makePopHostPickerStack(), arg2 = makePopHostDeliveredApplied()),
+    ) { entries, expected ->
+        shouldReturnTest(expected) {
+            reducer.dropEntry(
+                target = makeRootTarget(entries),
+                index = POP_CLOSED_INDEX,
+                result = makePopPickedResult(),
+            )
+        }
+    }
+    shouldThrowWithMessageTest<IllegalStateException>(
+        message = POP_UNDECLARED_MESSAGE,
+        options = TestOptions(name = "закрытие записи с необъявленным результатом"),
+    ) {
+        reducer.dropEntry(
+            target = makeRootTarget(makePopPickerHomeStack()),
+            index = POP_CLOSED_INDEX,
+            result = makePopPickedResult(),
+        )
+    }
 })
