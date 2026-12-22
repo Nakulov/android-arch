@@ -177,7 +177,7 @@
   - [x] Задача 16: `SessionSaved` проверяется образцом
   - [x] Задача 17: `LoginSaved` проверяется образцом
   - [x] Задача 18: `PageSaved` проверяется образцом
-  - [ ] Задача 19: `ItemDetailSaved` проверяется образцом
+  - [x] Задача 19: `ItemDetailSaved` проверяется образцом
   - [ ] Задача 20: `ItemListSaved` проверяется образцом
   - [ ] Приёмка
 
@@ -1307,7 +1307,7 @@
 - Создать: `sample/list-detail/src/desktopTest/kotlin/io/github/nakulov/strata/sample/list/detail/detail/feature/detail/saving/ItemDetailSaverSpecData.kt` — путь образца
 - Создать: `sample/list-detail/src/desktopTest/resources/list_detail/item_detail_saved.json`
 
-- [ ] 1. Тест: блок `withJson` в конец спеки, импорт `io.github.nakulov.kotestkit.serialization.withJson` — между `io.github.nakulov.kotestkit.TestOptions` и `io.github.nakulov.kotestkit.shouldReturnTest`.
+- [x] 1. Тест: блок `withJson` в конец спеки, импорт `io.github.nakulov.kotestkit.serialization.withJson` — между `io.github.nakulov.kotestkit.TestOptions` и `io.github.nakulov.kotestkit.shouldReturnTest`.
   ```kotlin
       // Сохранённое состояние переживает смену версии: смена имени поля потеряла бы счёт элемента.
       withJson {
@@ -1322,15 +1322,15 @@
 
   const val ITEM_DETAIL_SAVED_RESOURCE = "list_detail/item_detail_saved.json"
   ```
-- [ ] 2. Минимальный код: образец `list_detail/item_detail_saved.json`:
+- [x] 2. Минимальный код: образец `list_detail/item_detail_saved.json`:
   ```json
   {
     "count": 2
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*ItemDetailSaverSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — спека и образец вместе
+- [x] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*ItemDetailSaverSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — спека и образец вместе
 
 ### Задача 20: `ItemListSaved` проверяется образцом
 - Изменить: `sample/list-detail/src/desktopTest/kotlin/io/github/nakulov/strata/sample/list/detail/list/feature/list/saving/ItemListSaverSpec.kt`
