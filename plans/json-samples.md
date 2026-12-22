@@ -175,7 +175,7 @@
 - PR 4: образцы `*Saved` в windows, session, tabs, list-detail
   - [x] Задача 15: `WindowsSaved` проверяется образцом
   - [x] Задача 16: `SessionSaved` проверяется образцом
-  - [ ] Задача 17: `LoginSaved` проверяется образцом
+  - [x] Задача 17: `LoginSaved` проверяется образцом
   - [ ] Задача 18: `PageSaved` проверяется образцом
   - [ ] Задача 19: `ItemDetailSaved` проверяется образцом
   - [ ] Задача 20: `ItemListSaved` проверяется образцом
@@ -1245,7 +1245,7 @@
 - Создать: `sample/session/src/desktopTest/kotlin/io/github/nakulov/strata/sample/session/login/feature/login/saving/LoginSaverSpecData.kt` — путь образца
 - Создать: `sample/session/src/desktopTest/resources/session/login_saved.json`
 
-- [ ] 1. Тест: блок `withJson` в конец спеки, импорт `io.github.nakulov.kotestkit.serialization.withJson` — между `io.github.nakulov.kotestkit.TestOptions` и `io.github.nakulov.kotestkit.shouldReturnTest`.
+- [x] 1. Тест: блок `withJson` в конец спеки, импорт `io.github.nakulov.kotestkit.serialization.withJson` — между `io.github.nakulov.kotestkit.TestOptions` и `io.github.nakulov.kotestkit.shouldReturnTest`.
   ```kotlin
       // Сохранённое состояние переживает смену версии: смена имени поля потеряла бы раскрытие пояснения.
       withJson {
@@ -1260,15 +1260,15 @@
 
   const val LOGIN_SAVED_RESOURCE = "session/login_saved.json"
   ```
-- [ ] 2. Минимальный код: образец `session/login_saved.json`:
+- [x] 2. Минимальный код: образец `session/login_saved.json`:
   ```json
   {
     "isHintShown": true
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:session:desktopTest --tests '*LoginSaverSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:session:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — спека, данные, образец вместе
+- [x] 3. Запустить `./gradlew :sample:session:desktopTest --tests '*LoginSaverSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:session:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — спека, данные, образец вместе
 
 ### Задача 18: `PageSaved` проверяется образцом
 - Изменить: `sample/tabs/src/desktopTest/kotlin/io/github/nakulov/strata/sample/tabs/page/feature/page/saving/PageSaverSpec.kt`
