@@ -81,6 +81,46 @@ class CommandReducerSpec : BehaviorSpec({
         every { tabReducer.selectTab(makeCommandRootTarget(), TestRoute.Feed) } returns makeFirstApplied()
         reducer.reduceAt(makeCommandRootTarget(), NavigationCommand.SelectTab(tab = TestRoute.Feed))
     }
+    shouldReturnTest(expected = makeFirstApplied(), options = TestOptions(name = "Push держателя — открывший хост")) {
+        val command = NavigationCommand.Push(route = TestRoute.Picker)
+        every {
+            pushReducer.pushAbove(
+                target = makeCommandRootTarget(),
+                command = command,
+                boundaryIndex = PopReducer.NOT_FOUND,
+                openerId = PopReducer.HOST_OPENER_ID,
+            )
+        } returns makeFirstApplied()
+        reducer.reduceFromHost(state, command)
+    }
+    shouldReturnTest(
+        expected = makeFirstApplied(),
+        options = TestOptions(name = "Push держателя внутри Sequence — открывший хост"),
+    ) {
+        val command = NavigationCommand.Push(route = TestRoute.Picker)
+        every {
+            pushReducer.pushAbove(
+                target = makeCommandRootTarget(),
+                command = command,
+                boundaryIndex = PopReducer.NOT_FOUND,
+                openerId = PopReducer.HOST_OPENER_ID,
+            )
+        } returns makeFirstApplied()
+        reducer.reduceFromHost(state, NavigationCommand.Sequence(commands = listOf(command)))
+    }
+    shouldReturnTest(
+        expected = makeFirstApplied(),
+        options = TestOptions(name = "Push держателя на открытый экран — открывший прежний"),
+    ) {
+        // Home уже в корне: PopTo вернётся к нему, его результат по-прежнему ждёт тот, кто его открыл.
+        val command = NavigationCommand.Push(route = TestRoute.Home, ifExists = IfExists.PopTo)
+        every { pushReducer.push(makeCommandRootTarget(), command) } returns makeFirstApplied()
+        reducer.reduceFromHost(state, command)
+    }
+    shouldReturnTest(expected = makeFirstApplied(), options = TestOptions(name = "Pop держателя — корневой стек")) {
+        every { popReducer.pop(makeCommandRootTarget(), result = null) } returns makeFirstApplied()
+        reducer.reduceFromHost(state, pop)
+    }
     withGivens(
         nameFn = { case -> "${case.arg1} из вкладки" },
         case(arg1 = NavigationCommand.OnParent(command = NavigationCommand.Pop())),

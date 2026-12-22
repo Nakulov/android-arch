@@ -179,7 +179,7 @@
   - [x] Задача 1: спеки экрана открывают экраны навигатором экрана
   - [x] Задача 2: дерево хранит результат хоста
   - [x] Задача 3: снятие записи отдаёт результат хосту
-  - [ ] Задача 4: Push держателя открывает новую запись от имени хоста
+  - [x] Задача 4: Push держателя открывает новую запись от имени хоста
   - [ ] Задача 5: держатель отдаёт результат хоста
   - [ ] Приёмка
 - PR 2: Router Activity получает результат хоста
@@ -451,7 +451,7 @@
 
 Новый код (`reduceFromHost` нет — тест не компилируется).
 
-- [ ] 1. Тест.
+- [x] 1. Тест.
   `CommandReducerSpec.kt` — после случая `"SelectTab"` (импорт `io.github.nakulov.strata.navigation.command.IfExists` не нужен — тот же пакет):
   ```kotlin
       shouldReturnTest(expected = makeFirstApplied(), options = TestOptions(name = "Push держателя — открывший хост")) {
@@ -507,7 +507,7 @@
           } returns makeHolderRejected()
   ```
   `NavigationHolderSpecData.kt` — удалить `makeHolderRootTarget()` и ставшие лишними импорты `StackAddress`, `StackTarget`.
-- [ ] 2. Минимальный код в `CommandReducer.kt` — вместо `reduceAt` и `reduceSequence`:
+- [x] 2. Минимальный код в `CommandReducer.kt` — вместо `reduceAt` и `reduceSequence`:
   ```kotlin
       // Команда держателя: новый экран, открытый ею, отдаёт результат хосту — Router Activity или окна.
       fun reduceFromHost(state: NavigationState, command: NavigationCommand.StackCommand): Reduction {
@@ -538,26 +538,35 @@
                   command,
                   isFromHost,
               )
+
               is NavigationCommand.Replace -> pushReducer.replace(target, command)
+
               is NavigationCommand.NewStack -> pushReducer.newStack(target, command)
+
               is NavigationCommand.Pop -> popReducer.pop(target, command.result)
+
               is NavigationCommand.PopTo -> popReducer.popTo(target, command)
+
               is NavigationCommand.SelectTab -> tabReducer.selectTab(target, command.tab)
+
               is NavigationCommand.Sequence -> reduceSequence(
                   target,
                   command,
                   isFromHost,
               )
+
               is NavigationCommand.OnParent -> reduceStack(
                   findParent(target),
                   command.command,
                   isFromHost,
               )
+
               is NavigationCommand.OnRoot -> reduceStack(
                   target.copy(address = StackAddress.Root),
                   command.command,
                   isFromHost,
               )
+
               is NavigationCommand.OnChild -> reduceStack(
                   findChild(target),
                   command.command,
@@ -603,6 +612,7 @@
                           isFromHost,
                       ),
                   )
+
                   is Reduction.Rejected -> reduction
               }
           }
@@ -634,9 +644,9 @@
    * открыт командой `Push` держателя, результат получит Router Activity или окна. `null` — экран открыт обычной
    * командой экрана
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*CommandReducerSpec*' --tests '*NavigationHolderSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL` (публичный API не меняется — дампы те же)
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*CommandReducerSpec*' --tests '*NavigationHolderSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL` (публичный API не меняется — дампы те же)
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 5: держатель отдаёт результат хоста
 - Изменить: `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/holder/NavigationHolder.kt` — `createHostResultReceiver`, `takeHostResult`

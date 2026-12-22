@@ -13,8 +13,9 @@ import kotlinx.serialization.Serializable
  * @property route маршрут экрана с аргументами
  * @property container вкладки экрана-контейнера; `null` — обычный экран
  * @property result результат закрытого экрана, который этот экран ещё не забрал; `null` — результата нет
- * @property openerId id записи, которая открыла эту командой `OnTop` и получит её результат; `null` — экран открыт
- * обычной командой
+ * @property openerId id записи, которая открыла эту командой `OnTop` и получит её результат. `strata.host` — экран
+ * открыт командой `Push` держателя, результат получит Router Activity или окна. `null` — экран открыт обычной
+ * командой экрана
  */
 @Serializable
 public data class StackEntry(

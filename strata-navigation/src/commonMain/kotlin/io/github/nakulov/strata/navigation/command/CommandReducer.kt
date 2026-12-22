@@ -64,27 +64,110 @@ internal class CommandReducer(
         }
     }
 
+    // Команда держателя: новый экран, открытый ею, отдаёт результат хосту — Router Activity или окна.
+    fun reduceFromHost(state: NavigationState, command: NavigationCommand.StackCommand): Reduction {
+        return reduceStack(
+            StackTarget(state = state, address = StackAddress.Root),
+            command,
+            isFromHost = true,
+        )
+    }
+
     fun reduceAt(target: StackTarget, command: NavigationCommand.StackCommand): Reduction {
+        return reduceStack(
+            target,
+            command,
+            isFromHost = false,
+        )
+    }
+
+    // isFromHost — команда держателя: открытые ею новые экраны отдают результат хосту, а не записи под ними.
+    private fun reduceStack(
+        target: StackTarget,
+        command: NavigationCommand.StackCommand,
+        isFromHost: Boolean,
+    ): Reduction {
         return when (command) {
-            is NavigationCommand.Push -> pushReducer.push(target, command)
+            is NavigationCommand.Push -> push(
+                target,
+                command,
+                isFromHost,
+            )
+
             is NavigationCommand.Replace -> pushReducer.replace(target, command)
+
             is NavigationCommand.NewStack -> pushReducer.newStack(target, command)
+
             is NavigationCommand.Pop -> popReducer.pop(target, command.result)
+
             is NavigationCommand.PopTo -> popReducer.popTo(target, command)
+
             is NavigationCommand.SelectTab -> tabReducer.selectTab(target, command.tab)
-            is NavigationCommand.Sequence -> reduceSequence(target, command)
-            is NavigationCommand.OnParent -> reduceAt(findParent(target), command.command)
-            is NavigationCommand.OnRoot -> reduceAt(target.copy(address = StackAddress.Root), command.command)
-            is NavigationCommand.OnChild -> reduceAt(findChild(target), command.command)
+
+            is NavigationCommand.Sequence -> reduceSequence(
+                target,
+                command,
+                isFromHost,
+            )
+
+            is NavigationCommand.OnParent -> reduceStack(
+                findParent(target),
+                command.command,
+                isFromHost,
+            )
+
+            is NavigationCommand.OnRoot -> reduceStack(
+                target.copy(address = StackAddress.Root),
+                command.command,
+                isFromHost,
+            )
+
+            is NavigationCommand.OnChild -> reduceStack(
+                findChild(target),
+                command.command,
+                isFromHost,
+            )
         }
     }
 
-    private fun reduceSequence(target: StackTarget, sequence: NavigationCommand.Sequence): Reduction {
+    // Ссылку на хоста получает только новая запись: pushAbove без границы кладёт так же, как push. Запись, которую
+    // PopTo или MoveToTop нашли в стеке, сохраняет своего открывшего — её результат ждёт экран, который её открыл.
+    private fun push(
+        target: StackTarget,
+        command: NavigationCommand.Push,
+        isFromHost: Boolean,
+    ): Reduction {
+        if (!isFromHost || reusesEntry(target, command)) return pushReducer.push(target, command)
+        return pushReducer.pushAbove(
+            target = target,
+            command = command,
+            boundaryIndex = PopReducer.NOT_FOUND,
+            openerId = PopReducer.HOST_OPENER_ID,
+        )
+    }
+
+    private fun reusesEntry(target: StackTarget, command: NavigationCommand.Push): Boolean {
+        if (command.ifExists == IfExists.Add) return false
+        return target.entries.any { entry -> entry.route == command.route }
+    }
+
+    private fun reduceSequence(
+        target: StackTarget,
+        sequence: NavigationCommand.Sequence,
+        isFromHost: Boolean,
+    ): Reduction {
         val initial: Reduction = Reduction.Applied(state = target.state)
         val commands = sequence.commands
         return commands.fold(initial) { reduction, step ->
             when (reduction) {
-                is Reduction.Applied -> reduction.then(reduceAt(target.copy(state = reduction.state), step))
+                is Reduction.Applied -> reduction.then(
+                    reduceStack(
+                        target.copy(state = reduction.state),
+                        step,
+                        isFromHost,
+                    ),
+                )
+
                 is Reduction.Rejected -> reduction
             }
         }

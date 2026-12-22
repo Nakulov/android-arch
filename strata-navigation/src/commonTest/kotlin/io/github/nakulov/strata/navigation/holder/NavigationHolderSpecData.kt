@@ -5,9 +5,7 @@ import io.github.nakulov.strata.navigation.TestRoute
 import io.github.nakulov.strata.navigation.command.NavigationCommand
 import io.github.nakulov.strata.navigation.command.Reduction
 import io.github.nakulov.strata.navigation.tree.NavigationState
-import io.github.nakulov.strata.navigation.tree.StackAddress
 import io.github.nakulov.strata.navigation.tree.StackEntry
-import io.github.nakulov.strata.navigation.tree.StackTarget
 
 const val HOLDER_HOME_ID = "home"
 const val HOLDER_TOP_ID = "item"
@@ -48,10 +46,6 @@ fun makeHolderResultState(): NavigationState {
 
 fun makeHolderCommand(): NavigationCommand.StackCommand {
     return NavigationCommand.Push(route = TestRoute.Picker)
-}
-
-internal fun makeHolderRootTarget(): StackTarget {
-    return StackTarget(state = makeHolderStartState(), address = StackAddress.Root)
 }
 
 internal fun makeHolderApplied(): Reduction {

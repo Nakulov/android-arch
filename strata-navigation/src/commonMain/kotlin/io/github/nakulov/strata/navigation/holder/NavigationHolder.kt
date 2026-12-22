@@ -10,8 +10,6 @@ import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
 import io.github.nakulov.strata.navigation.screen.Screens
 import io.github.nakulov.strata.navigation.tree.NavigationState
 import io.github.nakulov.strata.navigation.tree.NavigationStateCodec
-import io.github.nakulov.strata.navigation.tree.StackAddress
-import io.github.nakulov.strata.navigation.tree.StackTarget
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -61,6 +59,9 @@ public class NavigationHolder internal constructor(
      * Выполняет команду приложения в корневом стеке: открыть экран по ссылке или уведомлению, сбросить стек после
      * выхода из аккаунта.
      *
+     * ### Как работает
+     * Результат нового экрана, открытого командой `Push`, получает не экран под ним, а Router Activity или окна.
+     *
      * @param command команда; [NavigationCommand.OnSelf] и [NavigationCommand.OnTop] не подходят, им нужен
      * экран-источник
      * @return выполнена ли команда
@@ -68,9 +69,7 @@ public class NavigationHolder internal constructor(
      * @throws IllegalArgumentException если `NewStack` пуст или вкладки нет в контейнере
      */
     public fun execute(command: NavigationCommand.StackCommand): CommandResult {
-        return update { current ->
-            commandReducer.reduceAt(StackTarget(state = current, address = StackAddress.Root), command)
-        }
+        return update { current -> commandReducer.reduceFromHost(current, command) }
     }
 
     /**

@@ -42,7 +42,9 @@ class NavigationHolderSpec : BehaviorSpec({
     )
 
     given(name = "команда приложения применена") {
-        every { commandReducer.reduceAt(makeHolderRootTarget(), makeHolderCommand()) } returns makeHolderApplied()
+        every {
+            commandReducer.reduceFromHost(makeHolderStartState(), makeHolderCommand())
+        } returns makeHolderApplied()
         `when` {
             val result = holder.execute(makeHolderCommand())
             then {
@@ -54,7 +56,9 @@ class NavigationHolderSpec : BehaviorSpec({
         }
     }
     given(name = "команда приложения отклонена") {
-        every { commandReducer.reduceAt(makeHolderRootTarget(), makeHolderCommand()) } returns makeHolderRejected()
+        every {
+            commandReducer.reduceFromHost(makeHolderStartState(), makeHolderCommand())
+        } returns makeHolderRejected()
         `when` {
             val result = holder.execute(makeHolderCommand())
             then {
