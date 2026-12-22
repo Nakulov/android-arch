@@ -174,7 +174,7 @@
   - [x] Приёмка
 - PR 4: образцы `*Saved` в windows, session, tabs, list-detail
   - [x] Задача 15: `WindowsSaved` проверяется образцом
-  - [ ] Задача 16: `SessionSaved` проверяется образцом
+  - [x] Задача 16: `SessionSaved` проверяется образцом
   - [ ] Задача 17: `LoginSaved` проверяется образцом
   - [ ] Задача 18: `PageSaved` проверяется образцом
   - [ ] Задача 19: `ItemDetailSaved` проверяется образцом
@@ -1213,7 +1213,7 @@
 - Изменить: `sample/session/src/desktopTest/kotlin/io/github/nakulov/strata/sample/session/main/feature/session/saving/SessionSaverSpecData.kt:4` — путь образца
 - Создать: `sample/session/src/desktopTest/resources/session/session_saved.json`
 
-- [ ] 1. Тест: блок `withJson` в конец спеки, импорт `io.github.nakulov.kotestkit.serialization.withJson` — между `io.github.nakulov.kotestkit.TestOptions` и `io.github.nakulov.kotestkit.shouldReturnTest`.
+- [x] 1. Тест: блок `withJson` в конец спеки, импорт `io.github.nakulov.kotestkit.serialization.withJson` — между `io.github.nakulov.kotestkit.TestOptions` и `io.github.nakulov.kotestkit.shouldReturnTest`.
   ```kotlin
       // Сохранённое состояние переживает смену версии: смена имени поля потеряла бы вход.
       withJson {
@@ -1230,15 +1230,15 @@
   const val ERROR_TEXT = "Сбой"
   const val SESSION_SAVED_RESOURCE = "session/session_saved.json"
   ```
-- [ ] 2. Минимальный код: образец `session/session_saved.json`:
+- [x] 2. Минимальный код: образец `session/session_saved.json`:
   ```json
   {
     "isSignedIn": true
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:session:desktopTest --tests '*SessionSaverSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:session:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — спека, данные, образец вместе
+- [x] 3. Запустить `./gradlew :sample:session:desktopTest --tests '*SessionSaverSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:session:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — спека, данные, образец вместе
 
 ### Задача 17: `LoginSaved` проверяется образцом
 - Изменить: `sample/session/src/desktopTest/kotlin/io/github/nakulov/strata/sample/session/login/feature/login/saving/LoginSaverSpec.kt`
