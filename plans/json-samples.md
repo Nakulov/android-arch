@@ -159,7 +159,7 @@
   - [x] Задача 4: `SheetHomeSaved` проверяется образцом
   - [x] Приёмка
 - PR 2: образцы JSON в сэмплах palette, wizard; спека фичи палитры
-  - [ ] Задача 5: `PaletteRoute` проверяется образцом
+  - [x] Задача 5: `PaletteRoute` проверяется образцом
   - [ ] Задача 6: `PaletteFeatureSpec`
   - [ ] Задача 7: `WizardRoute` проверяется образцом
   - [ ] Задача 8: шаги мастера проверяются образцом
@@ -495,7 +495,7 @@
 - Создать: `sample/palette/src/desktopTest/kotlin/io/github/nakulov/strata/sample/palette/main/router/PaletteRouteSpec.kt`, `PaletteRouteSpecData.kt`
 - Создать: `sample/palette/src/desktopTest/resources/palette/palette_route.json`
 
-- [ ] 1. Тест: спека, данные, зависимости.
+- [x] 1. Тест: спека, данные, зависимости.
   `sample/palette/build.gradle.kts`:
   ```kotlin
           getByName(/* name = */ "desktopTest").dependencies {
@@ -549,15 +549,15 @@
       }
   }
   ```
-- [ ] 2. Минимальный код: образец `palette/palette_route.json`:
+- [x] 2. Минимальный код: образец `palette/palette_route.json`:
   ```json
   {
     "type": "palette"
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:palette:desktopTest --tests '*PaletteRouteSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:palette:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — спека, данные, образец, сборка вместе
+- [x] 3. Запустить `./gradlew :sample:palette:desktopTest --tests '*PaletteRouteSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:palette:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — спека, данные, образец, сборка вместе
 
 ### Задача 6: `PaletteFeatureSpec`
 - Изменить: `sample/palette/build.gradle.kts` — `strataCoreTest` в `desktopTest`
