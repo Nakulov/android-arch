@@ -118,7 +118,7 @@ PR 3:
   - [x] Задача 5: хост показывает выбранный переход
   - [x] Приёмка
 - PR 3: `screen` и `container` принимают свой переход
-  - [ ] Задача 6: параметр `transitions` у `screen`
+  - [x] Задача 6: параметр `transitions` у `screen`
   - [ ] Задача 7: параметр `transitions` у `container`
   - [ ] Задача 8: мастер в сэмпле открывается снизу
   - [ ] Задача 9: страница в сэмпле вкладок открывается сбоку
@@ -1143,7 +1143,7 @@ PR 3:
 - Изменить: `NAV/screen/ScreenBuilder.kt`, `NAV/screen/LambdaScreenFactory.kt`
 - Изменить: `NAV_CT/screen/ScreenBuilderSpec.kt`, `NAV_CT/screen/ScreenSpecData.kt`
 
-- [ ] 1. Тест. В `ScreenSpecData.kt` после `makePickerStepScreen`:
+- [x] 1. Тест. В `ScreenSpecData.kt` после `makePickerStepScreen`:
   ```kotlin
   fun makeTransitionScreen(): ScreenFactory<TestRoute.Home> {
       return screen<TestRoute.Home>(transitions = StrataTransitions.default) { _ -> }
@@ -1180,7 +1180,7 @@ PR 3:
           }
       }
   ```
-- [ ] 2. Минимальный код. `LambdaScreenFactory.kt` — параметр после `resultType` и передача в `ScreenFactory`:
+- [x] 2. Минимальный код. `LambdaScreenFactory.kt` — параметр после `resultType` и передача в `ScreenFactory`:
   ```kotlin
       resultType: ResultType<*>?,
       transitions: StrataTransitions?,
@@ -1214,10 +1214,10 @@ PR 3:
   ```kotlin
           transitions = transitions,
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`; в дампах — новый конструктор `LambdaScreenFactory`
-- [ ] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ScreenBuilderSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит: «screen принимает свой переход» — тест, код и дампы вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`; в дампах — новый конструктор `LambdaScreenFactory`
+- [x] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ScreenBuilderSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит: «screen принимает свой переход» — тест, код и дампы вместе
 
 ### Задача 7: параметр `transitions` у `container`
 - Изменить: `NAV/screen/ContainerBuilder.kt`, `NAV/screen/LambdaContainerFactory.kt`

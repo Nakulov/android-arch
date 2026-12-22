@@ -18,6 +18,22 @@ fun makePickerStepScreen(): ScreenFactory<TestRoute.Picker> {
     return screen<TestRoute.Picker, TestResult> { _, _ -> }
 }
 
+fun makeTransitionScreen(): ScreenFactory<TestRoute.Home> {
+    return screen<TestRoute.Home>(transitions = StrataTransitions.default) { _ -> }
+}
+
+fun makeTransitionStepScreen(): ScreenFactory<TestRoute.Home> {
+    return screen<TestRoute.Home>(transitions = StrataTransitions.default) { _, _ -> }
+}
+
+fun makeTransitionPickerScreen(): ScreenFactory<TestRoute.Picker> {
+    return screen<TestRoute.Picker, TestResult>(transitions = StrataTransitions.default) { _ -> }
+}
+
+fun makeTransitionPickerStepScreen(): ScreenFactory<TestRoute.Picker> {
+    return screen<TestRoute.Picker, TestResult>(transitions = StrataTransitions.default) { _, _ -> }
+}
+
 fun makePickerRouteSerializer(): KSerializer<TestRoute.Picker> {
     return serializer<TestRoute.Picker>()
 }

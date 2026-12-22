@@ -340,7 +340,7 @@ public final class io/github/nakulov/strata/navigation/screen/LambdaContainerFac
 
 public final class io/github/nakulov/strata/navigation/screen/LambdaScreenFactory : io/github/nakulov/strata/navigation/screen/ScreenFactory {
 	public static final field $stable I
-	public fun <init> (Lkotlin/reflect/KClass;Lkotlinx/serialization/KSerializer;Lio/github/nakulov/strata/navigation/screen/Presentation;Lio/github/nakulov/strata/navigation/screen/ResultType;Lkotlin/jvm/functions/Function4;)V
+	public fun <init> (Lkotlin/reflect/KClass;Lkotlinx/serialization/KSerializer;Lio/github/nakulov/strata/navigation/screen/Presentation;Lio/github/nakulov/strata/navigation/screen/ResultType;Lio/github/nakulov/strata/navigation/screen/StrataTransitions;Lkotlin/jvm/functions/Function4;)V
 	public fun Content (Lio/github/nakulov/strata/navigation/Route;Landroidx/compose/runtime/Composer;I)V
 }
 
