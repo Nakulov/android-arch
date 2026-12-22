@@ -173,13 +173,13 @@
   - [x] Задача 14: `PageRoute` (tabs) — фабрика на маршрут, общая фабрика убрана
   - [x] Приёмка
 - PR 4: образцы `*Saved` в windows, session, tabs, list-detail
-  - [ ] Задача 15: `WindowsSaved` проверяется образцом
-  - [ ] Задача 16: `SessionSaved` проверяется образцом
-  - [ ] Задача 17: `LoginSaved` проверяется образцом
-  - [ ] Задача 18: `PageSaved` проверяется образцом
-  - [ ] Задача 19: `ItemDetailSaved` проверяется образцом
-  - [ ] Задача 20: `ItemListSaved` проверяется образцом
-  - [ ] Приёмка
+  - [x] Задача 15: `WindowsSaved` проверяется образцом
+  - [x] Задача 16: `SessionSaved` проверяется образцом
+  - [x] Задача 17: `LoginSaved` проверяется образцом
+  - [x] Задача 18: `PageSaved` проверяется образцом
+  - [x] Задача 19: `ItemDetailSaved` проверяется образцом
+  - [x] Задача 20: `ItemListSaved` проверяется образцом
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Сверка полноты образцов по списку `grep` — раздел «После завершения».
@@ -1183,7 +1183,7 @@
 - Создать: `sample/windows/src/desktopTest/kotlin/io/github/nakulov/strata/sample/windows/main/feature/windows/saving/WindowsSaverSpecData.kt` — путь образца
 - Создать: `sample/windows/src/desktopTest/resources/windows/windows_saved.json`
 
-- [ ] 1. Тест: блок `withJson` в конец спеки, импорт `io.github.nakulov.kotestkit.serialization.withJson` — после `io.github.nakulov.kotestkit.case`.
+- [x] 1. Тест: блок `withJson` в конец спеки, импорт `io.github.nakulov.kotestkit.serialization.withJson` — после `io.github.nakulov.kotestkit.case`.
   ```kotlin
       // Сохранённое состояние переживает смену версии: смена имени поля потеряла бы набранный текст.
       withJson {
@@ -1198,22 +1198,22 @@
 
   const val WINDOWS_SAVED_RESOURCE = "windows/windows_saved.json"
   ```
-- [ ] 2. Минимальный код: образец `windows/windows_saved.json` — значение `TYPED_TEXT` (`WindowsScreensSpecData.kt:12`):
+- [x] 2. Минимальный код: образец `windows/windows_saved.json` — значение `TYPED_TEXT` (`WindowsScreensSpecData.kt:12`):
   ```json
   {
     "text": "Текст"
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:windows:desktopTest --tests '*WindowsSaverSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:windows:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — спека, данные, образец вместе
+- [x] 3. Запустить `./gradlew :sample:windows:desktopTest --tests '*WindowsSaverSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:windows:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — спека, данные, образец вместе
 
 ### Задача 16: `SessionSaved` проверяется образцом
 - Изменить: `sample/session/src/desktopTest/kotlin/io/github/nakulov/strata/sample/session/main/feature/session/saving/SessionSaverSpec.kt`
 - Изменить: `sample/session/src/desktopTest/kotlin/io/github/nakulov/strata/sample/session/main/feature/session/saving/SessionSaverSpecData.kt:4` — путь образца
 - Создать: `sample/session/src/desktopTest/resources/session/session_saved.json`
 
-- [ ] 1. Тест: блок `withJson` в конец спеки, импорт `io.github.nakulov.kotestkit.serialization.withJson` — между `io.github.nakulov.kotestkit.TestOptions` и `io.github.nakulov.kotestkit.shouldReturnTest`.
+- [x] 1. Тест: блок `withJson` в конец спеки, импорт `io.github.nakulov.kotestkit.serialization.withJson` — между `io.github.nakulov.kotestkit.TestOptions` и `io.github.nakulov.kotestkit.shouldReturnTest`.
   ```kotlin
       // Сохранённое состояние переживает смену версии: смена имени поля потеряла бы вход.
       withJson {
@@ -1230,22 +1230,22 @@
   const val ERROR_TEXT = "Сбой"
   const val SESSION_SAVED_RESOURCE = "session/session_saved.json"
   ```
-- [ ] 2. Минимальный код: образец `session/session_saved.json`:
+- [x] 2. Минимальный код: образец `session/session_saved.json`:
   ```json
   {
     "isSignedIn": true
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:session:desktopTest --tests '*SessionSaverSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:session:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — спека, данные, образец вместе
+- [x] 3. Запустить `./gradlew :sample:session:desktopTest --tests '*SessionSaverSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:session:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — спека, данные, образец вместе
 
 ### Задача 17: `LoginSaved` проверяется образцом
 - Изменить: `sample/session/src/desktopTest/kotlin/io/github/nakulov/strata/sample/session/login/feature/login/saving/LoginSaverSpec.kt`
 - Создать: `sample/session/src/desktopTest/kotlin/io/github/nakulov/strata/sample/session/login/feature/login/saving/LoginSaverSpecData.kt` — путь образца
 - Создать: `sample/session/src/desktopTest/resources/session/login_saved.json`
 
-- [ ] 1. Тест: блок `withJson` в конец спеки, импорт `io.github.nakulov.kotestkit.serialization.withJson` — между `io.github.nakulov.kotestkit.TestOptions` и `io.github.nakulov.kotestkit.shouldReturnTest`.
+- [x] 1. Тест: блок `withJson` в конец спеки, импорт `io.github.nakulov.kotestkit.serialization.withJson` — между `io.github.nakulov.kotestkit.TestOptions` и `io.github.nakulov.kotestkit.shouldReturnTest`.
   ```kotlin
       // Сохранённое состояние переживает смену версии: смена имени поля потеряла бы раскрытие пояснения.
       withJson {
@@ -1260,22 +1260,22 @@
 
   const val LOGIN_SAVED_RESOURCE = "session/login_saved.json"
   ```
-- [ ] 2. Минимальный код: образец `session/login_saved.json`:
+- [x] 2. Минимальный код: образец `session/login_saved.json`:
   ```json
   {
     "isHintShown": true
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:session:desktopTest --tests '*LoginSaverSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:session:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — спека, данные, образец вместе
+- [x] 3. Запустить `./gradlew :sample:session:desktopTest --tests '*LoginSaverSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:session:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — спека, данные, образец вместе
 
 ### Задача 18: `PageSaved` проверяется образцом
 - Изменить: `sample/tabs/src/desktopTest/kotlin/io/github/nakulov/strata/sample/tabs/page/feature/page/saving/PageSaverSpec.kt`
 - Изменить: `sample/tabs/src/desktopTest/kotlin/io/github/nakulov/strata/sample/tabs/page/feature/page/saving/PageSaverSpecData.kt:3` — путь образца
 - Создать: `sample/tabs/src/desktopTest/resources/tabs/page_saved.json`
 
-- [ ] 1. Тест: блок `withJson` в конец спеки, импорт `io.github.nakulov.kotestkit.serialization.withJson` — между `io.github.nakulov.kotestkit.TestOptions` и `io.github.nakulov.kotestkit.shouldReturnTest`.
+- [x] 1. Тест: блок `withJson` в конец спеки, импорт `io.github.nakulov.kotestkit.serialization.withJson` — между `io.github.nakulov.kotestkit.TestOptions` и `io.github.nakulov.kotestkit.shouldReturnTest`.
   ```kotlin
       // Сохранённое состояние переживает смену версии: смена имени поля потеряла бы счёт страницы.
       withJson {
@@ -1292,22 +1292,22 @@
 
   internal fun makeNewPage(): PageState {
   ```
-- [ ] 2. Минимальный код: образец `tabs/page_saved.json`:
+- [x] 2. Минимальный код: образец `tabs/page_saved.json`:
   ```json
   {
     "count": 2
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:tabs:desktopTest --tests '*PageSaverSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:tabs:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — спека и образец вместе
+- [x] 3. Запустить `./gradlew :sample:tabs:desktopTest --tests '*PageSaverSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:tabs:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — спека и образец вместе
 
 ### Задача 19: `ItemDetailSaved` проверяется образцом
 - Изменить: `sample/list-detail/src/desktopTest/kotlin/io/github/nakulov/strata/sample/list/detail/detail/feature/detail/saving/ItemDetailSaverSpec.kt`
 - Создать: `sample/list-detail/src/desktopTest/kotlin/io/github/nakulov/strata/sample/list/detail/detail/feature/detail/saving/ItemDetailSaverSpecData.kt` — путь образца
 - Создать: `sample/list-detail/src/desktopTest/resources/list_detail/item_detail_saved.json`
 
-- [ ] 1. Тест: блок `withJson` в конец спеки, импорт `io.github.nakulov.kotestkit.serialization.withJson` — между `io.github.nakulov.kotestkit.TestOptions` и `io.github.nakulov.kotestkit.shouldReturnTest`.
+- [x] 1. Тест: блок `withJson` в конец спеки, импорт `io.github.nakulov.kotestkit.serialization.withJson` — между `io.github.nakulov.kotestkit.TestOptions` и `io.github.nakulov.kotestkit.shouldReturnTest`.
   ```kotlin
       // Сохранённое состояние переживает смену версии: смена имени поля потеряла бы счёт элемента.
       withJson {
@@ -1322,22 +1322,22 @@
 
   const val ITEM_DETAIL_SAVED_RESOURCE = "list_detail/item_detail_saved.json"
   ```
-- [ ] 2. Минимальный код: образец `list_detail/item_detail_saved.json`:
+- [x] 2. Минимальный код: образец `list_detail/item_detail_saved.json`:
   ```json
   {
     "count": 2
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*ItemDetailSaverSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — спека и образец вместе
+- [x] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*ItemDetailSaverSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — спека и образец вместе
 
 ### Задача 20: `ItemListSaved` проверяется образцом
 - Изменить: `sample/list-detail/src/desktopTest/kotlin/io/github/nakulov/strata/sample/list/detail/list/feature/list/saving/ItemListSaverSpec.kt`
 - Создать: `sample/list-detail/src/desktopTest/kotlin/io/github/nakulov/strata/sample/list/detail/list/feature/list/saving/ItemListSaverSpecData.kt` — путь образца
 - Создать: `sample/list-detail/src/desktopTest/resources/list_detail/item_list_saved.json`
 
-- [ ] 1. Тест: блок `withJson` в конец спеки, импорт `io.github.nakulov.kotestkit.serialization.withJson` — между `io.github.nakulov.kotestkit.TestOptions` и `io.github.nakulov.kotestkit.shouldReturnTest`.
+- [x] 1. Тест: блок `withJson` в конец спеки, импорт `io.github.nakulov.kotestkit.serialization.withJson` — между `io.github.nakulov.kotestkit.TestOptions` и `io.github.nakulov.kotestkit.shouldReturnTest`.
   ```kotlin
       // Сохранённое состояние переживает смену версии: смена имени поля или значения потеряла бы фильтр.
       withJson {
@@ -1352,22 +1352,22 @@
 
   const val ITEM_LIST_SAVED_RESOURCE = "list_detail/item_list_saved.json"
   ```
-- [ ] 2. Минимальный код: образец `list_detail/item_list_saved.json` — значение по `@SerialName("even")` (`ItemFilter.kt:12`):
+- [x] 2. Минимальный код: образец `list_detail/item_list_saved.json` — значение по `@SerialName("even")` (`ItemFilter.kt:12`):
   ```json
   {
     "filter": "even"
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*ItemListSaverSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — спека и образец вместе
+- [x] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*ItemListSaverSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — спека и образец вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :sample:counter:check :sample:palette:check :sample:sheet:check :sample:wizard:check :sample:windows:check :sample:tabs:check :sample:list-detail:check :sample:session:check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `! grep -rn serialName sample --include='*Spec.kt'` — пусто
-- [ ] Что даёт этот PR — проверено: у `WindowsSaved`, `SessionSaved`, `LoginSaved`, `PageSaved`, `ItemDetailSaved`, `ItemListSaved` есть образец
-- [ ] Крайние случаи обработаны: значение `enum` в образце — по `@SerialName`
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам: `check` восьми модулей; сверка образцов по `grep` (раздел «После завершения»); `serialName` в спеках нет; `PaletteFeatureSpec` есть
+- [x] Запустить `./gradlew :sample:counter:check :sample:palette:check :sample:sheet:check :sample:wizard:check :sample:windows:check :sample:tabs:check :sample:list-detail:check :sample:session:check` — `BUILD SUCCESSFUL`
+- [x] Запустить `! grep -rn serialName sample --include='*Spec.kt'` — пусто
+- [x] Что даёт этот PR — проверено: у `WindowsSaved`, `SessionSaved`, `LoginSaved`, `PageSaved`, `ItemDetailSaved`, `ItemListSaved` есть образец
+- [x] Крайние случаи обработаны: значение `enum` в образце — по `@SerialName`
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам: `check` восьми модулей; сверка образцов по `grep` (раздел «После завершения»); `serialName` в спеках нет; `PaletteFeatureSpec` есть
 
 ## Открыто
 - нет
