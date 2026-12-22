@@ -368,13 +368,14 @@ public final class io/github/nakulov/strata/navigation/screen/ResultType$Compani
 
 public abstract class io/github/nakulov/strata/navigation/screen/ScreenFactory {
 	public static final field $stable I
-	public fun <init> (Lkotlin/reflect/KClass;Lkotlinx/serialization/KSerializer;Lio/github/nakulov/strata/navigation/screen/Presentation;Lio/github/nakulov/strata/navigation/screen/ResultType;)V
-	public synthetic fun <init> (Lkotlin/reflect/KClass;Lkotlinx/serialization/KSerializer;Lio/github/nakulov/strata/navigation/screen/Presentation;Lio/github/nakulov/strata/navigation/screen/ResultType;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Lkotlin/reflect/KClass;Lkotlinx/serialization/KSerializer;Lio/github/nakulov/strata/navigation/screen/Presentation;Lio/github/nakulov/strata/navigation/screen/ResultType;Lio/github/nakulov/strata/navigation/screen/StrataTransitions;)V
+	public synthetic fun <init> (Lkotlin/reflect/KClass;Lkotlinx/serialization/KSerializer;Lio/github/nakulov/strata/navigation/screen/Presentation;Lio/github/nakulov/strata/navigation/screen/ResultType;Lio/github/nakulov/strata/navigation/screen/StrataTransitions;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public abstract fun Content (Lio/github/nakulov/strata/navigation/Route;Landroidx/compose/runtime/Composer;I)V
 	public final fun getPresentation ()Lio/github/nakulov/strata/navigation/screen/Presentation;
 	public final fun getResultType ()Lio/github/nakulov/strata/navigation/screen/ResultType;
 	public final fun getRouteClass ()Lkotlin/reflect/KClass;
 	public final fun getRouteSerializer ()Lkotlinx/serialization/KSerializer;
+	public final fun getTransitions ()Lio/github/nakulov/strata/navigation/screen/StrataTransitions;
 }
 
 public final class io/github/nakulov/strata/navigation/screen/Screens {

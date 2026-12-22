@@ -114,7 +114,7 @@ PR 3:
 - PR 2: хост показывает переход, заданный в `ScreenFactory`
   - [x] Задача 2: запись хоста несёт снимок дерева
   - [x] Задача 3: держатель считает дерево после «назад»
-  - [ ] Задача 4: переход выбирается по двум снимкам
+  - [x] Задача 4: переход выбирается по двум снимкам
   - [ ] Задача 5: хост показывает выбранный переход
   - [ ] Приёмка
 - PR 3: `screen` и `container` принимают свой переход
@@ -342,7 +342,7 @@ PR 3:
 - Изменить: `NAV/screen/ScreenFactory.kt:37` — свойство `transitions`
 - Создать: `NAV_CT/host/transition/TransitionSelectorSpec.kt`, `NAV_CT/host/transition/TransitionSelectorSpecData.kt`
 
-- [ ] 1. Тест. `TransitionSelectorSpecData.kt`:
+- [x] 1. Тест. `TransitionSelectorSpecData.kt`:
   ```kotlin
   package io.github.nakulov.strata.navigation.host.transition
 
@@ -702,7 +702,7 @@ PR 3:
       }
   })
   ```
-- [ ] 2. Минимальный код. `ScreenFactory.kt` — строка KDoc после `@property resultType` и последний параметр конструктора:
+- [x] 2. Минимальный код. `ScreenFactory.kt` — строка KDoc после `@property resultType` и последний параметр конструктора:
   ```kotlin
    * @property transitions переход, с которым экран открывается, закрывается и ведётся жестом «назад»; `null` —
    * переход хоста. Экрану, показанному диалогом или bottom sheet, не действует: у них своя анимация
@@ -771,10 +771,10 @@ PR 3:
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`; в дампах — `getTransitions` и новый конструктор `ScreenFactory`
-- [ ] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*TransitionSelectorSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит: «Переход выбирается по открытому или закрытому экрану» — тест, код и дампы вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`; в дампах — `getTransitions` и новый конструктор `ScreenFactory`
+- [x] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*TransitionSelectorSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит: «Переход выбирается по открытому или закрытому экрану» — тест, код и дампы вместе
 
 ### Задача 5: хост показывает выбранный переход
 - Изменить: `NAV/host/CreateSceneTransform.kt`, `NAV/host/StrataNavHost.kt:90`, `NAV/screen/StrataTransitions.kt`

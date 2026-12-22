@@ -33,12 +33,15 @@ import kotlin.reflect.KClass
  * @property routeSerializer сериализатор маршрута: с ним стек переживает убийство процесса
  * @property presentation как показать экран; по умолчанию — на всё окно
  * @property resultType тип результата экрана; `null` — экран закрывается без результата
+ * @property transitions переход, с которым экран открывается, закрывается и ведётся жестом «назад»; `null` —
+ * переход хоста. Экрану, показанному диалогом или bottom sheet, не действует: у них своя анимация
  */
 public abstract class ScreenFactory<R : Route>(
     public val routeClass: KClass<R>,
     public val routeSerializer: KSerializer<R>,
     public val presentation: Presentation = FullScreenPresentation,
     public val resultType: ResultType<*>? = null,
+    public val transitions: StrataTransitions? = null,
 ) {
 
     // Вкладки задаёт регистрация контейнера от его маршрута; обычный экран — не контейнер.
