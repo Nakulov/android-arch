@@ -78,7 +78,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: контейнер остаётся видимым при переходах внутри него
   - [x] Задача 1: счётчик показанных сцен
-  - [ ] Задача 2: хост сообщает о видимости через счётчик
+  - [x] Задача 2: хост сообщает о видимости через счётчик
   - [ ] Задача 3: README о видимости контейнера
   - [ ] Приёмка
 
@@ -219,7 +219,7 @@ internal class VisibleScenes(
 - Создать: `strata-screen/src/commonMain/kotlin/io/github/nakulov/strata/screen/host/VisibleScenesHolder.kt` — хранит счётчик в записи навигации
 - Изменить: `strata-screen/src/commonMain/kotlin/io/github/nakulov/strata/screen/host/RememberConnectedViewModel.kt:21-22,50-60,69` — видимость через счётчик
 
-- [ ] 1. Падающий тест: смена вкладки, открытие и закрытие экрана внутри вкладки; вместе с ними — случай двух экранов в одной записи
+- [x] 1. Падающий тест: смена вкладки, открытие и закрытие экрана внутри вкладки; вместе с ними — случай двух экранов в одной записи
 
 `StrataContainerScreenSpec.kt` — убрать импорт `io.mockk.excludeRecords`. Случай «вкладку сменили мимо фичи, затем пришло событие View» заменить целиком и после него добавить новый:
 ```kotlin
@@ -333,13 +333,13 @@ fun makeTwoScreensHolder(
 }
 ```
 
-- [ ] 2. Запустить `./gradlew :strata-screen:desktopTest --tests '*StrataContainerScreenSpec*' --tests '*StrataScreenSpec*'` — падают ровно два случая `StrataContainerScreenSpec`:
+- [x] 2. Запустить `./gradlew :strata-screen:desktopTest --tests '*StrataContainerScreenSpec*' --tests '*StrataScreenSpec*'` — падают ровно два случая `StrataContainerScreenSpec`:
   - «вкладку сменили…»: `calls are not exactly matching verification sequence` — `onHidden(Navigation)` пришёл раньше `onEvent`;
   - «экран внутри вкладки…»: `number of calls happened not matching exact number of verification sequence` — лишние `onHidden`, `onVisible`.
 
   Случай двух экранов зелёный и до исправления: он ловит общий на запись счётчик.
 
-- [ ] 3. Минимальный код: счётчик во внутренней ViewModel и его подключение
+- [x] 3. Минимальный код: счётчик во внутренней ViewModel и его подключение
 
 `VisibleScenesHolder.kt`:
 ```kotlin
@@ -397,9 +397,9 @@ private fun getVisibleScenes(viewModelClass: KClass<*>, screenViewModel: StrataV
 }
 ```
 
-- [ ] 4. Запустить `./gradlew :strata-screen:desktopTest --tests '*StrataContainerScreenSpec*' --tests '*StrataScreenSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :strata-screen:desktopTest --tests '*StrataContainerScreenSpec*' --tests '*StrataScreenSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 3: README о видимости контейнера
 - Изменить: `strata-screen/README.md:50-52` — абзац «Видимость»

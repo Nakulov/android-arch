@@ -21,7 +21,6 @@ import io.github.nakulov.strata.screen.log.StrataScreenLogger
 import io.github.nakulov.strata.screen.viewmodel.VisibilityReason
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
-import io.mockk.excludeRecords
 import io.mockk.mockk
 import io.mockk.verifySequence
 import kotlinx.coroutines.Dispatchers
@@ -63,8 +62,6 @@ class StrataContainerScreenSpec : BehaviorSpec({
 
     given(name = "вкладку сменили мимо фичи, затем пришло событие View") {
         val holder = makeContainerHolder(events, navigationLogger)
-        // При смене вкладки контейнер получает лишний onHidden — баг #164, здесь не проверяется.
-        excludeRecords { events.onHidden(any()) }
         `when` {
             runComposeUiTest {
                 setTestHost(holder, logger, isShown)
@@ -74,13 +71,44 @@ class StrataContainerScreenSpec : BehaviorSpec({
                 onNodeWithText(CONTAINER_SECOND_SHOWN).assertExists()
                 onNodeWithText(SCREEN_SHOW_LABEL).performClick()
                 waitForIdle()
+                isShown.value = false
+                waitForIdle()
             }
             then {
-                // onCreate один: смена вкладки ViewModel контейнера не пересоздаёт.
+                // onCreate один: смена вкладки ViewModel контейнера не пересоздаёт. onHidden один — снятие хоста:
+                // при смене вкладки контейнер остаётся на экране.
                 verifySequence {
                     events.onCreate(count = CONTAINER_COUNT)
                     events.onVisible(VisibilityReason.Navigation)
                     events.onEvent(ScreenTestNews.Shown(count = CONTAINER_COUNT))
+                    events.onHidden(VisibilityReason.Navigation)
+                }
+            }
+        }
+    }
+
+    given(name = "экран внутри вкладки открыт и закрыт") {
+        val holder = makeContainerHolder(events, navigationLogger)
+        `when` {
+            runComposeUiTest {
+                setTestHost(holder, logger, isShown)
+                waitForIdle()
+                holder.execute(NavigationCommand.OnChild(NavigationCommand.Push(route = ScreenTestRoute.Next)))
+                waitForIdle()
+                onNodeWithText(CONTAINER_NEXT_TITLE).assertExists()
+                onNodeWithText(CONTAINER_HOME_SHOWN).assertExists()
+                holder.back()
+                waitForIdle()
+                onNodeWithText(CONTAINER_NEXT_TITLE).assertDoesNotExist()
+                isShown.value = false
+                waitForIdle()
+            }
+            then {
+                // Контейнер на экране всё время: onHidden — только снятие хоста.
+                verifySequence {
+                    events.onCreate(count = CONTAINER_COUNT)
+                    events.onVisible(VisibilityReason.Navigation)
+                    events.onHidden(VisibilityReason.Navigation)
                 }
             }
         }
