@@ -179,7 +179,7 @@
   - [x] Задача 18: `PageSaved` проверяется образцом
   - [x] Задача 19: `ItemDetailSaved` проверяется образцом
   - [x] Задача 20: `ItemListSaved` проверяется образцом
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Сверка полноты образцов по списку `grep` — раздел «После завершения».
@@ -1363,11 +1363,11 @@
 - [x] 5. Коммит — спека и образец вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :sample:counter:check :sample:palette:check :sample:sheet:check :sample:wizard:check :sample:windows:check :sample:tabs:check :sample:list-detail:check :sample:session:check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `! grep -rn serialName sample --include='*Spec.kt'` — пусто
-- [ ] Что даёт этот PR — проверено: у `WindowsSaved`, `SessionSaved`, `LoginSaved`, `PageSaved`, `ItemDetailSaved`, `ItemListSaved` есть образец
-- [ ] Крайние случаи обработаны: значение `enum` в образце — по `@SerialName`
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам: `check` восьми модулей; сверка образцов по `grep` (раздел «После завершения»); `serialName` в спеках нет; `PaletteFeatureSpec` есть
+- [x] Запустить `./gradlew :sample:counter:check :sample:palette:check :sample:sheet:check :sample:wizard:check :sample:windows:check :sample:tabs:check :sample:list-detail:check :sample:session:check` — `BUILD SUCCESSFUL`
+- [x] Запустить `! grep -rn serialName sample --include='*Spec.kt'` — пусто
+- [x] Что даёт этот PR — проверено: у `WindowsSaved`, `SessionSaved`, `LoginSaved`, `PageSaved`, `ItemDetailSaved`, `ItemListSaved` есть образец
+- [x] Крайние случаи обработаны: значение `enum` в образце — по `@SerialName`
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам: `check` восьми модулей; сверка образцов по `grep` (раздел «После завершения»); `serialName` в спеках нет; `PaletteFeatureSpec` есть
 
 ## Открыто
 - нет
