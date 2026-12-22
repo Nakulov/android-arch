@@ -115,7 +115,7 @@ PR 3:
   - [x] Задача 2: запись хоста несёт снимок дерева
   - [x] Задача 3: держатель считает дерево после «назад»
   - [x] Задача 4: переход выбирается по двум снимкам
-  - [ ] Задача 5: хост показывает выбранный переход
+  - [x] Задача 5: хост показывает выбранный переход
   - [ ] Приёмка
 - PR 3: `screen` и `container` принимают свой переход
   - [ ] Задача 6: параметр `transitions` у `screen`
@@ -780,7 +780,7 @@ PR 3:
 - Изменить: `NAV/host/CreateSceneTransform.kt`, `NAV/host/StrataNavHost.kt:90`, `NAV/screen/StrataTransitions.kt`
 - Изменить: `NAV_DT/host/HostBackInput.kt`, `NAV_DT/host/StrataNavHostSpec.kt`, `NAV_DT/host/StrataNavHostSpecData.kt`
 
-- [ ] 1. Падающий тест: свой переход при открытии, «назад» и жесте. `HostBackInput.kt` целиком:
+- [x] 1. Падающий тест: свой переход при открытии, «назад» и жесте. `HostBackInput.kt` целиком:
   ```kotlin
   package io.github.nakulov.strata.navigation.host
 
@@ -1038,8 +1038,8 @@ PR 3:
           }
       }
   ```
-- [ ] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StrataNavHostSpec*'` — падают два случая — «свой переход — открытие и „назад“: экран» и «свой переход экрана — жест „назад“ на полпути»: ожидались `own-forward` и `own-backward` (`own-predictive-back`), вызваны `forward` и `backward` (`predictive-back`). Случаи про вкладку и раскладку зелёные: они держат прежнее поведение
-- [ ] 3. Минимальный код. `CreateSceneTransform.kt` целиком:
+- [x] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StrataNavHostSpec*'` — падают два случая — «свой переход — открытие и „назад“: экран» и «свой переход экрана — жест „назад“ на полпути»: ожидались `own-forward` и `own-backward` (`own-predictive-back`), вызваны `forward` и `backward` (`predictive-back`). Случаи про вкладку и раскладку зелёные: они держат прежнее поведение
+- [x] 3. Минимальный код. `CreateSceneTransform.kt` целиком:
   ```kotlin
   package io.github.nakulov.strata.navigation.host
 
@@ -1126,9 +1126,9 @@ PR 3:
    * Смена вкладки экран не открывает, поэтому работает переход хоста. Если верхний экран тот же, а изменилась только
    * раскладка, например окно стало шире, перехода нет.
   ```
-- [ ] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StrataNavHostSpec*' --tests '*CreateSceneTransformSpec*'` — `BUILD SUCCESSFUL`. Случай жеста красный — остановиться и сообщить: дерево к вызову уже изменилось, нужен запасной вариант
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит: «Хост показывает переход открытого или закрытого экрана» — тест и код вместе
+- [x] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StrataNavHostSpec*' --tests '*CreateSceneTransformSpec*'` — `BUILD SUCCESSFUL`. Случай жеста красный — остановиться и сообщить: дерево к вызову уже изменилось, нужен запасной вариант
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит: «Хост показывает переход открытого или закрытого экрана» — тест и код вместе
 
 ### Приёмка
 - [ ] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`

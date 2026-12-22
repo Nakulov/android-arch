@@ -1,6 +1,7 @@
 package io.github.nakulov.strata.navigation.host
 
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertLeftPositionInRootIsEqualTo
@@ -19,10 +20,12 @@ import androidx.compose.ui.test.runComposeUiTest
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.navigation3.scene.SceneStrategy
 import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
 import io.github.nakulov.kotestkit.withGivens
+import io.github.nakulov.strata.navigation.Route
 import io.github.nakulov.strata.navigation.StrataNavigationTestApi
 import io.github.nakulov.strata.navigation.TestRoute
 import io.github.nakulov.strata.navigation.command.CommandResult
@@ -72,6 +75,7 @@ class StrataNavHostSpec : BehaviorSpec({
         logger,
     )
     val backInput = HostBackInput()
+    val ownCalls = mutableSetOf<String>()
 
     given(name = "экран открывает диалог и забирает его результат") {
         excludeRecords {
@@ -626,6 +630,101 @@ class StrataNavHostSpec : BehaviorSpec({
             }
             then {
                 calledTransitions shouldBe makeCalledTransitions()
+            }
+        }
+    }
+    withGivens(
+        nameFn = { case -> "свой переход — открытие и «назад»: ${case.arg1}" },
+        case(arg1 = "экран", arg2 = makeOwnItemScreens(events, makeOwnTransitions(ownCalls))),
+    ) { _, ownScreens ->
+        val ownHolder = createDetachedNavigationHolder(
+            ownScreens,
+            TestRoute.Home,
+            logger,
+        )
+        `when` {
+            runComposeUiTest {
+                setContent {
+                    HostBackInputEffect(backInput)
+                    StrataNavHost(holder = ownHolder, transitions = makeHostTransitions(ownCalls))
+                }
+                onNodeWithText(HOST_HOME_LABEL).performClick()
+                waitForIdle()
+                backInput.back()
+                waitForIdle()
+            }
+            then {
+                ownCalls shouldBe makeCalledOwnTransitions()
+            }
+        }
+    }
+    given(name = "свой переход экрана — жест «назад» на полпути") {
+        val calledTransitions = mutableSetOf<String>()
+        val ownHolder = createDetachedNavigationHolder(
+            makeOwnItemScreens(events, makeOwnTransitions(calledTransitions)),
+            TestRoute.Home,
+            logger,
+        )
+        `when` {
+            runComposeUiTest {
+                setContent {
+                    HostBackInputEffect(backInput)
+                    StrataNavHost(holder = ownHolder, transitions = makeHostTransitions(calledTransitions))
+                }
+                onNodeWithText(HOST_HOME_LABEL).performClick()
+                waitForIdle()
+                backInput.swipe(HOST_HALF_SWIPE)
+                waitForIdle()
+            }
+            then {
+                calledTransitions shouldBe makeCalledOwnGesture()
+            }
+        }
+    }
+    given(name = "смена вкладки — переход хоста, а не экрана вкладки") {
+        val calledTransitions = mutableSetOf<String>()
+        val ownHolder = createDetachedNavigationHolder(
+            makeOwnTabsScreens(events, makeOwnTransitions(calledTransitions)),
+            TestRoute.Tabs,
+            logger,
+        )
+        `when` {
+            runComposeUiTest {
+                setContent {
+                    StrataNavHost(holder = ownHolder, transitions = makeHostTransitions(calledTransitions))
+                }
+                onNodeWithText(HOST_FEED_LABEL).performClick()
+                waitForIdle()
+            }
+            then {
+                calledTransitions shouldBe makeCalledTabTransitions()
+            }
+        }
+    }
+    given(name = "экран со своим переходом показан иначе — перехода нет") {
+        val calledTransitions = mutableSetOf<String>()
+        val strategies = mutableStateOf<List<SceneStrategy<Route>>>(listOf(PairSceneStrategy()))
+        val ownHolder = createDetachedNavigationHolder(
+            makeOwnItemScreens(events, makeOwnTransitions(calledTransitions)),
+            TestRoute.Home,
+            logger,
+        )
+        ownHolder.execute(makeOwnItemCommand())
+        `when` {
+            runComposeUiTest {
+                setContent {
+                    StrataNavHost(
+                        holder = ownHolder,
+                        sceneStrategies = strategies.value,
+                        transitions = makeHostTransitions(calledTransitions),
+                    )
+                }
+                waitForIdle()
+                strategies.value = emptyList()
+                waitForIdle()
+            }
+            then {
+                calledTransitions shouldBe emptySet()
             }
         }
     }
