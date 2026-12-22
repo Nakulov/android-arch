@@ -19,7 +19,10 @@ import io.github.nakulov.strata.screen.view.ViewActions
 import io.github.nakulov.strata.screen.viewmodel.StrataScreenHostApi
 import io.github.nakulov.strata.screen.viewmodel.StrataViewModel
 import io.github.nakulov.strata.screen.visibility.VisibilityEffect
+import io.github.nakulov.strata.screen.visibility.VisibleScenes
 import kotlin.reflect.KClass
+
+private const val VISIBLE_SCENES_KEY_PREFIX = "strata.visible.scenes."
 
 // Общая часть хостов StrataScreen и StrataContainerScreen: всё, что не зависит от вида View. Хост вызывает её до
 // View, поэтому ViewModel контейнера есть раньше вложенного экрана.
@@ -47,15 +50,16 @@ internal fun <
     }
     val screenViewModel = viewModel(modelClass = viewModelClass, factory = factory)
     val router = rememberConnectedRouter(screenViewModel, routerFunction)
+    val scenes = getVisibleScenes(viewModelClass, screenViewModel)
     var isVisible by remember { mutableStateOf(value = false) }
     VisibilityEffect(
         visibleAction = {
-            screenViewModel.dispatchVisible()
+            scenes.show()
             isVisible = true
         },
         hiddenConsumer = { reason ->
             isVisible = false
-            screenViewModel.dispatchHidden(reason)
+            scenes.hide(reason)
         },
     )
     ResultEffect(
@@ -64,6 +68,21 @@ internal fun <
         resultConsumer = { result -> router.onResult(result, screenViewModel.actions) },
     )
     return screenViewModel
+}
+
+// Ключ — с классом ViewModel экрана: у экранов с разными ViewModel в одной записи счётчики свои.
+@OptIn(StrataScreenHostApi::class)
+@Composable
+private fun getVisibleScenes(viewModelClass: KClass<*>, screenViewModel: StrataViewModel<*, *, *, *>): VisibleScenes {
+    val holder = viewModel(key = VISIBLE_SCENES_KEY_PREFIX + viewModelClass.qualifiedName) {
+        VisibleScenesHolder(
+            VisibleScenes(
+                visibleAction = { screenViewModel.dispatchVisible() },
+                hiddenConsumer = { reason -> screenViewModel.dispatchHidden(reason) },
+            ),
+        )
+    }
+    return holder.scenes
 }
 
 // Подключение — эффектом до VisibilityEffect: эффекты применяются по порядку, onCreate раньше onVisible.
