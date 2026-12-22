@@ -60,8 +60,8 @@ public class NavigationHolder internal constructor(
      * выхода из аккаунта.
      *
      * ### Как работает
-     * Результат нового экрана, открытого командой `Push`, получает не экран под ним, а Router Activity или окна. Его
-     * отдаёт [createHostResultReceiver].
+     * Результат нового экрана, открытого командой `Push`, получает не экран под ним, а владелец держателя — Activity
+     * или окно. Они забирают его через [createHostResultReceiver].
      *
      * @param command команда; [NavigationCommand.OnSelf] и [NavigationCommand.OnTop] не подходят, им нужен
      * экран-источник
@@ -91,7 +91,7 @@ public class NavigationHolder internal constructor(
      * Создаёт приёмник результата экранов, открытых командой `Push` в [execute].
      *
      * ### Когда
-     * Activity или окно передают результат своему Router. `StrataActivity` из `strata-screen` делает это сама.
+     * Activity или окну нужен результат такого экрана. `StrataActivity` из `strata-screen` забирает его сама.
      *
      * @return приёмник; незабранный результат в нём переживает поворот и убийство процесса
      */
@@ -159,7 +159,11 @@ public class NavigationHolder internal constructor(
         mutableState.update { current ->
             val taken = current.hostResult
             result = taken
-            if (taken == null) current else current.copy(hostResult = null)
+            if (taken == null) {
+                current
+            } else {
+                current.copy(hostResult = null)
+            }
         }
         return result
     }

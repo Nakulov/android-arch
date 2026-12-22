@@ -81,32 +81,23 @@ class CommandReducerSpec : BehaviorSpec({
         every { tabReducer.selectTab(makeCommandRootTarget(), TestRoute.Feed) } returns makeFirstApplied()
         reducer.reduceAt(makeCommandRootTarget(), NavigationCommand.SelectTab(tab = TestRoute.Feed))
     }
-    shouldReturnTest(expected = makeFirstApplied(), options = TestOptions(name = "Push держателя — открывший хост")) {
-        val command = NavigationCommand.Push(route = TestRoute.Picker)
+    val hostPush = NavigationCommand.Push(route = TestRoute.Picker)
+    withGivens(
+        nameFn = { case -> "Push держателя — открывший хост: ${case.arg1}" },
+        case(arg1 = hostPush),
+        case(arg1 = NavigationCommand.Sequence(commands = listOf(hostPush))),
+    ) { command ->
         every {
             pushReducer.pushAbove(
                 target = makeCommandRootTarget(),
-                command = command,
+                command = hostPush,
                 boundaryIndex = PopReducer.NOT_FOUND,
                 openerId = PopReducer.HOST_OPENER_ID,
             )
         } returns makeFirstApplied()
-        reducer.reduceFromHost(state, command)
-    }
-    shouldReturnTest(
-        expected = makeFirstApplied(),
-        options = TestOptions(name = "Push держателя внутри Sequence — открывший хост"),
-    ) {
-        val command = NavigationCommand.Push(route = TestRoute.Picker)
-        every {
-            pushReducer.pushAbove(
-                target = makeCommandRootTarget(),
-                command = command,
-                boundaryIndex = PopReducer.NOT_FOUND,
-                openerId = PopReducer.HOST_OPENER_ID,
-            )
-        } returns makeFirstApplied()
-        reducer.reduceFromHost(state, NavigationCommand.Sequence(commands = listOf(command)))
+        shouldReturnTest(expected = makeFirstApplied()) {
+            reducer.reduceFromHost(state, command)
+        }
     }
     shouldReturnTest(
         expected = makeFirstApplied(),

@@ -137,7 +137,7 @@ internal class CommandReducer(
         command: NavigationCommand.Push,
         isFromHost: Boolean,
     ): Reduction {
-        if (!isFromHost || reusesEntry(target, command)) return pushReducer.push(target, command)
+        if (!isFromHost || hasReusableEntry(target, command)) return pushReducer.push(target, command)
         return pushReducer.pushAbove(
             target = target,
             command = command,
@@ -146,7 +146,7 @@ internal class CommandReducer(
         )
     }
 
-    private fun reusesEntry(target: StackTarget, command: NavigationCommand.Push): Boolean {
+    private fun hasReusableEntry(target: StackTarget, command: NavigationCommand.Push): Boolean {
         if (command.ifExists == IfExists.Add) return false
         return target.entries.any { entry -> entry.route == command.route }
     }
