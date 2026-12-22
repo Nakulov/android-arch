@@ -29,6 +29,28 @@ Packages отдаёт пакеты только по токену.
 в GitHub Packages. Подключение у потребителя — репозиторий `https://maven.pkg.github.com/Nakulov/android-arch`
 с тем же токеном.
 
+## Проверка соглашений у потребителя
+
+Два соглашения ядра компилятор не проверяет: наследник `Feature` только передаёт части, а действие помечено ровно
+одним маркером — `Wish` или `Internal`. Их ловят правила detekt из артефакта `strata-detekt`:
+
+```kotlin
+dependencies {
+    implementation("io.github.nakulov.strata:strata-core:<версия>")
+    detektPlugins("io.github.nakulov.strata:strata-detekt:<версия>")
+}
+```
+
+Что нужно, чтобы правила работали:
+
+- detekt 2.x, совместимый с `2.0.0-alpha.6`;
+- `buildUponDefaultConfig = true` в блоке `detekt` — правила включены конфигом внутри артефакта, без этого флага detekt
+  его не читает;
+- задачи с анализом типов: `detektMain`, `detektTest`, в KMP — `detektMainDesktop` и другие по целям. Обычная `detekt`
+  эти правила пропускает.
+
+Отключить правило — своим конфигом detekt: набор `strata`, правила `FeatureOnlyPassesParts` и `SingleActionMarker`.
+
 ## Sample на опубликованных артефактах
 
 Sample по умолчанию зависит от исходников модулей. Проверка того, что видит потребитель:
