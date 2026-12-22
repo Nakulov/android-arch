@@ -49,7 +49,8 @@ class SearchViewModel(
 
 Видимость — View в композиции и lifecycle ≥ STARTED. При переходе вперёд `onVisible(B)` приходит раньше
 `onHidden(A)`: A скрывается после конца анимации; при возврате B скрывается сразу, в начале анимации, раньше
-`onVisible(A)`. Экран под диалогом виден — `onHidden` не получает.
+`onVisible(A)`. Экран под диалогом виден — `onHidden` не получает. Контейнер виден, пока он на экране: смена вкладки
+и переходы внутри вкладки `onHidden` ему не присылают.
 
 Служебные вызовы ViewModel (`restore`, `connect`, `dispatchVisible`, `dispatchHidden`, `events`) помечены
 `@StrataScreenHostApi`: их вызывает хост экрана — `StrataScreen`, `StrataContainerScreen`, `StrataActivity`,
