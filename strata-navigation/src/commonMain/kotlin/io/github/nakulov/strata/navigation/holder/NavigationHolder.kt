@@ -60,7 +60,8 @@ public class NavigationHolder internal constructor(
      * выхода из аккаунта.
      *
      * ### Как работает
-     * Результат нового экрана, открытого командой `Push`, получает не экран под ним, а Router Activity или окна.
+     * Результат нового экрана, открытого командой `Push`, получает не экран под ним, а Router Activity или окна. Его
+     * отдаёт [createHostResultReceiver].
      *
      * @param command команда; [NavigationCommand.OnSelf] и [NavigationCommand.OnTop] не подходят, им нужен
      * экран-источник
@@ -84,6 +85,26 @@ public class NavigationHolder internal constructor(
      */
     public fun back(): CommandResult {
         return update { current -> backReducer.back(current) }
+    }
+
+    /**
+     * Создаёт приёмник результата экранов, открытых командой `Push` в [execute].
+     *
+     * ### Когда
+     * Activity или окно передают результат своему Router. `StrataActivity` из `strata-screen` делает это сама.
+     *
+     * @return приёмник; незабранный результат в нём переживает поворот и убийство процесса
+     */
+    public fun createHostResultReceiver(): NavigationResultReceiver {
+        return object : NavigationResultReceiver {
+
+            override val hasPendingResult: Flow<Boolean> = state.map { current -> current.hostResult != null }
+                .distinctUntilChanged()
+
+            override fun takeResult(): NavigationResult? {
+                return this@NavigationHolder.takeHostResult()
+            }
+        }
     }
 
     // Хост спрашивает на каждой рекомпозиции: дерево не меняется, отказ не пишется в лог.
@@ -129,6 +150,16 @@ public class NavigationHolder internal constructor(
                 ?.result
             result = taken
             if (taken == null) current else clearResult(current, entryId)
+        }
+        return result
+    }
+
+    private fun takeHostResult(): NavigationResult? {
+        var result: NavigationResult? = null
+        mutableState.update { current ->
+            val taken = current.hostResult
+            result = taken
+            if (taken == null) current else current.copy(hostResult = null)
         }
         return result
     }

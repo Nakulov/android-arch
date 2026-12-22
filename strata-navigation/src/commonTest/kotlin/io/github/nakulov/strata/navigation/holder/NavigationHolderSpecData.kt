@@ -59,3 +59,10 @@ internal fun makeHolderRejected(): Reduction {
 internal fun makeHolderBackApplied(): Reduction {
     return Reduction.Applied(state = makeHolderNextState())
 }
+
+fun makeHolderHostResultState(): NavigationState {
+    return NavigationState(
+        root = listOf(StackEntry(id = HOLDER_HOME_ID, route = TestRoute.Home)),
+        hostResult = makeHolderPickedResult(),
+    )
+}

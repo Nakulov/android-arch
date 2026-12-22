@@ -237,6 +237,7 @@ public final class io/github/nakulov/strata/navigation/holder/DetachedNavigation
 public final class io/github/nakulov/strata/navigation/holder/NavigationHolder {
 	public static final field $stable I
 	public final fun back ()Lio/github/nakulov/strata/navigation/command/CommandResult;
+	public final fun createHostResultReceiver ()Lio/github/nakulov/strata/navigation/holder/NavigationResultReceiver;
 	public final fun execute (Lio/github/nakulov/strata/navigation/command/NavigationCommand$StackCommand;)Lio/github/nakulov/strata/navigation/command/CommandResult;
 	public final fun getState ()Lkotlinx/coroutines/flow/StateFlow;
 }

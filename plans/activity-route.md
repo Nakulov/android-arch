@@ -180,7 +180,7 @@
   - [x] Задача 2: дерево хранит результат хоста
   - [x] Задача 3: снятие записи отдаёт результат хосту
   - [x] Задача 4: Push держателя открывает новую запись от имени хоста
-  - [ ] Задача 5: держатель отдаёт результат хоста
+  - [x] Задача 5: держатель отдаёт результат хоста
   - [ ] Приёмка
 - PR 2: Router Activity получает результат хоста
   - [ ] Задача 6: результат хоста забирается, пока Activity видна
@@ -655,7 +655,7 @@
 
 Новый код. Один given на оба свойства приёмника: класс спеки около 190 строк, лимит KT-CLASS-10 — 250, задачи 5 и 9 вместе добавляют около 45.
 
-- [ ] 1. Тест.
+- [x] 1. Тест.
   `NavigationHolderSpecData.kt` — в конец:
   ```kotlin
   fun makeHolderHostResultState(): NavigationState {
@@ -693,7 +693,7 @@
           }
       }
   ```
-- [ ] 2. Минимальный код в `NavigationHolder.kt`.
+- [x] 2. Минимальный код в `NavigationHolder.kt`.
   KDoc `execute`, раздел «Как работает»:
   ```kotlin
        * Результат нового экрана, открытого командой `Push`, получает не экран под ним, а Router Activity или окна. Его
@@ -733,10 +733,10 @@
           return result
       }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:updateKotlinAbi` — `BUILD SUCCESSFUL`, в дампах новый `createHostResultReceiver`
-- [ ] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationHolderSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и дампы вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:updateKotlinAbi` — `BUILD SUCCESSFUL`, в дампах новый `createHostResultReceiver`
+- [x] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationHolderSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и дампы вместе
 
 ### Приёмка
 - [ ] Запустить `./gradlew :strata-navigation:check :strata-screen:check` — `BUILD SUCCESSFUL`

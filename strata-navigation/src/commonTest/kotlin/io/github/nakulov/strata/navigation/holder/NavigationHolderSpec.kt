@@ -213,6 +213,31 @@ class NavigationHolderSpec : BehaviorSpec({
             }
         }
     }
+    given(name = "результат хоста забирают дважды") {
+        val hostHolder = NavigationHolder(
+            screens = screens,
+            initialState = makeHolderHostResultState(),
+            commandReducer = commandReducer,
+            backReducer = backReducer,
+            codec = codec,
+            logger = logger,
+        )
+        val receiver = hostHolder.createHostResultReceiver()
+        `when` {
+            val isPendingBefore = receiver.hasPendingResult
+                .first()
+            val first = receiver.takeResult()
+            val second = receiver.takeResult()
+            val isPendingAfter = receiver.hasPendingResult
+                .first()
+            then {
+                isPendingBefore shouldBe true
+                first shouldBe makeHolderPickedResult()
+                second shouldBe null
+                isPendingAfter shouldBe false
+            }
+        }
+    }
     shouldReturnTest(expected = HOLDER_ENCODED) {
         holder.encodeState(nextState)
     }
