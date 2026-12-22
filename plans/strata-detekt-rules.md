@@ -107,7 +107,7 @@ PR 2 — 5 файлов:
   - [x] Задача 4: detekt находит набор и включает его сам
   - [x] Приёмка
 - PR 2: Код Strata и sample проверяется правилами
-  - [ ] Задача 5: Правила подключены к модулям
+  - [x] Задача 5: Правила подключены к модулям
   - [ ] Задача 6: README объясняет подключение у потребителя
   - [ ] Приёмка
 
@@ -892,7 +892,7 @@ strata:
 
 Отдельной спеки нет: проверка — сами задачи detekt, красный прогон показывает намеренные нарушения.
 
-- [ ] 1. Подключить правила.
+- [x] 1. Подключить правила.
 
 `strata.multiplatform.gradle.kts` — перед комментарием «Правила проекта поверх стандарта»:
 ```kotlin
@@ -910,8 +910,8 @@ dependencies {
     detektPlugins(project(path = ":strata-detekt"))
 }
 ```
-- [ ] 2. Запустить `./gradlew :strata-core:detektTestDesktop :strata-screen:detektTestDesktop --parallel --continue` — падает на двух намеренных нарушениях: `TestAction.kt:17:17 … [SingleActionMarker]` и `FeatureStorageSpecData.kt:20:12 … [FeatureOnlyPassesParts]`
-- [ ] 3. Подавить оба с причиной.
+- [x] 2. Запустить `./gradlew :strata-core:detektTestDesktop :strata-screen:detektTestDesktop --parallel --continue` — падает на двух намеренных нарушениях: `TestAction.kt:17:17 … [SingleActionMarker]` и `FeatureStorageSpecData.kt:20:12 … [FeatureOnlyPassesParts]`
+- [x] 3. Подавить оба с причиной.
 
 `TestAction.kt`:
 ```kotlin
@@ -925,9 +925,9 @@ dependencies {
 // toString задан вопреки FeatureOnlyPassesParts: сообщение об ошибке содержит фичу, а хеш объекта в нём не сравнить.
 @Suppress("FeatureOnlyPassesParts")
 ```
-- [ ] 4. Запустить `./gradlew :strata-core:detektTestDesktop :strata-screen:detektTestDesktop --parallel` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew check --parallel` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит
+- [x] 4. Запустить `./gradlew :strata-core:detektTestDesktop :strata-screen:detektTestDesktop --parallel` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew check --parallel` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит
 
 ### Задача 6: README объясняет подключение у потребителя
 - Изменить: `README.md:32` — раздел перед «Sample на опубликованных артефактах»

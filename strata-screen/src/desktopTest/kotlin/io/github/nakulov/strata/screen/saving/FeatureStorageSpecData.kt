@@ -15,7 +15,8 @@ const val STORAGE_ANONYMOUS_FEATURE = "anonymous"
 const val STORAGE_ANONYMOUS_ERROR = "Фича без имени класса не сохраняется: anonymous"
 
 // Анонимная фича — без имени класса: сохранить её нельзя. Тип News — Nothing, от изменений фикстуры не зависит.
-// toString задан: сообщение об ошибке содержит фичу, а хеш объекта в нём не сравнить.
+// toString задан вопреки FeatureOnlyPassesParts: сообщение об ошибке содержит фичу, а хеш объекта в нём не сравнить.
+@Suppress("FeatureOnlyPassesParts")
 fun makeAnonymousFeature(): Feature<ScreenTestAction, Int, ScreenTestAction, Nothing> {
     return object : Feature<ScreenTestAction, Int, ScreenTestAction, Nothing>(
         initialState = STORAGE_INITIAL_COUNT,
