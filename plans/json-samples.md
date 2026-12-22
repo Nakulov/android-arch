@@ -153,7 +153,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: образцы JSON в сэмплах counter, sheet
-  - [ ] Задача 1: маршруты counter проверяются образцом
+  - [x] Задача 1: маршруты counter проверяются образцом
   - [ ] Задача 2: `CounterSaved` проверяется образцом
   - [ ] Задача 3: маршруты sheet проверяются образцом
   - [ ] Задача 4: `SheetHomeSaved` проверяется образцом
@@ -194,7 +194,7 @@
 - Создать: `sample/counter/src/desktopTest/kotlin/io/github/nakulov/strata/sample/counter/picker/router/CounterPickerRouteSpec.kt`, `CounterPickerRouteSpecData.kt`
 - Создать: `sample/counter/src/desktopTest/resources/counter/counter_picker_route.json`
 
-- [ ] 1. Тест: спеки и данные двух маршрутов; зависимости `desktopTest`.
+- [x] 1. Тест: спеки и данные двух маршрутов; зависимости `desktopTest`.
   `sample/counter/build.gradle.kts` — в блоке `getByName(/* name = */ "desktopTest").dependencies`:
   ```kotlin
           getByName(/* name = */ "desktopTest").dependencies {
@@ -288,7 +288,7 @@
       }
   }
   ```
-- [ ] 2. Минимальный код: образцы.
+- [x] 2. Минимальный код: образцы.
   `counter/counter_route.json`:
   ```json
   {
@@ -301,9 +301,9 @@
     "type": "counter_picker"
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:counter:desktopTest --tests '*CounterRouteSpec*' --tests '*CounterPickerRouteSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:counter:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — спеки, данные, образцы, сборка вместе
+- [x] 3. Запустить `./gradlew :sample:counter:desktopTest --tests '*CounterRouteSpec*' --tests '*CounterPickerRouteSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:counter:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — спеки, данные, образцы, сборка вместе
 
 ### Задача 2: `CounterSaved` проверяется образцом
 - Изменить: `sample/counter/src/desktopTest/kotlin/io/github/nakulov/strata/sample/counter/main/feature/counter/saving/CounterSaverSpec.kt`
