@@ -1,6 +1,7 @@
 package io.github.nakulov.strata.detekt.action
 
 import dev.detekt.api.Config
+import io.github.nakulov.kotestkit.TestOptions
 import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.withGivens
@@ -52,5 +53,9 @@ class SingleActionMarkerSpec : BehaviorSpec({
         ),
     ) { expected, _, code ->
         shouldReturnTest(expected) { SingleActionMarker(Config.empty).findLintLines(code) }
+    }
+
+    shouldReturnTest(emptyList(), options = TestOptions(name = "родитель не определился — правило молчит")) {
+        SingleActionMarker(Config.empty).findLintLines(UNRESOLVED_PARENT_CODE, allowCompilationErrors = true)
     }
 })

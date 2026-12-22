@@ -85,6 +85,10 @@ import io.github.nakulov.strata.core.action.Wish
 data object Sync : Wish, Internal
 """
 
+const val UNRESOLVED_PARENT_CODE = """
+data object Sync : MissingAction
+"""
+
 fun makeTwoMarkersFindings(): List<String> {
     return listOf(element = "8:17 $TWO_MARKERS_TEXT")
 }

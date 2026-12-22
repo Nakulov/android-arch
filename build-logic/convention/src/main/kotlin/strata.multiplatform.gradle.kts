@@ -45,6 +45,11 @@ tasks.withType<Test>()
         useJUnitPlatform()
     }
 
+// Соглашения ядра Strata проверяются на самих модулях и sample.
+dependencies {
+    detektPlugins(project(path = ":strata-detekt"))
+}
+
 // Правила проекта поверх стандарта: имена @Composable с заглавной и тестовые source set'ы KMP
 // (`commonTest`, `desktopTest`), которые не попадают под маску `**/test/**` стандарта.
 detekt {

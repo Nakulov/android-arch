@@ -107,9 +107,9 @@ PR 2 — 5 файлов:
   - [x] Задача 4: detekt находит набор и включает его сам
   - [x] Приёмка
 - PR 2: Код Strata и sample проверяется правилами
-  - [ ] Задача 5: Правила подключены к модулям
-  - [ ] Задача 6: README объясняет подключение у потребителя
-  - [ ] Приёмка
+  - [x] Задача 5: Правила подключены к модулям
+  - [x] Задача 6: README объясняет подключение у потребителя
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Проверка на выпуске: `strata-detekt` появился в GitHub Packages
@@ -892,7 +892,7 @@ strata:
 
 Отдельной спеки нет: проверка — сами задачи detekt, красный прогон показывает намеренные нарушения.
 
-- [ ] 1. Подключить правила.
+- [x] 1. Подключить правила.
 
 `strata.multiplatform.gradle.kts` — перед комментарием «Правила проекта поверх стандарта»:
 ```kotlin
@@ -910,8 +910,8 @@ dependencies {
     detektPlugins(project(path = ":strata-detekt"))
 }
 ```
-- [ ] 2. Запустить `./gradlew :strata-core:detektTestDesktop :strata-screen:detektTestDesktop --parallel --continue` — падает на двух намеренных нарушениях: `TestAction.kt:17:17 … [SingleActionMarker]` и `FeatureStorageSpecData.kt:20:12 … [FeatureOnlyPassesParts]`
-- [ ] 3. Подавить оба с причиной.
+- [x] 2. Запустить `./gradlew :strata-core:detektTestDesktop :strata-screen:detektTestDesktop --parallel --continue` — падает на двух намеренных нарушениях: `TestAction.kt:17:17 … [SingleActionMarker]` и `FeatureStorageSpecData.kt:20:12 … [FeatureOnlyPassesParts]`
+- [x] 3. Подавить оба с причиной.
 
 `TestAction.kt`:
 ```kotlin
@@ -925,16 +925,16 @@ dependencies {
 // toString задан вопреки FeatureOnlyPassesParts: сообщение об ошибке содержит фичу, а хеш объекта в нём не сравнить.
 @Suppress("FeatureOnlyPassesParts")
 ```
-- [ ] 4. Запустить `./gradlew :strata-core:detektTestDesktop :strata-screen:detektTestDesktop --parallel` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew check --parallel` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит
+- [x] 4. Запустить `./gradlew :strata-core:detektTestDesktop :strata-screen:detektTestDesktop --parallel` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew check --parallel` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит
 
 ### Задача 6: README объясняет подключение у потребителя
 - Изменить: `README.md:32` — раздел перед «Sample на опубликованных артефактах»
 
 Тест: не применим — текст без логики.
 
-- [ ] 1. Добавить раздел:
+- [x] 1. Добавить раздел:
 ````markdown
 ## Проверка соглашений у потребителя
 
@@ -958,15 +958,15 @@ dependencies {
 
 Отключить правило — своим конфигом detekt: набор `strata`, правила `FeatureOnlyPassesParts` и `SingleActionMarker`.
 ````
-- [ ] 2. Коммит
+- [x] 2. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew build --parallel` — `BUILD SUCCESSFUL`
-- [ ] Запустить `./gradlew publishToMavenLocal --parallel` — `BUILD SUCCESSFUL`
-- [ ] Нарушение ловится: временно добавить в `CounterFeature` тело `{ init { println(message = "проверка") } }` — `./gradlew :sample:counter:detektMainDesktop` падает с `CounterFeature.kt:12:16 Наследник Feature только передаёт части… [FeatureOnlyPassesParts]`
-- [ ] Опубликованный jar ловит то же: с тем же телом `./gradlew :sample:counter:detektMainDesktop -Pstrata.useArtifacts` падает с тем же сообщением; затем вернуть `CounterFeature` как было
-- [ ] Критерии цели из «Обзора» — по пунктам
-- [ ] Документация: `README.md` — раздел «Проверка соглашений у потребителя»
+- [x] Запустить `./gradlew build --parallel` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew publishToMavenLocal --parallel` — `BUILD SUCCESSFUL`
+- [x] Нарушение ловится: временно добавить в `CounterFeature` тело `{ init { println(message = "проверка") } }` — `./gradlew :sample:counter:detektMainDesktop` падает с `CounterFeature.kt:12:16 Наследник Feature только передаёт части… [FeatureOnlyPassesParts]`
+- [x] Опубликованный jar ловит то же: с тем же телом `./gradlew :sample:counter:detektMainDesktop -Pstrata.useArtifacts` падает с тем же сообщением; затем вернуть `CounterFeature` как было
+- [x] Критерии цели из «Обзора» — по пунктам
+- [x] Документация: `README.md` — раздел «Проверка соглашений у потребителя»
 
 ## Открыто
 - Нет

@@ -18,7 +18,11 @@ class StrataRuleSetProviderSpec : BehaviorSpec({
             arg2 = "/META-INF/services/dev.detekt.api.RuleSetProvider",
             arg3 = STRATA_REGISTRATION,
         ),
-        case(arg1 = "конфиг в jar включает каждое правило", arg2 = "/config/config.yml", arg3 = STRATA_CONFIG),
+        case(
+            arg1 = "конфиг в jar включает каждое правило",
+            arg2 = "/config/config.yml",
+            arg3 = STRATA_CONFIG,
+        ),
     ) { name, path, expected ->
         shouldReturnTest(expected, options = TestOptions(name)) {
             StrataRuleSetProvider::class.java

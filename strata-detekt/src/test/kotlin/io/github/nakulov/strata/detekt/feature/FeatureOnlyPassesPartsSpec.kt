@@ -1,6 +1,7 @@
 package io.github.nakulov.strata.detekt.feature
 
 import dev.detekt.api.Config
+import io.github.nakulov.kotestkit.TestOptions
 import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.withGivens
@@ -41,6 +42,16 @@ class FeatureOnlyPassesPartsSpec : BehaviorSpec({
             arg3 = makeConstructorCode(parameter = "val actor: SearchActor"),
         ),
         case(
+            arg1 = makeClassFindings(),
+            arg2 = "var в конструкторе",
+            arg3 = makeConstructorCode(parameter = "var actor: SearchActor"),
+        ),
+        case(
+            arg1 = makeAbstractFindings(),
+            arg2 = "abstract с телом",
+            arg3 = makeAbstractCode(),
+        ),
+        case(
             arg1 = makeAnonymousFindings(),
             arg2 = "анонимный object с телом",
             arg3 = makeAnonymousCode(),
@@ -72,5 +83,9 @@ class FeatureOnlyPassesPartsSpec : BehaviorSpec({
         ),
     ) { expected, _, code ->
         shouldReturnTest(expected) { FeatureOnlyPassesParts(Config.empty).findLintLines(code) }
+    }
+
+    shouldReturnTest(emptyList(), options = TestOptions(name = "родитель не определился — правило молчит")) {
+        FeatureOnlyPassesParts(Config.empty).findLintLines(UNRESOLVED_PARENT_CODE, allowCompilationErrors = true)
     }
 })
