@@ -20,7 +20,7 @@ import io.github.nakulov.strata.screen.view.StrataView
 private const val FILTER_PREFIX = "Фильтр: "
 private const val OPEN_FILTER = "Выбрать фильтр"
 
-// Номер открытого элемента даёт экран: маршруты до View не доходят (SCREEN-7).
+// Номер открытого элемента даёт экран: маршруты до View не доходят (STRATA-SCREEN-7).
 internal class ItemListView(
     private val openItemIdSupplier: @Composable () -> Int?,
 ) : StrataView<ItemListViewState, NoEvents, ItemListActions>() {

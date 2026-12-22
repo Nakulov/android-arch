@@ -1,4 +1,5 @@
 import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget
+import dev.detekt.gradle.Detekt
 import io.github.nakulov.strata.buildlogic.config.StrataBuild
 import io.github.nakulov.strata.buildlogic.config.createNamespace
 import io.github.nakulov.strata.buildlogic.config.libs
@@ -49,3 +50,11 @@ tasks.withType<Test>()
 detekt {
     config.from(rootProject.file(/* path = */ "detekt-project.yml"))
 }
+
+// detekt складывает commonMain и платформенный набор в один модуль и считает верные пары expect/actual
+// ошибками компилятора: https://github.com/detekt/detekt/issues/9602. Файлы с actual он не проверяет, поэтому
+// в них — только вызов, без логики. Исправят в detekt — удали блок.
+tasks.withType<Detekt>()
+    .configureEach {
+        exclude("**/*.desktop.kt", "**/*.android.kt")
+    }

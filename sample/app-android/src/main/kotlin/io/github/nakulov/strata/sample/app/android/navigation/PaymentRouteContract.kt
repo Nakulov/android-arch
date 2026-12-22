@@ -8,7 +8,7 @@ import io.github.nakulov.strata.sample.session.main.router.PaymentResult
 import io.github.nakulov.strata.sample.session.main.router.PaymentRoute
 
 // Оплата знает только номер заказа, сессия — свой маршрут и результат. Фича-модули друг от друга не зависят
-// (SCREEN-1), поэтому их сводит приложение.
+// (STRATA-SCREEN-1), поэтому их сводит приложение.
 internal class PaymentRouteContract : ActivityResultContract<PaymentRoute, PaymentResult>() {
 
     private val paymentContract = PaymentContract()
