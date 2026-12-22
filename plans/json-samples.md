@@ -178,7 +178,7 @@
   - [x] Задача 17: `LoginSaved` проверяется образцом
   - [x] Задача 18: `PageSaved` проверяется образцом
   - [x] Задача 19: `ItemDetailSaved` проверяется образцом
-  - [ ] Задача 20: `ItemListSaved` проверяется образцом
+  - [x] Задача 20: `ItemListSaved` проверяется образцом
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -1337,7 +1337,7 @@
 - Создать: `sample/list-detail/src/desktopTest/kotlin/io/github/nakulov/strata/sample/list/detail/list/feature/list/saving/ItemListSaverSpecData.kt` — путь образца
 - Создать: `sample/list-detail/src/desktopTest/resources/list_detail/item_list_saved.json`
 
-- [ ] 1. Тест: блок `withJson` в конец спеки, импорт `io.github.nakulov.kotestkit.serialization.withJson` — между `io.github.nakulov.kotestkit.TestOptions` и `io.github.nakulov.kotestkit.shouldReturnTest`.
+- [x] 1. Тест: блок `withJson` в конец спеки, импорт `io.github.nakulov.kotestkit.serialization.withJson` — между `io.github.nakulov.kotestkit.TestOptions` и `io.github.nakulov.kotestkit.shouldReturnTest`.
   ```kotlin
       // Сохранённое состояние переживает смену версии: смена имени поля или значения потеряла бы фильтр.
       withJson {
@@ -1352,15 +1352,15 @@
 
   const val ITEM_LIST_SAVED_RESOURCE = "list_detail/item_list_saved.json"
   ```
-- [ ] 2. Минимальный код: образец `list_detail/item_list_saved.json` — значение по `@SerialName("even")` (`ItemFilter.kt:12`):
+- [x] 2. Минимальный код: образец `list_detail/item_list_saved.json` — значение по `@SerialName("even")` (`ItemFilter.kt:12`):
   ```json
   {
     "filter": "even"
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*ItemListSaverSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — спека и образец вместе
+- [x] 3. Запустить `./gradlew :sample:list-detail:desktopTest --tests '*ItemListSaverSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — спека и образец вместе
 
 ### Приёмка
 - [ ] Запустить `./gradlew :sample:counter:check :sample:palette:check :sample:sheet:check :sample:wizard:check :sample:windows:check :sample:tabs:check :sample:list-detail:check :sample:session:check` — `BUILD SUCCESSFUL`
