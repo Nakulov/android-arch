@@ -166,7 +166,7 @@
   - [x] Приёмка
 - PR 3: маршруты windows, tabs проверяются одним способом — образцом с фабрикой на маршрут
   - [x] Задача 9: `WindowsRoute` — образец вместо строки
-  - [ ] Задача 10: `DialogRoute` — образец вместо строки
+  - [x] Задача 10: `DialogRoute` — образец вместо строки
   - [ ] Задача 11: `PageRoute` (windows) — полиморфный образец вместо строки
   - [ ] Задача 12: `TabsRoute` — фабрика на маршрут
   - [ ] Задача 13: `NoteRoute` — фабрика на маршрут
@@ -884,7 +884,7 @@
 - Создать: `sample/windows/src/desktopTest/kotlin/io/github/nakulov/strata/sample/windows/dialog/router/DialogRouteSpecData.kt`
 - Создать: `sample/windows/src/desktopTest/resources/windows/dialog_route.json`
 
-- [ ] 1. Тест: спека целиком заменяется.
+- [x] 1. Тест: спека целиком заменяется.
   `DialogRouteSpec.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.windows.dialog.router
@@ -925,15 +925,15 @@
       }
   }
   ```
-- [ ] 2. Минимальный код: образец `windows/dialog_route.json`:
+- [x] 2. Минимальный код: образец `windows/dialog_route.json`:
   ```json
   {
     "type": "windows_dialog"
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:windows:desktopTest --tests '*DialogRouteSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:windows:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — спека, данные, образец вместе
+- [x] 3. Запустить `./gradlew :sample:windows:desktopTest --tests '*DialogRouteSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:windows:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — спека, данные, образец вместе
 
 ### Задача 11: `PageRoute` (windows) — полиморфный образец вместо строки
 - Изменить: `sample/windows/src/desktopTest/kotlin/io/github/nakulov/strata/sample/windows/page/router/PageRouteSpec.kt`
