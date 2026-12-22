@@ -7,7 +7,6 @@ import io.github.nakulov.strata.navigation.ITEM_ID
 import io.github.nakulov.strata.navigation.ITEM_KEY
 import io.github.nakulov.strata.navigation.PICKER_ID
 import io.github.nakulov.strata.navigation.PROFILE_ID
-import io.github.nakulov.strata.navigation.TABS_ID
 import io.github.nakulov.strata.navigation.TestRoute
 import io.github.nakulov.strata.navigation.makeFeedEntry
 import io.github.nakulov.strata.navigation.makeHomeEntry
@@ -15,6 +14,7 @@ import io.github.nakulov.strata.navigation.makeInnerFeedEntry
 import io.github.nakulov.strata.navigation.makeItemEntry
 import io.github.nakulov.strata.navigation.makePickerEntry
 import io.github.nakulov.strata.navigation.makeProfileEntry
+import io.github.nakulov.strata.navigation.makeTabsEntry
 import io.github.nakulov.strata.navigation.screen.StrataTransitions
 import io.github.nakulov.strata.navigation.tree.EntryContainer
 import io.github.nakulov.strata.navigation.tree.NavigationState
@@ -152,16 +152,10 @@ private fun makeTabsState(
     profileEntries: List<StackEntry>,
     activeTab: TestRoute,
 ): NavigationState {
-    val tabsEntry = StackEntry(
-        id = TABS_ID,
-        route = TestRoute.Tabs,
-        container = EntryContainer(
-            tabs = listOf(
-                TabStack(tab = TestRoute.Feed, entries = feedEntries),
-                TabStack(tab = TestRoute.Profile, entries = profileEntries),
-            ),
-            activeTab = activeTab,
-        ),
+    val tabsEntry = makeTabsEntry(
+        feedEntries,
+        activeTab,
+        profileEntries,
     )
     return NavigationState(root = listOf(tabsEntry))
 }
