@@ -173,7 +173,7 @@
   - [x] Задача 14: `PageRoute` (tabs) — фабрика на маршрут, общая фабрика убрана
   - [x] Приёмка
 - PR 4: образцы `*Saved` в windows, session, tabs, list-detail
-  - [ ] Задача 15: `WindowsSaved` проверяется образцом
+  - [x] Задача 15: `WindowsSaved` проверяется образцом
   - [ ] Задача 16: `SessionSaved` проверяется образцом
   - [ ] Задача 17: `LoginSaved` проверяется образцом
   - [ ] Задача 18: `PageSaved` проверяется образцом
@@ -1183,7 +1183,7 @@
 - Создать: `sample/windows/src/desktopTest/kotlin/io/github/nakulov/strata/sample/windows/main/feature/windows/saving/WindowsSaverSpecData.kt` — путь образца
 - Создать: `sample/windows/src/desktopTest/resources/windows/windows_saved.json`
 
-- [ ] 1. Тест: блок `withJson` в конец спеки, импорт `io.github.nakulov.kotestkit.serialization.withJson` — после `io.github.nakulov.kotestkit.case`.
+- [x] 1. Тест: блок `withJson` в конец спеки, импорт `io.github.nakulov.kotestkit.serialization.withJson` — после `io.github.nakulov.kotestkit.case`.
   ```kotlin
       // Сохранённое состояние переживает смену версии: смена имени поля потеряла бы набранный текст.
       withJson {
@@ -1198,15 +1198,15 @@
 
   const val WINDOWS_SAVED_RESOURCE = "windows/windows_saved.json"
   ```
-- [ ] 2. Минимальный код: образец `windows/windows_saved.json` — значение `TYPED_TEXT` (`WindowsScreensSpecData.kt:12`):
+- [x] 2. Минимальный код: образец `windows/windows_saved.json` — значение `TYPED_TEXT` (`WindowsScreensSpecData.kt:12`):
   ```json
   {
     "text": "Текст"
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:windows:desktopTest --tests '*WindowsSaverSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:windows:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — спека, данные, образец вместе
+- [x] 3. Запустить `./gradlew :sample:windows:desktopTest --tests '*WindowsSaverSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:windows:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — спека, данные, образец вместе
 
 ### Задача 16: `SessionSaved` проверяется образцом
 - Изменить: `sample/session/src/desktopTest/kotlin/io/github/nakulov/strata/sample/session/main/feature/session/saving/SessionSaverSpec.kt`
