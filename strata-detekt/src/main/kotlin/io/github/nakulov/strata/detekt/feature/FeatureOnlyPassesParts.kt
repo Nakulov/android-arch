@@ -31,6 +31,7 @@ internal class FeatureOnlyPassesParts(
     private fun hasOwnMembers(classOrObject: KtClassOrObject): Boolean {
         val hasConstructorProperty = classOrObject.primaryConstructorParameters
             .any { parameter -> parameter.hasValOrVar() }
-        return hasConstructorProperty || classOrObject.declarations.isNotEmpty()
+        return hasConstructorProperty || classOrObject.declarations
+            .isNotEmpty()
     }
 }
