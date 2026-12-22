@@ -18,8 +18,11 @@ kotlin {
         getByName(/* name = */ "desktopTest").dependencies {
             // Реализация выбора — только в UI-тесте: приложение собирает её с палитрой так же.
             implementation(projects.sample.picker)
+            implementation(projects.strataCoreTest)
             implementation(projects.strataNavigationTest)
+            implementation(libs.kotestkit.serialization)
             implementation(libs.kotlinx.coroutines.test)
+            implementation(libs.kotlinx.serialization.json)
             implementation(libs.compose.ui.test)
             implementation(compose.desktop.currentOs)
         }

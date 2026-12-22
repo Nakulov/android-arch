@@ -1,6 +1,7 @@
 package io.github.nakulov.strata.sample.windows.main.feature.windows.saving
 
 import io.github.nakulov.kotestkit.case
+import io.github.nakulov.kotestkit.serialization.withJson
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.withGivens
 import io.github.nakulov.strata.sample.windows.INPUT_HINT_TEXT
@@ -24,5 +25,11 @@ class WindowsSaverSpec : BehaviorSpec({
         shouldReturnTest(expected) {
             saver.restore(initial = WindowsState(text = INPUT_HINT_TEXT), saved = WindowsSaved(text = savedText))
         }
+    }
+
+    // Сохранённое состояние переживает смену версии: смена имени поля потеряла бы набранный текст.
+    withJson {
+        shouldDecodeTest(resource = WINDOWS_SAVED_RESOURCE, expected = WindowsSaved(text = TYPED_TEXT))
+        shouldEncodeTest(value = WindowsSaved(text = TYPED_TEXT), resource = WINDOWS_SAVED_RESOURCE)
     }
 })
