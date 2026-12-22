@@ -54,8 +54,8 @@ kover {
                     "io.github.nakulov.strata.screen.log.AndroidLogger",
                 )
                 // Точка входа Android: Activity создаёт система, onCreate и setContent в host-тестах без Robolectric
-                // не вызвать. Порядок связки и видимость проверяет ActivityConnectionSpec, закрытие — ActivityCloserSpec,
-                // приём результата хоста — HostResultEffectSpec.
+                // не вызвать. Порядок связки и видимость проверяет ActivityConnectionSpec,
+                // закрытие — ActivityCloserSpec, приём результата хоста — HostResultEffectSpec.
                 classes(
                     "io.github.nakulov.strata.screen.host.StrataActivity",
                     "io.github.nakulov.strata.screen.host.StrataActivity\$*",
