@@ -156,8 +156,8 @@
   - [x] Задача 1: маршруты counter проверяются образцом
   - [x] Задача 2: `CounterSaved` проверяется образцом
   - [x] Задача 3: маршруты sheet проверяются образцом
-  - [ ] Задача 4: `SheetHomeSaved` проверяется образцом
-  - [ ] Приёмка
+  - [x] Задача 4: `SheetHomeSaved` проверяется образцом
+  - [x] Приёмка
 - PR 2: образцы JSON в сэмплах palette, wizard; спека фичи палитры
   - [ ] Задача 5: `PaletteRoute` проверяется образцом
   - [ ] Задача 6: `PaletteFeatureSpec`
@@ -457,7 +457,7 @@
 - Создать: `sample/sheet/src/desktopTest/kotlin/io/github/nakulov/strata/sample/sheet/home/feature/home/saving/SheetHomeSaverSpecData.kt` — путь образца
 - Создать: `sample/sheet/src/desktopTest/resources/sheet/sheet_home_saved.json`
 
-- [ ] 1. Тест: блок `withJson` в конец спеки, импорт `io.github.nakulov.kotestkit.serialization.withJson` — после `io.github.nakulov.kotestkit.case`.
+- [x] 1. Тест: блок `withJson` в конец спеки, импорт `io.github.nakulov.kotestkit.serialization.withJson` — после `io.github.nakulov.kotestkit.case`.
   ```kotlin
       // Сохранённое состояние переживает смену версии: смена имени поля потеряла бы результат sheet.
       withJson {
@@ -472,20 +472,20 @@
 
   const val SHEET_HOME_SAVED_RESOURCE = "sheet/sheet_home_saved.json"
   ```
-- [ ] 2. Минимальный код: образец `sheet/sheet_home_saved.json`:
+- [x] 2. Минимальный код: образец `sheet/sheet_home_saved.json`:
   ```json
   {
     "count": 1
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:sheet:desktopTest --tests '*SheetHomeSaverSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:sheet:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — спека и образец вместе
+- [x] 3. Запустить `./gradlew :sample:sheet:desktopTest --tests '*SheetHomeSaverSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:sheet:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — спека и образец вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :sample:counter:check :sample:sheet:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: у `CounterRoute`, `CounterPickerRoute`, `CounterSaved`, `SheetHomeRoute`, `SheetRoute`, `SheetHomeSaved` есть образец
-- [ ] Крайние случаи обработаны: `internal` `ResultRoute` (`CounterPickerRoute`, `SheetRoute`) разбирается полиморфно
+- [x] Запустить `./gradlew :sample:counter:check :sample:sheet:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: у `CounterRoute`, `CounterPickerRoute`, `CounterSaved`, `SheetHomeRoute`, `SheetRoute`, `SheetHomeSaved` есть образец
+- [x] Крайние случаи обработаны: `internal` `ResultRoute` (`CounterPickerRoute`, `SheetRoute`) разбирается полиморфно
 
 ## PR 2: образцы JSON в сэмплах palette, wizard; спека фичи палитры
 **Объём:** `sample/palette` — маршрут, `PaletteFeatureSpec`, сборка; `sample/wizard` — `WizardRoute`, три шага; ≈ 14 файлов
