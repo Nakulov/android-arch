@@ -17,6 +17,7 @@ import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import io.github.nakulov.strata.navigation.Route
 import io.github.nakulov.strata.navigation.holder.NavigationHolder
+import io.github.nakulov.strata.navigation.screen.StrataTransitions
 
 /**
  * Рисует экраны из держателя навигации.
