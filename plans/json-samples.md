@@ -176,7 +176,7 @@
   - [x] Задача 15: `WindowsSaved` проверяется образцом
   - [x] Задача 16: `SessionSaved` проверяется образцом
   - [x] Задача 17: `LoginSaved` проверяется образцом
-  - [ ] Задача 18: `PageSaved` проверяется образцом
+  - [x] Задача 18: `PageSaved` проверяется образцом
   - [ ] Задача 19: `ItemDetailSaved` проверяется образцом
   - [ ] Задача 20: `ItemListSaved` проверяется образцом
   - [ ] Приёмка
@@ -1275,7 +1275,7 @@
 - Изменить: `sample/tabs/src/desktopTest/kotlin/io/github/nakulov/strata/sample/tabs/page/feature/page/saving/PageSaverSpecData.kt:3` — путь образца
 - Создать: `sample/tabs/src/desktopTest/resources/tabs/page_saved.json`
 
-- [ ] 1. Тест: блок `withJson` в конец спеки, импорт `io.github.nakulov.kotestkit.serialization.withJson` — между `io.github.nakulov.kotestkit.TestOptions` и `io.github.nakulov.kotestkit.shouldReturnTest`.
+- [x] 1. Тест: блок `withJson` в конец спеки, импорт `io.github.nakulov.kotestkit.serialization.withJson` — между `io.github.nakulov.kotestkit.TestOptions` и `io.github.nakulov.kotestkit.shouldReturnTest`.
   ```kotlin
       // Сохранённое состояние переживает смену версии: смена имени поля потеряла бы счёт страницы.
       withJson {
@@ -1292,15 +1292,15 @@
 
   internal fun makeNewPage(): PageState {
   ```
-- [ ] 2. Минимальный код: образец `tabs/page_saved.json`:
+- [x] 2. Минимальный код: образец `tabs/page_saved.json`:
   ```json
   {
     "count": 2
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:tabs:desktopTest --tests '*PageSaverSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:tabs:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — спека и образец вместе
+- [x] 3. Запустить `./gradlew :sample:tabs:desktopTest --tests '*PageSaverSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:tabs:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — спека и образец вместе
 
 ### Задача 19: `ItemDetailSaved` проверяется образцом
 - Изменить: `sample/list-detail/src/desktopTest/kotlin/io/github/nakulov/strata/sample/list/detail/detail/feature/detail/saving/ItemDetailSaverSpec.kt`
