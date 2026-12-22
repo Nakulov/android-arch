@@ -171,7 +171,7 @@
   - [x] Задача 12: `TabsRoute` — фабрика на маршрут
   - [x] Задача 13: `NoteRoute` — фабрика на маршрут
   - [x] Задача 14: `PageRoute` (tabs) — фабрика на маршрут, общая фабрика убрана
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 4: образцы `*Saved` в windows, session, tabs, list-detail
   - [ ] Задача 15: `WindowsSaved` проверяется образцом
   - [ ] Задача 16: `SessionSaved` проверяется образцом
@@ -1170,10 +1170,10 @@
 - [x] 5. Коммит — спека, данные, `TabsScreensSpecData.kt` вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :sample:windows:check :sample:tabs:check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `! grep -rn serialName sample --include='*Spec.kt'` — пусто: строкой имя маршрута не сверяет ни одна спека
-- [ ] Запустить `! grep -rn makeRoutesJson sample` — пусто: общей фабрики на модуль нет
-- [ ] Крайние случаи обработаны: маршрут с полем (`PageRoute(number = 2)` в windows) — образец с `type` и полем
+- [x] Запустить `./gradlew :sample:windows:check :sample:tabs:check` — `BUILD SUCCESSFUL`
+- [x] Запустить `! grep -rn serialName sample --include='*Spec.kt'` — пусто: строкой имя маршрута не сверяет ни одна спека
+- [x] Запустить `! grep -rn makeRoutesJson sample` — пусто: общей фабрики на модуль нет
+- [x] Крайние случаи обработаны: маршрут с полем (`PageRoute(number = 2)` в windows) — образец с `type` и полем
 
 ## PR 4: образцы `*Saved` в windows, session, tabs, list-detail
 **Объём:** `sample/windows` — `WindowsSaved`; `sample/session` — `SessionSaved`, `LoginSaved`; `sample/tabs` — `PageSaved`; `sample/list-detail` — `ItemDetailSaved`, `ItemListSaved`; ≈ 18 файлов
