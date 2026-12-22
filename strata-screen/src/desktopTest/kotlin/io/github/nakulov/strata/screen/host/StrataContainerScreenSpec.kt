@@ -1,10 +1,15 @@
 package io.github.nakulov.strata.screen.host
 
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.runComposeUiTest
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.LifecycleRegistry
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
 import io.github.nakulov.strata.navigation.command.NavigationCommand
@@ -21,6 +26,7 @@ import io.github.nakulov.strata.screen.log.StrataScreenLogger
 import io.github.nakulov.strata.screen.viewmodel.VisibilityReason
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
+import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verifySequence
 import kotlinx.coroutines.Dispatchers
@@ -91,7 +97,11 @@ class StrataContainerScreenSpec : BehaviorSpec({
         val holder = makeContainerHolder(events, navigationLogger)
         `when` {
             runComposeUiTest {
-                setTestHost(holder, logger, isShown)
+                setTestHost(
+                    holder,
+                    logger,
+                    isShown,
+                )
                 waitForIdle()
                 holder.execute(NavigationCommand.OnChild(NavigationCommand.Push(route = ScreenTestRoute.Next)))
                 waitForIdle()
@@ -108,6 +118,44 @@ class StrataContainerScreenSpec : BehaviorSpec({
                 verifySequence {
                     events.onCreate(count = CONTAINER_COUNT)
                     events.onVisible(VisibilityReason.Navigation)
+                    events.onHidden(VisibilityReason.Navigation)
+                }
+            }
+        }
+    }
+
+    given(name = "приложение свёрнуто и развёрнуто") {
+        val hostOwner = mockk<LifecycleOwner>()
+        val hostLifecycle = LifecycleRegistry.createUnsafe(hostOwner)
+        every { hostOwner.lifecycle } returns hostLifecycle
+        hostLifecycle.currentState = Lifecycle.State.RESUMED
+        val holder = makeContainerHolder(events, navigationLogger)
+        `when` {
+            runComposeUiTest {
+                setContent {
+                    CompositionLocalProvider(LocalLifecycleOwner provides hostOwner) {
+                        TestHost(
+                            holder = holder,
+                            logger = logger,
+                            isShown = isShown.value,
+                        )
+                    }
+                }
+                waitForIdle()
+                runOnIdle { hostLifecycle.currentState = Lifecycle.State.CREATED }
+                waitForIdle()
+                runOnIdle { hostLifecycle.currentState = Lifecycle.State.RESUMED }
+                waitForIdle()
+                isShown.value = false
+                waitForIdle()
+            }
+            then {
+                // Причину скрытия хост передаёт ViewModel как есть: уход приложения в фон — не навигация.
+                verifySequence {
+                    events.onCreate(count = CONTAINER_COUNT)
+                    events.onVisible(VisibilityReason.Navigation)
+                    events.onHidden(VisibilityReason.AppForeground)
+                    events.onVisible(VisibilityReason.AppForeground)
                     events.onHidden(VisibilityReason.Navigation)
                 }
             }

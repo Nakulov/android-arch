@@ -246,7 +246,11 @@ class StrataScreenSpec : BehaviorSpec({
         )
         `when` {
             runComposeUiTest {
-                setTestHost(holder, logger, isShown)
+                setTestHost(
+                    holder,
+                    logger,
+                    isShown,
+                )
                 waitForIdle()
                 isShown.value = false
                 waitForIdle()
