@@ -11,6 +11,7 @@ import io.github.nakulov.strata.navigation.command.CommandReducer
 import io.github.nakulov.strata.navigation.command.CommandResult
 import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
 import io.github.nakulov.strata.navigation.screen.Screens
+import io.github.nakulov.strata.navigation.tree.NavigationState
 import io.github.nakulov.strata.navigation.tree.NavigationStateCodec
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
@@ -101,6 +102,16 @@ class NavigationHolderSpec : BehaviorSpec({
         shouldReturnTest(expected, options = TestOptions(name)) {
             every { backReducer.back(makeHolderStartState()) } returns reduction
             holder.canGoBack(makeHolderStartState())
+        }
+    }
+    withGivens(
+        nameFn = { case -> "дерево после «назад»: ${case.arg1}" },
+        case(arg1 = "запись снята", arg2 = makeHolderBackApplied(), arg3 = makeHolderNextState()),
+        case(arg1 = "возвращаться некуда", arg2 = makeHolderRejected(), arg3 = null),
+    ) { name, reduction, expected ->
+        shouldReturnTest<NavigationState?>(expected, options = TestOptions(name)) {
+            every { backReducer.back(makeHolderStartState()) } returns reduction
+            holder.findStateAfterBack(makeHolderStartState())
         }
     }
     given(name = "проверка «назад» при возможном «назад»") {

@@ -113,7 +113,7 @@ PR 3:
   - [x] Приёмка
 - PR 2: хост показывает переход, заданный в `ScreenFactory`
   - [x] Задача 2: запись хоста несёт снимок дерева
-  - [ ] Задача 3: держатель считает дерево после «назад»
+  - [x] Задача 3: держатель считает дерево после «назад»
   - [ ] Задача 4: переход выбирается по двум снимкам
   - [ ] Задача 5: хост показывает выбранный переход
   - [ ] Приёмка
@@ -305,7 +305,7 @@ PR 3:
 - Изменить: `NAV/holder/NavigationHolder.kt:112` — `findStateAfterBack`
 - Изменить: `NAV_CT/holder/NavigationHolderSpec.kt:97`
 
-- [ ] 1. Тест: после случаев «можно ли „назад“» (импорт `io.github.nakulov.strata.navigation.tree.NavigationState`):
+- [x] 1. Тест: после случаев «можно ли „назад“» (импорт `io.github.nakulov.strata.navigation.tree.NavigationState`):
   ```kotlin
       withGivens(
           nameFn = { case -> "дерево после «назад»: ${case.arg1}" },
@@ -318,7 +318,7 @@ PR 3:
           }
       }
   ```
-- [ ] 2. Минимальный код — заменить `canGoBack` вместе с комментарием:
+- [x] 2. Минимальный код — заменить `canGoBack` вместе с комментарием:
   ```kotlin
       // Хост спрашивает на каждой рекомпозиции: дерево не меняется, отказ не пишется в лог.
       internal fun canGoBack(state: NavigationState): Boolean {
@@ -333,9 +333,9 @@ PR 3:
           }
       }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationHolderSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Держатель считает дерево после «назад»» — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationHolderSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Держатель считает дерево после «назад»» — тест и код вместе
 
 ### Задача 4: переход выбирается по двум снимкам
 - Создать: `NAV/host/transition/TransitionSelector.kt`
