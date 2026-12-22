@@ -112,11 +112,11 @@ PR 3:
   - [x] Задача 1: перенести `StrataTransitions` в пакет `screen`
   - [x] Приёмка
 - PR 2: хост показывает переход, заданный в `ScreenFactory`
-  - [ ] Задача 2: запись хоста несёт снимок дерева
-  - [ ] Задача 3: держатель считает дерево после «назад»
-  - [ ] Задача 4: переход выбирается по двум снимкам
-  - [ ] Задача 5: хост показывает выбранный переход
-  - [ ] Приёмка
+  - [x] Задача 2: запись хоста несёт снимок дерева
+  - [x] Задача 3: держатель считает дерево после «назад»
+  - [x] Задача 4: переход выбирается по двум снимкам
+  - [x] Задача 5: хост показывает выбранный переход
+  - [x] Приёмка
 - PR 3: `screen` и `container` принимают свой переход
   - [ ] Задача 6: параметр `transitions` у `screen`
   - [ ] Задача 7: параметр `transitions` у `container`
@@ -177,7 +177,7 @@ PR 3:
 - Создать: `NAV_CT/host/transition/EntrySnapshotSpec.kt`
 - Изменить: `NAV_CT/host/HostEntryFactorySpec.kt:42`
 
-- [ ] 1. Тест: `EntrySnapshotSpec.kt` — какая запись пропала:
+- [x] 1. Тест: `EntrySnapshotSpec.kt` — какая запись пропала:
   ```kotlin
   package io.github.nakulov.strata.navigation.host.transition
 
@@ -258,7 +258,7 @@ PR 3:
               .metadata[EntrySnapshotKey]
       }
   ```
-- [ ] 2. Минимальный код. `EntrySnapshot.kt`:
+- [x] 2. Минимальный код. `EntrySnapshot.kt`:
   ```kotlin
   package io.github.nakulov.strata.navigation.host.transition
 
@@ -297,15 +297,15 @@ PR 3:
               put(EntrySnapshotKey, EntrySnapshot(state = state, entryId = entry.id))
           }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*EntrySnapshotSpec*' --tests '*HostEntryFactorySpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Запись хоста хранит снимок дерева» — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*EntrySnapshotSpec*' --tests '*HostEntryFactorySpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Запись хоста хранит снимок дерева» — тест и код вместе
 
 ### Задача 3: держатель считает дерево после «назад»
 - Изменить: `NAV/holder/NavigationHolder.kt:112` — `findStateAfterBack`
 - Изменить: `NAV_CT/holder/NavigationHolderSpec.kt:97`
 
-- [ ] 1. Тест: после случаев «можно ли „назад“» (импорт `io.github.nakulov.strata.navigation.tree.NavigationState`):
+- [x] 1. Тест: после случаев «можно ли „назад“» (импорт `io.github.nakulov.strata.navigation.tree.NavigationState`):
   ```kotlin
       withGivens(
           nameFn = { case -> "дерево после «назад»: ${case.arg1}" },
@@ -318,7 +318,7 @@ PR 3:
           }
       }
   ```
-- [ ] 2. Минимальный код — заменить `canGoBack` вместе с комментарием:
+- [x] 2. Минимальный код — заменить `canGoBack` вместе с комментарием:
   ```kotlin
       // Хост спрашивает на каждой рекомпозиции: дерево не меняется, отказ не пишется в лог.
       internal fun canGoBack(state: NavigationState): Boolean {
@@ -333,16 +333,16 @@ PR 3:
           }
       }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationHolderSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Держатель считает дерево после «назад»» — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationHolderSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Держатель считает дерево после «назад»» — тест и код вместе
 
 ### Задача 4: переход выбирается по двум снимкам
 - Создать: `NAV/host/transition/TransitionSelector.kt`
 - Изменить: `NAV/screen/ScreenFactory.kt:37` — свойство `transitions`
 - Создать: `NAV_CT/host/transition/TransitionSelectorSpec.kt`, `NAV_CT/host/transition/TransitionSelectorSpecData.kt`
 
-- [ ] 1. Тест. `TransitionSelectorSpecData.kt`:
+- [x] 1. Тест. `TransitionSelectorSpecData.kt`:
   ```kotlin
   package io.github.nakulov.strata.navigation.host.transition
 
@@ -702,7 +702,7 @@ PR 3:
       }
   })
   ```
-- [ ] 2. Минимальный код. `ScreenFactory.kt` — строка KDoc после `@property resultType` и последний параметр конструктора:
+- [x] 2. Минимальный код. `ScreenFactory.kt` — строка KDoc после `@property resultType` и последний параметр конструктора:
   ```kotlin
    * @property transitions переход, с которым экран открывается, закрывается и ведётся жестом «назад»; `null` —
    * переход хоста. Экрану, показанному диалогом или bottom sheet, не действует: у них своя анимация
@@ -771,16 +771,16 @@ PR 3:
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`; в дампах — `getTransitions` и новый конструктор `ScreenFactory`
-- [ ] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*TransitionSelectorSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит: «Переход выбирается по открытому или закрытому экрану» — тест, код и дампы вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`; в дампах — `getTransitions` и новый конструктор `ScreenFactory`
+- [x] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*TransitionSelectorSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит: «Переход выбирается по открытому или закрытому экрану» — тест, код и дампы вместе
 
 ### Задача 5: хост показывает выбранный переход
 - Изменить: `NAV/host/CreateSceneTransform.kt`, `NAV/host/StrataNavHost.kt:90`, `NAV/screen/StrataTransitions.kt`
 - Изменить: `NAV_DT/host/HostBackInput.kt`, `NAV_DT/host/StrataNavHostSpec.kt`, `NAV_DT/host/StrataNavHostSpecData.kt`
 
-- [ ] 1. Падающий тест: свой переход при открытии, «назад» и жесте. `HostBackInput.kt` целиком:
+- [x] 1. Падающий тест: свой переход при открытии, «назад» и жесте. `HostBackInput.kt` целиком:
   ```kotlin
   package io.github.nakulov.strata.navigation.host
 
@@ -1038,8 +1038,8 @@ PR 3:
           }
       }
   ```
-- [ ] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StrataNavHostSpec*'` — падают два случая — «свой переход — открытие и „назад“: экран» и «свой переход экрана — жест „назад“ на полпути»: ожидались `own-forward` и `own-backward` (`own-predictive-back`), вызваны `forward` и `backward` (`predictive-back`). Случаи про вкладку и раскладку зелёные: они держат прежнее поведение
-- [ ] 3. Минимальный код. `CreateSceneTransform.kt` целиком:
+- [x] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StrataNavHostSpec*'` — падают два случая — «свой переход — открытие и „назад“: экран» и «свой переход экрана — жест „назад“ на полпути»: ожидались `own-forward` и `own-backward` (`own-predictive-back`), вызваны `forward` и `backward` (`predictive-back`). Случаи про вкладку и раскладку зелёные: они держат прежнее поведение
+- [x] 3. Минимальный код. `CreateSceneTransform.kt` целиком:
   ```kotlin
   package io.github.nakulov.strata.navigation.host
 
@@ -1126,15 +1126,15 @@ PR 3:
    * Смена вкладки экран не открывает, поэтому работает переход хоста. Если верхний экран тот же, а изменилась только
    * раскладка, например окно стало шире, перехода нет.
   ```
-- [ ] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StrataNavHostSpec*' --tests '*CreateSceneTransformSpec*'` — `BUILD SUCCESSFUL`. Случай жеста красный — остановиться и сообщить: дерево к вызову уже изменилось, нужен запасной вариант
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит: «Хост показывает переход открытого или закрытого экрана» — тест и код вместе
+- [x] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StrataNavHostSpec*' --tests '*CreateSceneTransformSpec*'` — `BUILD SUCCESSFUL`. Случай жеста красный — остановиться и сообщить: дерево к вызову уже изменилось, нужен запасной вариант
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит: «Хост показывает переход открытого или закрытого экрана» — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `ScreenFactory(transitions = …)` действует при открытии, «назад» и жесте
-- [ ] Крайние случаи обработаны: смена вкладки, та же верхняя запись, запись без снимка, экран без своего перехода
+- [x] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `ScreenFactory(transitions = …)` действует при открытии, «назад» и жесте
+- [x] Крайние случаи обработаны: смена вкладки, та же верхняя запись, запись без снимка, экран без своего перехода
 
 ## PR 3: `screen` и `container` принимают свой переход
 **Объём:** функции регистрации, их спеки, README, сэмплы `wizard` и `tabs`, два дампа; ≈ 19 файлов
