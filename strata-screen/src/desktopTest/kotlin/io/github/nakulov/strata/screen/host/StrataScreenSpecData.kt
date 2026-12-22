@@ -61,6 +61,21 @@ fun makeNoNavigationHolder(
     )
 }
 
+fun makeTwoScreensHolder(
+    firstScreen: NoNavigationScreen,
+    secondScreen: TestScreen,
+    navigationLogger: StrataNavigationLogger,
+): NavigationHolder {
+    return testNavigationHolder(
+        makeScreens {
+            firstScreen.Content()
+            secondScreen.Content()
+        },
+        ScreenTestRoute.Home,
+        navigationLogger,
+    )
+}
+
 fun makeSavedTestScreen(events: ScreenTestEvents): TestScreen {
     return TestScreen(
         events = events,

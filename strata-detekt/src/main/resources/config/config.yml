@@ -1,0 +1,5 @@
+strata:
+  FeatureOnlyPassesParts:
+    active: true
+  SingleActionMarker:
+    active: true

@@ -24,6 +24,7 @@ const val CONTAINER_RESULT_COUNT = 3
 const val CONTAINER_HOME_SHOWN = "Вкладка: Home"
 const val CONTAINER_SECOND_SHOWN = "Вкладка: SecondTab"
 const val CONTAINER_SECOND_TITLE = "Экран: SecondTab"
+const val CONTAINER_NEXT_TITLE = "Экран: Next"
 const val CONTAINER_COUNT_SHOWN = "Счёт контейнера: 4"
 const val CONTAINER_SAVED_COUNT_SHOWN = "Счёт контейнера: 7"
 
@@ -40,6 +41,7 @@ fun makeContainerHolder(events: ScreenTestEvents, navigationLogger: StrataNaviga
                 makeContainer { containerScreen },
                 screen<ScreenTestRoute.Home> { _ -> BasicText(text = CONTAINER_HOME_TITLE) },
                 screen<ScreenTestRoute.SecondTab> { _ -> BasicText(text = CONTAINER_SECOND_TITLE) },
+                screen<ScreenTestRoute.Next, ScreenTestResult> { _ -> BasicText(text = CONTAINER_NEXT_TITLE) },
                 makePicker(),
             ),
         ),
