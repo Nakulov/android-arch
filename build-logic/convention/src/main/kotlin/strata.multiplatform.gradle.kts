@@ -50,8 +50,7 @@ dependencies {
     detektPlugins(project(path = ":strata-detekt"))
 }
 
-// Правила проекта поверх стандарта: имена @Composable с заглавной и тестовые source set'ы KMP
-// (`commonTest`, `desktopTest`), которые не попадают под маску `**/test/**` стандарта.
+// Правила проекта поверх стандарта: имена @Composable с заглавной и KDoc публичного API.
 detekt {
     config.from(rootProject.file(/* path = */ "detekt-project.yml"))
 }

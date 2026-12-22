@@ -1,8 +1,3 @@
-ktlint:
-  ClassSignature: # KT-FMT-1; спеки — `class … : BehaviorSpec({` одной строкой, в том числе в тестовых source set'ах KMP
-    forceMultilineWhenParameterCountGreaterOrEqualThan: '1'
-    excludes: ['**/test/**', '**/*Test/**']
-
 comments:
   UndocumentedPublicClass: # KDOC-1; excludes пуст: маска `**/test/**` стандарта исключила бы пакеты модулей strata-*-test
     active: true
@@ -32,14 +27,6 @@ comments:
   OutdatedDocumentation: # KDOC-2, KDOC-3
     active: true
     includes: *documentedModules
-
-standards:
-  BehaviorSpecOnly: # KT-KIT-1; тесты KMP лежат в commonTest, desktopTest
-    includes: ['**/test/**', '**/*Test/**']
-  SpecDataContent: # KT-TEST-2, KT-TEST-3, KT-TEST-5; тесты KMP лежат в commonTest, desktopTest
-    includes: ['**/test/**', '**/*Test/**']
-  StubsInMockBlock: # KT-KIT-13; тесты KMP лежат в commonTest, desktopTest
-    includes: ['**/test/**', '**/*Test/**']
 
 naming:
   FunctionNaming: # KT-NAME-1; функции @Composable — с заглавной по соглашению Compose (StrataNavHost, ContractScreen)

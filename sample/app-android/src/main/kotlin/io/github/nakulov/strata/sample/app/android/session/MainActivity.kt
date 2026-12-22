@@ -24,9 +24,10 @@ import io.github.nakulov.strata.screen.view.StackSlot
 import io.github.nakulov.strata.screen.view.StrataView
 
 // Каталог примеров — задача #11; пока Activity показывает список примеров под панелью сессии.
-class MainActivity : StrataActivity<SessionViewState, NoEvents, SessionActions, SessionRouter, SessionViewModel>(
-    viewModelClass = SessionViewModel::class,
-) {
+class MainActivity :
+    StrataActivity<SessionViewState, NoEvents, SessionActions, SessionRouter, SessionViewModel>(
+        viewModelClass = SessionViewModel::class,
+    ) {
 
     override val screens: Screens = createDemoScreens()
     override val startRoute: Route = LoginRoute
