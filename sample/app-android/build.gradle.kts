@@ -20,3 +20,8 @@ dependencies {
     implementation(projects.sample.session)
     implementation(libs.androidx.activity.compose)
 }
+
+// Порог — замер (KT-TEST-7): тестов в модуле нет.
+standards {
+    coverageMinBound = 0
+}
