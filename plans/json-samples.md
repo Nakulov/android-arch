@@ -154,7 +154,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: образцы JSON в сэмплах counter, sheet
   - [x] Задача 1: маршруты counter проверяются образцом
-  - [ ] Задача 2: `CounterSaved` проверяется образцом
+  - [x] Задача 2: `CounterSaved` проверяется образцом
   - [ ] Задача 3: маршруты sheet проверяются образцом
   - [ ] Задача 4: `SheetHomeSaved` проверяется образцом
   - [ ] Приёмка
@@ -310,7 +310,7 @@
 - Создать: `sample/counter/src/desktopTest/kotlin/io/github/nakulov/strata/sample/counter/main/feature/counter/saving/CounterSaverSpecData.kt` — путь образца
 - Создать: `sample/counter/src/desktopTest/resources/counter/counter_saved.json`
 
-- [ ] 1. Тест: блок `withJson` в конец спеки, импорт `io.github.nakulov.kotestkit.serialization.withJson` — между `io.github.nakulov.kotestkit.TestOptions` и `io.github.nakulov.kotestkit.shouldReturnTest`.
+- [x] 1. Тест: блок `withJson` в конец спеки, импорт `io.github.nakulov.kotestkit.serialization.withJson` — между `io.github.nakulov.kotestkit.TestOptions` и `io.github.nakulov.kotestkit.shouldReturnTest`.
   ```kotlin
       // Сохранённое состояние переживает смену версии: смена имени поля потеряла бы счёт.
       withJson {
@@ -325,15 +325,15 @@
 
   const val COUNTER_SAVED_RESOURCE = "counter/counter_saved.json"
   ```
-- [ ] 2. Минимальный код: образец `counter/counter_saved.json`:
+- [x] 2. Минимальный код: образец `counter/counter_saved.json`:
   ```json
   {
     "count": 3
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:counter:desktopTest --tests '*CounterSaverSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:counter:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — спека и образец вместе
+- [x] 3. Запустить `./gradlew :sample:counter:desktopTest --tests '*CounterSaverSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:counter:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — спека и образец вместе
 
 ### Задача 3: маршруты sheet проверяются образцом
 - Изменить: `sample/sheet/build.gradle.kts` — тестовые зависимости
