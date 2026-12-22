@@ -160,7 +160,7 @@
   - [x] Приёмка
 - PR 2: образцы JSON в сэмплах palette, wizard; спека фичи палитры
   - [x] Задача 5: `PaletteRoute` проверяется образцом
-  - [ ] Задача 6: `PaletteFeatureSpec`
+  - [x] Задача 6: `PaletteFeatureSpec`
   - [ ] Задача 7: `WizardRoute` проверяется образцом
   - [ ] Задача 8: шаги мастера проверяются образцом
   - [ ] Приёмка
@@ -564,7 +564,7 @@
 - Создать: `sample/palette/src/desktopTest/kotlin/io/github/nakulov/strata/sample/palette/main/feature/palette/PaletteFeatureSpec.kt` — выбор, сброс, открытие выбора
 - Создать: `sample/palette/src/desktopTest/kotlin/io/github/nakulov/strata/sample/palette/main/feature/palette/PaletteFeatureSpecData.kt` — цвет
 
-- [ ] 1. Тест: спека фичи по образцу `SheetHomeFeatureSpec.kt`; `feature.test` — из `strataCoreTest`.
+- [x] 1. Тест: спека фичи по образцу `SheetHomeFeatureSpec.kt`; `feature.test` — из `strataCoreTest`.
   `sample/palette/build.gradle.kts` — строка после комментария и `projects.sample.picker`:
   ```kotlin
               implementation(projects.sample.picker)
@@ -678,10 +678,10 @@
       }
   })
   ```
-- [ ] 2. Минимальный код: не нужен — фича уже есть (`PaletteFeature.kt`); спека проверяет существующее поведение.
-- [ ] 3. Запустить `./gradlew :sample:palette:desktopTest --tests '*PaletteFeatureSpec*'` — `BUILD SUCCESSFUL`, 4 теста
-- [ ] 4. Запустить `./gradlew :sample:palette:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — спека, данные, сборка вместе
+- [x] 2. Минимальный код: не нужен — фича уже есть (`PaletteFeature.kt`); спека проверяет существующее поведение.
+- [x] 3. Запустить `./gradlew :sample:palette:desktopTest --tests '*PaletteFeatureSpec*'` — `BUILD SUCCESSFUL`, 4 теста
+- [x] 4. Запустить `./gradlew :sample:palette:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — спека, данные, сборка вместе
 
 ### Задача 7: `WizardRoute` проверяется образцом
 - Создать: `sample/wizard/src/desktopTest/kotlin/io/github/nakulov/strata/sample/wizard/shell/router/WizardRouteSpec.kt`, `WizardRouteSpecData.kt`
