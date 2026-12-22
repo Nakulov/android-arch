@@ -19,7 +19,9 @@ kotlin {
         getByName(/* name = */ "desktopTest").dependencies {
             implementation(projects.strataCoreTest)
             implementation(projects.strataNavigationTest)
+            implementation(libs.kotestkit.serialization)
             implementation(libs.kotlinx.coroutines.test)
+            implementation(libs.kotlinx.serialization.json)
             implementation(libs.compose.ui.test)
             implementation(compose.desktop.currentOs)
         }

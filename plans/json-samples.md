@@ -155,7 +155,7 @@
 - PR 1: образцы JSON в сэмплах counter, sheet
   - [x] Задача 1: маршруты counter проверяются образцом
   - [x] Задача 2: `CounterSaved` проверяется образцом
-  - [ ] Задача 3: маршруты sheet проверяются образцом
+  - [x] Задача 3: маршруты sheet проверяются образцом
   - [ ] Задача 4: `SheetHomeSaved` проверяется образцом
   - [ ] Приёмка
 - PR 2: образцы JSON в сэмплах palette, wizard; спека фичи палитры
@@ -342,7 +342,7 @@
 - Создать: `sample/sheet/src/desktopTest/kotlin/io/github/nakulov/strata/sample/sheet/counter/router/SheetRouteSpec.kt`, `SheetRouteSpecData.kt`
 - Создать: `sample/sheet/src/desktopTest/resources/sheet/sheet_route.json`
 
-- [ ] 1. Тест: спеки и данные двух маршрутов; зависимости `desktopTest`.
+- [x] 1. Тест: спеки и данные двух маршрутов; зависимости `desktopTest`.
   `sample/sheet/build.gradle.kts`:
   ```kotlin
           getByName(/* name = */ "desktopTest").dependencies {
@@ -435,7 +435,7 @@
       }
   }
   ```
-- [ ] 2. Минимальный код: образцы.
+- [x] 2. Минимальный код: образцы.
   `sheet/sheet_home_route.json`:
   ```json
   {
@@ -448,9 +448,9 @@
     "type": "sheet_counter"
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:sheet:desktopTest --tests '*SheetHomeRouteSpec*' --tests '*SheetRouteSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:sheet:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — спеки, данные, образцы, сборка вместе
+- [x] 3. Запустить `./gradlew :sample:sheet:desktopTest --tests '*SheetHomeRouteSpec*' --tests '*SheetRouteSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:sheet:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — спеки, данные, образцы, сборка вместе
 
 ### Задача 4: `SheetHomeSaved` проверяется образцом
 - Изменить: `sample/sheet/src/desktopTest/kotlin/io/github/nakulov/strata/sample/sheet/home/feature/home/saving/SheetHomeSaverSpec.kt`
