@@ -306,7 +306,8 @@ class MainActivity : StrataActivity<SessionViewState, NoEvents, SessionActions, 
 ```
 
 - Router Activity командует корнем держателя: `holder.execute(NavigationCommand.NewStack(…))`. Записи у Activity
-  нет — `OnSelf` не компилируется.
+  нет — `OnSelf` не компилируется. Результат экрана, открытого `Push` так, приходит в `onResult` Router Activity,
+  пока Activity видна.
 - `onCreate` закрыт: своя настройка — `onActivityCreated(savedInstanceState)`, после связки (`enableEdgeToEdge()`).
 - Лог — `screenLogger`; база отдаёт его экранам стека через `LocalStrataScreenLogger`.
 - Видимость Activity — её lifecycle: причины те же, `onVisible` после поворота получает `ConfigurationChange`.
