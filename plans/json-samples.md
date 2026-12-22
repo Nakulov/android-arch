@@ -159,11 +159,11 @@
   - [x] Задача 4: `SheetHomeSaved` проверяется образцом
   - [x] Приёмка
 - PR 2: образцы JSON в сэмплах palette, wizard; спека фичи палитры
-  - [ ] Задача 5: `PaletteRoute` проверяется образцом
-  - [ ] Задача 6: `PaletteFeatureSpec`
-  - [ ] Задача 7: `WizardRoute` проверяется образцом
-  - [ ] Задача 8: шаги мастера проверяются образцом
-  - [ ] Приёмка
+  - [x] Задача 5: `PaletteRoute` проверяется образцом
+  - [x] Задача 6: `PaletteFeatureSpec`
+  - [x] Задача 7: `WizardRoute` проверяется образцом
+  - [x] Задача 8: шаги мастера проверяются образцом
+  - [x] Приёмка
 - PR 3: маршруты windows, tabs проверяются одним способом — образцом с фабрикой на маршрут
   - [ ] Задача 9: `WindowsRoute` — образец вместо строки
   - [ ] Задача 10: `DialogRoute` — образец вместо строки
@@ -495,7 +495,7 @@
 - Создать: `sample/palette/src/desktopTest/kotlin/io/github/nakulov/strata/sample/palette/main/router/PaletteRouteSpec.kt`, `PaletteRouteSpecData.kt`
 - Создать: `sample/palette/src/desktopTest/resources/palette/palette_route.json`
 
-- [ ] 1. Тест: спека, данные, зависимости.
+- [x] 1. Тест: спека, данные, зависимости.
   `sample/palette/build.gradle.kts`:
   ```kotlin
           getByName(/* name = */ "desktopTest").dependencies {
@@ -549,22 +549,22 @@
       }
   }
   ```
-- [ ] 2. Минимальный код: образец `palette/palette_route.json`:
+- [x] 2. Минимальный код: образец `palette/palette_route.json`:
   ```json
   {
     "type": "palette"
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:palette:desktopTest --tests '*PaletteRouteSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:palette:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — спека, данные, образец, сборка вместе
+- [x] 3. Запустить `./gradlew :sample:palette:desktopTest --tests '*PaletteRouteSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:palette:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — спека, данные, образец, сборка вместе
 
 ### Задача 6: `PaletteFeatureSpec`
 - Изменить: `sample/palette/build.gradle.kts` — `strataCoreTest` в `desktopTest`
 - Создать: `sample/palette/src/desktopTest/kotlin/io/github/nakulov/strata/sample/palette/main/feature/palette/PaletteFeatureSpec.kt` — выбор, сброс, открытие выбора
 - Создать: `sample/palette/src/desktopTest/kotlin/io/github/nakulov/strata/sample/palette/main/feature/palette/PaletteFeatureSpecData.kt` — цвет
 
-- [ ] 1. Тест: спека фичи по образцу `SheetHomeFeatureSpec.kt`; `feature.test` — из `strataCoreTest`.
+- [x] 1. Тест: спека фичи по образцу `SheetHomeFeatureSpec.kt`; `feature.test` — из `strataCoreTest`.
   `sample/palette/build.gradle.kts` — строка после комментария и `projects.sample.picker`:
   ```kotlin
               implementation(projects.sample.picker)
@@ -678,16 +678,16 @@
       }
   })
   ```
-- [ ] 2. Минимальный код: не нужен — фича уже есть (`PaletteFeature.kt`); спека проверяет существующее поведение.
-- [ ] 3. Запустить `./gradlew :sample:palette:desktopTest --tests '*PaletteFeatureSpec*'` — `BUILD SUCCESSFUL`, 4 теста
-- [ ] 4. Запустить `./gradlew :sample:palette:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — спека, данные, сборка вместе
+- [x] 2. Минимальный код: не нужен — фича уже есть (`PaletteFeature.kt`); спека проверяет существующее поведение.
+- [x] 3. Запустить `./gradlew :sample:palette:desktopTest --tests '*PaletteFeatureSpec*'` — `BUILD SUCCESSFUL`, 4 теста
+- [x] 4. Запустить `./gradlew :sample:palette:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — спека, данные, сборка вместе
 
 ### Задача 7: `WizardRoute` проверяется образцом
 - Создать: `sample/wizard/src/desktopTest/kotlin/io/github/nakulov/strata/sample/wizard/shell/router/WizardRouteSpec.kt`, `WizardRouteSpecData.kt`
 - Создать: `sample/wizard/src/desktopTest/resources/wizard/wizard_route.json`
 
-- [ ] 1. Тест:
+- [x] 1. Тест:
   `WizardRouteSpec.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.wizard.shell.router
@@ -728,21 +728,21 @@
       }
   }
   ```
-- [ ] 2. Минимальный код: образец `wizard/wizard_route.json`:
+- [x] 2. Минимальный код: образец `wizard/wizard_route.json`:
   ```json
   {
     "type": "wizard"
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:wizard:desktopTest --tests '*WizardRouteSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — спека, данные, образец вместе
+- [x] 3. Запустить `./gradlew :sample:wizard:desktopTest --tests '*WizardRouteSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — спека, данные, образец вместе
 
 ### Задача 8: шаги мастера проверяются образцом
 - Создать: `sample/wizard/src/desktopTest/kotlin/io/github/nakulov/strata/sample/wizard/step/router/WizardStepRouteSpec.kt`, `WizardStepRouteSpecData.kt`
 - Создать: `sample/wizard/src/desktopTest/resources/wizard/first_step_route.json`, `second_step_route.json`, `third_step_route.json`
 
-- [ ] 1. Тест:
+- [x] 1. Тест:
   `WizardStepRouteSpec.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.wizard.step.router
@@ -791,7 +791,7 @@
       }
   }
   ```
-- [ ] 2. Минимальный код: образцы.
+- [x] 2. Минимальный код: образцы.
   `wizard/first_step_route.json`:
   ```json
   {
@@ -810,14 +810,14 @@
     "type": "wizard_third"
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:wizard:desktopTest --tests '*WizardStepRouteSpec*'` — `BUILD SUCCESSFUL`, 6 тестов
-- [ ] 4. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — спека, данные, образцы вместе
+- [x] 3. Запустить `./gradlew :sample:wizard:desktopTest --tests '*WizardStepRouteSpec*'` — `BUILD SUCCESSFUL`, 6 тестов
+- [x] 4. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — спека, данные, образцы вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :sample:palette:check :sample:wizard:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: у `PaletteRoute`, `WizardRoute`, трёх шагов мастера есть образец; `PaletteFeatureSpec` проверяет фичу без экрана
-- [ ] Крайние случаи обработаны: открытие выбора без цвета передаёт `selected = null`
+- [x] Запустить `./gradlew :sample:palette:check :sample:wizard:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: у `PaletteRoute`, `WizardRoute`, трёх шагов мастера есть образец; `PaletteFeatureSpec` проверяет фичу без экрана
+- [x] Крайние случаи обработаны: открытие выбора без цвета передаёт `selected = null`
 
 ## PR 3: маршруты windows, tabs проверяются одним способом — образцом с фабрикой на маршрут
 **Объём:** `sample/windows` — 3 спеки маршрутов со сверки строки на образец; `sample/tabs` — 3 спеки маршрутов на фабрику на маршрут, `TabsScreensSpecData.kt`; ≈ 16 файлов
