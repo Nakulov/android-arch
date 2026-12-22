@@ -161,7 +161,7 @@
 - PR 2: образцы JSON в сэмплах palette, wizard; спека фичи палитры
   - [x] Задача 5: `PaletteRoute` проверяется образцом
   - [x] Задача 6: `PaletteFeatureSpec`
-  - [ ] Задача 7: `WizardRoute` проверяется образцом
+  - [x] Задача 7: `WizardRoute` проверяется образцом
   - [ ] Задача 8: шаги мастера проверяются образцом
   - [ ] Приёмка
 - PR 3: маршруты windows, tabs проверяются одним способом — образцом с фабрикой на маршрут
@@ -687,7 +687,7 @@
 - Создать: `sample/wizard/src/desktopTest/kotlin/io/github/nakulov/strata/sample/wizard/shell/router/WizardRouteSpec.kt`, `WizardRouteSpecData.kt`
 - Создать: `sample/wizard/src/desktopTest/resources/wizard/wizard_route.json`
 
-- [ ] 1. Тест:
+- [x] 1. Тест:
   `WizardRouteSpec.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.wizard.shell.router
@@ -728,15 +728,15 @@
       }
   }
   ```
-- [ ] 2. Минимальный код: образец `wizard/wizard_route.json`:
+- [x] 2. Минимальный код: образец `wizard/wizard_route.json`:
   ```json
   {
     "type": "wizard"
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:wizard:desktopTest --tests '*WizardRouteSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — спека, данные, образец вместе
+- [x] 3. Запустить `./gradlew :sample:wizard:desktopTest --tests '*WizardRouteSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — спека, данные, образец вместе
 
 ### Задача 8: шаги мастера проверяются образцом
 - Создать: `sample/wizard/src/desktopTest/kotlin/io/github/nakulov/strata/sample/wizard/step/router/WizardStepRouteSpec.kt`, `WizardStepRouteSpecData.kt`
