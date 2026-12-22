@@ -109,7 +109,7 @@ PR 2 — 5 файлов:
 - PR 2: Код Strata и sample проверяется правилами
   - [x] Задача 5: Правила подключены к модулям
   - [x] Задача 6: README объясняет подключение у потребителя
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Проверка на выпуске: `strata-detekt` появился в GitHub Packages
@@ -961,12 +961,12 @@ dependencies {
 - [x] 2. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew build --parallel` — `BUILD SUCCESSFUL`
-- [ ] Запустить `./gradlew publishToMavenLocal --parallel` — `BUILD SUCCESSFUL`
-- [ ] Нарушение ловится: временно добавить в `CounterFeature` тело `{ init { println(message = "проверка") } }` — `./gradlew :sample:counter:detektMainDesktop` падает с `CounterFeature.kt:12:16 Наследник Feature только передаёт части… [FeatureOnlyPassesParts]`
-- [ ] Опубликованный jar ловит то же: с тем же телом `./gradlew :sample:counter:detektMainDesktop -Pstrata.useArtifacts` падает с тем же сообщением; затем вернуть `CounterFeature` как было
-- [ ] Критерии цели из «Обзора» — по пунктам
-- [ ] Документация: `README.md` — раздел «Проверка соглашений у потребителя»
+- [x] Запустить `./gradlew build --parallel` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew publishToMavenLocal --parallel` — `BUILD SUCCESSFUL`
+- [x] Нарушение ловится: временно добавить в `CounterFeature` тело `{ init { println(message = "проверка") } }` — `./gradlew :sample:counter:detektMainDesktop` падает с `CounterFeature.kt:12:16 Наследник Feature только передаёт части… [FeatureOnlyPassesParts]`
+- [x] Опубликованный jar ловит то же: с тем же телом `./gradlew :sample:counter:detektMainDesktop -Pstrata.useArtifacts` падает с тем же сообщением; затем вернуть `CounterFeature` как было
+- [x] Критерии цели из «Обзора» — по пунктам
+- [x] Документация: `README.md` — раздел «Проверка соглашений у потребителя»
 
 ## Открыто
 - Нет
