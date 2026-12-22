@@ -192,7 +192,7 @@
   - [x] Задача 10: запись закрывает себя из композиции
   - [x] Приёмка
 - PR 4: чужая Activity открывается маршрутом
-  - [ ] Задача 11: запись чужой Activity показана поверх открывшего
+  - [x] Задача 11: запись чужой Activity показана поверх открывшего
   - [ ] Задача 12: Replace и NewStack не кладут запись чужой Activity
   - [ ] Задача 13: Activity запускается один раз за жизнь записи
   - [ ] Задача 14: построитель activity<R, O>(contract)
@@ -1300,7 +1300,7 @@
 
 Новый код.
 
-- [ ] 1. Тест.
+- [x] 1. Тест.
   `OutsideSceneStrategySpecData.kt`:
   ```kotlin
   package io.github.nakulov.strata.navigation.host
@@ -1388,7 +1388,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код.
+- [x] 2. Минимальный код.
   `OutsidePresentation.kt`:
   ```kotlin
   package io.github.nakulov.strata.navigation.screen
@@ -1418,7 +1418,7 @@
 
   // Запись чужой Activity поверх предыдущих: её содержимое только запускает Activity, предыдущие остаются видны.
   internal class OutsideScene(
-      private val entry: NavEntry<Route>,
+      entry: NavEntry<Route>,
       override val previousEntries: List<NavEntry<Route>>,
   ) : OverlayScene<Route> {
 
@@ -1462,9 +1462,9 @@
       return strategies.fold(builtInStrategy) { combined, strategy -> combined then strategy }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*OutsideSceneStrategySpec*' --tests '*StrataNavHostSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*OutsideSceneStrategySpec*' --tests '*StrataNavHostSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 12: Replace и NewStack не кладут запись чужой Activity
 - Изменить: `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/command/PushReducer.kt:9`
