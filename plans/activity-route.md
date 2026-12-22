@@ -194,7 +194,7 @@
 - PR 4: чужая Activity открывается маршрутом
   - [x] Задача 11: запись чужой Activity показана поверх открывшего
   - [x] Задача 12: Replace и NewStack не кладут запись чужой Activity
-  - [ ] Задача 13: Activity запускается один раз за жизнь записи
+  - [x] Задача 13: Activity запускается один раз за жизнь записи
   - [ ] Задача 14: построитель activity<R, O>(contract)
   - [ ] Приёмка
 - PR 5: оплата в сэмпле открывается маршрутом
@@ -1581,7 +1581,7 @@
 
 Новый код.
 
-- [ ] 1. Тест `OutsideLaunchEffectSpec.kt`:
+- [x] 1. Тест `OutsideLaunchEffectSpec.kt`:
   ```kotlin
   package io.github.nakulov.strata.navigation.screen
 
@@ -1631,7 +1631,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код `OutsideLaunchEffect.kt`:
+- [x] 2. Минимальный код `OutsideLaunchEffect.kt`:
   ```kotlin
   package io.github.nakulov.strata.navigation.screen
 
@@ -1657,9 +1657,9 @@
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*OutsideLaunchEffectSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*OutsideLaunchEffectSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 14: построитель activity<R, O>(contract)
 - Создать: `strata-navigation/src/androidMain/kotlin/io/github/nakulov/strata/navigation/screen/ActivityScreenFactory.kt`
