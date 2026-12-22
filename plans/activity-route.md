@@ -195,8 +195,8 @@
   - [x] Задача 11: запись чужой Activity показана поверх открывшего
   - [x] Задача 12: Replace и NewStack не кладут запись чужой Activity
   - [x] Задача 13: Activity запускается один раз за жизнь записи
-  - [ ] Задача 14: построитель activity<R, O>(contract)
-  - [ ] Приёмка
+  - [x] Задача 14: построитель activity<R, O>(contract)
+  - [x] Приёмка
 - PR 5: оплата в сэмпле открывается маршрутом
   - [ ] Задача 15: SessionRouter открывает оплату маршрутом
   - [ ] Задача 16: Android-приложение регистрирует оплату маршрутом
@@ -1670,7 +1670,7 @@
 
 Тест: не применим — склейка с Activity Result API: `rememberLauncherForActivityResult` без Robolectric на хосте не вызвать (решение пользователя, этап 2); классы исключаются из Kover. Логику проверяют: запуск один раз — `OutsideLaunchEffectSpec` (задача 13), закрытие записи — `LocalEntryCloseConsumerSpec`, `NavigationHolderSpec`, `CommandReducerSpec`, `PopReducerSpec` (задачи 8–10), показ — `OutsideSceneStrategySpec` (задача 11), `Replace`/`NewStack` — `PushReducerSpec` (задача 12); путь целиком — ручная проверка после PR 5.
 
-- [ ] 1. `build.gradle.kts` — в `sourceSets` после `commonMain.dependencies { … }` (`api`: `ActivityResultContract` — в публичной сигнатуре `activity`):
+- [x] 1. `build.gradle.kts` — в `sourceSets` после `commonMain.dependencies { … }` (`api`: `ActivityResultContract` — в публичной сигнатуре `activity`):
   ```kotlin
           androidMain.dependencies {
               api(libs.androidx.activity.compose)
@@ -1686,7 +1686,7 @@
                       "io.github.nakulov.strata.navigation.screen.ActivityBuilderKt",
                   )
   ```
-- [ ] 2. `ActivityScreenFactory.kt`:
+- [x] 2. `ActivityScreenFactory.kt`:
   ```kotlin
   package io.github.nakulov.strata.navigation.screen
 
@@ -1721,7 +1721,7 @@
       }
   }
   ```
-- [ ] 3. `ActivityBuilder.kt`:
+- [x] 3. `ActivityBuilder.kt`:
   ```kotlin
   package io.github.nakulov.strata.navigation.screen
 
@@ -1764,8 +1764,8 @@
       )
   }
   ```
-- [ ] 4. Запустить `./gradlew :strata-navigation:updateKotlinAbi` — `BUILD SUCCESSFUL`, в `api/android` новые `activity` и `ActivityScreenFactory`; `api/desktop` без изменений
-- [ ] 5. `strata-navigation/README.md` — после раздела «## Результат», перед «## Контракт экрана»:
+- [x] 4. Запустить `./gradlew :strata-navigation:updateKotlinAbi` — `BUILD SUCCESSFUL`, в `api/android` новые `activity` и `ActivityScreenFactory`; `api/desktop` без изменений
+- [x] 5. `strata-navigation/README.md` — после раздела «## Результат», перед «## Контракт экрана»:
   ```markdown
   ## Чужая Activity
 
@@ -1781,14 +1781,14 @@
   (`PopTo`, «назад»), ответ отбрасывается с предупреждением. `Replace` и `NewStack` на такой маршрут —
   `IllegalStateException`.
   ```
-- [ ] 6. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит — код, сборка, дамп и README вместе
+- [x] 6. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит — код, сборка, дамп и README вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-navigation:check :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `activity<R, O>(contract)` регистрирует маршрут чужой Activity, запись показана поверх открывшего, запускает Activity один раз, ответ закрывает запись
-- [ ] Крайние случаи обработаны: `Replace`/`NewStack` — `IllegalStateException`; запись одна в стеке — на всё окно
-- [ ] Документация: `strata-navigation/README.md` — «Чужая Activity»; KDoc `Replace`, `NewStack`, `execute`
+- [x] Запустить `./gradlew :strata-navigation:check :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `activity<R, O>(contract)` регистрирует маршрут чужой Activity, запись показана поверх открывшего, запускает Activity один раз, ответ закрывает запись
+- [x] Крайние случаи обработаны: `Replace`/`NewStack` — `IllegalStateException`; запись одна в стеке — на всё окно
+- [x] Документация: `strata-navigation/README.md` — «Чужая Activity»; KDoc `Replace`, `NewStack`, `execute`
 
 ## PR 5: оплата в сэмпле открывается маршрутом
 **Объём:** `sample/session` — маршрут, результат, Router, их спеки; `sample/app-android` — переходник, регистрация, `MainActivity`; `docs/project/screen-layout.md`, `strata-screen/README.md`; ≈ 18 файлов

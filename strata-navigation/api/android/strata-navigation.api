@@ -311,6 +311,13 @@ public abstract interface class io/github/nakulov/strata/navigation/log/StrataNa
 	public abstract fun warn (Ljava/lang/String;)V
 }
 
+public final class io/github/nakulov/strata/navigation/screen/ActivityScreenFactory : io/github/nakulov/strata/navigation/screen/ScreenFactory {
+	public static final field $stable I
+	public fun <init> (Lkotlin/reflect/KClass;Lkotlinx/serialization/KSerializer;Lio/github/nakulov/strata/navigation/screen/ResultType;Landroidx/activity/result/contract/ActivityResultContract;)V
+	public fun Content (Lio/github/nakulov/strata/navigation/ResultRoute;Landroidx/compose/runtime/Composer;I)V
+	public synthetic fun Content (Lio/github/nakulov/strata/navigation/Route;Landroidx/compose/runtime/Composer;I)V
+}
+
 public final class io/github/nakulov/strata/navigation/screen/ContainerScope {
 	public static final field $stable I
 	public final fun Content (Landroidx/compose/runtime/Composer;I)V

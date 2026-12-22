@@ -20,6 +20,9 @@ kotlin {
             implementation(libs.lifecycle.viewmodel.navigation3)
             implementation(libs.savedstate)
         }
+        androidMain.dependencies {
+            api(libs.androidx.activity.compose)
+        }
         commonTest.dependencies {
             implementation(libs.kotestkit.serialization)
         }
@@ -49,6 +52,13 @@ kover {
                     "io.github.nakulov.strata.navigation.log.StderrLogger",
                     "io.github.nakulov.strata.navigation.log.AndroidLogger",
                     "io.github.nakulov.strata.navigation.UuidSupplier",
+                )
+                // Склейка с Activity Result API: rememberLauncherForActivityResult в host-тестах без Robolectric не
+                // вызвать. Запуск один раз проверяет OutsideLaunchEffectSpec, закрытие записи — LocalEntryCloseConsumerSpec.
+                classes(
+                    "io.github.nakulov.strata.navigation.screen.ActivityScreenFactory",
+                    "io.github.nakulov.strata.navigation.screen.ActivityScreenFactory\$*",
+                    "io.github.nakulov.strata.navigation.screen.ActivityBuilderKt",
                 )
             }
         }
