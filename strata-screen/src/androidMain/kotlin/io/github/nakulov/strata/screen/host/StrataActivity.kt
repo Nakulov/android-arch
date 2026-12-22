@@ -10,6 +10,7 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.navigation3.scene.SceneStrategy
 import io.github.nakulov.strata.navigation.Route
 import io.github.nakulov.strata.navigation.holder.NavigationHolder
+import io.github.nakulov.strata.navigation.holder.NavigationResultReceiver
 import io.github.nakulov.strata.navigation.holder.navigationHolder
 import io.github.nakulov.strata.navigation.host.StrataNavHost
 import io.github.nakulov.strata.navigation.host.StrataTransitions
@@ -37,6 +38,7 @@ import kotlin.reflect.KClass
  * Всё связано до первой отрисовки, поэтому News работают сразу. Стек экранов собирает база из [screens],
  * [createSceneStrategies] и [transitions]. View получает его областью [StackSlot] и решает, где он стоит.
  * Router отправляет команды в корневой стек.
+ * Результат экрана, открытого командой `Push`, приходит в `onResult` Router Activity, пока Activity видна.
  *
  * ### Пример
  * ```
@@ -94,7 +96,7 @@ public abstract class StrataActivity<
     protected open val transitions: StrataTransitions = StrataTransitions.default
 
     /**
-     * Действия Activity для кода вне View, например для колбэка Activity Result API. Доступны после `onCreate`.
+     * Действия Activity для кода вне View. Доступны после `onCreate`.
      */
     protected val actions: ACTIONS
         get() = viewModel.actions
@@ -150,7 +152,11 @@ public abstract class StrataActivity<
             router = router,
             logger = screenLogger,
             createdAction = {
-                showContent(view)
+                showContent(
+                    view,
+                    holder.createHostResultReceiver(),
+                    router,
+                )
                 onActivityCreated(savedInstanceState)
             },
         )
@@ -195,9 +201,14 @@ public abstract class StrataActivity<
     }
 
     @OptIn(StrataScreenHostApi::class)
-    private fun showContent(view: StrataView<STATE, EVENT, ACTIONS>) {
+    private fun showContent(
+        view: StrataView<STATE, EVENT, ACTIONS>,
+        hostReceiver: NavigationResultReceiver,
+        router: ROUTER,
+    ) {
         setContent {
             CompositionLocalProvider(LocalStrataScreenLogger provides screenLogger) {
+                HostResultEffect(receiver = hostReceiver) { result -> router.onResult(result, viewModel.actions) }
                 view.Render(
                     viewState = viewModel.viewState,
                     events = viewModel.events,

@@ -183,9 +183,9 @@
   - [x] Задача 5: держатель отдаёт результат хоста
   - [x] Приёмка
 - PR 2: Router Activity получает результат хоста
-  - [ ] Задача 6: результат хоста забирается, пока Activity видна
-  - [ ] Задача 7: StrataActivity передаёт результат хоста в Router
-  - [ ] Приёмка
+  - [x] Задача 6: результат хоста забирается, пока Activity видна
+  - [x] Задача 7: StrataActivity передаёт результат хоста в Router
+  - [x] Приёмка
 - PR 3: запись закрывается с результатом не только с вершины
   - [ ] Задача 8: снятие одной записи из середины стека
   - [ ] Задача 9: закрытие записи по id
@@ -752,7 +752,7 @@
 
 Новый код.
 
-- [ ] 1. Тест `HostResultEffectSpec.kt`:
+- [x] 1. Тест `HostResultEffectSpec.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.host
 
@@ -830,7 +830,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код `HostResultEffect.kt`:
+- [x] 2. Минимальный код `HostResultEffect.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.host
 
@@ -856,9 +856,9 @@
       )
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*HostResultEffectSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*HostResultEffectSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 7: StrataActivity передаёт результат хоста в Router
 - Изменить: `strata-screen/src/androidMain/kotlin/io/github/nakulov/strata/screen/host/StrataActivity.kt:142,198` — `onCreate`, `showContent`, KDoc
@@ -869,7 +869,7 @@
 
 Тест: не применим — `StrataActivity` создаёт система, без Robolectric её `onCreate` и `setContent` на хосте не вызвать, класс исключён из Kover (`strata-screen/build.gradle.kts:56`); приём результата проверяет `HostResultEffectSpec` (задача 6), путь целиком — ручная проверка после PR 5.
 
-- [ ] 1. `StrataActivity.kt` — в `onCreate` вызов `showContent(view)` в `createdAction` заменить:
+- [x] 1. `StrataActivity.kt` — в `onCreate` вызов `showContent(view)` в `createdAction` заменить:
   ```kotlin
               createdAction = {
                   showContent(
@@ -911,13 +911,13 @@
        * Действия Activity для кода вне View. Доступны после `onCreate`.
        */
   ```
-- [ ] 2. `strata-screen/build.gradle.kts` — комментарий над исключением `StrataActivity`:
+- [x] 2. `strata-screen/build.gradle.kts` — комментарий над исключением `StrataActivity`:
   ```kotlin
                   // Точка входа Android: Activity создаёт система, onCreate и setContent в host-тестах без Robolectric
                   // не вызвать. Порядок связки и видимость проверяет ActivityConnectionSpec, закрытие — ActivityCloserSpec,
                   // приём результата хоста — HostResultEffectSpec.
   ```
-- [ ] 3. `Router.kt` — KDoc `onResult`:
+- [x] 3. `Router.kt` — KDoc `onResult`:
   ```kotlin
       /**
        * Получает результат закрытого экрана. Router экрана получает его, когда экран виден. Router Activity получает
@@ -928,27 +928,27 @@
        * @param actions действия экрана или Activity, в которые результат передают дальше
        */
   ```
-- [ ] 4. `strata-navigation/README.md` — в конец раздела «## Результат» абзац:
+- [x] 4. `strata-navigation/README.md` — в конец раздела «## Результат» абзац:
   ```markdown
   Экран, открытый командой `Push` держателя (`holder.execute`, в том числе внутри `Sequence`), отдаёт результат не
   экрану под ним, а хосту — Activity или окну: `holder.createHostResultReceiver()`. `StrataActivity` передаёт его в
   `onResult` своего Router сама. Незабранный результат хоста тоже переживает убийство процесса. Экран, который `Push`
   с `PopTo` или `MoveToTop` нашёл в стеке, отдаёт результат прежнему получателю.
   ```
-- [ ] 5. `strata-screen/README.md:308` — пункт про Router Activity:
+- [x] 5. `strata-screen/README.md:308` — пункт про Router Activity:
   ```markdown
   - Router Activity командует корнем держателя: `holder.execute(NavigationCommand.NewStack(…))`. Записи у Activity
     нет — `OnSelf` не компилируется. Результат экрана, открытого `Push` так, приходит в `onResult` Router Activity,
     пока Activity видна.
   ```
-- [ ] 6. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит
+- [x] 6. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-navigation:check :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `StrataActivity` подключает приём результата хоста к `onResult` своего Router
-- [ ] Крайние случаи обработаны: Activity в фоне — результат ждёт в дереве
-- [ ] Документация: `strata-navigation/README.md` («Результат»), `strata-screen/README.md` (Router Activity)
+- [x] Запустить `./gradlew :strata-navigation:check :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `StrataActivity` подключает приём результата хоста к `onResult` своего Router
+- [x] Крайние случаи обработаны: Activity в фоне — результат ждёт в дереве
+- [x] Документация: `strata-navigation/README.md` («Результат»), `strata-screen/README.md` (Router Activity)
 
 ## PR 3: запись закрывается с результатом не только с вершины
 **Объём:** `strata-navigation` — `PopReducer`, `CommandReducer`, `NavigationHolder`, закрытие в композиции и их спеки; ≈ 12 файлов

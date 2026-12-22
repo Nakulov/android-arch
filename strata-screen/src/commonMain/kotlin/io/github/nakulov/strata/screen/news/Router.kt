@@ -48,11 +48,12 @@ public abstract class Router<NAV : NavigationNews, in ACTIONS>(
     public abstract fun onNavigation(news: NAV)
 
     /**
-     * Получает результат закрытого экрана. Вызывается, когда этот экран виден, один раз на результат. Реализация по
-     * умолчанию пишет предупреждение в лог: результат никто не обработал.
+     * Получает результат закрытого экрана. Router экрана получает его, когда экран виден. Router Activity получает
+     * результат экранов, открытых её командой `Push`, когда видна Activity. Вызывается один раз на результат.
+     * Реализация по умолчанию пишет предупреждение в лог: результат никто не обработал.
      *
      * @param result результат из команды `Pop(result = …)`
-     * @param actions действия экрана, в которые результат передают дальше
+     * @param actions действия экрана или Activity, в которые результат передают дальше
      */
     public open fun onResult(result: NavigationResult, actions: ACTIONS) {
         logger.warn(message = "${this::class.simpleName}: результат не обработан — $result")
