@@ -13,8 +13,8 @@ import io.github.nakulov.strata.navigation.holder.NavigationHolder
 import io.github.nakulov.strata.navigation.holder.NavigationResultReceiver
 import io.github.nakulov.strata.navigation.holder.navigationHolder
 import io.github.nakulov.strata.navigation.host.StrataNavHost
-import io.github.nakulov.strata.navigation.host.StrataTransitions
 import io.github.nakulov.strata.navigation.screen.Screens
+import io.github.nakulov.strata.navigation.screen.StrataTransitions
 import io.github.nakulov.strata.screen.log.LocalStrataScreenLogger
 import io.github.nakulov.strata.screen.log.StrataScreenLogger
 import io.github.nakulov.strata.screen.log.createPlatformLogger

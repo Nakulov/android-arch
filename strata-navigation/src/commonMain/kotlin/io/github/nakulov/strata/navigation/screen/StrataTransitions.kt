@@ -1,4 +1,4 @@
-package io.github.nakulov.strata.navigation.host
+package io.github.nakulov.strata.navigation.screen
 
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.ContentTransform
@@ -10,7 +10,7 @@ import androidx.compose.animation.togetherWith
 private const val FADE_MILLIS = 300
 
 /**
- * Анимации переходов между экранами в [StrataNavHost].
+ * Анимации переходов между экранами в `StrataNavHost`.
  *
  * ### Когда
  * Переход по умолчанию, растворение, не подходит. Настройка общая для всех экранов хоста.

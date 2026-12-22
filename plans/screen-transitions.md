@@ -109,8 +109,8 @@ PR 3:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: `StrataTransitions` лежит рядом с описанием экрана
-  - [ ] Задача 1: перенести `StrataTransitions` в пакет `screen`
-  - [ ] Приёмка
+  - [x] Задача 1: перенести `StrataTransitions` в пакет `screen`
+  - [x] Приёмка
 - PR 2: хост показывает переход, заданный в `ScreenFactory`
   - [ ] Задача 2: запись хоста несёт снимок дерева
   - [ ] Задача 3: держатель считает дерево после «назад»
@@ -137,11 +137,11 @@ PR 3:
 
 Рефакторинг без изменения поведения: прежние случаи `StrataNavHostSpec` («свои переходы») проверяют его с новым импортом.
 
-- [ ] 1. Тест: в `StrataNavHostSpecData.kt` добавить импорт после `import io.github.nakulov.strata.navigation.screen.Screens`:
+- [x] 1. Тест: в `StrataNavHostSpecData.kt` добавить импорт после `import io.github.nakulov.strata.navigation.screen.Screens`:
   ```kotlin
   import io.github.nakulov.strata.navigation.screen.StrataTransitions
   ```
-- [ ] 2. Перенести файл: `git mv strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/host/StrataTransitions.kt strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/screen/StrataTransitions.kt`. В нём заменить пакет и ссылку KDoc — иначе `screen` снова ссылался бы на `host`:
+- [x] 2. Перенести файл: `git mv strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/host/StrataTransitions.kt strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/screen/StrataTransitions.kt`. В нём заменить пакет и ссылку KDoc — иначе `screen` снова ссылался бы на `host`:
   ```kotlin
   package io.github.nakulov.strata.navigation.screen
   ```
@@ -156,17 +156,17 @@ PR 3:
   ```kotlin
   import io.github.nakulov.strata.navigation.screen.StrataTransitions
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`; затем `./gradlew :strata-screen:updateLegacyAbi` — `BUILD SUCCESSFUL`. В дампах сменился только пакет `StrataTransitions`
-- [ ] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StrataNavHostSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`; затем `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит: «StrataTransitions лежит в пакете screen» — код, тест и дампы вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`; затем `./gradlew :strata-screen:updateLegacyAbi` — `BUILD SUCCESSFUL`. В дампах сменился только пакет `StrataTransitions`
+- [x] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StrataNavHostSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`; затем `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит: «StrataTransitions лежит в пакете screen» — код, тест и дампы вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `NAV/host/StrataTransitions.kt` нет, пакет `screen` не импортирует `host`
-- [ ] Крайние случаи обработаны: поведение переходов прежнее, случаи `StrataNavHostSpec` не менялись
+- [x] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `NAV/host/StrataTransitions.kt` нет, пакет `screen` не импортирует `host`
+- [x] Крайние случаи обработаны: поведение переходов прежнее, случаи `StrataNavHostSpec` не менялись
 
 ## PR 2: хост показывает переход, заданный в `ScreenFactory`
 **Объём:** `NAV/host/transition` — выбор перехода, `host`, `holder`, `ScreenFactory`, их спеки, два дампа; ≈ 19 файлов

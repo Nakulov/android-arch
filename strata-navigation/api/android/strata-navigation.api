@@ -291,20 +291,7 @@ public final class io/github/nakulov/strata/navigation/host/StackKey : androidx/
 }
 
 public final class io/github/nakulov/strata/navigation/host/StrataNavHostKt {
-	public static final fun StrataNavHost (Lio/github/nakulov/strata/navigation/holder/NavigationHolder;Landroidx/compose/ui/Modifier;Ljava/util/List;Lio/github/nakulov/strata/navigation/host/StrataTransitions;Landroidx/compose/runtime/Composer;II)V
-}
-
-public final class io/github/nakulov/strata/navigation/host/StrataTransitions {
-	public static final field $stable I
-	public static final field Companion Lio/github/nakulov/strata/navigation/host/StrataTransitions$Companion;
-	public fun <init> (Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;)V
-	public final fun getBackwardFunction ()Lkotlin/jvm/functions/Function1;
-	public final fun getForwardFunction ()Lkotlin/jvm/functions/Function1;
-	public final fun getPredictiveBackFunction ()Lkotlin/jvm/functions/Function2;
-}
-
-public final class io/github/nakulov/strata/navigation/host/StrataTransitions$Companion {
-	public final fun getDefault ()Lio/github/nakulov/strata/navigation/host/StrataTransitions;
+	public static final fun StrataNavHost (Lio/github/nakulov/strata/navigation/holder/NavigationHolder;Landroidx/compose/ui/Modifier;Ljava/util/List;Lio/github/nakulov/strata/navigation/screen/StrataTransitions;Landroidx/compose/runtime/Composer;II)V
 }
 
 public abstract interface class io/github/nakulov/strata/navigation/log/StrataNavigationLogger {
@@ -393,6 +380,19 @@ public abstract class io/github/nakulov/strata/navigation/screen/ScreenFactory {
 public final class io/github/nakulov/strata/navigation/screen/Screens {
 	public static final field $stable I
 	public fun <init> (Ljava/util/Set;)V
+}
+
+public final class io/github/nakulov/strata/navigation/screen/StrataTransitions {
+	public static final field $stable I
+	public static final field Companion Lio/github/nakulov/strata/navigation/screen/StrataTransitions$Companion;
+	public fun <init> (Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;)V
+	public final fun getBackwardFunction ()Lkotlin/jvm/functions/Function1;
+	public final fun getForwardFunction ()Lkotlin/jvm/functions/Function1;
+	public final fun getPredictiveBackFunction ()Lkotlin/jvm/functions/Function2;
+}
+
+public final class io/github/nakulov/strata/navigation/screen/StrataTransitions$Companion {
+	public final fun getDefault ()Lio/github/nakulov/strata/navigation/screen/StrataTransitions;
 }
 
 public final class io/github/nakulov/strata/navigation/tree/EntryContainer {
