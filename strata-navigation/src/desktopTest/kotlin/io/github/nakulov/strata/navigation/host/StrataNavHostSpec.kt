@@ -36,6 +36,7 @@ import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.kotest.matchers.comparables.shouldBeGreaterThan
+import io.kotest.matchers.comparables.shouldBeLessThan
 import io.kotest.matchers.shouldBe
 import io.mockk.confirmVerified
 import io.mockk.excludeRecords
@@ -685,6 +686,30 @@ class StrataNavHostSpec : BehaviorSpec({
             }
         }
     }
+    given(name = "диалог над экраном со своим переходом, закрыты оба — переход экрана") {
+        val calledTransitions = mutableSetOf<String>()
+        val ownHolder = createDetachedNavigationHolder(
+            makeOwnDialogScreens(events, makeOwnTransitions(calledTransitions)),
+            TestRoute.Home,
+            logger,
+        )
+        `when` {
+            runComposeUiTest {
+                setContent {
+                    StrataNavHost(holder = ownHolder, transitions = makeHostTransitions(calledTransitions))
+                }
+                onNodeWithText(HOST_HOME_LABEL).performClick()
+                waitForIdle()
+                ownHolder.execute(makeOpenPickerCommand())
+                waitForIdle()
+                ownHolder.execute(makeCloseToHomeCommand())
+                waitForIdle()
+            }
+            then {
+                calledTransitions shouldBe makeCalledOwnTransitions()
+            }
+        }
+    }
     given(name = "смена вкладки — переход хоста, а не экрана вкладки") {
         val calledTransitions = mutableSetOf<String>()
         val ownHolder = createDetachedNavigationHolder(
@@ -713,7 +738,7 @@ class StrataNavHostSpec : BehaviorSpec({
             TestRoute.Home,
             logger,
         )
-        ownHolder.execute(makeOwnItemCommand())
+        ownHolder.execute(makeOpenItemCommand())
         `when` {
             runComposeUiTest {
                 setContent {
@@ -748,6 +773,33 @@ class StrataNavHostSpec : BehaviorSpec({
                 then {
                     val panelBounds = onNodeWithTag(HOST_INNER_PANEL_TAG).getUnclippedBoundsInRoot()
                     panelBounds.left shouldBeGreaterThan 0.dp
+                    val stepBounds = onNodeWithText(HOST_ITEM_LABEL).getUnclippedBoundsInRoot()
+                    stepBounds.left shouldBeGreaterThan 0.dp
+                }
+            }
+        }
+    }
+    given(name = "контейнер закрывается со второго шага — оболочка едет вместе с шагом") {
+        val flowHolder = createDetachedNavigationHolder(
+            makeOwnFlowScreens(events, makeHostSlideTransitions()),
+            TestRoute.Home,
+            logger,
+        )
+        `when` {
+            runComposeUiTest {
+                setContent { StrataNavHost(flowHolder) }
+                onNodeWithText(HOST_HOME_LABEL).performClick()
+                waitForIdle()
+                onNodeWithText(HOST_ITEM_LABEL).performClick()
+                waitForIdle()
+                mainClock.autoAdvance = false
+                flowHolder.execute(makeCloseToHomeCommand())
+                mainClock.advanceTimeBy(HOST_HALF_SLIDE_MILLIS)
+                then {
+                    val panelBounds = onNodeWithTag(HOST_INNER_PANEL_TAG).getUnclippedBoundsInRoot()
+                    panelBounds.left shouldBeLessThan 0.dp
+                    val stepBounds = onNodeWithText(HOST_ITEM_LABEL).getUnclippedBoundsInRoot()
+                    stepBounds.left shouldBeLessThan 0.dp
                 }
             }
         }

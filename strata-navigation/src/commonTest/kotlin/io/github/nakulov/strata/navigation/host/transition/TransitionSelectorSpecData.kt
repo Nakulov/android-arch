@@ -16,6 +16,7 @@ import io.github.nakulov.strata.navigation.makePickerEntry
 import io.github.nakulov.strata.navigation.makeProfileEntry
 import io.github.nakulov.strata.navigation.makeTabsEntry
 import io.github.nakulov.strata.navigation.screen.StrataTransitions
+import io.github.nakulov.strata.navigation.screen.makeFlowRoute
 import io.github.nakulov.strata.navigation.tree.EntryContainer
 import io.github.nakulov.strata.navigation.tree.NavigationState
 import io.github.nakulov.strata.navigation.tree.StackEntry
@@ -31,10 +32,6 @@ fun makeSelectorTransitions(): StrataTransitions {
         backwardFunction = mockk(),
         predictiveBackFunction = mockk(),
     )
-}
-
-fun makeSelectorFlowRoute(): TestRoute {
-    return TestRoute.Flow(itemId = ITEM_KEY)
 }
 
 fun makeSelectorItemRoute(): TestRoute {
@@ -139,7 +136,7 @@ internal fun makeFlowInTabSnapshot(): EntrySnapshot {
 private fun makeFlowEntry(steps: List<StackEntry>): StackEntry {
     return StackEntry(
         id = SELECTOR_FLOW_ID,
-        route = makeSelectorFlowRoute(),
+        route = makeFlowRoute(),
         container = EntryContainer(
             tabs = listOf(TabStack(tab = TestRoute.Feed, entries = steps)),
             activeTab = TestRoute.Feed,

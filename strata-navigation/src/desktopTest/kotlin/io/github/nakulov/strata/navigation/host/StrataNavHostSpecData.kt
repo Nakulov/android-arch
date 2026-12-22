@@ -59,12 +59,16 @@ fun makeHostPickedResult(): TestResult {
     return TestResult.Picked(id = HOST_ITEM_KEY)
 }
 
-fun makeOpenPickerCommand(): NavigationCommand {
+fun makeOpenPickerCommand(): NavigationCommand.StackCommand {
     return NavigationCommand.Push(route = TestRoute.Picker)
 }
 
-fun makeOpenItemCommand(): NavigationCommand {
+fun makeOpenItemCommand(): NavigationCommand.StackCommand {
     return NavigationCommand.Push(route = TestRoute.Item(id = HOST_ITEM_KEY))
+}
+
+fun makeCloseToHomeCommand(): NavigationCommand.StackCommand {
+    return NavigationCommand.PopTo(routeClass = TestRoute.Home::class)
 }
 
 fun makeOneEntryRequests(): Set<Int> {
@@ -123,10 +127,6 @@ fun makeCalledTabTransitions(): Set<String> {
     return setOf(HOST_FORWARD)
 }
 
-fun makeOwnItemCommand(): NavigationCommand.StackCommand {
-    return NavigationCommand.Push(route = TestRoute.Item(id = HOST_ITEM_KEY))
-}
-
 // Главный экран — с переходом хоста, элемент — со своим.
 fun makeOwnItemScreens(events: HostEvents, itemTransitions: StrataTransitions): Screens {
     return Screens(
@@ -139,6 +139,23 @@ fun makeOwnItemScreens(events: HostEvents, itemTransitions: StrataTransitions): 
                 )
             },
             makeOwnItemScreen(events, itemTransitions),
+        ),
+    )
+}
+
+// Главный экран открывает элемент со своим переходом; выбор — диалог без своего перехода.
+fun makeOwnDialogScreens(events: HostEvents, itemTransitions: StrataTransitions): Screens {
+    return Screens(
+        setOf(
+            screen<TestRoute.Home> { _ ->
+                RouteTestScreen(
+                    HOST_HOME_LABEL,
+                    makeOpenItemCommand(),
+                    events,
+                )
+            },
+            makeOwnItemScreen(events, itemTransitions),
+            makeShellPickerScreen(events),
         ),
     )
 }
