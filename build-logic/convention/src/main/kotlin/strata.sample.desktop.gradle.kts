@@ -17,6 +17,8 @@ kotlin {
 
 dependencies {
     testImplementation(libs.kotestkit)
+    // Соглашения ядра Strata — как в strata.multiplatform.
+    detektPlugins(project(path = ":strata-detekt"))
 }
 
 tasks.withType<Test>()

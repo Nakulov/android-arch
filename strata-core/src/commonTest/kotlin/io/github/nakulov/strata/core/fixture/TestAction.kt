@@ -14,5 +14,7 @@ sealed interface TestAction : Action {
 
     data object Reload : TestAction, Internal
 
+    // Два маркера намеренно: на этом действии проверяется ошибка при отправке.
+    @Suppress("SingleActionMarker")
     data object Ambiguous : TestAction, Wish, Internal
 }
