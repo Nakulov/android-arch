@@ -91,7 +91,7 @@
 - Изменить: `strata-navigation/src/commonTest/.../holder/NavigationHolderSpec.kt` — закрытие записи с предупреждением в лог
 - Создать: `strata-navigation/src/commonMain/.../screen/LocalEntryCloseConsumer.kt` — закрытие своей записи в композиции
 - Изменить: `strata-navigation/src/commonMain/.../host/HostEntryFactory.kt:44` — даёт `LocalEntryCloseConsumer` записи
-- Создать: `strata-navigation/src/desktopTest/.../host/LocalEntryCloseConsumerSpec.kt`, `LocalEntryCloseConsumerSpecData.kt` — запись закрывает себя, вне хоста — ошибка
+- Создать: `strata-navigation/src/desktopTest/.../screen/LocalEntryCloseConsumerSpec.kt`, `LocalEntryCloseConsumerSpecData.kt` — запись закрывает себя, вне хоста — ошибка
 - ≈ 12 файлов
 
 **PR 4 — чужая Activity открывается маршрутом**
@@ -187,10 +187,10 @@
   - [x] Задача 7: StrataActivity передаёт результат хоста в Router
   - [x] Приёмка
 - PR 3: запись закрывается с результатом не только с вершины
-  - [ ] Задача 8: снятие одной записи из середины стека
-  - [ ] Задача 9: закрытие записи по id
-  - [ ] Задача 10: запись закрывает себя из композиции
-  - [ ] Приёмка
+  - [x] Задача 8: снятие одной записи из середины стека
+  - [x] Задача 9: закрытие записи по id
+  - [x] Задача 10: запись закрывает себя из композиции
+  - [x] Приёмка
 - PR 4: чужая Activity открывается маршрутом
   - [ ] Задача 11: запись чужой Activity показана поверх открывшего
   - [ ] Задача 12: Replace и NewStack не кладут запись чужой Activity
@@ -959,7 +959,7 @@
 
 Новый код.
 
-- [ ] 1. Тест.
+- [x] 1. Тест.
   `PopReducerSpecData.kt` — константа к остальным и функция в конец:
   ```kotlin
   const val POP_CLOSED_INDEX = 1
@@ -990,7 +990,7 @@
           }
       }
   ```
-- [ ] 2. Минимальный код в `PopReducer.kt` — после `popTo`:
+- [x] 2. Минимальный код в `PopReducer.kt` — после `popTo`:
   ```kotlin
       // Снимает одну запись, где бы она ни была в стеке: экраны над ней остаются. Получатель — как у Pop: открывший,
       // хост или запись под ней. Индекс 0 сюда не приходит: его отклоняет CommandReducer.closeEntry.
@@ -1011,9 +1011,9 @@
           )
       }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*PopReducerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*PopReducerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 9: закрытие записи по id
 - Изменить: `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/command/CommandReducer.kt` — `closeEntry`
@@ -1023,7 +1023,7 @@
 
 Новый код.
 
-- [ ] 1. Тест.
+- [x] 1. Тест.
   `CommandReducerSpecData.kt` — константы к остальным и функция в конец (импорт `io.github.nakulov.strata.navigation.TestResult`):
   ```kotlin
   const val CLOSED_ENTRY_GONE_MESSAGE = "Запись чужой Activity уже снята: результат не доставлен"
@@ -1086,7 +1086,7 @@
           }
       }
   ```
-- [ ] 2. Минимальный код.
+- [x] 2. Минимальный код.
   `CommandReducer.kt` — константы к остальным и функция после `reduceFrom` (импорт `io.github.nakulov.strata.navigation.NavigationResult`):
   ```kotlin
   private const val CLOSED_ENTRY_GONE = "Запись чужой Activity уже снята: результат не доставлен"
@@ -1128,21 +1128,21 @@
           }
       }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*CommandReducerSpec*' --tests '*NavigationHolderSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*CommandReducerSpec*' --tests '*NavigationHolderSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 10: запись закрывает себя из композиции
 - Создать: `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/screen/LocalEntryCloseConsumer.kt`
 - Изменить: `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/host/HostEntryFactory.kt:44`
-- Создать: `strata-navigation/src/desktopTest/kotlin/io/github/nakulov/strata/navigation/host/LocalEntryCloseConsumerSpec.kt`, `LocalEntryCloseConsumerSpecData.kt`
+- Создать: `strata-navigation/src/desktopTest/kotlin/io/github/nakulov/strata/navigation/screen/LocalEntryCloseConsumerSpec.kt`, `LocalEntryCloseConsumerSpecData.kt`
 
 Новый код (`LocalEntryCloseConsumer` нет — тест не компилируется).
 
-- [ ] 1. Тест.
+- [x] 1. Тест.
   `LocalEntryCloseConsumerSpecData.kt`:
   ```kotlin
-  package io.github.nakulov.strata.navigation.host
+  package io.github.nakulov.strata.navigation.screen
 
   import androidx.compose.foundation.clickable
   import androidx.compose.foundation.text.BasicText
@@ -1150,10 +1150,6 @@
   import io.github.nakulov.strata.navigation.ITEM_KEY
   import io.github.nakulov.strata.navigation.TestResult
   import io.github.nakulov.strata.navigation.TestRoute
-  import io.github.nakulov.strata.navigation.screen.DialogPresentation
-  import io.github.nakulov.strata.navigation.screen.LocalEntryCloseConsumer
-  import io.github.nakulov.strata.navigation.screen.Screens
-  import io.github.nakulov.strata.navigation.screen.screen
   import io.github.nakulov.strata.navigation.tree.NavigationState
   import io.github.nakulov.strata.navigation.tree.StackEntry
 
@@ -1192,7 +1188,7 @@
   ```
   `LocalEntryCloseConsumerSpec.kt`:
   ```kotlin
-  package io.github.nakulov.strata.navigation.host
+  package io.github.nakulov.strata.navigation.screen
 
   import androidx.compose.ui.test.ExperimentalTestApi
   import androidx.compose.ui.test.onNodeWithText
@@ -1205,8 +1201,8 @@
   import io.github.nakulov.strata.navigation.TestRoute
   import io.github.nakulov.strata.navigation.command.NavigationCommand
   import io.github.nakulov.strata.navigation.holder.createDetachedNavigationHolder
+  import io.github.nakulov.strata.navigation.host.StrataNavHost
   import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
-  import io.github.nakulov.strata.navigation.screen.LocalEntryCloseConsumer
   import io.kotest.core.spec.IsolationMode
   import io.kotest.core.spec.style.BehaviorSpec
   import io.kotest.matchers.shouldBe
@@ -1251,7 +1247,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код.
+- [x] 2. Минимальный код.
   `LocalEntryCloseConsumer.kt` (пакет `screen`, как `LocalParentStoreOwner`: `host` зависит от `screen`, не наоборот):
   ```kotlin
   package io.github.nakulov.strata.navigation.screen
@@ -1276,14 +1272,21 @@
                   LocalEntryCloseConsumer provides closeConsumer,
   ```
   импорт: `import io.github.nakulov.strata.navigation.screen.LocalEntryCloseConsumer`.
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*LocalEntryCloseConsumerSpec*' --tests '*StrataNavHostSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+  `HostEntryFactorySpec.kt` (`commonTest`) — мок держателя отвечает и на новый вызов (импорт `io.github.nakulov.strata.navigation.NavigationResult`): значение — `val closeConsumer = mockk<(NavigationResult) -> Unit>()` выше мока держателя, заглушки — в блоке мока и в `withGivens`:
+  ```kotlin
+          every { createEntryCloseConsumer(ENTRY_FACTORY_ID) } returns closeConsumer
+  ```
+  ```kotlin
+          every { holder.createEntryCloseConsumer(entry.id) } returns closeConsumer
+  ```
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*LocalEntryCloseConsumerSpec*' --tests '*StrataNavHostSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: запись снимается по id с результатом из своей композиции, экраны над ней остаются, результат — открывшему, хосту или записи под ней
-- [ ] Крайние случаи обработаны: записи нет — отказ с предупреждением; запись первая в стеке — отказ с предупреждением; вне хоста — ошибка с причиной
+- [x] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: запись снимается по id с результатом из своей композиции, экраны над ней остаются, результат — открывшему, хосту или записи под ней
+- [x] Крайние случаи обработаны: записи нет — отказ с предупреждением; запись первая в стеке — отказ с предупреждением; вне хоста — ошибка с причиной
 
 ## PR 4: чужая Activity открывается маршрутом
 **Объём:** `strata-navigation` — показ, правило `Replace`/`NewStack`, однократный запуск, построитель в androidMain, сборка, дамп ABI, README; ≈ 19 файлов

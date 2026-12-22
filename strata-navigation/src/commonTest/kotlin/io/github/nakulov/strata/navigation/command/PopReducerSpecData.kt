@@ -25,6 +25,7 @@ const val POP_GONE_OPENER_ID = "missing"
 const val POP_PICKER_ID = "picker"
 const val POP_ITEM_ID = "item"
 const val POP_SECOND_ITEM_ID = "item-2"
+const val POP_CLOSED_INDEX = 1
 const val HOST_RESULT_REPLACED_MESSAGE =
     "Новый результат заменил незабранный: Router Activity или окна не получил прошлый"
 
@@ -213,5 +214,14 @@ private fun makePopTabsEntry(feedEntry: StackEntry): StackEntry {
             tabs = listOf(TabStack(tab = TestRoute.Feed, entries = listOf(feedEntry))),
             activeTab = TestRoute.Feed,
         ),
+    )
+}
+
+// Над выбором открыт ещё один экран (ссылка из onNewIntent): закрытие выбора его не снимает.
+fun makePopHomePickerItemStack(): List<StackEntry> {
+    return listOf(
+        makePopHomeEntry(),
+        makePopPickerEntry(),
+        makePopItemEntry(),
     )
 }

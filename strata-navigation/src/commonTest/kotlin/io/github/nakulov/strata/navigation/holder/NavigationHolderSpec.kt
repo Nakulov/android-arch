@@ -238,6 +238,24 @@ class NavigationHolderSpec : BehaviorSpec({
             }
         }
     }
+    given(name = "запись закрыта с результатом") {
+        every {
+            commandReducer.closeEntry(
+                makeHolderStartState(),
+                HOLDER_TOP_ID,
+                makeHolderPickedResult(),
+            )
+        } returns makeHolderApplied()
+        `when` {
+            holder.createEntryCloseConsumer(HOLDER_TOP_ID)
+                .invoke(makeHolderPickedResult())
+            then {
+                holder.state
+                    .value shouldBe makeHolderNextState()
+                verifySequence { logger.warn(HOLDER_WARNING) }
+            }
+        }
+    }
     shouldReturnTest(expected = HOLDER_ENCODED) {
         holder.encodeState(nextState)
     }

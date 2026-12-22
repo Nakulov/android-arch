@@ -382,4 +382,31 @@ class CommandReducerSpec : BehaviorSpec({
             reducer.reduceAt(makeCommandRootTarget(), makeTwoPopsSequence())
         }
     }
+    shouldReturnTest(expected = makeFirstApplied(), options = TestOptions(name = "закрытие записи во вкладке")) {
+        every {
+            popReducer.dropEntry(
+                target = makeCommandFeedTarget(),
+                index = CLOSED_ITEM_INDEX,
+                result = makeCommandPickedResult(),
+            )
+        } returns makeFirstApplied()
+        reducer.closeEntry(
+            state,
+            ITEM_ID,
+            makeCommandPickedResult(),
+        )
+    }
+    withGivens(
+        nameFn = { case -> "закрытие записи: ${case.arg1}" },
+        case(arg1 = COMMAND_MISSING_ID, arg2 = makeRejected(CLOSED_ENTRY_GONE_MESSAGE)),
+        case(arg1 = HOME_ID, arg2 = makeRejected(CLOSED_ENTRY_FIRST_MESSAGE)),
+    ) { entryId, expected ->
+        shouldReturnTest(expected) {
+            reducer.closeEntry(
+                state,
+                entryId,
+                makeCommandPickedResult(),
+            )
+        }
+    }
 })

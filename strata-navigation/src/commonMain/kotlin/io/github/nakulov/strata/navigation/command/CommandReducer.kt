@@ -1,5 +1,6 @@
 package io.github.nakulov.strata.navigation.command
 
+import io.github.nakulov.strata.navigation.NavigationResult
 import io.github.nakulov.strata.navigation.tree.EntryLocation
 import io.github.nakulov.strata.navigation.tree.NavigationState
 import io.github.nakulov.strata.navigation.tree.StackAddress
@@ -19,6 +20,9 @@ private const val ON_TOP_STACK_COVERED =
 private const val ON_TOP_ALREADY_OPEN =
     "OnTop от записи, открытый ею экран ещё не закрыт (двойной тап, другая кнопка, запоздалая команда)"
 private const val ON_TOP_PARENT_AT_ROOT = "OnTop(stack = Parent) в корневом стеке: у корня нет уровня выше"
+private const val CLOSED_ENTRY_GONE = "Запись чужой Activity уже снята: результат не доставлен"
+private const val CLOSED_ENTRY_FIRST =
+    "Запись чужой Activity — первая в стеке: снять её нельзя, результат не доставлен"
 
 // Адрес определяется от источника один раз: шаги Sequence идут к нему, даже если PopTo снял сам источник.
 // Отказ шага — отказ всей Sequence, дерево не меняется.
@@ -62,6 +66,24 @@ internal class CommandReducer(
                 command = command,
             )
         }
+    }
+
+    // Ответ чужой Activity закрывает только её запись: экраны, открытые над ней (ссылка из onNewIntent), остаются.
+    // Запись уже снята (PopTo, «назад») — ответ опоздал.
+    fun closeEntry(
+        state: NavigationState,
+        entryId: String,
+        result: NavigationResult,
+    ): Reduction {
+        val location = state.findLocation(entryId) ?: return Reduction.Rejected(warning = CLOSED_ENTRY_GONE)
+        val target = StackTarget(state = state, address = location.address)
+        val index = target.entries.indexOfFirst { entry -> entry.id == entryId }
+        if (index == 0) return Reduction.Rejected(warning = CLOSED_ENTRY_FIRST)
+        return popReducer.dropEntry(
+            target = target,
+            index = index,
+            result = result,
+        )
     }
 
     // Команда держателя: новый экран, открытый ею, отдаёт результат хосту — Router Activity или окна.
