@@ -104,7 +104,7 @@ PR 2 — 5 файлов:
   - [x] Задача 1: Публикация `strata-*` настроена в одном плагине
   - [x] Задача 2: Тело у наследника `Feature` — нарушение
   - [x] Задача 3: Не ровно один маркер у действия — нарушение
-  - [ ] Задача 4: detekt находит набор и включает его сам
+  - [x] Задача 4: detekt находит набор и включает его сам
   - [ ] Приёмка
 - PR 2: Код Strata и sample проверяется правилами
   - [ ] Задача 5: Правила подключены к модулям
@@ -760,7 +760,7 @@ internal class SingleActionMarker(
 - Создать: `strata-detekt/src/main/resources/config/config.yml` — включение правил
 - Создать: `strata-detekt/src/test/kotlin/io/github/nakulov/strata/detekt/StrataRuleSetProviderSpec.kt`, `StrataRuleSetProviderSpecData.kt` — регистрация, состав, конфиг
 
-- [ ] 1. Тест: набор зарегистрирован, в нём оба правила, конфиг из jar включает каждое.
+- [x] 1. Тест: набор зарегистрирован, в нём оба правила, конфиг из jar включает каждое.
 
 `StrataRuleSetProviderSpec.kt`:
 ```kotlin
@@ -819,7 +819,7 @@ fun makeStrataRuleNames(): Set<RuleName> {
     return setOf(RuleName(value = "FeatureOnlyPassesParts"), RuleName(value = "SingleActionMarker"))
 }
 ```
-- [ ] 2. Минимальный код: набор, регистрация, конфиг.
+- [x] 2. Минимальный код: набор, регистрация, конфиг.
 
 `StrataRuleSetProvider.kt`:
 ````kotlin
@@ -871,9 +871,9 @@ strata:
   SingleActionMarker:
     active: true
 ```
-- [ ] 3. Запустить `./gradlew :strata-detekt:test --tests '*StrataRuleSetProviderSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-detekt:check --parallel` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-detekt:test --tests '*StrataRuleSetProviderSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-detekt:check --parallel` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Приёмка
 - [ ] Запустить `./gradlew build --parallel` — `BUILD SUCCESSFUL`
