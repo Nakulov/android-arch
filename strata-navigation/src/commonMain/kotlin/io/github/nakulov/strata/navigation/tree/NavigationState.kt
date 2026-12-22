@@ -1,5 +1,6 @@
 package io.github.nakulov.strata.navigation.tree
 
+import io.github.nakulov.strata.navigation.NavigationResult
 import io.github.nakulov.strata.navigation.Route
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -16,12 +17,16 @@ private const val ENTRY_GONE = "Записи нет в дереве: "
  * Дерево читают, чтобы узнать, что открыто: для аналитики или отладки. Меняют его только команды.
  *
  * @property root корневой стек снизу вверх; последняя запись — верхний экран
+ * @property hostResult результат экрана, открытого командой `Push` держателя, который Router Activity или окна ещё
+ * не забрал; `null` — результата нет
  * @throws IllegalArgumentException если [root] пуст
  */
 @Serializable
 public data class NavigationState(
     @SerialName("root")
     public val root: List<StackEntry>,
+    @SerialName("host_result")
+    public val hostResult: NavigationResult? = null,
 ) {
 
     init {

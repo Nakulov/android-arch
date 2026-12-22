@@ -177,7 +177,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: результат экрана, открытого Push держателя, ждёт хоста
   - [x] Задача 1: спеки экрана открывают экраны навигатором экрана
-  - [ ] Задача 2: дерево хранит результат хоста
+  - [x] Задача 2: дерево хранит результат хоста
   - [ ] Задача 3: снятие записи отдаёт результат хосту
   - [ ] Задача 4: Push держателя открывает новую запись от имени хоста
   - [ ] Задача 5: держатель отдаёт результат хоста
@@ -266,7 +266,7 @@
 - Создать: `strata-navigation/src/commonTest/resources/codec/host_result_state.json`
 - Изменить (порождённые): `strata-navigation/api/android/strata-navigation.api`, `strata-navigation/api/desktop/strata-navigation.api`
 
-- [ ] 1. Тест: образец с `host_result` разбирается и записывается.
+- [x] 1. Тест: образец с `host_result` разбирается и записывается.
   `NavigationStateCodecSpecData.kt` — константа к остальным и функция в конец:
   ```kotlin
   const val CODEC_HOST_RESULT_RESOURCE = "codec/host_result_state.json"
@@ -302,7 +302,7 @@
     }
   }
   ```
-- [ ] 2. Минимальный код: поле `hostResult` в `NavigationState.kt` — KDoc класса и конструктор:
+- [x] 2. Минимальный код: поле `hostResult` в `NavigationState.kt` — KDoc класса и конструктор:
   ```kotlin
    * @property root корневой стек снизу вверх; последняя запись — верхний экран
    * @property hostResult результат экрана, открытого командой `Push` держателя, который Router Activity или окна ещё
@@ -318,10 +318,10 @@
   ) {
   ```
   импорт: `import io.github.nakulov.strata.navigation.NavigationResult`.
-- [ ] 3. Запустить `./gradlew :strata-navigation:updateKotlinAbi` — `BUILD SUCCESSFUL`, в дампах `api/android` и `api/desktop` новые `getHostResult`, `component2`, `copy`
-- [ ] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationStateCodecSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и дампы вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:updateKotlinAbi` — `BUILD SUCCESSFUL`, в дампах `api/android` и `api/desktop` новые `getHostResult`, `component2`, `copy`
+- [x] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationStateCodecSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и дампы вместе
 
 ### Задача 3: снятие записи отдаёт результат хосту
 - Изменить: `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/command/PopReducer.kt:22`
