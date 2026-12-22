@@ -1,4 +1,4 @@
-package io.github.nakulov.strata.navigation.host
+package io.github.nakulov.strata.navigation.screen
 
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onNodeWithText
@@ -11,8 +11,8 @@ import io.github.nakulov.strata.navigation.StrataNavigationTestApi
 import io.github.nakulov.strata.navigation.TestRoute
 import io.github.nakulov.strata.navigation.command.NavigationCommand
 import io.github.nakulov.strata.navigation.holder.createDetachedNavigationHolder
+import io.github.nakulov.strata.navigation.host.StrataNavHost
 import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
-import io.github.nakulov.strata.navigation.screen.LocalEntryCloseConsumer
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.kotest.matchers.shouldBe

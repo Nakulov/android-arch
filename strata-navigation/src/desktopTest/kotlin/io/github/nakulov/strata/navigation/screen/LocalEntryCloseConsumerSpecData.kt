@@ -1,4 +1,4 @@
-package io.github.nakulov.strata.navigation.host
+package io.github.nakulov.strata.navigation.screen
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.text.BasicText
@@ -6,10 +6,6 @@ import androidx.compose.ui.Modifier
 import io.github.nakulov.strata.navigation.ITEM_KEY
 import io.github.nakulov.strata.navigation.TestResult
 import io.github.nakulov.strata.navigation.TestRoute
-import io.github.nakulov.strata.navigation.screen.DialogPresentation
-import io.github.nakulov.strata.navigation.screen.LocalEntryCloseConsumer
-import io.github.nakulov.strata.navigation.screen.Screens
-import io.github.nakulov.strata.navigation.screen.screen
 import io.github.nakulov.strata.navigation.tree.NavigationState
 import io.github.nakulov.strata.navigation.tree.StackEntry
 

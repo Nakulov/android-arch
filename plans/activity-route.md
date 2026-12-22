@@ -91,7 +91,7 @@
 - Изменить: `strata-navigation/src/commonTest/.../holder/NavigationHolderSpec.kt` — закрытие записи с предупреждением в лог
 - Создать: `strata-navigation/src/commonMain/.../screen/LocalEntryCloseConsumer.kt` — закрытие своей записи в композиции
 - Изменить: `strata-navigation/src/commonMain/.../host/HostEntryFactory.kt:44` — даёт `LocalEntryCloseConsumer` записи
-- Создать: `strata-navigation/src/desktopTest/.../host/LocalEntryCloseConsumerSpec.kt`, `LocalEntryCloseConsumerSpecData.kt` — запись закрывает себя, вне хоста — ошибка
+- Создать: `strata-navigation/src/desktopTest/.../screen/LocalEntryCloseConsumerSpec.kt`, `LocalEntryCloseConsumerSpecData.kt` — запись закрывает себя, вне хоста — ошибка
 - ≈ 12 файлов
 
 **PR 4 — чужая Activity открывается маршрутом**
@@ -1135,14 +1135,14 @@
 ### Задача 10: запись закрывает себя из композиции
 - Создать: `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/screen/LocalEntryCloseConsumer.kt`
 - Изменить: `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/host/HostEntryFactory.kt:44`
-- Создать: `strata-navigation/src/desktopTest/kotlin/io/github/nakulov/strata/navigation/host/LocalEntryCloseConsumerSpec.kt`, `LocalEntryCloseConsumerSpecData.kt`
+- Создать: `strata-navigation/src/desktopTest/kotlin/io/github/nakulov/strata/navigation/screen/LocalEntryCloseConsumerSpec.kt`, `LocalEntryCloseConsumerSpecData.kt`
 
 Новый код (`LocalEntryCloseConsumer` нет — тест не компилируется).
 
 - [x] 1. Тест.
   `LocalEntryCloseConsumerSpecData.kt`:
   ```kotlin
-  package io.github.nakulov.strata.navigation.host
+  package io.github.nakulov.strata.navigation.screen
 
   import androidx.compose.foundation.clickable
   import androidx.compose.foundation.text.BasicText
@@ -1150,10 +1150,6 @@
   import io.github.nakulov.strata.navigation.ITEM_KEY
   import io.github.nakulov.strata.navigation.TestResult
   import io.github.nakulov.strata.navigation.TestRoute
-  import io.github.nakulov.strata.navigation.screen.DialogPresentation
-  import io.github.nakulov.strata.navigation.screen.LocalEntryCloseConsumer
-  import io.github.nakulov.strata.navigation.screen.Screens
-  import io.github.nakulov.strata.navigation.screen.screen
   import io.github.nakulov.strata.navigation.tree.NavigationState
   import io.github.nakulov.strata.navigation.tree.StackEntry
 
@@ -1192,7 +1188,7 @@
   ```
   `LocalEntryCloseConsumerSpec.kt`:
   ```kotlin
-  package io.github.nakulov.strata.navigation.host
+  package io.github.nakulov.strata.navigation.screen
 
   import androidx.compose.ui.test.ExperimentalTestApi
   import androidx.compose.ui.test.onNodeWithText
@@ -1205,8 +1201,8 @@
   import io.github.nakulov.strata.navigation.TestRoute
   import io.github.nakulov.strata.navigation.command.NavigationCommand
   import io.github.nakulov.strata.navigation.holder.createDetachedNavigationHolder
+  import io.github.nakulov.strata.navigation.host.StrataNavHost
   import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
-  import io.github.nakulov.strata.navigation.screen.LocalEntryCloseConsumer
   import io.kotest.core.spec.IsolationMode
   import io.kotest.core.spec.style.BehaviorSpec
   import io.kotest.matchers.shouldBe
