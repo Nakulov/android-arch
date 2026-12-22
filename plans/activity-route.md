@@ -176,7 +176,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: результат экрана, открытого Push держателя, ждёт хоста
-  - [ ] Задача 1: спеки экрана открывают экраны навигатором экрана
+  - [x] Задача 1: спеки экрана открывают экраны навигатором экрана
   - [ ] Задача 2: дерево хранит результат хоста
   - [ ] Задача 3: снятие записи отдаёт результат хосту
   - [ ] Задача 4: Push держателя открывает новую запись от имени хоста
@@ -218,11 +218,11 @@
 
 Правка только тестов, поведение кода не меняется: спеки зелёные до и после. Зачем: после задачи 4 результат экрана, открытого `holder.execute(Push)`, уходит хосту, и эти два случая перестали бы проверять доставку экрану.
 
-- [ ] 1. `TestViewTexts.kt` — после `SCREEN_OPEN_LABEL`:
+- [x] 1. `TestViewTexts.kt` — после `SCREEN_OPEN_LABEL`:
   ```kotlin
   const val SCREEN_NEXT_LABEL = "Открыть следующий"
   ```
-- [ ] 2. `TestView.kt` — в `Column` после кнопки `SCREEN_OPEN_LABEL` и функция под `createOpenPicker`:
+- [x] 2. `TestView.kt` — в `Column` после кнопки `SCREEN_OPEN_LABEL` и функция под `createOpenPicker`:
   ```kotlin
               BasicText(
                   text = SCREEN_NEXT_LABEL,
@@ -234,7 +234,7 @@
           return ScreenTestNews.Opened(command = NavigationCommand.Push(route = ScreenTestRoute.Next))
       }
   ```
-- [ ] 3. `TestContainerView.kt` — в `Column` после кнопки `CONTAINER_SELECT_LABEL` и функция под `createSelectSecondTab` (вкладки в `makeContainerHolder` — `BasicText`, подпись `SCREEN_OPEN_LABEL` не повторяется):
+- [x] 3. `TestContainerView.kt` — в `Column` после кнопки `CONTAINER_SELECT_LABEL` и функция под `createSelectSecondTab` (вкладки в `makeContainerHolder` — `BasicText`, подпись `SCREEN_OPEN_LABEL` не повторяется):
   ```kotlin
               BasicText(
                   text = SCREEN_OPEN_LABEL,
@@ -246,19 +246,19 @@
           return ScreenTestNews.Opened(command = NavigationCommand.Push(route = ScreenTestRoute.Picker))
       }
   ```
-- [ ] 4. `StrataScreenSpec.kt` — в given «результат полноэкранного экрана при возврате» строку 128 `holder.execute(NavigationCommand.Push(route = ScreenTestRoute.Next))` заменить (строки 154 и 198 не трогать — там результата нет):
+- [x] 4. `StrataScreenSpec.kt` — в given «результат полноэкранного экрана при возврате» строку 128 `holder.execute(NavigationCommand.Push(route = ScreenTestRoute.Next))` заменить (строки 154 и 198 не трогать — там результата нет):
   ```kotlin
                   onNodeWithText(SCREEN_NEXT_LABEL).performClick()
   ```
   импорт: `import io.github.nakulov.strata.screen.fixture.view.SCREEN_NEXT_LABEL`.
-- [ ] 5. `StrataContainerScreenSpec.kt` — в given «диалог над контейнером закрыт с результатом» строку 94 `holder.execute(NavigationCommand.Push(route = ScreenTestRoute.Picker))` заменить:
+- [x] 5. `StrataContainerScreenSpec.kt` — в given «диалог над контейнером закрыт с результатом» строку 94 `holder.execute(NavigationCommand.Push(route = ScreenTestRoute.Picker))` заменить:
   ```kotlin
                   onNodeWithText(SCREEN_OPEN_LABEL).performClick()
   ```
   импорт: `import io.github.nakulov.strata.screen.fixture.view.SCREEN_OPEN_LABEL`.
-- [ ] 6. Запустить `./gradlew :strata-screen:desktopTest --tests '*StrataScreenSpec*' --tests '*StrataContainerScreenSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 7. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 8. Коммит
+- [x] 6. Запустить `./gradlew :strata-screen:desktopTest --tests '*StrataScreenSpec*' --tests '*StrataContainerScreenSpec*'` — `BUILD SUCCESSFUL`
+- [x] 7. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 8. Коммит
 
 ### Задача 2: дерево хранит результат хоста
 - Изменить: `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/tree/NavigationState.kt:21`

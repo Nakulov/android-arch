@@ -35,6 +35,10 @@ class TestContainerView(
                 text = CONTAINER_SELECT_LABEL,
                 modifier = Modifier.clickable { actions.emit(createSelectSecondTab()) },
             )
+            BasicText(
+                text = SCREEN_OPEN_LABEL,
+                modifier = Modifier.clickable { actions.emit(createOpenPicker()) },
+            )
         }
     }
 
@@ -44,5 +48,9 @@ class TestContainerView(
 
     private fun createSelectSecondTab(): ScreenTestNews.Opened {
         return ScreenTestNews.Opened(command = NavigationCommand.SelectTab(tab = ScreenTestRoute.SecondTab))
+    }
+
+    private fun createOpenPicker(): ScreenTestNews.Opened {
+        return ScreenTestNews.Opened(command = NavigationCommand.Push(route = ScreenTestRoute.Picker))
     }
 }
