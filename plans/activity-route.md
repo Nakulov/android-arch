@@ -1806,7 +1806,7 @@
 
 Новый код (`PaymentRoute`, `PaymentResult` нет — тест не компилируется). Порог покрытия модуля — 100: каждая ветка `onResult` и сериализаторы маршрута и результата — под тестом.
 
-- [ ] 1. Тест.
+- [x] 1. Тест.
   `SessionForeignResult.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.session.main.router
@@ -2009,7 +2009,7 @@
                   verifySequence { holder.execute(NavigationCommand.Push(route = PaymentRoute(orderId = 7L))) }
   ```
   импорт: `import io.github.nakulov.strata.sample.session.main.router.PaymentRoute`.
-- [ ] 2. Минимальный код.
+- [x] 2. Минимальный код.
   `PaymentRoute.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.session.main.router
@@ -2092,7 +2092,7 @@
   }
   ```
   Удалить `PaymentLauncher.kt`.
-- [ ] 3. Запустить `./gradlew :sample:session:desktopTest --tests '*SessionRouterSpec*' --tests '*SessionViewModelSpec*' --tests '*PaymentRouteSpec*' --tests '*PaymentResultSpec*'` — `BUILD SUCCESSFUL`
+- [x] 3. Запустить `./gradlew :sample:session:desktopTest --tests '*SessionRouterSpec*' --tests '*SessionViewModelSpec*' --tests '*PaymentRouteSpec*' --tests '*PaymentResultSpec*'` — `BUILD SUCCESSFUL`
 - [ ] 4. Запустить `./gradlew :sample:session:check` — `BUILD SUCCESSFUL`
 - [ ] 5. Коммит — тест и код вместе (`app-android` до задачи 16 не собирается: `MainActivity` передаёт удалённый `paymentLauncher`; блок целиком собирается после задачи 16)
 
