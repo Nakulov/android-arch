@@ -59,12 +59,16 @@ fun makeHostPickedResult(): TestResult {
     return TestResult.Picked(id = HOST_ITEM_KEY)
 }
 
-fun makeOpenPickerCommand(): NavigationCommand {
+fun makeOpenPickerCommand(): NavigationCommand.StackCommand {
     return NavigationCommand.Push(route = TestRoute.Picker)
 }
 
-fun makeOpenItemCommand(): NavigationCommand {
+fun makeOpenItemCommand(): NavigationCommand.StackCommand {
     return NavigationCommand.Push(route = TestRoute.Item(id = HOST_ITEM_KEY))
+}
+
+fun makeCloseToHomeCommand(): NavigationCommand.StackCommand {
+    return NavigationCommand.PopTo(routeClass = TestRoute.Home::class)
 }
 
 fun makeOneEntryRequests(): Set<Int> {
@@ -123,10 +127,6 @@ fun makeCalledTabTransitions(): Set<String> {
     return setOf(HOST_FORWARD)
 }
 
-fun makeOwnItemCommand(): NavigationCommand.StackCommand {
-    return NavigationCommand.Push(route = TestRoute.Item(id = HOST_ITEM_KEY))
-}
-
 // Главный экран — с переходом хоста, элемент — со своим.
 fun makeOwnItemScreens(events: HostEvents, itemTransitions: StrataTransitions): Screens {
     return Screens(
@@ -143,6 +143,23 @@ fun makeOwnItemScreens(events: HostEvents, itemTransitions: StrataTransitions): 
     )
 }
 
+// Главный экран открывает элемент со своим переходом; выбор — диалог без своего перехода.
+fun makeOwnDialogScreens(events: HostEvents, itemTransitions: StrataTransitions): Screens {
+    return Screens(
+        setOf(
+            screen<TestRoute.Home> { _ ->
+                RouteTestScreen(
+                    HOST_HOME_LABEL,
+                    makeOpenItemCommand(),
+                    events,
+                )
+            },
+            makeOwnItemScreen(events, itemTransitions),
+            makeShellPickerScreen(events),
+        ),
+    )
+}
+
 // Обе вкладки — со своим переходом: смена вкладки их не открывает.
 fun makeOwnTabsScreens(events: HostEvents, tabTransitions: StrataTransitions): Screens {
     return Screens(
@@ -152,6 +169,37 @@ fun makeOwnTabsScreens(events: HostEvents, tabTransitions: StrataTransitions): S
             makeOwnProfileScreen(events, tabTransitions),
         ),
     )
+}
+
+// Главный экран открывает мастер со своим переходом; у шага мастера перехода нет.
+fun makeOwnFlowScreens(events: HostEvents, flowTransitions: StrataTransitions): Screens {
+    return Screens(
+        setOf(
+            screen<TestRoute.Home> { _ ->
+                RouteTestScreen(
+                    HOST_HOME_LABEL,
+                    NavigationCommand.Push(route = TestRoute.Flow(itemId = HOST_ITEM_KEY)),
+                    events,
+                )
+            },
+            makeOwnFlowContainer(flowTransitions),
+            makeShellItemScreen(events),
+        ),
+    )
+}
+
+private fun makeOwnFlowContainer(flowTransitions: StrataTransitions): ScreenFactory<TestRoute.Flow> {
+    return container<TestRoute.Flow>(
+        tabsFunction = { route -> listOf(TestRoute.Item(id = route.itemId)) },
+        transitions = flowTransitions,
+    ) { _, scope ->
+        ContainerTestShell(
+            scope = scope,
+            tag = HOST_INNER_SHELL_TAG,
+            tabCommand = NavigationCommand.SelectTab(tab = TestRoute.Item(id = HOST_ITEM_KEY)),
+            panelTag = HOST_INNER_PANEL_TAG,
+        )
+    }
 }
 
 private fun makeOwnItemScreen(events: HostEvents, itemTransitions: StrataTransitions): ScreenFactory<TestRoute.Item> {

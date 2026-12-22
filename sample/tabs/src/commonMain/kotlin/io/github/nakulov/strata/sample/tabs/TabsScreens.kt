@@ -1,8 +1,15 @@
 package io.github.nakulov.strata.sample.tabs
 
+import androidx.compose.animation.ContentTransform
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.remember
 import io.github.nakulov.strata.navigation.screen.DialogPresentation
 import io.github.nakulov.strata.navigation.screen.ScreenFactory
+import io.github.nakulov.strata.navigation.screen.StrataTransitions
 import io.github.nakulov.strata.navigation.screen.container
 import io.github.nakulov.strata.navigation.screen.screen
 import io.github.nakulov.strata.sample.tabs.note.NoteScreen
@@ -24,7 +31,7 @@ private const val ROOT_DEPTH = 0
 fun createTabsScreens(): Set<ScreenFactory<*>> {
     return setOf(
         createContainer(listOf(createTabItem(FIRST_TAB), createTabItem(SECOND_TAB))),
-        screen<PageRoute> { route ->
+        screen<PageRoute>(transitions = createPageTransitions()) { route ->
             val pageScreen = remember { PageScreen(route) }
             pageScreen.Content()
         },
@@ -41,6 +48,21 @@ private fun createContainer(tabs: List<TabItem>): ScreenFactory<TabsRoute> {
         val shellScreen = remember { TabsShellScreen(tabs) }
         shellScreen.Content(scope)
     }
+}
+
+// Страница — и корень вкладки, и экран внутри неё: вглубь она выезжает сбоку, а смена вкладки остаётся переходом хоста.
+private fun createPageTransitions(): StrataTransitions {
+    return StrataTransitions(
+        forwardFunction = {
+            slideInHorizontally(initialOffsetX = { fullWidth -> fullWidth }) togetherWith fadeOut()
+        },
+        backwardFunction = { createPageClosing() },
+        predictiveBackFunction = { _ -> createPageClosing() },
+    )
+}
+
+private fun createPageClosing(): ContentTransform {
+    return fadeIn() togetherWith slideOutHorizontally(targetOffsetX = { fullWidth -> fullWidth })
 }
 
 private fun createTabItem(title: String): TabItem {

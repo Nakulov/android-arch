@@ -7,6 +7,7 @@ import io.github.nakulov.kotestkit.withGivens
 import io.github.nakulov.strata.navigation.TestRoute
 import io.github.nakulov.strata.navigation.holder.NavigationHolder
 import io.github.nakulov.strata.navigation.screen.Screens
+import io.github.nakulov.strata.navigation.screen.makeFlowRoute
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.mockk.every
@@ -23,7 +24,7 @@ class TransitionSelectorSpec : BehaviorSpec({
         every { requireFactory(any()).transitions } returns null
         every { requireFactory(makeSelectorItemRoute()).transitions } returns itemTransitions
         every { requireFactory(TestRoute.Picker).transitions } returns pickerTransitions
-        every { requireFactory(makeSelectorFlowRoute()).transitions } returns flowTransitions
+        every { requireFactory(makeFlowRoute()).transitions } returns flowTransitions
     }
     val holder = mockk<NavigationHolder> {
         every { screens } returns registeredScreens
@@ -49,6 +50,18 @@ class TransitionSelectorSpec : BehaviorSpec({
             arg2 = makeItemSnapshot(),
             arg3 = makePickerInsteadSnapshot(),
             arg4 = pickerTransitions.forwardFunction,
+        ),
+        case(
+            arg1 = "замена на экран без своего перехода",
+            arg2 = makeItemSnapshot(),
+            arg3 = makeProfileSnapshot(),
+            arg4 = hostTransitions.forwardFunction,
+        ),
+        case(
+            arg1 = "экран только закрыт — часть закрытия",
+            arg2 = makeItemSnapshot(),
+            arg3 = makeHomeSnapshot(),
+            arg4 = itemTransitions.backwardFunction,
         ),
         case(
             arg1 = "новый стек",
@@ -116,6 +129,12 @@ class TransitionSelectorSpec : BehaviorSpec({
             arg2 = makeItemSnapshot(),
             arg3 = makeHomeSnapshot(),
             arg4 = itemTransitions.backwardFunction,
+        ),
+        case(
+            arg1 = "экран открыт — часть открытия",
+            arg2 = makeHomeSnapshot(),
+            arg3 = makeItemSnapshot(),
+            arg4 = itemTransitions.forwardFunction,
         ),
         case(
             arg1 = "экран поверх экрана со своим переходом",

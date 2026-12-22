@@ -118,12 +118,12 @@ PR 3:
   - [x] Задача 5: хост показывает выбранный переход
   - [x] Приёмка
 - PR 3: `screen` и `container` принимают свой переход
-  - [ ] Задача 6: параметр `transitions` у `screen`
-  - [ ] Задача 7: параметр `transitions` у `container`
-  - [ ] Задача 8: мастер в сэмпле открывается снизу
-  - [ ] Задача 9: страница в сэмпле вкладок открывается сбоку
-  - [ ] Задача 10: README описывает свой переход
-  - [ ] Приёмка
+  - [x] Задача 6: параметр `transitions` у `screen`
+  - [x] Задача 7: параметр `transitions` у `container`
+  - [x] Задача 8: мастер в сэмпле открывается снизу
+  - [x] Задача 9: страница в сэмпле вкладок открывается сбоку
+  - [x] Задача 10: README описывает свой переход
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - ручная проверка сэмплов на Android и десктопе
@@ -1143,7 +1143,7 @@ PR 3:
 - Изменить: `NAV/screen/ScreenBuilder.kt`, `NAV/screen/LambdaScreenFactory.kt`
 - Изменить: `NAV_CT/screen/ScreenBuilderSpec.kt`, `NAV_CT/screen/ScreenSpecData.kt`
 
-- [ ] 1. Тест. В `ScreenSpecData.kt` после `makePickerStepScreen`:
+- [x] 1. Тест. В `ScreenSpecData.kt` после `makePickerStepScreen`:
   ```kotlin
   fun makeTransitionScreen(): ScreenFactory<TestRoute.Home> {
       return screen<TestRoute.Home>(transitions = StrataTransitions.default) { _ -> }
@@ -1180,7 +1180,7 @@ PR 3:
           }
       }
   ```
-- [ ] 2. Минимальный код. `LambdaScreenFactory.kt` — параметр после `resultType` и передача в `ScreenFactory`:
+- [x] 2. Минимальный код. `LambdaScreenFactory.kt` — параметр после `resultType` и передача в `ScreenFactory`:
   ```kotlin
       resultType: ResultType<*>?,
       transitions: StrataTransitions?,
@@ -1214,16 +1214,16 @@ PR 3:
   ```kotlin
           transitions = transitions,
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`; в дампах — новый конструктор `LambdaScreenFactory`
-- [ ] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ScreenBuilderSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит: «screen принимает свой переход» — тест, код и дампы вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`; в дампах — новый конструктор `LambdaScreenFactory`
+- [x] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ScreenBuilderSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит: «screen принимает свой переход» — тест, код и дампы вместе
 
 ### Задача 7: параметр `transitions` у `container`
 - Изменить: `NAV/screen/ContainerBuilder.kt`, `NAV/screen/LambdaContainerFactory.kt`
 - Изменить: `NAV_CT/screen/ScreenSpecData.kt`, `NAV_DT/screen/ContainerBuilderSpec.kt`, `NAV_DT/host/StrataNavHostSpec.kt`, `NAV_DT/host/StrataNavHostSpecData.kt`
 
-- [ ] 1. Тест. В `ScreenSpecData.kt` после `makeFlowContainer`:
+- [x] 1. Тест. В `ScreenSpecData.kt` после `makeFlowContainer`:
   ```kotlin
   fun makeTransitionContainer(): ScreenFactory<TestRoute.Tabs> {
       return container<TestRoute.Tabs>(
@@ -1316,7 +1316,7 @@ PR 3:
           }
       }
   ```
-- [ ] 2. Минимальный код. `LambdaContainerFactory.kt`:
+- [x] 2. Минимальный код. `LambdaContainerFactory.kt`:
   ```kotlin
       resultType: ResultType<*>?,
       transitions: StrataTransitions?,
@@ -1341,17 +1341,17 @@ PR 3:
   ```kotlin
           transitions = transitions,
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`; в дампах — новый конструктор `LambdaContainerFactory`
-- [ ] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ContainerBuilderSpec*' --tests '*StrataNavHostSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит: «container принимает свой переход» — тест, код и дампы вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`; в дампах — новый конструктор `LambdaContainerFactory`
+- [x] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ContainerBuilderSpec*' --tests '*StrataNavHostSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит: «container принимает свой переход» — тест, код и дампы вместе
 
 ### Задача 8: мастер в сэмпле открывается снизу
 - Изменить: `sample/wizard/src/commonMain/kotlin/io/github/nakulov/strata/sample/wizard/WizardScreens.kt`
 - Изменить: `sample/wizard/src/desktopTest/kotlin/io/github/nakulov/strata/sample/wizard/WizardScreensSpec.kt`
 - Создать: `sample/wizard/src/desktopTest/kotlin/io/github/nakulov/strata/sample/wizard/BackInputEffect.kt` — подключение входа «назад»
 
-- [ ] 1. Падающий тест: жест «назад» на полпути сдвигает мастер вниз. `BackInputEffect.kt`:
+- [x] 1. Падающий тест: жест «назад» на полпути сдвигает мастер вниз. `BackInputEffect.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.wizard
 
@@ -1396,8 +1396,8 @@ PR 3:
           }
       }
   ```
-- [ ] 2. Запустить `./gradlew :sample:wizard:desktopTest --tests '*WizardScreensSpec*'` — падает новый случай на `shouldBeGreaterThan`: мастер растворяется на месте, `top` не изменился
-- [ ] 3. Минимальный код в `WizardScreens.kt` — импорты `androidx.compose.animation.ContentTransform`, `androidx.compose.animation.fadeIn`, `androidx.compose.animation.fadeOut`, `androidx.compose.animation.slideInVertically`, `androidx.compose.animation.slideOutVertically`, `androidx.compose.animation.togetherWith`, `io.github.nakulov.strata.navigation.screen.StrataTransitions`; контейнер:
+- [x] 2. Запустить `./gradlew :sample:wizard:desktopTest --tests '*WizardScreensSpec*'` — падает новый случай на `shouldBeGreaterThan`: мастер растворяется на месте, `top` не изменился
+- [x] 3. Минимальный код в `WizardScreens.kt` — импорты `androidx.compose.animation.ContentTransform`, `androidx.compose.animation.fadeIn`, `androidx.compose.animation.fadeOut`, `androidx.compose.animation.slideInVertically`, `androidx.compose.animation.slideOutVertically`, `androidx.compose.animation.togetherWith`, `io.github.nakulov.strata.navigation.screen.StrataTransitions`; контейнер:
   ```kotlin
       return container<WizardRoute, WizardResult>(
           tabsFunction = { _ -> listOf(steps.first()) },
@@ -1421,16 +1421,16 @@ PR 3:
       return fadeIn() togetherWith slideOutVertically(targetOffsetY = { fullHeight -> fullHeight })
   }
   ```
-- [ ] 4. Запустить `./gradlew :sample:wizard:desktopTest --tests '*WizardScreensSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит: «Мастер в сэмпле открывается снизу» — тест и код вместе
+- [x] 4. Запустить `./gradlew :sample:wizard:desktopTest --tests '*WizardScreensSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит: «Мастер в сэмпле открывается снизу» — тест и код вместе
 
 ### Задача 9: страница в сэмпле вкладок открывается сбоку
 - Изменить: `sample/tabs/src/commonMain/kotlin/io/github/nakulov/strata/sample/tabs/TabsScreens.kt`
 - Изменить: `sample/tabs/src/desktopTest/kotlin/io/github/nakulov/strata/sample/tabs/TabsScreensSpec.kt`
 - Создать: `sample/tabs/src/desktopTest/kotlin/io/github/nakulov/strata/sample/tabs/BackInputEffect.kt` — подключение входа «назад»
 
-- [ ] 1. Падающий тест: жест «назад» на полпути сдвигает страницу вбок. `BackInputEffect.kt` — как в задаче 8, с пакетом `io.github.nakulov.strata.sample.tabs`.
+- [x] 1. Падающий тест: жест «назад» на полпути сдвигает страницу вбок. `BackInputEffect.kt` — как в задаче 8, с пакетом `io.github.nakulov.strata.sample.tabs`.
   В `TabsScreensSpec.kt` в конец спеки (те же импорты, что в задаче 8):
   ```kotlin
       given(name = "жест «назад» на глубине — страница уходит вбок") {
@@ -1471,8 +1471,8 @@ PR 3:
           }
       }
   ```
-- [ ] 2. Запустить `./gradlew :sample:tabs:desktopTest --tests '*TabsScreensSpec*'` — падает случай жеста на `shouldBeGreaterThan`: страница растворяется на месте, `left` не изменился. Случай «страница закрыта» зелёный: он держит прежнее поведение
-- [ ] 3. Минимальный код в `TabsScreens.kt` — импорты `androidx.compose.animation.ContentTransform`, `androidx.compose.animation.fadeIn`, `androidx.compose.animation.fadeOut`, `androidx.compose.animation.slideInHorizontally`, `androidx.compose.animation.slideOutHorizontally`, `androidx.compose.animation.togetherWith`, `io.github.nakulov.strata.navigation.screen.StrataTransitions`; страница:
+- [x] 2. Запустить `./gradlew :sample:tabs:desktopTest --tests '*TabsScreensSpec*'` — падает случай жеста на `shouldBeGreaterThan`: страница растворяется на месте, `left` не изменился. Случай «страница закрыта» зелёный: он держит прежнее поведение
+- [x] 3. Минимальный код в `TabsScreens.kt` — импорты `androidx.compose.animation.ContentTransform`, `androidx.compose.animation.fadeIn`, `androidx.compose.animation.fadeOut`, `androidx.compose.animation.slideInHorizontally`, `androidx.compose.animation.slideOutHorizontally`, `androidx.compose.animation.togetherWith`, `io.github.nakulov.strata.navigation.screen.StrataTransitions`; страница:
   ```kotlin
           screen<PageRoute>(transitions = createPageTransitions()) { route ->
   ```
@@ -1493,16 +1493,16 @@ PR 3:
       return fadeIn() togetherWith slideOutHorizontally(targetOffsetX = { fullWidth -> fullWidth })
   }
   ```
-- [ ] 4. Запустить `./gradlew :sample:tabs:desktopTest --tests '*TabsScreensSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :sample:tabs:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит: «Страница в сэмпле вкладок открывается сбоку» — тест и код вместе
+- [x] 4. Запустить `./gradlew :sample:tabs:desktopTest --tests '*TabsScreensSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :sample:tabs:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит: «Страница в сэмпле вкладок открывается сбоку» — тест и код вместе
 
 ### Задача 10: README описывает свой переход
 - Изменить: `strata-navigation/README.md:136`, `strata-navigation-adaptive/README.md:63`
 
 Тест: не применим — текст без логики; проверки языка — тоже.
 
-- [ ] 1. В `strata-navigation/README.md` абзацы «Свои `SceneStrategy` проверяются…» и «Переход — только между…» заменить на:
+- [x] 1. В `strata-navigation/README.md` абзацы «Свои `SceneStrategy` проверяются…» и «Переход — только между…» заменить на:
   ````markdown
   Свои `SceneStrategy` проверяются после диалога. Переходы всех экранов задаёт `StrataNavHost(transitions = …)`; по
   умолчанию экраны растворяются друг в друге. Экрану или контейнеру нужен свой переход — он задаётся при регистрации:
@@ -1524,19 +1524,19 @@ PR 3:
   Переход — только между разными верхними записями. Стратегия показала ту же верхнюю запись иначе (окно стало шире, и
   список встал рядом с деталью) — раскладка меняется сразу, без анимации.
   ````
-- [ ] 2. В `strata-navigation-adaptive/README.md` строку «Обычный экран поверх пары и узкое окно — переходы приложения из `StrataTransitions`.» заменить на:
+- [x] 2. В `strata-navigation-adaptive/README.md` строку «Обычный экран поверх пары и узкое окно — переходы приложения из `StrataTransitions`.» заменить на:
   ```markdown
   Обычный экран поверх пары и узкое окно — переход самого экрана, а если его нет — переход хоста.
   ```
-- [ ] 3. Коммит: «README описывает свой переход экрана»
+- [x] 3. Коммит: «README описывает свой переход экрана»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `transitions` принимают все четыре `screen` и обе `container`
-- [ ] Крайние случаи обработаны: без параметра — `null` и переход хоста; контейнер едет с оболочкой
-- [ ] Критерии цели из «Обзора» — по пунктам
-- [ ] Документация: README `strata-navigation` и `strata-navigation-adaptive`, KDoc `StrataTransitions`, `StrataNavHost`, `ScreenFactory`, `screen`, `container`
+- [x] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `transitions` принимают все четыре `screen` и обе `container`
+- [x] Крайние случаи обработаны: без параметра — `null` и переход хоста; контейнер едет с оболочкой
+- [x] Критерии цели из «Обзора» — по пунктам
+- [x] Документация: README `strata-navigation` и `strata-navigation-adaptive`, KDoc `StrataTransitions`, `StrataNavHost`, `ScreenFactory`, `screen`, `container`
 
 ## Открыто
 - нет

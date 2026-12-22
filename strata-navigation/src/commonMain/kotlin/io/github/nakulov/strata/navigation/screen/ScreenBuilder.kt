@@ -21,14 +21,17 @@ import kotlin.jvm.JvmName
  *
  * @param R маршрут экрана, класс с `@Serializable`
  * @param presentation как показать экран; по умолчанию — на всё окно
+ * @param transitions переход, с которым экран открывается, закрывается и ведётся жестом «назад»; `null` — переход
+ * хоста. Экрану, показанному диалогом или bottom sheet, не действует: у них своя анимация
  * @param contentConsumer рисует экран по его маршруту
  * @return фабрика для [Screens]
  */
 public inline fun <reified R : Route> screen(
     presentation: Presentation = FullScreenPresentation,
+    transitions: StrataTransitions? = null,
     noinline contentConsumer: @Composable (R) -> Unit,
 ): ScreenFactory<R> {
-    return screen<R>(presentation) { route, _ -> contentConsumer(route) }
+    return screen<R>(presentation, transitions) { route, _ -> contentConsumer(route) }
 }
 
 /**
@@ -47,12 +50,15 @@ public inline fun <reified R : Route> screen(
  *
  * @param R маршрут экрана, класс с `@Serializable`
  * @param presentation как показать экран; по умолчанию — на всё окно
+ * @param transitions переход, с которым экран открывается, закрывается и ведётся жестом «назад»; `null` — переход
+ * хоста. Экрану, показанному диалогом или bottom sheet, не действует: у них своя анимация
  * @param contentConsumer рисует экран; получает маршрут и хранилище ViewModel ближайшего контейнера. Если экран не в
  * контейнере, обращение к хранилищу — ошибка [IllegalStateException]
  * @return фабрика для [Screens]
  */
 public inline fun <reified R : Route> screen(
     presentation: Presentation = FullScreenPresentation,
+    transitions: StrataTransitions? = null,
     noinline contentConsumer: @Composable (R, ViewModelStoreOwner) -> Unit,
 ): ScreenFactory<R> {
     return LambdaScreenFactory(
@@ -60,6 +66,7 @@ public inline fun <reified R : Route> screen(
         routeSerializer = serializer<R>(),
         presentation = presentation,
         resultType = null,
+        transitions = transitions,
         contentConsumer = contentConsumer,
     )
 }
@@ -81,15 +88,18 @@ public inline fun <reified R : Route> screen(
  * @param R маршрут экрана; он же объявляет тип результата
  * @param O тип результата; должен совпадать с типом в маршруте, иначе код не скомпилируется
  * @param presentation как показать экран; по умолчанию — на всё окно
+ * @param transitions переход, с которым экран открывается, закрывается и ведётся жестом «назад»; `null` — переход
+ * хоста. Экрану, показанному диалогом или bottom sheet, не действует: у них своя анимация
  * @param contentConsumer рисует экран по его маршруту
  * @return фабрика для [Screens]
  */
 @JvmName("screenWithResult")
 public inline fun <reified R : ResultRoute<O>, reified O : NavigationResult> screen(
     presentation: Presentation = FullScreenPresentation,
+    transitions: StrataTransitions? = null,
     noinline contentConsumer: @Composable (R) -> Unit,
 ): ScreenFactory<R> {
-    return screen<R, O>(presentation) { route, _ -> contentConsumer(route) }
+    return screen<R, O>(presentation, transitions) { route, _ -> contentConsumer(route) }
 }
 
 // JvmName — как у перегрузки выше.
@@ -108,6 +118,8 @@ public inline fun <reified R : ResultRoute<O>, reified O : NavigationResult> scr
  * @param R маршрут экрана; он же объявляет тип результата
  * @param O тип результата; должен совпадать с типом в маршруте, иначе код не скомпилируется
  * @param presentation как показать экран; по умолчанию — на всё окно
+ * @param transitions переход, с которым экран открывается, закрывается и ведётся жестом «назад»; `null` — переход
+ * хоста. Экрану, показанному диалогом или bottom sheet, не действует: у них своя анимация
  * @param contentConsumer рисует экран; получает маршрут и хранилище ViewModel ближайшего контейнера. Если экран не в
  * контейнере, обращение к хранилищу — ошибка [IllegalStateException]
  * @return фабрика для [Screens]
@@ -115,6 +127,7 @@ public inline fun <reified R : ResultRoute<O>, reified O : NavigationResult> scr
 @JvmName("screenWithResult")
 public inline fun <reified R : ResultRoute<O>, reified O : NavigationResult> screen(
     presentation: Presentation = FullScreenPresentation,
+    transitions: StrataTransitions? = null,
     noinline contentConsumer: @Composable (R, ViewModelStoreOwner) -> Unit,
 ): ScreenFactory<R> {
     return LambdaScreenFactory(
@@ -122,6 +135,7 @@ public inline fun <reified R : ResultRoute<O>, reified O : NavigationResult> scr
         routeSerializer = serializer<R>(),
         presentation = presentation,
         resultType = ResultType.of<O>(),
+        transitions = transitions,
         contentConsumer = contentConsumer,
     )
 }
