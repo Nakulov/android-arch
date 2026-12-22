@@ -15,7 +15,7 @@ public abstract class io/github/nakulov/strata/screen/host/StrataActivity : andr
 	protected fun getScreenLogger ()Lio/github/nakulov/strata/screen/log/StrataScreenLogger;
 	protected abstract fun getScreens ()Lio/github/nakulov/strata/navigation/screen/Screens;
 	protected abstract fun getStartRoute ()Lio/github/nakulov/strata/navigation/Route;
-	protected fun getTransitions ()Lio/github/nakulov/strata/navigation/host/StrataTransitions;
+	protected fun getTransitions ()Lio/github/nakulov/strata/navigation/screen/StrataTransitions;
 	protected fun onActivityCreated (Landroid/os/Bundle;)V
 	protected final fun onCreate (Landroid/os/Bundle;)V
 }

@@ -35,6 +35,20 @@ class ContainerBuilderSpec : BehaviorSpec({
     shouldReturnTest(expected = null, options = TestOptions(name = "контейнер без результата")) {
         makeSlotContainer().resultType
     }
+    withGivens(
+        nameFn = { case -> "свой переход: ${case.arg1}" },
+        case(arg1 = "контейнер", arg2 = makeTransitionContainer(), arg3 = StrataTransitions.default),
+        case(
+            arg1 = "контейнер с результатом",
+            arg2 = makeTransitionFlowContainer(),
+            arg3 = StrataTransitions.default,
+        ),
+        case(arg1 = "не задан", arg2 = makeFlowContainer(), arg3 = null),
+    ) { name, transitionFactory, expected ->
+        shouldReturnTest(expected, options = TestOptions(name)) {
+            transitionFactory.transitions
+        }
+    }
     shouldReturnTest(expected = makeFlowTabs()) {
         factory.findTabs(makeFlowRoute())
     }

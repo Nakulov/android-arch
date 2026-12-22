@@ -28,17 +28,21 @@ import kotlin.jvm.JvmName
  *
  * @param R маршрут контейнера
  * @param tabsFunction по маршруту контейнера возвращает маршруты вкладок; первая — стартовая
+ * @param transitions переход, с которым контейнер открывается, закрывается и ведётся жестом «назад» — целиком, вместе
+ * с оболочкой, на любом шаге; `null` — переход хоста. Экраны внутри контейнера открываются со своими переходами
  * @param contentConsumer рисует оболочку; получает маршрут контейнера и область с вкладками
  * @return фабрика для [Screens]
  */
 public inline fun <reified R : Route> container(
     noinline tabsFunction: (R) -> List<Route>,
+    transitions: StrataTransitions? = null,
     noinline contentConsumer: @Composable (R, ContainerScope) -> Unit,
 ): ScreenFactory<R> {
     return LambdaContainerFactory(
         routeClass = R::class,
         routeSerializer = serializer<R>(),
         resultType = null,
+        transitions = transitions,
         tabsFunction = tabsFunction,
         contentConsumer = contentConsumer,
     )
@@ -62,18 +66,22 @@ public inline fun <reified R : Route> container(
  * @param R маршрут контейнера; он же объявляет тип результата
  * @param O тип результата; должен совпадать с типом в маршруте, иначе код не скомпилируется
  * @param tabsFunction по маршруту контейнера возвращает маршруты вкладок; первая — стартовая
+ * @param transitions переход, с которым контейнер открывается, закрывается и ведётся жестом «назад» — целиком, вместе
+ * с оболочкой, на любом шаге; `null` — переход хоста. Экраны внутри контейнера открываются со своими переходами
  * @param contentConsumer рисует оболочку; получает маршрут контейнера и область с вкладками
  * @return фабрика для [Screens]
  */
 @JvmName("containerWithResult")
 public inline fun <reified R : ResultRoute<O>, reified O : NavigationResult> container(
     noinline tabsFunction: (R) -> List<Route>,
+    transitions: StrataTransitions? = null,
     noinline contentConsumer: @Composable (R, ContainerScope) -> Unit,
 ): ScreenFactory<R> {
     return LambdaContainerFactory(
         routeClass = R::class,
         routeSerializer = serializer<R>(),
         resultType = ResultType.of<O>(),
+        transitions = transitions,
         tabsFunction = tabsFunction,
         contentConsumer = contentConsumer,
     )

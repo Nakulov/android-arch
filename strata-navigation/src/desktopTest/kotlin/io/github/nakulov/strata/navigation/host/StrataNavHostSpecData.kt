@@ -10,6 +10,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.IntOffset
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.nakulov.strata.navigation.TestResult
@@ -19,8 +20,10 @@ import io.github.nakulov.strata.navigation.screen.DialogPresentation
 import io.github.nakulov.strata.navigation.screen.LocalParentStoreOwner
 import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import io.github.nakulov.strata.navigation.screen.Screens
+import io.github.nakulov.strata.navigation.screen.StrataTransitions
 import io.github.nakulov.strata.navigation.screen.container
 import io.github.nakulov.strata.navigation.screen.screen
+import kotlinx.serialization.serializer
 
 const val HOST_HOME_LABEL = "Главный"
 const val HOST_ITEM_LABEL = "Элемент"
@@ -31,6 +34,11 @@ const val HOST_SECOND_SHOW = 2
 const val HOST_ONE_ENTRY = 1
 const val HOST_FORWARD = "forward"
 const val HOST_BACKWARD = "backward"
+const val HOST_PREDICTIVE_BACK = "predictive-back"
+const val HOST_OWN_FORWARD = "own-forward"
+const val HOST_OWN_BACKWARD = "own-backward"
+const val HOST_OWN_PREDICTIVE_BACK = "own-predictive-back"
+const val HOST_HALF_SWIPE = 0.5f
 const val HOST_FEED_LABEL = "Лента"
 const val HOST_PROFILE_LABEL = "Профиль"
 const val HOST_OUTER_SHELL_TAG = "outer-shell"
@@ -51,12 +59,16 @@ fun makeHostPickedResult(): TestResult {
     return TestResult.Picked(id = HOST_ITEM_KEY)
 }
 
-fun makeOpenPickerCommand(): NavigationCommand {
+fun makeOpenPickerCommand(): NavigationCommand.StackCommand {
     return NavigationCommand.Push(route = TestRoute.Picker)
 }
 
-fun makeOpenItemCommand(): NavigationCommand {
+fun makeOpenItemCommand(): NavigationCommand.StackCommand {
     return NavigationCommand.Push(route = TestRoute.Item(id = HOST_ITEM_KEY))
+}
+
+fun makeCloseToHomeCommand(): NavigationCommand.StackCommand {
+    return NavigationCommand.PopTo(routeClass = TestRoute.Home::class)
 }
 
 fun makeOneEntryRequests(): Set<Int> {
@@ -78,8 +90,173 @@ fun makeHostTransitions(calledTransitions: MutableSet<String>): StrataTransition
             calledTransitions += HOST_BACKWARD
             makeHostFade()
         },
-        predictiveBackFunction = { _ -> makeHostFade() },
+        predictiveBackFunction = { _ ->
+            calledTransitions += HOST_PREDICTIVE_BACK
+            makeHostFade()
+        },
     )
+}
+
+// Свой переход экрана: записывает вызовы в то же множество, что и переход хоста.
+fun makeOwnTransitions(calledTransitions: MutableSet<String>): StrataTransitions {
+    return StrataTransitions(
+        forwardFunction = {
+            calledTransitions += HOST_OWN_FORWARD
+            makeHostFade()
+        },
+        backwardFunction = {
+            calledTransitions += HOST_OWN_BACKWARD
+            makeHostFade()
+        },
+        predictiveBackFunction = { _ ->
+            calledTransitions += HOST_OWN_PREDICTIVE_BACK
+            makeHostFade()
+        },
+    )
+}
+
+fun makeCalledOwnTransitions(): Set<String> {
+    return setOf(HOST_OWN_FORWARD, HOST_OWN_BACKWARD)
+}
+
+fun makeCalledOwnGesture(): Set<String> {
+    return setOf(HOST_OWN_FORWARD, HOST_OWN_PREDICTIVE_BACK)
+}
+
+fun makeCalledTabTransitions(): Set<String> {
+    return setOf(HOST_FORWARD)
+}
+
+// Главный экран — с переходом хоста, элемент — со своим.
+fun makeOwnItemScreens(events: HostEvents, itemTransitions: StrataTransitions): Screens {
+    return Screens(
+        setOf(
+            screen<TestRoute.Home> { _ ->
+                RouteTestScreen(
+                    HOST_HOME_LABEL,
+                    makeOpenItemCommand(),
+                    events,
+                )
+            },
+            makeOwnItemScreen(events, itemTransitions),
+        ),
+    )
+}
+
+// Главный экран открывает элемент со своим переходом; выбор — диалог без своего перехода.
+fun makeOwnDialogScreens(events: HostEvents, itemTransitions: StrataTransitions): Screens {
+    return Screens(
+        setOf(
+            screen<TestRoute.Home> { _ ->
+                RouteTestScreen(
+                    HOST_HOME_LABEL,
+                    makeOpenItemCommand(),
+                    events,
+                )
+            },
+            makeOwnItemScreen(events, itemTransitions),
+            makeShellPickerScreen(events),
+        ),
+    )
+}
+
+// Обе вкладки — со своим переходом: смена вкладки их не открывает.
+fun makeOwnTabsScreens(events: HostEvents, tabTransitions: StrataTransitions): Screens {
+    return Screens(
+        setOf(
+            makeHostTabsContainer(),
+            makeOwnFeedScreen(events, tabTransitions),
+            makeOwnProfileScreen(events, tabTransitions),
+        ),
+    )
+}
+
+// Главный экран открывает мастер со своим переходом; у шага мастера перехода нет.
+fun makeOwnFlowScreens(events: HostEvents, flowTransitions: StrataTransitions): Screens {
+    return Screens(
+        setOf(
+            screen<TestRoute.Home> { _ ->
+                RouteTestScreen(
+                    HOST_HOME_LABEL,
+                    NavigationCommand.Push(route = TestRoute.Flow(itemId = HOST_ITEM_KEY)),
+                    events,
+                )
+            },
+            makeOwnFlowContainer(flowTransitions),
+            makeShellItemScreen(events),
+        ),
+    )
+}
+
+private fun makeOwnFlowContainer(flowTransitions: StrataTransitions): ScreenFactory<TestRoute.Flow> {
+    return container<TestRoute.Flow>(
+        tabsFunction = { route -> listOf(TestRoute.Item(id = route.itemId)) },
+        transitions = flowTransitions,
+    ) { _, scope ->
+        ContainerTestShell(
+            scope = scope,
+            tag = HOST_INNER_SHELL_TAG,
+            tabCommand = NavigationCommand.SelectTab(tab = TestRoute.Item(id = HOST_ITEM_KEY)),
+            panelTag = HOST_INNER_PANEL_TAG,
+        )
+    }
+}
+
+private fun makeOwnItemScreen(events: HostEvents, itemTransitions: StrataTransitions): ScreenFactory<TestRoute.Item> {
+    return object : ScreenFactory<TestRoute.Item>(
+        routeClass = TestRoute.Item::class,
+        routeSerializer = serializer<TestRoute.Item>(),
+        transitions = itemTransitions,
+    ) {
+
+        @Composable
+        override fun Content(route: TestRoute.Item) {
+            RouteTestScreen(
+                HOST_ITEM_LABEL,
+                NavigationCommand.Pop(),
+                events,
+            )
+        }
+    }
+}
+
+private fun makeOwnFeedScreen(events: HostEvents, tabTransitions: StrataTransitions): ScreenFactory<TestRoute.Feed> {
+    return object : ScreenFactory<TestRoute.Feed>(
+        routeClass = TestRoute.Feed::class,
+        routeSerializer = serializer<TestRoute.Feed>(),
+        transitions = tabTransitions,
+    ) {
+
+        @Composable
+        override fun Content(route: TestRoute.Feed) {
+            RouteTestScreen(
+                HOST_FEED_LABEL,
+                makeSelectTabCommand(TestRoute.Profile),
+                events,
+            )
+        }
+    }
+}
+
+private fun makeOwnProfileScreen(
+    events: HostEvents,
+    tabTransitions: StrataTransitions,
+): ScreenFactory<TestRoute.Profile> {
+    return object : ScreenFactory<TestRoute.Profile>(
+        routeClass = TestRoute.Profile::class,
+        routeSerializer = serializer<TestRoute.Profile>(),
+        transitions = tabTransitions,
+    ) {
+
+        @Composable
+        override fun Content(route: TestRoute.Profile) {
+            RouteTestScreen(
+                HOST_PROFILE_LABEL,
+                makeSelectTabCommand(TestRoute.Feed),
+                events,
+            )
+        }
+    }
 }
 
 // Сдвиг вбок: посреди перехода оболочки старой и новой сцены смещены — панель без общего элемента уехала бы с ними.

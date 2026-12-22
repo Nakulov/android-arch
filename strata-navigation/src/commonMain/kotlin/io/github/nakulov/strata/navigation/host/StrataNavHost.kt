@@ -17,6 +17,8 @@ import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import io.github.nakulov.strata.navigation.Route
 import io.github.nakulov.strata.navigation.holder.NavigationHolder
+import io.github.nakulov.strata.navigation.host.transition.TransitionSelector
+import io.github.nakulov.strata.navigation.screen.StrataTransitions
 
 /**
  * Рисует экраны из держателя навигации.
@@ -44,7 +46,7 @@ import io.github.nakulov.strata.navigation.holder.NavigationHolder
  * @param modifier модификатор области, в которой рисуются экраны
  * @param sceneStrategies свои способы показа экранов по порядку проверки; диалог проверяется раньше них. По умолчанию
  * экраны открываются на всё окно
- * @param transitions анимации переходов; по умолчанию — растворение
+ * @param transitions анимации переходов экранов, у которых нет своей; по умолчанию — растворение
  */
 @Composable
 public fun StrataNavHost(
@@ -66,6 +68,7 @@ public fun StrataNavHost(
     val shellsState = rememberUpdatedState(treeEntries.shellsByContentKey)
     val sceneDecorator = remember(shellsState) { createContainerSceneDecorator(shellsState) }
     val sceneStrategy = remember(sceneStrategies) { createSceneStrategy(sceneStrategies) }
+    val transitionSelector = remember(holder, transitions) { TransitionSelector(holder, transitions) }
     // NavDisplay включает свой «назад», только когда видимых записей больше одной; на корне контейнера видима одна,
     // и «назад» на стартовую вкладку решает дерево — без предпросмотра жеста.
     NavigationBackHandler(
@@ -87,9 +90,11 @@ public fun StrataNavHost(
                 modifier = modifier.then(rootModifier),
                 sceneStrategies = listOf(sceneStrategy),
                 sceneDecoratorStrategies = listOf(sceneDecorator),
-                transitionSpec = { createSceneTransform(transitions.forwardFunction) },
-                popTransitionSpec = { createSceneTransform(transitions.backwardFunction) },
-                predictivePopTransitionSpec = transitions.predictiveBackFunction,
+                transitionSpec = { createForwardTransform(transitionSelector) },
+                popTransitionSpec = { createBackwardTransform(transitionSelector) },
+                predictivePopTransitionSpec = { swipeEdge ->
+                    createPredictiveBackTransform(transitionSelector, swipeEdge)
+                },
                 onBack = { holder.back() },
             )
         }

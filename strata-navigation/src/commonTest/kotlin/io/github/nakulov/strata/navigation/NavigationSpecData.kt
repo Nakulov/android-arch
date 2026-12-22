@@ -89,7 +89,7 @@ fun makeInnerFeedEntry(): StackEntry {
     return StackEntry(id = INNER_FEED_ID, route = TestRoute.Feed)
 }
 
-private fun makeTabsEntry(
+fun makeTabsEntry(
     feedEntries: List<StackEntry>,
     activeTab: TestRoute,
     profileEntries: List<StackEntry> = listOf(makeProfileEntry()),

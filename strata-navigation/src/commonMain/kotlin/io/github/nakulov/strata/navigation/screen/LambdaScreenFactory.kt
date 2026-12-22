@@ -14,12 +14,14 @@ internal class LambdaScreenFactory<R : Route>(
     routeSerializer: KSerializer<R>,
     presentation: Presentation,
     resultType: ResultType<*>?,
+    transitions: StrataTransitions?,
     private val contentConsumer: @Composable (R, ViewModelStoreOwner) -> Unit,
 ) : ScreenFactory<R>(
     routeClass = routeClass,
     routeSerializer = routeSerializer,
     presentation = presentation,
     resultType = resultType,
+    transitions = transitions,
 ) {
 
     @Composable

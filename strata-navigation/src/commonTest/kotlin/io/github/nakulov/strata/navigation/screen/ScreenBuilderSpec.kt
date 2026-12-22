@@ -33,4 +33,20 @@ class ScreenBuilderSpec : BehaviorSpec({
     shouldReturnTest(expected = null, options = TestOptions(name = "экран без результата")) {
         makeHomeScreen().resultType
     }
+    withGivens(
+        nameFn = { case -> "свой переход: ${case.arg1}" },
+        case(arg1 = "экран", arg2 = makeTransitionScreen(), arg3 = StrataTransitions.default),
+        case(arg1 = "шаг контейнера", arg2 = makeTransitionStepScreen(), arg3 = StrataTransitions.default),
+        case(arg1 = "экран с результатом", arg2 = makeTransitionPickerScreen(), arg3 = StrataTransitions.default),
+        case(
+            arg1 = "шаг контейнера с результатом",
+            arg2 = makeTransitionPickerStepScreen(),
+            arg3 = StrataTransitions.default,
+        ),
+        case(arg1 = "не задан", arg2 = makePickerScreen(), arg3 = null),
+    ) { name, transitionFactory, expected ->
+        shouldReturnTest(expected, options = TestOptions(name)) {
+            transitionFactory.transitions
+        }
+    }
 })

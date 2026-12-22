@@ -110,7 +110,15 @@ public class NavigationHolder internal constructor(
 
     // Хост спрашивает на каждой рекомпозиции: дерево не меняется, отказ не пишется в лог.
     internal fun canGoBack(state: NavigationState): Boolean {
-        return backReducer.back(state) is Reduction.Applied
+        return findStateAfterBack(state) != null
+    }
+
+    // Каким станет дерево, если жест «назад» завершат; null — возвращаться некуда.
+    internal fun findStateAfterBack(state: NavigationState): NavigationState? {
+        return when (val reduction = backReducer.back(state)) {
+            is Reduction.Applied -> reduction.state
+            is Reduction.Rejected -> null
+        }
     }
 
     internal fun createNavigator(entryId: String): Navigator {

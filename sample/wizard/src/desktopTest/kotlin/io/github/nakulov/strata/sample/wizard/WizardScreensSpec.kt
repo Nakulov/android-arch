@@ -1,9 +1,12 @@
 package io.github.nakulov.strata.sample.wizard
 
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.runComposeUiTest
+import androidx.navigationevent.DirectNavigationEventInput
+import androidx.navigationevent.NavigationEvent
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
 import io.github.nakulov.strata.navigation.host.StrataNavHost
@@ -14,6 +17,7 @@ import io.github.nakulov.strata.navigation.test.process.TestProcess
 import io.github.nakulov.strata.navigation.test.testNavigationHolder
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
+import io.kotest.matchers.comparables.shouldBeGreaterThan
 import io.mockk.mockk
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -141,6 +145,29 @@ class WizardScreensSpec : BehaviorSpec({
                 then {
                     onNodeWithText(SECOND_MARKS_TWO_TEXT).assertExists()
                     onNodeWithText(HEADER_MARKS_TWO_TEXT).assertExists()
+                }
+            }
+        }
+    }
+
+    given(name = "жест «назад» на первом шаге — мастер уходит вниз") {
+        val backInput = DirectNavigationEventInput()
+        `when` {
+            runComposeUiTest {
+                setContent {
+                    BackInputEffect(backInput)
+                    StrataNavHost(holder)
+                }
+                onNodeWithText(OPEN_WIZARD_TEXT).performClick()
+                waitForIdle()
+                val settledBounds = onNodeWithText(FIRST_NEXT_TEXT).getUnclippedBoundsInRoot()
+                backInput.backStarted(NavigationEvent())
+                backInput.backProgressed(NavigationEvent(progress = 0.5f))
+                waitForIdle()
+                then {
+                    val draggedBounds = onNodeWithText(FIRST_NEXT_TEXT).getUnclippedBoundsInRoot()
+                    draggedBounds.top shouldBeGreaterThan settledBounds.top
+                    onNodeWithText(OPEN_WIZARD_TEXT).assertExists()
                 }
             }
         }

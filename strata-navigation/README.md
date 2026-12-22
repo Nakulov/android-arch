@@ -133,8 +133,22 @@ setContent {
 Если дерево не прочитать — например, после обновления маршрута больше нет в `screens`, — приложение начинает со
 `start`, а в лог пишется предупреждение.
 
-Свои `SceneStrategy` проверяются после диалога, свои переходы задаёт `StrataTransitions`; по умолчанию экраны
-растворяются друг в друге.
+Свои `SceneStrategy` проверяются после диалога. Переходы всех экранов задаёт `StrataNavHost(transitions = …)`; по
+умолчанию экраны растворяются друг в друге. Экрану или контейнеру нужен свой переход — он задаётся при регистрации:
+
+```kotlin
+screen<AppRoute.Item>(
+    transitions = StrataTransitions(
+        forwardFunction = { slideInVertically { height -> height } togetherWith fadeOut() },
+        backwardFunction = { fadeIn() togetherWith slideOutVertically { height -> height } },
+        predictiveBackFunction = { _ -> fadeIn() togetherWith slideOutVertically { height -> height } },
+    ),
+) { route -> ItemScreen(route.id) }
+```
+
+Переход задаёт тот, кого открыли или закрыли; открыли один экран вместо другого — открытый. Контейнер едет целиком,
+вместе с оболочкой, а шаг внутри него — со своим переходом. Смена вкладки экран не открывает — работает переход хоста.
+У диалога, bottom sheet и чужой Activity анимация своя.
 
 Переход — только между разными верхними записями. Стратегия показала ту же верхнюю запись иначе (окно стало шире, и
 список встал рядом с деталью) — раскладка меняется сразу, без анимации.

@@ -18,6 +18,22 @@ fun makePickerStepScreen(): ScreenFactory<TestRoute.Picker> {
     return screen<TestRoute.Picker, TestResult> { _, _ -> }
 }
 
+fun makeTransitionScreen(): ScreenFactory<TestRoute.Home> {
+    return screen<TestRoute.Home>(transitions = StrataTransitions.default) { _ -> }
+}
+
+fun makeTransitionStepScreen(): ScreenFactory<TestRoute.Home> {
+    return screen<TestRoute.Home>(transitions = StrataTransitions.default) { _, _ -> }
+}
+
+fun makeTransitionPickerScreen(): ScreenFactory<TestRoute.Picker> {
+    return screen<TestRoute.Picker, TestResult>(transitions = StrataTransitions.default) { _ -> }
+}
+
+fun makeTransitionPickerStepScreen(): ScreenFactory<TestRoute.Picker> {
+    return screen<TestRoute.Picker, TestResult>(transitions = StrataTransitions.default) { _, _ -> }
+}
+
 fun makePickerRouteSerializer(): KSerializer<TestRoute.Picker> {
     return serializer<TestRoute.Picker>()
 }
@@ -28,6 +44,20 @@ const val INVALID_TABS_MESSAGE = "Вкладки контейнера пусты
 fun makeFlowContainer(): ScreenFactory<TestRoute.Flow> {
     return container<TestRoute.Flow, TestResult>(
         tabsFunction = { route -> listOf(TestRoute.Item(id = route.itemId)) },
+    ) { _, _ -> }
+}
+
+fun makeTransitionContainer(): ScreenFactory<TestRoute.Tabs> {
+    return container<TestRoute.Tabs>(
+        tabsFunction = { _ -> listOf(TestRoute.Feed) },
+        transitions = StrataTransitions.default,
+    ) { _, _ -> }
+}
+
+fun makeTransitionFlowContainer(): ScreenFactory<TestRoute.Flow> {
+    return container<TestRoute.Flow, TestResult>(
+        tabsFunction = { _ -> listOf(TestRoute.Feed) },
+        transitions = StrataTransitions.default,
     ) { _, _ -> }
 }
 
