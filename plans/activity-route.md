@@ -198,7 +198,7 @@
   - [x] Задача 14: построитель activity<R, O>(contract)
   - [x] Приёмка
 - PR 5: оплата в сэмпле открывается маршрутом
-  - [ ] Задача 15: SessionRouter открывает оплату маршрутом
+  - [x] Задача 15: SessionRouter открывает оплату маршрутом
   - [ ] Задача 16: Android-приложение регистрирует оплату маршрутом
   - [ ] Задача 17: документация раскладки и сэмпла
   - [ ] Приёмка
@@ -1934,7 +1934,9 @@
   ```kotlin
   package io.github.nakulov.strata.sample.session.main.router
 
+  import io.github.nakulov.kotestkit.TestOptions
   import io.github.nakulov.kotestkit.serialization.withJson
+  import io.github.nakulov.kotestkit.shouldReturnTest
   import io.github.nakulov.strata.navigation.Route
   import io.kotest.core.spec.style.BehaviorSpec
 
@@ -1943,6 +1945,10 @@
       withJson(json = makePaymentRouteJson()) {
           shouldDecodeTest<Route>(resource = PAYMENT_ROUTE_RESOURCE, expected = makePaymentRoute())
           shouldEncodeTest<Route>(value = makePaymentRoute(), resource = PAYMENT_ROUTE_RESOURCE)
+      }
+      // Номер заказа читает переходник приложения, чтобы открыть оплату именно этого заказа.
+      shouldReturnTest(expected = 7L, options = TestOptions(name = "номер заказа маршрута оплаты")) {
+          makePaymentRoute().orderId
       }
   })
   ```
@@ -2093,8 +2099,8 @@
   ```
   Удалить `PaymentLauncher.kt`.
 - [x] 3. Запустить `./gradlew :sample:session:desktopTest --tests '*SessionRouterSpec*' --tests '*SessionViewModelSpec*' --tests '*PaymentRouteSpec*' --tests '*PaymentResultSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:session:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе (`app-android` до задачи 16 не собирается: `MainActivity` передаёт удалённый `paymentLauncher`; блок целиком собирается после задачи 16)
+- [x] 4. Запустить `./gradlew :sample:session:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе (`app-android` до задачи 16 не собирается: `MainActivity` передаёт удалённый `paymentLauncher`; блок целиком собирается после задачи 16)
 
 ### Задача 16: Android-приложение регистрирует оплату маршрутом
 - Создать: `sample/app-android/src/main/kotlin/io/github/nakulov/strata/sample/app/android/navigation/PaymentRouteContract.kt`
