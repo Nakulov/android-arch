@@ -188,7 +188,7 @@
   - [x] Приёмка
 - PR 3: запись закрывается с результатом не только с вершины
   - [x] Задача 8: снятие одной записи из середины стека
-  - [ ] Задача 9: закрытие записи по id
+  - [x] Задача 9: закрытие записи по id
   - [ ] Задача 10: запись закрывает себя из композиции
   - [ ] Приёмка
 - PR 4: чужая Activity открывается маршрутом
@@ -1023,7 +1023,7 @@
 
 Новый код.
 
-- [ ] 1. Тест.
+- [x] 1. Тест.
   `CommandReducerSpecData.kt` — константы к остальным и функция в конец (импорт `io.github.nakulov.strata.navigation.TestResult`):
   ```kotlin
   const val CLOSED_ENTRY_GONE_MESSAGE = "Запись чужой Activity уже снята: результат не доставлен"
@@ -1086,7 +1086,7 @@
           }
       }
   ```
-- [ ] 2. Минимальный код.
+- [x] 2. Минимальный код.
   `CommandReducer.kt` — константы к остальным и функция после `reduceFrom` (импорт `io.github.nakulov.strata.navigation.NavigationResult`):
   ```kotlin
   private const val CLOSED_ENTRY_GONE = "Запись чужой Activity уже снята: результат не доставлен"
@@ -1128,9 +1128,9 @@
           }
       }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*CommandReducerSpec*' --tests '*NavigationHolderSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*CommandReducerSpec*' --tests '*NavigationHolderSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 10: запись закрывает себя из композиции
 - Создать: `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/screen/LocalEntryCloseConsumer.kt`
