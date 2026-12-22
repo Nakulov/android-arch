@@ -103,7 +103,7 @@ PR 2 — 5 файлов:
 - PR 1: Модуль с правилами собирается и публикуется
   - [x] Задача 1: Публикация `strata-*` настроена в одном плагине
   - [x] Задача 2: Тело у наследника `Feature` — нарушение
-  - [ ] Задача 3: Не ровно один маркер у действия — нарушение
+  - [x] Задача 3: Не ровно один маркер у действия — нарушение
   - [ ] Задача 4: detekt находит набор и включает его сам
   - [ ] Приёмка
 - PR 2: Код Strata и sample проверяется правилами
@@ -528,7 +528,7 @@ internal class FeatureOnlyPassesParts(
 - Создать: `strata-detekt/src/main/kotlin/io/github/nakulov/strata/detekt/action/SingleActionMarker.kt` — правило
 - Создать: `strata-detekt/src/test/kotlin/io/github/nakulov/strata/detekt/action/SingleActionMarkerSpec.kt`, `SingleActionMarkerSpecData.kt` — случаи
 
-- [ ] 1. Тест: нарушения — два маркера, ни одного, второй маркер через родителя; молчит — один маркер, маркер через родителя, `interface`, `sealed` и `abstract` без маркера, не `Action`, `@Suppress`.
+- [x] 1. Тест: нарушения — два маркера, ни одного, второй маркер через родителя; молчит — один маркер, маркер через родителя, `interface`, `sealed` и `abstract` без маркера, не `Action`, `@Suppress`.
 
 `action/SingleActionMarkerSpec.kt`:
 ```kotlin
@@ -691,7 +691,7 @@ fun makeInheritedSecondMarkerFindings(): List<String> {
     return listOf(element = "10:13 $TWO_MARKERS_TEXT")
 }
 ```
-- [ ] 2. Минимальный код: `action/SingleActionMarker.kt`:
+- [x] 2. Минимальный код: `action/SingleActionMarker.kt`:
 ```kotlin
 package io.github.nakulov.strata.detekt.action
 
@@ -750,9 +750,9 @@ internal class SingleActionMarker(
     }
 }
 ```
-- [ ] 3. Запустить `./gradlew :strata-detekt:test --tests '*SingleActionMarkerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-detekt:check --parallel` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-detekt:test --tests '*SingleActionMarkerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-detekt:check --parallel` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 4: detekt находит набор и включает его сам
 - Создать: `strata-detekt/src/main/kotlin/io/github/nakulov/strata/detekt/StrataRuleSetProvider.kt` — набор правил
