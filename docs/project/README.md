@@ -6,3 +6,4 @@
 |---------|-------|---------|
 | создаёшь или переносишь файл экрана на Strata, его фичи или `api`-модуля | [screen-layout.md](screen-layout.md) | — |
 | пишешь или правишь публичный API модуля `strata-*` | [kdoc.md](kdoc.md) | `./gradlew :<модуль>:check` — до коммита |
+| пишешь или правишь спеку Kotlin | [testing.md](testing.md) | — |

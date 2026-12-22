@@ -3,18 +3,23 @@ package io.github.nakulov.strata.screen.host
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.viewModelFactory
+import androidx.navigation3.scene.SceneStrategy
 import io.github.nakulov.strata.navigation.Route
 import io.github.nakulov.strata.navigation.holder.NavigationHolder
 import io.github.nakulov.strata.navigation.holder.navigationHolder
+import io.github.nakulov.strata.navigation.host.StrataNavHost
+import io.github.nakulov.strata.navigation.host.StrataTransitions
 import io.github.nakulov.strata.navigation.screen.Screens
 import io.github.nakulov.strata.screen.log.LocalStrataScreenLogger
 import io.github.nakulov.strata.screen.log.StrataScreenLogger
 import io.github.nakulov.strata.screen.log.createPlatformLogger
 import io.github.nakulov.strata.screen.news.Router
 import io.github.nakulov.strata.screen.news.ViewNews
+import io.github.nakulov.strata.screen.view.StackSlot
 import io.github.nakulov.strata.screen.view.StrataView
 import io.github.nakulov.strata.screen.view.ViewActions
 import io.github.nakulov.strata.screen.view.ViewState
@@ -29,7 +34,8 @@ import kotlin.reflect.KClass
  * У Activity есть своя логика поверх экранов: вход в аккаунт, общая ошибка. Для отдельного экрана есть `StrataScreen`.
  *
  * ### Как работает
- * Всё связано до первой отрисовки, поэтому News работают сразу. Стек экранов View рисует сама через `StrataNavHost`.
+ * Всё связано до первой отрисовки, поэтому News работают сразу. Стек экранов собирает база из [screens],
+ * [createSceneStrategies] и [transitions]. View получает его областью [StackSlot] и решает, где он стоит.
  * Router отправляет команды в корневой стек.
  *
  * ### Пример
@@ -46,7 +52,7 @@ import kotlin.reflect.KClass
  *         closer: ActivityCloser,
  *         logger: StrataScreenLogger,
  *     ): MainRouter = MainRouter(holder, logger)
- *     override fun createView(holder: NavigationHolder): MainView = MainView(holder)
+ *     override fun createView(stack: StackSlot): MainView = MainView(stack)
  * }
  * ```
  *
@@ -83,6 +89,11 @@ public abstract class StrataActivity<
     protected abstract val startRoute: Route
 
     /**
+     * Анимации переходов стека Activity. По умолчанию — растворение.
+     */
+    protected open val transitions: StrataTransitions = StrataTransitions.default
+
+    /**
      * Действия Activity для кода вне View, например для колбэка Activity Result API. Доступны после `onCreate`.
      */
     protected val actions: ACTIONS
@@ -114,10 +125,10 @@ public abstract class StrataActivity<
     /**
      * Создаёт View. Вызывается в каждом `onCreate`, в том числе после поворота.
      *
-     * @param holder навигация Activity; View передаёт её в `StrataNavHost`, чтобы нарисовать стек
+     * @param stack стек экранов Activity; View вызывает `stack.Content` один раз там, где должен быть стек
      * @return новая View
      */
-    protected abstract fun createView(holder: NavigationHolder): StrataView<STATE, EVENT, ACTIONS>
+    protected abstract fun createView(stack: StackSlot): StrataView<STATE, EVENT, ACTIONS>
 
     // Закрыт: свой setContent без связки дал бы пустой экран без падения; настройка наследника — onActivityCreated.
     final override fun onCreate(savedInstanceState: Bundle?) {
@@ -133,7 +144,7 @@ public abstract class StrataActivity<
             ActivityCloser(this),
             screenLogger,
         )
-        val view = createView(holder)
+        val view = createView(createStackSlot(holder))
         ActivityConnection(ComponentActivityPort(this)).connect(
             viewModel = viewModel,
             router = router,
@@ -155,10 +166,32 @@ public abstract class StrataActivity<
         // Activity без своей настройки делать нечего.
     }
 
+    /**
+     * Свои способы показа экранов стека по порядку проверки, например список и деталь рядом. Вызывается внутри
+     * композиции стека, поэтому `remember` в нём работает.
+     *
+     * @return способы показа; пустой список — экраны открываются на всё окно
+     */
+    @Composable
+    protected open fun createSceneStrategies(): List<SceneStrategy<Route>> {
+        return emptyList()
+    }
+
     private fun createActivityViewModel(): VM {
         val factory = viewModelFactory { addInitializer(viewModelClass) { createViewModel() } }
         return ViewModelProvider.create(this, factory)
             .get(viewModelClass)
+    }
+
+    private fun createStackSlot(holder: NavigationHolder): StackSlot {
+        return StackSlot { modifier ->
+            StrataNavHost(
+                holder = holder,
+                modifier = modifier,
+                sceneStrategies = createSceneStrategies(),
+                transitions = transitions,
+            )
+        }
     }
 
     @OptIn(StrataScreenHostApi::class)

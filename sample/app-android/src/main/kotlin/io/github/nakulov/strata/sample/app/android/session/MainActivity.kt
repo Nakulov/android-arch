@@ -1,5 +1,7 @@
 package io.github.nakulov.strata.sample.app.android.session
 
+import androidx.compose.runtime.Composable
+import androidx.navigation3.scene.SceneStrategy
 import io.github.nakulov.strata.navigation.Route
 import io.github.nakulov.strata.navigation.adaptive.scene.rememberListDetailStrategy
 import io.github.nakulov.strata.navigation.holder.NavigationHolder
@@ -19,6 +21,7 @@ import io.github.nakulov.strata.screen.host.ActivityCloser
 import io.github.nakulov.strata.screen.host.StrataActivity
 import io.github.nakulov.strata.screen.log.StrataScreenLogger
 import io.github.nakulov.strata.screen.news.NoEvents
+import io.github.nakulov.strata.screen.view.StackSlot
 import io.github.nakulov.strata.screen.view.StrataView
 
 // Каталог примеров — задача #11; пока Activity показывает список примеров под панелью сессии.
@@ -52,10 +55,12 @@ class MainActivity : StrataActivity<SessionViewState, NoEvents, SessionActions, 
         )
     }
 
-    override fun createView(holder: NavigationHolder): StrataView<SessionViewState, NoEvents, SessionActions> {
-        return SessionView(
-            holder,
-            sceneStrategiesSupplier = { listOf(rememberListDetailStrategy(), rememberBottomSheetStrategy()) },
-        )
+    override fun createView(stack: StackSlot): StrataView<SessionViewState, NoEvents, SessionActions> {
+        return SessionView(stack)
+    }
+
+    @Composable
+    override fun createSceneStrategies(): List<SceneStrategy<Route>> {
+        return listOf(rememberListDetailStrategy(), rememberBottomSheetStrategy())
     }
 }
