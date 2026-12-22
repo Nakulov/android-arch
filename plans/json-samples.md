@@ -170,7 +170,7 @@
   - [x] Задача 11: `PageRoute` (windows) — полиморфный образец вместо строки
   - [x] Задача 12: `TabsRoute` — фабрика на маршрут
   - [x] Задача 13: `NoteRoute` — фабрика на маршрут
-  - [ ] Задача 14: `PageRoute` (tabs) — фабрика на маршрут, общая фабрика убрана
+  - [x] Задача 14: `PageRoute` (tabs) — фабрика на маршрут, общая фабрика убрана
   - [ ] Приёмка
 - PR 4: образцы `*Saved` в windows, session, tabs, list-detail
   - [ ] Задача 15: `WindowsSaved` проверяется образцом
@@ -1101,7 +1101,7 @@
 - Создать: `sample/tabs/src/desktopTest/kotlin/io/github/nakulov/strata/sample/tabs/page/router/PageRouteSpecData.kt`
 - Изменить: `sample/tabs/src/desktopTest/kotlin/io/github/nakulov/strata/sample/tabs/TabsScreensSpecData.kt` — убрать `PAGE_ROUTE_RESOURCE`, `makeRoutesJson()`, `makeDeeperPageRoute()` и их импорты
 
-- [ ] 1. Тест:
+- [x] 1. Тест:
   `PageRouteSpec.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.tabs.page.router
@@ -1130,7 +1130,7 @@
   import kotlinx.serialization.modules.subclass
 
   const val PAGE_ROUTE_RESOURCE = "tabs/page_route.json"
-  const val PAGE_TITLE = "Первая"
+  const val PAGE_ROUTE_TITLE = "Первая"
 
   // Как в сохранённом дереве: маршрут — полиморфный Route, его имя — в поле type.
   fun makePageRouteJson(): Json {
@@ -1144,7 +1144,7 @@
   }
 
   internal fun makeDeeperPageRoute(): PageRoute {
-      return PageRoute(title = PAGE_TITLE, depth = 1)
+      return PageRoute(title = PAGE_ROUTE_TITLE, depth = 1)
   }
   ```
   `TabsScreensSpecData.kt` — целиком:
@@ -1164,10 +1164,10 @@
   const val NOTE_TEXT = "Заметка поверх вкладок"
   const val CLOSE_NOTE_TEXT = "Закрыть"
   ```
-- [ ] 2. Минимальный код: не нужен — образец уже есть.
-- [ ] 3. Запустить `./gradlew :sample:tabs:desktopTest --tests '*PageRouteSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:tabs:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — спека, данные, `TabsScreensSpecData.kt` вместе
+- [x] 2. Минимальный код: не нужен — образец уже есть.
+- [x] 3. Запустить `./gradlew :sample:tabs:desktopTest --tests '*PageRouteSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:tabs:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — спека, данные, `TabsScreensSpecData.kt` вместе
 
 ### Приёмка
 - [ ] Запустить `./gradlew :sample:windows:check :sample:tabs:check` — `BUILD SUCCESSFUL`
