@@ -77,7 +77,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: контейнер остаётся видимым при переходах внутри него
-  - [ ] Задача 1: счётчик показанных сцен
+  - [x] Задача 1: счётчик показанных сцен
   - [ ] Задача 2: хост сообщает о видимости через счётчик
   - [ ] Задача 3: README о видимости контейнера
   - [ ] Приёмка
@@ -92,7 +92,7 @@
 - Создать: `strata-screen/src/commonMain/kotlin/io/github/nakulov/strata/screen/visibility/VisibleScenes.kt` — сводит показ нескольких сцен к видимости экрана
 - Создать: `strata-screen/src/desktopTest/kotlin/io/github/nakulov/strata/screen/visibility/VisibleScenesSpec.kt` — переходы счётчика
 
-- [ ] 1. Тест: одна сцена, две внахлёст, скрытие обеих, повторный показ, скрытие без показа
+- [x] 1. Тест: одна сцена, две внахлёст, скрытие обеих, повторный показ, скрытие без показа
 
 `VisibleScenesSpec.kt`:
 ```kotlin
@@ -173,7 +173,7 @@ class VisibleScenesSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Минимальный код: счётчик
+- [x] 2. Минимальный код: счётчик
 
 `VisibleScenes.kt`:
 ```kotlin
@@ -207,9 +207,9 @@ internal class VisibleScenes(
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*VisibleScenesSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*VisibleScenesSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 2: хост сообщает о видимости через счётчик
 - Изменить: `strata-screen/src/desktopTest/kotlin/io/github/nakulov/strata/screen/host/StrataContainerScreenSpec.kt:64-87` — смена вкладки и переход внутри вкладки
