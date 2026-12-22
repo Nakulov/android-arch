@@ -105,7 +105,7 @@ PR 2 — 5 файлов:
   - [x] Задача 2: Тело у наследника `Feature` — нарушение
   - [x] Задача 3: Не ровно один маркер у действия — нарушение
   - [x] Задача 4: detekt находит набор и включает его сам
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 2: Код Strata и sample проверяется правилами
   - [ ] Задача 5: Правила подключены к модулям
   - [ ] Задача 6: README объясняет подключение у потребителя
@@ -876,10 +876,10 @@ strata:
 - [x] 5. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew build --parallel` — `BUILD SUCCESSFUL`
-- [ ] Запустить `./gradlew publishToMavenLocal --parallel` — `BUILD SUCCESSFUL`
-- [ ] В `~/.m2/repository/io/github/nakulov/strata/strata-detekt/0.0.0-SNAPSHOT/` есть jar, sources и POM
-- [ ] Крайние случаи обработаны: анонимный `object`, промежуточный класс, маркер через родителя — спеками
+- [x] Запустить `./gradlew build --parallel` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew publishToMavenLocal --parallel` — `BUILD SUCCESSFUL`
+- [x] В `~/.m2/repository/io/github/nakulov/strata/strata-detekt/0.0.0-SNAPSHOT/` есть jar, sources и POM
+- [x] Крайние случаи обработаны: анонимный `object`, промежуточный класс, маркер через родителя — спеками
 
 ## PR 2: Код Strata и sample проверяется правилами
 **Объём:** `strata.multiplatform`, `strata.sample.desktop` — подключение; `TestAction.kt`, `FeatureStorageSpecData.kt` — согласованные подавления; `README.md` — подключение у потребителя; ≈ 5 файлов
