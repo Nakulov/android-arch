@@ -8,6 +8,7 @@ import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.runtime.metadata
 import io.github.nakulov.strata.navigation.Route
 import io.github.nakulov.strata.navigation.holder.NavigationHolder
+import io.github.nakulov.strata.navigation.screen.LocalEntryCloseConsumer
 import io.github.nakulov.strata.navigation.screen.LocalParentStoreOwner
 import io.github.nakulov.strata.navigation.tree.NavigationState
 import io.github.nakulov.strata.navigation.tree.StackEntry
@@ -29,6 +30,7 @@ internal class HostEntryFactory(
         val presentation = factory.presentation
         val navigator = holder.createNavigator(entry.id)
         val receiver = holder.createResultReceiver(entry.id)
+        val closeConsumer = holder.createEntryCloseConsumer(entry.id)
         val parentOwner = containerOwners.createParentOwner(findNearestContainerId(state, entry.id))
         val routesAbove = state.getRoutesAbove(entry.id)
         val hostMetadata = metadata {
@@ -47,6 +49,7 @@ internal class HostEntryFactory(
             CompositionLocalProvider(
                 LocalNavigator provides navigator,
                 LocalResultReceiver provides receiver,
+                LocalEntryCloseConsumer provides closeConsumer,
                 LocalParentStoreOwner provides parentOwner,
                 LocalRoutesAbove provides routesAbove,
             ) {
