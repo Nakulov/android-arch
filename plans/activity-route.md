@@ -201,7 +201,7 @@
   - [x] Задача 15: SessionRouter открывает оплату маршрутом
   - [x] Задача 16: Android-приложение регистрирует оплату маршрутом
   - [x] Задача 17: документация раскладки и сэмпла
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Ручная проверка на эмуляторе — сценарии в разделе «После завершения».
@@ -2165,11 +2165,11 @@
 - [x] 3. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-navigation:check :strata-screen:check :sample:session:check :sample:app-android:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `MainActivity` без лаунчера, `SessionRouter` открывает оплату `Push(PaymentRoute)` и получает `PaymentResult` в `onResult`
-- [ ] Крайние случаи обработаны: отмена оплаты — `PaymentResult(paidOrderId = null)` → `applyPayment(null)`; чужой результат — предупреждение по умолчанию
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам
-- [ ] Документация: `docs/project/screen-layout.md` (SCREEN-4), `strata-screen/README.md`
+- [x] Запустить `./gradlew :strata-navigation:check :strata-screen:check :sample:session:check :sample:app-android:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `MainActivity` без лаунчера, `SessionRouter` открывает оплату `Push(PaymentRoute)` и получает `PaymentResult` в `onResult`
+- [x] Крайние случаи обработаны: отмена оплаты — `PaymentResult(paidOrderId = null)` → `applyPayment(null)`; чужой результат — предупреждение по умолчанию
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам; доставка ответа после поворота и убийства процесса — ✋ вручную: нужен эмулятор, проверяет человек (сценарии 3 и 4 из «После завершения»)
+- [x] Документация: `docs/project/screen-layout.md` (SCREEN-4), `strata-screen/README.md`
 
 ## Открыто
 - Ответ Activity, пока её запись закрыта полноэкранным экраном (ссылка из `onNewIntent`): запись не в композиции, лаунчер снят с регистрации; предполагаю, ответ ждёт в `ActivityResultRegistry` и придёт, когда экраны сверху закроют — пользователь — после ручной проверки (сценарий 5): подтвердится — фраза в README «Чужая Activity» и KDoc `activity` через PR («Решено в работе»); не подтвердится — новый круг обсуждения дизайна.
