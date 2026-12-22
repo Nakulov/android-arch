@@ -169,7 +169,7 @@
   - [x] Задача 10: `DialogRoute` — образец вместо строки
   - [x] Задача 11: `PageRoute` (windows) — полиморфный образец вместо строки
   - [x] Задача 12: `TabsRoute` — фабрика на маршрут
-  - [ ] Задача 13: `NoteRoute` — фабрика на маршрут
+  - [x] Задача 13: `NoteRoute` — фабрика на маршрут
   - [ ] Задача 14: `PageRoute` (tabs) — фабрика на маршрут, общая фабрика убрана
   - [ ] Приёмка
 - PR 4: образцы `*Saved` в windows, session, tabs, list-detail
@@ -1050,7 +1050,7 @@
 - Создать: `sample/tabs/src/desktopTest/kotlin/io/github/nakulov/strata/sample/tabs/note/router/NoteRouteSpecData.kt`
 - Изменить: `sample/tabs/src/desktopTest/kotlin/io/github/nakulov/strata/sample/tabs/TabsScreensSpecData.kt` — убрать `NOTE_ROUTE_RESOURCE`
 
-- [ ] 1. Тест: спека целиком, новые данные, строка `const val NOTE_ROUTE_RESOURCE = "tabs/note_route.json"` удалена из `TabsScreensSpecData.kt`.
+- [x] 1. Тест: спека целиком, новые данные, строка `const val NOTE_ROUTE_RESOURCE = "tabs/note_route.json"` удалена из `TabsScreensSpecData.kt`.
   `NoteRouteSpec.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.tabs.note.router
@@ -1091,10 +1091,10 @@
       }
   }
   ```
-- [ ] 2. Минимальный код: не нужен — образец уже есть.
-- [ ] 3. Запустить `./gradlew :sample:tabs:desktopTest --tests '*NoteRouteSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:tabs:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — спека, данные, правка `TabsScreensSpecData.kt` вместе
+- [x] 2. Минимальный код: не нужен — образец уже есть.
+- [x] 3. Запустить `./gradlew :sample:tabs:desktopTest --tests '*NoteRouteSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:tabs:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — спека, данные, правка `TabsScreensSpecData.kt` вместе
 
 ### Задача 14: `PageRoute` (tabs) — фабрика на маршрут, общая фабрика убрана
 - Изменить: `sample/tabs/src/desktopTest/kotlin/io/github/nakulov/strata/sample/tabs/page/router/PageRouteSpec.kt`

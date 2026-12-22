@@ -24,7 +24,6 @@ const val NOTE_TEXT = "Заметка поверх вкладок"
 const val CLOSE_NOTE_TEXT = "Закрыть"
 
 const val PAGE_ROUTE_RESOURCE = "tabs/page_route.json"
-const val NOTE_ROUTE_RESOURCE = "tabs/note_route.json"
 
 // Как в сохранённом дереве: маршрут — полиморфный Route, его имя — в поле type.
 fun makeRoutesJson(): Json {
