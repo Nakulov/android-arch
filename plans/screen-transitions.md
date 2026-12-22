@@ -120,7 +120,7 @@ PR 3:
 - PR 3: `screen` и `container` принимают свой переход
   - [x] Задача 6: параметр `transitions` у `screen`
   - [x] Задача 7: параметр `transitions` у `container`
-  - [ ] Задача 8: мастер в сэмпле открывается снизу
+  - [x] Задача 8: мастер в сэмпле открывается снизу
   - [ ] Задача 9: страница в сэмпле вкладок открывается сбоку
   - [ ] Задача 10: README описывает свой переход
   - [ ] Приёмка
@@ -1351,7 +1351,7 @@ PR 3:
 - Изменить: `sample/wizard/src/desktopTest/kotlin/io/github/nakulov/strata/sample/wizard/WizardScreensSpec.kt`
 - Создать: `sample/wizard/src/desktopTest/kotlin/io/github/nakulov/strata/sample/wizard/BackInputEffect.kt` — подключение входа «назад»
 
-- [ ] 1. Падающий тест: жест «назад» на полпути сдвигает мастер вниз. `BackInputEffect.kt`:
+- [x] 1. Падающий тест: жест «назад» на полпути сдвигает мастер вниз. `BackInputEffect.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.wizard
 
@@ -1396,8 +1396,8 @@ PR 3:
           }
       }
   ```
-- [ ] 2. Запустить `./gradlew :sample:wizard:desktopTest --tests '*WizardScreensSpec*'` — падает новый случай на `shouldBeGreaterThan`: мастер растворяется на месте, `top` не изменился
-- [ ] 3. Минимальный код в `WizardScreens.kt` — импорты `androidx.compose.animation.ContentTransform`, `androidx.compose.animation.fadeIn`, `androidx.compose.animation.fadeOut`, `androidx.compose.animation.slideInVertically`, `androidx.compose.animation.slideOutVertically`, `androidx.compose.animation.togetherWith`, `io.github.nakulov.strata.navigation.screen.StrataTransitions`; контейнер:
+- [x] 2. Запустить `./gradlew :sample:wizard:desktopTest --tests '*WizardScreensSpec*'` — падает новый случай на `shouldBeGreaterThan`: мастер растворяется на месте, `top` не изменился
+- [x] 3. Минимальный код в `WizardScreens.kt` — импорты `androidx.compose.animation.ContentTransform`, `androidx.compose.animation.fadeIn`, `androidx.compose.animation.fadeOut`, `androidx.compose.animation.slideInVertically`, `androidx.compose.animation.slideOutVertically`, `androidx.compose.animation.togetherWith`, `io.github.nakulov.strata.navigation.screen.StrataTransitions`; контейнер:
   ```kotlin
       return container<WizardRoute, WizardResult>(
           tabsFunction = { _ -> listOf(steps.first()) },
@@ -1421,9 +1421,9 @@ PR 3:
       return fadeIn() togetherWith slideOutVertically(targetOffsetY = { fullHeight -> fullHeight })
   }
   ```
-- [ ] 4. Запустить `./gradlew :sample:wizard:desktopTest --tests '*WizardScreensSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит: «Мастер в сэмпле открывается снизу» — тест и код вместе
+- [x] 4. Запустить `./gradlew :sample:wizard:desktopTest --tests '*WizardScreensSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит: «Мастер в сэмпле открывается снизу» — тест и код вместе
 
 ### Задача 9: страница в сэмпле вкладок открывается сбоку
 - Изменить: `sample/tabs/src/commonMain/kotlin/io/github/nakulov/strata/sample/tabs/TabsScreens.kt`
