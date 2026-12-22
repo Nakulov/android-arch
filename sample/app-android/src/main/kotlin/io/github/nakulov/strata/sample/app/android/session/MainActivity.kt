@@ -9,7 +9,6 @@ import io.github.nakulov.strata.navigation.material3.scene.rememberBottomSheetSt
 import io.github.nakulov.strata.navigation.screen.Screens
 import io.github.nakulov.strata.sample.app.android.navigation.createDemoScreens
 import io.github.nakulov.strata.sample.home.main.router.HomeRoute
-import io.github.nakulov.strata.sample.payment.PaymentContract
 import io.github.nakulov.strata.sample.session.login.router.LoginRoute
 import io.github.nakulov.strata.sample.session.main.feature.session.SessionFeature
 import io.github.nakulov.strata.sample.session.main.router.SessionRouter
@@ -32,12 +31,6 @@ class MainActivity : StrataActivity<SessionViewState, NoEvents, SessionActions, 
     override val screens: Screens = createDemoScreens()
     override val startRoute: Route = LoginRoute
 
-    // Лаунчер регистрируется до STARTED — полем; результат после убийства процесса приходит после onCreate, когда
-    // actions уже доступны.
-    private val paymentLauncher = registerForActivityResult(PaymentContract()) { paidOrderId ->
-        actions.applyPayment(paidOrderId)
-    }
-
     override fun createViewModel(): SessionViewModel {
         return SessionViewModel(SessionFeature())
     }
@@ -50,7 +43,6 @@ class MainActivity : StrataActivity<SessionViewState, NoEvents, SessionActions, 
         return SessionRouter(
             holder = holder,
             homeRoute = HomeRoute,
-            paymentLauncher = { orderId -> paymentLauncher.launch(orderId) },
             logger = logger,
         )
     }

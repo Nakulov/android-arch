@@ -77,7 +77,8 @@ internal class CommandReducer(
     ): Reduction {
         val location = state.findLocation(entryId) ?: return Reduction.Rejected(warning = CLOSED_ENTRY_GONE)
         val target = StackTarget(state = state, address = location.address)
-        val index = target.entries.indexOfFirst { entry -> entry.id == entryId }
+        val index = target.entries
+            .indexOfFirst { entry -> entry.id == entryId }
         if (index == 0) return Reduction.Rejected(warning = CLOSED_ENTRY_FIRST)
         return popReducer.dropEntry(
             target = target,
@@ -170,7 +171,8 @@ internal class CommandReducer(
 
     private fun hasReusableEntry(target: StackTarget, command: NavigationCommand.Push): Boolean {
         if (command.ifExists == IfExists.Add) return false
-        return target.entries.any { entry -> entry.route == command.route }
+        return target.entries
+            .any { entry -> entry.route == command.route }
     }
 
     private fun reduceSequence(

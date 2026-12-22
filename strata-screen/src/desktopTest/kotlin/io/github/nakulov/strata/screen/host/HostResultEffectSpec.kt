@@ -72,4 +72,23 @@ class HostResultEffectSpec : BehaviorSpec({
             }
         }
     }
+    given(name = "Activity вернулась из фона, результат ждёт") {
+        every { hostOwner.lifecycle } returns hostLifecycle
+        hostLifecycle.currentState = Lifecycle.State.CREATED
+        `when` {
+            runComposeUiTest {
+                setContent {
+                    CompositionLocalProvider(LocalLifecycleOwner provides hostOwner) {
+                        HostResultEffect(receiver = receiver, resultConsumer = resultConsumer)
+                    }
+                }
+                waitForIdle()
+                runOnIdle { hostLifecycle.currentState = Lifecycle.State.STARTED }
+                waitForIdle()
+            }
+            then {
+                verifySequence { resultConsumer(result) }
+            }
+        }
+    }
 })

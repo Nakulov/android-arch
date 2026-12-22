@@ -82,15 +82,57 @@ class CommandReducerSpec : BehaviorSpec({
         reducer.reduceAt(makeCommandRootTarget(), NavigationCommand.SelectTab(tab = TestRoute.Feed))
     }
     val hostPush = NavigationCommand.Push(route = TestRoute.Picker)
+    val hostPopToMissing = NavigationCommand.Push(route = TestRoute.Picker, ifExists = IfExists.PopTo)
+    val hostMoveMissing = NavigationCommand.Push(route = TestRoute.Picker, ifExists = IfExists.MoveToTop)
+    val hostAddOpened = NavigationCommand.Push(route = TestRoute.Home, ifExists = IfExists.Add)
     withGivens(
         nameFn = { case -> "Push держателя — открывший хост: ${case.arg1}" },
-        case(arg1 = hostPush),
-        case(arg1 = NavigationCommand.Sequence(commands = listOf(hostPush))),
-    ) { command ->
+        case(
+            arg1 = hostPush,
+            arg2 = makeCommandRootTarget(),
+            arg3 = hostPush,
+        ),
+        case(
+            arg1 = NavigationCommand.Sequence(commands = listOf(hostPush)),
+            arg2 = makeCommandRootTarget(),
+            arg3 = hostPush,
+        ),
+        case(
+            arg1 = NavigationCommand.OnRoot(command = hostPush),
+            arg2 = makeCommandRootTarget(),
+            arg3 = hostPush,
+        ),
+        case(
+            arg1 = NavigationCommand.OnChild(command = hostPush),
+            arg2 = makeCommandFeedTarget(),
+            arg3 = hostPush,
+        ),
+        // OnParent из корня невыполним: уровень выше есть только после OnChild.
+        case(
+            arg1 = NavigationCommand.OnChild(command = NavigationCommand.OnParent(command = hostPush)),
+            arg2 = makeCommandRootTarget(),
+            arg3 = hostPush,
+        ),
+        case(
+            arg1 = hostPopToMissing,
+            arg2 = makeCommandRootTarget(),
+            arg3 = hostPopToMissing,
+        ),
+        case(
+            arg1 = hostMoveMissing,
+            arg2 = makeCommandRootTarget(),
+            arg3 = hostMoveMissing,
+        ),
+        case(
+            arg1 = hostAddOpened,
+            arg2 = makeCommandRootTarget(),
+            arg3 = hostAddOpened,
+        ),
+    ) { command, target, push ->
         every {
             pushReducer.pushAbove(
-                target = makeCommandRootTarget(),
-                command = hostPush,
+                target = target,
+                command = push,
                 boundaryIndex = PopReducer.NOT_FOUND,
                 openerId = PopReducer.HOST_OPENER_ID,
             )
@@ -99,14 +141,17 @@ class CommandReducerSpec : BehaviorSpec({
             reducer.reduceFromHost(state, command)
         }
     }
-    shouldReturnTest(
-        expected = makeFirstApplied(),
-        options = TestOptions(name = "Push держателя на открытый экран — открывший прежний"),
-    ) {
-        // Home уже в корне: PopTo вернётся к нему, его результат по-прежнему ждёт тот, кто его открыл.
-        val command = NavigationCommand.Push(route = TestRoute.Home, ifExists = IfExists.PopTo)
+    // Home уже в корне: команда вернётся к нему, его результат по-прежнему ждёт тот, кто его открыл.
+    withGivens(
+        nameFn = { case -> "Push держателя на открытый экран — открывший прежний: ${case.arg1}" },
+        case(arg1 = IfExists.PopTo),
+        case(arg1 = IfExists.MoveToTop),
+    ) { ifExists ->
+        val command = NavigationCommand.Push(route = TestRoute.Home, ifExists = ifExists)
         every { pushReducer.push(makeCommandRootTarget(), command) } returns makeFirstApplied()
-        reducer.reduceFromHost(state, command)
+        shouldReturnTest(expected = makeFirstApplied()) {
+            reducer.reduceFromHost(state, command)
+        }
     }
     shouldReturnTest(expected = makeFirstApplied(), options = TestOptions(name = "Pop держателя — корневой стек")) {
         every { popReducer.pop(makeCommandRootTarget(), result = null) } returns makeFirstApplied()

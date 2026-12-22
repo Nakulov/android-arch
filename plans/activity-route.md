@@ -198,10 +198,10 @@
   - [x] Задача 14: построитель activity<R, O>(contract)
   - [x] Приёмка
 - PR 5: оплата в сэмпле открывается маршрутом
-  - [ ] Задача 15: SessionRouter открывает оплату маршрутом
-  - [ ] Задача 16: Android-приложение регистрирует оплату маршрутом
-  - [ ] Задача 17: документация раскладки и сэмпла
-  - [ ] Приёмка
+  - [x] Задача 15: SessionRouter открывает оплату маршрутом
+  - [x] Задача 16: Android-приложение регистрирует оплату маршрутом
+  - [x] Задача 17: документация раскладки и сэмпла
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Ручная проверка на эмуляторе — сценарии в разделе «После завершения».
@@ -1806,7 +1806,7 @@
 
 Новый код (`PaymentRoute`, `PaymentResult` нет — тест не компилируется). Порог покрытия модуля — 100: каждая ветка `onResult` и сериализаторы маршрута и результата — под тестом.
 
-- [ ] 1. Тест.
+- [x] 1. Тест.
   `SessionForeignResult.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.session.main.router
@@ -1934,7 +1934,9 @@
   ```kotlin
   package io.github.nakulov.strata.sample.session.main.router
 
+  import io.github.nakulov.kotestkit.TestOptions
   import io.github.nakulov.kotestkit.serialization.withJson
+  import io.github.nakulov.kotestkit.shouldReturnTest
   import io.github.nakulov.strata.navigation.Route
   import io.kotest.core.spec.style.BehaviorSpec
 
@@ -1943,6 +1945,10 @@
       withJson(json = makePaymentRouteJson()) {
           shouldDecodeTest<Route>(resource = PAYMENT_ROUTE_RESOURCE, expected = makePaymentRoute())
           shouldEncodeTest<Route>(value = makePaymentRoute(), resource = PAYMENT_ROUTE_RESOURCE)
+      }
+      // Номер заказа читает переходник приложения, чтобы открыть оплату именно этого заказа.
+      shouldReturnTest(expected = 7L, options = TestOptions(name = "номер заказа маршрута оплаты")) {
+          makePaymentRoute().orderId
       }
   })
   ```
@@ -2009,7 +2015,7 @@
                   verifySequence { holder.execute(NavigationCommand.Push(route = PaymentRoute(orderId = 7L))) }
   ```
   импорт: `import io.github.nakulov.strata.sample.session.main.router.PaymentRoute`.
-- [ ] 2. Минимальный код.
+- [x] 2. Минимальный код.
   `PaymentRoute.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.session.main.router
@@ -2092,9 +2098,9 @@
   }
   ```
   Удалить `PaymentLauncher.kt`.
-- [ ] 3. Запустить `./gradlew :sample:session:desktopTest --tests '*SessionRouterSpec*' --tests '*SessionViewModelSpec*' --tests '*PaymentRouteSpec*' --tests '*PaymentResultSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:session:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе (`app-android` до задачи 16 не собирается: `MainActivity` передаёт удалённый `paymentLauncher`; блок целиком собирается после задачи 16)
+- [x] 3. Запустить `./gradlew :sample:session:desktopTest --tests '*SessionRouterSpec*' --tests '*SessionViewModelSpec*' --tests '*PaymentRouteSpec*' --tests '*PaymentResultSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:session:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе (`app-android` до задачи 16 не собирается: `MainActivity` передаёт удалённый `paymentLauncher`; блок целиком собирается после задачи 16)
 
 ### Задача 16: Android-приложение регистрирует оплату маршрутом
 - Создать: `sample/app-android/src/main/kotlin/io/github/nakulov/strata/sample/app/android/navigation/PaymentRouteContract.kt`
@@ -2103,7 +2109,7 @@
 
 Тест: не применим — в `sample/app-android` нет тестового набора; переходник только переводит типы и делегирует `PaymentContract`, у которого есть `PaymentContractSpec`; путь целиком — ручная проверка на эмуляторе.
 
-- [ ] 1. `PaymentRouteContract.kt` (пакет `navigation`, рядом с регистрацией: `session` уже импортирует `navigation`, обратный импорт дал бы цикл — COM-PKG-3):
+- [x] 1. `PaymentRouteContract.kt` (пакет `navigation`, рядом с регистрацией: `session` уже импортирует `navigation`, обратный импорт дал бы цикл — COM-PKG-3):
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.navigation
 
@@ -2129,16 +2135,16 @@
       }
   }
   ```
-- [ ] 2. `DemoScreens.kt` — в `createDemoScreens` вместо `return Screens(…)`:
+- [x] 2. `DemoScreens.kt` — в `createDemoScreens` вместо `return Screens(…)`:
   ```kotlin
       // Чужие Activity — только в Android-приложении: общий код сессии видит лишь маршрут оплаты.
       val activityScreens = setOf(activity<PaymentRoute, PaymentResult>(contract = PaymentRouteContract()))
       return Screens(createHomeScreens(createHomeItems()) + sampleScreens + moduleScreens + activityScreens)
   ```
   импорты: `io.github.nakulov.strata.navigation.screen.activity`, `io.github.nakulov.strata.sample.session.main.router.PaymentResult`, `io.github.nakulov.strata.sample.session.main.router.PaymentRoute`.
-- [ ] 3. `MainActivity.kt` — удалить импорт `io.github.nakulov.strata.sample.payment.PaymentContract`, поле `paymentLauncher` с комментарием над ним (строки 35–39) и аргумент `paymentLauncher = { orderId -> paymentLauncher.launch(orderId) },` в `createRouter`.
-- [ ] 4. Запустить `./gradlew :sample:app-android:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит
+- [x] 3. `MainActivity.kt` — удалить импорт `io.github.nakulov.strata.sample.payment.PaymentContract`, поле `paymentLauncher` с комментарием над ним (строки 35–39) и аргумент `paymentLauncher = { orderId -> paymentLauncher.launch(orderId) },` в `createRouter`.
+- [x] 4. Запустить `./gradlew :sample:app-android:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит
 
 ### Задача 17: документация раскладки и сэмпла
 - Изменить: `docs/project/screen-layout.md:92` — SCREEN-4
@@ -2146,24 +2152,24 @@
 
 Тест: не применим — текст документации.
 
-- [ ] 1. `docs/project/screen-layout.md` — в SCREEN-4 пункт «Здесь же то, через что Router выходит за пределы стека…» заменить:
+- [x] 1. `docs/project/screen-layout.md` — в SCREEN-4 пункт «Здесь же то, через что Router выходит за пределы стека…» заменить:
   ```markdown
   - Здесь же то, через что Router выходит за пределы стека: маршрут и результат чужой Activity (`ResultRoute` и `NavigationResult`), формат её `Intent`. `ActivityResultContract` для маршрута регистрирует модуль, который собирает экраны, — `activity<R, O>(contract)`.
   ```
-- [ ] 2. `strata-screen/README.md` — пункт «Вторая Activity» заменить:
+- [x] 2. `strata-screen/README.md` — пункт «Вторая Activity» заменить:
   ```markdown
   - Вторая Activity — маршрут: Router открывает её `Push(PaymentRoute(order))`, ответ приходит в `onResult` Router
     Activity (`strata-navigation`, «Чужая Activity»). Закрывает её Router через `ActivityCloser`: `close()` —
     отмена, `close(resultIntent)` — результат; формат `resultIntent` — контракт приложения.
   ```
-- [ ] 3. Коммит
+- [x] 3. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-navigation:check :strata-screen:check :sample:session:check :sample:app-android:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `MainActivity` без лаунчера, `SessionRouter` открывает оплату `Push(PaymentRoute)` и получает `PaymentResult` в `onResult`
-- [ ] Крайние случаи обработаны: отмена оплаты — `PaymentResult(paidOrderId = null)` → `applyPayment(null)`; чужой результат — предупреждение по умолчанию
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам
-- [ ] Документация: `docs/project/screen-layout.md` (SCREEN-4), `strata-screen/README.md`
+- [x] Запустить `./gradlew :strata-navigation:check :strata-screen:check :sample:session:check :sample:app-android:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `MainActivity` без лаунчера, `SessionRouter` открывает оплату `Push(PaymentRoute)` и получает `PaymentResult` в `onResult`
+- [x] Крайние случаи обработаны: отмена оплаты — `PaymentResult(paidOrderId = null)` → `applyPayment(null)`; чужой результат — предупреждение по умолчанию
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам; доставка ответа после поворота и убийства процесса — ✋ вручную: нужен эмулятор, проверяет человек (сценарии 3 и 4 из «После завершения»)
+- [x] Документация: `docs/project/screen-layout.md` (SCREEN-4), `strata-screen/README.md`
 
 ## Открыто
 - Ответ Activity, пока её запись закрыта полноэкранным экраном (ссылка из `onNewIntent`): запись не в композиции, лаунчер снят с регистрации; предполагаю, ответ ждёт в `ActivityResultRegistry` и придёт, когда экраны сверху закроют — пользователь — после ручной проверки (сценарий 5): подтвердится — фраза в README «Чужая Activity» и KDoc `activity` через PR («Решено в работе»); не подтвердится — новый круг обсуждения дизайна.
