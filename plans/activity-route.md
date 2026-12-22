@@ -200,7 +200,7 @@
 - PR 5: оплата в сэмпле открывается маршрутом
   - [x] Задача 15: SessionRouter открывает оплату маршрутом
   - [x] Задача 16: Android-приложение регистрирует оплату маршрутом
-  - [ ] Задача 17: документация раскладки и сэмпла
+  - [x] Задача 17: документация раскладки и сэмпла
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -2152,17 +2152,17 @@
 
 Тест: не применим — текст документации.
 
-- [ ] 1. `docs/project/screen-layout.md` — в SCREEN-4 пункт «Здесь же то, через что Router выходит за пределы стека…» заменить:
+- [x] 1. `docs/project/screen-layout.md` — в SCREEN-4 пункт «Здесь же то, через что Router выходит за пределы стека…» заменить:
   ```markdown
   - Здесь же то, через что Router выходит за пределы стека: маршрут и результат чужой Activity (`ResultRoute` и `NavigationResult`), формат её `Intent`. `ActivityResultContract` для маршрута регистрирует модуль, который собирает экраны, — `activity<R, O>(contract)`.
   ```
-- [ ] 2. `strata-screen/README.md` — пункт «Вторая Activity» заменить:
+- [x] 2. `strata-screen/README.md` — пункт «Вторая Activity» заменить:
   ```markdown
   - Вторая Activity — маршрут: Router открывает её `Push(PaymentRoute(order))`, ответ приходит в `onResult` Router
     Activity (`strata-navigation`, «Чужая Activity»). Закрывает её Router через `ActivityCloser`: `close()` —
     отмена, `close(resultIntent)` — результат; формат `resultIntent` — контракт приложения.
   ```
-- [ ] 3. Коммит
+- [x] 3. Коммит
 
 ### Приёмка
 - [ ] Запустить `./gradlew :strata-navigation:check :strata-screen:check :sample:session:check :sample:app-android:check` — `BUILD SUCCESSFUL`
