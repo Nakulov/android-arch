@@ -187,7 +187,7 @@
   - [x] Задача 7: StrataActivity передаёт результат хоста в Router
   - [x] Приёмка
 - PR 3: запись закрывается с результатом не только с вершины
-  - [ ] Задача 8: снятие одной записи из середины стека
+  - [x] Задача 8: снятие одной записи из середины стека
   - [ ] Задача 9: закрытие записи по id
   - [ ] Задача 10: запись закрывает себя из композиции
   - [ ] Приёмка
@@ -959,7 +959,7 @@
 
 Новый код.
 
-- [ ] 1. Тест.
+- [x] 1. Тест.
   `PopReducerSpecData.kt` — константа к остальным и функция в конец:
   ```kotlin
   const val POP_CLOSED_INDEX = 1
@@ -990,7 +990,7 @@
           }
       }
   ```
-- [ ] 2. Минимальный код в `PopReducer.kt` — после `popTo`:
+- [x] 2. Минимальный код в `PopReducer.kt` — после `popTo`:
   ```kotlin
       // Снимает одну запись, где бы она ни была в стеке: экраны над ней остаются. Получатель — как у Pop: открывший,
       // хост или запись под ней. Индекс 0 сюда не приходит: его отклоняет CommandReducer.closeEntry.
@@ -1011,9 +1011,9 @@
           )
       }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*PopReducerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*PopReducerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 9: закрытие записи по id
 - Изменить: `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/command/CommandReducer.kt` — `closeEntry`

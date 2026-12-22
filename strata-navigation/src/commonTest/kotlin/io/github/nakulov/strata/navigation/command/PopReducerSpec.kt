@@ -144,4 +144,17 @@ class PopReducerSpec : BehaviorSpec({
             reducer.pop(target, makePopPickedResult())
         }
     }
+    withGivens(
+        nameFn = { case -> "закрытие записи: ${case.arg1}" },
+        case(arg1 = makePopHomePickerItemStack(), arg2 = makeApplied(makePopHomeWithResultItemStack())),
+        case(arg1 = makePopHostPickerStack(), arg2 = makePopHostDeliveredApplied()),
+    ) { entries, expected ->
+        shouldReturnTest(expected) {
+            reducer.dropEntry(
+                target = makeRootTarget(entries),
+                index = POP_CLOSED_INDEX,
+                result = makePopPickedResult(),
+            )
+        }
+    }
 })
