@@ -237,6 +237,34 @@ class StrataScreenSpec : BehaviorSpec({
             }
         }
     }
+    given(name = "два экрана с разными ViewModel в одной записи") {
+        val feature = ScreenTestFeature(initialCount = SCREEN_INITIAL_COUNT)
+        val holder = makeTwoScreensHolder(
+            NoNavigationScreen(feature, nextCount = SCREEN_RESULT_COUNT),
+            makeTestScreen(events),
+            navigationLogger,
+        )
+        `when` {
+            runComposeUiTest {
+                setTestHost(
+                    holder,
+                    logger,
+                    isShown,
+                )
+                waitForIdle()
+                isShown.value = false
+                waitForIdle()
+            }
+            then {
+                // Показ соседнего экрана не заменяет показ этого: видимость у каждой ViewModel своя.
+                verifySequence {
+                    events.onCreate(count = SCREEN_INITIAL_COUNT)
+                    events.onVisible(VisibilityReason.Navigation)
+                    events.onHidden(VisibilityReason.Navigation)
+                }
+            }
+        }
+    }
     given(name = "хранилище записи с фичами экрана") {
         val keysConsumer = mockk<(Set<String>) -> Unit>(relaxed = true)
         val holder = makeProbedTestHolder(makeTestScreen(events), keysConsumer, navigationLogger)
