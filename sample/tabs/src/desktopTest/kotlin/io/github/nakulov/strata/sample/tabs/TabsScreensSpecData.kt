@@ -23,7 +23,6 @@ const val OPEN_NOTE_TEXT = "Заметка"
 const val NOTE_TEXT = "Заметка поверх вкладок"
 const val CLOSE_NOTE_TEXT = "Закрыть"
 
-const val TABS_ROUTE_RESOURCE = "tabs/tabs_route.json"
 const val PAGE_ROUTE_RESOURCE = "tabs/page_route.json"
 const val NOTE_ROUTE_RESOURCE = "tabs/note_route.json"
 
