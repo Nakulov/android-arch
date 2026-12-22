@@ -11,6 +11,8 @@ import io.github.nakulov.strata.navigation.TestRoute
 import io.github.nakulov.strata.navigation.holder.NavigationHolder
 import io.github.nakulov.strata.navigation.holder.NavigationResultReceiver
 import io.github.nakulov.strata.navigation.holder.Navigator
+import io.github.nakulov.strata.navigation.host.transition.EntrySnapshot
+import io.github.nakulov.strata.navigation.host.transition.EntrySnapshotKey
 import io.github.nakulov.strata.navigation.makeFeedEntry
 import io.github.nakulov.strata.navigation.makeHomeEntry
 import io.github.nakulov.strata.navigation.makeItemEntry
@@ -50,6 +52,14 @@ class HostEntryFactorySpec : BehaviorSpec({
     ) {
         entryFactory.createNavEntry(makeEntryFactoryEntry(), makeEntryFactoryState())
             .metadata[ENTRY_FACTORY_PRESENTATION_KEY]
+    }
+
+    shouldReturnTest<Any?>(
+        expected = EntrySnapshot(state = makeEntryFactoryState(), entryId = ENTRY_FACTORY_ID),
+        options = TestOptions(name = "снимок записи и дерева — в её метаданных"),
+    ) {
+        entryFactory.createNavEntry(makeEntryFactoryEntry(), makeEntryFactoryState())
+            .metadata[EntrySnapshotKey]
     }
 
     withGivens(

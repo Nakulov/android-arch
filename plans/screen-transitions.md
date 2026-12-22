@@ -112,7 +112,7 @@ PR 3:
   - [x] Задача 1: перенести `StrataTransitions` в пакет `screen`
   - [x] Приёмка
 - PR 2: хост показывает переход, заданный в `ScreenFactory`
-  - [ ] Задача 2: запись хоста несёт снимок дерева
+  - [x] Задача 2: запись хоста несёт снимок дерева
   - [ ] Задача 3: держатель считает дерево после «назад»
   - [ ] Задача 4: переход выбирается по двум снимкам
   - [ ] Задача 5: хост показывает выбранный переход
@@ -177,7 +177,7 @@ PR 3:
 - Создать: `NAV_CT/host/transition/EntrySnapshotSpec.kt`
 - Изменить: `NAV_CT/host/HostEntryFactorySpec.kt:42`
 
-- [ ] 1. Тест: `EntrySnapshotSpec.kt` — какая запись пропала:
+- [x] 1. Тест: `EntrySnapshotSpec.kt` — какая запись пропала:
   ```kotlin
   package io.github.nakulov.strata.navigation.host.transition
 
@@ -258,7 +258,7 @@ PR 3:
               .metadata[EntrySnapshotKey]
       }
   ```
-- [ ] 2. Минимальный код. `EntrySnapshot.kt`:
+- [x] 2. Минимальный код. `EntrySnapshot.kt`:
   ```kotlin
   package io.github.nakulov.strata.navigation.host.transition
 
@@ -297,9 +297,9 @@ PR 3:
               put(EntrySnapshotKey, EntrySnapshot(state = state, entryId = entry.id))
           }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*EntrySnapshotSpec*' --tests '*HostEntryFactorySpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Запись хоста хранит снимок дерева» — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*EntrySnapshotSpec*' --tests '*HostEntryFactorySpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Запись хоста хранит снимок дерева» — тест и код вместе
 
 ### Задача 3: держатель считает дерево после «назад»
 - Изменить: `NAV/holder/NavigationHolder.kt:112` — `findStateAfterBack`

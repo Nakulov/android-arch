@@ -8,6 +8,8 @@ import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.runtime.metadata
 import io.github.nakulov.strata.navigation.Route
 import io.github.nakulov.strata.navigation.holder.NavigationHolder
+import io.github.nakulov.strata.navigation.host.transition.EntrySnapshot
+import io.github.nakulov.strata.navigation.host.transition.EntrySnapshotKey
 import io.github.nakulov.strata.navigation.screen.LocalEntryCloseConsumer
 import io.github.nakulov.strata.navigation.screen.LocalParentStoreOwner
 import io.github.nakulov.strata.navigation.tree.NavigationState
@@ -36,6 +38,7 @@ internal class HostEntryFactory(
         val hostMetadata = metadata {
             put(NavigatorKey, navigator)
             put(StackKey, state.requireAddress(entry.id))
+            put(EntrySnapshotKey, EntrySnapshot(state = state, entryId = entry.id))
         }
         val isContainer = entry.container != null
         return NavEntry(
