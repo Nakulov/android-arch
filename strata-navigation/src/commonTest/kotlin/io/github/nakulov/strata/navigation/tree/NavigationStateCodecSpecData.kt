@@ -11,6 +11,7 @@ const val CODEC_RESOURCE = "codec/state.json"
 const val CODEC_TABS_RESOURCE = "codec/tabs_state.json"
 const val CODEC_OPENER_RESOURCE = "codec/opener_state.json"
 const val CODEC_PICKER_ID = "picker"
+const val CODEC_HOST_RESULT_RESOURCE = "codec/host_result_state.json"
 
 fun makeCodecScreens(): Screens {
     return Screens(
@@ -49,5 +50,13 @@ fun makeCodecOpenerState(): NavigationState {
                 openerId = HOME_ID,
             ),
         ),
+    )
+}
+
+// Результат экрана, открытого командой держателя, ждёт хоста: сохраняется с деревом.
+fun makeCodecHostResultState(): NavigationState {
+    return NavigationState(
+        root = listOf(StackEntry(id = HOME_ID, route = TestRoute.Home)),
+        hostResult = TestResult.Picked(id = ITEM_KEY),
     )
 }

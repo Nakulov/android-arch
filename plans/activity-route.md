@@ -176,12 +176,12 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: результат экрана, открытого Push держателя, ждёт хоста
-  - [ ] Задача 1: спеки экрана открывают экраны навигатором экрана
-  - [ ] Задача 2: дерево хранит результат хоста
-  - [ ] Задача 3: снятие записи отдаёт результат хосту
-  - [ ] Задача 4: Push держателя открывает новую запись от имени хоста
-  - [ ] Задача 5: держатель отдаёт результат хоста
-  - [ ] Приёмка
+  - [x] Задача 1: спеки экрана открывают экраны навигатором экрана
+  - [x] Задача 2: дерево хранит результат хоста
+  - [x] Задача 3: снятие записи отдаёт результат хосту
+  - [x] Задача 4: Push держателя открывает новую запись от имени хоста
+  - [x] Задача 5: держатель отдаёт результат хоста
+  - [x] Приёмка
 - PR 2: Router Activity получает результат хоста
   - [ ] Задача 6: результат хоста забирается, пока Activity видна
   - [ ] Задача 7: StrataActivity передаёт результат хоста в Router
@@ -218,11 +218,11 @@
 
 Правка только тестов, поведение кода не меняется: спеки зелёные до и после. Зачем: после задачи 4 результат экрана, открытого `holder.execute(Push)`, уходит хосту, и эти два случая перестали бы проверять доставку экрану.
 
-- [ ] 1. `TestViewTexts.kt` — после `SCREEN_OPEN_LABEL`:
+- [x] 1. `TestViewTexts.kt` — после `SCREEN_OPEN_LABEL`:
   ```kotlin
   const val SCREEN_NEXT_LABEL = "Открыть следующий"
   ```
-- [ ] 2. `TestView.kt` — в `Column` после кнопки `SCREEN_OPEN_LABEL` и функция под `createOpenPicker`:
+- [x] 2. `TestView.kt` — в `Column` после кнопки `SCREEN_OPEN_LABEL` и функция под `createOpenPicker`:
   ```kotlin
               BasicText(
                   text = SCREEN_NEXT_LABEL,
@@ -234,7 +234,7 @@
           return ScreenTestNews.Opened(command = NavigationCommand.Push(route = ScreenTestRoute.Next))
       }
   ```
-- [ ] 3. `TestContainerView.kt` — в `Column` после кнопки `CONTAINER_SELECT_LABEL` и функция под `createSelectSecondTab` (вкладки в `makeContainerHolder` — `BasicText`, подпись `SCREEN_OPEN_LABEL` не повторяется):
+- [x] 3. `TestContainerView.kt` — в `Column` после кнопки `CONTAINER_SELECT_LABEL` и функция под `createSelectSecondTab` (вкладки в `makeContainerHolder` — `BasicText`, подпись `SCREEN_OPEN_LABEL` не повторяется):
   ```kotlin
               BasicText(
                   text = SCREEN_OPEN_LABEL,
@@ -246,19 +246,19 @@
           return ScreenTestNews.Opened(command = NavigationCommand.Push(route = ScreenTestRoute.Picker))
       }
   ```
-- [ ] 4. `StrataScreenSpec.kt` — в given «результат полноэкранного экрана при возврате» строку 128 `holder.execute(NavigationCommand.Push(route = ScreenTestRoute.Next))` заменить (строки 154 и 198 не трогать — там результата нет):
+- [x] 4. `StrataScreenSpec.kt` — в given «результат полноэкранного экрана при возврате» строку 128 `holder.execute(NavigationCommand.Push(route = ScreenTestRoute.Next))` заменить (строки 154 и 198 не трогать — там результата нет):
   ```kotlin
                   onNodeWithText(SCREEN_NEXT_LABEL).performClick()
   ```
   импорт: `import io.github.nakulov.strata.screen.fixture.view.SCREEN_NEXT_LABEL`.
-- [ ] 5. `StrataContainerScreenSpec.kt` — в given «диалог над контейнером закрыт с результатом» строку 94 `holder.execute(NavigationCommand.Push(route = ScreenTestRoute.Picker))` заменить:
+- [x] 5. `StrataContainerScreenSpec.kt` — в given «диалог над контейнером закрыт с результатом» строку 94 `holder.execute(NavigationCommand.Push(route = ScreenTestRoute.Picker))` заменить:
   ```kotlin
                   onNodeWithText(SCREEN_OPEN_LABEL).performClick()
   ```
   импорт: `import io.github.nakulov.strata.screen.fixture.view.SCREEN_OPEN_LABEL`.
-- [ ] 6. Запустить `./gradlew :strata-screen:desktopTest --tests '*StrataScreenSpec*' --tests '*StrataContainerScreenSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 7. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 8. Коммит
+- [x] 6. Запустить `./gradlew :strata-screen:desktopTest --tests '*StrataScreenSpec*' --tests '*StrataContainerScreenSpec*'` — `BUILD SUCCESSFUL`
+- [x] 7. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 8. Коммит
 
 ### Задача 2: дерево хранит результат хоста
 - Изменить: `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/tree/NavigationState.kt:21`
@@ -266,7 +266,7 @@
 - Создать: `strata-navigation/src/commonTest/resources/codec/host_result_state.json`
 - Изменить (порождённые): `strata-navigation/api/android/strata-navigation.api`, `strata-navigation/api/desktop/strata-navigation.api`
 
-- [ ] 1. Тест: образец с `host_result` разбирается и записывается.
+- [x] 1. Тест: образец с `host_result` разбирается и записывается.
   `NavigationStateCodecSpecData.kt` — константа к остальным и функция в конец:
   ```kotlin
   const val CODEC_HOST_RESULT_RESOURCE = "codec/host_result_state.json"
@@ -302,7 +302,7 @@
     }
   }
   ```
-- [ ] 2. Минимальный код: поле `hostResult` в `NavigationState.kt` — KDoc класса и конструктор:
+- [x] 2. Минимальный код: поле `hostResult` в `NavigationState.kt` — KDoc класса и конструктор:
   ```kotlin
    * @property root корневой стек снизу вверх; последняя запись — верхний экран
    * @property hostResult результат экрана, открытого командой `Push` держателя, который Router Activity или окна ещё
@@ -318,10 +318,10 @@
   ) {
   ```
   импорт: `import io.github.nakulov.strata.navigation.NavigationResult`.
-- [ ] 3. Запустить `./gradlew :strata-navigation:updateKotlinAbi` — `BUILD SUCCESSFUL`, в дампах `api/android` и `api/desktop` новые `getHostResult`, `component2`, `copy`
-- [ ] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationStateCodecSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и дампы вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:updateKotlinAbi` — `BUILD SUCCESSFUL`, в дампах `api/android` и `api/desktop` новые `getHostResult`, `component2`, `copy`
+- [x] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationStateCodecSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и дампы вместе
 
 ### Задача 3: снятие записи отдаёт результат хосту
 - Изменить: `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/command/PopReducer.kt:22`
@@ -329,7 +329,7 @@
 
 Изменение поведения: запись с `openerId = "strata.host"` сейчас ищет открывшего в дереве и отдаёт результат с предупреждением `RESULT_OPENER_GONE`. Константа хоста нужна тесту — она вводится первым шагом.
 
-- [ ] 1. Константа хоста в companion `PopReducer` (тест без неё не компилируется; поведение не меняет):
+- [x] 1. Константа хоста в companion `PopReducer` (тест без неё не компилируется; поведение не меняет):
   ```kotlin
       companion object {
 
@@ -341,7 +341,7 @@
           const val HOST_OPENER_ID = "strata.host"
       }
   ```
-- [ ] 2. Падающий тест.
+- [x] 2. Падающий тест.
   `PopReducerSpecData.kt` — константа к остальным и функции в конец (импорты `StackAddress`, `StackTarget`):
   ```kotlin
   const val HOST_RESULT_REPLACED_MESSAGE =
@@ -395,8 +395,8 @@
           }
       }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*PopReducerSpec*'` — падает на проверке: `expected:<Applied(state=NavigationState(root=[…home…], hostResult=Picked(id=7)), warnings=[])> but was:<Applied(state=NavigationState(root=[…home…], hostResult=null), warnings=[Результат экрана, открытого OnTop: открывшего нет в дереве — результат не доставлен])>`
-- [ ] 4. Минимальный код в `PopReducer.kt`.
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*PopReducerSpec*'` — падает на проверке: `expected:<Applied(state=NavigationState(root=[…home…], hostResult=Picked(id=7)), warnings=[])> but was:<Applied(state=NavigationState(root=[…home…], hostResult=null), warnings=[Результат экрана, открытого OnTop: открывшего нет в дереве — результат не доставлен])>`
+- [x] 4. Минимальный код в `PopReducer.kt`.
   Константа к остальным:
   ```kotlin
   private const val HOST_RESULT_REPLACED =
@@ -438,9 +438,9 @@
           return Reduction.Applied(state = state.copy(hostResult = result), warnings = warnings)
       }
   ```
-- [ ] 5. Запустить `./gradlew :strata-navigation:desktopTest --tests '*PopReducerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 6. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит — тест и код вместе
+- [x] 5. Запустить `./gradlew :strata-navigation:desktopTest --tests '*PopReducerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 6. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит — тест и код вместе
 
 ### Задача 4: Push держателя открывает новую запись от имени хоста
 - Изменить: `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/command/CommandReducer.kt:67` — `reduceFromHost`, `reduceStack`, `push`, `reusesEntry`
@@ -451,7 +451,7 @@
 
 Новый код (`reduceFromHost` нет — тест не компилируется).
 
-- [ ] 1. Тест.
+- [x] 1. Тест.
   `CommandReducerSpec.kt` — после случая `"SelectTab"` (импорт `io.github.nakulov.strata.navigation.command.IfExists` не нужен — тот же пакет):
   ```kotlin
       shouldReturnTest(expected = makeFirstApplied(), options = TestOptions(name = "Push держателя — открывший хост")) {
@@ -507,7 +507,7 @@
           } returns makeHolderRejected()
   ```
   `NavigationHolderSpecData.kt` — удалить `makeHolderRootTarget()` и ставшие лишними импорты `StackAddress`, `StackTarget`.
-- [ ] 2. Минимальный код в `CommandReducer.kt` — вместо `reduceAt` и `reduceSequence`:
+- [x] 2. Минимальный код в `CommandReducer.kt` — вместо `reduceAt` и `reduceSequence`:
   ```kotlin
       // Команда держателя: новый экран, открытый ею, отдаёт результат хосту — Router Activity или окна.
       fun reduceFromHost(state: NavigationState, command: NavigationCommand.StackCommand): Reduction {
@@ -538,26 +538,35 @@
                   command,
                   isFromHost,
               )
+
               is NavigationCommand.Replace -> pushReducer.replace(target, command)
+
               is NavigationCommand.NewStack -> pushReducer.newStack(target, command)
+
               is NavigationCommand.Pop -> popReducer.pop(target, command.result)
+
               is NavigationCommand.PopTo -> popReducer.popTo(target, command)
+
               is NavigationCommand.SelectTab -> tabReducer.selectTab(target, command.tab)
+
               is NavigationCommand.Sequence -> reduceSequence(
                   target,
                   command,
                   isFromHost,
               )
+
               is NavigationCommand.OnParent -> reduceStack(
                   findParent(target),
                   command.command,
                   isFromHost,
               )
+
               is NavigationCommand.OnRoot -> reduceStack(
                   target.copy(address = StackAddress.Root),
                   command.command,
                   isFromHost,
               )
+
               is NavigationCommand.OnChild -> reduceStack(
                   findChild(target),
                   command.command,
@@ -603,6 +612,7 @@
                           isFromHost,
                       ),
                   )
+
                   is Reduction.Rejected -> reduction
               }
           }
@@ -634,9 +644,9 @@
    * открыт командой `Push` держателя, результат получит Router Activity или окна. `null` — экран открыт обычной
    * командой экрана
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*CommandReducerSpec*' --tests '*NavigationHolderSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL` (публичный API не меняется — дампы те же)
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*CommandReducerSpec*' --tests '*NavigationHolderSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL` (публичный API не меняется — дампы те же)
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 5: держатель отдаёт результат хоста
 - Изменить: `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/holder/NavigationHolder.kt` — `createHostResultReceiver`, `takeHostResult`
@@ -645,7 +655,7 @@
 
 Новый код. Один given на оба свойства приёмника: класс спеки около 190 строк, лимит KT-CLASS-10 — 250, задачи 5 и 9 вместе добавляют около 45.
 
-- [ ] 1. Тест.
+- [x] 1. Тест.
   `NavigationHolderSpecData.kt` — в конец:
   ```kotlin
   fun makeHolderHostResultState(): NavigationState {
@@ -683,7 +693,7 @@
           }
       }
   ```
-- [ ] 2. Минимальный код в `NavigationHolder.kt`.
+- [x] 2. Минимальный код в `NavigationHolder.kt`.
   KDoc `execute`, раздел «Как работает»:
   ```kotlin
        * Результат нового экрана, открытого командой `Push`, получает не экран под ним, а Router Activity или окна. Его
@@ -723,15 +733,15 @@
           return result
       }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:updateKotlinAbi` — `BUILD SUCCESSFUL`, в дампах новый `createHostResultReceiver`
-- [ ] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationHolderSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и дампы вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:updateKotlinAbi` — `BUILD SUCCESSFUL`, в дампах новый `createHostResultReceiver`
+- [x] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationHolderSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и дампы вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-navigation:check :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: результат нового экрана, открытого `holder.execute(Push)` (и внутри `Sequence`), лежит в `hostResult`, приёмник хоста отдаёт его один раз; результат экрана, открытого навигатором экрана, — экрану под ним
-- [ ] Крайние случаи обработаны: новый результат хоста поверх незабранного — предупреждение; `Push(PopTo | MoveToTop)` держателя на открытый экран не меняет его открывшего; `hostResult` переживает кодек
+- [x] Запустить `./gradlew :strata-navigation:check :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: результат нового экрана, открытого `holder.execute(Push)` (и внутри `Sequence`), лежит в `hostResult`, приёмник хоста отдаёт его один раз; результат экрана, открытого навигатором экрана, — экрану под ним
+- [x] Крайние случаи обработаны: новый результат хоста поверх незабранного — предупреждение; `Push(PopTo | MoveToTop)` держателя на открытый экран не меняет его открывшего; `hostResult` переживает кодек
 
 ## PR 2: Router Activity получает результат хоста
 **Объём:** `strata-screen` — эффект, его спека, `StrataActivity`, KDoc `Router`, исключение Kover, README; `strata-navigation/README.md`; ≈ 7 файлов

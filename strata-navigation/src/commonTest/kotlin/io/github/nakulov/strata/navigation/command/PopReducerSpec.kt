@@ -127,4 +127,21 @@ class PopReducerSpec : BehaviorSpec({
             ),
         )
     }
+    withGivens(
+        nameFn = { case -> "Pop экрана, открытого держателем: ${case.arg1}" },
+        case(
+            arg1 = "хост ничего не ждёт",
+            arg2 = makePopHostPickerTarget(),
+            arg3 = makePopHostDeliveredApplied(),
+        ),
+        case(
+            arg1 = "поверх незабранного",
+            arg2 = makePopHostWaitingTarget(),
+            arg3 = makePopHostReplacedApplied(),
+        ),
+    ) { name, target, expected ->
+        shouldReturnTest(expected, options = TestOptions(name)) {
+            reducer.pop(target, makePopPickedResult())
+        }
+    }
 })
