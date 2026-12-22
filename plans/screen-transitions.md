@@ -121,7 +121,7 @@ PR 3:
   - [x] Задача 6: параметр `transitions` у `screen`
   - [x] Задача 7: параметр `transitions` у `container`
   - [x] Задача 8: мастер в сэмпле открывается снизу
-  - [ ] Задача 9: страница в сэмпле вкладок открывается сбоку
+  - [x] Задача 9: страница в сэмпле вкладок открывается сбоку
   - [ ] Задача 10: README описывает свой переход
   - [ ] Приёмка
 
@@ -1430,7 +1430,7 @@ PR 3:
 - Изменить: `sample/tabs/src/desktopTest/kotlin/io/github/nakulov/strata/sample/tabs/TabsScreensSpec.kt`
 - Создать: `sample/tabs/src/desktopTest/kotlin/io/github/nakulov/strata/sample/tabs/BackInputEffect.kt` — подключение входа «назад»
 
-- [ ] 1. Падающий тест: жест «назад» на полпути сдвигает страницу вбок. `BackInputEffect.kt` — как в задаче 8, с пакетом `io.github.nakulov.strata.sample.tabs`.
+- [x] 1. Падающий тест: жест «назад» на полпути сдвигает страницу вбок. `BackInputEffect.kt` — как в задаче 8, с пакетом `io.github.nakulov.strata.sample.tabs`.
   В `TabsScreensSpec.kt` в конец спеки (те же импорты, что в задаче 8):
   ```kotlin
       given(name = "жест «назад» на глубине — страница уходит вбок") {
@@ -1471,8 +1471,8 @@ PR 3:
           }
       }
   ```
-- [ ] 2. Запустить `./gradlew :sample:tabs:desktopTest --tests '*TabsScreensSpec*'` — падает случай жеста на `shouldBeGreaterThan`: страница растворяется на месте, `left` не изменился. Случай «страница закрыта» зелёный: он держит прежнее поведение
-- [ ] 3. Минимальный код в `TabsScreens.kt` — импорты `androidx.compose.animation.ContentTransform`, `androidx.compose.animation.fadeIn`, `androidx.compose.animation.fadeOut`, `androidx.compose.animation.slideInHorizontally`, `androidx.compose.animation.slideOutHorizontally`, `androidx.compose.animation.togetherWith`, `io.github.nakulov.strata.navigation.screen.StrataTransitions`; страница:
+- [x] 2. Запустить `./gradlew :sample:tabs:desktopTest --tests '*TabsScreensSpec*'` — падает случай жеста на `shouldBeGreaterThan`: страница растворяется на месте, `left` не изменился. Случай «страница закрыта» зелёный: он держит прежнее поведение
+- [x] 3. Минимальный код в `TabsScreens.kt` — импорты `androidx.compose.animation.ContentTransform`, `androidx.compose.animation.fadeIn`, `androidx.compose.animation.fadeOut`, `androidx.compose.animation.slideInHorizontally`, `androidx.compose.animation.slideOutHorizontally`, `androidx.compose.animation.togetherWith`, `io.github.nakulov.strata.navigation.screen.StrataTransitions`; страница:
   ```kotlin
           screen<PageRoute>(transitions = createPageTransitions()) { route ->
   ```
@@ -1493,9 +1493,9 @@ PR 3:
       return fadeIn() togetherWith slideOutHorizontally(targetOffsetX = { fullWidth -> fullWidth })
   }
   ```
-- [ ] 4. Запустить `./gradlew :sample:tabs:desktopTest --tests '*TabsScreensSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :sample:tabs:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит: «Страница в сэмпле вкладок открывается сбоку» — тест и код вместе
+- [x] 4. Запустить `./gradlew :sample:tabs:desktopTest --tests '*TabsScreensSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :sample:tabs:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит: «Страница в сэмпле вкладок открывается сбоку» — тест и код вместе
 
 ### Задача 10: README описывает свой переход
 - Изменить: `strata-navigation/README.md:136`, `strata-navigation-adaptive/README.md:63`

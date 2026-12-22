@@ -3,9 +3,12 @@ package io.github.nakulov.strata.sample.tabs
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.runComposeUiTest
+import androidx.navigationevent.DirectNavigationEventInput
+import androidx.navigationevent.NavigationEvent
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
 import io.github.nakulov.strata.navigation.host.StrataNavHost
@@ -17,6 +20,7 @@ import io.github.nakulov.strata.navigation.test.testNavigationHolder
 import io.github.nakulov.strata.sample.tabs.shell.router.TabsRoute
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
+import io.kotest.matchers.comparables.shouldBeGreaterThan
 import io.mockk.mockk
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -160,6 +164,44 @@ class TabsScreensSpec : BehaviorSpec({
                 then {
                     onNodeWithText(NOTE_TEXT).assertDoesNotExist()
                     onNodeWithText(FIRST_ROOT_TEXT).assertExists()
+                }
+            }
+        }
+    }
+
+    given(name = "жест «назад» на глубине — страница уходит вбок") {
+        val backInput = DirectNavigationEventInput()
+        `when` {
+            runComposeUiTest {
+                setContent {
+                    BackInputEffect(backInput)
+                    StrataNavHost(holder)
+                }
+                onNodeWithText(DEEPER_TEXT).performClick()
+                waitForIdle()
+                val settledBounds = onNodeWithText(FIRST_DEEPER_TEXT).getUnclippedBoundsInRoot()
+                backInput.backStarted(NavigationEvent())
+                backInput.backProgressed(NavigationEvent(progress = 0.5f))
+                waitForIdle()
+                then {
+                    val draggedBounds = onNodeWithText(FIRST_DEEPER_TEXT).getUnclippedBoundsInRoot()
+                    draggedBounds.left shouldBeGreaterThan settledBounds.left
+                    onNodeWithText(FIRST_ROOT_TEXT).assertExists()
+                }
+            }
+        }
+    }
+
+    given(name = "«назад» на глубине — страница закрыта") {
+        `when` {
+            runComposeUiTest {
+                setContent { StrataNavHost(holder) }
+                onNodeWithText(DEEPER_TEXT).performClick()
+                runOnIdle { holder.back() }
+                waitForIdle()
+                then {
+                    onNodeWithText(FIRST_ROOT_TEXT).assertExists()
+                    onNodeWithText(FIRST_DEEPER_TEXT).assertDoesNotExist()
                 }
             }
         }
