@@ -167,7 +167,7 @@
 - PR 3: маршруты windows, tabs проверяются одним способом — образцом с фабрикой на маршрут
   - [x] Задача 9: `WindowsRoute` — образец вместо строки
   - [x] Задача 10: `DialogRoute` — образец вместо строки
-  - [ ] Задача 11: `PageRoute` (windows) — полиморфный образец вместо строки
+  - [x] Задача 11: `PageRoute` (windows) — полиморфный образец вместо строки
   - [ ] Задача 12: `TabsRoute` — фабрика на маршрут
   - [ ] Задача 13: `NoteRoute` — фабрика на маршрут
   - [ ] Задача 14: `PageRoute` (tabs) — фабрика на маршрут, общая фабрика убрана
@@ -940,7 +940,7 @@
 - Изменить: `sample/windows/src/desktopTest/kotlin/io/github/nakulov/strata/sample/windows/page/router/PageRouteSpecData.kt:3`
 - Изменить: `sample/windows/src/desktopTest/resources/windows/page_route.json`
 
-- [ ] 1. Тест: спека и данные целиком.
+- [x] 1. Тест: спека и данные целиком.
   `PageRouteSpec.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.windows.page.router
@@ -981,17 +981,17 @@
       }
   }
   ```
-- [ ] 2. Запустить `./gradlew :sample:windows:desktopTest --tests '*PageRouteSpec*'` — падает: в образце нет поля `type` — `shouldDecodeTest` не находит дискриминатор (`Class discriminator was missing`), `shouldEncodeTest` — лишний ключ `type`
-- [ ] 3. Минимальный код: образец `windows/page_route.json`:
+- [x] 2. Запустить `./gradlew :sample:windows:desktopTest --tests '*PageRouteSpec*'` — падает: в образце нет поля `type` — `shouldDecodeTest` не находит дискриминатор (`Class discriminator was missing`), `shouldEncodeTest` — лишний ключ `type`
+- [x] 3. Минимальный код: образец `windows/page_route.json`:
   ```json
   {
     "type": "windows_page",
     "number": 2
   }
   ```
-- [ ] 4. Запустить `./gradlew :sample:windows:desktopTest --tests '*PageRouteSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :sample:windows:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — спека, данные, образец вместе
+- [x] 4. Запустить `./gradlew :sample:windows:desktopTest --tests '*PageRouteSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :sample:windows:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — спека, данные, образец вместе
 
 ### Задача 12: `TabsRoute` — фабрика на маршрут
 - Изменить: `sample/tabs/src/desktopTest/kotlin/io/github/nakulov/strata/sample/tabs/shell/router/TabsRouteSpec.kt`
