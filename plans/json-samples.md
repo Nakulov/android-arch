@@ -165,7 +165,7 @@
   - [x] Задача 8: шаги мастера проверяются образцом
   - [x] Приёмка
 - PR 3: маршруты windows, tabs проверяются одним способом — образцом с фабрикой на маршрут
-  - [ ] Задача 9: `WindowsRoute` — образец вместо строки
+  - [x] Задача 9: `WindowsRoute` — образец вместо строки
   - [ ] Задача 10: `DialogRoute` — образец вместо строки
   - [ ] Задача 11: `PageRoute` (windows) — полиморфный образец вместо строки
   - [ ] Задача 12: `TabsRoute` — фабрика на маршрут
@@ -828,7 +828,7 @@
 - Создать: `sample/windows/src/desktopTest/resources/windows/windows_route.json`
 
 Рефакторинг теста без изменения поведения кода — как новый код.
-- [ ] 1. Тест: спека целиком заменяется.
+- [x] 1. Тест: спека целиком заменяется.
   `WindowsRouteSpec.kt`:
   ```kotlin
   package io.github.nakulov.strata.sample.windows.main.router
@@ -869,15 +869,15 @@
       }
   }
   ```
-- [ ] 2. Минимальный код: образец `windows/windows_route.json`:
+- [x] 2. Минимальный код: образец `windows/windows_route.json`:
   ```json
   {
     "type": "windows_home"
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:windows:desktopTest --tests '*WindowsRouteSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:windows:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — спека, данные, образец вместе
+- [x] 3. Запустить `./gradlew :sample:windows:desktopTest --tests '*WindowsRouteSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:windows:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — спека, данные, образец вместе
 
 ### Задача 10: `DialogRoute` — образец вместо строки
 - Изменить: `sample/windows/src/desktopTest/kotlin/io/github/nakulov/strata/sample/windows/dialog/router/DialogRouteSpec.kt`
