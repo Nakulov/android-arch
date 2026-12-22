@@ -66,7 +66,8 @@ public class NavigationHolder internal constructor(
      * @param command команда; [NavigationCommand.OnSelf] и [NavigationCommand.OnTop] не подходят, им нужен
      * экран-источник
      * @return выполнена ли команда
-     * @throws IllegalStateException если команде не подходит стек: например, `SelectTab`, когда на вершине не контейнер
+     * @throws IllegalStateException если команде не подходит стек: например, `SelectTab`, когда на вершине не
+     * контейнер. Или `Replace` либо `NewStack` открывают чужую Activity
      * @throws IllegalArgumentException если `NewStack` пуст или вкладки нет в контейнере
      */
     public fun execute(command: NavigationCommand.StackCommand): CommandResult {
