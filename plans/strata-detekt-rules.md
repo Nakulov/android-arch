@@ -101,7 +101,7 @@ PR 2 — 5 файлов:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: Модуль с правилами собирается и публикуется
-  - [ ] Задача 1: Публикация `strata-*` настроена в одном плагине
+  - [x] Задача 1: Публикация `strata-*` настроена в одном плагине
   - [ ] Задача 2: Тело у наследника `Feature` — нарушение
   - [ ] Задача 3: Не ровно один маркер у действия — нарушение
   - [ ] Задача 4: detekt находит набор и включает его сам
@@ -123,7 +123,7 @@ PR 2 — 5 файлов:
 
 Тест: не применим — скрипты сборки без логики; проверка — публикация модуля.
 
-- [ ] 1. Создать `strata.publishing.gradle.kts`:
+- [x] 1. Создать `strata.publishing.gradle.kts`:
 ```kotlin
 import io.github.nakulov.strata.buildlogic.config.StrataBuild
 
@@ -152,7 +152,7 @@ publishing {
     }
 }
 ```
-- [ ] 2. Заменить `strata.library.gradle.kts` целиком:
+- [x] 2. Заменить `strata.library.gradle.kts` целиком:
 ```kotlin
 import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
 
@@ -175,8 +175,8 @@ tasks.check {
     dependsOn("checkLegacyAbi")
 }
 ```
-- [ ] 3. Запустить `./gradlew :strata-core:check :strata-core:publishToMavenLocal --parallel` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит
+- [x] 3. Запустить `./gradlew :strata-core:check :strata-core:publishToMavenLocal --parallel` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит
 
 ### Задача 2: Тело у наследника `Feature` — нарушение
 - Создать: `build-logic/convention/src/main/kotlin/strata.jvm.library.gradle.kts` — модуль на Kotlin JVM
