@@ -153,11 +153,11 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: образцы JSON в сэмплах counter, sheet
-  - [ ] Задача 1: маршруты counter проверяются образцом
-  - [ ] Задача 2: `CounterSaved` проверяется образцом
-  - [ ] Задача 3: маршруты sheet проверяются образцом
-  - [ ] Задача 4: `SheetHomeSaved` проверяется образцом
-  - [ ] Приёмка
+  - [x] Задача 1: маршруты counter проверяются образцом
+  - [x] Задача 2: `CounterSaved` проверяется образцом
+  - [x] Задача 3: маршруты sheet проверяются образцом
+  - [x] Задача 4: `SheetHomeSaved` проверяется образцом
+  - [x] Приёмка
 - PR 2: образцы JSON в сэмплах palette, wizard; спека фичи палитры
   - [ ] Задача 5: `PaletteRoute` проверяется образцом
   - [ ] Задача 6: `PaletteFeatureSpec`
@@ -194,7 +194,7 @@
 - Создать: `sample/counter/src/desktopTest/kotlin/io/github/nakulov/strata/sample/counter/picker/router/CounterPickerRouteSpec.kt`, `CounterPickerRouteSpecData.kt`
 - Создать: `sample/counter/src/desktopTest/resources/counter/counter_picker_route.json`
 
-- [ ] 1. Тест: спеки и данные двух маршрутов; зависимости `desktopTest`.
+- [x] 1. Тест: спеки и данные двух маршрутов; зависимости `desktopTest`.
   `sample/counter/build.gradle.kts` — в блоке `getByName(/* name = */ "desktopTest").dependencies`:
   ```kotlin
           getByName(/* name = */ "desktopTest").dependencies {
@@ -288,7 +288,7 @@
       }
   }
   ```
-- [ ] 2. Минимальный код: образцы.
+- [x] 2. Минимальный код: образцы.
   `counter/counter_route.json`:
   ```json
   {
@@ -301,16 +301,16 @@
     "type": "counter_picker"
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:counter:desktopTest --tests '*CounterRouteSpec*' --tests '*CounterPickerRouteSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:counter:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — спеки, данные, образцы, сборка вместе
+- [x] 3. Запустить `./gradlew :sample:counter:desktopTest --tests '*CounterRouteSpec*' --tests '*CounterPickerRouteSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:counter:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — спеки, данные, образцы, сборка вместе
 
 ### Задача 2: `CounterSaved` проверяется образцом
 - Изменить: `sample/counter/src/desktopTest/kotlin/io/github/nakulov/strata/sample/counter/main/feature/counter/saving/CounterSaverSpec.kt`
 - Создать: `sample/counter/src/desktopTest/kotlin/io/github/nakulov/strata/sample/counter/main/feature/counter/saving/CounterSaverSpecData.kt` — путь образца
 - Создать: `sample/counter/src/desktopTest/resources/counter/counter_saved.json`
 
-- [ ] 1. Тест: блок `withJson` в конец спеки, импорт `io.github.nakulov.kotestkit.serialization.withJson` — между `io.github.nakulov.kotestkit.TestOptions` и `io.github.nakulov.kotestkit.shouldReturnTest`.
+- [x] 1. Тест: блок `withJson` в конец спеки, импорт `io.github.nakulov.kotestkit.serialization.withJson` — между `io.github.nakulov.kotestkit.TestOptions` и `io.github.nakulov.kotestkit.shouldReturnTest`.
   ```kotlin
       // Сохранённое состояние переживает смену версии: смена имени поля потеряла бы счёт.
       withJson {
@@ -325,15 +325,15 @@
 
   const val COUNTER_SAVED_RESOURCE = "counter/counter_saved.json"
   ```
-- [ ] 2. Минимальный код: образец `counter/counter_saved.json`:
+- [x] 2. Минимальный код: образец `counter/counter_saved.json`:
   ```json
   {
     "count": 3
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:counter:desktopTest --tests '*CounterSaverSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:counter:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — спека и образец вместе
+- [x] 3. Запустить `./gradlew :sample:counter:desktopTest --tests '*CounterSaverSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:counter:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — спека и образец вместе
 
 ### Задача 3: маршруты sheet проверяются образцом
 - Изменить: `sample/sheet/build.gradle.kts` — тестовые зависимости
@@ -342,7 +342,7 @@
 - Создать: `sample/sheet/src/desktopTest/kotlin/io/github/nakulov/strata/sample/sheet/counter/router/SheetRouteSpec.kt`, `SheetRouteSpecData.kt`
 - Создать: `sample/sheet/src/desktopTest/resources/sheet/sheet_route.json`
 
-- [ ] 1. Тест: спеки и данные двух маршрутов; зависимости `desktopTest`.
+- [x] 1. Тест: спеки и данные двух маршрутов; зависимости `desktopTest`.
   `sample/sheet/build.gradle.kts`:
   ```kotlin
           getByName(/* name = */ "desktopTest").dependencies {
@@ -435,7 +435,7 @@
       }
   }
   ```
-- [ ] 2. Минимальный код: образцы.
+- [x] 2. Минимальный код: образцы.
   `sheet/sheet_home_route.json`:
   ```json
   {
@@ -448,16 +448,16 @@
     "type": "sheet_counter"
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:sheet:desktopTest --tests '*SheetHomeRouteSpec*' --tests '*SheetRouteSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:sheet:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — спеки, данные, образцы, сборка вместе
+- [x] 3. Запустить `./gradlew :sample:sheet:desktopTest --tests '*SheetHomeRouteSpec*' --tests '*SheetRouteSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:sheet:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — спеки, данные, образцы, сборка вместе
 
 ### Задача 4: `SheetHomeSaved` проверяется образцом
 - Изменить: `sample/sheet/src/desktopTest/kotlin/io/github/nakulov/strata/sample/sheet/home/feature/home/saving/SheetHomeSaverSpec.kt`
 - Создать: `sample/sheet/src/desktopTest/kotlin/io/github/nakulov/strata/sample/sheet/home/feature/home/saving/SheetHomeSaverSpecData.kt` — путь образца
 - Создать: `sample/sheet/src/desktopTest/resources/sheet/sheet_home_saved.json`
 
-- [ ] 1. Тест: блок `withJson` в конец спеки, импорт `io.github.nakulov.kotestkit.serialization.withJson` — после `io.github.nakulov.kotestkit.case`.
+- [x] 1. Тест: блок `withJson` в конец спеки, импорт `io.github.nakulov.kotestkit.serialization.withJson` — после `io.github.nakulov.kotestkit.case`.
   ```kotlin
       // Сохранённое состояние переживает смену версии: смена имени поля потеряла бы результат sheet.
       withJson {
@@ -472,20 +472,20 @@
 
   const val SHEET_HOME_SAVED_RESOURCE = "sheet/sheet_home_saved.json"
   ```
-- [ ] 2. Минимальный код: образец `sheet/sheet_home_saved.json`:
+- [x] 2. Минимальный код: образец `sheet/sheet_home_saved.json`:
   ```json
   {
     "count": 1
   }
   ```
-- [ ] 3. Запустить `./gradlew :sample:sheet:desktopTest --tests '*SheetHomeSaverSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:sheet:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — спека и образец вместе
+- [x] 3. Запустить `./gradlew :sample:sheet:desktopTest --tests '*SheetHomeSaverSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:sheet:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — спека и образец вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :sample:counter:check :sample:sheet:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: у `CounterRoute`, `CounterPickerRoute`, `CounterSaved`, `SheetHomeRoute`, `SheetRoute`, `SheetHomeSaved` есть образец
-- [ ] Крайние случаи обработаны: `internal` `ResultRoute` (`CounterPickerRoute`, `SheetRoute`) разбирается полиморфно
+- [x] Запустить `./gradlew :sample:counter:check :sample:sheet:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: у `CounterRoute`, `CounterPickerRoute`, `CounterSaved`, `SheetHomeRoute`, `SheetRoute`, `SheetHomeSaved` есть образец
+- [x] Крайние случаи обработаны: `internal` `ResultRoute` (`CounterPickerRoute`, `SheetRoute`) разбирается полиморфно
 
 ## PR 2: образцы JSON в сэмплах palette, wizard; спека фичи палитры
 **Объём:** `sample/palette` — маршрут, `PaletteFeatureSpec`, сборка; `sample/wizard` — `WizardRoute`, три шага; ≈ 14 файлов
