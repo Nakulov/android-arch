@@ -13,6 +13,13 @@ class SearchScreen(val title: String) : Screen() {
 }
 """
 
+const val UNRESOLVED_PARENT_CODE = """
+class SearchFeature : MissingFeature() {
+
+    fun load() = Unit
+}
+"""
+
 // Части фичи — общие для всех примеров: проверяемый класс всегда начинается со строки 11.
 private const val PARTS_CODE = """
 import io.github.nakulov.strata.core.Feature
@@ -47,6 +54,10 @@ fun makeIndirectCode(): String {
         "class SearchFeature : BaseFeature() {\n    fun load() = Unit\n}\n"
 }
 
+fun makeAbstractCode(): String {
+    return "${PARTS_CODE}abstract class BaseFeature : $PARENT_CODE {\n    fun load() = Unit\n}\n"
+}
+
 fun makeNeighborFunctionCode(): String {
     return "${PARTS_CODE}class SearchFeature : $PARENT_CODE\n\nprivate fun load() = Unit\n"
 }
@@ -58,6 +69,10 @@ fun makeSuppressedCode(): String {
 
 fun makeClassFindings(): List<String> {
     return listOf(element = "11:7 $FEATURE_TEXT")
+}
+
+fun makeAbstractFindings(): List<String> {
+    return listOf(element = "11:16 $FEATURE_TEXT")
 }
 
 fun makeAnonymousFindings(): List<String> {
