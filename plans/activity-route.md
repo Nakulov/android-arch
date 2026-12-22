@@ -178,7 +178,7 @@
 - PR 1: результат экрана, открытого Push держателя, ждёт хоста
   - [x] Задача 1: спеки экрана открывают экраны навигатором экрана
   - [x] Задача 2: дерево хранит результат хоста
-  - [ ] Задача 3: снятие записи отдаёт результат хосту
+  - [x] Задача 3: снятие записи отдаёт результат хосту
   - [ ] Задача 4: Push держателя открывает новую запись от имени хоста
   - [ ] Задача 5: держатель отдаёт результат хоста
   - [ ] Приёмка
@@ -329,7 +329,7 @@
 
 Изменение поведения: запись с `openerId = "strata.host"` сейчас ищет открывшего в дереве и отдаёт результат с предупреждением `RESULT_OPENER_GONE`. Константа хоста нужна тесту — она вводится первым шагом.
 
-- [ ] 1. Константа хоста в companion `PopReducer` (тест без неё не компилируется; поведение не меняет):
+- [x] 1. Константа хоста в companion `PopReducer` (тест без неё не компилируется; поведение не меняет):
   ```kotlin
       companion object {
 
@@ -341,7 +341,7 @@
           const val HOST_OPENER_ID = "strata.host"
       }
   ```
-- [ ] 2. Падающий тест.
+- [x] 2. Падающий тест.
   `PopReducerSpecData.kt` — константа к остальным и функции в конец (импорты `StackAddress`, `StackTarget`):
   ```kotlin
   const val HOST_RESULT_REPLACED_MESSAGE =
@@ -395,8 +395,8 @@
           }
       }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*PopReducerSpec*'` — падает на проверке: `expected:<Applied(state=NavigationState(root=[…home…], hostResult=Picked(id=7)), warnings=[])> but was:<Applied(state=NavigationState(root=[…home…], hostResult=null), warnings=[Результат экрана, открытого OnTop: открывшего нет в дереве — результат не доставлен])>`
-- [ ] 4. Минимальный код в `PopReducer.kt`.
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*PopReducerSpec*'` — падает на проверке: `expected:<Applied(state=NavigationState(root=[…home…], hostResult=Picked(id=7)), warnings=[])> but was:<Applied(state=NavigationState(root=[…home…], hostResult=null), warnings=[Результат экрана, открытого OnTop: открывшего нет в дереве — результат не доставлен])>`
+- [x] 4. Минимальный код в `PopReducer.kt`.
   Константа к остальным:
   ```kotlin
   private const val HOST_RESULT_REPLACED =
@@ -438,9 +438,9 @@
           return Reduction.Applied(state = state.copy(hostResult = result), warnings = warnings)
       }
   ```
-- [ ] 5. Запустить `./gradlew :strata-navigation:desktopTest --tests '*PopReducerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 6. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит — тест и код вместе
+- [x] 5. Запустить `./gradlew :strata-navigation:desktopTest --tests '*PopReducerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 6. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит — тест и код вместе
 
 ### Задача 4: Push держателя открывает новую запись от имени хоста
 - Изменить: `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/command/CommandReducer.kt:67` — `reduceFromHost`, `reduceStack`, `push`, `reusesEntry`
