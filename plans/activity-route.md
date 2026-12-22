@@ -183,7 +183,7 @@
   - [x] Задача 5: держатель отдаёт результат хоста
   - [x] Приёмка
 - PR 2: Router Activity получает результат хоста
-  - [ ] Задача 6: результат хоста забирается, пока Activity видна
+  - [x] Задача 6: результат хоста забирается, пока Activity видна
   - [ ] Задача 7: StrataActivity передаёт результат хоста в Router
   - [ ] Приёмка
 - PR 3: запись закрывается с результатом не только с вершины
@@ -752,7 +752,7 @@
 
 Новый код.
 
-- [ ] 1. Тест `HostResultEffectSpec.kt`:
+- [x] 1. Тест `HostResultEffectSpec.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.host
 
@@ -830,7 +830,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код `HostResultEffect.kt`:
+- [x] 2. Минимальный код `HostResultEffect.kt`:
   ```kotlin
   package io.github.nakulov.strata.screen.host
 
@@ -856,9 +856,9 @@
       )
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*HostResultEffectSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-screen:desktopTest --tests '*HostResultEffectSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-screen:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 7: StrataActivity передаёт результат хоста в Router
 - Изменить: `strata-screen/src/androidMain/kotlin/io/github/nakulov/strata/screen/host/StrataActivity.kt:142,198` — `onCreate`, `showContent`, KDoc
