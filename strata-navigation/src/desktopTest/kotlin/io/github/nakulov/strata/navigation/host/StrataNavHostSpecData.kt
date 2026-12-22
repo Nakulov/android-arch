@@ -154,6 +154,37 @@ fun makeOwnTabsScreens(events: HostEvents, tabTransitions: StrataTransitions): S
     )
 }
 
+// Главный экран открывает мастер со своим переходом; у шага мастера перехода нет.
+fun makeOwnFlowScreens(events: HostEvents, flowTransitions: StrataTransitions): Screens {
+    return Screens(
+        setOf(
+            screen<TestRoute.Home> { _ ->
+                RouteTestScreen(
+                    HOST_HOME_LABEL,
+                    NavigationCommand.Push(route = TestRoute.Flow(itemId = HOST_ITEM_KEY)),
+                    events,
+                )
+            },
+            makeOwnFlowContainer(flowTransitions),
+            makeShellItemScreen(events),
+        ),
+    )
+}
+
+private fun makeOwnFlowContainer(flowTransitions: StrataTransitions): ScreenFactory<TestRoute.Flow> {
+    return container<TestRoute.Flow>(
+        tabsFunction = { route -> listOf(TestRoute.Item(id = route.itemId)) },
+        transitions = flowTransitions,
+    ) { _, scope ->
+        ContainerTestShell(
+            scope = scope,
+            tag = HOST_INNER_SHELL_TAG,
+            tabCommand = NavigationCommand.SelectTab(tab = TestRoute.Item(id = HOST_ITEM_KEY)),
+            panelTag = HOST_INNER_PANEL_TAG,
+        )
+    }
+}
+
 private fun makeOwnItemScreen(events: HostEvents, itemTransitions: StrataTransitions): ScreenFactory<TestRoute.Item> {
     return object : ScreenFactory<TestRoute.Item>(
         routeClass = TestRoute.Item::class,

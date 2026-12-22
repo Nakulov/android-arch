@@ -14,12 +14,14 @@ internal class LambdaContainerFactory<R : Route>(
     routeClass: KClass<R>,
     routeSerializer: KSerializer<R>,
     resultType: ResultType<*>?,
+    transitions: StrataTransitions?,
     private val tabsFunction: (R) -> List<Route>,
     private val contentConsumer: @Composable (R, ContainerScope) -> Unit,
 ) : ScreenFactory<R>(
     routeClass = routeClass,
     routeSerializer = routeSerializer,
     resultType = resultType,
+    transitions = transitions,
 ) {
 
     override fun findTabs(route: R): List<Route> {

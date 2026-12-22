@@ -119,7 +119,7 @@ PR 3:
   - [x] Приёмка
 - PR 3: `screen` и `container` принимают свой переход
   - [x] Задача 6: параметр `transitions` у `screen`
-  - [ ] Задача 7: параметр `transitions` у `container`
+  - [x] Задача 7: параметр `transitions` у `container`
   - [ ] Задача 8: мастер в сэмпле открывается снизу
   - [ ] Задача 9: страница в сэмпле вкладок открывается сбоку
   - [ ] Задача 10: README описывает свой переход
@@ -1223,7 +1223,7 @@ PR 3:
 - Изменить: `NAV/screen/ContainerBuilder.kt`, `NAV/screen/LambdaContainerFactory.kt`
 - Изменить: `NAV_CT/screen/ScreenSpecData.kt`, `NAV_DT/screen/ContainerBuilderSpec.kt`, `NAV_DT/host/StrataNavHostSpec.kt`, `NAV_DT/host/StrataNavHostSpecData.kt`
 
-- [ ] 1. Тест. В `ScreenSpecData.kt` после `makeFlowContainer`:
+- [x] 1. Тест. В `ScreenSpecData.kt` после `makeFlowContainer`:
   ```kotlin
   fun makeTransitionContainer(): ScreenFactory<TestRoute.Tabs> {
       return container<TestRoute.Tabs>(
@@ -1316,7 +1316,7 @@ PR 3:
           }
       }
   ```
-- [ ] 2. Минимальный код. `LambdaContainerFactory.kt`:
+- [x] 2. Минимальный код. `LambdaContainerFactory.kt`:
   ```kotlin
       resultType: ResultType<*>?,
       transitions: StrataTransitions?,
@@ -1341,10 +1341,10 @@ PR 3:
   ```kotlin
           transitions = transitions,
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`; в дампах — новый конструктор `LambdaContainerFactory`
-- [ ] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ContainerBuilderSpec*' --tests '*StrataNavHostSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит: «container принимает свой переход» — тест, код и дампы вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`; в дампах — новый конструктор `LambdaContainerFactory`
+- [x] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ContainerBuilderSpec*' --tests '*StrataNavHostSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит: «container принимает свой переход» — тест, код и дампы вместе
 
 ### Задача 8: мастер в сэмпле открывается снизу
 - Изменить: `sample/wizard/src/commonMain/kotlin/io/github/nakulov/strata/sample/wizard/WizardScreens.kt`

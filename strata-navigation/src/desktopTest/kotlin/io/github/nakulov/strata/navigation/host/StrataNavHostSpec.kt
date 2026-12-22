@@ -6,6 +6,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertLeftPositionInRootIsEqualTo
 import androidx.compose.ui.test.click
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
@@ -13,6 +14,7 @@ import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
@@ -33,6 +35,7 @@ import io.github.nakulov.strata.navigation.holder.createDetachedNavigationHolder
 import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
+import io.kotest.matchers.comparables.shouldBeGreaterThan
 import io.kotest.matchers.shouldBe
 import io.mockk.confirmVerified
 import io.mockk.excludeRecords
@@ -636,6 +639,7 @@ class StrataNavHostSpec : BehaviorSpec({
     withGivens(
         nameFn = { case -> "свой переход — открытие и «назад»: ${case.arg1}" },
         case(arg1 = "экран", arg2 = makeOwnItemScreens(events, makeOwnTransitions(ownCalls))),
+        case(arg1 = "контейнер", arg2 = makeOwnFlowScreens(events, makeOwnTransitions(ownCalls))),
     ) { _, ownScreens ->
         val ownHolder = createDetachedNavigationHolder(
             ownScreens,
@@ -725,6 +729,26 @@ class StrataNavHostSpec : BehaviorSpec({
             }
             then {
                 calledTransitions shouldBe emptySet()
+            }
+        }
+    }
+    given(name = "контейнер открывается сбоку — оболочка едет вместе с шагом") {
+        val flowHolder = createDetachedNavigationHolder(
+            makeOwnFlowScreens(events, makeHostSlideTransitions()),
+            TestRoute.Home,
+            logger,
+        )
+        `when` {
+            runComposeUiTest {
+                setContent { StrataNavHost(flowHolder) }
+                waitForIdle()
+                mainClock.autoAdvance = false
+                onNodeWithText(HOST_HOME_LABEL).performClick()
+                mainClock.advanceTimeBy(HOST_HALF_SLIDE_MILLIS)
+                then {
+                    val panelBounds = onNodeWithTag(HOST_INNER_PANEL_TAG).getUnclippedBoundsInRoot()
+                    panelBounds.left shouldBeGreaterThan 0.dp
+                }
             }
         }
     }
