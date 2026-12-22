@@ -102,7 +102,7 @@ PR 2 — 5 файлов:
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: Модуль с правилами собирается и публикуется
   - [x] Задача 1: Публикация `strata-*` настроена в одном плагине
-  - [ ] Задача 2: Тело у наследника `Feature` — нарушение
+  - [x] Задача 2: Тело у наследника `Feature` — нарушение
   - [ ] Задача 3: Не ровно один маркер у действия — нарушение
   - [ ] Задача 4: detekt находит набор и включает его сам
   - [ ] Приёмка
@@ -187,7 +187,7 @@ tasks.check {
 - Создать: `strata-detekt/src/test/kotlin/io/github/nakulov/strata/detekt/fixture/FindLintLines.kt` — находки строками
 - Создать: `strata-detekt/src/test/kotlin/io/github/nakulov/strata/detekt/feature/FeatureOnlyPassesPartsSpec.kt`, `FeatureOnlyPassesPartsSpecData.kt` — случаи
 
-- [ ] 1. Подготовить модуль.
+- [x] 1. Подготовить модуль.
 
 `build-logic/convention/src/main/kotlin/strata.jvm.library.gradle.kts`:
 ```kotlin
@@ -283,7 +283,7 @@ standards {
     coverageMinBound = 100
 }
 ```
-- [ ] 2. Тест: нарушения — поле, метод, `init`, вложенный класс, `companion object`, `val` в конструкторе, анонимный `object`, промежуточный класс; молчит — передача частей, функция рядом, не `Feature`, `@Suppress`.
+- [x] 2. Тест: нарушения — поле, метод, `init`, вложенный класс, `companion object`, `val` в конструкторе, анонимный `object`, промежуточный класс; молчит — передача частей, функция рядом, не `Feature`, `@Suppress`.
 
 `fixture/FindLintLines.kt`:
 ```kotlin
@@ -459,7 +459,7 @@ fun makeIndirectFindings(): List<String> {
     return listOf(element = "13:7 $FEATURE_TEXT")
 }
 ```
-- [ ] 3. Минимальный код: проверка наследования и правило.
+- [x] 3. Минимальный код: проверка наследования и правило.
 
 `type/IsSubclassOf.kt`:
 ```kotlin
@@ -520,9 +520,9 @@ internal class FeatureOnlyPassesParts(
     }
 }
 ```
-- [ ] 4. Запустить `./gradlew :strata-detekt:test --tests '*FeatureOnlyPassesPartsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-detekt:check --parallel` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :strata-detekt:test --tests '*FeatureOnlyPassesPartsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-detekt:check --parallel` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 3: Не ровно один маркер у действия — нарушение
 - Создать: `strata-detekt/src/main/kotlin/io/github/nakulov/strata/detekt/action/SingleActionMarker.kt` — правило

@@ -9,6 +9,7 @@ comments:
     includes: &documentedModules # KDOC-1; модуль добавляется, когда его публичный API описан целиком
       - '**/strata-core-test/src/*Main/**'
       - '**/strata-core/src/*Main/**'
+      - '**/strata-detekt/src/main/**'
       - '**/strata-navigation/src/*Main/**'
       - '**/strata-navigation-test/src/*Main/**'
       - '**/strata-navigation-adaptive/src/*Main/**'
