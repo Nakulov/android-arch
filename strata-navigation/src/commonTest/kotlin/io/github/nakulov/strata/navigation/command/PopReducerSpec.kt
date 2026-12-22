@@ -157,4 +157,14 @@ class PopReducerSpec : BehaviorSpec({
             )
         }
     }
+    shouldThrowWithMessageTest<IllegalStateException>(
+        message = POP_UNDECLARED_MESSAGE,
+        options = TestOptions(name = "закрытие записи с необъявленным результатом"),
+    ) {
+        reducer.dropEntry(
+            target = makeRootTarget(makePopPickerHomeStack()),
+            index = POP_CLOSED_INDEX,
+            result = makePopPickedResult(),
+        )
+    }
 })

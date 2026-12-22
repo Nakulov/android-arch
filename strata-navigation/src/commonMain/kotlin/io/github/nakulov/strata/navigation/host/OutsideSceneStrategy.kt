@@ -16,6 +16,7 @@ internal class OutsideSceneStrategy : SceneStrategy<Route> {
         val previousEntries = entries.dropLast(n = 1)
         if (previousEntries.isEmpty()) return null
         val entry = entries.last()
-        return entry.metadata[OutsidePresentation.Key]?.let { _ -> OutsideScene(entry, previousEntries) }
+        return entry.metadata[OutsidePresentation.Key]
+            ?.let { _ -> OutsideScene(entry, previousEntries) }
     }
 }

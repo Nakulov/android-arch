@@ -8,10 +8,12 @@ import kotlinx.serialization.modules.polymorphic
 import kotlinx.serialization.modules.subclass
 
 const val PAYMENT_RESULT_RESOURCE = "session/payment_result.json"
+const val CANCELLED_PAYMENT_RESULT_RESOURCE = "session/payment_result_cancelled.json"
 
-// Как в сохранённом дереве: результат — полиморфный NavigationResult, его имя — в поле type.
+// Как в сохранённом дереве: результат — полиморфный NavigationResult, его имя — в поле type, null пишется явно.
 fun makePaymentResultJson(): Json {
     return Json(DefaultTestJson) {
+        explicitNulls = true
         serializersModule = SerializersModule {
             polymorphic(NavigationResult::class) {
                 subclass(PaymentResult::class)
@@ -22,4 +24,8 @@ fun makePaymentResultJson(): Json {
 
 fun makePaymentResult(): PaymentResult {
     return PaymentResult(paidOrderId = 7L)
+}
+
+fun makeCancelledPaymentResult(): PaymentResult {
+    return PaymentResult(paidOrderId = null)
 }

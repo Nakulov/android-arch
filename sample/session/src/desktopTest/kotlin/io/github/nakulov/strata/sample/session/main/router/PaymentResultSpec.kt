@@ -9,5 +9,13 @@ class PaymentResultSpec : BehaviorSpec({
     withJson(json = makePaymentResultJson()) {
         shouldDecodeTest<NavigationResult>(resource = PAYMENT_RESULT_RESOURCE, expected = makePaymentResult())
         shouldEncodeTest<NavigationResult>(value = makePaymentResult(), resource = PAYMENT_RESULT_RESOURCE)
+        shouldDecodeTest<NavigationResult>(
+            resource = CANCELLED_PAYMENT_RESULT_RESOURCE,
+            expected = makeCancelledPaymentResult(),
+        )
+        shouldEncodeTest<NavigationResult>(
+            value = makeCancelledPaymentResult(),
+            resource = CANCELLED_PAYMENT_RESULT_RESOURCE,
+        )
     }
 })

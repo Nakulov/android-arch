@@ -65,7 +65,8 @@ internal class PushReducer(
 
     // Запись чужой Activity ждёт ответа для экрана под ней: Replace и NewStack её бы осиротили.
     private fun isOutside(route: Route): Boolean {
-        return screens.requireFactory(route).presentation is OutsidePresentation
+        return screens.requireFactory(route)
+            .presentation is OutsidePresentation
     }
 
     private fun createPushedEntries(
