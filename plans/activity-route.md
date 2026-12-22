@@ -199,7 +199,7 @@
   - [x] Приёмка
 - PR 5: оплата в сэмпле открывается маршрутом
   - [x] Задача 15: SessionRouter открывает оплату маршрутом
-  - [ ] Задача 16: Android-приложение регистрирует оплату маршрутом
+  - [x] Задача 16: Android-приложение регистрирует оплату маршрутом
   - [ ] Задача 17: документация раскладки и сэмпла
   - [ ] Приёмка
 
@@ -2109,7 +2109,7 @@
 
 Тест: не применим — в `sample/app-android` нет тестового набора; переходник только переводит типы и делегирует `PaymentContract`, у которого есть `PaymentContractSpec`; путь целиком — ручная проверка на эмуляторе.
 
-- [ ] 1. `PaymentRouteContract.kt` (пакет `navigation`, рядом с регистрацией: `session` уже импортирует `navigation`, обратный импорт дал бы цикл — COM-PKG-3):
+- [x] 1. `PaymentRouteContract.kt` (пакет `navigation`, рядом с регистрацией: `session` уже импортирует `navigation`, обратный импорт дал бы цикл — COM-PKG-3):
   ```kotlin
   package io.github.nakulov.strata.sample.app.android.navigation
 
@@ -2135,16 +2135,16 @@
       }
   }
   ```
-- [ ] 2. `DemoScreens.kt` — в `createDemoScreens` вместо `return Screens(…)`:
+- [x] 2. `DemoScreens.kt` — в `createDemoScreens` вместо `return Screens(…)`:
   ```kotlin
       // Чужие Activity — только в Android-приложении: общий код сессии видит лишь маршрут оплаты.
       val activityScreens = setOf(activity<PaymentRoute, PaymentResult>(contract = PaymentRouteContract()))
       return Screens(createHomeScreens(createHomeItems()) + sampleScreens + moduleScreens + activityScreens)
   ```
   импорты: `io.github.nakulov.strata.navigation.screen.activity`, `io.github.nakulov.strata.sample.session.main.router.PaymentResult`, `io.github.nakulov.strata.sample.session.main.router.PaymentRoute`.
-- [ ] 3. `MainActivity.kt` — удалить импорт `io.github.nakulov.strata.sample.payment.PaymentContract`, поле `paymentLauncher` с комментарием над ним (строки 35–39) и аргумент `paymentLauncher = { orderId -> paymentLauncher.launch(orderId) },` в `createRouter`.
-- [ ] 4. Запустить `./gradlew :sample:app-android:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит
+- [x] 3. `MainActivity.kt` — удалить импорт `io.github.nakulov.strata.sample.payment.PaymentContract`, поле `paymentLauncher` с комментарием над ним (строки 35–39) и аргумент `paymentLauncher = { orderId -> paymentLauncher.launch(orderId) },` в `createRouter`.
+- [x] 4. Запустить `./gradlew :sample:app-android:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит
 
 ### Задача 17: документация раскладки и сэмпла
 - Изменить: `docs/project/screen-layout.md:92` — SCREEN-4
