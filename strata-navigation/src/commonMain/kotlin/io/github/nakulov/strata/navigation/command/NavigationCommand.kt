@@ -52,7 +52,8 @@ public sealed interface NavigationCommand {
     ) : StackCommand
 
     /**
-     * Заменяет верхний экран новым. У нового своя ViewModel.
+     * Заменяет верхний экран новым. У нового своя ViewModel. Чужую Activity (`activity<R, O>`) так не открыть —
+     * ошибка [IllegalStateException] при выполнении: её открывает только `Push`.
      *
      * @property route маршрут нового экрана
      */
@@ -76,7 +77,8 @@ public sealed interface NavigationCommand {
     ) : StackCommand
 
     /**
-     * Заменяет весь стек новыми экранами. Пустой список — ошибка [IllegalArgumentException] при выполнении.
+     * Заменяет весь стек новыми экранами. Пустой список — ошибка [IllegalArgumentException] при выполнении. Маршрут
+     * чужой Activity (`activity<R, O>`) в списке — ошибка [IllegalStateException]: её открывает только `Push`.
      *
      * @property routes маршруты снизу вверх, хотя бы один
      */

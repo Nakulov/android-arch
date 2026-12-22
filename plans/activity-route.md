@@ -193,7 +193,7 @@
   - [x] Приёмка
 - PR 4: чужая Activity открывается маршрутом
   - [x] Задача 11: запись чужой Activity показана поверх открывшего
-  - [ ] Задача 12: Replace и NewStack не кладут запись чужой Activity
+  - [x] Задача 12: Replace и NewStack не кладут запись чужой Activity
   - [ ] Задача 13: Activity запускается один раз за жизнь записи
   - [ ] Задача 14: построитель activity<R, O>(contract)
   - [ ] Приёмка
@@ -1475,7 +1475,7 @@
 
 Новый код (конструктор `PushReducer(entryFactory, screens)` — тест не компилируется).
 
-- [ ] 1. Тест.
+- [x] 1. Тест.
   `PushReducerSpecData.kt` — константы к остальным и функция в конец:
   ```kotlin
   const val OUTSIDE_REPLACED_MESSAGE =
@@ -1515,7 +1515,7 @@
           reducer.newStack(makeRootTarget(makePushHomeItemStack()), makePushOutsideNewStack())
       }
   ```
-- [ ] 2. Минимальный код.
+- [x] 2. Минимальный код.
   `PushReducer.kt` — константы к остальным, конструктор, проверки, функция (импорты `io.github.nakulov.strata.navigation.Route`, `io.github.nakulov.strata.navigation.screen.OutsidePresentation`, `io.github.nakulov.strata.navigation.screen.Screens`):
   ```kotlin
   private const val OUTSIDE_REPLACED =
@@ -1568,12 +1568,12 @@
   ```
   `NavigationHolder.kt` — `@throws IllegalStateException` у `execute`:
   ```kotlin
-       * @throws IllegalStateException если команде не подходит стек: например, `SelectTab`, когда на вершине не контейнер.
-       * Или `Replace` либо `NewStack` открывают чужую Activity
+       * @throws IllegalStateException если команде не подходит стек: например, `SelectTab`, когда на вершине не
+       * контейнер. Или `Replace` либо `NewStack` открывают чужую Activity
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*PushReducerSpec*' --tests '*CreateNavigationHolderSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL` (публичный API не меняется — дампы те же)
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*PushReducerSpec*' --tests '*CreateNavigationHolderSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL` (публичный API не меняется — дампы те же)
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 13: Activity запускается один раз за жизнь записи
 - Создать: `strata-navigation/src/commonMain/kotlin/io/github/nakulov/strata/navigation/screen/OutsideLaunchEffect.kt`

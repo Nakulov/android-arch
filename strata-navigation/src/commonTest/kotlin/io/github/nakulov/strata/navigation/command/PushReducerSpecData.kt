@@ -6,6 +6,10 @@ import io.github.nakulov.strata.navigation.TestRoute
 import io.github.nakulov.strata.navigation.tree.StackEntry
 
 const val EMPTY_NEW_STACK_MESSAGE = "NewStack без маршрутов: стек не бывает пустым"
+const val OUTSIDE_REPLACED_MESSAGE =
+    "Replace на чужую Activity: её запись кладёт только Push — над экраном, который ждёт ответ"
+const val OUTSIDE_NEW_STACK_MESSAGE =
+    "NewStack с чужой Activity: её запись кладёт только Push — над экраном, который ждёт ответ"
 
 const val PUSH_ITEM_ID = "item"
 const val PUSH_SECOND_ITEM_ID = "item-2"
@@ -132,4 +136,9 @@ fun makePushHomePickerNewStack(): NavigationCommand.NewStack {
 
 fun makePushEmptyNewStack(): NavigationCommand.NewStack {
     return NavigationCommand.NewStack(routes = emptyList())
+}
+
+// Profile в спеке — чужая Activity.
+fun makePushOutsideNewStack(): NavigationCommand.NewStack {
+    return NavigationCommand.NewStack(routes = listOf(TestRoute.Home, TestRoute.Profile))
 }

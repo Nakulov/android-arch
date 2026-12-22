@@ -31,7 +31,7 @@ internal fun createNavigationHolder(
         screens = screens,
         initialState = initialState,
         commandReducer = CommandReducer(
-            pushReducer = PushReducer(entryFactory),
+            pushReducer = PushReducer(entryFactory, screens),
             popReducer = popReducer,
             tabReducer = TabReducer(),
             stackTrimmer = StackTrimmer(),
