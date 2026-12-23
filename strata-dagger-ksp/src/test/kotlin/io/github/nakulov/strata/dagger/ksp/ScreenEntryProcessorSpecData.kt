@@ -228,6 +228,30 @@ internal object PickerEntryRouterBindings {
 }
 """
 
+const val INDEX_CODE = """@file:OptIn(StrataDaggerGeneratedApi::class)
+
+package io.github.nakulov.strata.dagger.index
+
+import io.github.nakulov.strata.dagger.StrataDaggerGeneratedApi
+import kotlin.OptIn
+import search.SearchEntryModule
+
+@ModuleIndex(module = SearchEntryModule::class)
+public object search_SearchEntryModule
+"""
+
+const val UNDERSCORE_INDEX_CODE = """@file:OptIn(StrataDaggerGeneratedApi::class)
+
+package io.github.nakulov.strata.dagger.index
+
+import io.github.nakulov.strata.dagger.StrataDaggerGeneratedApi
+import kotlin.OptIn
+import search.Found_itemModule
+
+@ModuleIndex(module = Found_itemModule::class)
+public object search_Found__itemModule
+"""
+
 fun makeCompiled(): List<String> {
     return listOf(COMPILED)
 }
@@ -255,6 +279,13 @@ fun makePlainEntry(): String {
     return makeEntryCode(
         modules = "SearchEntryModule::class",
         code = "@ScreenEntry internal val searchEntry = screenEntry<SearchRoute, SearchView, SearchViewModel>()",
+    )
+}
+
+fun makeUnderscoreEntry(): String {
+    return makeEntryCode(
+        modules = "Found_itemModule::class",
+        code = "@ScreenEntry internal val found_item = screenEntry<SearchRoute, SearchView, SearchViewModel>()",
     )
 }
 

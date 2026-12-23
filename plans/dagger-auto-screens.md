@@ -143,9 +143,9 @@ TestKit (PR 7 и PR 8):
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: модуль экрана оставляет указатель на себя
-  - [ ] Задача 1: указатель `@ModuleIndex`
-  - [ ] Задача 2: процессор создаёт указатель
-  - [ ] Приёмка
+  - [x] Задача 1: указатель `@ModuleIndex`
+  - [x] Задача 2: процессор создаёт указатель
+  - [x] Приёмка
 - PR 2: `StrataAppModule` собирает экраны всех модулей
   - [ ] Задача 3: пометка `@StrataApp`
   - [ ] Задача 4: процессор создаёт `StrataAppModule`
@@ -183,8 +183,8 @@ TestKit (PR 7 и PR 8):
 - Создать: `strata-dagger/src/commonMain/kotlin/io/github/nakulov/strata/dagger/index/ModuleIndex.kt` — указатель на модуль Dagger одного экрана
 - Изменить: `strata-dagger/api/android/strata-dagger.api`, `strata-dagger/api/desktop/strata-dagger.api` — дамп
 
-- [ ] 1. Тест: не применим — аннотация без логики, её поведение проверяет задача 2
-- [ ] 2. Создать `ModuleIndex.kt`:
+- [x] 1. Тест: не применим — аннотация без логики, её поведение проверяет задача 2
+- [x] 2. Создать `ModuleIndex.kt`:
 
 ```kotlin
 package io.github.nakulov.strata.dagger.index
@@ -209,9 +209,9 @@ public annotation class ModuleIndex(
 )
 ```
 
-- [ ] 3. Запустить `./gradlew :strata-dagger:updateLegacyAbi` — код выхода 0, в обоих дампах появился `ModuleIndex`. Отдельной командой от `check`: вместе Gradle сообщает о неявной зависимости задач
-- [ ] 4. Запустить `./gradlew :strata-dagger:check` — код выхода 0
-- [ ] 5. Коммит — «Указатель на модуль экрана»
+- [x] 3. Запустить `./gradlew :strata-dagger:updateLegacyAbi` — код выхода 0, в обоих дампах появился `ModuleIndex`. Отдельной командой от `check`: вместе Gradle сообщает о неявной зависимости задач
+- [x] 4. Запустить `./gradlew :strata-dagger:check` — код выхода 0
+- [x] 5. Коммит — «Указатель на модуль экрана»
 
 ### Задача 2: процессор создаёт указатель
 - Создать: `strata-dagger-ksp/src/main/kotlin/io/github/nakulov/strata/dagger/ksp/code/GeneratedApiOptIn.kt` — разрешение на API созданного кода
@@ -219,7 +219,7 @@ public annotation class ModuleIndex(
 - Изменить: `…/ksp/code/EntryFile.kt:9`, `…/ksp/code/StrataNames.kt:17`, `…/ksp/ScreenEntryProcessor.kt:46`
 - Изменить: `…/ksp/ScreenEntryProcessorSpec.kt:43`, `ScreenEntryProcessorSpecData.kt` — текст и имя указателя
 
-- [ ] 1. Падающий тест: текст указателя и имя с подчёркиванием. В `ScreenEntryProcessorSpec.kt` — перед группой `"объявление: …"`:
+- [x] 1. Падающий тест: текст указателя и имя с подчёркиванием. В `ScreenEntryProcessorSpec.kt` — перед группой `"объявление: …"`:
 
 ```kotlin
     withGivens(
@@ -278,8 +278,8 @@ fun makeUnderscoreEntry(): String {
 }
 ```
 
-- [ ] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests "*ScreenEntryProcessorSpec"` — падают 2 теста группы «указатель»: `Expected "@file:OptIn(StrataDaggerGeneratedApi::class)…`, а файла нет (`null`)
-- [ ] 3. Минимальный код. Создать `code/GeneratedApiOptIn.kt`:
+- [x] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests "*ScreenEntryProcessorSpec"` — падают 2 теста группы «указатель»: `Expected "@file:OptIn(StrataDaggerGeneratedApi::class)…`, а файла нет (`null`)
+- [x] 3. Минимальный код. Создать `code/GeneratedApiOptIn.kt`:
 
 ```kotlin
 package io.github.nakulov.strata.dagger.ksp.code
@@ -355,14 +355,14 @@ internal fun createEntryFile(entry: ScreenEntryModel, names: EntryNames): FileSp
         createIndexFile(names.module).writeTo(codeGenerator, dependencies)
 ```
 
-- [ ] 4. Запустить `./gradlew :strata-dagger-ksp:test --tests "*ScreenEntryProcessorSpec"` — зелёный
-- [ ] 5. Запустить `./gradlew :strata-dagger-ksp:check` — код выхода 0 (тесты, detekt, покрытие)
-- [ ] 6. Коммит — «Процессор создаёт указатель на модуль экрана»
+- [x] 4. Запустить `./gradlew :strata-dagger-ksp:test --tests "*ScreenEntryProcessorSpec"` — зелёный
+- [x] 5. Запустить `./gradlew :strata-dagger-ksp:check` — код выхода 0 (тесты, detekt, покрытие)
+- [x] 6. Коммит — «Процессор создаёт указатель на модуль экрана»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — код выхода 0
-- [ ] Что даёт этот PR — проверено: рядом с `SearchEntryModule` создан `search_SearchEntryModule`
-- [ ] Крайние случаи обработаны: подчёркивание в имени объявления
+- [x] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — код выхода 0
+- [x] Что даёт этот PR — проверено: рядом с `SearchEntryModule` создан `search_SearchEntryModule`
+- [x] Крайние случаи обработаны: подчёркивание в имени объявления
 
 ## PR 2: `StrataAppModule` собирает экраны всех модулей
 **Объём:** `@StrataApp`, чтение указателей, `StrataAppModule`, ошибки процессора; 15 файлов

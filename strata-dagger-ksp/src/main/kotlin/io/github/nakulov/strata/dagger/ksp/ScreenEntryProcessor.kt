@@ -8,7 +8,9 @@ import com.google.devtools.ksp.processing.SymbolProcessor
 import com.google.devtools.ksp.symbol.KSAnnotated
 import com.google.devtools.ksp.symbol.KSPropertyDeclaration
 import com.squareup.kotlinpoet.ksp.writeTo
+import io.github.nakulov.strata.dagger.ksp.code.EntryNames
 import io.github.nakulov.strata.dagger.ksp.code.createEntryFile
+import io.github.nakulov.strata.dagger.ksp.code.createIndexFile
 import io.github.nakulov.strata.dagger.ksp.entry.EntryReading
 import io.github.nakulov.strata.dagger.ksp.entry.ScreenEntryModel
 import io.github.nakulov.strata.dagger.ksp.entry.ScreenEntryReader
@@ -47,6 +49,9 @@ internal class ScreenEntryProcessor(
         // aggregating: объявление читается при каждой правке модуля. Иначе после правки одного @Component KSP не
         // покажет Dagger созданный раньше модуль экрана, и сборка упадёт.
         val source = requireNotNull(property.containingFile)
-        createEntryFile(entry).writeTo(codeGenerator, Dependencies(aggregating = true, source))
+        val dependencies = Dependencies(aggregating = true, source)
+        val names = EntryNames(entry.property)
+        createEntryFile(entry, names).writeTo(codeGenerator, dependencies)
+        createIndexFile(names.module).writeTo(codeGenerator, dependencies)
     }
 }

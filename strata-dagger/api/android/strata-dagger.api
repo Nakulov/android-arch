@@ -18,6 +18,10 @@ public final class io/github/nakulov/strata/dagger/entry/ScreenEntryBuilderKt {
 	public static synthetic fun screenEntry$default (Lio/github/nakulov/strata/navigation/screen/Presentation;Lio/github/nakulov/strata/navigation/screen/StrataTransitions;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lio/github/nakulov/strata/dagger/entry/ScreenDeclaration;
 }
 
+public abstract interface annotation class io/github/nakulov/strata/dagger/index/ModuleIndex : java/lang/annotation/Annotation {
+	public abstract fun module ()Ljava/lang/Class;
+}
+
 public final class io/github/nakulov/strata/dagger/scope/RememberInjectedScreenKt {
 	public static final fun rememberInjectedScreen (Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;I)Ljava/lang/Object;
 }

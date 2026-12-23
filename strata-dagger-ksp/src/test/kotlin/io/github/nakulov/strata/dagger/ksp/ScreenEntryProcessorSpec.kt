@@ -41,6 +41,22 @@ class ScreenEntryProcessorSpec : BehaviorSpec({
     }
 
     withGivens(
+        nameFn = { case -> "указатель: ${case.arg1}" },
+        case(
+            arg1 = "search_SearchEntryModule.kt",
+            arg2 = makePlainEntry(),
+            arg3 = INDEX_CODE,
+        ),
+        case(
+            arg1 = "search_Found__itemModule.kt",
+            arg2 = makeUnderscoreEntry(),
+            arg3 = UNDERSCORE_INDEX_CODE,
+        ),
+    ) { fileName, entry, expected ->
+        shouldReturnTest(expected) { compileEntry(SCREEN_CODE, entry).files[fileName] }
+    }
+
+    withGivens(
         nameFn = { case -> "объявление: ${case.arg1}" },
         case(
             arg1 = "сложный тип в params",
