@@ -156,7 +156,7 @@ TestKit (PR 7 и PR 8):
   - [x] Приёмка
 - PR 4: плагин подключает экран к модулю на Kotlin JVM
   - [x] Задача 7: `strata.jvm` без публикации
-  - [ ] Задача 8: сборка `strata-dagger-gradle`
+  - [x] Задача 8: сборка `strata-dagger-gradle`
   - [ ] Приёмка
 - PR 5: плагин работает в Kotlin Multiplatform и Android
   - [ ] Задача 9: платформы Multiplatform и Android
@@ -1672,7 +1672,7 @@ strata-publishing = { id = "strata.publishing" }
 - Создать: `strata-dagger-gradle/src/test/…/StrataDaggerPluginSpec.kt`, `StrataDaggerPluginSpecData.kt`, `fixture/ConfigureModule.kt`, `fixture/ConfiguredModule.kt` — куда подключены библиотека и процессор, модуль без Kotlin
 - Создать: `strata-dagger-gradle/api/strata-dagger-gradle.api` — дамп (порождает команда)
 
-- [ ] 1. Сборка. `gradle/libs.versions.toml` — после `detekt-gradle-plugin`:
+- [x] 1. Сборка. `gradle/libs.versions.toml` — после `detekt-gradle-plugin`:
 
 ```toml
 
@@ -1855,7 +1855,7 @@ standards {
 }
 ```
 
-- [ ] 2. Тест. Создать `fixture/ConfiguredModule.kt`:
+- [x] 2. Тест. Создать `fixture/ConfiguredModule.kt`:
 
 ```kotlin
 package io.github.nakulov.strata.dagger.gradle.fixture
@@ -1974,7 +1974,7 @@ internal fun makeJvmModule(): ConfiguredModule {
 }
 ```
 
-- [ ] 3. Минимальный код. Создать `artifact/StrataArtifacts.kt`:
+- [x] 3. Минимальный код. Создать `artifact/StrataArtifacts.kt`:
 
 ```kotlin
 package io.github.nakulov.strata.dagger.gradle.artifact
@@ -2115,10 +2115,10 @@ public class StrataDaggerPlugin : Plugin<Project> {
 }
 ```
 
-- [ ] 4. Запустить `./gradlew :strata-dagger-gradle:test` — зелёный
-- [ ] 5. Запустить `./gradlew :strata-dagger-gradle:updateLegacyAbi` — код выхода 0, появился `strata-dagger-gradle/api/strata-dagger-gradle.api` с `StrataDaggerPlugin`
-- [ ] 6. Запустить `./gradlew :strata-dagger-gradle:check` — код выхода 0 (тесты, detekt, покрытие, дамп)
-- [ ] 7. Коммит — «Плагин strata-dagger для Kotlin JVM»
+- [x] 4. Запустить `./gradlew :strata-dagger-gradle:test` — зелёный
+- [x] 5. Запустить `./gradlew :strata-dagger-gradle:updateLegacyAbi` — код выхода 0, появился `strata-dagger-gradle/api/strata-dagger-gradle.api` с `StrataDaggerPlugin`
+- [x] 6. Запустить `./gradlew :strata-dagger-gradle:check` — код выхода 0 (тесты, detekt, покрытие, дамп)
+- [x] 7. Коммит — «Плагин strata-dagger для Kotlin JVM»
 
 ### Приёмка
 - [ ] Запустить `./gradlew :strata-dagger-gradle:check :strata-dagger-ksp:check :strata-detekt:check` — код выхода 0
