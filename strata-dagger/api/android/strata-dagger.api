@@ -1,6 +1,9 @@
 public abstract interface annotation class io/github/nakulov/strata/dagger/StrataDaggerGeneratedApi : java/lang/annotation/Annotation {
 }
 
+public abstract interface annotation class io/github/nakulov/strata/dagger/app/StrataApp : java/lang/annotation/Annotation {
+}
+
 public final class io/github/nakulov/strata/dagger/entry/ScreenDeclaration {
 	public static final field $stable I
 	public final fun getParams ()Lkotlin/jvm/functions/Function1;

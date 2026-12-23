@@ -147,7 +147,7 @@ TestKit (PR 7 и PR 8):
   - [x] Задача 2: процессор создаёт указатель
   - [x] Приёмка
 - PR 2: `StrataAppModule` собирает экраны всех модулей
-  - [ ] Задача 3: пометка `@StrataApp`
+  - [x] Задача 3: пометка `@StrataApp`
   - [ ] Задача 4: процессор создаёт `StrataAppModule`
   - [ ] Задача 5: граф `strata-dagger` на `StrataAppModule`
   - [ ] Приёмка
@@ -372,8 +372,8 @@ internal fun createEntryFile(entry: ScreenEntryModel, names: EntryNames): FileSp
 - Изменить: `strata-dagger/src/commonMain/kotlin/io/github/nakulov/strata/dagger/entry/ScreenEntry.kt` — KDoc
 - Изменить: два дампа `.api`
 
-- [ ] 1. Тест: не применим — аннотация без логики, поведение проверяет задача 4
-- [ ] 2. Создать `StrataApp.kt`:
+- [x] 1. Тест: не применим — аннотация без логики, поведение проверяет задача 4
+- [x] 2. Создать `StrataApp.kt`:
 
 ```kotlin
 package io.github.nakulov.strata.dagger.app
@@ -420,9 +420,9 @@ public annotation class StrataApp
  */
 ```
 
-- [ ] 3. Запустить `./gradlew :strata-dagger:updateLegacyAbi` — код выхода 0, в дампах появился `StrataApp`
-- [ ] 4. Запустить `./gradlew :strata-dagger:check` — код выхода 0
-- [ ] 5. Коммит — «Пометка компонента приложения @StrataApp»
+- [x] 3. Запустить `./gradlew :strata-dagger:updateLegacyAbi` — код выхода 0, в дампах появился `StrataApp`
+- [x] 4. Запустить `./gradlew :strata-dagger:check` — код выхода 0
+- [x] 5. Коммит — «Пометка компонента приложения @StrataApp»
 
 ### Задача 4: процессор создаёт `StrataAppModule`
 - Создать: `…/ksp/index/IndexReader.kt` — чтение указателей; `…/ksp/code/AppFile.kt` — текст модуля; `…/ksp/app/AppGenerator.kt` — сборка и ошибки
