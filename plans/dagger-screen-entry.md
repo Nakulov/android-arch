@@ -151,7 +151,7 @@
   - [x] Приёмка
 - PR 4: экраном по объявлению можно пользоваться
   - [x] Задача 6: ошибка на строке объявления и ожидание чужого типа
-  - [ ] Задача 7: экран на настоящем графе
+  - [x] Задача 7: экран на настоящем графе
   - [ ] Задача 8: README
   - [ ] Приёмка
 
@@ -2616,7 +2616,7 @@
 - Создать: `graph/PartsProbe.kt`, `graph/ResultsSession.kt`, `graph/ResultsView.kt`, `graph/ResultsViewModel.kt`, `graph/ResultsRouter.kt`, `graph/ResultsEntry.kt`, `graph/ResultsAppComponent.kt`
 - Создать: `graph/ResultsEntrySpec.kt`, `graph/ResultsEntrySpecData.kt`
 
-- [ ] 1. Подключить процессор к тестам. `strata-dagger/build.gradle.kts` — в `desktopTest` после `strataNavigationTest`:
+- [x] 1. Подключить процессор к тестам. `strata-dagger/build.gradle.kts` — в `desktopTest` после `strataNavigationTest`:
   ```kotlin
               implementation(libs.kotlinx.coroutines.test)
   ```
@@ -2626,7 +2626,7 @@
       add(/* configurationName = */ "kspDesktopTest", projects.strataDaggerKsp)
   ```
 
-- [ ] 2. Тест: экран показывает данные из маршрута; после возврата общий объект и ViewModel прежние, View и Router новые.
+- [x] 2. Тест: экран показывает данные из маршрута; после возврата общий объект и ViewModel прежние, View и Router новые.
 
   `graph/PartsProbe.kt`:
   ```kotlin
@@ -2900,10 +2900,10 @@
   })
   ```
 
-- [ ] 3. Запустить `./gradlew :strata-dagger:desktopTest --tests '*ResultsEntrySpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Повторная сборка: добавить в `graph/ResultsAppComponent.kt` перед `@Component(modules` строку `// Проверка повторной сборки.`, запустить `./gradlew :strata-dagger:kspTestKotlinDesktop --no-build-cache` — `BUILD SUCCESSFUL`, без «`ResultsEntryModule` could not be resolved»; строку убрать
-- [ ] 5. Запустить `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и сборка вместе
+- [x] 3. Запустить `./gradlew :strata-dagger:desktopTest --tests '*ResultsEntrySpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Повторная сборка: добавить в `graph/ResultsAppComponent.kt` перед `@Component(modules` строку `// Проверка повторной сборки.`, запустить `./gradlew :strata-dagger:kspTestKotlinDesktop --no-build-cache` — `BUILD SUCCESSFUL`, без «`ResultsEntryModule` could not be resolved»; строку убрать
+- [x] 5. Запустить `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и сборка вместе
 
 ### Задача 8: README
 Тест: не применим — текст, проверки языка тоже.

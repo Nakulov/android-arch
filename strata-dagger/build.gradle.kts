@@ -21,6 +21,7 @@ kotlin {
         // UI-тесты Compose — только на десктопе: Android host-тестам нужен Robolectric.
         getByName(/* name = */ "desktopTest").dependencies {
             implementation(projects.strataNavigationTest)
+            implementation(libs.kotlinx.coroutines.test)
             implementation(libs.compose.foundation)
             implementation(libs.compose.ui.test)
             implementation(compose.desktop.currentOs)
@@ -33,6 +34,8 @@ kotlin {
 dependencies {
     add(/* configurationName = */ "kspDesktop", libs.dagger.compiler)
     add(/* configurationName = */ "kspAndroid", libs.dagger.compiler)
+    // Экран по объявлению, как у пользователя: этот процессор приносит и Dagger.
+    add(/* configurationName = */ "kspDesktopTest", projects.strataDaggerKsp)
 }
 
 // Порог — замер (KT-TEST-7): поднимается, не снижается.
