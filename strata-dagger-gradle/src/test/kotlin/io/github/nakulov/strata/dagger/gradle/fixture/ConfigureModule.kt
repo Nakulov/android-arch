@@ -1,6 +1,8 @@
 package io.github.nakulov.strata.dagger.gradle.fixture
 
+import com.google.devtools.ksp.gradle.KspAATask
 import org.gradle.api.Project
+import org.gradle.api.attributes.Usage
 import org.gradle.api.internal.project.ProjectInternal
 import org.gradle.testfixtures.ProjectBuilder
 
@@ -20,6 +22,8 @@ internal fun configureModule(pluginId: String, setupConsumer: (Project) -> Unit)
     return ConfiguredModule(
         library = findConfigurations(project, LIBRARY),
         processor = findConfigurations(project, PROCESSOR),
+        wideClasspaths = findWideClasspaths(project),
+        notAppTasks = findNotAppTasks(project),
     )
 }
 
@@ -32,5 +36,29 @@ private fun findConfigurations(project: Project, artifact: String): List<String>
                 .any { dependency -> dependency.name == artifact }
         }
         .map { configuration -> configuration.name }
+        .sorted()
+}
+
+private fun findWideClasspaths(project: Project): List<String> {
+    return project.configurations
+        .filter { configuration ->
+            configuration.attributes
+                .getAttribute(Usage.USAGE_ATTRIBUTE)
+                ?.name == Usage.JAVA_RUNTIME
+        }
+        .map { configuration -> configuration.name }
+        .filter { name -> name.endsWith(suffix = "compileClasspath", ignoreCase = true) }
+        .sorted()
+}
+
+private fun findNotAppTasks(project: Project): List<String> {
+    return project.tasks
+        .withType(KspAATask::class.java)
+        .filter { task ->
+            task.commandLineArgumentProviders
+                .get()
+                .any { provider -> "strata.dagger.appPlugin=missing" in provider.asArguments() }
+        }
+        .map { task -> task.name }
         .sorted()
 }

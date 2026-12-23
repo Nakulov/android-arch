@@ -162,7 +162,7 @@ TestKit (PR 7 и PR 8):
   - [x] Задача 9: платформы Multiplatform и Android
   - [x] Приёмка
 - PR 6: приложение подключается своим плагином
-  - [ ] Задача 10: плагин `.app` и расширенная видимость
+  - [x] Задача 10: плагин `.app` и расширенная видимость
   - [ ] Задача 11: README
   - [ ] Приёмка
 - PR 7: TestKit собирает desktop-приложение на опубликованных модулях
@@ -2503,7 +2503,7 @@ private const val NO_KOTLIN =
 - Изменить: `StrataDaggerPluginSpecData.kt`, `fixture/ConfigureModule.kt`, `fixture/ConfiguredModule.kt` — видимость и настройка процессора
 - Изменить: `strata-dagger-gradle/api/strata-dagger-gradle.api` — дамп
 
-- [ ] 1. Падающий тест. `fixture/ConfiguredModule.kt` целиком:
+- [x] 1. Падающий тест. `fixture/ConfiguredModule.kt` целиком:
 
 ```kotlin
 package io.github.nakulov.strata.dagger.gradle.fixture
@@ -2669,8 +2669,8 @@ internal fun makeJvmApp(): ConfiguredModule {
 }
 ```
 
-- [ ] 2. Запустить `./gradlew :strata-dagger-gradle:test` — падают 8 тестов из 9: модуль экранов — `wideClasspaths: Missing elements from index 0`, приложение — `Plugin with id 'io.github.nakulov.strata.dagger.app' not found`
-- [ ] 3. Минимальный код. Создать `module/CompileClasspath.kt`:
+- [x] 2. Запустить `./gradlew :strata-dagger-gradle:test` — падают 8 тестов из 9: модуль экранов — `wideClasspaths: Missing elements from index 0`, приложение — `Plugin with id 'io.github.nakulov.strata.dagger.app' not found`
+- [x] 3. Минимальный код. Создать `module/CompileClasspath.kt`:
 
 ```kotlin
 package io.github.nakulov.strata.dagger.gradle.module
@@ -2944,10 +2944,10 @@ public class StrataDaggerAppPlugin : Plugin<Project> {
         }
 ```
 
-- [ ] 4. Запустить `./gradlew :strata-dagger-gradle:test` — зелёный
-- [ ] 5. Запустить `./gradlew :strata-dagger-gradle:updateLegacyAbi` — код выхода 0, в дампе появился `StrataDaggerAppPlugin`
-- [ ] 6. Запустить `./gradlew :strata-dagger-gradle:check` — код выхода 0
-- [ ] 7. Коммит — «Плагин приложения strata-dagger»
+- [x] 4. Запустить `./gradlew :strata-dagger-gradle:test` — зелёный
+- [x] 5. Запустить `./gradlew :strata-dagger-gradle:updateLegacyAbi` — код выхода 0, в дампе появился `StrataDaggerAppPlugin`
+- [x] 6. Запустить `./gradlew :strata-dagger-gradle:check` — код выхода 0
+- [x] 7. Коммит — «Плагин приложения strata-dagger»
 
 ### Задача 11: README
 - Изменить: `strata-dagger/README.md` — разделы «Подключение» и «Компонент приложения», новый раздел «Граф в тесте»

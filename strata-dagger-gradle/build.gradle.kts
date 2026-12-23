@@ -43,6 +43,10 @@ gradlePlugin {
             id = "io.github.nakulov.strata.dagger"
             implementationClass = "io.github.nakulov.strata.dagger.gradle.StrataDaggerPlugin"
         }
+        create(/* name = */ "strataDaggerApp") {
+            id = "io.github.nakulov.strata.dagger.app"
+            implementationClass = "io.github.nakulov.strata.dagger.gradle.StrataDaggerAppPlugin"
+        }
     }
 }
 

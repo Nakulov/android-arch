@@ -8,6 +8,7 @@ import org.gradle.api.Project
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 
 const val MODULE_PLUGIN = "io.github.nakulov.strata.dagger"
+const val APP_PLUGIN = "io.github.nakulov.strata.dagger.app"
 const val NO_KOTLIN_MESSAGE =
     "Плагин io.github.nakulov.strata.dagger работает в модуле с Kotlin: подключи Kotlin Multiplatform, Android или " +
         "Kotlin JVM. Модуль: :"
@@ -100,6 +101,12 @@ internal fun makeMultiplatformModule(): ConfiguredModule {
             DESKTOP_PROCESSOR,
             DESKTOP_TEST_PROCESSOR,
         ),
+        wideClasspaths = listOf("androidHostTestCompileClasspath", "desktopTestCompileClasspath"),
+        notAppTasks = listOf(
+            "kspAndroidMain",
+            "kspCommonMainKotlinMetadata",
+            "kspKotlinDesktop",
+        ),
     )
 }
 
@@ -107,6 +114,12 @@ internal fun makeDesktopModule(): ConfiguredModule {
     return ConfiguredModule(
         library = listOf(MULTIPLATFORM_LIBRARY),
         processor = listOf(DESKTOP_PROCESSOR, DESKTOP_TEST_PROCESSOR),
+        wideClasspaths = listOf(element = "desktopTestCompileClasspath"),
+        notAppTasks = listOf(
+            "kspCommonMainKotlinMetadata",
+            "kspKotlinDesktop",
+            "kspKotlinJs",
+        ),
     )
 }
 
@@ -118,6 +131,8 @@ internal fun makeAndroidModule(): ConfiguredModule {
             "kspAndroidTest",
             TEST_PROCESSOR,
         ),
+        wideClasspaths = listOf("debugAndroidTestCompileClasspath", "debugUnitTestCompileClasspath"),
+        notAppTasks = listOf("kspDebugKotlin", "kspReleaseKotlin"),
     )
 }
 
@@ -125,5 +140,7 @@ internal fun makeJvmModule(): ConfiguredModule {
     return ConfiguredModule(
         library = listOf(LIBRARY),
         processor = listOf(PROCESSOR, TEST_PROCESSOR),
+        wideClasspaths = listOf(element = "testCompileClasspath"),
+        notAppTasks = listOf(element = "kspKotlin"),
     )
 }

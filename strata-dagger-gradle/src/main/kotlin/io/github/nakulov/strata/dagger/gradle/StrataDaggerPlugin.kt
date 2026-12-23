@@ -1,13 +1,17 @@
 package io.github.nakulov.strata.dagger.gradle
 
+import com.google.devtools.ksp.gradle.KspAATask
 import io.github.nakulov.strata.dagger.gradle.artifact.StrataArtifacts
+import io.github.nakulov.strata.dagger.gradle.classpath.showRuntimeDependencies
 import io.github.nakulov.strata.dagger.gradle.module.KotlinModule
 import io.github.nakulov.strata.dagger.gradle.module.onKotlinModule
+import io.github.nakulov.strata.dagger.gradle.processor.AppPluginMissingArgument
 import org.gradle.api.GradleException
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 
 private const val KSP_PLUGIN = "com.google.devtools.ksp"
+private const val TEST_TASK_MARK = "Test"
 private const val NO_KOTLIN =
     "Плагин io.github.nakulov.strata.dagger работает в модуле с Kotlin: подключи Kotlin Multiplatform, Android или " +
         "Kotlin JVM. Модуль: "
@@ -17,7 +21,8 @@ private const val NO_KOTLIN =
  * `strata-dagger-ksp` ко всем платформам модуля, в том числе к тестам.
  *
  * ### Как работает
- * Работает в Kotlin Multiplatform, Android и Kotlin JVM. Версия `strata-dagger` равна версии плагина.
+ * Работает в Kotlin Multiplatform, Android и Kotlin JVM. Версия `strata-dagger` равна версии плагина. Тесты модуля
+ * видят зависимости его зависимостей, чтобы Dagger собрал в тесте граф из модулей экранов.
  *
  * ### Пример
  * ```
@@ -33,7 +38,10 @@ public class StrataDaggerPlugin : Plugin<Project> {
         project.pluginManager
             .apply(KSP_PLUGIN)
         project.onKotlinModule { module -> connect(project, module) }
-        project.afterEvaluate { evaluated -> requireKotlin(evaluated) }
+        project.afterEvaluate { evaluated ->
+            requireKotlin(evaluated)
+            addAppPluginMissingArgument(evaluated)
+        }
     }
 
     private fun connect(project: Project, module: KotlinModule) {
@@ -49,6 +57,11 @@ public class StrataDaggerPlugin : Plugin<Project> {
                         .add(processor)
                 }
         }
+        module.onCompileClasspath { classpath ->
+            if (classpath.isTest) {
+                project.showRuntimeDependencies(classpath.configurationName)
+            }
+        }
     }
 
     private fun requireKotlin(project: Project) {
@@ -56,5 +69,19 @@ public class StrataDaggerPlugin : Plugin<Project> {
         val hasKotlin = KotlinModule.PLUGINS
             .any { id -> plugins.hasPlugin(id) }
         if (!hasKotlin) throw GradleException(NO_KOTLIN + project.path)
+    }
+
+    // Процессор узнаёт, что @StrataApp стоит не в приложении. В тестах @StrataApp — маленький граф, ему .app не нужен.
+    private fun addAppPluginMissingArgument(project: Project) {
+        val isApp = project.plugins
+            .hasPlugin(StrataDaggerAppPlugin::class.java)
+        if (isApp) return
+        project.tasks
+            .withType(KspAATask::class.java)
+            .matching { task -> TEST_TASK_MARK !in task.name }
+            .configureEach { task ->
+                task.commandLineArgumentProviders
+                    .add(AppPluginMissingArgument())
+            }
     }
 }
