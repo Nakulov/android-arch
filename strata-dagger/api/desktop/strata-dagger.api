@@ -26,6 +26,20 @@ public abstract class io/github/nakulov/strata/dagger/screen/InjectedScreen : io
 	public final fun getView ()Lio/github/nakulov/strata/screen/view/StrataView;
 }
 
+public final class io/github/nakulov/strata/dagger/screen/NoNavigationModule {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/nakulov/strata/dagger/screen/NoNavigationModule;
+	public final fun provideRouters ()Lio/github/nakulov/strata/dagger/screen/RouterFactory;
+}
+
+public final class io/github/nakulov/strata/dagger/screen/NoNavigationModule_ProvideRoutersFactory : dagger/internal/Factory {
+	public fun <init> ()V
+	public static fun create ()Lio/github/nakulov/strata/dagger/screen/NoNavigationModule_ProvideRoutersFactory;
+	public fun get ()Lio/github/nakulov/strata/dagger/screen/RouterFactory;
+	public synthetic fun get ()Ljava/lang/Object;
+	public static fun provideRouters ()Lio/github/nakulov/strata/dagger/screen/RouterFactory;
+}
+
 public final class io/github/nakulov/strata/dagger/screen/PlainScreenKt {
 	public static final fun plainScreen (Lkotlin/reflect/KClass;Lio/github/nakulov/strata/dagger/screen/ScreenParts;)Lio/github/nakulov/strata/screen/host/StrataScreen;
 }

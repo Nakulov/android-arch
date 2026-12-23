@@ -143,7 +143,7 @@
   - [x] Приёмка
 - PR 2: экран описывается объявлением, а его компонент живёт вместе с ViewModel
   - [x] Задача 2: объявление экрана
-  - [ ] Задача 3: Router для экрана без навигации
+  - [x] Задача 3: Router для экрана без навигации
   - [ ] Задача 4: компонент живёт вместе с ViewModel
   - [ ] Приёмка
 - PR 3: процессор создаёт модуль Dagger по объявлению
@@ -850,7 +850,7 @@
 - Создать: `screen/NoNavigationModule.kt`, `screen/NoNavigationModuleSpec.kt`
 - Изменить: `api/android/strata-dagger.api`, `api/desktop/strata-dagger.api` — командой
 
-- [ ] 1. Тест: модуль даёт готовый `NoNavigationRouter`.
+- [x] 1. Тест: модуль даёт готовый `NoNavigationRouter`.
 
   `screen/NoNavigationModuleSpec.kt`:
   ```kotlin
@@ -872,7 +872,7 @@
   })
   ```
 
-- [ ] 2. Минимальный код: модуль Dagger.
+- [x] 2. Минимальный код: модуль Dagger.
 
   `screen/NoNavigationModule.kt`:
   ```kotlin
@@ -903,9 +903,9 @@
   }
   ```
 
-- [ ] 3. Запустить `./gradlew :strata-dagger:desktopTest --tests '*NoNavigationModuleSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-dagger:updateLegacyAbi`, затем отдельно `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест, код и дампы вместе
+- [x] 3. Запустить `./gradlew :strata-dagger:desktopTest --tests '*NoNavigationModuleSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-dagger:updateLegacyAbi`, затем отдельно `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест, код и дампы вместе
 
 ### Задача 4: компонент живёт вместе с ViewModel
 - Изменить: `strata-dagger/build.gradle.kts:21` — зависимости UI-спек
