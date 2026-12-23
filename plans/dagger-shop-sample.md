@@ -156,7 +156,7 @@
 - PR 2: сборка принимает модули с плагином Dagger
   - [x] Задача 3: Исходники Strata по координатам
   - [x] Задача 4: Созданный код вне проверок стандарта
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 3: экран истории показывает заказы
   - [ ] Задача 5: Экран истории заказов
   - [ ] Приёмка
@@ -855,11 +855,11 @@ plugins {
 - [x] 4. Коммит: «Созданный код не попадает в detekt и покрытие»
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Запустить `./gradlew publishToMavenLocal` — `BUILD SUCCESSFUL`
-- [ ] Запустить `./gradlew :sample:app-desktop:assemble -Pstrata.useArtifacts` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: нынешние семплы и модули с KSP собираются и проверяются как раньше
-- [ ] Крайние случаи обработаны: с `-Pstrata.useArtifacts` семплы по-прежнему берут `strata-*` из `~/.m2`
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew publishToMavenLocal` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew :sample:app-desktop:assemble -Pstrata.useArtifacts` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: нынешние семплы и модули с KSP собираются и проверяются как раньше
+- [x] Крайние случаи обработаны: с `-Pstrata.useArtifacts` семплы по-прежнему берут `strata-*` из `~/.m2`
 
 ## PR 3: экран истории показывает заказы
 **Объём:** модуль `orders` без контракта, `settings.gradle.kts`; 20 файлов
