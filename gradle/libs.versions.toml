@@ -83,7 +83,9 @@ ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 
 # Плагины build-logic: версии нет — их даёт includeBuild("build-logic").
 strata-library = { id = "strata.library" }
+strata-jvm = { id = "strata.jvm" }
 strata-jvm-library = { id = "strata.jvm.library" }
+strata-publishing = { id = "strata.publishing" }
 strata-compose = { id = "strata.compose" }
 strata-serialization = { id = "strata.serialization" }
 strata-ksp = { id = "strata.ksp" }

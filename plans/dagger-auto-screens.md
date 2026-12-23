@@ -155,7 +155,7 @@ TestKit (PR 7 и PR 8):
   - [x] Задача 6: `mainStack().create().screens`
   - [x] Приёмка
 - PR 4: плагин подключает экран к модулю на Kotlin JVM
-  - [ ] Задача 7: `strata.jvm` без публикации
+  - [x] Задача 7: `strata.jvm` без публикации
   - [ ] Задача 8: сборка `strata-dagger-gradle`
   - [ ] Приёмка
 - PR 5: плагин работает в Kotlin Multiplatform и Android
@@ -1583,8 +1583,8 @@ class StackFactorySpec : BehaviorSpec({
 - Изменить: `build-logic/convention/src/main/kotlin/strata.jvm.library.gradle.kts` — поверх `strata.jvm`
 - Изменить: `gradle/libs.versions.toml:86` — плагины `strata-jvm`, `strata-publishing`
 
-- [ ] 1. Тест: прежние проверки `strata-dagger-ksp` и `strata-detekt` — они собираются через `strata.jvm.library`, поведение не меняется
-- [ ] 2. Код. Создать `RepositoryFiles.kt`:
+- [x] 1. Тест: прежние проверки `strata-dagger-ksp` и `strata-detekt` — они собираются через `strata.jvm.library`, поведение не меняется
+- [x] 2. Код. Создать `RepositoryFiles.kt`:
 
 ```kotlin
 package io.github.nakulov.strata.buildlogic.config
@@ -1661,8 +1661,8 @@ strata-jvm-library = { id = "strata.jvm.library" }
 strata-publishing = { id = "strata.publishing" }
 ```
 
-- [ ] 3. Запустить `./gradlew :strata-dagger-ksp:check :strata-detekt:check` — код выхода 0
-- [ ] 4. Коммит — «Модуль на Kotlin JVM отделён от публикации»
+- [x] 3. Запустить `./gradlew :strata-dagger-ksp:check :strata-detekt:check` — код выхода 0
+- [x] 4. Коммит — «Модуль на Kotlin JVM отделён от публикации»
 
 ### Задача 8: сборка `strata-dagger-gradle`
 - Создать: `strata-dagger-gradle/settings.gradle.kts`, `strata-dagger-gradle/build.gradle.kts` — отдельная сборка
