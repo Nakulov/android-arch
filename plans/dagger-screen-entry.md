@@ -142,10 +142,10 @@
   - [x] Задача 1: экран из частей графа
   - [x] Приёмка
 - PR 2: экран описывается объявлением, а его компонент живёт вместе с ViewModel
-  - [ ] Задача 2: объявление экрана
-  - [ ] Задача 3: Router для экрана без навигации
-  - [ ] Задача 4: компонент живёт вместе с ViewModel
-  - [ ] Приёмка
+  - [x] Задача 2: объявление экрана
+  - [x] Задача 3: Router для экрана без навигации
+  - [x] Задача 4: компонент живёт вместе с ViewModel
+  - [x] Приёмка
 - PR 3: процессор создаёт модуль Dagger по объявлению
   - [ ] Задача 5: процессор объявлений
   - [ ] Приёмка
@@ -627,7 +627,7 @@
 - Создать: `fixture/SearchRoute.kt`, `fixture/SearchParams.kt`, `entry/ScreenEntryBuilderSpec.kt`
 - Изменить: `api/android/strata-dagger.api`, `api/desktop/strata-dagger.api` — командой
 
-- [ ] 1. Тест: данные экрана строятся по маршруту, без `params` данных нет.
+- [x] 1. Тест: данные экрана строятся по маршруту, без `params` данных нет.
 
   `strata-dagger/build.gradle.kts` — в `plugins` после `alias(libs.plugins.strata.ksp)`:
   ```kotlin
@@ -695,7 +695,7 @@
   })
   ```
 
-- [ ] 2. Минимальный код: аннотация, описание экрана и две функции объявления.
+- [x] 2. Минимальный код: аннотация, описание экрана и две функции объявления.
 
   `entry/ScreenEntry.kt`:
   ````kotlin
@@ -842,15 +842,15 @@
   }
   ````
 
-- [ ] 3. Запустить `./gradlew :strata-dagger:desktopTest --tests '*ScreenEntryBuilderSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-dagger:updateLegacyAbi`, затем отдельно `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест, код и дампы вместе
+- [x] 3. Запустить `./gradlew :strata-dagger:desktopTest --tests '*ScreenEntryBuilderSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-dagger:updateLegacyAbi`, затем отдельно `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест, код и дампы вместе
 
 ### Задача 3: Router для экрана без навигации
 - Создать: `screen/NoNavigationModule.kt`, `screen/NoNavigationModuleSpec.kt`
 - Изменить: `api/android/strata-dagger.api`, `api/desktop/strata-dagger.api` — командой
 
-- [ ] 1. Тест: модуль даёт готовый `NoNavigationRouter`.
+- [x] 1. Тест: модуль даёт готовый `NoNavigationRouter`.
 
   `screen/NoNavigationModuleSpec.kt`:
   ```kotlin
@@ -872,7 +872,7 @@
   })
   ```
 
-- [ ] 2. Минимальный код: модуль Dagger.
+- [x] 2. Минимальный код: модуль Dagger.
 
   `screen/NoNavigationModule.kt`:
   ```kotlin
@@ -903,9 +903,9 @@
   }
   ```
 
-- [ ] 3. Запустить `./gradlew :strata-dagger:desktopTest --tests '*NoNavigationModuleSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-dagger:updateLegacyAbi`, затем отдельно `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест, код и дампы вместе
+- [x] 3. Запустить `./gradlew :strata-dagger:desktopTest --tests '*NoNavigationModuleSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-dagger:updateLegacyAbi`, затем отдельно `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест, код и дампы вместе
 
 ### Задача 4: компонент живёт вместе с ViewModel
 - Изменить: `strata-dagger/build.gradle.kts:21` — зависимости UI-спек
@@ -913,7 +913,7 @@
 - Создать: `scope/RememberInjectedScreenSpec.kt`, `scope/RememberInjectedScreenSpecData.kt`
 - Изменить: `api/android/strata-dagger.api`, `api/desktop/strata-dagger.api` — командой
 
-- [ ] 1. Тест: вернувшийся экран берёт прежний компонент, закрытый — отпускает, две записи одного маршрута его не делят.
+- [x] 1. Тест: вернувшийся экран берёт прежний компонент, закрытый — отпускает, две записи одного маршрута его не делят.
 
   `strata-dagger/build.gradle.kts` — блок `getByName(/* name = */ "desktopTest")` целиком:
   ```kotlin
@@ -1077,7 +1077,7 @@
   })
   ```
 
-- [ ] 2. Минимальный код: компонент лежит в хранилище ViewModel, экран создаётся в композиции.
+- [x] 2. Минимальный код: компонент лежит в хранилище ViewModel, экран создаётся в композиции.
 
   `scope/ScreenScope.kt`:
   ````kotlin
@@ -1166,15 +1166,15 @@
   }
   ````
 
-- [ ] 3. Запустить `./gradlew :strata-dagger:desktopTest --tests '*RememberInjectedScreenSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-dagger:updateLegacyAbi`, затем отдельно `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест, код и дампы вместе
+- [x] 3. Запустить `./gradlew :strata-dagger:desktopTest --tests '*RememberInjectedScreenSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-dagger:updateLegacyAbi`, затем отдельно `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест, код и дампы вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `ScreenEntryBuilderSpec` и `RememberInjectedScreenSpec` зелёные
-- [ ] Крайние случаи обработаны: возврат на экран, закрытие, две записи одного маршрута
+- [x] Запустить `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `ScreenEntryBuilderSpec` и `RememberInjectedScreenSpec` зелёные
+- [x] Крайние случаи обработаны: возврат на экран, закрытие, две записи одного маршрута
 
 ## PR 3: процессор создаёт модуль Dagger по объявлению
 **Объём:** сборка (3), `strata-dagger-ksp` — сборка (1), код (10), ресурс (1), спека, её данные и фикстуры (4), дамп API (1); ≈ 20 файлов

@@ -4,6 +4,8 @@ plugins {
     alias(libs.plugins.strata.library)
     alias(libs.plugins.strata.compose)
     alias(libs.plugins.strata.ksp)
+    // Тесты объявляют маршруты (@Serializable).
+    alias(libs.plugins.strata.serialization)
 }
 
 kotlin {
@@ -16,8 +18,12 @@ kotlin {
             api(projects.strataScreen)
             api(libs.dagger)
         }
+        // UI-тесты Compose — только на десктопе: Android host-тестам нужен Robolectric.
         getByName(/* name = */ "desktopTest").dependencies {
+            implementation(projects.strataNavigationTest)
             implementation(libs.compose.foundation)
+            implementation(libs.compose.ui.test)
+            implementation(compose.desktop.currentOs)
         }
     }
 }
