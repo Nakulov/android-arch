@@ -7,7 +7,7 @@ import io.github.nakulov.strata.screen.view.StrataView
 import io.github.nakulov.strata.screen.viewmodel.StrataViewModel
 
 /**
- * Объявление экрана: какой маршрут его открывает и из чего он состоит. Создаётся функцией [screenEntry].
+ * Объявление экрана говорит, какой маршрут его открывает и из чего он состоит. Создаётся функцией [screenEntry].
  *
  * @param R маршрут экрана
  * @param P данные, которые экран получает при открытии; `Unit` — данных нет

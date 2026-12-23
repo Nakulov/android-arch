@@ -6,8 +6,8 @@ import io.github.nakulov.strata.dagger.StrataDaggerGeneratedApi
 import io.github.nakulov.strata.screen.news.NoNavigationRouter
 
 /**
- * Модуль Dagger для экрана, который никуда не переходит: даёт фабрику готового [NoNavigationRouter]. Своего компонента
- * Router такому экрану не нужно.
+ * Модуль Dagger для экрана, который никуда не переходит. Он даёт фабрику готового [NoNavigationRouter]. Своего
+ * компонента Router такому экрану не нужно.
  */
 @StrataDaggerGeneratedApi
 @Module

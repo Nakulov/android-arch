@@ -8,8 +8,6 @@ import io.github.nakulov.strata.dagger.fixture.SearchView
 import io.github.nakulov.strata.dagger.fixture.SearchViewModel
 import io.kotest.core.spec.style.BehaviorSpec
 
-private const val QUERY = "kotlin"
-
 class ScreenEntryBuilderSpec : BehaviorSpec({
     shouldReturnTest(expected = Unit, options = TestOptions(name = "экран без данных")) {
         screenEntry<SearchRoute.Home, SearchView, SearchViewModel>().params(SearchRoute.Home)
