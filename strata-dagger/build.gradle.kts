@@ -4,6 +4,8 @@ plugins {
     alias(libs.plugins.strata.library)
     alias(libs.plugins.strata.compose)
     alias(libs.plugins.strata.ksp)
+    // Тесты объявляют маршруты (@Serializable).
+    alias(libs.plugins.strata.serialization)
 }
 
 kotlin {

@@ -1,6 +1,23 @@
 public abstract interface annotation class io/github/nakulov/strata/dagger/StrataDaggerGeneratedApi : java/lang/annotation/Annotation {
 }
 
+public final class io/github/nakulov/strata/dagger/entry/ScreenDeclaration {
+	public static final field $stable I
+	public final fun getParams ()Lkotlin/jvm/functions/Function1;
+	public final fun getPresentation ()Lio/github/nakulov/strata/navigation/screen/Presentation;
+	public final fun getTransitions ()Lio/github/nakulov/strata/navigation/screen/StrataTransitions;
+}
+
+public abstract interface annotation class io/github/nakulov/strata/dagger/entry/ScreenEntry : java/lang/annotation/Annotation {
+}
+
+public final class io/github/nakulov/strata/dagger/entry/ScreenEntryBuilderKt {
+	public static final fun screenEntry (Lio/github/nakulov/strata/navigation/screen/Presentation;Lio/github/nakulov/strata/navigation/screen/StrataTransitions;)Lio/github/nakulov/strata/dagger/entry/ScreenDeclaration;
+	public static final fun screenEntry (Lio/github/nakulov/strata/navigation/screen/Presentation;Lio/github/nakulov/strata/navigation/screen/StrataTransitions;Lkotlin/jvm/functions/Function1;)Lio/github/nakulov/strata/dagger/entry/ScreenDeclaration;
+	public static synthetic fun screenEntry$default (Lio/github/nakulov/strata/navigation/screen/Presentation;Lio/github/nakulov/strata/navigation/screen/StrataTransitions;ILjava/lang/Object;)Lio/github/nakulov/strata/dagger/entry/ScreenDeclaration;
+	public static synthetic fun screenEntry$default (Lio/github/nakulov/strata/navigation/screen/Presentation;Lio/github/nakulov/strata/navigation/screen/StrataTransitions;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lio/github/nakulov/strata/dagger/entry/ScreenDeclaration;
+}
+
 public abstract class io/github/nakulov/strata/dagger/screen/InjectedScreen : io/github/nakulov/strata/screen/host/StrataScreen {
 	public static final field $stable I
 	public fun <init> (Lkotlin/reflect/KClass;Lio/github/nakulov/strata/dagger/screen/ScreenParts;)V
