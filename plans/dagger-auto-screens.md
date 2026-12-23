@@ -149,8 +149,8 @@ TestKit (PR 7 и PR 8):
 - PR 2: `StrataAppModule` собирает экраны всех модулей
   - [x] Задача 3: пометка `@StrataApp`
   - [x] Задача 4: процессор создаёт `StrataAppModule`
-  - [ ] Задача 5: граф `strata-dagger` на `StrataAppModule`
-  - [ ] Приёмка
+  - [x] Задача 5: граф `strata-dagger` на `StrataAppModule`
+  - [x] Приёмка
 - PR 3: приложение получает основной стек с готовыми экранами
   - [ ] Задача 6: `mainStack().create().screens`
   - [ ] Приёмка
@@ -1075,7 +1075,7 @@ internal class ScreenEntryProcessor(
 ### Задача 5: граф `strata-dagger` на `StrataAppModule`
 - Изменить: `strata-dagger/src/desktopTest/kotlin/io/github/nakulov/strata/dagger/graph/ResultsAppComponent.kt` — экран приходит через `StrataAppModule`
 
-- [ ] 1. Тест: прежние проверки `ResultsEntrySpec` на новом компоненте. `ResultsAppComponent.kt` целиком:
+- [x] 1. Тест: прежние проверки `ResultsEntrySpec` на новом компоненте. `ResultsAppComponent.kt` целиком:
 
 ```kotlin
 package io.github.nakulov.strata.dagger.graph
@@ -1100,14 +1100,14 @@ interface ResultsAppComponent {
 }
 ```
 
-- [ ] 2. Запустить `./gradlew :strata-dagger:desktopTest` — зелёный: экран по-прежнему открывается, но модуль в компонент не вписан
-- [ ] 3. Запустить `./gradlew :strata-dagger:check` — код выхода 0
-- [ ] 4. Коммит — «Тестовый граф strata-dagger получает экраны из StrataAppModule»
+- [x] 2. Запустить `./gradlew :strata-dagger:desktopTest` — зелёный: экран по-прежнему открывается, но модуль в компонент не вписан
+- [x] 3. Запустить `./gradlew :strata-dagger:check` — код выхода 0
+- [x] 4. Коммит — «Тестовый граф strata-dagger получает экраны из StrataAppModule»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — код выхода 0
-- [ ] Что даёт этот PR — проверено: в `StrataAppModule` — экраны подключённого модуля и самого приложения
-- [ ] Крайние случаи обработаны: тип от другого процессора, приложение без экранов, два `@StrataApp` в пакете, готовый `StrataAppModule`, `@StrataApp` ещё и в тестах приложения, ненайденный тип, нет плагина `.app`
+- [x] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — код выхода 0
+- [x] Что даёт этот PR — проверено: в `StrataAppModule` — экраны подключённого модуля и самого приложения
+- [x] Крайние случаи обработаны: тип от другого процессора, приложение без экранов, два `@StrataApp` в пакете, готовый `StrataAppModule`, `@StrataApp` ещё и в тестах приложения, ненайденный тип, нет плагина `.app`
 
 ## PR 3: приложение получает основной стек с готовыми экранами
 **Объём:** пакет `stack` в `strata-dagger` и компонент стека в созданном коде; 17 файлов

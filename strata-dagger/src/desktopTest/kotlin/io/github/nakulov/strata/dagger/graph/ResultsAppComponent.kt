@@ -2,9 +2,11 @@ package io.github.nakulov.strata.dagger.graph
 
 import dagger.BindsInstance
 import dagger.Component
+import io.github.nakulov.strata.dagger.app.StrataApp
 import io.github.nakulov.strata.navigation.screen.ScreenFactory
 
-@Component(modules = [ResultsEntryModule::class])
+@StrataApp
+@Component(modules = [StrataAppModule::class])
 interface ResultsAppComponent {
 
     fun screens(): Set<ScreenFactory<*>>
