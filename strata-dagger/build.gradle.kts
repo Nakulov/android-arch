@@ -18,8 +18,12 @@ kotlin {
             api(projects.strataScreen)
             api(libs.dagger)
         }
+        // UI-тесты Compose — только на десктопе: Android host-тестам нужен Robolectric.
         getByName(/* name = */ "desktopTest").dependencies {
+            implementation(projects.strataNavigationTest)
             implementation(libs.compose.foundation)
+            implementation(libs.compose.ui.test)
+            implementation(compose.desktop.currentOs)
         }
     }
 }
