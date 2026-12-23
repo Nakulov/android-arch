@@ -11,7 +11,6 @@ import org.gradle.api.Plugin
 import org.gradle.api.Project
 
 private const val KSP_PLUGIN = "com.google.devtools.ksp"
-private const val TEST_TASK_MARK = "Test"
 private const val NO_KOTLIN =
     "Плагин io.github.nakulov.strata.dagger работает в модуле с Kotlin: подключи Kotlin Multiplatform, Android или " +
         "Kotlin JVM. Модуль: "
@@ -38,10 +37,7 @@ public class StrataDaggerPlugin : Plugin<Project> {
         project.pluginManager
             .apply(KSP_PLUGIN)
         project.onKotlinModule { module -> connect(project, module) }
-        project.afterEvaluate { evaluated ->
-            requireKotlin(evaluated)
-            addAppPluginMissingArgument(evaluated)
-        }
+        project.afterEvaluate { evaluated -> requireKotlin(evaluated) }
     }
 
     private fun connect(project: Project, module: KotlinModule) {
@@ -57,11 +53,27 @@ public class StrataDaggerPlugin : Plugin<Project> {
                         .add(processor)
                 }
         }
-        module.onCompileClasspath { classpath ->
-            if (classpath.isTest) {
-                project.showRuntimeDependencies(classpath.configurationName)
+        module.onCompilation { compilation ->
+            if (compilation.isTest) {
+                project.showRuntimeDependencies(compilation.classpathName)
+            } else {
+                addAppPluginMissingArgument(project, compilation.processorTaskName)
             }
         }
+    }
+
+    // Процессор узнаёт, что @StrataApp стоит не в приложении. В тестах @StrataApp — маленький граф, ему .app не нужен.
+    private fun addAppPluginMissingArgument(project: Project, processorTaskName: String) {
+        val isApp = project.plugins
+            .hasPlugin(StrataDaggerAppPlugin::class.java)
+        if (isApp) return
+        project.tasks
+            .withType(KspAATask::class.java)
+            .matching { task -> task.name == processorTaskName }
+            .configureEach { task ->
+                task.commandLineArgumentProviders
+                    .add(AppPluginMissingArgument())
+            }
     }
 
     private fun requireKotlin(project: Project) {
@@ -69,19 +81,5 @@ public class StrataDaggerPlugin : Plugin<Project> {
         val hasKotlin = KotlinModule.PLUGINS
             .any { id -> plugins.hasPlugin(id) }
         if (!hasKotlin) throw GradleException(NO_KOTLIN + project.path)
-    }
-
-    // Процессор узнаёт, что @StrataApp стоит не в приложении. В тестах @StrataApp — маленький граф, ему .app не нужен.
-    private fun addAppPluginMissingArgument(project: Project) {
-        val isApp = project.plugins
-            .hasPlugin(StrataDaggerAppPlugin::class.java)
-        if (isApp) return
-        project.tasks
-            .withType(KspAATask::class.java)
-            .matching { task -> TEST_TASK_MARK !in task.name }
-            .configureEach { task ->
-                task.commandLineArgumentProviders
-                    .add(AppPluginMissingArgument())
-            }
     }
 }

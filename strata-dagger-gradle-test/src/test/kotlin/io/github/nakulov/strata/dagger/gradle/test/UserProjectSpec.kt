@@ -10,8 +10,9 @@ import io.kotest.matchers.shouldBe
 
 // Проект пользователя целиком: опубликованные плагины, библиотека и процессор.
 class UserProjectSpec : BehaviorSpec({
-    val project = UserProject(directory = tempdir())
-    val wrongProject = UserProject(directory = tempdir())
+    val project = UserProject(directory = tempdir(), PROJECT_DIR)
+    val wrongProject = UserProject(directory = tempdir(), PROJECT_DIR)
+    val desktopProject = UserProject(directory = tempdir(), DESKTOP_PROJECT_DIR)
 
     withGivens(
         nameFn = { case -> case.arg1 },
@@ -19,17 +20,26 @@ class UserProjectSpec : BehaviorSpec({
         // если модули создали один и тот же класс, а тест search — если граф в тесте не видит зависимостей history.
         case(
             arg1 = "приложения и тест модуля экранов",
-            arg2 = makeAppTasks(),
-            arg3 = makeAppsBuild(),
+            arg2 = project,
+            arg3 = makeAppTasks(),
+            arg4 = makeAppsBuild(),
         ),
         case(
             arg1 = "третий модуль экранов без правки кода приложения",
-            arg2 = makeProfileArguments(),
-            arg3 = makeProfileBuild(),
+            arg2 = project,
+            arg3 = makeProfileArguments(),
+            arg4 = makeProfileBuild(),
         ),
-    ) { _, arguments, expected ->
+        // Классов Android-плагина в сборке нет: обратись к ним общий код плагина — NoClassDefFoundError.
+        case(
+            arg1 = "проект, где Android-плагина нет совсем",
+            arg2 = desktopProject,
+            arg3 = makeNoAndroidTasks(),
+            arg4 = makeNoAndroidBuild(),
+        ),
+    ) { _, userProject, arguments, expected ->
         `when` {
-            val build = project.createBuild(arguments)
+            val build = userProject.createBuild(arguments)
             then {
                 build shouldBe expected
             }
@@ -39,7 +49,7 @@ class UserProjectSpec : BehaviorSpec({
     given(name = "приложение с плагином модуля экранов") {
         wrongProject.replaceAppPlugin()
         `when` {
-            val errors = wrongProject.findStrataErrors(listOf(element = ":app-desktop:run"))
+            val errors = wrongProject.findStrataErrors(listOf(DESKTOP_RUN))
             then {
                 errors shouldBe makeAppPluginMissing()
             }

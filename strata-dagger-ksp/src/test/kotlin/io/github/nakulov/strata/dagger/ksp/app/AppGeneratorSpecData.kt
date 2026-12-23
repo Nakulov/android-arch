@@ -63,6 +63,21 @@ interface AppComponent {
 }
 """
 
+const val OTHER_PACKAGE_APP_CODE = """
+package admin
+
+import dagger.Component
+import io.github.nakulov.strata.dagger.app.StrataApp
+import io.github.nakulov.strata.dagger.stack.MainStack
+import io.github.nakulov.strata.dagger.stack.StackFactory
+
+@StrataApp
+@Component(modules = [StrataAppModule::class])
+interface AdminComponent {
+    fun mainStack(): StackFactory<MainStack>
+}
+"""
+
 // Без StrataAppModule в modules: иначе к ошибке плагина добавилась бы ошибка Dagger о ненайденном модуле.
 const val BARE_APP_CODE = """
 package app
@@ -133,21 +148,6 @@ fun makeGeneratedRouterApp(): String {
     )
 }
 
-// Ошибка Dagger о нехватке ScreenFactory здесь значила бы, что компонент стека не видит экран приложения.
-fun makeHandMadeScreenApp(): String {
-    return makeAppCode(
-        appModules = "StrataAppModule::class, HandMadeModule::class",
-        code = """
-            @Module
-            object HandMadeModule {
-                @Provides
-                @IntoSet
-                fun provideHistory(): ScreenFactory<*> = screen<HistoryRoute> { _ -> }
-            }
-        """,
-    )
-}
-
 fun makeMissingTypeApp(): String {
     return makeAppCode(
         code = "@ScreenEntry internal val historyEntry = screenEntry<HistoryRoute, SearchView, MissingViewModel>()",
@@ -169,7 +169,7 @@ fun makeAppModuleExists(line: Int): List<String> {
 fun makeMissingType(): List<String> {
     return listOf(
         COMPILATION_ERROR,
-        "Source0.kt:28: Тип в объявлении экрана не найден, поэтому StrataAppModule не создан",
+        "Source0.kt:24: Тип в объявлении экрана не найден, поэтому StrataAppModule не создан",
         "e: [ksp] ComponentProcessingStep was unable to process 'app.AppComponent' because 'StrataAppModule' " +
             "could not be resolved.",
     )
@@ -183,19 +183,15 @@ fun makeAppPluginMissing(): List<String> {
     )
 }
 
-private fun makeAppCode(code: String, appModules: String = "StrataAppModule::class"): String {
+private fun makeAppCode(code: String): String {
     return """
         package app
 
         import dagger.Component
-        import dagger.Module
-        import dagger.Provides
-        import dagger.multibindings.IntoSet
         import io.github.nakulov.strata.dagger.app.StrataApp
         import io.github.nakulov.strata.dagger.entry.*
         import io.github.nakulov.strata.dagger.stack.*
         import io.github.nakulov.strata.navigation.Route
-        import io.github.nakulov.strata.navigation.screen.*
         import io.github.nakulov.strata.screen.news.*
         import io.github.nakulov.strata.screen.view.*
         import io.github.nakulov.strata.screen.viewmodel.StrataViewModel
@@ -207,7 +203,7 @@ private fun makeAppCode(code: String, appModules: String = "StrataAppModule::cla
         object HistoryRoute : Route
 
         @StrataApp
-        @Component(modules = [$appModules])
+        @Component(modules = [StrataAppModule::class])
         interface AppComponent {
             fun mainStack(): StackFactory<MainStack>
         }

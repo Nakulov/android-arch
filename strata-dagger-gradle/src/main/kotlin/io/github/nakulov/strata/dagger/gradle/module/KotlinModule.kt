@@ -29,6 +29,6 @@ internal interface KotlinModule {
     // Имена конфигураций KSP: по одной на платформу и на её тесты.
     fun onProcessorConfiguration(nameConsumer: (String) -> Unit)
 
-    // Вызывает classpathConsumer, когда модуль уже настроен: раньше Kotlin и Android-плагин перезаписали бы атрибуты.
-    fun onCompileClasspath(classpathConsumer: (CompileClasspath) -> Unit)
+    // Вызывает compilationConsumer, когда модуль уже настроен: раньше Kotlin и Android-плагин перезаписали бы атрибуты.
+    fun onCompilation(compilationConsumer: (ModuleCompilation) -> Unit)
 }

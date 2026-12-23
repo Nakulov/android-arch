@@ -43,13 +43,6 @@ class AppGeneratorSpec : BehaviorSpec({
     withGivens(
         nameFn = { case -> "сборка приложения: ${case.arg1}" },
         case(
-            arg1 = "экран собран руками",
-            arg2 = library,
-            arg3 = makeHandMadeScreenApp(),
-            arg4 = emptyMap(),
-            arg5 = makeCompiled(),
-        ),
-        case(
             arg1 = "два @StrataApp в одном пакете",
             arg2 = library,
             arg3 = TWO_APPS_CODE,
@@ -95,7 +88,19 @@ class AppGeneratorSpec : BehaviorSpec({
         }
     }
 
-    shouldReturnTest(expected = makeCompiled(), options = TestOptions(name = "приложение без экранов")) {
-        compileEntry(SCREEN_CODE, EMPTY_APP_CODE).outcome
+    withGivens(
+        nameFn = { case -> "сборка без подключённых модулей: ${case.arg1}" },
+        case(arg1 = "приложение без экранов", arg2 = compileEntry(SCREEN_CODE, EMPTY_APP_CODE)),
+        // Каждому компоненту нужен StrataAppModule своего пакета: не создан хотя бы один — сборка падает.
+        case(
+            arg1 = "два @StrataApp в разных пакетах",
+            arg2 = compileEntry(
+                SCREEN_CODE,
+                EMPTY_APP_CODE,
+                OTHER_PACKAGE_APP_CODE,
+            ),
+        ),
+    ) { _, compiled ->
+        shouldReturnTest(expected = makeCompiled()) { compiled.outcome }
     }
 })

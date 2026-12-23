@@ -56,6 +56,16 @@ class ScreenEntryProcessorSpec : BehaviorSpec({
         shouldReturnTest(expected) { compileEntry(SCREEN_CODE, entry).files[fileName] }
     }
 
+    // search.Found_ItemModule и search_Found.ItemModule: при одном имени второй указатель не создался бы.
+    shouldReturnTest(expected = makeCompiled(), options = TestOptions(name = "указатели похожих модулей — разные")) {
+        val compiled = compileEntry(
+            SCREEN_CODE,
+            makeUnderscoreModuleEntry(),
+            UNDERSCORE_PACKAGE_ENTRY_CODE,
+        )
+        compiled.outcome
+    }
+
     withGivens(
         nameFn = { case -> "объявление: ${case.arg1}" },
         case(

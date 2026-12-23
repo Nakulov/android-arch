@@ -1,13 +1,16 @@
 package io.github.nakulov.strata.dagger.gradle.test
 
-private const val DESKTOP_RUN = ":app-desktop:run"
+const val PROJECT_DIR = "project"
+const val DESKTOP_PROJECT_DIR = "desktop-project"
+const val ANDROID_ASSEMBLE = ":app-android:assembleDebug"
+const val DESKTOP_RUN = ":app-desktop:run"
 private const val SUCCESS = "SUCCESS"
-private const val HISTORY_MODULE = "HistoryEntryModule::class,"
-private const val SEARCH_MODULE = "SearchEntryModule::class,"
+private const val HISTORY_ROUTE = "HistoryRoute"
+private const val SEARCH_ROUTE = "SearchRoute"
 
 fun makeAppTasks(): List<String> {
     return listOf(
-        ":app-android:assembleDebug",
+        ANDROID_ASSEMBLE,
         DESKTOP_RUN,
         ":search:desktopTest",
     )
@@ -17,7 +20,11 @@ fun makeProfileArguments(): List<String> {
     return listOf(DESKTOP_RUN, "-PwithProfile")
 }
 
-// history к приложению не подключён: он приходит через search.
+fun makeNoAndroidTasks(): List<String> {
+    return listOf(element = ":desktopMainClasses")
+}
+
+// history к приложениям не подключён: он приходит через search.
 internal fun makeAppsBuild(): UserBuild {
     return UserBuild(
         outcomes = listOf(
@@ -25,18 +32,28 @@ internal fun makeAppsBuild(): UserBuild {
             SUCCESS,
             SUCCESS,
         ),
-        screens = listOf(HISTORY_MODULE, SEARCH_MODULE),
+        androidScreens = listOf("HistoryEntryModule::class,", "SearchEntryModule::class,"),
+        desktopRoutes = listOf(HISTORY_ROUTE, SEARCH_ROUTE),
     )
 }
 
 internal fun makeProfileBuild(): UserBuild {
     return UserBuild(
         outcomes = listOf(SUCCESS),
-        screens = listOf(
-            HISTORY_MODULE,
-            "ProfileEntryModule::class,",
-            SEARCH_MODULE,
+        androidScreens = emptyList(),
+        desktopRoutes = listOf(
+            HISTORY_ROUTE,
+            "ProfileRoute",
+            SEARCH_ROUTE,
         ),
+    )
+}
+
+internal fun makeNoAndroidBuild(): UserBuild {
+    return UserBuild(
+        outcomes = listOf(SUCCESS),
+        androidScreens = emptyList(),
+        desktopRoutes = emptyList(),
     )
 }
 

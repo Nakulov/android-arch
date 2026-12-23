@@ -11,11 +11,21 @@ private const val PROCESSOR = "strata-dagger-ksp"
 
 // Исключение KT-TEST-6: проект Gradle с ожидаемым целиком не сравнить, поэтому настроенный модуль переводится в списки
 // имён. evaluate() — внутренняя функция Gradle: без неё afterEvaluate плагинов не выполнится.
-internal fun configureModule(pluginId: String, setupConsumer: (Project) -> Unit): ConfiguredModule {
+// isPluginFirst — в блоке plugins плагин Strata стоит раньше Kotlin и Android-плагина.
+internal fun configureModule(
+    pluginId: String,
+    isPluginFirst: Boolean = false,
+    setupConsumer: (Project) -> Unit,
+): ConfiguredModule {
     val project = ProjectBuilder.builder()
         .withName(/* name = */ "search")
         .build()
+    if (isPluginFirst) {
+        project.pluginManager
+            .apply(pluginId)
+    }
     setupConsumer(project)
+    // Плагин, который уже подключён, Gradle второй раз не подключает.
     project.pluginManager
         .apply(pluginId)
     (project as ProjectInternal).evaluate()

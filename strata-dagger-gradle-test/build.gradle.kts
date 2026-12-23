@@ -1,5 +1,6 @@
-// Проверяет плагин целиком, как у пользователя: собирает проект из папки project/ на опубликованных модулях. Отдельный
-// модуль, а не тесты плагина: его сборка не видит модулей корня и не опубликовала бы их. Не публикуется.
+// Проверяет плагин целиком, как у пользователя: собирает проекты из папок project/ и desktop-project/ (без Android) на
+// опубликованных модулях. Отдельный модуль, а не тесты плагина: его сборка не видит модулей корня и не опубликовала бы
+// их. Не публикуется.
 plugins {
     alias(libs.plugins.strata.jvm)
 }
@@ -32,17 +33,24 @@ tasks.test {
                 "**/*.jar",
                 "**/*.aar",
                 "**/*.pom",
+                // По ним Gradle выбирает вариант модуля: на вариантах держится плагин приложения.
+                "**/*.module",
             )
         }
     }
     val testProject = layout.projectDirectory
         .dir(/* path = */ "project")
+    val desktopProject = layout.projectDirectory
+        .dir(/* path = */ "desktop-project")
     val gradleHome = gradle.gradleUserHomeDir
     inputs.files(artifacts)
         .withPropertyName(/* propertyName = */ "publishedModules")
         .withPathSensitivity(PathSensitivity.NONE)
     inputs.dir(testProject)
         .withPropertyName(/* propertyName = */ "testProject")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.dir(desktopProject)
+        .withPropertyName(/* propertyName = */ "desktopProject")
         .withPathSensitivity(PathSensitivity.RELATIVE)
     inputs.file(rootDir.resolve(relative = "gradle/libs.versions.toml"))
         .withPropertyName(/* propertyName = */ "versions")

@@ -13,13 +13,13 @@ internal class JvmModule(
         listOf(KotlinModule.KSP, KotlinModule.KSP_TEST).forEach { name -> nameConsumer(name) }
     }
 
-    override fun onCompileClasspath(classpathConsumer: (CompileClasspath) -> Unit) {
+    override fun onCompilation(compilationConsumer: (ModuleCompilation) -> Unit) {
         project.afterEvaluate { evaluated ->
             evaluated.extensions
                 .getByType(KotlinJvmProjectExtension::class.java)
                 .target
                 .compilations
-                .forEach { compilation -> classpathConsumer(createClasspath(compilation)) }
+                .forEach { compilation -> compilationConsumer(createModuleCompilation(compilation)) }
         }
     }
 }

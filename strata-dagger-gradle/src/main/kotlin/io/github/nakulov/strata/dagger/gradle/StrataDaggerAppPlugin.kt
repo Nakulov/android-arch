@@ -1,7 +1,7 @@
 package io.github.nakulov.strata.dagger.gradle
 
 import io.github.nakulov.strata.dagger.gradle.classpath.showRuntimeDependencies
-import io.github.nakulov.strata.dagger.gradle.module.CompileClasspath
+import io.github.nakulov.strata.dagger.gradle.module.ModuleCompilation
 import io.github.nakulov.strata.dagger.gradle.module.onKotlinModule
 import org.gradle.api.Plugin
 import org.gradle.api.Project
@@ -29,13 +29,13 @@ public class StrataDaggerAppPlugin : Plugin<Project> {
         project.pluginManager
             .apply(StrataDaggerPlugin::class.java)
         project.onKotlinModule { module ->
-            module.onCompileClasspath { classpath -> showMainDependencies(project, classpath) }
+            module.onCompilation { compilation -> showMainDependencies(project, compilation) }
         }
     }
 
     // Компиляциям тестов то же самое делает StrataDaggerPlugin.
-    private fun showMainDependencies(project: Project, classpath: CompileClasspath) {
-        if (classpath.isTest) return
-        project.showRuntimeDependencies(classpath.configurationName)
+    private fun showMainDependencies(project: Project, compilation: ModuleCompilation) {
+        if (compilation.isTest) return
+        project.showRuntimeDependencies(compilation.classpathName)
     }
 }
