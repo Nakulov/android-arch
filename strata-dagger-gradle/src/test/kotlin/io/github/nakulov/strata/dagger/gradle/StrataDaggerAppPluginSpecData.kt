@@ -7,9 +7,9 @@ internal fun makeMultiplatformApp(): ConfiguredModule {
     return makeMultiplatformModule().copy(
         wideClasspaths = listOf(
             "androidCompileClasspath",
-            "androidHostTestCompileClasspath",
+            ANDROID_HOST_TEST_CLASSPATH,
             "desktopCompileClasspath",
-            "desktopTestCompileClasspath",
+            DESKTOP_TEST_CLASSPATH,
         ),
         notAppTasks = emptyList(),
     )
@@ -18,9 +18,9 @@ internal fun makeMultiplatformApp(): ConfiguredModule {
 internal fun makeAndroidApp(): ConfiguredModule {
     return makeAndroidModule().copy(
         wideClasspaths = listOf(
-            "debugAndroidTestCompileClasspath",
+            DEBUG_ANDROID_TEST_CLASSPATH,
             "debugCompileClasspath",
-            "debugUnitTestCompileClasspath",
+            DEBUG_UNIT_TEST_CLASSPATH,
             "releaseCompileClasspath",
         ),
         notAppTasks = emptyList(),
@@ -29,7 +29,7 @@ internal fun makeAndroidApp(): ConfiguredModule {
 
 internal fun makeJvmApp(): ConfiguredModule {
     return makeJvmModule().copy(
-        wideClasspaths = listOf("compileClasspath", "testCompileClasspath"),
+        wideClasspaths = listOf("compileClasspath", JVM_TEST_CLASSPATH),
         notAppTasks = emptyList(),
     )
 }
