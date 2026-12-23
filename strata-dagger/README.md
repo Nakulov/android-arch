@@ -14,21 +14,30 @@ internal val searchEntry = screenEntry<SearchRoute, SearchView, SearchViewModel>
 
 ## Подключение
 
-Нужны плагин KSP и два артефакта. Сам Dagger и его процессор приходят вместе с ними:
+Модулю экранов нужен один плагин. Библиотеку, KSP, Dagger и его процессор он подключает сам — ко всем платформам и к
+тестам:
 
 ```kotlin
 plugins {
-    id("com.google.devtools.ksp") version "<версия>"
-}
-
-dependencies {
-    implementation("io.github.nakulov.strata:strata-dagger:<версия>")
-    ksp("io.github.nakulov.strata:strata-dagger-ksp:<версия>")
+    id("org.jetbrains.kotlin.multiplatform")
+    id("io.github.nakulov.strata.dagger") version "<версия>"
 }
 ```
 
-В KMP-модуле процессор подключается к каждой цели: `kspAndroid`, `kspDesktop`. Модуль с экранами компилируется под JVM 17
-или новее: `kotlin { jvmToolchain(17) }`.
+Модулю приложения — другой:
+
+```kotlin
+plugins {
+    id("com.android.application")
+    id("io.github.nakulov.strata.dagger.app") version "<версия>"
+}
+```
+
+- Плагины работают в Kotlin Multiplatform, Android и Kotlin JVM. Kotlin и Android-плагин подключает проект, KSP — нет.
+- Плагины лежат в том же репозитории, что и модули Strata: добавь его и в `pluginManagement { repositories { … } }`.
+- Плагин приложения показывает ему зависимости его зависимостей: Dagger собирает в нём граф целиком. Модули экранов
+  поэтому оставляют свои зависимости в `implementation`.
+- Модуль с экранами компилируется под JVM 17 или новее: `kotlin { jvmToolchain(17) }`.
 
 Если проект проверяет detekt, исключи папку `build/generated`: созданный код под стиль проекта не подстраивается.
 
@@ -68,21 +77,70 @@ internal val foundItemEntry = screenEntry<FoundItemRoute, FoundItemParams, Found
 
 ## Компонент приложения
 
-Модуль каждого экрана вписывается в `@Component`, а набор экранов передаётся в `Screens`:
+Экраны приложение находит само: при сборке появляется `StrataAppModule` со всеми экранами самого приложения и его модулей,
+в том числе подключённых через другой модуль:
 
 ```kotlin
-@Component(modules = [SearchEntryModule::class, FoundItemEntryModule::class])
+@StrataApp
+@Component(modules = [StrataAppModule::class])
 interface AppComponent {
+
+    fun mainStack(): StackFactory<MainStack>
+}
+```
+
+Каждый `create()` даёт новый стек, поэтому его экраны хранят. В Activity:
+
+```kotlin
+private val screens: Screens by lazy {
+    appComponent.mainStack()
+        .create()
+        .screens
+}
+```
+
+В окне desktop:
+
+```kotlin
+val screens = remember {
+    appComponent.mainStack()
+        .create()
+        .screens
+}
+```
+
+- Компонент приложения создаётся один раз: в `Application` или в `main`, не в Activity.
+- Новый модуль экранов — строка в `dependencies` приложения. Не подключён совсем — приложение соберётся, а переход на его
+  экран закончится ошибкой «Экран не зарегистрирован в Screens».
+- В одном пакете — один компонент с `@StrataApp`: `StrataAppModule` создаётся в пакете компонента.
+
+Экран, собранный руками, приложение кладёт в граф само:
+
+```kotlin
+@Module
+object AboutModule {
+
+    @Provides
+    @IntoSet
+    fun provideAbout(): ScreenFactory<*> {
+        return screen<AboutRoute> { _ -> AboutContent() }
+    }
+}
+```
+
+Модуль подключают рядом: `@Component(modules = [StrataAppModule::class, AboutModule::class])`.
+
+## Граф в тесте
+
+`@StrataApp` берёт все экраны, которые видит модуль. Для теста одного экрана хватит обычного компонента с его модулем:
+
+```kotlin
+@Component(modules = [SearchEntryModule::class])
+interface SearchTestComponent {
 
     fun screens(): Set<ScreenFactory<*>>
 }
-
-val screens = Screens(appComponent.screens())
 ```
-
-- Модуль не вписан — приложение соберётся, а переход на этот экран закончится ошибкой «Экран не зарегистрирован в
-  Screens».
-- Компонент приложения создаётся один раз: в `Application` или в `main`, не в Activity.
 
 ## Сколько живут части экрана
 
