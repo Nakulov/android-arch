@@ -150,7 +150,7 @@
   - [x] Задача 5: процессор объявлений
   - [x] Приёмка
 - PR 4: экраном по объявлению можно пользоваться
-  - [ ] Задача 6: ошибка на строке объявления и ожидание чужого типа
+  - [x] Задача 6: ошибка на строке объявления и ожидание чужого типа
   - [ ] Задача 7: экран на настоящем графе
   - [ ] Задача 8: README
   - [ ] Приёмка
@@ -2249,7 +2249,7 @@
 - Изменить: `entry/ScreenEntryReader.kt`, `ScreenEntryProcessor.kt` — целиком; `ScreenEntryProcessorProvider.kt:21`
 - Изменить: `fixture/CompileEntry.kt:25`, `ScreenEntryProcessorSpec.kt:57`, `ScreenEntryProcessorSpecData.kt` — перед `makeEntryCode`
 
-- [ ] 1. Падающий тест: Router и базовая ViewModel от другого процессора, несуществующая ViewModel, `@ScreenEntry` на строке и внутри объекта.
+- [x] 1. Падающий тест: Router и базовая ViewModel от другого процессора, несуществующая ViewModel, `@ScreenEntry` на строке и внутри объекта.
 
   `fixture/OtherProcessor.kt`:
   ```kotlin
@@ -2421,8 +2421,8 @@
   }
   ```
 
-- [ ] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests '*ScreenEntryProcessorSpec*'` — падают пять новых случаев: у первых четырёх `was:<["INTERNAL_ERROR"]>`, у «объявление внутри объекта» — `Unresolved reference 'item'` в созданном файле
-- [ ] 3. Минимальный код: у чтения три исхода, ненайденный тип ждёт следующего прохода.
+- [x] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests '*ScreenEntryProcessorSpec*'` — падают пять новых случаев: у первых четырёх `was:<["INTERNAL_ERROR"]>`, у «объявление внутри объекта» — `Unresolved reference 'item'` в созданном файле
+- [x] 3. Минимальный код: у чтения три исхода, ненайденный тип ждёт следующего прохода.
 
   `entry/EntryReading.kt`:
   ```kotlin
@@ -2605,9 +2605,9 @@
           return ScreenEntryProcessor(environment.codeGenerator, environment.logger)
   ```
 
-- [ ] 4. Запустить `./gradlew :strata-dagger-ksp:test --tests '*ScreenEntryProcessorSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`: публичный API не изменился, дамп обновлять не надо
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :strata-dagger-ksp:test --tests '*ScreenEntryProcessorSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`: публичный API не изменился, дамп обновлять не надо
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 7: экран на настоящем графе
 Код не меняется, это проверка обоих модулей вместе: объявление → созданный модуль → компонент приложения → показ.

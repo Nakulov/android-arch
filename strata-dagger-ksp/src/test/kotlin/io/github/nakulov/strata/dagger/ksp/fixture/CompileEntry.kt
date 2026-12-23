@@ -1,6 +1,7 @@
 package io.github.nakulov.strata.dagger.ksp.fixture
 
 import androidx.compose.compiler.plugins.kotlin.ComposePluginRegistrar
+import com.google.devtools.ksp.processing.SymbolProcessorProvider
 import com.tschuchort.compiletesting.JvmCompilationResult
 import com.tschuchort.compiletesting.KotlinCompilation
 import com.tschuchort.compiletesting.SourceFile
@@ -26,6 +27,9 @@ internal fun compileEntry(vararg sources: String): CompiledEntry {
     compilation.configureKsp {
         symbolProcessorProviders += ScreenEntryProcessorProvider()
         symbolProcessorProviders += KspComponentProcessor.Provider()
+        symbolProcessorProviders += SymbolProcessorProvider { environment ->
+            OtherProcessor(environment.codeGenerator)
+        }
     }
     val result = compilation.compile()
     val files = compilation.kspSourcesDir

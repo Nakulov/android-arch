@@ -18,6 +18,6 @@ import com.google.devtools.ksp.processing.SymbolProcessorProvider
 public class ScreenEntryProcessorProvider : SymbolProcessorProvider {
 
     override fun create(environment: SymbolProcessorEnvironment): SymbolProcessor {
-        return ScreenEntryProcessor(environment.codeGenerator)
+        return ScreenEntryProcessor(environment.codeGenerator, environment.logger)
     }
 }

@@ -337,6 +337,79 @@ fun makeScopedRouterEntry(): String {
     )
 }
 
+fun makeGeneratedRouterEntry(): String {
+    return makeEntryCode(
+        modules = "ItemEntryModule::class",
+        code = """
+            class ItemViewModel @Inject constructor() :
+                StrataViewModel<SearchViewState, NoEvents, NoActions, GeneratedRouter>(
+                    features = emptyList(),
+                    eventClass = NoEvents::class,
+                ) {
+                override val viewState: StateFlow<SearchViewState> = MutableStateFlow(SearchViewState())
+                override val actions: NoActions = NoActions
+            }
+
+            @ScreenEntry internal val itemEntry = screenEntry<SearchRoute, SearchView, ItemViewModel>()
+        """,
+    )
+}
+
+fun makeGeneratedViewModelEntry(): String {
+    return makeEntryCode(
+        modules = "ItemEntryModule::class",
+        code = """
+            class ItemViewModel @Inject constructor() : GeneratedViewModel() {
+                override val viewState: StateFlow<SearchViewState> = MutableStateFlow(SearchViewState())
+                override val actions: NoActions = NoActions
+            }
+
+            @ScreenEntry internal val itemEntry = screenEntry<SearchRoute, SearchView, ItemViewModel>()
+        """,
+    )
+}
+
+fun makeMissingViewModelEntry(): String {
+    return makeWrongEntry(
+        code = "@ScreenEntry val itemEntry = screenEntry<SearchRoute, SearchView, MissingViewModel>()",
+    )
+}
+
+fun makeMissingViewModel(): List<String> {
+    return listOf(
+        "COMPILATION_ERROR",
+        "Source1.kt:5:67 Unresolved reference 'MissingViewModel'.",
+    )
+}
+
+fun makeTextEntry(): String {
+    return makeWrongEntry(code = "@ScreenEntry val itemEntry = SearchRoute.toString()")
+}
+
+fun makeNestedEntry(): String {
+    return makeWrongEntry(
+        code = "object Entries { @ScreenEntry val item = screenEntry<SearchRoute, SearchView, SearchViewModel>() }",
+    )
+}
+
+fun makeNotScreenEntry(): List<String> {
+    return listOf(
+        "COMPILATION_ERROR",
+        "Source1.kt:5: @ScreenEntry ставится на свойство верхнего уровня со значением screenEntry<…>(…)",
+    )
+}
+
+// Без компонента приложения: иначе к ошибке объявления добавилась бы ошибка Dagger о пустом наборе экранов.
+private fun makeWrongEntry(code: String): String {
+    return """
+        package search
+
+        import io.github.nakulov.strata.dagger.entry.*
+
+        $code
+    """
+}
+
 private fun makeEntryCode(modules: String, code: String): String {
     return """
         package search

@@ -57,6 +57,31 @@ class ScreenEntryProcessorSpec : BehaviorSpec({
             arg3 = makeCompiled(),
         ),
         case(
+            arg1 = "Router создаёт другой процессор",
+            arg2 = makeGeneratedRouterEntry(),
+            arg3 = makeCompiled(),
+        ),
+        case(
+            arg1 = "базовую ViewModel создаёт другой процессор",
+            arg2 = makeGeneratedViewModelEntry(),
+            arg3 = makeCompiled(),
+        ),
+        case(
+            arg1 = "ViewModel не существует",
+            arg2 = makeMissingViewModelEntry(),
+            arg3 = makeMissingViewModel(),
+        ),
+        case(
+            arg1 = "@ScreenEntry на строке",
+            arg2 = makeTextEntry(),
+            arg3 = makeNotScreenEntry(),
+        ),
+        case(
+            arg1 = "объявление внутри объекта",
+            arg2 = makeNestedEntry(),
+            arg3 = makeNotScreenEntry(),
+        ),
+        case(
             arg1 = "маршрут через @Inject",
             arg2 = makeRouteInjectedEntry(),
             arg3 = makeMissingRoute(),
