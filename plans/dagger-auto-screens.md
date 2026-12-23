@@ -145,7 +145,7 @@ TestKit (PR 7 и PR 8):
 - PR 1: модуль экрана оставляет указатель на себя
   - [x] Задача 1: указатель `@ModuleIndex`
   - [x] Задача 2: процессор создаёт указатель
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 2: `StrataAppModule` собирает экраны всех модулей
   - [ ] Задача 3: пометка `@StrataApp`
   - [ ] Задача 4: процессор создаёт `StrataAppModule`
@@ -360,9 +360,9 @@ internal fun createEntryFile(entry: ScreenEntryModel, names: EntryNames): FileSp
 - [x] 6. Коммит — «Процессор создаёт указатель на модуль экрана»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — код выхода 0
-- [ ] Что даёт этот PR — проверено: рядом с `SearchEntryModule` создан `search_SearchEntryModule`
-- [ ] Крайние случаи обработаны: подчёркивание в имени объявления
+- [x] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — код выхода 0
+- [x] Что даёт этот PR — проверено: рядом с `SearchEntryModule` создан `search_SearchEntryModule`
+- [x] Крайние случаи обработаны: подчёркивание в имени объявления
 
 ## PR 2: `StrataAppModule` собирает экраны всех модулей
 **Объём:** `@StrataApp`, чтение указателей, `StrataAppModule`, ошибки процессора; 15 файлов
