@@ -168,7 +168,7 @@ TestKit (PR 7 и PR 8):
 - PR 7: TestKit собирает desktop-приложение на опубликованных модулях
   - [x] Задача 12: репозиторий для TestKit
   - [x] Задача 13: проект пользователя с desktop-приложением
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 8: TestKit проверяет несколько модулей экранов и Android
   - [ ] Задача 14: `history`, `profile` и Android-приложение
   - [ ] Приёмка
@@ -3551,10 +3551,10 @@ internal fun makeDesktopBuild(): UserBuild {
 - [x] 6. Коммит — «TestKit собирает desktop-приложение на опубликованном плагине»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-dagger-gradle-test:check` — код выхода 0
-- [ ] Повторный запуск той же команды без правок — `:strata-dagger-gradle-test:test UP-TO-DATE`
-- [ ] Что даёт этот PR — проверено: desktop-приложение на опубликованном плагине создаёт стек с экраном `search`
-- [ ] Крайние случаи обработаны: зависимость `search` спрятана за `implementation`
+- [x] Запустить `./gradlew :strata-dagger-gradle-test:check` — код выхода 0
+- [x] Повторный запуск той же команды без правок — `:strata-dagger-gradle-test:test UP-TO-DATE`
+- [x] Что даёт этот PR — проверено: desktop-приложение на опубликованном плагине создаёт стек с экраном `search`
+- [x] Крайние случаи обработаны: зависимость `search` спрятана за `implementation`
 
 ## PR 8: TestKit проверяет несколько модулей экранов и Android
 **Объём:** модули `history`, `profile`, `app-android`, Android-цель у модулей экранов; 20 файлов
