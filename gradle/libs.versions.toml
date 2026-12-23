@@ -19,6 +19,8 @@ jetbrains-lifecycle = "2.11.0"
 jetbrains-savedstate = "1.4.0"
 # Версия detekt-gradle-plugin — как в зависимостях standards (сверить: `io.github.nakulov.standards:conventions:2.0.0` тянет `dev.detekt:detekt-gradle-plugin`).
 detekt = "2.0.0-alpha.6"
+# Версия kover-gradle-plugin — как в зависимостях standards, сверять там же.
+kover = "0.9.11"
 ksp = "2.3.16"
 dagger = "2.61"
 kotlinpoet = "2.5.0"
@@ -28,6 +30,7 @@ kctfork = "0.16.0"
 [libraries]
 # Build logic
 detekt-gradle-plugin = { module = "dev.detekt:detekt-gradle-plugin", version.ref = "detekt" }
+kover-gradle-plugin = { module = "org.jetbrains.kotlinx:kover-gradle-plugin", version.ref = "kover" }
 
 # Gradle-плагин (strata-dagger-gradle)
 android-gradle-plugin = { module = "com.android.tools.build:gradle", version.ref = "agp" }
@@ -94,6 +97,7 @@ strata-jvm-library = { id = "strata.jvm.library" }
 strata-publishing = { id = "strata.publishing" }
 strata-compose = { id = "strata.compose" }
 strata-serialization = { id = "strata.serialization" }
+strata-generated = { id = "strata.generated" }
 strata-ksp = { id = "strata.ksp" }
 strata-sample-android = { id = "strata.sample.android" }
 strata-sample-desktop = { id = "strata.sample.desktop" }
