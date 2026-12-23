@@ -43,6 +43,13 @@ class AppGeneratorSpec : BehaviorSpec({
     withGivens(
         nameFn = { case -> "сборка приложения: ${case.arg1}" },
         case(
+            arg1 = "экран собран руками",
+            arg2 = library,
+            arg3 = makeHandMadeScreenApp(),
+            arg4 = emptyMap(),
+            arg5 = makeCompiled(),
+        ),
+        case(
             arg1 = "два @StrataApp в одном пакете",
             arg2 = library,
             arg3 = TWO_APPS_CODE,
