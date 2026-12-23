@@ -147,8 +147,8 @@
   - [x] Задача 4: компонент живёт вместе с ViewModel
   - [x] Приёмка
 - PR 3: процессор создаёт модуль Dagger по объявлению
-  - [ ] Задача 5: процессор объявлений
-  - [ ] Приёмка
+  - [x] Задача 5: процессор объявлений
+  - [x] Приёмка
 - PR 4: экраном по объявлению можно пользоваться
   - [ ] Задача 6: ошибка на строке объявления и ожидание чужого типа
   - [ ] Задача 7: экран на настоящем графе
@@ -1188,7 +1188,7 @@
 - Создать: `ScreenEntryProcessorSpec.kt`, `ScreenEntryProcessorSpecData.kt`, `fixture/CompileEntry.kt`, `fixture/CompiledEntry.kt`
 - Создать: `api/strata-dagger-ksp.api` — командой
 
-- [ ] 1. Сборка модуля.
+- [x] 1. Сборка модуля.
 
   `settings.gradle.kts` — после `include(":strata-dagger")`:
   ```kotlin
@@ -1265,7 +1265,7 @@
   io.github.nakulov.strata.dagger.ksp.ScreenEntryProcessorProvider
   ```
 
-- [ ] 2. Тест: созданный код собирается с Dagger, у двух основных видов экрана сверяется текст, маршрут через `@Inject` и `@ScreenScope` на Router не собираются.
+- [x] 2. Тест: созданный код собирается с Dagger, у двух основных видов экрана сверяется текст, маршрут через `@Inject` и `@ScreenScope` на Router не собираются.
 
   `fixture/CompiledEntry.kt`:
   ```kotlin
@@ -1771,7 +1771,7 @@
   ```
   Блоки кода плана сдвинуты на два пробела из-за списка — в файлах этого сдвига нет. Здесь это важно: `PLAIN_MODULE_CODE` и `PARAMS_MODULE_CODE` сравниваются посимвольно.
 
-- [ ] 3. Минимальный код: чтение объявления и печать модуля.
+- [x] 3. Минимальный код: чтение объявления и печать модуля.
 
   `entry/ScreenEntryModel.kt`:
   ```kotlin
@@ -2231,15 +2231,15 @@
   }
   ````
 
-- [ ] 4. Запустить `./gradlew :strata-dagger-ksp:test --tests '*ScreenEntryProcessorSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-dagger-ksp:updateLegacyAbi`, затем отдельно `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`. В дампе — один публичный класс `ScreenEntryProcessorProvider`
-- [ ] 6. Коммит — модуль, тест, код и дамп вместе
+- [x] 4. Запустить `./gradlew :strata-dagger-ksp:test --tests '*ScreenEntryProcessorSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-dagger-ksp:updateLegacyAbi`, затем отдельно `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`. В дампе — один публичный класс `ScreenEntryProcessorProvider`
+- [x] 6. Коммит — модуль, тест, код и дамп вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `ScreenEntryProcessorSpec` зелёная
-- [ ] Крайние случаи обработаны: сложный тип в `params`, результат через промежуточный интерфейс, два маршрута на экран, Router через базовую ViewModel
+- [x] Запустить `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `ScreenEntryProcessorSpec` зелёная
+- [x] Крайние случаи обработаны: сложный тип в `params`, результат через промежуточный интерфейс, два маршрута на экран, Router через базовую ViewModel
 
 ## PR 4: экраном по объявлению можно пользоваться
 **Объём:** `strata-dagger-ksp` — чтение и процессор (4), спека, её данные и фикстуры (4); `strata-dagger` — сборка (1), спека на графе (9), `README.md` (1); ≈ 19 файлов

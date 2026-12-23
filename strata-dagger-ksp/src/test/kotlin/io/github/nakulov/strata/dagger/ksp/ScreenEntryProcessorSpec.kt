@@ -1,0 +1,72 @@
+package io.github.nakulov.strata.dagger.ksp
+
+import io.github.nakulov.kotestkit.TestOptions
+import io.github.nakulov.kotestkit.case
+import io.github.nakulov.kotestkit.shouldReturnTest
+import io.github.nakulov.kotestkit.withGivens
+import io.github.nakulov.strata.dagger.ksp.fixture.compileEntry
+import io.kotest.core.spec.style.BehaviorSpec
+
+class ScreenEntryProcessorSpec : BehaviorSpec({
+    withGivens(
+        nameFn = { case -> "созданный файл: ${case.arg1}" },
+        case(
+            arg1 = "SearchEntryModule.kt",
+            arg2 = makePlainEntry(),
+            arg3 = PLAIN_MODULE_CODE,
+        ),
+        case(
+            arg1 = "FoundItemEntryModule.kt",
+            arg2 = makeParamsEntry(),
+            arg3 = PARAMS_MODULE_CODE,
+        ),
+    ) { fileName, entry, expected ->
+        val compiled = compileEntry(SCREEN_CODE, entry)
+        shouldReturnTest(expected = makeCompiled(), options = TestOptions(name = "собирается с Dagger")) {
+            compiled.outcome
+        }
+        shouldReturnTest(expected, options = TestOptions(name = "текст")) {
+            compiled.files[fileName]
+        }
+        // Фабрика приходит из strata-dagger: созданная заново повторилась бы в приложении из двух модулей.
+        shouldReturnTest(expected = null, options = TestOptions(name = "без фабрики ScreenParts")) {
+            compiled.files["ScreenParts_Factory.java"]
+        }
+    }
+
+    withGivens(
+        nameFn = { case -> "объявление: ${case.arg1}" },
+        case(
+            arg1 = "сложный тип в params",
+            arg2 = makeComplexParamsEntry(),
+            arg3 = makeCompiled(),
+        ),
+        case(
+            arg1 = "экран с результатом",
+            arg2 = makeResultEntry(),
+            arg3 = makeCompiled(),
+        ),
+        case(
+            arg1 = "два маршрута на один экран",
+            arg2 = makeTwoRoutesEntry(),
+            arg3 = makeCompiled(),
+        ),
+        case(
+            arg1 = "Router — параметр базовой ViewModel",
+            arg2 = makeBaseViewModelEntry(),
+            arg3 = makeCompiled(),
+        ),
+        case(
+            arg1 = "маршрут через @Inject",
+            arg2 = makeRouteInjectedEntry(),
+            arg3 = makeMissingRoute(),
+        ),
+        case(
+            arg1 = "@ScreenScope на Router",
+            arg2 = makeScopedRouterEntry(),
+            arg3 = makeMissingRouterParts(),
+        ),
+    ) { _, entry, expected ->
+        shouldReturnTest(expected) { compileEntry(SCREEN_CODE, entry).outcome }
+    }
+})

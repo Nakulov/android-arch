@@ -1,0 +1,29 @@
+package io.github.nakulov.strata.dagger.ksp.code
+
+import com.squareup.kotlinpoet.ClassName
+import com.squareup.kotlinpoet.MemberName
+
+private const val DAGGER = "io.github.nakulov.strata.dagger"
+private const val DAGGER_SCOPE = "$DAGGER.scope"
+private const val DAGGER_SCREEN = "$DAGGER.screen"
+private const val NAVIGATION_HOLDER = "io.github.nakulov.strata.navigation.holder"
+private const val NAVIGATION_SCREEN = "io.github.nakulov.strata.navigation.screen"
+private const val SCREEN_LOG = "io.github.nakulov.strata.screen.log"
+private const val SCREEN_NEWS = "io.github.nakulov.strata.screen.news"
+
+// Классы Strata — по полным именам: процессор не зависит от библиотеки, её подключает модуль экрана.
+internal object StrataNames {
+
+    val generatedApi = ClassName(DAGGER, "StrataDaggerGeneratedApi")
+    val screenScope = ClassName(DAGGER_SCOPE, "ScreenScope")
+    val rememberInjectedScreen = MemberName(DAGGER_SCOPE, simpleName = "rememberInjectedScreen")
+    val screenParts = ClassName(DAGGER_SCREEN, "ScreenParts")
+    val routerFactory = ClassName(DAGGER_SCREEN, "RouterFactory")
+    val noNavigationModule = ClassName(DAGGER_SCREEN, "NoNavigationModule")
+    val plainScreen = MemberName(DAGGER_SCREEN, simpleName = "plainScreen")
+    val screenFactory = ClassName(NAVIGATION_SCREEN, "ScreenFactory")
+    val screen = MemberName(NAVIGATION_SCREEN, simpleName = "screen")
+    val navigator = ClassName(NAVIGATION_HOLDER, "Navigator")
+    val logger = ClassName(SCREEN_LOG, "StrataScreenLogger")
+    val noNavigationRouter = ClassName(SCREEN_NEWS, "NoNavigationRouter")
+}

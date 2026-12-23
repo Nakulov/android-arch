@@ -1,0 +1,88 @@
+package io.github.nakulov.strata.dagger.ksp.code
+
+import com.squareup.kotlinpoet.AnnotationSpec
+import com.squareup.kotlinpoet.ClassName
+import com.squareup.kotlinpoet.FunSpec
+import com.squareup.kotlinpoet.KModifier
+import com.squareup.kotlinpoet.ParameterSpec
+import com.squareup.kotlinpoet.ParameterizedTypeName.Companion.parameterizedBy
+import com.squareup.kotlinpoet.TypeName
+import com.squareup.kotlinpoet.TypeSpec
+import dagger.BindsInstance
+import dagger.Subcomponent
+import io.github.nakulov.strata.dagger.ksp.entry.ScreenEntryModel
+
+// Компонент экрана: живёт вместе с ViewModel, данные экрана получает при создании.
+internal fun createComponent(entry: ScreenEntryModel, names: EntryNames): TypeSpec {
+    val routerModule = if (entry.router == StrataNames.noNavigationRouter) {
+        StrataNames.noNavigationModule
+    } else {
+        names.routerBindings
+    }
+    val subcomponent = AnnotationSpec.builder(Subcomponent::class)
+        .addMember(format = "modules = [%T::class]", routerModule)
+        .build()
+    val parts = StrataNames.screenParts
+        .parameterizedBy(
+            entry.view,
+            entry.viewModel,
+            entry.router,
+        )
+    val params = entry.params
+    val instances = listOfNotNull(params?.let { type -> "params" to type })
+    val component = createSubcomponent(
+        names.component,
+        subcomponent,
+        result = PARTS to parts,
+    )
+    return component.addAnnotation(StrataNames.screenScope)
+        .addType(createFactory(names.component, instances))
+        .build()
+}
+
+// Компонент Router: создаётся заново при каждом появлении экрана, навигацию и лог видит только он.
+internal fun createRouterComponent(entry: ScreenEntryModel, names: EntryNames): TypeSpec {
+    val subcomponent = AnnotationSpec.builder(Subcomponent::class)
+        .build()
+    val instances = listOf("navigator" to StrataNames.navigator, "logger" to StrataNames.logger)
+    val component = createSubcomponent(
+        names.routerComponent,
+        subcomponent,
+        result = ROUTER to entry.router,
+    )
+    return component.addType(createFactory(names.routerComponent, instances))
+        .build()
+}
+
+private fun createSubcomponent(
+    name: ClassName,
+    annotation: AnnotationSpec,
+    result: Pair<String, TypeName>,
+): TypeSpec.Builder {
+    val (functionName, type) = result
+    val function = FunSpec.builder(functionName)
+        .addModifiers(KModifier.ABSTRACT)
+        .returns(type)
+        .build()
+    return TypeSpec.interfaceBuilder(name)
+        .addModifiers(KModifier.INTERNAL)
+        .addAnnotation(annotation)
+        .addFunction(function)
+}
+
+private fun createFactory(component: ClassName, instances: List<Pair<String, TypeName>>): TypeSpec {
+    val parameters = instances.map { (name, type) ->
+        ParameterSpec.builder(name, type)
+            .addAnnotation(BindsInstance::class)
+            .build()
+    }
+    val create = FunSpec.builder(CREATE)
+        .addModifiers(KModifier.ABSTRACT)
+        .addParameters(parameters)
+        .returns(component)
+        .build()
+    return TypeSpec.interfaceBuilder(FACTORY)
+        .addAnnotation(Subcomponent.Factory::class)
+        .addFunction(create)
+        .build()
+}
