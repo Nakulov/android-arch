@@ -166,9 +166,9 @@ TestKit (PR 7 и PR 8):
   - [x] Задача 11: README
   - [x] Приёмка
 - PR 7: TestKit собирает desktop-приложение на опубликованных модулях
-  - [ ] Задача 12: репозиторий для TestKit
-  - [ ] Задача 13: проект пользователя с desktop-приложением
-  - [ ] Приёмка
+  - [x] Задача 12: репозиторий для TestKit
+  - [x] Задача 13: проект пользователя с desktop-приложением
+  - [x] Приёмка
 - PR 8: TestKit проверяет несколько модулей экранов и Android
   - [ ] Задача 14: `history`, `profile` и Android-приложение
   - [ ] Приёмка
@@ -3068,8 +3068,8 @@ interface SearchTestComponent {
 ### Задача 12: репозиторий для TestKit
 - Изменить: `build-logic/convention/src/main/kotlin/strata.publishing.gradle.kts` — публикация в `build/testkit-repository`
 
-- [ ] 1. Тест: не применим — настройка публикации, её проверяет сборка проекта пользователя в задаче 13
-- [ ] 2. После `group = StrataBuild.GROUP`:
+- [x] 1. Тест: не применим — настройка публикации, её проверяет сборка проекта пользователя в задаче 13
+- [x] 2. После `group = StrataBuild.GROUP`:
 
 ```kotlin
 
@@ -3095,8 +3095,8 @@ tasks.withType<PublishToMavenRepository>()
         }
 ```
 
-- [ ] 3. Запустить `./gradlew :strata-dagger-ksp:publishAllPublicationsToTestKitRepository` — код выхода 0, в `strata-dagger-ksp/build/testkit-repository` есть jar и pom
-- [ ] 4. Коммит — «Локальный репозиторий для TestKit»
+- [x] 3. Запустить `./gradlew :strata-dagger-ksp:publishAllPublicationsToTestKitRepository` — код выхода 0, в `strata-dagger-ksp/build/testkit-repository` есть jar и pom
+- [x] 4. Коммит — «Локальный репозиторий для TestKit»
 
 ### Задача 13: проект пользователя с desktop-приложением
 - Изменить: `settings.gradle.kts` — модуль `:strata-dagger-gradle-test`
@@ -3104,7 +3104,7 @@ tasks.withType<PublishToMavenRepository>()
 - Создать: `strata-dagger-gradle-test/project/` — `settings.gradle.kts`, `build.gradle.kts`, `gradle.properties`; модули `shared` (пустые View и ViewModel), `search` (экран), `app-desktop` (приложение)
 - Создать: `strata-dagger-gradle-test/src/test/kotlin/io/github/nakulov/strata/dagger/gradle/test/UserProject.kt`, `UserBuild.kt`, `UserProjectSpec.kt`, `UserProjectSpecData.kt` — приложение собирается, экран подключённого модуля в нём есть
 
-- [ ] 1. Модуль. `settings.gradle.kts` корня — после `include(":strata-dagger")`:
+- [x] 1. Модуль. `settings.gradle.kts` корня — после `include(":strata-dagger")`:
 
 ```kotlin
 include(":strata-dagger-gradle-test")
@@ -3172,7 +3172,7 @@ standards {
 }
 ```
 
-- [ ] 2. Проект пользователя, папка `strata-dagger-gradle-test/project/`. Создать `settings.gradle.kts`:
+- [x] 2. Проект пользователя, папка `strata-dagger-gradle-test/project/`. Создать `settings.gradle.kts`:
 
 ```kotlin
 // Проект пользователя: strata-* и плагины — опубликованные, версии остального — из каталога репозитория.
@@ -3428,7 +3428,7 @@ fun main() {
 }
 ```
 
-- [ ] 3. Тест. Создать `UserBuild.kt`:
+- [x] 3. Тест. Создать `UserBuild.kt`:
 
 ```kotlin
 package io.github.nakulov.strata.dagger.gradle.test
@@ -3546,15 +3546,15 @@ internal fun makeDesktopBuild(): UserBuild {
 }
 ```
 
-- [ ] 4. Запустить `./gradlew :strata-dagger-gradle-test:test` — зелёный, 1 тест
-- [ ] 5. Запустить `./gradlew :strata-dagger-gradle-test:check` — код выхода 0
-- [ ] 6. Коммит — «TestKit собирает desktop-приложение на опубликованном плагине»
+- [x] 4. Запустить `./gradlew :strata-dagger-gradle-test:test` — зелёный, 1 тест
+- [x] 5. Запустить `./gradlew :strata-dagger-gradle-test:check` — код выхода 0
+- [x] 6. Коммит — «TestKit собирает desktop-приложение на опубликованном плагине»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-dagger-gradle-test:check` — код выхода 0
-- [ ] Повторный запуск той же команды без правок — `:strata-dagger-gradle-test:test UP-TO-DATE`
-- [ ] Что даёт этот PR — проверено: desktop-приложение на опубликованном плагине создаёт стек с экраном `search`
-- [ ] Крайние случаи обработаны: зависимость `search` спрятана за `implementation`
+- [x] Запустить `./gradlew :strata-dagger-gradle-test:check` — код выхода 0
+- [x] Повторный запуск той же команды без правок — `:strata-dagger-gradle-test:test UP-TO-DATE`
+- [x] Что даёт этот PR — проверено: desktop-приложение на опубликованном плагине создаёт стек с экраном `search`
+- [x] Крайние случаи обработаны: зависимость `search` спрятана за `implementation`
 
 ## PR 8: TestKit проверяет несколько модулей экранов и Android
 **Объём:** модули `history`, `profile`, `app-android`, Android-цель у модулей экранов; 20 файлов
