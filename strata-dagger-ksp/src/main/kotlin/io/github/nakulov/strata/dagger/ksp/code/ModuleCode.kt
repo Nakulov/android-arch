@@ -25,7 +25,7 @@ internal fun createModule(names: EntryNames): TypeSpec {
 // Кладёт фабрику экрана в общий набор экранов приложения.
 internal fun createBindings(entry: ScreenEntryModel, names: EntryNames): TypeSpec {
     val module = AnnotationSpec.builder(Module::class)
-        .addMember(format = "subcomponents = [%T::class]", names.component)
+        .addMember(format = SUBCOMPONENTS_FORMAT, names.component)
         .build()
     val screenFactory = StrataNames.screenFactory
         .parameterizedBy(STAR)
@@ -53,8 +53,8 @@ private fun createFactoryBody(entry: ScreenEntryModel): CodeBlock {
         |return·%screen:M<%route:T$resultArgument>(%entry:M.presentation,·%entry:M.transitions)·{·route·->
         |⇥%remember:M(
         |⇥key·=·%key:S,
-        |componentSupplier·=·{·$COMPONENTS.create($paramsArgument)·},
-        |screenFunction·=·{·component·->·%plainScreen:M(%viewModel:T::class,·component.parts())·},
+        |componentSupplier·=·{·$COMPONENTS.$CREATE($paramsArgument)·},
+        |screenFunction·=·{·component·->·%plainScreen:M(%viewModel:T::class,·component.$PARTS())·},
         |⇤).Content()
         |⇤}
     """.trimMargin()

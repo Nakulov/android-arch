@@ -12,7 +12,7 @@ import io.github.nakulov.strata.dagger.ksp.entry.ScreenEntryModel
 // Даёт частям экрана фабрику Router: каждый новый Router — из нового компонента.
 internal fun createRouterBindings(entry: ScreenEntryModel, names: EntryNames): TypeSpec {
     val module = AnnotationSpec.builder(Module::class)
-        .addMember(format = "subcomponents = [%T::class]", names.routerComponent)
+        .addMember(format = SUBCOMPONENTS_FORMAT, names.routerComponent)
         .build()
     val routerFactory = StrataNames.routerFactory
         .parameterizedBy(entry.router)
@@ -21,7 +21,7 @@ internal fun createRouterBindings(entry: ScreenEntryModel, names: EntryNames): T
         .addParameter(COMPONENTS, names.routerComponentFactory)
         .returns(routerFactory)
         .addStatement(
-            format = "return·%T·{·navigator,·logger·->·$COMPONENTS.create(navigator,·logger).router()·}",
+            format = "return·%T·{·navigator,·logger·->·$COMPONENTS.$CREATE(navigator,·logger).$ROUTER()·}",
             StrataNames.routerFactory,
         )
         .build()

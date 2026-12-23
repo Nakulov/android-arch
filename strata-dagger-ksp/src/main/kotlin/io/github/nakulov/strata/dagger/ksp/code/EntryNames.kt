@@ -9,13 +9,18 @@ internal const val FACTORY = "Factory"
 // Параметр, через который созданный модуль получает эту фабрику.
 internal const val COMPONENTS = "components"
 
+// Функции созданных компонентов и их фабрик: объявляются в одном файле созданного кода, вызываются в другом.
+internal const val CREATE = "create"
+internal const val PARTS = "parts"
+internal const val ROUTER = "router"
+
+// Аннотация модуля, который объявляет созданный компонент.
+internal const val SUBCOMPONENTS_FORMAT = "subcomponents = [%T::class]"
+
 // Имена созданных классов — из имени объявления: `searchEntry` → `SearchEntryModule`.
 internal class EntryNames(
-    property: MemberName,
+    private val property: MemberName,
 ) {
-
-    private val prefix = property.simpleName
-        .replaceFirstChar { char -> char.uppercase() }
 
     val module = ClassName(property.packageName, "${prefix}Module")
     val bindings = ClassName(property.packageName, "${prefix}Bindings")
@@ -24,4 +29,9 @@ internal class EntryNames(
     val routerComponent = ClassName(property.packageName, "${prefix}RouterComponent")
     val routerComponentFactory: ClassName = routerComponent.nestedClass(FACTORY)
     val routerBindings = ClassName(property.packageName, "${prefix}RouterBindings")
+
+    // Без поля хранения: свойства выше читают prefix уже при инициализации.
+    private val prefix: String
+        get() = property.simpleName
+            .replaceFirstChar { char -> char.uppercase() }
 }

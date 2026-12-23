@@ -5,7 +5,7 @@ import com.google.devtools.ksp.processing.SymbolProcessorEnvironment
 import com.google.devtools.ksp.processing.SymbolProcessorProvider
 
 /**
- * Точка входа процессора: KSP находит её сам, когда модуль подключает `strata-dagger-ksp`. По каждому объявлению с
+ * Точка входа процессора. KSP находит её сам, когда модуль подключает `strata-dagger-ksp`. По каждому объявлению с
  * `@ScreenEntry` процессор создаёт модуль Dagger, который открывает экран.
  *
  * ### Пример

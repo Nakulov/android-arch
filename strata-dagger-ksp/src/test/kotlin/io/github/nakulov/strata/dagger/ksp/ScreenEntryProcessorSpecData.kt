@@ -1,6 +1,7 @@
 package io.github.nakulov.strata.dagger.ksp
 
 const val COMPILED = "OK"
+const val COMPILATION_ERROR = "COMPILATION_ERROR"
 
 // Экран поиска, общий для всех случаев: каждый случай добавляет своё объявление.
 const val SCREEN_CODE = """
@@ -168,7 +169,7 @@ fun makeCompiled(): List<String> {
 
 fun makeMissingRoute(): List<String> {
     return listOf(
-        "COMPILATION_ERROR",
+        COMPILATION_ERROR,
         "Source1.kt:19: [Dagger/MissingBinding] search.ItemRoute cannot be provided without an @Inject constructor " +
             "or an @Provides-annotated method.",
     )
@@ -177,7 +178,7 @@ fun makeMissingRoute(): List<String> {
 // Объект @ScreenScope создаёт компонент экрана, а навигация и лог есть только в компоненте Router.
 fun makeMissingRouterParts(): List<String> {
     return listOf(
-        "COMPILATION_ERROR",
+        COMPILATION_ERROR,
         "Source1.kt:19: [Dagger/MissingBinding] io.github.nakulov.strata.navigation.holder.Navigator cannot be " +
             "provided without an @Provides-annotated method.",
         "Source1.kt:19: [Dagger/MissingBinding] io.github.nakulov.strata.screen.log.StrataScreenLogger cannot be " +
