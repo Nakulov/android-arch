@@ -150,10 +150,10 @@
   - [x] Задача 5: процессор объявлений
   - [x] Приёмка
 - PR 4: экраном по объявлению можно пользоваться
-  - [ ] Задача 6: ошибка на строке объявления и ожидание чужого типа
-  - [ ] Задача 7: экран на настоящем графе
-  - [ ] Задача 8: README
-  - [ ] Приёмка
+  - [x] Задача 6: ошибка на строке объявления и ожидание чужого типа
+  - [x] Задача 7: экран на настоящем графе
+  - [x] Задача 8: README
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Android-приложение из двух модулей на артефактах из `~/.m2`
@@ -2249,7 +2249,7 @@
 - Изменить: `entry/ScreenEntryReader.kt`, `ScreenEntryProcessor.kt` — целиком; `ScreenEntryProcessorProvider.kt:21`
 - Изменить: `fixture/CompileEntry.kt:25`, `ScreenEntryProcessorSpec.kt:57`, `ScreenEntryProcessorSpecData.kt` — перед `makeEntryCode`
 
-- [ ] 1. Падающий тест: Router и базовая ViewModel от другого процессора, несуществующая ViewModel, `@ScreenEntry` на строке и внутри объекта.
+- [x] 1. Падающий тест: Router и базовая ViewModel от другого процессора, несуществующая ViewModel, `@ScreenEntry` на строке и внутри объекта.
 
   `fixture/OtherProcessor.kt`:
   ```kotlin
@@ -2421,8 +2421,8 @@
   }
   ```
 
-- [ ] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests '*ScreenEntryProcessorSpec*'` — падают пять новых случаев: у первых четырёх `was:<["INTERNAL_ERROR"]>`, у «объявление внутри объекта» — `Unresolved reference 'item'` в созданном файле
-- [ ] 3. Минимальный код: у чтения три исхода, ненайденный тип ждёт следующего прохода.
+- [x] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests '*ScreenEntryProcessorSpec*'` — падают пять новых случаев: у первых четырёх `was:<["INTERNAL_ERROR"]>`, у «объявление внутри объекта» — `Unresolved reference 'item'` в созданном файле
+- [x] 3. Минимальный код: у чтения три исхода, ненайденный тип ждёт следующего прохода.
 
   `entry/EntryReading.kt`:
   ```kotlin
@@ -2605,9 +2605,9 @@
           return ScreenEntryProcessor(environment.codeGenerator, environment.logger)
   ```
 
-- [ ] 4. Запустить `./gradlew :strata-dagger-ksp:test --tests '*ScreenEntryProcessorSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`: публичный API не изменился, дамп обновлять не надо
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :strata-dagger-ksp:test --tests '*ScreenEntryProcessorSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`: публичный API не изменился, дамп обновлять не надо
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 7: экран на настоящем графе
 Код не меняется, это проверка обоих модулей вместе: объявление → созданный модуль → компонент приложения → показ.
@@ -2616,7 +2616,7 @@
 - Создать: `graph/PartsProbe.kt`, `graph/ResultsSession.kt`, `graph/ResultsView.kt`, `graph/ResultsViewModel.kt`, `graph/ResultsRouter.kt`, `graph/ResultsEntry.kt`, `graph/ResultsAppComponent.kt`
 - Создать: `graph/ResultsEntrySpec.kt`, `graph/ResultsEntrySpecData.kt`
 
-- [ ] 1. Подключить процессор к тестам. `strata-dagger/build.gradle.kts` — в `desktopTest` после `strataNavigationTest`:
+- [x] 1. Подключить процессор к тестам. `strata-dagger/build.gradle.kts` — в `desktopTest` после `strataNavigationTest`:
   ```kotlin
               implementation(libs.kotlinx.coroutines.test)
   ```
@@ -2626,7 +2626,7 @@
       add(/* configurationName = */ "kspDesktopTest", projects.strataDaggerKsp)
   ```
 
-- [ ] 2. Тест: экран показывает данные из маршрута; после возврата общий объект и ViewModel прежние, View и Router новые.
+- [x] 2. Тест: экран показывает данные из маршрута; после возврата общий объект и ViewModel прежние, View и Router новые.
 
   `graph/PartsProbe.kt`:
   ```kotlin
@@ -2900,17 +2900,17 @@
   })
   ```
 
-- [ ] 3. Запустить `./gradlew :strata-dagger:desktopTest --tests '*ResultsEntrySpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Повторная сборка: добавить в `graph/ResultsAppComponent.kt` перед `@Component(modules` строку `// Проверка повторной сборки.`, запустить `./gradlew :strata-dagger:kspTestKotlinDesktop --no-build-cache` — `BUILD SUCCESSFUL`, без «`ResultsEntryModule` could not be resolved»; строку убрать
-- [ ] 5. Запустить `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и сборка вместе
+- [x] 3. Запустить `./gradlew :strata-dagger:desktopTest --tests '*ResultsEntrySpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Повторная сборка: добавить в `graph/ResultsAppComponent.kt` перед `@Component(modules` строку `// Проверка повторной сборки.`, запустить `./gradlew :strata-dagger:kspTestKotlinDesktop --no-build-cache` — `BUILD SUCCESSFUL`, без «`ResultsEntryModule` could not be resolved»; строку убрать
+- [x] 5. Запустить `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и сборка вместе
 
 ### Задача 8: README
 Тест: не применим — текст, проверки языка тоже.
 
 - Создать: `strata-dagger/README.md`
 
-- [ ] 1. Написать `strata-dagger/README.md`:
+- [x] 1. Написать `strata-dagger/README.md`:
   ````markdown
   # strata-dagger
 
@@ -3008,15 +3008,15 @@
   `@ScreenScope` — один объект на весь экран, например общий для двух фич. На View и Router его не ставь. С Router сборка
   упадёт, а с View пройдёт, но View переживёт поворот и останется со старыми данными.
   ````
-- [ ] 2. Коммит
+- [x] 2. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `ResultsEntrySpec` зелёная
-- [ ] Крайние случаи обработаны: чужой тип, несуществующий тип, аннотация не на объявлении, правка одного файла с `@Component`
-- [ ] Критерии цели из «Обзора» — по пунктам; последний — «После завершения»
-- [ ] Документация: `strata-dagger/README.md`
+- [x] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `ResultsEntrySpec` зелёная
+- [x] Крайние случаи обработаны: чужой тип, несуществующий тип, аннотация не на объявлении, правка одного файла с `@Component`
+- [x] Критерии цели из «Обзора» — по пунктам; последний — «После завершения»
+- [x] Документация: `strata-dagger/README.md`
 
 ## Открыто
 - Нет

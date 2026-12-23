@@ -33,7 +33,7 @@ internal fun createComponent(entry: ScreenEntryModel, names: EntryNames): TypeSp
     val component = createSubcomponent(
         names.component,
         subcomponent,
-        result = PARTS to parts,
+        result = EntryNames.PARTS to parts,
     )
     return component.addAnnotation(StrataNames.screenScope)
         .addType(createFactory(names.component, instances))
@@ -48,7 +48,7 @@ internal fun createRouterComponent(entry: ScreenEntryModel, names: EntryNames): 
     val component = createSubcomponent(
         names.routerComponent,
         subcomponent,
-        result = ROUTER to entry.router,
+        result = EntryNames.ROUTER to entry.router,
     )
     return component.addType(createFactory(names.routerComponent, instances))
         .build()
@@ -76,12 +76,12 @@ private fun createFactory(component: ClassName, instances: List<Pair<String, Typ
             .addAnnotation(BindsInstance::class)
             .build()
     }
-    val create = FunSpec.builder(CREATE)
+    val create = FunSpec.builder(EntryNames.CREATE)
         .addModifiers(KModifier.ABSTRACT)
         .addParameters(parameters)
         .returns(component)
         .build()
-    return TypeSpec.interfaceBuilder(FACTORY)
+    return TypeSpec.interfaceBuilder(EntryNames.FACTORY)
         .addAnnotation(Subcomponent.Factory::class)
         .addFunction(create)
         .build()
