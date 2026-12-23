@@ -5,18 +5,12 @@ package io.github.nakulov.strata.dagger.entry
  *
  * ### Как работает
  * Ставится на свойство верхнего уровня, значение которого — [screenEntry]. Имя модуля — из имени свойства:
- * `searchEntry` → `SearchEntryModule`. Модуль подключают к компоненту приложения.
+ * `searchEntry` → `SearchEntryModule`. В компонент приложения с `@StrataApp` модуль попадает сам.
  *
  * ### Пример
  * ```
  * @ScreenEntry
  * internal val searchEntry = screenEntry<SearchRoute, SearchView, SearchViewModel>()
- *
- * @Component(modules = [SearchEntryModule::class])
- * interface AppComponent {
- *
- *     fun screens(): Set<ScreenFactory<*>>
- * }
  * ```
  */
 @Target(AnnotationTarget.PROPERTY)

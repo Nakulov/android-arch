@@ -147,10 +147,10 @@ TestKit (PR 7 и PR 8):
   - [x] Задача 2: процессор создаёт указатель
   - [x] Приёмка
 - PR 2: `StrataAppModule` собирает экраны всех модулей
-  - [ ] Задача 3: пометка `@StrataApp`
-  - [ ] Задача 4: процессор создаёт `StrataAppModule`
-  - [ ] Задача 5: граф `strata-dagger` на `StrataAppModule`
-  - [ ] Приёмка
+  - [x] Задача 3: пометка `@StrataApp`
+  - [x] Задача 4: процессор создаёт `StrataAppModule`
+  - [x] Задача 5: граф `strata-dagger` на `StrataAppModule`
+  - [x] Приёмка
 - PR 3: приложение получает основной стек с готовыми экранами
   - [ ] Задача 6: `mainStack().create().screens`
   - [ ] Приёмка
@@ -372,8 +372,8 @@ internal fun createEntryFile(entry: ScreenEntryModel, names: EntryNames): FileSp
 - Изменить: `strata-dagger/src/commonMain/kotlin/io/github/nakulov/strata/dagger/entry/ScreenEntry.kt` — KDoc
 - Изменить: два дампа `.api`
 
-- [ ] 1. Тест: не применим — аннотация без логики, поведение проверяет задача 4
-- [ ] 2. Создать `StrataApp.kt`:
+- [x] 1. Тест: не применим — аннотация без логики, поведение проверяет задача 4
+- [x] 2. Создать `StrataApp.kt`:
 
 ```kotlin
 package io.github.nakulov.strata.dagger.app
@@ -420,9 +420,9 @@ public annotation class StrataApp
  */
 ```
 
-- [ ] 3. Запустить `./gradlew :strata-dagger:updateLegacyAbi` — код выхода 0, в дампах появился `StrataApp`
-- [ ] 4. Запустить `./gradlew :strata-dagger:check` — код выхода 0
-- [ ] 5. Коммит — «Пометка компонента приложения @StrataApp»
+- [x] 3. Запустить `./gradlew :strata-dagger:updateLegacyAbi` — код выхода 0, в дампах появился `StrataApp`
+- [x] 4. Запустить `./gradlew :strata-dagger:check` — код выхода 0
+- [x] 5. Коммит — «Пометка компонента приложения @StrataApp»
 
 ### Задача 4: процессор создаёт `StrataAppModule`
 - Создать: `…/ksp/index/IndexReader.kt` — чтение указателей; `…/ksp/code/AppFile.kt` — текст модуля; `…/ksp/app/AppGenerator.kt` — сборка и ошибки
@@ -430,7 +430,7 @@ public annotation class StrataApp
 - Изменить: `…/ksp/fixture/CompileEntry.kt`, `CompiledEntry.kt` — приложение с подключённым модулем
 - Создать: `…/ksp/app/AppGeneratorSpec.kt`, `AppGeneratorSpecData.kt` — экраны подключённого модуля и свои, приложение без экранов, ошибки
 
-- [ ] 1. Падающий тест. `fixture/CompiledEntry.kt` целиком:
+- [x] 1. Падающий тест. `fixture/CompiledEntry.kt` целиком:
 
 ```kotlin
 package io.github.nakulov.strata.dagger.ksp.fixture
@@ -774,8 +774,8 @@ private fun makeAppCode(code: String): String {
 }
 ```
 
-- [ ] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests "*AppGeneratorSpec"` — падают 10 тестов из 11: Dagger пишет `…'StrataAppModule' could not be resolved`, текста `StrataAppModule` нет (`null`), а вместо ошибок процессора — `OK`. Проходит только «подключённый модуль собирается»
-- [ ] 3. Минимальный код. `code/StrataNames.kt` — после `INDEX_PACKAGE`:
+- [x] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests "*AppGeneratorSpec"` — падают 10 тестов из 11: Dagger пишет `…'StrataAppModule' could not be resolved`, текста `StrataAppModule` нет (`null`), а вместо ошибок процессора — `OK`. Проходит только «подключённый модуль собирается»
+- [x] 3. Минимальный код. `code/StrataNames.kt` — после `INDEX_PACKAGE`:
 
 ```kotlin
 
@@ -1068,14 +1068,14 @@ internal class ScreenEntryProcessor(
     }
 ```
 
-- [ ] 4. Запустить `./gradlew :strata-dagger-ksp:test --tests "*AppGeneratorSpec"` — зелёный
-- [ ] 5. Запустить `./gradlew :strata-dagger-ksp:check` — код выхода 0
-- [ ] 6. Коммит — «StrataAppModule собирает экраны всех модулей»
+- [x] 4. Запустить `./gradlew :strata-dagger-ksp:test --tests "*AppGeneratorSpec"` — зелёный
+- [x] 5. Запустить `./gradlew :strata-dagger-ksp:check` — код выхода 0
+- [x] 6. Коммит — «StrataAppModule собирает экраны всех модулей»
 
 ### Задача 5: граф `strata-dagger` на `StrataAppModule`
 - Изменить: `strata-dagger/src/desktopTest/kotlin/io/github/nakulov/strata/dagger/graph/ResultsAppComponent.kt` — экран приходит через `StrataAppModule`
 
-- [ ] 1. Тест: прежние проверки `ResultsEntrySpec` на новом компоненте. `ResultsAppComponent.kt` целиком:
+- [x] 1. Тест: прежние проверки `ResultsEntrySpec` на новом компоненте. `ResultsAppComponent.kt` целиком:
 
 ```kotlin
 package io.github.nakulov.strata.dagger.graph
@@ -1100,14 +1100,14 @@ interface ResultsAppComponent {
 }
 ```
 
-- [ ] 2. Запустить `./gradlew :strata-dagger:desktopTest` — зелёный: экран по-прежнему открывается, но модуль в компонент не вписан
-- [ ] 3. Запустить `./gradlew :strata-dagger:check` — код выхода 0
-- [ ] 4. Коммит — «Тестовый граф strata-dagger получает экраны из StrataAppModule»
+- [x] 2. Запустить `./gradlew :strata-dagger:desktopTest` — зелёный: экран по-прежнему открывается, но модуль в компонент не вписан
+- [x] 3. Запустить `./gradlew :strata-dagger:check` — код выхода 0
+- [x] 4. Коммит — «Тестовый граф strata-dagger получает экраны из StrataAppModule»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — код выхода 0
-- [ ] Что даёт этот PR — проверено: в `StrataAppModule` — экраны подключённого модуля и самого приложения
-- [ ] Крайние случаи обработаны: тип от другого процессора, приложение без экранов, два `@StrataApp` в пакете, готовый `StrataAppModule`, `@StrataApp` ещё и в тестах приложения, ненайденный тип, нет плагина `.app`
+- [x] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — код выхода 0
+- [x] Что даёт этот PR — проверено: в `StrataAppModule` — экраны подключённого модуля и самого приложения
+- [x] Крайние случаи обработаны: тип от другого процессора, приложение без экранов, два `@StrataApp` в пакете, готовый `StrataAppModule`, `@StrataApp` ещё и в тестах приложения, ненайденный тип, нет плагина `.app`
 
 ## PR 3: приложение получает основной стек с готовыми экранами
 **Объём:** пакет `stack` в `strata-dagger` и компонент стека в созданном коде; 17 файлов
