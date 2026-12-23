@@ -17,7 +17,7 @@ internal interface KotlinModule {
             ANDROID_LIBRARY_PLUGIN,
         )
 
-        // Имена конфигураций, одинаковые в Kotlin JVM и в Android.
+        // Имена конфигураций, одинаковые в Kotlin JVM и в Android. С KSP начинаются и имена в Kotlin Multiplatform.
         const val IMPLEMENTATION = "implementation"
         const val KSP = "ksp"
         const val KSP_TEST = "kspTest"

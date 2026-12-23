@@ -11,22 +11,31 @@ const val MODULE_PLUGIN = "io.github.nakulov.strata.dagger"
 const val NO_KOTLIN_MESSAGE =
     "Плагин io.github.nakulov.strata.dagger работает в модуле с Kotlin: подключи Kotlin Multiplatform, Android или " +
         "Kotlin JVM. Модуль: :"
-const val COMPILE_SDK = 36
-const val MIN_SDK = 24
+private const val COMPILE_SDK = 36
+private const val MIN_SDK = 24
+private const val MULTIPLATFORM_PLUGIN = "org.jetbrains.kotlin.multiplatform"
+private const val DESKTOP_TARGET = "desktop"
+private const val NAMESPACE = "search"
+private const val MULTIPLATFORM_LIBRARY = "commonMainImplementation"
+private const val DESKTOP_PROCESSOR = "kspDesktop"
+private const val DESKTOP_TEST_PROCESSOR = "kspDesktopTest"
+private const val LIBRARY = "implementation"
+private const val PROCESSOR = "ksp"
+private const val TEST_PROCESSOR = "kspTest"
 
 fun makeMultiplatformSetup(): (Project) -> Unit {
     return { project ->
         project.pluginManager
-            .apply(/* pluginId = */ "org.jetbrains.kotlin.multiplatform")
+            .apply(MULTIPLATFORM_PLUGIN)
         project.pluginManager
             .apply(/* pluginId = */ "com.android.kotlin.multiplatform.library")
         val kotlin = project.extensions
             .getByType(KotlinMultiplatformExtension::class.java)
-        kotlin.jvm(name = "desktop")
+        kotlin.jvm(DESKTOP_TARGET)
         kotlin.targets
             .withType(KotlinMultiplatformAndroidLibraryTarget::class.java)
             .configureEach { target ->
-                target.namespace = "search"
+                target.namespace = NAMESPACE
                 target.compileSdk = COMPILE_SDK
                 target.minSdk = MIN_SDK
                 target.withHostTest { }
@@ -38,10 +47,10 @@ fun makeMultiplatformSetup(): (Project) -> Unit {
 fun makeDesktopAndJsSetup(): (Project) -> Unit {
     return { project ->
         project.pluginManager
-            .apply(/* pluginId = */ "org.jetbrains.kotlin.multiplatform")
+            .apply(MULTIPLATFORM_PLUGIN)
         val kotlin = project.extensions
             .getByType(KotlinMultiplatformExtension::class.java)
-        kotlin.jvm(name = "desktop")
+        kotlin.jvm(DESKTOP_TARGET)
         kotlin.js { nodejs() }
     }
 }
@@ -52,7 +61,7 @@ fun makeAndroidLibrarySetup(): (Project) -> Unit {
             .apply(/* pluginId = */ "com.android.library")
         val android = project.extensions
             .getByType(LibraryExtension::class.java)
-        android.namespace = "search"
+        android.namespace = NAMESPACE
         android.compileSdk = COMPILE_SDK
     }
 }
@@ -63,7 +72,7 @@ fun makeAndroidAppSetup(): (Project) -> Unit {
             .apply(/* pluginId = */ "com.android.application")
         val android = project.extensions
             .getByType(ApplicationExtension::class.java)
-        android.namespace = "search"
+        android.namespace = NAMESPACE
         android.compileSdk = COMPILE_SDK
     }
 }
@@ -84,37 +93,37 @@ fun makeNoKotlinSetup(): (Project) -> Unit {
 
 internal fun makeMultiplatformModule(): ConfiguredModule {
     return ConfiguredModule(
-        library = listOf(element = "commonMainImplementation"),
+        library = listOf(MULTIPLATFORM_LIBRARY),
         processor = listOf(
             "kspAndroid",
             "kspAndroidHostTest",
-            "kspDesktop",
-            "kspDesktopTest",
+            DESKTOP_PROCESSOR,
+            DESKTOP_TEST_PROCESSOR,
         ),
     )
 }
 
 internal fun makeDesktopModule(): ConfiguredModule {
     return ConfiguredModule(
-        library = listOf(element = "commonMainImplementation"),
-        processor = listOf("kspDesktop", "kspDesktopTest"),
+        library = listOf(MULTIPLATFORM_LIBRARY),
+        processor = listOf(DESKTOP_PROCESSOR, DESKTOP_TEST_PROCESSOR),
     )
 }
 
 internal fun makeAndroidModule(): ConfiguredModule {
     return ConfiguredModule(
-        library = listOf(element = "implementation"),
+        library = listOf(LIBRARY),
         processor = listOf(
-            "ksp",
+            PROCESSOR,
             "kspAndroidTest",
-            "kspTest",
+            TEST_PROCESSOR,
         ),
     )
 }
 
 internal fun makeJvmModule(): ConfiguredModule {
     return ConfiguredModule(
-        library = listOf(element = "implementation"),
-        processor = listOf("ksp", "kspTest"),
+        library = listOf(LIBRARY),
+        processor = listOf(PROCESSOR, TEST_PROCESSOR),
     )
 }

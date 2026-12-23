@@ -35,7 +35,7 @@ internal class MultiplatformModule(
     // kspAndroid, kspAndroidHostTest, kspDesktop, kspDesktopTest: имена даёт KSP — платформа и компиляция.
     private fun createProcessorName(target: KotlinTarget, compilation: KotlinCompilation<*>): String {
         val suffix = if (isTest(compilation)) capitalize(compilation.name) else ""
-        return "ksp" + capitalize(target.targetName) + suffix
+        return KotlinModule.KSP + capitalize(target.targetName) + suffix
     }
 
     private fun capitalize(name: String): String {
