@@ -1,8 +1,6 @@
 package io.github.nakulov.strata.dagger.gradle.fixture
 
-import io.kotest.assertions.throwables.shouldThrowExactly
 import org.gradle.api.Project
-import org.gradle.api.ProjectConfigurationException
 import org.gradle.api.internal.project.ProjectInternal
 import org.gradle.testfixtures.ProjectBuilder
 
@@ -23,13 +21,6 @@ internal fun configureModule(pluginId: String, setupConsumer: (Project) -> Unit)
         library = findConfigurations(project, LIBRARY),
         processor = findConfigurations(project, PROCESSOR),
     )
-}
-
-// Сообщение плагина Gradle прячет в причину: сверху — общее «A problem occurred configuring root project».
-internal fun findConfigurationError(pluginId: String, setupConsumer: (Project) -> Unit): String? {
-    val error = shouldThrowExactly<ProjectConfigurationException> { configureModule(pluginId, setupConsumer) }
-    return error.cause
-        ?.message
 }
 
 private fun findConfigurations(project: Project, artifact: String): List<String> {
