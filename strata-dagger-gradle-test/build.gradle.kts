@@ -1,0 +1,57 @@
+// Проверяет плагин целиком, как у пользователя: собирает проект из папки project/ на опубликованных модулях. Отдельный
+// модуль, а не тесты плагина: его сборка не видит модулей корня и не опубликовала бы их. Не публикуется.
+plugins {
+    alias(libs.plugins.strata.jvm)
+}
+
+private val pluginModule = "strata-dagger-gradle"
+private val publishTask = "publishAllPublicationsToTestKitRepository"
+private val publishedModules = listOf(
+    "strata-core",
+    "strata-navigation",
+    "strata-screen",
+    "strata-dagger",
+    "strata-dagger-ksp",
+)
+
+dependencies {
+    testImplementation(gradleTestKit())
+}
+
+tasks.test {
+    publishedModules.forEach { module -> dependsOn(":$module:$publishTask") }
+    val pluginBuild = gradle.includedBuild(pluginModule)
+    dependsOn(pluginBuild.task(":$publishTask"))
+    // Публикация меняет имена и даты файлов при каждом запуске, а содержимое — нет. Тесты сравнивают содержимое,
+    // поэтому без правок кода берутся из кеша.
+    val repositories = (publishedModules + pluginModule)
+        .map { module -> rootDir.resolve("$module/build/testkit-repository") }
+    val artifacts = repositories.map { repository ->
+        fileTree(repository).matching {
+            include(
+                "**/*.jar",
+                "**/*.aar",
+                "**/*.pom",
+            )
+        }
+    }
+    val testProject = layout.projectDirectory
+        .dir(/* path = */ "project")
+    val gradleHome = gradle.gradleUserHomeDir
+    inputs.files(artifacts)
+        .withPropertyName(/* propertyName = */ "publishedModules")
+        .withPathSensitivity(PathSensitivity.NONE)
+    inputs.dir(testProject)
+        .withPropertyName(/* propertyName = */ "testProject")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.file(rootDir.resolve(relative = "gradle/libs.versions.toml"))
+        .withPropertyName(/* propertyName = */ "versions")
+        .withPathSensitivity(PathSensitivity.NONE)
+    systemProperty(/* name = */ "strata.version", version.toString())
+    systemProperty(/* name = */ "strata.gradleHome", gradleHome.path)
+}
+
+// Своего кода у модуля нет: порог покрытия — ноль.
+standards {
+    coverageMinBound = 0
+}

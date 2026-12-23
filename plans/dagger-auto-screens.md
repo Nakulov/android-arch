@@ -167,7 +167,7 @@ TestKit (PR 7 и PR 8):
   - [x] Приёмка
 - PR 7: TestKit собирает desktop-приложение на опубликованных модулях
   - [x] Задача 12: репозиторий для TestKit
-  - [ ] Задача 13: проект пользователя с desktop-приложением
+  - [x] Задача 13: проект пользователя с desktop-приложением
   - [ ] Приёмка
 - PR 8: TestKit проверяет несколько модулей экранов и Android
   - [ ] Задача 14: `history`, `profile` и Android-приложение
@@ -3104,7 +3104,7 @@ tasks.withType<PublishToMavenRepository>()
 - Создать: `strata-dagger-gradle-test/project/` — `settings.gradle.kts`, `build.gradle.kts`, `gradle.properties`; модули `shared` (пустые View и ViewModel), `search` (экран), `app-desktop` (приложение)
 - Создать: `strata-dagger-gradle-test/src/test/kotlin/io/github/nakulov/strata/dagger/gradle/test/UserProject.kt`, `UserBuild.kt`, `UserProjectSpec.kt`, `UserProjectSpecData.kt` — приложение собирается, экран подключённого модуля в нём есть
 
-- [ ] 1. Модуль. `settings.gradle.kts` корня — после `include(":strata-dagger")`:
+- [x] 1. Модуль. `settings.gradle.kts` корня — после `include(":strata-dagger")`:
 
 ```kotlin
 include(":strata-dagger-gradle-test")
@@ -3172,7 +3172,7 @@ standards {
 }
 ```
 
-- [ ] 2. Проект пользователя, папка `strata-dagger-gradle-test/project/`. Создать `settings.gradle.kts`:
+- [x] 2. Проект пользователя, папка `strata-dagger-gradle-test/project/`. Создать `settings.gradle.kts`:
 
 ```kotlin
 // Проект пользователя: strata-* и плагины — опубликованные, версии остального — из каталога репозитория.
@@ -3428,7 +3428,7 @@ fun main() {
 }
 ```
 
-- [ ] 3. Тест. Создать `UserBuild.kt`:
+- [x] 3. Тест. Создать `UserBuild.kt`:
 
 ```kotlin
 package io.github.nakulov.strata.dagger.gradle.test
@@ -3546,9 +3546,9 @@ internal fun makeDesktopBuild(): UserBuild {
 }
 ```
 
-- [ ] 4. Запустить `./gradlew :strata-dagger-gradle-test:test` — зелёный, 1 тест
-- [ ] 5. Запустить `./gradlew :strata-dagger-gradle-test:check` — код выхода 0
-- [ ] 6. Коммит — «TestKit собирает desktop-приложение на опубликованном плагине»
+- [x] 4. Запустить `./gradlew :strata-dagger-gradle-test:test` — зелёный, 1 тест
+- [x] 5. Запустить `./gradlew :strata-dagger-gradle-test:check` — код выхода 0
+- [x] 6. Коммит — «TestKit собирает desktop-приложение на опубликованном плагине»
 
 ### Приёмка
 - [ ] Запустить `./gradlew :strata-dagger-gradle-test:check` — код выхода 0
