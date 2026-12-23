@@ -163,6 +163,71 @@ internal interface FoundItemEntryComponent {
 }
 """
 
+const val RESULT_MODULE_CODE = """@file:OptIn(StrataDaggerGeneratedApi::class)
+
+package search
+
+import dagger.BindsInstance
+import dagger.Module
+import dagger.Provides
+import dagger.Subcomponent
+import dagger.multibindings.IntoSet
+import io.github.nakulov.strata.dagger.StrataDaggerGeneratedApi
+import io.github.nakulov.strata.dagger.scope.ScreenScope
+import io.github.nakulov.strata.dagger.scope.rememberInjectedScreen
+import io.github.nakulov.strata.dagger.screen.RouterFactory
+import io.github.nakulov.strata.dagger.screen.ScreenParts
+import io.github.nakulov.strata.dagger.screen.plainScreen
+import io.github.nakulov.strata.navigation.holder.Navigator
+import io.github.nakulov.strata.navigation.screen.ScreenFactory
+import io.github.nakulov.strata.navigation.screen.screen
+import io.github.nakulov.strata.screen.log.StrataScreenLogger
+import kotlin.OptIn
+
+@Module(includes = [PickerEntryBindings::class])
+public object PickerEntryModule
+
+@Module(subcomponents = [PickerEntryComponent::class])
+internal object PickerEntryBindings {
+  @Provides
+  @IntoSet
+  public fun provideFactory(components: PickerEntryComponent.Factory): ScreenFactory<*> = screen<PickerRoute, _>(pickerEntry.presentation, pickerEntry.transitions) { route ->
+    rememberInjectedScreen(
+      key = "search.pickerEntry",
+      componentSupplier = { components.create() },
+      screenFunction = { component -> plainScreen(SearchViewModel::class, component.parts()) },
+    ).Content()
+  }
+}
+
+@Subcomponent(modules = [PickerEntryRouterBindings::class])
+@ScreenScope
+internal interface PickerEntryComponent {
+  public fun parts(): ScreenParts<SearchView, SearchViewModel, SearchRouter>
+
+  @Subcomponent.Factory
+  public interface Factory {
+    public fun create(): PickerEntryComponent
+  }
+}
+
+@Subcomponent
+internal interface PickerEntryRouterComponent {
+  public fun router(): SearchRouter
+
+  @Subcomponent.Factory
+  public interface Factory {
+    public fun create(@BindsInstance navigator: Navigator, @BindsInstance logger: StrataScreenLogger): PickerEntryRouterComponent
+  }
+}
+
+@Module(subcomponents = [PickerEntryRouterComponent::class])
+internal object PickerEntryRouterBindings {
+  @Provides
+  public fun provideRouters(components: PickerEntryRouterComponent.Factory): RouterFactory<SearchRouter> = RouterFactory { navigator, logger -> components.create(navigator, logger).router() }
+}
+"""
+
 fun makeCompiled(): List<String> {
     return listOf(COMPILED)
 }
@@ -369,6 +434,48 @@ fun makeGeneratedViewModelEntry(): String {
     )
 }
 
+fun makeConnectActionEntry(): String {
+    return makeOwnConnectEntry(connect = "fun connect(device: Device) = Unit")
+}
+
+fun makeConnectFunctionEntry(): String {
+    return makeOwnConnectEntry(connect = "fun connect() = Unit")
+}
+
+private fun makeOwnConnectEntry(connect: String): String {
+    return makeEntryCode(
+        modules = "ItemEntryModule::class",
+        code = """
+            class Device
+
+            class ItemViewModel @Inject constructor() :
+                StrataViewModel<SearchViewState, NoEvents, NoActions, SearchRouter>(
+                    features = emptyList(),
+                    eventClass = NoEvents::class,
+                ) {
+                override val viewState: StateFlow<SearchViewState> = MutableStateFlow(SearchViewState())
+                override val actions: NoActions = NoActions
+
+                $connect
+            }
+
+            @ScreenEntry internal val itemEntry = screenEntry<SearchRoute, SearchView, ItemViewModel>()
+        """,
+    )
+}
+
+fun makeAliasEntry(): String {
+    return makeEntryCode(
+        modules = "ItemEntryModule::class",
+        code = """
+            typealias ItemRoute = SearchRoute
+            typealias ItemViewModel = SearchViewModel
+
+            @ScreenEntry internal val itemEntry = screenEntry<ItemRoute, SearchView, ItemViewModel>()
+        """,
+    )
+}
+
 fun makeMissingViewModelEntry(): String {
     return makeWrongEntry(
         code = "@ScreenEntry val itemEntry = screenEntry<SearchRoute, SearchView, MissingViewModel>()",
@@ -377,7 +484,7 @@ fun makeMissingViewModelEntry(): String {
 
 fun makeMissingViewModel(): List<String> {
     return listOf(
-        "COMPILATION_ERROR",
+        COMPILATION_ERROR,
         "Source1.kt:5:67 Unresolved reference 'MissingViewModel'.",
     )
 }
@@ -394,7 +501,7 @@ fun makeNestedEntry(): String {
 
 fun makeNotScreenEntry(): List<String> {
     return listOf(
-        "COMPILATION_ERROR",
+        COMPILATION_ERROR,
         "Source1.kt:5: @ScreenEntry ставится на свойство верхнего уровня со значением screenEntry<…>(…)",
     )
 }

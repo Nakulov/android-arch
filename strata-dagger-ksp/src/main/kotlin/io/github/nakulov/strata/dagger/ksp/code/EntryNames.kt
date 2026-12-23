@@ -3,24 +3,27 @@ package io.github.nakulov.strata.dagger.ksp.code
 import com.squareup.kotlinpoet.ClassName
 import com.squareup.kotlinpoet.MemberName
 
-// Фабрика внутри созданного компонента.
-internal const val FACTORY = "Factory"
-
-// Параметр, через который созданный модуль получает эту фабрику.
-internal const val COMPONENTS = "components"
-
-// Функции созданных компонентов и их фабрик: объявляются в одном файле созданного кода, вызываются в другом.
-internal const val CREATE = "create"
-internal const val PARTS = "parts"
-internal const val ROUTER = "router"
-
-// Аннотация модуля, который объявляет созданный компонент.
-internal const val SUBCOMPONENTS_FORMAT = "subcomponents = [%T::class]"
-
 // Имена созданных классов — из имени объявления: `searchEntry` → `SearchEntryModule`.
 internal class EntryNames(
     private val property: MemberName,
 ) {
+
+    companion object {
+
+        // Фабрика внутри созданного компонента.
+        const val FACTORY = "Factory"
+
+        // Параметр, через который созданный модуль получает эту фабрику.
+        const val COMPONENTS = "components"
+
+        // Функции созданных компонентов и их фабрик: объявляются в одном файле созданного кода, вызываются в другом.
+        const val CREATE = "create"
+        const val PARTS = "parts"
+        const val ROUTER = "router"
+
+        // Аннотация модуля, который объявляет созданный компонент.
+        const val SUBCOMPONENTS_FORMAT = "subcomponents = [%T::class]"
+    }
 
     val module = ClassName(property.packageName, "${prefix}Module")
     val bindings = ClassName(property.packageName, "${prefix}Bindings")

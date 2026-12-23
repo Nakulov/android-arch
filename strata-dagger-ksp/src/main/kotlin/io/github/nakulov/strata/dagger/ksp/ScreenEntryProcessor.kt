@@ -26,20 +26,21 @@ internal class ScreenEntryProcessor(
     // Возвращает объявления, у которых тип ещё не найден: KSP покажет их на следующем проходе. Тип не появился —
     // ошибку на исходной строке показывает компилятор.
     override fun process(resolver: Resolver): List<KSAnnotated> {
-        return resolver.getSymbolsWithAnnotation(SCREEN_ENTRY)
+        val readings = resolver.getSymbolsWithAnnotation(SCREEN_ENTRY)
             .filterIsInstance<KSPropertyDeclaration>()
-            .filter { property -> processEntry(property) == EntryReading.Unresolved }
+            .associateWith { property -> reader.read(property) }
+        readings.forEach { (property, reading) -> applyReading(property, reading) }
+        return readings.filterValues { reading -> reading == EntryReading.Unresolved }
+            .keys
             .toList()
     }
 
-    private fun processEntry(property: KSPropertyDeclaration): EntryReading {
-        val reading = reader.read(property)
+    private fun applyReading(property: KSPropertyDeclaration, reading: EntryReading) {
         when (reading) {
             is EntryReading.Ready -> generate(property, reading.entry)
             is EntryReading.NotScreenEntry -> logger.error(NOT_SCREEN_ENTRY, property)
             is EntryReading.Unresolved -> Unit
         }
-        return reading
     }
 
     private fun generate(property: KSPropertyDeclaration, entry: ScreenEntryModel) {

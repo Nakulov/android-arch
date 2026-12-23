@@ -1,9 +1,12 @@
 package io.github.nakulov.strata.dagger.ksp.entry
 
 import com.google.devtools.ksp.getAllSuperTypes
+import com.google.devtools.ksp.getDeclaredFunctions
 import com.google.devtools.ksp.symbol.KSClassDeclaration
+import com.google.devtools.ksp.symbol.KSFunctionDeclaration
 import com.google.devtools.ksp.symbol.KSPropertyDeclaration
 import com.google.devtools.ksp.symbol.KSType
+import com.google.devtools.ksp.symbol.KSTypeAlias
 import com.squareup.kotlinpoet.MemberName
 import com.squareup.kotlinpoet.UNIT
 import com.squareup.kotlinpoet.ksp.toClassName
@@ -11,6 +14,7 @@ import com.squareup.kotlinpoet.ksp.toTypeName
 
 private const val SCREEN_DECLARATION = "io.github.nakulov.strata.dagger.entry.ScreenDeclaration"
 private const val RESULT_ROUTE = "io.github.nakulov.strata.navigation.ResultRoute"
+private const val VIEW_MODEL = "io.github.nakulov.strata.screen.viewmodel.StrataViewModel"
 private const val CONNECT = "connect"
 
 // Читает объявление `screenEntry<Route, Params, View, ViewModel>(…)` в модель.
@@ -42,13 +46,13 @@ internal class ScreenEntryReader {
         types: List<KSType>,
         router: KSType,
     ): ScreenEntryModel {
-        val route = types[0]
+        val route = expandAlias(types[0])
         return ScreenEntryModel(
             property = createPropertyName(property),
             route = route.toTypeName(),
             isResultRoute = isResultRoute(route),
             view = types[2].toTypeName(),
-            viewModel = types.last()
+            viewModel = expandAlias(types.last())
                 .toClassName(),
             router = router.toTypeName(),
             params = types[1].toTypeName()
@@ -63,9 +67,17 @@ internal class ScreenEntryReader {
     }
 
     private fun isUnresolved(type: KSType): Boolean {
-        return type.isError || type.arguments
+        val expanded = expandAlias(type)
+        return expanded.isError || expanded.arguments
             .mapNotNull { argument -> argument.type }
             .any { argumentType -> isUnresolved(argumentType.resolve()) }
+    }
+
+    // Тип, записанный через typealias, сам не класс: его объявление — псевдоним.
+    private fun expandAlias(type: KSType): KSType {
+        val alias = type.declaration as? KSTypeAlias ?: return type
+        val target = alias.type
+        return expandAlias(target.resolve())
     }
 
     private fun isScreenEntry(property: KSPropertyDeclaration, type: KSType): Boolean {
@@ -80,14 +92,21 @@ internal class ScreenEntryReader {
     // Тип Router известен только StrataViewModel: параметр её функции connect, увиденный из ViewModel экрана. Так
     // параметры типа промежуточных базовых классов подставляет сам KSP. null — базовый класс ещё не создан.
     private fun findRouter(viewModel: KSType): KSType? {
-        val connect = (viewModel.declaration as KSClassDeclaration).getAllFunctions()
-            .firstOrNull { function ->
+        val expanded = expandAlias(viewModel)
+        return findConnect(expanded)?.asMemberOf(expanded)
+            ?.parameterTypes
+            ?.first()
+    }
+
+    // Только функция самого StrataViewModel: у ViewModel экрана могут быть свои функции и действия connect.
+    private fun findConnect(viewModel: KSType): KSFunctionDeclaration? {
+        val base = (viewModel.declaration as KSClassDeclaration).getAllSuperTypes()
+            .firstOrNull { type -> getName(type) == VIEW_MODEL }
+        return (base?.declaration as KSClassDeclaration?)?.getDeclaredFunctions()
+            ?.firstOrNull { function ->
                 val name = function.simpleName
                 name.asString() == CONNECT
             }
-        return connect?.asMemberOf(viewModel)
-            ?.parameterTypes
-            ?.first()
     }
 
     private fun getName(type: KSType): String? {

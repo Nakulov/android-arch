@@ -20,6 +20,12 @@ class ScreenEntryProcessorSpec : BehaviorSpec({
             arg2 = makeParamsEntry(),
             arg3 = PARAMS_MODULE_CODE,
         ),
+        // Только по тексту виден тип результата: без `_` созданный код тоже собирается.
+        case(
+            arg1 = "PickerEntryModule.kt",
+            arg2 = makeResultEntry(),
+            arg3 = RESULT_MODULE_CODE,
+        ),
     ) { fileName, entry, expected ->
         val compiled = compileEntry(SCREEN_CODE, entry)
         shouldReturnTest(expected = makeCompiled(), options = TestOptions(name = "собирается с Dagger")) {
@@ -42,8 +48,18 @@ class ScreenEntryProcessorSpec : BehaviorSpec({
             arg3 = makeCompiled(),
         ),
         case(
-            arg1 = "экран с результатом",
-            arg2 = makeResultEntry(),
+            arg1 = "во ViewModel своё действие connect с параметром",
+            arg2 = makeConnectActionEntry(),
+            arg3 = makeCompiled(),
+        ),
+        case(
+            arg1 = "во ViewModel своя функция connect без параметров",
+            arg2 = makeConnectFunctionEntry(),
+            arg3 = makeCompiled(),
+        ),
+        case(
+            arg1 = "маршрут и ViewModel через typealias",
+            arg2 = makeAliasEntry(),
             arg3 = makeCompiled(),
         ),
         case(
