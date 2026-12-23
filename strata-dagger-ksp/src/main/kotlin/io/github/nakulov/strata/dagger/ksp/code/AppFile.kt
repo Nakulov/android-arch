@@ -64,14 +64,11 @@ private fun createStackComponent(component: ClassName, screenModules: List<Class
         .build()
     val screenFactory = StrataNames.screenFactory
         .parameterizedBy(STAR)
-    val screens = FunSpec.builder(SCREENS)
-        .addModifiers(KModifier.ABSTRACT)
-        .returns(SET.parameterizedBy(screenFactory))
-        .build()
-    return TypeSpec.interfaceBuilder(component)
-        .addModifiers(KModifier.INTERNAL)
-        .addAnnotation(subcomponent)
-        .addFunction(screens)
-        .addType(createFactory(component, instances = emptyList()))
+    val stackComponent = createSubcomponent(
+        component,
+        subcomponent,
+        result = SCREENS to SET.parameterizedBy(screenFactory),
+    )
+    return stackComponent.addType(createFactory(component, instances = emptyList()))
         .build()
 }

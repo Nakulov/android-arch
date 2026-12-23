@@ -54,7 +54,7 @@ internal fun createRouterComponent(entry: ScreenEntryModel, names: EntryNames): 
         .build()
 }
 
-private fun createSubcomponent(
+internal fun createSubcomponent(
     name: ClassName,
     annotation: AnnotationSpec,
     result: Pair<String, TypeName>,
