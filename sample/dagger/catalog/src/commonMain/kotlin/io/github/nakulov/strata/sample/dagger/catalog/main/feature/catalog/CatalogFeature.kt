@@ -23,7 +23,7 @@ internal class CatalogFeature
     postProcessor = { _, effect ->
         when (effect) {
             is CatalogEffect.Loaded -> emptyList()
-            is CatalogEffect.ProductOpened -> listOf(Reaction.Out(CatalogNavigation.OpenProduct(id = effect.id)))
+            is CatalogEffect.ProductOpened -> listOf(Reaction.Out(news = CatalogNavigation.OpenProduct(id = effect.id)))
         }
     },
 )

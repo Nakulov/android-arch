@@ -2849,7 +2849,7 @@ internal class ProductRouter
 +    postProcessor = { _, effect ->
 +        when (effect) {
 +            is ProductEffect.Loaded -> emptyList()
-+            is ProductEffect.Closed -> listOf(Reaction.Out(ProductNavigation.Close))
++            is ProductEffect.Closed -> listOf(Reaction.Out(news = ProductNavigation.Close))
 ```
 
 **Изменить `sample/dagger/catalog/src/commonMain/kotlin/io/github/nakulov/strata/sample/dagger/catalog/product/view/ProductView.kt`:**
@@ -3150,7 +3150,7 @@ internal class ProductSaver : Saver<ProductState, ProductSaved>(serializer<Produ
 +            is ProductEffect.Decreased -> decrease(state)
 @@
 -            is ProductEffect.Loaded -> emptyList()
-             is ProductEffect.Closed -> listOf(Reaction.Out(ProductNavigation.Close))
+             is ProductEffect.Closed -> listOf(Reaction.Out(news = ProductNavigation.Close))
 +            else -> emptyList()
          }
      },
@@ -3469,8 +3469,8 @@ internal sealed interface ProductEvent : ViewNews {
 +            is ProductEffect.Ordered -> state
              is ProductEffect.Closed -> state
 @@
-+            is ProductEffect.Ordered -> listOf(Reaction.Out(ProductEvent.Ordered))
-             is ProductEffect.Closed -> listOf(Reaction.Out(ProductNavigation.Close))
++            is ProductEffect.Ordered -> listOf(Reaction.Out(news = ProductEvent.Ordered))
+             is ProductEffect.Closed -> listOf(Reaction.Out(news = ProductNavigation.Close))
 ```
 
 **Изменить `sample/dagger/catalog/src/commonMain/kotlin/io/github/nakulov/strata/sample/dagger/catalog/product/view/ProductActions.kt`:**
@@ -3771,8 +3771,8 @@ fun interface OrdersContract : ScreenContract<Unit>
              is CatalogEffect.ProductOpened -> state
 +            is CatalogEffect.OrdersOpened -> state
 @@
-             is CatalogEffect.ProductOpened -> listOf(Reaction.Out(CatalogNavigation.OpenProduct(id = effect.id)))
-+            is CatalogEffect.OrdersOpened -> listOf(Reaction.Out(CatalogNavigation.OpenOrders))
+             is CatalogEffect.ProductOpened -> listOf(Reaction.Out(news = CatalogNavigation.OpenProduct(id = effect.id)))
++            is CatalogEffect.OrdersOpened -> listOf(Reaction.Out(news = CatalogNavigation.OpenOrders))
 ```
 
 **Изменить `sample/dagger/catalog/src/commonMain/kotlin/io/github/nakulov/strata/sample/dagger/catalog/main/router/CatalogNavigation.kt`:**
