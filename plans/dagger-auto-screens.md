@@ -143,7 +143,7 @@ TestKit (PR 7 и PR 8):
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: модуль экрана оставляет указатель на себя
-  - [ ] Задача 1: указатель `@ModuleIndex`
+  - [x] Задача 1: указатель `@ModuleIndex`
   - [ ] Задача 2: процессор создаёт указатель
   - [ ] Приёмка
 - PR 2: `StrataAppModule` собирает экраны всех модулей
@@ -183,8 +183,8 @@ TestKit (PR 7 и PR 8):
 - Создать: `strata-dagger/src/commonMain/kotlin/io/github/nakulov/strata/dagger/index/ModuleIndex.kt` — указатель на модуль Dagger одного экрана
 - Изменить: `strata-dagger/api/android/strata-dagger.api`, `strata-dagger/api/desktop/strata-dagger.api` — дамп
 
-- [ ] 1. Тест: не применим — аннотация без логики, её поведение проверяет задача 2
-- [ ] 2. Создать `ModuleIndex.kt`:
+- [x] 1. Тест: не применим — аннотация без логики, её поведение проверяет задача 2
+- [x] 2. Создать `ModuleIndex.kt`:
 
 ```kotlin
 package io.github.nakulov.strata.dagger.index
@@ -209,9 +209,9 @@ public annotation class ModuleIndex(
 )
 ```
 
-- [ ] 3. Запустить `./gradlew :strata-dagger:updateLegacyAbi` — код выхода 0, в обоих дампах появился `ModuleIndex`. Отдельной командой от `check`: вместе Gradle сообщает о неявной зависимости задач
-- [ ] 4. Запустить `./gradlew :strata-dagger:check` — код выхода 0
-- [ ] 5. Коммит — «Указатель на модуль экрана»
+- [x] 3. Запустить `./gradlew :strata-dagger:updateLegacyAbi` — код выхода 0, в обоих дампах появился `ModuleIndex`. Отдельной командой от `check`: вместе Gradle сообщает о неявной зависимости задач
+- [x] 4. Запустить `./gradlew :strata-dagger:check` — код выхода 0
+- [x] 5. Коммит — «Указатель на модуль экрана»
 
 ### Задача 2: процессор создаёт указатель
 - Создать: `strata-dagger-ksp/src/main/kotlin/io/github/nakulov/strata/dagger/ksp/code/GeneratedApiOptIn.kt` — разрешение на API созданного кода
