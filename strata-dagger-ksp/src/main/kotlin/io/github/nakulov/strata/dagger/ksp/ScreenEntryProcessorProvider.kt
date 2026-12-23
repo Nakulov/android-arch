@@ -6,7 +6,8 @@ import com.google.devtools.ksp.processing.SymbolProcessorProvider
 
 /**
  * Точка входа процессора. KSP находит её сам, когда модуль подключает `strata-dagger-ksp`. По каждому объявлению с
- * `@ScreenEntry` процессор создаёт модуль Dagger, который открывает экран.
+ * `@ScreenEntry` процессор создаёт модуль Dagger, который открывает экран. Для компонента с `@StrataApp` он создаёт
+ * `StrataAppModule` со всеми экранами приложения.
  *
  * ### Пример
  * ```
@@ -18,6 +19,10 @@ import com.google.devtools.ksp.processing.SymbolProcessorProvider
 public class ScreenEntryProcessorProvider : SymbolProcessorProvider {
 
     override fun create(environment: SymbolProcessorEnvironment): SymbolProcessor {
-        return ScreenEntryProcessor(environment.codeGenerator, environment.logger)
+        return ScreenEntryProcessor(
+            environment.codeGenerator,
+            environment.logger,
+            environment.options,
+        )
     }
 }

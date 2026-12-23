@@ -17,6 +17,9 @@ internal object StrataNames {
     // Общий пакет указателей всех модулей: по нему приложение находит экраны.
     const val INDEX_PACKAGE = "$DAGGER.index"
 
+    // Модуль, который пользователь подключает к компоненту с @StrataApp.
+    const val APP_MODULE = "StrataAppModule"
+
     val generatedApi = ClassName(DAGGER, "StrataDaggerGeneratedApi")
     val moduleIndex = ClassName(INDEX_PACKAGE, "ModuleIndex")
     val screenScope = ClassName(DAGGER_SCOPE, "ScreenScope")

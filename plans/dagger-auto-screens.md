@@ -148,7 +148,7 @@ TestKit (PR 7 и PR 8):
   - [x] Приёмка
 - PR 2: `StrataAppModule` собирает экраны всех модулей
   - [x] Задача 3: пометка `@StrataApp`
-  - [ ] Задача 4: процессор создаёт `StrataAppModule`
+  - [x] Задача 4: процессор создаёт `StrataAppModule`
   - [ ] Задача 5: граф `strata-dagger` на `StrataAppModule`
   - [ ] Приёмка
 - PR 3: приложение получает основной стек с готовыми экранами
@@ -430,7 +430,7 @@ public annotation class StrataApp
 - Изменить: `…/ksp/fixture/CompileEntry.kt`, `CompiledEntry.kt` — приложение с подключённым модулем
 - Создать: `…/ksp/app/AppGeneratorSpec.kt`, `AppGeneratorSpecData.kt` — экраны подключённого модуля и свои, приложение без экранов, ошибки
 
-- [ ] 1. Падающий тест. `fixture/CompiledEntry.kt` целиком:
+- [x] 1. Падающий тест. `fixture/CompiledEntry.kt` целиком:
 
 ```kotlin
 package io.github.nakulov.strata.dagger.ksp.fixture
@@ -774,8 +774,8 @@ private fun makeAppCode(code: String): String {
 }
 ```
 
-- [ ] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests "*AppGeneratorSpec"` — падают 10 тестов из 11: Dagger пишет `…'StrataAppModule' could not be resolved`, текста `StrataAppModule` нет (`null`), а вместо ошибок процессора — `OK`. Проходит только «подключённый модуль собирается»
-- [ ] 3. Минимальный код. `code/StrataNames.kt` — после `INDEX_PACKAGE`:
+- [x] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests "*AppGeneratorSpec"` — падают 10 тестов из 11: Dagger пишет `…'StrataAppModule' could not be resolved`, текста `StrataAppModule` нет (`null`), а вместо ошибок процессора — `OK`. Проходит только «подключённый модуль собирается»
+- [x] 3. Минимальный код. `code/StrataNames.kt` — после `INDEX_PACKAGE`:
 
 ```kotlin
 
@@ -1068,9 +1068,9 @@ internal class ScreenEntryProcessor(
     }
 ```
 
-- [ ] 4. Запустить `./gradlew :strata-dagger-ksp:test --tests "*AppGeneratorSpec"` — зелёный
-- [ ] 5. Запустить `./gradlew :strata-dagger-ksp:check` — код выхода 0
-- [ ] 6. Коммит — «StrataAppModule собирает экраны всех модулей»
+- [x] 4. Запустить `./gradlew :strata-dagger-ksp:test --tests "*AppGeneratorSpec"` — зелёный
+- [x] 5. Запустить `./gradlew :strata-dagger-ksp:check` — код выхода 0
+- [x] 6. Коммит — «StrataAppModule собирает экраны всех модулей»
 
 ### Задача 5: граф `strata-dagger` на `StrataAppModule`
 - Изменить: `strata-dagger/src/desktopTest/kotlin/io/github/nakulov/strata/dagger/graph/ResultsAppComponent.kt` — экран приходит через `StrataAppModule`

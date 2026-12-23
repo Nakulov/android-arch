@@ -1,0 +1,94 @@
+package io.github.nakulov.strata.dagger.ksp.app
+
+import io.github.nakulov.kotestkit.TestOptions
+import io.github.nakulov.kotestkit.case
+import io.github.nakulov.kotestkit.shouldReturnTest
+import io.github.nakulov.kotestkit.withGivens
+import io.github.nakulov.strata.dagger.ksp.SCREEN_CODE
+import io.github.nakulov.strata.dagger.ksp.fixture.compileApp
+import io.github.nakulov.strata.dagger.ksp.fixture.compileEntry
+import io.github.nakulov.strata.dagger.ksp.makeCompiled
+import io.kotest.core.spec.style.BehaviorSpec
+
+class AppGeneratorSpec : BehaviorSpec({
+    // Модуль экранов, подключённый к приложению: один на все случаи, приложение его не меняет.
+    val library = compileEntry(SCREEN_CODE, LIBRARY_CODE)
+
+    shouldReturnTest(expected = makeCompiled(), options = TestOptions(name = "подключённый модуль собирается")) {
+        library.outcome
+    }
+
+    withGivens(
+        nameFn = { case -> "приложение: ${case.arg1}" },
+        case(
+            arg1 = "экраны подключённого модуля и свой",
+            arg2 = makeOwnEntryApp(),
+            arg3 = APP_MODULE_CODE,
+        ),
+        case(
+            arg1 = "тип своего экрана создаёт другой процессор",
+            arg2 = makeGeneratedRouterApp(),
+            arg3 = APP_MODULE_CODE,
+        ),
+    ) { _, app, expected ->
+        val compiled = compileApp(library, app)
+        shouldReturnTest(expected = makeCompiled(), options = TestOptions(name = "собирается с Dagger")) {
+            compiled.outcome
+        }
+        shouldReturnTest(expected, options = TestOptions(name = "текст StrataAppModule")) {
+            compiled.files["StrataAppModule.kt"]
+        }
+    }
+
+    withGivens(
+        nameFn = { case -> "сборка приложения: ${case.arg1}" },
+        case(
+            arg1 = "два @StrataApp в одном пакете",
+            arg2 = library,
+            arg3 = TWO_APPS_CODE,
+            arg4 = emptyMap(),
+            arg5 = makeAppModuleExists(line = 12),
+        ),
+        case(
+            arg1 = "StrataAppModule в пакете уже есть",
+            arg2 = library,
+            arg3 = EXISTING_MODULE_APP_CODE,
+            arg4 = emptyMap(),
+            arg5 = makeAppModuleExists(line = 10),
+        ),
+        case(
+            arg1 = "тесты приложения видят StrataAppModule из основного кода",
+            arg2 = compileEntry(SCREEN_CODE, MAIN_CODE),
+            arg3 = BARE_APP_CODE,
+            arg4 = emptyMap(),
+            arg5 = makeAppModuleExists(line = 8),
+        ),
+        case(
+            arg1 = "тип в объявлении не найден",
+            arg2 = library,
+            arg3 = makeMissingTypeApp(),
+            arg4 = emptyMap(),
+            arg5 = makeMissingType(),
+        ),
+        case(
+            arg1 = "плагин .app не подключён",
+            arg2 = library,
+            arg3 = BARE_APP_CODE,
+            arg4 = makeMissingPluginOptions(),
+            arg5 = makeAppPluginMissing(),
+        ),
+    ) { _, connected, app, options, expected ->
+        shouldReturnTest(expected) {
+            val compiled = compileApp(
+                connected,
+                app,
+                options,
+            )
+            compiled.outcome
+        }
+    }
+
+    shouldReturnTest(expected = makeCompiled(), options = TestOptions(name = "приложение без экранов")) {
+        compileEntry(SCREEN_CODE, EMPTY_APP_CODE).outcome
+    }
+})
