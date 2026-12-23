@@ -150,9 +150,9 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: у магазина есть хранилища
-  - [ ] Задача 1: Хранилище товаров
-  - [ ] Задача 2: Хранилище заказов
-  - [ ] Приёмка
+  - [x] Задача 1: Хранилище товаров
+  - [x] Задача 2: Хранилище заказов
+  - [x] Приёмка
 - PR 2: сборка принимает модули с плагином Dagger
   - [ ] Задача 3: Исходники Strata по координатам
   - [ ] Задача 4: Созданный код вне проверок стандарта
@@ -205,7 +205,7 @@
 - Изменить: `settings.gradle.kts:82`, `gradle/libs.versions.toml:90` — новые модули и плагин для них
 - Изменить: `build-logic/convention/src/main/kotlin/strata.multiplatform.gradle.kts:9` — комментарий, кто применяет плагин
 
-- [ ] 1. Тест: все товары, товар по номеру, неизвестный номер
+- [x] 1. Тест: все товары, товар по номеру, неизвестный номер
 
 **Создать `sample/dagger/products/src/desktopTest/kotlin/io/github/nakulov/strata/sample/dagger/products/ConstantProductStorageSpec.kt`:**
 ```kotlin
@@ -283,7 +283,7 @@ private fun makeMug(): ProductModel {
 }
 ```
 
-- [ ] 2. Минимальный код: два модуля и их подключение
+- [x] 2. Минимальный код: два модуля и их подключение
 
 **Изменить `settings.gradle.kts`** — найти:
 ```kotlin
@@ -434,16 +434,16 @@ interface ProductsModule {
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:dagger:products:desktopTest --tests '*ConstantProductStorageSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:dagger:products:check :sample:dagger:products-api:check` — `BUILD SUCCESSFUL`; падение — имя правила detekt или порог покрытия
-- [ ] 5. Коммит — тест и код вместе: «Хранилище товаров магазина»
+- [x] 3. Запустить `./gradlew :sample:dagger:products:desktopTest --tests '*ConstantProductStorageSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:dagger:products:check :sample:dagger:products-api:check` — `BUILD SUCCESSFUL`; падение — имя правила detekt или порог покрытия
+- [x] 5. Коммит — тест и код вместе: «Хранилище товаров магазина»
 
 ### Задача 2: Хранилище заказов
 - Создать: модуль `sample/dagger/order-storage-api` — интерфейс хранилища заказов
 - Создать: модуль `sample/dagger/order-storage` — заказы в памяти с модулем Dagger
 - Изменить: `settings.gradle.kts:82` — новые модули
 
-- [ ] 1. Тест: заказов ещё нет, заказы в порядке оформления
+- [x] 1. Тест: заказов ещё нет, заказы в порядке оформления
 
 **Создать `sample/dagger/order-storage/src/desktopTest/kotlin/io/github/nakulov/strata/sample/dagger/order/storage/MemoryOrderStorageSpec.kt`:**
 ```kotlin
@@ -502,7 +502,7 @@ fun makeThreeOrders(): List<OrderModel> {
 }
 ```
 
-- [ ] 2. Минимальный код: два модуля и их подключение
+- [x] 2. Минимальный код: два модуля и их подключение
 
 **Изменить `settings.gradle.kts`** — найти:
 ```kotlin
@@ -624,14 +624,14 @@ interface OrderStorageModule {
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:dagger:order-storage:desktopTest --tests '*MemoryOrderStorageSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:dagger:order-storage:check :sample:dagger:order-storage-api:check` — `BUILD SUCCESSFUL`; падение — имя правила detekt или порог покрытия
-- [ ] 5. Коммит — тест и код вместе: «Хранилище заказов магазина»
+- [x] 3. Запустить `./gradlew :sample:dagger:order-storage:desktopTest --tests '*MemoryOrderStorageSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:dagger:order-storage:check :sample:dagger:order-storage-api:check` — `BUILD SUCCESSFUL`; падение — имя правила detekt или порог покрытия
+- [x] 5. Коммит — тест и код вместе: «Хранилище заказов магазина»
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: хранилища отдают товары и заказы
-- [ ] Крайние случаи обработаны: неизвестный номер товара, пустой список заказов, два одинаковых заказа
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: хранилища отдают товары и заказы
+- [x] Крайние случаи обработаны: неизвестный номер товара, пустой список заказов, два одинаковых заказа
 
 ## PR 2: сборка принимает модули с плагином Dagger
 **Объём:** `gradle/libs.versions.toml`, `build.gradle.kts`, `build-logic/convention` — подстановка исходников и скрипт для созданного кода; 6 файлов
