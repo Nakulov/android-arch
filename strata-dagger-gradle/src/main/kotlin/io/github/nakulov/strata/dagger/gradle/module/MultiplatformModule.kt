@@ -32,10 +32,10 @@ internal class MultiplatformModule(
         }
     }
 
-    override fun onCompileClasspath(classpathConsumer: (CompileClasspath) -> Unit) {
+    override fun onCompilation(compilationConsumer: (ModuleCompilation) -> Unit) {
         project.afterEvaluate {
             targets.flatMap { target -> target.compilations }
-                .forEach { compilation -> classpathConsumer(createClasspath(compilation)) }
+                .forEach { compilation -> compilationConsumer(createModuleCompilation(compilation)) }
         }
     }
 

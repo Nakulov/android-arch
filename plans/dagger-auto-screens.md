@@ -170,8 +170,8 @@ TestKit (PR 7 и PR 8):
   - [x] Задача 13: проект пользователя с desktop-приложением
   - [x] Приёмка
 - PR 8: TestKit проверяет несколько модулей экранов и Android
-  - [ ] Задача 14: `history`, `profile` и Android-приложение
-  - [ ] Приёмка
+  - [x] Задача 14: `history`, `profile` и Android-приложение
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - первый выпуск по тегу: плагин появился в GitHub Packages
@@ -3568,7 +3568,7 @@ internal fun makeDesktopBuild(): UserBuild {
 - Изменить: `project/settings.gradle.kts`, `project/build.gradle.kts`, `build.gradle.kts` модулей `shared`, `search`, `app-desktop`
 - Изменить: `src/test/…/UserProject.kt`, `UserProjectSpec.kt`, `UserProjectSpecData.kt` — Android, экраны через другой модуль, третий модуль, приложение без плагина `.app`
 
-- [ ] 1. Тест. `UserProject.kt` — все константы файла:
+- [x] 1. Тест. `UserProject.kt` — все константы файла:
 
 ```kotlin
 private const val PROJECT_DIR = "project"
@@ -3723,7 +3723,7 @@ fun makeAppPluginMissing(): List<String> {
 }
 ```
 
-- [ ] 2. Проект. `project/settings.gradle.kts` — в `dependencyResolutionManagement { repositories { … } }` после `mavenCentral()`:
+- [x] 2. Проект. `project/settings.gradle.kts` — в `dependencyResolutionManagement { repositories { … } }` после `mavenCentral()`:
 
 ```kotlin
         // KotestKit публикуется только в GitHub Packages: gpr.user/gpr.key — из ~/.gradle, как у самого репозитория.
@@ -4009,16 +4009,16 @@ dependencies {
 
   Создать `project/app-android/src/main/kotlin/user/app/AppComponent.kt` — как `app-desktop/src/main/kotlin/user/app/AppComponent.kt` в задаче 13, без изменений
 
-- [ ] 3. Запустить `./gradlew :strata-dagger-gradle-test:test` — зелёный, 3 теста
-- [ ] 4. Запустить `./gradlew :strata-dagger-gradle-test:check` — код выхода 0
-- [ ] 5. Коммит — «TestKit: Android-приложение и третий модуль экранов»
+- [x] 3. Запустить `./gradlew :strata-dagger-gradle-test:test` — зелёный, 3 теста
+- [x] 4. Запустить `./gradlew :strata-dagger-gradle-test:check` — код выхода 0
+- [x] 5. Коммит — «TestKit: Android-приложение и третий модуль экранов»
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — код выхода 0
-- [ ] Запустить `./gradlew publishToMavenLocal` — код выхода 0, в `~/.m2` есть `strata-dagger-gradle` и маркеры обоих плагинов
-- [ ] Что даёт этот PR — проверено: Android- и desktop-приложение собираются на нескольких модулях экранов
-- [ ] Крайние случаи обработаны: экран через другой модуль, граф в тесте модуля, одинаковые компоненты в двух модулях, `@StrataApp` в модуле без плагина `.app`
-- [ ] Критерии цели из «Обзора»:
+- [x] Запустить `./gradlew build` — код выхода 0
+- [x] Запустить `./gradlew publishToMavenLocal` — код выхода 0, в `~/.m2` есть `strata-dagger-gradle` и маркеры обоих плагинов
+- [x] Что даёт этот PR — проверено: Android- и desktop-приложение собираются на нескольких модулях экранов
+- [x] Крайние случаи обработаны: экран через другой модуль, граф в тесте модуля, одинаковые компоненты в двух модулях, `@StrataApp` в модуле без плагина `.app`
+- [x] Критерии цели из «Обзора»:
   - модуль экранов и приложение подключаются одной строкой `plugins` — `project/search`, `project/app-android`, `project/app-desktop`
   - третий модуль открывается без правки кода — тест «третий модуль экранов без правки кода приложения»
   - экран модуля, подключённого через другой, найден — `HistoryEntryModule` в тесте «приложения и тест модуля экранов»

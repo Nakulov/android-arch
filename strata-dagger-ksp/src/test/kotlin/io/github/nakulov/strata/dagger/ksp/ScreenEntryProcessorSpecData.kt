@@ -252,6 +252,15 @@ import search.Found_itemModule
 public object search_Found__itemModule
 """
 
+const val UNDERSCORE_PACKAGE_ENTRY_CODE = """
+package search_Found
+
+import io.github.nakulov.strata.dagger.entry.*
+import search.*
+
+@ScreenEntry internal val item = screenEntry<SearchRoute, SearchView, SearchViewModel>()
+"""
+
 fun makeCompiled(): List<String> {
     return listOf(COMPILED)
 }
@@ -286,6 +295,13 @@ fun makeUnderscoreEntry(): String {
     return makeEntryCode(
         modules = "Found_itemModule::class",
         code = "@ScreenEntry internal val found_item = screenEntry<SearchRoute, SearchView, SearchViewModel>()",
+    )
+}
+
+fun makeUnderscoreModuleEntry(): String {
+    return makeEntryCode(
+        modules = "Found_ItemModule::class",
+        code = "@ScreenEntry internal val found_Item = screenEntry<SearchRoute, SearchView, SearchViewModel>()",
     )
 }
 

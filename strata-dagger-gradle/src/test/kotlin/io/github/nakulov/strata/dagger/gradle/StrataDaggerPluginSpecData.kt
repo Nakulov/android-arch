@@ -28,8 +28,9 @@ private const val DESKTOP_TEST_PROCESSOR = "kspDesktopTest"
 private const val LIBRARY = "implementation"
 private const val PROCESSOR = "ksp"
 private const val TEST_PROCESSOR = "kspTest"
-private const val COMMON_PROCESSOR_TASK = "kspCommonMainKotlinMetadata"
 private const val DESKTOP_PROCESSOR_TASK = "kspKotlinDesktop"
+private const val DEBUG_PROCESSOR_TASK = "kspDebugKotlin"
+private const val RELEASE_PROCESSOR_TASK = "kspReleaseKotlin"
 
 fun makeMultiplatformSetup(): (Project) -> Unit {
     return { project ->
@@ -63,6 +64,19 @@ fun makeDesktopAndJsSetup(): (Project) -> Unit {
     }
 }
 
+// В имени компиляции нет слова Test, но она не основная: для плагина это тест.
+fun makeIntegrationSetup(): (Project) -> Unit {
+    return { project ->
+        project.pluginManager
+            .apply(MULTIPLATFORM_PLUGIN)
+        val kotlin = project.extensions
+            .getByType(KotlinMultiplatformExtension::class.java)
+        kotlin.jvm(DESKTOP_TARGET)
+            .compilations
+            .create(/* name = */ "integration")
+    }
+}
+
 fun makeAndroidLibrarySetup(): (Project) -> Unit {
     return { project ->
         project.pluginManager
@@ -82,6 +96,17 @@ fun makeAndroidAppSetup(): (Project) -> Unit {
             .getByType(ApplicationExtension::class.java)
         android.namespace = NAMESPACE
         android.compileSdk = COMPILE_SDK
+    }
+}
+
+// Слово Test есть в имени типа сборки, но это основной код приложения.
+fun makeLoadTestSetup(): (Project) -> Unit {
+    return { project ->
+        makeAndroidAppSetup()(project)
+        project.extensions
+            .getByType(ApplicationExtension::class.java)
+            .buildTypes
+            .create(/* name = */ "loadTest")
     }
 }
 
@@ -109,11 +134,7 @@ internal fun makeMultiplatformModule(): ConfiguredModule {
             DESKTOP_TEST_PROCESSOR,
         ),
         wideClasspaths = listOf(ANDROID_HOST_TEST_CLASSPATH, DESKTOP_TEST_CLASSPATH),
-        notAppTasks = listOf(
-            "kspAndroidMain",
-            COMMON_PROCESSOR_TASK,
-            DESKTOP_PROCESSOR_TASK,
-        ),
+        notAppTasks = listOf("kspAndroidMain", DESKTOP_PROCESSOR_TASK),
     )
 }
 
@@ -122,11 +143,18 @@ internal fun makeDesktopModule(): ConfiguredModule {
         library = listOf(MULTIPLATFORM_LIBRARY),
         processor = listOf(DESKTOP_PROCESSOR, DESKTOP_TEST_PROCESSOR),
         wideClasspaths = listOf(DESKTOP_TEST_CLASSPATH),
-        notAppTasks = listOf(
-            COMMON_PROCESSOR_TASK,
-            DESKTOP_PROCESSOR_TASK,
-            "kspKotlinJs",
+        notAppTasks = listOf(DESKTOP_PROCESSOR_TASK),
+    )
+}
+
+internal fun makeIntegrationModule(): ConfiguredModule {
+    return makeDesktopModule().copy(
+        processor = listOf(
+            DESKTOP_PROCESSOR,
+            "kspDesktopIntegration",
+            DESKTOP_TEST_PROCESSOR,
         ),
+        wideClasspaths = listOf("desktopIntegrationCompileClasspath", DESKTOP_TEST_CLASSPATH),
     )
 }
 
@@ -139,7 +167,17 @@ internal fun makeAndroidModule(): ConfiguredModule {
             TEST_PROCESSOR,
         ),
         wideClasspaths = listOf(DEBUG_ANDROID_TEST_CLASSPATH, DEBUG_UNIT_TEST_CLASSPATH),
-        notAppTasks = listOf("kspDebugKotlin", "kspReleaseKotlin"),
+        notAppTasks = listOf(DEBUG_PROCESSOR_TASK, RELEASE_PROCESSOR_TASK),
+    )
+}
+
+internal fun makeLoadTestModule(): ConfiguredModule {
+    return makeAndroidModule().copy(
+        notAppTasks = listOf(
+            DEBUG_PROCESSOR_TASK,
+            "kspLoadTestKotlin",
+            RELEASE_PROCESSOR_TASK,
+        ),
     )
 }
 

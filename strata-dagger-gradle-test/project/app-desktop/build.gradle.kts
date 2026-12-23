@@ -12,6 +12,12 @@ application {
     mainClass = "user.app.MainKt"
 }
 
+// Третий модуль экранов: тест подключает его, не трогая код приложения.
+val withProfile: Provider<String> = providers.gradleProperty(/* propertyName = */ "withProfile")
+
 dependencies {
     implementation(project(path = ":search"))
+    if (withProfile.isPresent) {
+        implementation(project(path = ":profile"))
+    }
 }

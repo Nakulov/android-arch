@@ -20,26 +20,28 @@ internal class AndroidModule(
         ).forEach { name -> nameConsumer(name) }
     }
 
-    override fun onCompileClasspath(classpathConsumer: (CompileClasspath) -> Unit) {
+    override fun onCompilation(compilationConsumer: (ModuleCompilation) -> Unit) {
         val components = project.extensions
             .getByType(AndroidComponentsExtension::class.java)
         val allVariants = components.selector()
             .all()
         components.onVariants(allVariants) { variant ->
-            project.afterEvaluate { sendClasspaths(variant, classpathConsumer) }
+            project.afterEvaluate { sendCompilations(variant, compilationConsumer) }
         }
     }
 
-    private fun sendClasspaths(variant: Variant, classpathConsumer: (CompileClasspath) -> Unit) {
-        classpathConsumer(createClasspath(variant, isTest = false))
+    private fun sendCompilations(variant: Variant, compilationConsumer: (ModuleCompilation) -> Unit) {
+        compilationConsumer(createCompilation(variant, isTest = false))
         variant.nestedComponents
-            .forEach { component -> classpathConsumer(createClasspath(component, isTest = true)) }
+            .forEach { component -> compilationConsumer(createCompilation(component, isTest = true)) }
     }
 
-    private fun createClasspath(component: Component, isTest: Boolean): CompileClasspath {
+    private fun createCompilation(component: Component, isTest: Boolean): ModuleCompilation {
         val configuration = component.compileConfiguration
-        return CompileClasspath(
-            configurationName = configuration.name,
+        return ModuleCompilation(
+            classpathName = configuration.name,
+            // kspDebugKotlin, kspDebugUnitTestKotlin.
+            processorTaskName = component.computeTaskName(KotlinModule.KSP, subject = "Kotlin"),
             isTest = isTest,
         )
     }
