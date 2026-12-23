@@ -6,7 +6,7 @@ import io.github.nakulov.strata.buildlogic.config.libs
 
 // KMP-модуль Strata: цели Android и десктоп, тесты Kotest на JUnit Platform, detekt с правилами проекта
 // (detekt-project.yml) и порог покрытия стандарта. Порог `standards { coverageMinBound }` задаёт модуль.
-// Применяют strata.library и strata.sample.library.
+// Применяют strata.library, strata.sample.library и хранилища sample/dagger.
 plugins {
     id(/* id = */ "org.jetbrains.kotlin.multiplatform")
     id(/* id = */ "com.android.kotlin.multiplatform.library")
