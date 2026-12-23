@@ -4,9 +4,9 @@ plugins {
     alias(libs.plugins.strata.jvm)
 }
 
-private val pluginModule = "strata-dagger-gradle"
-private val publishTask = "publishAllPublicationsToTestKitRepository"
-private val publishedModules = listOf(
+val pluginModule = "strata-dagger-gradle"
+val publishTask = "publishAllPublicationsToTestKitRepository"
+val publishedModules = listOf(
     "strata-core",
     "strata-navigation",
     "strata-screen",
@@ -48,6 +48,7 @@ tasks.test {
         .withPropertyName(/* propertyName = */ "versions")
         .withPathSensitivity(PathSensitivity.NONE)
     systemProperty(/* name = */ "strata.version", version.toString())
+    systemProperty(/* name = */ "strata.modules", publishedModules.joinToString(separator = ","))
     systemProperty(/* name = */ "strata.gradleHome", gradleHome.path)
 }
 

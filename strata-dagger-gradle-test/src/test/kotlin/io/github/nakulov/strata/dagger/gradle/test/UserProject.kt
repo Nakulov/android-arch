@@ -25,20 +25,15 @@ internal class UserProject(
         return UserBuild(outcomes = outcomes, screens = readAppScreens())
     }
 
-    private fun readAppScreens(): List<String> {
-        return directory.resolve(APP_MODULE_PATH)
-            .readLines()
-            .filter { line -> line.endsWith(suffix = "EntryModule::class,") }
-            .map { line -> line.trim() }
-    }
-
     private fun createRunner(arguments: List<String>): GradleRunner {
         val root = getRepositoryRoot()
         val version = System.getProperty(/* key = */ "strata.version")
+        val modules = System.getProperty(/* key = */ "strata.modules")
         // Без кеша сборки: иначе исход задачи зависел бы от того, что уже собирали на этой машине.
         val options = listOf(
             "-PstrataRoot=$root",
             "-PstrataVersion=$version",
+            "-PstrataModules=$modules",
             "--no-build-cache",
         )
         // Папка Gradle — как у самой сборки: иначе тест каждый раз скачивал бы Android-плагин и Compose заново.
@@ -52,6 +47,13 @@ internal class UserProject(
         val task = result.task(path)
         return task?.outcome
             .toString()
+    }
+
+    private fun readAppScreens(): List<String> {
+        return directory.resolve(APP_MODULE_PATH)
+            .readLines()
+            .filter { line -> line.endsWith(suffix = "EntryModule::class,") }
+            .map { line -> line.trim() }
     }
 
     private fun getRepositoryRoot(): File {

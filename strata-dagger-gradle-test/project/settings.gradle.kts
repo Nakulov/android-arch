@@ -1,6 +1,9 @@
 // Проект пользователя: strata-* и плагины — опубликованные, версии остального — из каталога репозитория.
 val strataRoot: String = providers.gradleProperty(/* propertyName = */ "strataRoot")
     .get()
+val strataModules: List<String> = providers.gradleProperty(/* propertyName = */ "strataModules")
+    .get()
+    .split(",")
 
 pluginManagement {
     val strataRoot = providers.gradleProperty(/* propertyName = */ "strataRoot")
@@ -25,13 +28,7 @@ plugins {
 
 dependencyResolutionManagement {
     repositories {
-        listOf(
-            "strata-core",
-            "strata-navigation",
-            "strata-screen",
-            "strata-dagger",
-            "strata-dagger-ksp",
-        ).forEach { module ->
+        strataModules.forEach { module ->
             maven { url = uri(/* path = */ "$strataRoot/$module/build/testkit-repository") }
         }
         google()
