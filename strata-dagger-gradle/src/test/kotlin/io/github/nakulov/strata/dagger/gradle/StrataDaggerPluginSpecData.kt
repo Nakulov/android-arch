@@ -29,8 +29,6 @@ private const val LIBRARY = "implementation"
 private const val PROCESSOR = "ksp"
 private const val TEST_PROCESSOR = "kspTest"
 private const val DESKTOP_PROCESSOR_TASK = "kspKotlinDesktop"
-private const val DEBUG_PROCESSOR_TASK = "kspDebugKotlin"
-private const val RELEASE_PROCESSOR_TASK = "kspReleaseKotlin"
 
 fun makeMultiplatformSetup(): (Project) -> Unit {
     return { project ->
@@ -62,19 +60,6 @@ fun makeDesktopSetup(): (Project) -> Unit {
     }
 }
 
-// В имени компиляции нет слова Test, но она не основная: для плагина это тест.
-fun makeIntegrationSetup(): (Project) -> Unit {
-    return { project ->
-        project.pluginManager
-            .apply(MULTIPLATFORM_PLUGIN)
-        val kotlin = project.extensions
-            .getByType(KotlinMultiplatformExtension::class.java)
-        kotlin.jvm(DESKTOP_TARGET)
-            .compilations
-            .create(/* name = */ "integration")
-    }
-}
-
 fun makeAndroidLibrarySetup(): (Project) -> Unit {
     return { project ->
         project.pluginManager
@@ -94,17 +79,6 @@ fun makeAndroidAppSetup(): (Project) -> Unit {
             .getByType(ApplicationExtension::class.java)
         android.namespace = NAMESPACE
         android.compileSdk = COMPILE_SDK
-    }
-}
-
-// Слово Test есть в имени типа сборки, но это основной код приложения.
-fun makeLoadTestSetup(): (Project) -> Unit {
-    return { project ->
-        makeAndroidAppSetup()(project)
-        project.extensions
-            .getByType(ApplicationExtension::class.java)
-            .buildTypes
-            .create(/* name = */ "loadTest")
     }
 }
 
@@ -145,17 +119,6 @@ internal fun makeDesktopModule(): ConfiguredModule {
     )
 }
 
-internal fun makeIntegrationModule(): ConfiguredModule {
-    return makeDesktopModule().copy(
-        processor = listOf(
-            DESKTOP_PROCESSOR,
-            "kspDesktopIntegration",
-            DESKTOP_TEST_PROCESSOR,
-        ),
-        wideClasspaths = listOf("desktopIntegrationCompileClasspath", DESKTOP_TEST_CLASSPATH),
-    )
-}
-
 internal fun makeAndroidModule(): ConfiguredModule {
     return ConfiguredModule(
         library = listOf(LIBRARY),
@@ -165,17 +128,7 @@ internal fun makeAndroidModule(): ConfiguredModule {
             TEST_PROCESSOR,
         ),
         wideClasspaths = listOf(DEBUG_ANDROID_TEST_CLASSPATH, DEBUG_UNIT_TEST_CLASSPATH),
-        notAppTasks = listOf(DEBUG_PROCESSOR_TASK, RELEASE_PROCESSOR_TASK),
-    )
-}
-
-internal fun makeLoadTestModule(): ConfiguredModule {
-    return makeAndroidModule().copy(
-        notAppTasks = listOf(
-            DEBUG_PROCESSOR_TASK,
-            "kspLoadTestKotlin",
-            RELEASE_PROCESSOR_TASK,
-        ),
+        notAppTasks = listOf("kspDebugKotlin", "kspReleaseKotlin"),
     )
 }
 

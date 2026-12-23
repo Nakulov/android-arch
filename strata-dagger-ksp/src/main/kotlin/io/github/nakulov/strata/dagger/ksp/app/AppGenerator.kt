@@ -35,6 +35,7 @@ internal class AppGenerator(
         ownModules: Set<ClassName>,
     ) {
         if (apps.isEmpty()) return
+        // Порядок — по имени: созданный код не зависит от порядка модулей в classpath.
         val screenModules = (indexReader.readModules(resolver) + ownModules).distinct()
             .sorted()
         apps.groupBy { app -> getPackage(app) }

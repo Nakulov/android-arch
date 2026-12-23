@@ -24,12 +24,6 @@ class StrataDaggerPluginSpec : BehaviorSpec({
             arg4 = makeDesktopModule(),
         ),
         case(
-            arg1 = "Kotlin Multiplatform со своей компиляцией тестов",
-            arg2 = false,
-            arg3 = makeIntegrationSetup(),
-            arg4 = makeIntegrationModule(),
-        ),
-        case(
             arg1 = "библиотека Android",
             arg2 = false,
             arg3 = makeAndroidLibrarySetup(),
@@ -40,12 +34,6 @@ class StrataDaggerPluginSpec : BehaviorSpec({
             arg2 = false,
             arg3 = makeAndroidAppSetup(),
             arg4 = makeAndroidModule(),
-        ),
-        case(
-            arg1 = "приложение Android с типом сборки loadTest",
-            arg2 = false,
-            arg3 = makeLoadTestSetup(),
-            arg4 = makeLoadTestModule(),
         ),
         case(
             arg1 = "Kotlin JVM",

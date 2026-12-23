@@ -12,14 +12,12 @@ import io.github.nakulov.strata.dagger.ksp.code.StrataNames
 internal class IndexReader {
 
     // Чтение пакета в KSP помечено экспериментальным: другого способа найти классы подключённых модулей у него нет.
-    // Порядок — по имени: созданный код не зависит от порядка модулей в classpath.
     @OptIn(KspExperimental::class)
     fun readModules(resolver: Resolver): List<ClassName> {
         return resolver.getDeclarationsFromPackage(StrataNames.INDEX_PACKAGE)
             .flatMap { declaration -> declaration.annotations }
             .filter { annotation -> isModuleIndex(annotation) }
             .map { annotation -> readModule(annotation) }
-            .sorted()
             .toList()
     }
 
