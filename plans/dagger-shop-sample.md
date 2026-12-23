@@ -154,7 +154,7 @@
   - [x] Задача 2: Хранилище заказов
   - [x] Приёмка
 - PR 2: сборка принимает модули с плагином Dagger
-  - [ ] Задача 3: Исходники Strata по координатам
+  - [x] Задача 3: Исходники Strata по координатам
   - [ ] Задача 4: Созданный код вне проверок стандарта
   - [ ] Приёмка
 - PR 3: экран истории показывает заказы
@@ -641,8 +641,8 @@ interface OrderStorageModule {
 - Изменить: `gradle/libs.versions.toml` — плагины `strata-dagger-gradle`
 - Изменить: `build.gradle.kts:1` — плагины Kotlin и Dagger загружаются один раз
 
-- [ ] 1. Тест: не применим — скрипты сборки; проверяют их шаги 3 и 4 и модули следующих блоков
-- [ ] 2. Код: подстановка в обе стороны и плагины в корне
+- [x] 1. Тест: не применим — скрипты сборки; проверяют их шаги 3 и 4 и модули следующих блоков
+- [x] 2. Код: подстановка в обе стороны и плагины в корне
 
 **Изменить `build-logic/convention/src/main/kotlin/io/github/nakulov/strata/buildlogic/publishing/ArtifactSubstitution.kt`** — найти:
 ```kotlin
@@ -729,11 +729,11 @@ plugins {
 // strata-dagger-gradle — отдельная сборка: команды корня сами в неё не заходят. Без этих задач CI и выпуск
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:palette:check` — `BUILD SUCCESSFUL`: нынешний семпл собирается с подстановкой
-- [ ] 4. Запустить `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew publishToMavenLocal` — `BUILD SUCCESSFUL`; модули Strata попадают в `~/.m2`
-- [ ] 6. Запустить `./gradlew :sample:app-desktop:assemble -Pstrata.useArtifacts` — `BUILD SUCCESSFUL`: нынешний семпл собирается на артефактах
-- [ ] 7. Коммит: «Семплы берут модули Strata из исходников и по координатам»
+- [x] 3. Запустить `./gradlew :sample:palette:check` — `BUILD SUCCESSFUL`: нынешний семпл собирается с подстановкой
+- [x] 4. Запустить `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew publishToMavenLocal` — `BUILD SUCCESSFUL`; модули Strata попадают в `~/.m2`
+- [x] 6. Запустить `./gradlew :sample:app-desktop:assemble -Pstrata.useArtifacts` — `BUILD SUCCESSFUL`: нынешний семпл собирается на артефактах
+- [x] 7. Коммит: «Семплы берут модули Strata из исходников и по координатам»
 
 ### Задача 4: Созданный код вне проверок стандарта
 - Создать: `build-logic/convention/src/main/kotlin/strata.generated.gradle.kts` — созданный код вне detekt и покрытия, lint после KSP

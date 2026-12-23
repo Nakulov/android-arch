@@ -98,3 +98,7 @@ strata-ksp = { id = "strata.ksp" }
 strata-sample-android = { id = "strata.sample.android" }
 strata-sample-desktop = { id = "strata.sample.desktop" }
 strata-sample-library = { id = "strata.sample.library" }
+
+# Плагины strata-dagger-gradle: версии нет — их даёт includeBuild("strata-dagger-gradle").
+strata-dagger = { id = "io.github.nakulov.strata.dagger" }
+strata-dagger-app = { id = "io.github.nakulov.strata.dagger.app" }
