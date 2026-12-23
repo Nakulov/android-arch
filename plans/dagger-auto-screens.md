@@ -159,8 +159,8 @@ TestKit (PR 7 и PR 8):
   - [x] Задача 8: сборка `strata-dagger-gradle`
   - [x] Приёмка
 - PR 5: плагин работает в Kotlin Multiplatform и Android
-  - [ ] Задача 9: платформы Multiplatform и Android
-  - [ ] Приёмка
+  - [x] Задача 9: платформы Multiplatform и Android
+  - [x] Приёмка
 - PR 6: приложение подключается своим плагином
   - [ ] Задача 10: плагин `.app` и расширенная видимость
   - [ ] Задача 11: README
@@ -2135,7 +2135,7 @@ public class StrataDaggerPlugin : Plugin<Project> {
 - Изменить: `strata-dagger-gradle/build.gradle.kts`, `gradle/libs.versions.toml` — Kotlin и Android-плагин для компиляции
 - Изменить: `StrataDaggerPluginSpec.kt`, `StrataDaggerPluginSpecData.kt`, `fixture/ConfigureModule.kt` — четыре вида модулей и Multiplatform без Android с целью JS
 
-- [ ] 1. Падающий тест. `gradle/libs.versions.toml` — перед `kotlin-gradle-plugin`:
+- [x] 1. Падающий тест. `gradle/libs.versions.toml` — перед `kotlin-gradle-plugin`:
 
 ```toml
 android-gradle-plugin = { module = "com.android.tools.build:gradle", version.ref = "agp" }
@@ -2307,8 +2307,8 @@ internal fun makeAndroidModule(): ConfiguredModule {
 }
 ```
 
-- [ ] 2. Запустить `./gradlew :strata-dagger-gradle:test` — падают 5 тестов из 6: оба Multiplatform и оба Android — `ProjectConfigurationException` (плагин считает, что в модуле нет Kotlin), «модуль без Kotlin» — другой текст ошибки
-- [ ] 3. Минимальный код. Создать `module/KotlinCompilations.kt`:
+- [x] 2. Запустить `./gradlew :strata-dagger-gradle:test` — падают 5 тестов из 6: оба Multiplatform и оба Android — `ProjectConfigurationException` (плагин считает, что в модуле нет Kotlin), «модуль без Kotlin» — другой текст ошибки
+- [x] 3. Минимальный код. Создать `module/KotlinCompilations.kt`:
 
 ```kotlin
 package io.github.nakulov.strata.dagger.gradle.module
@@ -2483,14 +2483,14 @@ private const val NO_KOTLIN =
  */
 ```
 
-- [ ] 4. Запустить `./gradlew :strata-dagger-gradle:test` — зелёный
-- [ ] 5. Запустить `./gradlew :strata-dagger-gradle:check` — код выхода 0
-- [ ] 6. Коммит — «Плагин strata-dagger для Kotlin Multiplatform и Android»
+- [x] 4. Запустить `./gradlew :strata-dagger-gradle:test` — зелёный
+- [x] 5. Запустить `./gradlew :strata-dagger-gradle:check` — код выхода 0
+- [x] 6. Коммит — «Плагин strata-dagger для Kotlin Multiplatform и Android»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-dagger-gradle:check` — код выхода 0
-- [ ] Что даёт этот PR — проверено: процессор подключён к каждой платформе и к её тестам
-- [ ] Крайние случаи обработаны: модуль без Android-плагина, цели не на JVM пропускаются
+- [x] Запустить `./gradlew :strata-dagger-gradle:check` — код выхода 0
+- [x] Что даёт этот PR — проверено: процессор подключён к каждой платформе и к её тестам
+- [x] Крайние случаи обработаны: модуль без Android-плагина, цели не на JVM пропускаются
 
 ## PR 6: приложение подключается своим плагином
 **Объём:** плагин `io.github.nakulov.strata.dagger.app`, видимость зависимостей зависимостей, README; 19 файлов

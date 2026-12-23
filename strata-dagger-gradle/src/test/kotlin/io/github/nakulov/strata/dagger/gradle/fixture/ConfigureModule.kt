@@ -24,7 +24,9 @@ internal fun configureModule(pluginId: String, setupConsumer: (Project) -> Unit)
 }
 
 private fun findConfigurations(project: Project, artifact: String): List<String> {
+    // Разрешаемые конфигурации — копии: в них зависимости складывает уже Android-плагин.
     return project.configurations
+        .filter { configuration -> !configuration.isCanBeResolved }
         .filter { configuration ->
             configuration.dependencies
                 .any { dependency -> dependency.name == artifact }

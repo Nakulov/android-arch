@@ -1,13 +1,26 @@
 package io.github.nakulov.strata.dagger.gradle.module
 
-// Модуль с Kotlin глазами плагина: куда подключать библиотеку и процессор.
+// Модуль с Kotlin глазами плагина: одинаково для Kotlin Multiplatform, Android и Kotlin JVM.
 internal interface KotlinModule {
 
     companion object {
 
+        const val MULTIPLATFORM_PLUGIN = "org.jetbrains.kotlin.multiplatform"
         const val JVM_PLUGIN = "org.jetbrains.kotlin.jvm"
+        const val ANDROID_APP_PLUGIN = "com.android.application"
+        const val ANDROID_LIBRARY_PLUGIN = "com.android.library"
 
-        val PLUGINS: List<String> = listOf(element = JVM_PLUGIN)
+        val PLUGINS: List<String> = listOf(
+            MULTIPLATFORM_PLUGIN,
+            JVM_PLUGIN,
+            ANDROID_APP_PLUGIN,
+            ANDROID_LIBRARY_PLUGIN,
+        )
+
+        // Имена конфигураций, одинаковые в Kotlin JVM и в Android.
+        const val IMPLEMENTATION = "implementation"
+        const val KSP = "ksp"
+        const val KSP_TEST = "kspTest"
     }
 
     // Куда модуль подключает strata-dagger.

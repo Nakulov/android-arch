@@ -9,19 +9,20 @@ import org.gradle.api.Project
 
 private const val KSP_PLUGIN = "com.google.devtools.ksp"
 private const val NO_KOTLIN =
-    "Плагин io.github.nakulov.strata.dagger работает в модуле с Kotlin: подключи Kotlin JVM. Модуль: "
+    "Плагин io.github.nakulov.strata.dagger работает в модуле с Kotlin: подключи Kotlin Multiplatform, Android или " +
+        "Kotlin JVM. Модуль: "
 
 /**
  * Плагин модуля экранов, id `io.github.nakulov.strata.dagger`. Он подключает `strata-dagger`, KSP и процессор
- * `strata-dagger-ksp` к модулю и к его тестам.
+ * `strata-dagger-ksp` ко всем платформам модуля, в том числе к тестам.
  *
  * ### Как работает
- * Работает в Kotlin JVM. Версия `strata-dagger` равна версии плагина.
+ * Работает в Kotlin Multiplatform, Android и Kotlin JVM. Версия `strata-dagger` равна версии плагина.
  *
  * ### Пример
  * ```
  * plugins {
- *     id("org.jetbrains.kotlin.jvm")
+ *     id("org.jetbrains.kotlin.multiplatform")
  *     id("io.github.nakulov.strata.dagger") version "<версия>"
  * }
  * ```

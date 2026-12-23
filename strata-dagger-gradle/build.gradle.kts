@@ -64,8 +64,12 @@ sourceSets.main {
 dependencies {
     // KSP приносит плагин: пользователь его не подключает.
     implementation(libs.ksp.gradle.plugin)
+    // Kotlin и Android-плагин даёт проект пользователя.
+    compileOnly(libs.kotlin.gradle.plugin)
+    compileOnly(libs.android.gradle.plugin)
 
     testImplementation(libs.kotlin.gradle.plugin)
+    testImplementation(libs.android.gradle.plugin)
 }
 
 // Порог — замер (KT-TEST-7): поднимается, не снижается.
