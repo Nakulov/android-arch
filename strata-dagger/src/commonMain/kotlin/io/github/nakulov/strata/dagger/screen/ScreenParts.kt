@@ -7,6 +7,18 @@ import javax.inject.Provider
 /**
  * Части экрана, которые создаёт Dagger: View, ViewModel и Router.
  *
+ * ### Пример
+ * ```
+ * @OptIn(StrataDaggerGeneratedApi::class)
+ * @Subcomponent
+ * interface SearchComponent {
+ *
+ *     fun parts(): ScreenParts<SearchView, SearchViewModel, SearchRouter>
+ * }
+ *
+ * plainScreen(SearchViewModel::class, component.parts()).Content()
+ * ```
+ *
  * @param V View экрана
  * @param VM ViewModel экрана
  * @param ROUTER Router экрана
