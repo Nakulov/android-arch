@@ -157,7 +157,7 @@ TestKit (PR 7 и PR 8):
 - PR 4: плагин подключает экран к модулю на Kotlin JVM
   - [x] Задача 7: `strata.jvm` без публикации
   - [x] Задача 8: сборка `strata-dagger-gradle`
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 5: плагин работает в Kotlin Multiplatform и Android
   - [ ] Задача 9: платформы Multiplatform и Android
   - [ ] Приёмка
@@ -2121,10 +2121,10 @@ public class StrataDaggerPlugin : Plugin<Project> {
 - [x] 7. Коммит — «Плагин strata-dagger для Kotlin JVM»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-dagger-gradle:check :strata-dagger-ksp:check :strata-detekt:check` — код выхода 0
-- [ ] Запустить `./gradlew build` — код выхода 0, в выводе есть задачи `:strata-dagger-gradle:…`
-- [ ] Что даёт этот PR — проверено: к модулю на Kotlin JVM подключены библиотека и процессор
-- [ ] Крайние случаи обработаны: модуль без Kotlin — понятная ошибка
+- [x] Запустить `./gradlew :strata-dagger-gradle:check :strata-dagger-ksp:check :strata-detekt:check` — код выхода 0
+- [x] Запустить `./gradlew build` — код выхода 0, в выводе есть задачи `:strata-dagger-gradle:…`
+- [x] Что даёт этот PR — проверено: к модулю на Kotlin JVM подключены библиотека и процессор
+- [x] Крайние случаи обработаны: модуль без Kotlin — понятная ошибка
 
 ## PR 5: плагин работает в Kotlin Multiplatform и Android
 **Объём:** устройство модулей Multiplatform и Android; 13 файлов
