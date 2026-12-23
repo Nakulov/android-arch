@@ -1,0 +1,58 @@
+import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget
+
+plugins {
+    alias(libs.plugins.strata.library)
+    alias(libs.plugins.strata.compose)
+    alias(libs.plugins.strata.ksp)
+    // Тесты объявляют маршруты (@Serializable).
+    alias(libs.plugins.strata.serialization)
+}
+
+kotlin {
+    extensions.configure<KotlinMultiplatformAndroidLibraryTarget> {
+        // Dagger создаёт фабрики на Java: без этого цель Android их не скомпилирует.
+        withJava()
+    }
+    sourceSets {
+        commonMain.dependencies {
+            api(projects.strataScreen)
+            api(libs.dagger)
+        }
+        // UI-тесты Compose — только на десктопе: Android host-тестам нужен Robolectric.
+        getByName(/* name = */ "desktopTest").dependencies {
+            implementation(projects.strataNavigationTest)
+            implementation(libs.kotlinx.coroutines.test)
+            implementation(libs.compose.foundation)
+            implementation(libs.compose.ui.test)
+            implementation(compose.desktop.currentOs)
+        }
+    }
+}
+
+// Dagger запускается в самой библиотеке: фабрики её классов публикуются вместе с ней. Иначе каждый модуль с
+// @Component создал бы их заново, и приложение с двумя такими модулями не собралось бы — класс повторяется.
+dependencies {
+    add(/* configurationName = */ "kspDesktop", libs.dagger.compiler)
+    add(/* configurationName = */ "kspAndroid", libs.dagger.compiler)
+    // Экран по объявлению, как у пользователя: этот процессор приносит и Dagger.
+    add(/* configurationName = */ "kspDesktopTest", projects.strataDaggerKsp)
+}
+
+// Порог — замер (KT-TEST-7): поднимается, не снижается.
+standards {
+    coverageMinBound = 100
+}
+
+kover {
+    reports {
+        filters {
+            excludes {
+                // Код создаёт Dagger: его проверяет сам Dagger.
+                classes(
+                    "io.github.nakulov.strata.dagger.*_*Factory",
+                    "io.github.nakulov.strata.dagger.*_*Factory\$*",
+                )
+            }
+        }
+    }
+}
