@@ -151,7 +151,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: у магазина есть хранилища
   - [x] Задача 1: Хранилище товаров
-  - [ ] Задача 2: Хранилище заказов
+  - [x] Задача 2: Хранилище заказов
   - [ ] Приёмка
 - PR 2: сборка принимает модули с плагином Dagger
   - [ ] Задача 3: Исходники Strata по координатам
@@ -443,7 +443,7 @@ interface ProductsModule {
 - Создать: модуль `sample/dagger/order-storage` — заказы в памяти с модулем Dagger
 - Изменить: `settings.gradle.kts:82` — новые модули
 
-- [ ] 1. Тест: заказов ещё нет, заказы в порядке оформления
+- [x] 1. Тест: заказов ещё нет, заказы в порядке оформления
 
 **Создать `sample/dagger/order-storage/src/desktopTest/kotlin/io/github/nakulov/strata/sample/dagger/order/storage/MemoryOrderStorageSpec.kt`:**
 ```kotlin
@@ -502,7 +502,7 @@ fun makeThreeOrders(): List<OrderModel> {
 }
 ```
 
-- [ ] 2. Минимальный код: два модуля и их подключение
+- [x] 2. Минимальный код: два модуля и их подключение
 
 **Изменить `settings.gradle.kts`** — найти:
 ```kotlin
@@ -624,9 +624,9 @@ interface OrderStorageModule {
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:dagger:order-storage:desktopTest --tests '*MemoryOrderStorageSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:dagger:order-storage:check :sample:dagger:order-storage-api:check` — `BUILD SUCCESSFUL`; падение — имя правила detekt или порог покрытия
-- [ ] 5. Коммит — тест и код вместе: «Хранилище заказов магазина»
+- [x] 3. Запустить `./gradlew :sample:dagger:order-storage:desktopTest --tests '*MemoryOrderStorageSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:dagger:order-storage:check :sample:dagger:order-storage-api:check` — `BUILD SUCCESSFUL`; падение — имя правила detekt или порог покрытия
+- [x] 5. Коммит — тест и код вместе: «Хранилище заказов магазина»
 
 ### Приёмка
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
