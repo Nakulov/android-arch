@@ -14,7 +14,11 @@ private const val SCREEN_NEWS = "io.github.nakulov.strata.screen.news"
 // Классы Strata — по полным именам: процессор не зависит от библиотеки, её подключает модуль экрана.
 internal object StrataNames {
 
+    // Общий пакет указателей всех модулей: по нему приложение находит экраны.
+    const val INDEX_PACKAGE = "$DAGGER.index"
+
     val generatedApi = ClassName(DAGGER, "StrataDaggerGeneratedApi")
+    val moduleIndex = ClassName(INDEX_PACKAGE, "ModuleIndex")
     val screenScope = ClassName(DAGGER_SCOPE, "ScreenScope")
     val rememberInjectedScreen = MemberName(DAGGER_SCOPE, simpleName = "rememberInjectedScreen")
     val screenParts = ClassName(DAGGER_SCREEN, "ScreenParts")

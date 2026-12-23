@@ -144,7 +144,7 @@ TestKit (PR 7 и PR 8):
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: модуль экрана оставляет указатель на себя
   - [x] Задача 1: указатель `@ModuleIndex`
-  - [ ] Задача 2: процессор создаёт указатель
+  - [x] Задача 2: процессор создаёт указатель
   - [ ] Приёмка
 - PR 2: `StrataAppModule` собирает экраны всех модулей
   - [ ] Задача 3: пометка `@StrataApp`
@@ -219,7 +219,7 @@ public annotation class ModuleIndex(
 - Изменить: `…/ksp/code/EntryFile.kt:9`, `…/ksp/code/StrataNames.kt:17`, `…/ksp/ScreenEntryProcessor.kt:46`
 - Изменить: `…/ksp/ScreenEntryProcessorSpec.kt:43`, `ScreenEntryProcessorSpecData.kt` — текст и имя указателя
 
-- [ ] 1. Падающий тест: текст указателя и имя с подчёркиванием. В `ScreenEntryProcessorSpec.kt` — перед группой `"объявление: …"`:
+- [x] 1. Падающий тест: текст указателя и имя с подчёркиванием. В `ScreenEntryProcessorSpec.kt` — перед группой `"объявление: …"`:
 
 ```kotlin
     withGivens(
@@ -278,8 +278,8 @@ fun makeUnderscoreEntry(): String {
 }
 ```
 
-- [ ] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests "*ScreenEntryProcessorSpec"` — падают 2 теста группы «указатель»: `Expected "@file:OptIn(StrataDaggerGeneratedApi::class)…`, а файла нет (`null`)
-- [ ] 3. Минимальный код. Создать `code/GeneratedApiOptIn.kt`:
+- [x] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests "*ScreenEntryProcessorSpec"` — падают 2 теста группы «указатель»: `Expected "@file:OptIn(StrataDaggerGeneratedApi::class)…`, а файла нет (`null`)
+- [x] 3. Минимальный код. Создать `code/GeneratedApiOptIn.kt`:
 
 ```kotlin
 package io.github.nakulov.strata.dagger.ksp.code
@@ -355,9 +355,9 @@ internal fun createEntryFile(entry: ScreenEntryModel, names: EntryNames): FileSp
         createIndexFile(names.module).writeTo(codeGenerator, dependencies)
 ```
 
-- [ ] 4. Запустить `./gradlew :strata-dagger-ksp:test --tests "*ScreenEntryProcessorSpec"` — зелёный
-- [ ] 5. Запустить `./gradlew :strata-dagger-ksp:check` — код выхода 0 (тесты, detekt, покрытие)
-- [ ] 6. Коммит — «Процессор создаёт указатель на модуль экрана»
+- [x] 4. Запустить `./gradlew :strata-dagger-ksp:test --tests "*ScreenEntryProcessorSpec"` — зелёный
+- [x] 5. Запустить `./gradlew :strata-dagger-ksp:check` — код выхода 0 (тесты, detekt, покрытие)
+- [x] 6. Коммит — «Процессор создаёт указатель на модуль экрана»
 
 ### Приёмка
 - [ ] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — код выхода 0
