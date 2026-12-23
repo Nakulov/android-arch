@@ -10,7 +10,7 @@ private const val ANDROID_TARGET_PLUGIN = "com.android.kotlin.multiplatform.libr
 private val DAGGER_PLATFORMS = setOf(KotlinPlatformType.jvm, KotlinPlatformType.androidJvm)
 
 internal class MultiplatformModule(
-    project: Project,
+    private val project: Project,
 ) : KotlinModule {
 
     override val dependencyConfiguration: String = "commonMainImplementation"
@@ -29,6 +29,13 @@ internal class MultiplatformModule(
         targets.configureEach { target ->
             target.compilations
                 .configureEach { compilation -> nameConsumer(createProcessorName(target, compilation)) }
+        }
+    }
+
+    override fun onCompileClasspath(classpathConsumer: (CompileClasspath) -> Unit) {
+        project.afterEvaluate {
+            targets.flatMap { target -> target.compilations }
+                .forEach { compilation -> classpathConsumer(createClasspath(compilation)) }
         }
     }
 
