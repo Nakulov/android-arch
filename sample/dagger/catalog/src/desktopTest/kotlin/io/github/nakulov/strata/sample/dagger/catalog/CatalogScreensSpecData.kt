@@ -4,7 +4,7 @@ import io.github.nakulov.strata.sample.dagger.products.api.model.ProductModel
 
 const val KETTLE_ID = 1L
 const val KETTLE_NAME = "Чайник"
-const val KETTLE_DESCRIPTION = "Кипятит литр воды"
+private const val KETTLE_DESCRIPTION = "Кипятит литр воды"
 const val MUG_ID = 2L
 const val MUG_NAME = "Кружка"
 const val MUG_DESCRIPTION = "Держит чай тёплым"
@@ -13,7 +13,7 @@ fun makeProducts(): List<ProductModel> {
     return listOf(makeKettle(), makeMug())
 }
 
-fun makeKettle(): ProductModel {
+private fun makeKettle(): ProductModel {
     return ProductModel(
         id = KETTLE_ID,
         name = KETTLE_NAME,
