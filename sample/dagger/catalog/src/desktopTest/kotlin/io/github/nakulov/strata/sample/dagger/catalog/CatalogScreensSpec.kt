@@ -2,16 +2,15 @@ package io.github.nakulov.strata.sample.dagger.catalog
 
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.runComposeUiTest
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
-import io.github.nakulov.strata.navigation.command.NavigationCommand
 import io.github.nakulov.strata.navigation.host.StrataNavHost
 import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
 import io.github.nakulov.strata.navigation.screen.Screens
 import io.github.nakulov.strata.navigation.test.testNavigationHolder
 import io.github.nakulov.strata.sample.dagger.catalog.main.router.CatalogRoute
-import io.github.nakulov.strata.sample.dagger.catalog.product.router.ProductRoute
 import io.github.nakulov.strata.sample.dagger.products.api.ProductStorage
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
@@ -57,11 +56,11 @@ class CatalogScreensSpec : BehaviorSpec({
         }
     }
 
-    given(name = "карточка открыта маршрутом с номером товара") {
+    given(name = "товар нажат в каталоге") {
         `when` {
             runComposeUiTest {
                 setContent { StrataNavHost(holder) }
-                runOnIdle { holder.execute(NavigationCommand.Push(route = ProductRoute(id = MUG_ID))) }
+                onNodeWithText(MUG_NAME).performClick()
                 waitForIdle()
                 then {
                     onNodeWithText(MUG_DESCRIPTION).assertExists()

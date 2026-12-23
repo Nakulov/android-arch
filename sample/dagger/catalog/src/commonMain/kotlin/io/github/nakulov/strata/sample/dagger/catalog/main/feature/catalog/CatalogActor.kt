@@ -19,5 +19,8 @@ internal class CatalogActor
         on<CatalogAction.Load>(Strategy.Latest, errorFunction = { _ -> null }) { _, _ ->
             flowOf(CatalogEffect.Loaded(products = storage.getProducts()))
         }
+        on<CatalogAction.OpenProduct>(Strategy.Sequential, errorFunction = { _ -> null }) { action, _ ->
+            flowOf(CatalogEffect.ProductOpened(id = action.id))
+        }
     }
 }

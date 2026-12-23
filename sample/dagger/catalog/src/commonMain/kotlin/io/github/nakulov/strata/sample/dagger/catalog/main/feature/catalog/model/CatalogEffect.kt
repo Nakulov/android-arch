@@ -7,4 +7,8 @@ internal sealed interface CatalogEffect {
     data class Loaded(
         val products: List<ProductModel>,
     ) : CatalogEffect
+
+    data class ProductOpened(
+        val id: Long,
+    ) : CatalogEffect
 }

@@ -169,7 +169,7 @@
   - [x] Задача 7: Карточка товара
   - [x] Приёмка
 - PR 6: каталог открывает карточку
-  - [ ] Задача 8: Переход на карточку
+  - [x] Задача 8: Переход на карточку
   - [ ] Приёмка
 - PR 7: карточка закрывается кнопкой «Назад»
   - [ ] Задача 9: «Назад» с карточки
@@ -2355,7 +2355,7 @@ internal val productEntry = screenEntry<ProductRoute, ProductParams, ProductView
 
 Порядок — как у нового кода: тест обращается к новым типам и на старом коде не компилируется.
 
-- [ ] 1. Тест: новость перехода, команда Router, нажатие на товар на экране
+- [x] 1. Тест: новость перехода, команда Router, нажатие на товар на экране
 
 **Создать `sample/dagger/catalog/src/desktopTest/kotlin/io/github/nakulov/strata/sample/dagger/catalog/main/router/CatalogRouterSpec.kt`:**
 ```kotlin
@@ -2457,7 +2457,7 @@ class CatalogRouterSpec : BehaviorSpec({
 +                onNodeWithText(MUG_NAME).performClick()
 ```
 
-- [ ] 2. Минимальный код: действие, новость, Router и нажатие
+- [x] 2. Минимальный код: действие, новость, Router и нажатие
 
 **Создать `sample/dagger/catalog/src/commonMain/kotlin/io/github/nakulov/strata/sample/dagger/catalog/main/router/CatalogNavigation.kt`:**
 ```kotlin
@@ -2618,9 +2618,9 @@ internal class CatalogRouter
 +    }
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:dagger:catalog:desktopTest --tests '*Catalog*Spec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:dagger:catalog:check` — `BUILD SUCCESSFUL`; падение — имя правила detekt или порог покрытия
-- [ ] 5. Коммит — тест и код вместе: «Каталог открывает карточку товара»
+- [x] 3. Запустить `./gradlew :sample:dagger:catalog:desktopTest --tests '*Catalog*Spec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:dagger:catalog:check` — `BUILD SUCCESSFUL`; падение — имя правила detekt или порог покрытия
+- [x] 5. Коммит — тест и код вместе: «Каталог открывает карточку товара»
 
 ### Приёмка
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`

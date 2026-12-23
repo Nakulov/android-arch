@@ -6,4 +6,9 @@ import io.github.nakulov.strata.core.action.Wish
 internal sealed interface CatalogAction : Action {
 
     data object Load : CatalogAction, Wish
+
+    data class OpenProduct(
+        val id: Long,
+    ) : CatalogAction,
+        Wish
 }

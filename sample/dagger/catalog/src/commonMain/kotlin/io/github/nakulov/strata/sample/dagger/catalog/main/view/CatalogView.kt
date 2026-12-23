@@ -16,7 +16,6 @@ import androidx.compose.ui.unit.dp
 import io.github.nakulov.strata.sample.dagger.catalog.main.view.model.CatalogViewState
 import io.github.nakulov.strata.sample.dagger.products.api.model.ProductModel
 import io.github.nakulov.strata.screen.news.NoEvents
-import io.github.nakulov.strata.screen.view.NoActions
 import io.github.nakulov.strata.screen.view.StrataView
 import javax.inject.Inject
 
@@ -25,21 +24,22 @@ private const val CARD_PADDING = 16
 private const val TITLE = "Каталог"
 
 internal class CatalogView
-@Inject constructor() : StrataView<CatalogViewState, NoEvents, NoActions>() {
+@Inject constructor() : StrataView<CatalogViewState, NoEvents, CatalogActions>() {
 
     @OptIn(ExperimentalMaterial3Api::class)
     @Composable
-    override fun Content(state: CatalogViewState, actions: NoActions) {
+    override fun Content(state: CatalogViewState, actions: CatalogActions) {
         Scaffold(topBar = { TopAppBar(title = { Text(text = TITLE) }) }) { padding ->
             LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = padding) {
-                items(state.products) { product -> ProductItem(product) }
+                items(state.products) { product -> ProductItem(product, actions) }
             }
         }
     }
 
     @Composable
-    private fun ProductItem(product: ProductModel) {
+    private fun ProductItem(product: ProductModel, actions: CatalogActions) {
         Card(
+            onClick = { actions.openProduct(product.id) },
             modifier = Modifier.fillMaxWidth()
                 .padding(all = CARD_MARGIN.dp),
         ) {
