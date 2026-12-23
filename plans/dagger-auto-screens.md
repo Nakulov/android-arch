@@ -152,8 +152,8 @@ TestKit (PR 7 и PR 8):
   - [x] Задача 5: граф `strata-dagger` на `StrataAppModule`
   - [x] Приёмка
 - PR 3: приложение получает основной стек с готовыми экранами
-  - [ ] Задача 6: `mainStack().create().screens`
-  - [ ] Приёмка
+  - [x] Задача 6: `mainStack().create().screens`
+  - [x] Приёмка
 - PR 4: плагин подключает экран к модулю на Kotlin JVM
   - [ ] Задача 7: `strata.jvm` без публикации
   - [ ] Задача 8: сборка `strata-dagger-gradle`
@@ -1121,7 +1121,7 @@ interface ResultsAppComponent {
 - Создать: `strata-dagger/src/desktopTest/…/graph/HomeScreenModule.kt`, `stack/StackFactorySpec.kt`; изменить: `graph/ResultsAppComponent.kt`, `graph/ResultsEntrySpecData.kt`
 - Изменить: два дампа `.api`
 
-- [ ] 1. Падающий тест. `AppGeneratorSpec.kt` — первый случай группы «сборка приложения»:
+- [x] 1. Падающий тест. `AppGeneratorSpec.kt` — первый случай группы «сборка приложения»:
 
 ```kotlin
         case(
@@ -1246,8 +1246,8 @@ private fun makeAppCode(code: String, appModules: String = "StrataAppModule::cla
 }
 ```
 
-- [ ] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests "*AppGeneratorSpec"` — падают 6 тестов: `expected:<["OK"]> but was:<["COMPILATION_ERROR", "…'StackFactory' could not be resolved."]>` и текст `StrataAppModule`
-- [ ] 3. Библиотека. `StrataDaggerGeneratedApi.kt` — вместо строки `@Target(…)`:
+- [x] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests "*AppGeneratorSpec"` — падают 6 тестов: `expected:<["OK"]> but was:<["COMPILATION_ERROR", "…'StackFactory' could not be resolved."]>` и текст `StrataAppModule`
+- [x] 3. Библиотека. `StrataDaggerGeneratedApi.kt` — вместо строки `@Target(…)`:
 
 ```kotlin
 @Target(
@@ -1378,7 +1378,7 @@ public interface NoScreensModule {
  *     fun mainStack(): StackFactory<MainStack>
 ```
 
-- [ ] 4. Процессор. `code/StrataNames.kt` — после `DAGGER_SCREEN` и после `moduleIndex`:
+- [x] 4. Процессор. `code/StrataNames.kt` — после `DAGGER_SCREEN` и после `moduleIndex`:
 
 ```kotlin
 private const val DAGGER_STACK = "$DAGGER.stack"
@@ -1457,7 +1457,11 @@ private fun createAppModule(component: ClassName): TypeSpec {
 private fun createStackComponent(component: ClassName, screenModules: List<ClassName>): TypeSpec {
     val modules = (listOf(StrataNames.noScreensModule) + screenModules)
         .map { module -> CodeBlock.of(format = "%T::class", module) }
-        .joinToCode(separator = ",\n", prefix = "modules = [\n⇥", suffix = ",\n⇤]")
+        .joinToCode(
+            separator = ",\n",
+            prefix = "modules = [\n⇥",
+            suffix = ",\n⇤]",
+        )
     val subcomponent = AnnotationSpec.builder(Subcomponent::class)
         .addMember(modules)
         .build()
@@ -1476,7 +1480,7 @@ private fun createStackComponent(component: ClassName, screenModules: List<Class
 }
 ```
 
-- [ ] 5. Тест графа. Создать `strata-dagger/src/desktopTest/kotlin/io/github/nakulov/strata/dagger/graph/HomeScreenModule.kt`:
+- [x] 5. Тест графа. Создать `strata-dagger/src/desktopTest/kotlin/io/github/nakulov/strata/dagger/graph/HomeScreenModule.kt`:
 
 ```kotlin
 package io.github.nakulov.strata.dagger.graph
@@ -1560,15 +1564,15 @@ class StackFactorySpec : BehaviorSpec({
 })
 ```
 
-- [ ] 6. Запустить `./gradlew :strata-dagger-ksp:test :strata-dagger:desktopTest` — зелёный
-- [ ] 7. Запустить `./gradlew :strata-dagger:updateLegacyAbi` — код выхода 0, в дампах — пакет `stack`
-- [ ] 8. Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — код выхода 0
-- [ ] 9. Коммит — «Приложение берёт из графа основной стек»
+- [x] 6. Запустить `./gradlew :strata-dagger-ksp:test :strata-dagger:desktopTest` — зелёный
+- [x] 7. Запустить `./gradlew :strata-dagger:updateLegacyAbi` — код выхода 0, в дампах — пакет `stack`
+- [x] 8. Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — код выхода 0
+- [x] 9. Коммит — «Приложение берёт из графа основной стек»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — код выхода 0
-- [ ] Что даёт этот PR — проверено: `mainStack().create().screens` открывает экран из объявления и экран, собранный руками
-- [ ] Крайние случаи обработаны: приложение без экранов, новый набор экранов на каждый `create()`
+- [x] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — код выхода 0
+- [x] Что даёт этот PR — проверено: `mainStack().create().screens` открывает экран из объявления и экран, собранный руками
+- [x] Крайние случаи обработаны: приложение без экранов, новый набор экранов на каждый `create()`
 
 ## PR 4: плагин подключает экран к модулю на Kotlin JVM
 **Объём:** отдельная сборка `strata-dagger-gradle` с плагином `io.github.nakulov.strata.dagger` для Kotlin JVM и её связь с корнем; 19 файлов

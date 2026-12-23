@@ -6,6 +6,7 @@ import com.squareup.kotlinpoet.MemberName
 private const val DAGGER = "io.github.nakulov.strata.dagger"
 private const val DAGGER_SCOPE = "$DAGGER.scope"
 private const val DAGGER_SCREEN = "$DAGGER.screen"
+private const val DAGGER_STACK = "$DAGGER.stack"
 private const val NAVIGATION_HOLDER = "io.github.nakulov.strata.navigation.holder"
 private const val NAVIGATION_SCREEN = "io.github.nakulov.strata.navigation.screen"
 private const val SCREEN_LOG = "io.github.nakulov.strata.screen.log"
@@ -22,6 +23,10 @@ internal object StrataNames {
 
     val generatedApi = ClassName(DAGGER, "StrataDaggerGeneratedApi")
     val moduleIndex = ClassName(INDEX_PACKAGE, "ModuleIndex")
+    val mainStack = ClassName(DAGGER_STACK, "MainStack")
+    val stackFactory = ClassName(DAGGER_STACK, "StackFactory")
+    val strataStack = ClassName(DAGGER_STACK, "StrataStack")
+    val noScreensModule = ClassName(DAGGER_STACK, "NoScreensModule")
     val screenScope = ClassName(DAGGER_SCOPE, "ScreenScope")
     val rememberInjectedScreen = MemberName(DAGGER_SCOPE, simpleName = "rememberInjectedScreen")
     val screenParts = ClassName(DAGGER_SCREEN, "ScreenParts")

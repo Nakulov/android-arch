@@ -54,7 +54,7 @@ internal fun createRouterComponent(entry: ScreenEntryModel, names: EntryNames): 
         .build()
 }
 
-private fun createSubcomponent(
+internal fun createSubcomponent(
     name: ClassName,
     annotation: AnnotationSpec,
     result: Pair<String, TypeName>,
@@ -70,7 +70,8 @@ private fun createSubcomponent(
         .addFunction(function)
 }
 
-private fun createFactory(component: ClassName, instances: List<Pair<String, TypeName>>): TypeSpec {
+// Фабрика компонента: instances — объекты, которые он получает при создании.
+internal fun createFactory(component: ClassName, instances: List<Pair<String, TypeName>>): TypeSpec {
     val parameters = instances.map { (name, type) ->
         ParameterSpec.builder(name, type)
             .addAnnotation(BindsInstance::class)
