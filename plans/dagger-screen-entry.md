@@ -139,8 +139,8 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: `strata-dagger` собирает экран из частей графа
-  - [ ] Задача 1: экран из частей графа
-  - [ ] Приёмка
+  - [x] Задача 1: экран из частей графа
+  - [x] Приёмка
 - PR 2: экран описывается объявлением, а его компонент живёт вместе с ViewModel
   - [ ] Задача 2: объявление экрана
   - [ ] Задача 3: Router для экрана без навигации
@@ -609,14 +609,14 @@
   ````
 
 - [x] 4. Запустить `./gradlew :strata-dagger:desktopTest --tests '*PlainScreenSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-dagger:updateLegacyAbi`, затем отдельной командой `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`. Вместе их запускать нельзя: Gradle откажет из-за неявной зависимости. В обоих дампах есть `ScreenParts_Factory`
+- [x] 5. Запустить `./gradlew :strata-dagger:updateLegacyAbi`, затем отдельной командой `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`. Вместе их запускать нельзя: Gradle откажет из-за неявной зависимости. `ScreenParts_Factory` есть в дампе desktop; в дампе Android её нет, поэтому для Android — `ScreenParts_Factory.class` в `strata-dagger/build/intermediates/runtime_library_classes_jar/androidMain/bundleAndroidMainClassesToRuntimeJar/classes.jar` (`unzip -l`)
 - [x] 6. Коммит — модуль, тест, код и дампы вместе
 
 ### Приёмка
 - [x] Запустить `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`
 - [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
 - [x] Что даёт этот PR — проверено: `PlainScreenSpec` зелёная
-- [ ] Крайние случаи обработаны: `ScreenParts_Factory` есть в дампах обеих целей
+- [x] Крайние случаи обработаны: `ScreenParts_Factory` собрана для обеих целей — есть в дампе desktop и в `classes.jar` Android (путь — в шаге 5 задачи 1)
 
 ## PR 2: экран описывается объявлением, а его компонент живёт вместе с ViewModel
 **Объём:** `strata-dagger` — `entry/` (3), `scope/` (3), `NoNavigationModule` (1), спеки (4) и фикстуры (2), сборка (1), дампы API (2); ≈ 16 файлов
