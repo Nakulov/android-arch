@@ -154,9 +154,9 @@
   - [x] Задача 2: Хранилище заказов
   - [x] Приёмка
 - PR 2: сборка принимает модули с плагином Dagger
-  - [ ] Задача 3: Исходники Strata по координатам
-  - [ ] Задача 4: Созданный код вне проверок стандарта
-  - [ ] Приёмка
+  - [x] Задача 3: Исходники Strata по координатам
+  - [x] Задача 4: Созданный код вне проверок стандарта
+  - [x] Приёмка
 - PR 3: экран истории показывает заказы
   - [ ] Задача 5: Экран истории заказов
   - [ ] Приёмка
@@ -641,8 +641,8 @@ interface OrderStorageModule {
 - Изменить: `gradle/libs.versions.toml` — плагины `strata-dagger-gradle`
 - Изменить: `build.gradle.kts:1` — плагины Kotlin и Dagger загружаются один раз
 
-- [ ] 1. Тест: не применим — скрипты сборки; проверяют их шаги 3 и 4 и модули следующих блоков
-- [ ] 2. Код: подстановка в обе стороны и плагины в корне
+- [x] 1. Тест: не применим — скрипты сборки; проверяют их шаги 3 и 4 и модули следующих блоков
+- [x] 2. Код: подстановка в обе стороны и плагины в корне
 
 **Изменить `build-logic/convention/src/main/kotlin/io/github/nakulov/strata/buildlogic/publishing/ArtifactSubstitution.kt`** — найти:
 ```kotlin
@@ -729,19 +729,19 @@ plugins {
 // strata-dagger-gradle — отдельная сборка: команды корня сами в неё не заходят. Без этих задач CI и выпуск
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:palette:check` — `BUILD SUCCESSFUL`: нынешний семпл собирается с подстановкой
-- [ ] 4. Запустить `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew publishToMavenLocal` — `BUILD SUCCESSFUL`; модули Strata попадают в `~/.m2`
-- [ ] 6. Запустить `./gradlew :sample:app-desktop:assemble -Pstrata.useArtifacts` — `BUILD SUCCESSFUL`: нынешний семпл собирается на артефактах
-- [ ] 7. Коммит: «Семплы берут модули Strata из исходников и по координатам»
+- [x] 3. Запустить `./gradlew :sample:palette:check` — `BUILD SUCCESSFUL`: нынешний семпл собирается с подстановкой
+- [x] 4. Запустить `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew publishToMavenLocal` — `BUILD SUCCESSFUL`; модули Strata попадают в `~/.m2`
+- [x] 6. Запустить `./gradlew :sample:app-desktop:assemble -Pstrata.useArtifacts` — `BUILD SUCCESSFUL`: нынешний семпл собирается на артефактах
+- [x] 7. Коммит: «Семплы берут модули Strata из исходников и по координатам»
 
 ### Задача 4: Созданный код вне проверок стандарта
 - Создать: `build-logic/convention/src/main/kotlin/strata.generated.gradle.kts` — созданный код вне detekt и покрытия, lint после KSP
 - Изменить: `build-logic/convention/src/main/kotlin/strata.ksp.gradle.kts` — только KSP и общий скрипт
 - Изменить: `build-logic/convention/build.gradle.kts:17`, `gradle/libs.versions.toml` — Kover и новый плагин
 
-- [ ] 1. Тест: не применим — скрипты сборки; что созданный код не виден detekt и покрытию, показывают модули следующих блоков
-- [ ] 2. Код: общий скрипт
+- [x] 1. Тест: не применим — скрипты сборки; что созданный код не виден detekt и покрытию, показывают модули следующих блоков
+- [x] 2. Код: общий скрипт
 
 **Изменить `gradle/libs.versions.toml`** — найти:
 ```toml
@@ -851,15 +851,15 @@ plugins {
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`: модуль с KSP проверяется по-прежнему, порог покрытия не меняется
-- [ ] 4. Коммит: «Созданный код не попадает в detekt и покрытие»
+- [x] 3. Запустить `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`: модуль с KSP проверяется по-прежнему, порог покрытия не меняется
+- [x] 4. Коммит: «Созданный код не попадает в detekt и покрытие»
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Запустить `./gradlew publishToMavenLocal` — `BUILD SUCCESSFUL`
-- [ ] Запустить `./gradlew :sample:app-desktop:assemble -Pstrata.useArtifacts` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: нынешние семплы и модули с KSP собираются и проверяются как раньше
-- [ ] Крайние случаи обработаны: с `-Pstrata.useArtifacts` семплы по-прежнему берут `strata-*` из `~/.m2`
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew publishToMavenLocal` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew :sample:app-desktop:assemble -Pstrata.useArtifacts` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: нынешние семплы и модули с KSP собираются и проверяются как раньше
+- [x] Крайние случаи обработаны: с `-Pstrata.useArtifacts` семплы по-прежнему берут `strata-*` из `~/.m2`
 
 ## PR 3: экран истории показывает заказы
 **Объём:** модуль `orders` без контракта, `settings.gradle.kts`; 20 файлов
