@@ -10,7 +10,7 @@ private const val USE_ARTIFACTS_PROPERTY = "strata.useArtifacts"
 // подключает strata-dagger по координатам, как у пользователя, а такой версии в репозиториях нет.
 // -Pstrata.useArtifacts — из mavenLocal: ловит ошибки публикации (api/implementation, POM, вариант десктопа),
 // невидимые при зависимости на исходники.
-internal fun Project.substituteStrataArtifacts() {
+internal fun Project.substituteStrataModules() {
     val isArtifactsRequested = providers.gradleProperty(USE_ARTIFACTS_PROPERTY)
         .isPresent
     val strataProjects = rootProject.subprojects
