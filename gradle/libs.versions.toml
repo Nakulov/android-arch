@@ -19,6 +19,8 @@ jetbrains-lifecycle = "2.11.0"
 jetbrains-savedstate = "1.4.0"
 # Версия detekt-gradle-plugin — как в зависимостях standards (сверить: `io.github.nakulov.standards:conventions:2.0.0` тянет `dev.detekt:detekt-gradle-plugin`).
 detekt = "2.0.0-alpha.6"
+ksp = "2.3.16"
+dagger = "2.61"
 
 [libraries]
 # Build logic
@@ -27,6 +29,10 @@ detekt-gradle-plugin = { module = "dev.detekt:detekt-gradle-plugin", version.ref
 # Правила detekt (strata-detekt)
 detekt-api = { module = "dev.detekt:detekt-api", version.ref = "detekt" }
 detekt-test = { module = "dev.detekt:detekt-test", version.ref = "detekt" }
+
+# Dagger (strata-dagger)
+dagger = { module = "com.google.dagger:dagger", version.ref = "dagger" }
+dagger-compiler = { module = "com.google.dagger:dagger-compiler", version.ref = "dagger" }
 
 # Strata
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
@@ -66,12 +72,14 @@ kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "ko
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 compose-multiplatform = { id = "org.jetbrains.compose", version.ref = "compose-multiplatform" }
 standards-kotlin = { id = "standards.kotlin", version.ref = "standards" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 
 # Плагины build-logic: версии нет — их даёт includeBuild("build-logic").
 strata-library = { id = "strata.library" }
 strata-jvm-library = { id = "strata.jvm.library" }
 strata-compose = { id = "strata.compose" }
 strata-serialization = { id = "strata.serialization" }
+strata-ksp = { id = "strata.ksp" }
 strata-sample-android = { id = "strata.sample.android" }
 strata-sample-desktop = { id = "strata.sample.desktop" }
 strata-sample-library = { id = "strata.sample.library" }
