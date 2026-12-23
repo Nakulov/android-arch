@@ -12,6 +12,7 @@ dependencies {
     implementation(libs.plugins.android.application.toMarker())
     implementation(libs.plugins.compose.multiplatform.toMarker())
     implementation(libs.plugins.standards.kotlin.toMarker())
+    implementation(libs.plugins.ksp.toMarker())
     // detekt применяет standards.kotlin; класс DetektExtension нужен для `detekt { }` в скриптах.
     implementation(libs.detekt.gradle.plugin)
     // Типизированный каталог в скриптах (`libs.kotestkit`): приём опирается на сгенерированный класс Gradle

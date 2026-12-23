@@ -139,8 +139,8 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: `strata-dagger` собирает экран из частей графа
-  - [ ] Задача 1: экран из частей графа
-  - [ ] Приёмка
+  - [x] Задача 1: экран из частей графа
+  - [x] Приёмка
 - PR 2: экран описывается объявлением, а его компонент живёт вместе с ViewModel
   - [ ] Задача 2: объявление экрана
   - [ ] Задача 3: Router для экрана без навигации
@@ -170,7 +170,7 @@
 - Создать: `fixture/SearchViewState.kt`, `fixture/SearchRouter.kt`, `fixture/SearchView.kt`, `fixture/SearchViewModel.kt`, `screen/PlainScreenSpec.kt`
 - Создать: `api/android/strata-dagger.api`, `api/desktop/strata-dagger.api` — командой
 
-- [ ] 1. Сборка модуля.
+- [x] 1. Сборка модуля.
 
   `settings.gradle.kts` — после `include(":strata-core-test")`:
   ```kotlin
@@ -281,7 +281,7 @@
   }
   ```
 
-- [ ] 2. Тест: View, ViewModel и Router экрана — из частей графа.
+- [x] 2. Тест: View, ViewModel и Router экрана — из частей графа.
 
   `fixture/SearchViewState.kt`:
   ```kotlin
@@ -411,7 +411,7 @@
   })
   ```
 
-- [ ] 3. Минимальный код: части графа и экран на них.
+- [x] 3. Минимальный код: части графа и экран на них.
 
   `StrataDaggerGeneratedApi.kt`:
   ```kotlin
@@ -608,15 +608,15 @@
   }
   ````
 
-- [ ] 4. Запустить `./gradlew :strata-dagger:desktopTest --tests '*PlainScreenSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-dagger:updateLegacyAbi`, затем отдельной командой `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`. Вместе их запускать нельзя: Gradle откажет из-за неявной зависимости. В обоих дампах есть `ScreenParts_Factory`
-- [ ] 6. Коммит — модуль, тест, код и дампы вместе
+- [x] 4. Запустить `./gradlew :strata-dagger:desktopTest --tests '*PlainScreenSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-dagger:updateLegacyAbi`, затем отдельной командой `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`. Вместе их запускать нельзя: Gradle откажет из-за неявной зависимости. `ScreenParts_Factory` есть в дампе desktop; в дампе Android её нет, поэтому для Android — `ScreenParts_Factory.class` в `strata-dagger/build/intermediates/runtime_library_classes_jar/androidMain/bundleAndroidMainClassesToRuntimeJar/classes.jar` (`unzip -l`)
+- [x] 6. Коммит — модуль, тест, код и дампы вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `PlainScreenSpec` зелёная
-- [ ] Крайние случаи обработаны: `ScreenParts_Factory` есть в дампах обеих целей
+- [x] Запустить `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `PlainScreenSpec` зелёная
+- [x] Крайние случаи обработаны: `ScreenParts_Factory` собрана для обеих целей — есть в дампе desktop и в `classes.jar` Android (путь — в шаге 5 задачи 1)
 
 ## PR 2: экран описывается объявлением, а его компонент живёт вместе с ViewModel
 **Объём:** `strata-dagger` — `entry/` (3), `scope/` (3), `NoNavigationModule` (1), спеки (4) и фикстуры (2), сборка (1), дампы API (2); ≈ 16 файлов

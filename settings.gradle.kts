@@ -64,6 +64,7 @@ rootProject.name = "strata"
 
 include(":strata-core")
 include(":strata-core-test")
+include(":strata-dagger")
 include(":strata-detekt")
 include(":strata-navigation")
 include(":strata-navigation-adaptive")
