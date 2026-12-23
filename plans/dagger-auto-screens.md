@@ -166,7 +166,7 @@ TestKit (PR 7 и PR 8):
   - [x] Задача 11: README
   - [x] Приёмка
 - PR 7: TestKit собирает desktop-приложение на опубликованных модулях
-  - [ ] Задача 12: репозиторий для TestKit
+  - [x] Задача 12: репозиторий для TestKit
   - [ ] Задача 13: проект пользователя с desktop-приложением
   - [ ] Приёмка
 - PR 8: TestKit проверяет несколько модулей экранов и Android
@@ -3068,8 +3068,8 @@ interface SearchTestComponent {
 ### Задача 12: репозиторий для TestKit
 - Изменить: `build-logic/convention/src/main/kotlin/strata.publishing.gradle.kts` — публикация в `build/testkit-repository`
 
-- [ ] 1. Тест: не применим — настройка публикации, её проверяет сборка проекта пользователя в задаче 13
-- [ ] 2. После `group = StrataBuild.GROUP`:
+- [x] 1. Тест: не применим — настройка публикации, её проверяет сборка проекта пользователя в задаче 13
+- [x] 2. После `group = StrataBuild.GROUP`:
 
 ```kotlin
 
@@ -3095,8 +3095,8 @@ tasks.withType<PublishToMavenRepository>()
         }
 ```
 
-- [ ] 3. Запустить `./gradlew :strata-dagger-ksp:publishAllPublicationsToTestKitRepository` — код выхода 0, в `strata-dagger-ksp/build/testkit-repository` есть jar и pom
-- [ ] 4. Коммит — «Локальный репозиторий для TestKit»
+- [x] 3. Запустить `./gradlew :strata-dagger-ksp:publishAllPublicationsToTestKitRepository` — код выхода 0, в `strata-dagger-ksp/build/testkit-repository` есть jar и pom
+- [x] 4. Коммит — «Локальный репозиторий для TestKit»
 
 ### Задача 13: проект пользователя с desktop-приложением
 - Изменить: `settings.gradle.kts` — модуль `:strata-dagger-gradle-test`
