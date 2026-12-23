@@ -1,5 +1,6 @@
 plugins {
     id(/* id = */ "org.jetbrains.kotlin.multiplatform")
+    id(/* id = */ "com.android.kotlin.multiplatform.library")
     id(/* id = */ "org.jetbrains.kotlin.plugin.compose")
     id(/* id = */ "org.jetbrains.kotlin.plugin.serialization")
     id(/* id = */ "io.github.nakulov.strata.dagger")
@@ -8,8 +9,17 @@ plugins {
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            // Спрятана от приложения: собрать граф ему даёт плагин .app.
+            // Спрятаны от приложений: собрать граф им даёт плагин .app.
             implementation(project(path = ":shared"))
+            implementation(project(path = ":history"))
+        }
+        getByName(/* name = */ "desktopTest").dependencies {
+            implementation(libs.kotestkit)
         }
     }
 }
+
+tasks.withType<Test>()
+    .configureEach {
+        useJUnitPlatform()
+    }

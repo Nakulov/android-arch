@@ -33,6 +33,19 @@ dependencyResolutionManagement {
         }
         google()
         mavenCentral()
+        // KotestKit публикуется только в GitHub Packages: gpr.user/gpr.key — из ~/.gradle, как у самого репозитория.
+        maven {
+            url = uri(/* path = */ "https://maven.pkg.github.com/Nakulov/KotestKit")
+            credentials {
+                username = providers.gradleProperty(/* propertyName = */ "gpr.user")
+                    .orNull
+                password = providers.gradleProperty(/* propertyName = */ "gpr.key")
+                    .orNull
+            }
+            content {
+                includeGroup(/* group = */ "io.github.nakulov")
+            }
+        }
     }
     versionCatalogs {
         create(/* name = */ "libs") {
@@ -45,4 +58,7 @@ rootProject.name = "strata-dagger-user"
 
 include(":shared")
 include(":search")
+include(":history")
+include(":profile")
+include(":app-android")
 include(":app-desktop")
