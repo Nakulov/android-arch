@@ -18,9 +18,9 @@ class StrataDaggerPluginSpec : BehaviorSpec({
             arg4 = makeMultiplatformModule(),
         ),
         case(
-            arg1 = "Kotlin Multiplatform без Android и с JS",
+            arg1 = "Kotlin Multiplatform без Android",
             arg2 = false,
-            arg3 = makeDesktopAndJsSetup(),
+            arg3 = makeDesktopSetup(),
             arg4 = makeDesktopModule(),
         ),
         case(

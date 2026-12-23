@@ -52,15 +52,13 @@ fun makeMultiplatformSetup(): (Project) -> Unit {
     }
 }
 
-// Dagger работает только на JVM: к цели JS плагин ничего не подключает.
-fun makeDesktopAndJsSetup(): (Project) -> Unit {
+fun makeDesktopSetup(): (Project) -> Unit {
     return { project ->
         project.pluginManager
             .apply(MULTIPLATFORM_PLUGIN)
         val kotlin = project.extensions
             .getByType(KotlinMultiplatformExtension::class.java)
         kotlin.jvm(DESKTOP_TARGET)
-        kotlin.js { nodejs() }
     }
 }
 
