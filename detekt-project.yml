@@ -5,6 +5,7 @@ comments:
       - '**/strata-core-test/src/*Main/**'
       - '**/strata-core/src/*Main/**'
       - '**/strata-dagger/src/*Main/**'
+      - '**/strata-dagger-gradle/src/main/**'
       - '**/strata-dagger-ksp/src/main/**'
       - '**/strata-detekt/src/main/**'
       - '**/strata-navigation/src/*Main/**'

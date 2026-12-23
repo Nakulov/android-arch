@@ -1,11 +1,10 @@
 package io.github.nakulov.strata.dagger.graph
 
-import androidx.compose.foundation.text.BasicText
 import io.github.nakulov.strata.dagger.fixture.SearchRoute
+import io.github.nakulov.strata.dagger.stack.MainStack
+import io.github.nakulov.strata.dagger.stack.StackFactory
 import io.github.nakulov.strata.navigation.holder.NavigationHolder
 import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
-import io.github.nakulov.strata.navigation.screen.Screens
-import io.github.nakulov.strata.navigation.screen.screen
 import io.github.nakulov.strata.navigation.test.testNavigationHolder
 
 const val QUERY = "kotlin"
@@ -15,15 +14,18 @@ const val VIEW_MODEL_PART = "ViewModel"
 const val ROUTER_PART = "Router"
 
 fun makeResultsHolder(probe: PartsProbe, logger: StrataNavigationLogger): NavigationHolder {
-    val home = screen<SearchRoute.Home> { _ -> BasicText(text = "Поиск") }
-    val injected = DaggerResultsAppComponent.factory()
-        .create(probe)
-        .screens()
+    val stack = makeMainStack(probe).create()
     return testNavigationHolder(
-        Screens(injected + home),
+        stack.screens,
         SearchRoute.Home,
         logger,
     )
+}
+
+fun makeMainStack(probe: PartsProbe): StackFactory<MainStack> {
+    return DaggerResultsAppComponent.factory()
+        .create(probe)
+        .mainStack()
 }
 
 fun makeResultsRoute(): SearchRoute.Results {

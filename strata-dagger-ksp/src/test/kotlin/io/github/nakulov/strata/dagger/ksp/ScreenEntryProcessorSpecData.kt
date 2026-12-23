@@ -228,6 +228,18 @@ internal object PickerEntryRouterBindings {
 }
 """
 
+const val INDEX_CODE = """@file:OptIn(StrataDaggerGeneratedApi::class)
+
+package io.github.nakulov.strata.dagger.index
+
+import io.github.nakulov.strata.dagger.StrataDaggerGeneratedApi
+import kotlin.OptIn
+import search.SearchEntryModule
+
+@ModuleIndex(module = SearchEntryModule::class)
+public object search_SearchEntryModule
+"""
+
 fun makeCompiled(): List<String> {
     return listOf(COMPILED)
 }

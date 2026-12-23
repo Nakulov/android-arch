@@ -29,6 +29,11 @@ kctfork = "0.16.0"
 # Build logic
 detekt-gradle-plugin = { module = "dev.detekt:detekt-gradle-plugin", version.ref = "detekt" }
 
+# Gradle-плагин (strata-dagger-gradle)
+android-gradle-plugin = { module = "com.android.tools.build:gradle", version.ref = "agp" }
+kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
+ksp-gradle-plugin = { module = "com.google.devtools.ksp:symbol-processing-gradle-plugin", version.ref = "ksp" }
+
 # Правила detekt (strata-detekt)
 detekt-api = { module = "dev.detekt:detekt-api", version.ref = "detekt" }
 detekt-test = { module = "dev.detekt:detekt-test", version.ref = "detekt" }
@@ -83,7 +88,9 @@ ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 
 # Плагины build-logic: версии нет — их даёт includeBuild("build-logic").
 strata-library = { id = "strata.library" }
+strata-jvm = { id = "strata.jvm" }
 strata-jvm-library = { id = "strata.jvm.library" }
+strata-publishing = { id = "strata.publishing" }
 strata-compose = { id = "strata.compose" }
 strata-serialization = { id = "strata.serialization" }
 strata-ksp = { id = "strata.ksp" }

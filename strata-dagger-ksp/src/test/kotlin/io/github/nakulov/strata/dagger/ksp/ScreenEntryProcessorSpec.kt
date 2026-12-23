@@ -40,6 +40,10 @@ class ScreenEntryProcessorSpec : BehaviorSpec({
         }
     }
 
+    shouldReturnTest(expected = INDEX_CODE, options = TestOptions(name = "указатель на модуль экрана")) {
+        compileEntry(SCREEN_CODE, makePlainEntry()).files["search_SearchEntryModule.kt"]
+    }
+
     withGivens(
         nameFn = { case -> "объявление: ${case.arg1}" },
         case(
