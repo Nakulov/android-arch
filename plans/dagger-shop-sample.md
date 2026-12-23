@@ -10,6 +10,8 @@
 - Не трогать: код нынешних семплов (`sample/*`, кроме новой папки `sample/dagger`) — решение груминга; общие скрипты сборки меняются.
 - Не трогать: код модулей `strata-*`, кроме `strata-dagger/README.md`. Нашлась ошибка в библиотеке — остановиться и спросить: её правка идёт отдельной задачей.
 - Настройки эмулятора без вопроса не менять.
+- Отступление: KT-CLASS-9 — вложенный `interface Factory` в компонентах Dagger; причина — в «Структуре файлов», «Отступления в тестовых компонентах» (решение пользователя, 2026-12-24).
+- Отступление: KT-NAME-9 — имя `screens()` без префикса в компонентах Dagger; причина — там же (решение пользователя, 2026-12-24).
 <!-- Упёрся в ограничение — остановись, новый круг обсуждения с пользователем. -->
 
 ## Обзор
@@ -161,8 +163,8 @@
   - [x] Задача 5: Экран истории заказов
   - [x] Приёмка
 - PR 4: экран каталога показывает товары
-  - [ ] Задача 6: Экран каталога
-  - [ ] Приёмка
+  - [x] Задача 6: Экран каталога
+  - [x] Приёмка
 - PR 5: карточка показывает товар по данным из маршрута
   - [ ] Задача 7: Карточка товара
   - [ ] Приёмка
@@ -1394,7 +1396,7 @@ internal val ordersEntry = screenEntry<OrdersRoute, OrdersView, OrdersViewModel>
 - Создать: модуль `sample/dagger/catalog` — экран каталога, пока без переходов
 - Изменить: `settings.gradle.kts` — новый модуль
 
-- [ ] 1. Тест: загрузка товаров, экран из маленького графа Dagger, JSON маршрута
+- [x] 1. Тест: загрузка товаров, экран из маленького графа Dagger, JSON маршрута
 
 **Создать `sample/dagger/catalog/src/desktopTest/kotlin/io/github/nakulov/strata/sample/dagger/catalog/main/feature/catalog/CatalogFeatureSpec.kt`:**
 ```kotlin
@@ -1628,7 +1630,7 @@ fun makeMug(): ProductModel {
 }
 ```
 
-- [ ] 2. Минимальный код: модуль и экран
+- [x] 2. Минимальный код: модуль и экран
 
 **Изменить `settings.gradle.kts`** — найти:
 ```kotlin
@@ -1897,14 +1899,14 @@ import io.github.nakulov.strata.sample.dagger.catalog.main.viewmodel.CatalogView
 internal val catalogEntry = screenEntry<CatalogRoute, CatalogView, CatalogViewModel>()
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:dagger:catalog:desktopTest --tests '*Catalog*Spec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:dagger:catalog:check` — `BUILD SUCCESSFUL`; падение — имя правила detekt или порог покрытия
-- [ ] 5. Коммит — тест и код вместе: «Экран каталога на Dagger»
+- [x] 3. Запустить `./gradlew :sample:dagger:catalog:desktopTest --tests '*Catalog*Spec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:dagger:catalog:check` — `BUILD SUCCESSFUL`; падение — имя правила detekt или порог покрытия
+- [x] 5. Коммит — тест и код вместе: «Экран каталога на Dagger»
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: каталог показывает товары из подменённого хранилища
-- [ ] Крайние случаи обработаны: до загрузки список пуст
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: каталог показывает товары из подменённого хранилища
+- [x] Крайние случаи обработаны: до загрузки список пуст
 
 ## PR 5: карточка показывает товар по данным из маршрута
 **Объём:** экран `product` в модуле `catalog`; 18 файлов
