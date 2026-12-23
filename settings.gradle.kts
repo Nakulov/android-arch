@@ -62,6 +62,8 @@ enableFeaturePreview(/* name = */ "TYPESAFE_PROJECT_ACCESSORS")
 
 rootProject.name = "strata"
 
+includeBuild(/* rootProject = */ "strata-dagger-gradle")
+
 include(":strata-core")
 include(":strata-core-test")
 include(":strata-dagger")

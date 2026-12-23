@@ -1,6 +1,7 @@
 import io.github.nakulov.strata.buildlogic.config.StrataBuild
 
-// Публикация модуля strata-*: группа, POM и репозиторий. Применяют strata.library и strata.jvm.library.
+// Публикация модуля strata-*: группа, POM и репозиторий. Применяют strata.library, strata.jvm.library
+// и strata-dagger-gradle.
 plugins {
     `maven-publish`
 }

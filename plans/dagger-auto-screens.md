@@ -155,9 +155,9 @@ TestKit (PR 7 и PR 8):
   - [x] Задача 6: `mainStack().create().screens`
   - [x] Приёмка
 - PR 4: плагин подключает экран к модулю на Kotlin JVM
-  - [ ] Задача 7: `strata.jvm` без публикации
-  - [ ] Задача 8: сборка `strata-dagger-gradle`
-  - [ ] Приёмка
+  - [x] Задача 7: `strata.jvm` без публикации
+  - [x] Задача 8: сборка `strata-dagger-gradle`
+  - [x] Приёмка
 - PR 5: плагин работает в Kotlin Multiplatform и Android
   - [ ] Задача 9: платформы Multiplatform и Android
   - [ ] Приёмка
@@ -1583,8 +1583,8 @@ class StackFactorySpec : BehaviorSpec({
 - Изменить: `build-logic/convention/src/main/kotlin/strata.jvm.library.gradle.kts` — поверх `strata.jvm`
 - Изменить: `gradle/libs.versions.toml:86` — плагины `strata-jvm`, `strata-publishing`
 
-- [ ] 1. Тест: прежние проверки `strata-dagger-ksp` и `strata-detekt` — они собираются через `strata.jvm.library`, поведение не меняется
-- [ ] 2. Код. Создать `RepositoryFiles.kt`:
+- [x] 1. Тест: прежние проверки `strata-dagger-ksp` и `strata-detekt` — они собираются через `strata.jvm.library`, поведение не меняется
+- [x] 2. Код. Создать `RepositoryFiles.kt`:
 
 ```kotlin
 package io.github.nakulov.strata.buildlogic.config
@@ -1661,8 +1661,8 @@ strata-jvm-library = { id = "strata.jvm.library" }
 strata-publishing = { id = "strata.publishing" }
 ```
 
-- [ ] 3. Запустить `./gradlew :strata-dagger-ksp:check :strata-detekt:check` — код выхода 0
-- [ ] 4. Коммит — «Модуль на Kotlin JVM отделён от публикации»
+- [x] 3. Запустить `./gradlew :strata-dagger-ksp:check :strata-detekt:check` — код выхода 0
+- [x] 4. Коммит — «Модуль на Kotlin JVM отделён от публикации»
 
 ### Задача 8: сборка `strata-dagger-gradle`
 - Создать: `strata-dagger-gradle/settings.gradle.kts`, `strata-dagger-gradle/build.gradle.kts` — отдельная сборка
@@ -1672,7 +1672,7 @@ strata-publishing = { id = "strata.publishing" }
 - Создать: `strata-dagger-gradle/src/test/…/StrataDaggerPluginSpec.kt`, `StrataDaggerPluginSpecData.kt`, `fixture/ConfigureModule.kt`, `fixture/ConfiguredModule.kt` — куда подключены библиотека и процессор, модуль без Kotlin
 - Создать: `strata-dagger-gradle/api/strata-dagger-gradle.api` — дамп (порождает команда)
 
-- [ ] 1. Сборка. `gradle/libs.versions.toml` — после `detekt-gradle-plugin`:
+- [x] 1. Сборка. `gradle/libs.versions.toml` — после `detekt-gradle-plugin`:
 
 ```toml
 
@@ -1855,7 +1855,7 @@ standards {
 }
 ```
 
-- [ ] 2. Тест. Создать `fixture/ConfiguredModule.kt`:
+- [x] 2. Тест. Создать `fixture/ConfiguredModule.kt`:
 
 ```kotlin
 package io.github.nakulov.strata.dagger.gradle.fixture
@@ -1974,7 +1974,7 @@ internal fun makeJvmModule(): ConfiguredModule {
 }
 ```
 
-- [ ] 3. Минимальный код. Создать `artifact/StrataArtifacts.kt`:
+- [x] 3. Минимальный код. Создать `artifact/StrataArtifacts.kt`:
 
 ```kotlin
 package io.github.nakulov.strata.dagger.gradle.artifact
@@ -2115,16 +2115,16 @@ public class StrataDaggerPlugin : Plugin<Project> {
 }
 ```
 
-- [ ] 4. Запустить `./gradlew :strata-dagger-gradle:test` — зелёный
-- [ ] 5. Запустить `./gradlew :strata-dagger-gradle:updateLegacyAbi` — код выхода 0, появился `strata-dagger-gradle/api/strata-dagger-gradle.api` с `StrataDaggerPlugin`
-- [ ] 6. Запустить `./gradlew :strata-dagger-gradle:check` — код выхода 0 (тесты, detekt, покрытие, дамп)
-- [ ] 7. Коммит — «Плагин strata-dagger для Kotlin JVM»
+- [x] 4. Запустить `./gradlew :strata-dagger-gradle:test` — зелёный
+- [x] 5. Запустить `./gradlew :strata-dagger-gradle:updateLegacyAbi` — код выхода 0, появился `strata-dagger-gradle/api/strata-dagger-gradle.api` с `StrataDaggerPlugin`
+- [x] 6. Запустить `./gradlew :strata-dagger-gradle:check` — код выхода 0 (тесты, detekt, покрытие, дамп)
+- [x] 7. Коммит — «Плагин strata-dagger для Kotlin JVM»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-dagger-gradle:check :strata-dagger-ksp:check :strata-detekt:check` — код выхода 0
-- [ ] Запустить `./gradlew build` — код выхода 0, в выводе есть задачи `:strata-dagger-gradle:…`
-- [ ] Что даёт этот PR — проверено: к модулю на Kotlin JVM подключены библиотека и процессор
-- [ ] Крайние случаи обработаны: модуль без Kotlin — понятная ошибка
+- [x] Запустить `./gradlew :strata-dagger-gradle:check :strata-dagger-ksp:check :strata-detekt:check` — код выхода 0
+- [x] Запустить `./gradlew build` — код выхода 0, в выводе есть задачи `:strata-dagger-gradle:…`
+- [x] Что даёт этот PR — проверено: к модулю на Kotlin JVM подключены библиотека и процессор
+- [x] Крайние случаи обработаны: модуль без Kotlin — понятная ошибка
 
 ## PR 5: плагин работает в Kotlin Multiplatform и Android
 **Объём:** устройство модулей Multiplatform и Android; 13 файлов
