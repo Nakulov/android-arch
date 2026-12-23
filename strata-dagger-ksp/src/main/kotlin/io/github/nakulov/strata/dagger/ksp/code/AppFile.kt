@@ -12,7 +12,11 @@ import dagger.Module
 // Модуль со всеми экранами приложения: его подключает пользователь.
 internal fun createAppFile(packageName: String, screenModules: List<ClassName>): FileSpec {
     val includes = screenModules.map { module -> CodeBlock.of(format = "%T::class", module) }
-        .joinToCode(separator = ",\n", prefix = "includes = [\n⇥", suffix = "\n⇤]")
+        .joinToCode(
+            separator = ",\n",
+            prefix = "includes = [\n⇥",
+            suffix = "\n⇤]",
+        )
     val module = AnnotationSpec.builder(Module::class)
         .addMember(includes)
         .build()

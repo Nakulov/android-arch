@@ -65,7 +65,7 @@ private fun compile(
     val exitCode = result.exitCode
     return CompiledEntry(
         outcome = listOf(exitCode.name) + result.findErrors(),
-        files = files,
+        files,
         classesDir = result.outputDirectory,
     )
 }
