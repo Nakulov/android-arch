@@ -1,0 +1,47 @@
+package io.github.nakulov.strata.sample.dagger.orders.main.feature.orders
+
+import io.github.nakulov.kotestkit.case
+import io.github.nakulov.kotestkit.then
+import io.github.nakulov.kotestkit.`when`
+import io.github.nakulov.kotestkit.withGivens
+import io.github.nakulov.strata.core.accept
+import io.github.nakulov.strata.core.test.test
+import io.github.nakulov.strata.sample.dagger.order.storage.api.OrderStorage
+import io.github.nakulov.strata.sample.dagger.orders.main.feature.orders.model.OrdersAction
+import io.github.nakulov.strata.sample.dagger.orders.main.feature.orders.model.OrdersState
+import io.kotest.core.spec.IsolationMode
+import io.kotest.core.spec.style.BehaviorSpec
+import io.kotest.matchers.shouldBe
+import io.mockk.every
+import io.mockk.mockk
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.runTest
+
+@OptIn(ExperimentalCoroutinesApi::class)
+class OrdersFeatureSpec : BehaviorSpec({
+    isolationMode = IsolationMode.InstancePerRoot
+
+    val storage = mockk<OrderStorage>()
+    val feature = OrdersFeature(OrdersActor(storage))
+
+    withGivens(
+        nameFn = { case -> "загрузка: ${case.arg1}" },
+        case(arg1 = makeKettleOrders()),
+        case(arg1 = emptyList()),
+    ) { orders ->
+        every { storage.getOrders() } returns orders
+        `when` {
+            runTest {
+                feature.test(this) { _ ->
+                    accept(OrdersAction.Load)
+                    advanceUntilIdle()
+                }
+            }
+            then {
+                feature.state
+                    .value shouldBe OrdersState(orders = orders)
+            }
+        }
+    }
+})

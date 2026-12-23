@@ -158,7 +158,7 @@
   - [x] Задача 4: Созданный код вне проверок стандарта
   - [x] Приёмка
 - PR 3: экран истории показывает заказы
-  - [ ] Задача 5: Экран истории заказов
+  - [x] Задача 5: Экран истории заказов
   - [ ] Приёмка
 - PR 4: экран каталога показывает товары
   - [ ] Задача 6: Экран каталога
@@ -868,7 +868,7 @@ plugins {
 - Создать: модуль `sample/dagger/orders` — экран истории без навигации, объявленный через `@ScreenEntry`
 - Изменить: `settings.gradle.kts` — новый модуль
 
-- [ ] 1. Тест: загрузка с заказами и без, экран из маленького графа Dagger, JSON маршрута
+- [x] 1. Тест: загрузка с заказами и без, экран из маленького графа Dagger, JSON маршрута
 
 **Создать `sample/dagger/orders/src/desktopTest/kotlin/io/github/nakulov/strata/sample/dagger/orders/main/feature/orders/OrdersFeatureSpec.kt`:**
 ```kotlin
@@ -1098,7 +1098,7 @@ fun makeTwoOrders(): List<OrderModel> {
 }
 ```
 
-- [ ] 2. Минимальный код: модуль и экран
+- [x] 2. Минимальный код: модуль и экран
 
 **Изменить `settings.gradle.kts`** — найти:
 ```kotlin
@@ -1378,9 +1378,9 @@ import io.github.nakulov.strata.sample.dagger.orders.main.viewmodel.OrdersViewMo
 internal val ordersEntry = screenEntry<OrdersRoute, OrdersView, OrdersViewModel>()
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:dagger:orders:desktopTest --tests '*Orders*Spec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:dagger:orders:check` — `BUILD SUCCESSFUL`; падение — имя правила detekt или порог покрытия
-- [ ] 5. Коммит — тест и код вместе: «Экран истории заказов на Dagger»
+- [x] 3. Запустить `./gradlew :sample:dagger:orders:desktopTest --tests '*Orders*Spec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:dagger:orders:check` — `BUILD SUCCESSFUL`; падение — имя правила detekt или порог покрытия
+- [x] 5. Коммит — тест и код вместе: «Экран истории заказов на Dagger»
 
 ### Приёмка
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
