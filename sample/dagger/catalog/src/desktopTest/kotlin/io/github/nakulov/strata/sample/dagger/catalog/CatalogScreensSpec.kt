@@ -5,11 +5,13 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.runComposeUiTest
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
+import io.github.nakulov.strata.navigation.command.NavigationCommand
 import io.github.nakulov.strata.navigation.host.StrataNavHost
 import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
 import io.github.nakulov.strata.navigation.screen.Screens
 import io.github.nakulov.strata.navigation.test.testNavigationHolder
 import io.github.nakulov.strata.sample.dagger.catalog.main.router.CatalogRoute
+import io.github.nakulov.strata.sample.dagger.catalog.product.router.ProductRoute
 import io.github.nakulov.strata.sample.dagger.products.api.ProductStorage
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
@@ -31,6 +33,7 @@ class CatalogScreensSpec : BehaviorSpec({
 
     val products = mockk<ProductStorage> {
         every { getProducts() } returns makeProducts()
+        every { getProduct(MUG_ID) } returns makeMug()
     }
     val component = DaggerCatalogTestComponent.factory()
         .create(products)
@@ -49,6 +52,20 @@ class CatalogScreensSpec : BehaviorSpec({
                 then {
                     onNodeWithText(KETTLE_NAME).assertExists()
                     onNodeWithText(MUG_NAME).assertExists()
+                }
+            }
+        }
+    }
+
+    given(name = "карточка открыта маршрутом с номером товара") {
+        `when` {
+            runComposeUiTest {
+                setContent { StrataNavHost(holder) }
+                runOnIdle { holder.execute(NavigationCommand.Push(route = ProductRoute(id = MUG_ID))) }
+                waitForIdle()
+                then {
+                    onNodeWithText(MUG_DESCRIPTION).assertExists()
+                    onNodeWithText(KETTLE_NAME).assertDoesNotExist()
                 }
             }
         }
