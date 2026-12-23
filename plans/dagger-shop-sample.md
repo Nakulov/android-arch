@@ -166,8 +166,8 @@
   - [x] Задача 6: Экран каталога
   - [x] Приёмка
 - PR 5: карточка показывает товар по данным из маршрута
-  - [ ] Задача 7: Карточка товара
-  - [ ] Приёмка
+  - [x] Задача 7: Карточка товара
+  - [x] Приёмка
 - PR 6: каталог открывает карточку
   - [ ] Задача 8: Переход на карточку
   - [ ] Приёмка
@@ -1915,7 +1915,7 @@ internal val catalogEntry = screenEntry<CatalogRoute, CatalogView, CatalogViewMo
 - Создать: экран `sample/dagger/catalog/…/catalog/product` — название и описание товара, номер — из `ProductParams`
 - Изменить: `CatalogScreens.kt`, `CatalogTestComponent.kt`, `CatalogScreensSpec.kt` — второй экран модуля
 
-- [ ] 1. Тест: загрузка по номеру из `params`, экран по маршруту, JSON маршрута
+- [x] 1. Тест: загрузка по номеру из `params`, экран по маршруту, JSON маршрута
 
 **Создать `sample/dagger/catalog/src/desktopTest/kotlin/io/github/nakulov/strata/sample/dagger/catalog/product/feature/product/ProductFeatureSpec.kt`:**
 ```kotlin
@@ -2103,7 +2103,7 @@ import io.github.nakulov.strata.sample.dagger.catalog.product.router.ProductRout
 })
 ```
 
-- [ ] 2. Минимальный код: экран карточки и его объявление
+- [x] 2. Минимальный код: экран карточки и его объявление
 
 **Создать `sample/dagger/catalog/src/commonMain/kotlin/io/github/nakulov/strata/sample/dagger/catalog/product/router/ProductRoute.kt`:**
 ```kotlin
@@ -2336,14 +2336,14 @@ internal val productEntry = screenEntry<ProductRoute, ProductParams, ProductView
 )
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:dagger:catalog:desktopTest --tests '*Product*Spec*' --tests '*CatalogScreensSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:dagger:catalog:check` — `BUILD SUCCESSFUL`; падение — имя правила detekt или порог покрытия
-- [ ] 5. Коммит — тест и код вместе: «Карточка товара получает номер через ProductParams»
+- [x] 3. Запустить `./gradlew :sample:dagger:catalog:desktopTest --tests '*Product*Spec*' --tests '*CatalogScreensSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:dagger:catalog:check` — `BUILD SUCCESSFUL`; падение — имя правила detekt или порог покрытия
+- [x] 5. Коммит — тест и код вместе: «Карточка товара получает номер через ProductParams»
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: маршрут с номером 2 открывает карточку «Кружка»
-- [ ] Крайние случаи обработаны: до загрузки товара карточка пуста и не падает
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: маршрут с номером 2 открывает карточку «Кружка»
+- [x] Крайние случаи обработаны: до загрузки товара карточка пуста и не падает
 
 ## PR 6: каталог открывает карточку
 **Объём:** экран `main` в модуле `catalog` — действия, новости и Router; 12 файлов

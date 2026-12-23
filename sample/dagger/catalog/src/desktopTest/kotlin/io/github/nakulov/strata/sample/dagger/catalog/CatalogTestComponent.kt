@@ -6,7 +6,7 @@ import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import io.github.nakulov.strata.sample.dagger.products.api.ProductStorage
 
 // Маленький граф экранов модуля: вместо зависимостей приложения — то, что передаст тест.
-@Component(modules = [CatalogEntryModule::class])
+@Component(modules = [CatalogEntryModule::class, ProductEntryModule::class])
 internal interface CatalogTestComponent {
 
     fun screens(): Set<ScreenFactory<*>>
