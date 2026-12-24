@@ -4,9 +4,46 @@ const val PROJECT_DIR = "project"
 const val DESKTOP_PROJECT_DIR = "desktop-project"
 const val ANDROID_ASSEMBLE = ":app-android:assembleDebug"
 const val DESKTOP_RUN = ":app-desktop:run"
+const val HISTORY_ROUTE = "HistoryRoute"
+const val SEARCH_ROUTE = "SearchRoute"
+const val FILTER_ROUTE = "FilterRoute"
+const val RECENT_ROUTE = "RecentRoute"
 private const val SUCCESS = "SUCCESS"
-private const val HISTORY_ROUTE = "HistoryRoute"
-private const val SEARCH_ROUTE = "SearchRoute"
+private const val FILTER_ENTRY_PATH = "search/src/commonMain/kotlin/user/search/FilterEntry.kt"
+private const val FILTER_SCREEN_PATH = "search/src/commonMain/kotlin/user/search/FilterScreen.kt"
+
+// Второй экран модуля search. Маршрута два: объявление переключается с одного на другой.
+private const val FILTER_SCREEN_CODE = """package user.search
+
+import io.github.nakulov.strata.navigation.Route
+import io.github.nakulov.strata.screen.news.NoEvents
+import io.github.nakulov.strata.screen.news.NoNavigationRouter
+import io.github.nakulov.strata.screen.view.NoActions
+import io.github.nakulov.strata.screen.viewmodel.StrataViewModel
+import io.github.nakulov.strata.screen.viewmodel.viewStateOf
+import kotlinx.serialization.Serializable
+import user.shared.PlainViewState
+import user.shared.feature.plain.PlainFeature
+import javax.inject.Inject
+
+@Serializable
+data object FilterRoute : Route
+
+@Serializable
+data object RecentRoute : Route
+
+internal class FilterViewModel
+@Inject constructor(
+    feature: PlainFeature,
+) : StrataViewModel<PlainViewState, NoEvents, NoActions, NoNavigationRouter>(
+    features = listOf(feature),
+    eventClass = NoEvents::class,
+) {
+
+    override val viewState = viewStateOf(feature) { _ -> PlainViewState() }
+    override val actions: NoActions = NoActions
+}
+"""
 
 fun makeAppTasks(): List<String> {
     return listOf(
@@ -38,14 +75,18 @@ internal fun makeAppsBuild(): UserBuild {
 }
 
 internal fun makeProfileBuild(): UserBuild {
+    return makeDesktopBuild(
+        HISTORY_ROUTE,
+        "ProfileRoute",
+        SEARCH_ROUTE,
+    )
+}
+
+internal fun makeDesktopBuild(vararg routes: String): UserBuild {
     return UserBuild(
         outcomes = listOf(SUCCESS),
         androidScreens = emptyList(),
-        desktopRoutes = listOf(
-            HISTORY_ROUTE,
-            "ProfileRoute",
-            SEARCH_ROUTE,
-        ),
+        desktopRoutes = routes.toList(),
     )
 }
 
@@ -62,4 +103,39 @@ fun makeAppPluginMissing(): List<String> {
         "user/app/AppComponent.kt:10: @StrataApp — только в модуле приложения: подключи к нему плагин " +
             "io.github.nakulov.strata.dagger.app",
     )
+}
+
+fun makeAddedScreen(): Map<String, String?> {
+    return mapOf(FILTER_SCREEN_PATH to FILTER_SCREEN_CODE, FILTER_ENTRY_PATH to makeFilterEntry(FILTER_ROUTE))
+}
+
+fun makeChangedRoute(): Map<String, String?> {
+    return mapOf(FILTER_ENTRY_PATH to makeFilterEntry(RECENT_ROUTE))
+}
+
+fun makeDeletedEntry(): Map<String, String?> {
+    return mapOf(FILTER_ENTRY_PATH to null)
+}
+
+fun makeDeletedScreen(): Map<String, String?> {
+    return mapOf(FILTER_SCREEN_PATH to null, FILTER_ENTRY_PATH to null)
+}
+
+fun makeForgottenViewModel(): List<String> {
+    return listOf(
+        "user/search/FilterScreen.kt:20: Экран с FilterViewModel не объявлен: добавь @ScreenEntry со " +
+            "screenEntry<…, FilterViewModel>()",
+    )
+}
+
+private fun makeFilterEntry(route: String): String {
+    return """package user.search
+
+import io.github.nakulov.strata.dagger.entry.ScreenEntry
+import io.github.nakulov.strata.dagger.entry.screenEntry
+import user.shared.PlainView
+
+@ScreenEntry
+internal val filterEntry = screenEntry<$route, PlainView, FilterViewModel>()
+"""
 }

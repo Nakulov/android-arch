@@ -174,7 +174,7 @@ ViewModel тестового проекта (PR 4):
   - [x] Приёмка
 - PR 5: экран без объявления останавливает сборку
   - [x] Задача 6: Забытая ViewModel
-  - [ ] Задача 7: Пересборка
+  - [x] Задача 7: Пересборка
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -2583,7 +2583,7 @@ internal class ScreenEntryProcessor(
 
 Код задачи 6 уже есть, поэтому шаги — как у нового кода. На процессоре без задачи 6 два случая с ошибкой падают с `UnexpectedBuildSuccess` — проверено при подготовке плана.
 
-- [ ] 1. Тест: экран добавлен → маршрут изменён → объявление удалено → повтор без правок → объявление возвращено → экран удалён
+- [x] 1. Тест: экран добавлен → маршрут изменён → объявление удалено → повтор без правок → объявление возвращено → экран удалён
 
   `TK/UserProjectSpec.kt`:
 ```diff
@@ -2784,7 +2784,7 @@ internal val filterEntry = screenEntry<$route, PlainView, FilterViewModel>()
 }
 ```
 
-- [ ] 2. Минимальный код: `TK/UserProject.kt`
+- [x] 2. Минимальный код: `TK/UserProject.kt`
 ```diff
  private const val ERROR_PREFIX = "e: "
 -private const val STRATA_APP = "@StrataApp"
@@ -2814,9 +2814,9 @@ internal val filterEntry = screenEntry<$route, PlainView, FilterViewModel>()
 -            .filter { line -> line.startsWith(ERROR_PREFIX) && STRATA_APP in line }
 +            .filter { line -> line.startsWith(ERROR_PREFIX) && text in line }
 ```
-- [ ] 3. Запустить `./gradlew :strata-dagger-gradle-test:test --tests '*UserProjectSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-dagger-gradle-test:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе: «Проверка забытого экрана работает и при пересборке»
+- [x] 3. Запустить `./gradlew :strata-dagger-gradle-test:test --tests '*UserProjectSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-dagger-gradle-test:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе: «Проверка забытого экрана работает и при пересборке»
 
 ### Приёмка
 - [ ] Запустить `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`

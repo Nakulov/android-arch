@@ -12,6 +12,7 @@ import io.kotest.matchers.shouldBe
 class UserProjectSpec : BehaviorSpec({
     val project = UserProject(directory = tempdir(), PROJECT_DIR)
     val wrongProject = UserProject(directory = tempdir(), PROJECT_DIR)
+    val rebuiltProject = UserProject(directory = tempdir(), PROJECT_DIR)
     val desktopProject = UserProject(directory = tempdir(), DESKTOP_PROJECT_DIR)
 
     withGivens(
@@ -49,9 +50,86 @@ class UserProjectSpec : BehaviorSpec({
     given(name = "приложение с плагином модуля экранов") {
         wrongProject.replaceAppPlugin()
         `when` {
-            val errors = wrongProject.findStrataErrors(listOf(DESKTOP_RUN))
+            val errors = wrongProject.findStrataErrors(listOf(DESKTOP_RUN), text = "@StrataApp")
             then {
                 errors shouldBe makeAppPluginMissing()
+            }
+        }
+    }
+
+    // Пересборка: все случаи ниже — подряд в одной папке, каждый начинается с результата предыдущего. KSP показывает
+    // процессору только изменённые файлы, поэтому на чистой сборке этих ошибок не увидеть.
+    withGivens(
+        nameFn = { case -> "пересборка: ${case.arg1}" },
+        case(
+            arg1 = "первая сборка",
+            arg2 = emptyMap(),
+            arg3 = makeDesktopBuild(HISTORY_ROUTE, SEARCH_ROUTE),
+        ),
+        case(
+            arg1 = "экран добавлен",
+            arg2 = makeAddedScreen(),
+            arg3 = makeDesktopBuild(
+                FILTER_ROUTE,
+                HISTORY_ROUTE,
+                SEARCH_ROUTE,
+            ),
+        ),
+        case(
+            arg1 = "маршрут объявления изменён",
+            arg2 = makeChangedRoute(),
+            arg3 = makeDesktopBuild(
+                HISTORY_ROUTE,
+                RECENT_ROUTE,
+                SEARCH_ROUTE,
+            ),
+        ),
+    ) { _, sources, expected ->
+        `when` {
+            rebuiltProject.replaceSources(sources)
+            val build = rebuiltProject.createBuild(listOf(DESKTOP_RUN))
+            then {
+                build shouldBe expected
+            }
+        }
+    }
+
+    withGivens(
+        nameFn = { case -> "пересборка: ${case.arg1}" },
+        case(arg1 = "объявление удалено, ViewModel осталась", arg2 = makeDeletedEntry()),
+        case(arg1 = "повтор без правок", arg2 = emptyMap()),
+    ) { _, sources ->
+        `when` {
+            rebuiltProject.replaceSources(sources)
+            val errors = rebuiltProject.findStrataErrors(listOf(DESKTOP_RUN), text = "@ScreenEntry")
+            then {
+                errors shouldBe makeForgottenViewModel()
+            }
+        }
+    }
+
+    withGivens(
+        nameFn = { case -> "пересборка после ошибки: ${case.arg1}" },
+        case(
+            arg1 = "объявление возвращено",
+            arg2 = makeAddedScreen(),
+            arg3 = makeDesktopBuild(
+                FILTER_ROUTE,
+                HISTORY_ROUTE,
+                SEARCH_ROUTE,
+            ),
+        ),
+        case(
+            arg1 = "экран удалён целиком",
+            arg2 = makeDeletedScreen(),
+            arg3 = makeDesktopBuild(HISTORY_ROUTE, SEARCH_ROUTE),
+        ),
+    ) { _, sources, expected ->
+        `when` {
+            rebuiltProject.replaceSources(sources)
+            val build = rebuiltProject.createBuild(listOf(DESKTOP_RUN))
+            then {
+                build shouldBe expected
             }
         }
     }

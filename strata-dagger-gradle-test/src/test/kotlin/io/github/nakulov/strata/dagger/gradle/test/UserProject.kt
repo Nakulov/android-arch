@@ -11,7 +11,6 @@ private const val ROUTE_PREFIX = "route: "
 private const val APP_PLUGIN = "io.github.nakulov.strata.dagger.app"
 private const val MODULE_PLUGIN = "io.github.nakulov.strata.dagger"
 private const val ERROR_PREFIX = "e: "
-private const val STRATA_APP = "@StrataApp"
 private const val SOURCES_DIR = "/kotlin/"
 
 // Исключение KT-TEST-6: настоящую сборку Gradle не подменить, а её вывод не сравнить целиком — в нём пути и время.
@@ -38,6 +37,18 @@ internal class UserProject(
         script.writeText(text.replace(APP_PLUGIN, MODULE_PLUGIN))
     }
 
+    // Правка исходников между сборками: путь от корня проекта → новый текст, null — удалить файл.
+    fun replaceSources(sources: Map<String, String?>) {
+        sources.forEach { (path, text) ->
+            val file = directory.resolve(path)
+            if (text == null) {
+                file.delete()
+            } else {
+                file.writeText(text)
+            }
+        }
+    }
+
     // Собирает проект. Аргументы — задачи, как в командной строке Gradle, и свойства `-P`.
     fun createBuild(arguments: List<String>): UserBuild {
         val result = createRunner(arguments).build()
@@ -50,13 +61,13 @@ internal class UserProject(
         )
     }
 
-    // Собирает проект, который не должен собраться. Возвращает только ошибки процессора Strata: рядом Dagger пишет
-    // свои — о том, что StrataAppModule не создан. Путь папки убран: она у каждого запуска своя.
-    fun findStrataErrors(arguments: List<String>): List<String> {
+    // Собирает проект, который не должен собраться. Возвращает только ошибки процессора Strata, их отличает text: рядом
+    // Dagger пишет свои — о том, что StrataAppModule не создан. Путь папки убран: она у каждого запуска своя.
+    fun findStrataErrors(arguments: List<String>, text: String): List<String> {
         val result = createRunner(arguments).buildAndFail()
         return result.output
             .lines()
-            .filter { line -> line.startsWith(ERROR_PREFIX) && STRATA_APP in line }
+            .filter { line -> line.startsWith(ERROR_PREFIX) && text in line }
             .map { line -> line.substringAfterLast(SOURCES_DIR) }
     }
 
