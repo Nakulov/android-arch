@@ -17,7 +17,7 @@ package io.github.nakulov.strata.dagger.app
  * @Component(modules = [StrataAppModule::class])
  * interface AppComponent {
  *
- *     fun mainStack(): StackFactory<MainStack>
+ *     fun getMainStack(): StackFactory<MainStack>
  * }
  * ```
  */

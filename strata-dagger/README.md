@@ -88,7 +88,7 @@ internal val foundItemEntry = screenEntry<FoundItemRoute, FoundItemParams, Found
 @Component(modules = [StrataAppModule::class])
 interface AppComponent {
 
-    fun mainStack(): StackFactory<MainStack>
+    fun getMainStack(): StackFactory<MainStack>
 }
 ```
 
@@ -96,7 +96,7 @@ interface AppComponent {
 
 ```kotlin
 private val screens: Screens by lazy {
-    appComponent.mainStack()
+    appComponent.getMainStack()
         .create()
         .screens
 }
@@ -106,7 +106,7 @@ private val screens: Screens by lazy {
 
 ```kotlin
 val screens = remember {
-    appComponent.mainStack()
+    appComponent.getMainStack()
         .create()
         .screens
 }

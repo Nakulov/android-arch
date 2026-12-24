@@ -25,7 +25,7 @@ fun makeResultsHolder(probe: PartsProbe, logger: StrataNavigationLogger): Naviga
 fun makeMainStack(probe: PartsProbe): StackFactory<MainStack> {
     return DaggerResultsAppComponent.factory()
         .create(probe)
-        .mainStack()
+        .getMainStack()
 }
 
 fun makeResultsRoute(): SearchRoute.Results {
