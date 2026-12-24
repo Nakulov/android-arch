@@ -22,7 +22,11 @@ internal class ProductViewModel
     ProductActions {
 
     override val viewState: StateFlow<ProductViewState> = viewStateOf(feature) { state ->
-        ProductViewState(product = state.product)
+        ProductViewState(
+            quantity = state.quantity,
+            canDecrease = state.canDecrease,
+            product = state.product,
+        )
     }
 
     override val actions: ProductActions
@@ -30,6 +34,14 @@ internal class ProductViewModel
 
     override fun onCreate() {
         feature.accept(ProductAction.Load)
+    }
+
+    override fun increase() {
+        feature.accept(ProductAction.Increase)
+    }
+
+    override fun decrease() {
+        feature.accept(ProductAction.Decrease)
     }
 
     override fun close() {

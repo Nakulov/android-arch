@@ -175,8 +175,8 @@
   - [x] Задача 9: «Назад» с карточки
   - [x] Приёмка
 - PR 8: на карточке выбирают количество
-  - [ ] Задача 10: Количество с сохранением
-  - [ ] Приёмка
+  - [x] Задача 10: Количество с сохранением
+  - [x] Приёмка
 - PR 9: товар заказывают с карточки
   - [ ] Задача 11: Заказ
   - [ ] Приёмка
@@ -2932,7 +2932,7 @@ internal class ProductRouter
 
 Порядок — как у нового кода: тест обращается к новым типам и на старом коде не компилируется.
 
-- [ ] 1. Тест: количество с нижней границей, сохранение и его JSON, кнопки на экране
+- [x] 1. Тест: количество с нижней границей, сохранение и его JSON, кнопки на экране
 
 **Создать `sample/dagger/catalog/src/desktopTest/kotlin/io/github/nakulov/strata/sample/dagger/catalog/product/feature/product/saving/ProductSaverSpec.kt`:**
 ```kotlin
@@ -3057,7 +3057,7 @@ const val PRODUCT_SAVED_RESOURCE = "catalog/product_saved.json"
      given(name = "«Назад» нажато на карточке") {
 ```
 
-- [ ] 2. Минимальный код: действия, правило нижней границы, сохранение и кнопки
+- [x] 2. Минимальный код: действия, правило нижней границы, сохранение и кнопки
 
 **Создать `sample/dagger/catalog/src/commonMain/kotlin/io/github/nakulov/strata/sample/dagger/catalog/product/feature/product/saving/ProductSaved.kt`:**
 ```kotlin
@@ -3151,7 +3151,7 @@ internal class ProductSaver : Saver<ProductState, ProductSaved>(serializer<Produ
 @@
              is ProductEffect.Loaded -> state.copy(product = effect.product)
 +            is ProductEffect.Increased -> state.copy(quantity = state.quantity + 1)
-+            is ProductEffect.Decreased -> decrease(state)
++            is ProductEffect.Decreased -> createDecreasedState(state)
 @@
 -            is ProductEffect.Loaded -> emptyList()
              is ProductEffect.Closed -> listOf(Reaction.Out(news = ProductNavigation.Closed))
@@ -3161,7 +3161,7 @@ internal class ProductSaver : Saver<ProductState, ProductSaved>(serializer<Produ
 +    saver = ProductSaver(),
  )
 +
-+private fun decrease(state: ProductState): ProductState {
++private fun createDecreasedState(state: ProductState): ProductState {
 +    if (!state.canDecrease) return state
 +    return state.copy(quantity = state.quantity - 1)
 +}
@@ -3238,14 +3238,14 @@ internal class ProductSaver : Saver<ProductState, ProductSaved>(serializer<Produ
      override fun close() {
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:dagger:catalog:desktopTest --tests '*Product*Spec*' --tests '*CatalogScreensSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:dagger:catalog:check` — `BUILD SUCCESSFUL`; падение — имя правила detekt или порог покрытия
-- [ ] 5. Коммит — тест и код вместе: «Количество на карточке переживает убийство процесса»
+- [x] 3. Запустить `./gradlew :sample:dagger:catalog:desktopTest --tests '*Product*Spec*' --tests '*CatalogScreensSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:dagger:catalog:check` — `BUILD SUCCESSFUL`; падение — имя правила detekt или порог покрытия
+- [x] 5. Коммит — тест и код вместе: «Количество на карточке переживает убийство процесса»
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: «+», «+», «−» показывают 2
-- [ ] Крайние случаи обработаны: при 1 «−» выключена, лишнее действие фича пропускает; товар в сохранённое не попадает
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: «+», «+», «−» показывают 2
+- [x] Крайние случаи обработаны: при 1 «−» выключена, лишнее действие фича пропускает; товар в сохранённое не попадает
 
 ## PR 9: товар заказывают с карточки
 **Объём:** экран `product` в модуле `catalog` — заказ и Snackbar; 14 файлов

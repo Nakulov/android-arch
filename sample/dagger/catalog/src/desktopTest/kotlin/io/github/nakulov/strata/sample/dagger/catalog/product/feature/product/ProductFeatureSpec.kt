@@ -35,22 +35,38 @@ class ProductFeatureSpec : BehaviorSpec({
     val feature = ProductFeature(ProductActor(ProductParams(id = MUG_ID), products))
 
     withGivens(
-        nameFn = { case -> "действие: ${case.arg1}" },
+        nameFn = { case -> "действия: ${case.arg1}" },
         case(
-            arg1 = ProductAction.Load,
+            arg1 = listOf(ProductAction.Load),
             arg2 = emptyList(),
             arg3 = ProductState(product = makeMug()),
         ),
         case(
-            arg1 = ProductAction.Close,
+            arg1 = listOf(ProductAction.Increase, ProductAction.Increase),
+            arg2 = emptyList(),
+            arg3 = ProductState(quantity = 3),
+        ),
+        case(
+            arg1 = listOf(ProductAction.Increase, ProductAction.Decrease),
+            arg2 = emptyList(),
+            arg3 = ProductState(quantity = 1),
+        ),
+        // Меньше одного не бывает: лишнее «−» фича пропускает.
+        case(
+            arg1 = listOf(ProductAction.Decrease),
+            arg2 = emptyList(),
+            arg3 = ProductState(quantity = 1),
+        ),
+        case(
+            arg1 = listOf(ProductAction.Close),
             arg2 = listOf(ProductNavigation.Closed),
             arg3 = ProductState(),
         ),
-    ) { action, expectedNews, expectedState ->
+    ) { actions, expectedNews, expectedState ->
         `when` {
             runTest {
                 feature.test(this) { news ->
-                    accept(action)
+                    actions.forEach { action -> accept(action) }
                     advanceUntilIdle()
                     newsConsumer(news)
                 }

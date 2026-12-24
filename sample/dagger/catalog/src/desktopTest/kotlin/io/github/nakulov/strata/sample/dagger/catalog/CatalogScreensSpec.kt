@@ -1,6 +1,8 @@
 package io.github.nakulov.strata.sample.dagger.catalog
 
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.runComposeUiTest
@@ -65,6 +67,25 @@ class CatalogScreensSpec : BehaviorSpec({
                 then {
                     onNodeWithText(MUG_DESCRIPTION).assertExists()
                     onNodeWithText(KETTLE_NAME).assertDoesNotExist()
+                }
+            }
+        }
+    }
+
+    given(name = "количество меняли на карточке") {
+        `when` {
+            runComposeUiTest {
+                setContent { StrataNavHost(holder) }
+                onNodeWithText(MUG_NAME).performClick()
+                waitForIdle()
+                onNodeWithText(DECREASE_TEXT).assertIsNotEnabled()
+                onNodeWithText(INCREASE_TEXT).performClick()
+                onNodeWithText(INCREASE_TEXT).performClick()
+                onNodeWithText(DECREASE_TEXT).performClick()
+                waitForIdle()
+                then {
+                    onNodeWithText(text = "2").assertExists()
+                    onNodeWithText(DECREASE_TEXT).assertIsEnabled()
                 }
             }
         }

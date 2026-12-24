@@ -4,5 +4,9 @@ import io.github.nakulov.strata.screen.view.ViewActions
 
 internal interface ProductActions : ViewActions {
 
+    fun increase()
+
+    fun decrease()
+
     fun close()
 }

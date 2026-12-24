@@ -8,5 +8,9 @@ internal sealed interface ProductEffect {
         val product: ProductModel,
     ) : ProductEffect
 
+    data object Increased : ProductEffect
+
+    data object Decreased : ProductEffect
+
     data object Closed : ProductEffect
 }
