@@ -15,7 +15,7 @@ internal class ProductRouter
 
     override fun onNavigation(news: ProductNavigation) {
         when (news) {
-            is ProductNavigation.Close -> navigator.execute(NavigationCommand.Pop())
+            is ProductNavigation.Closed -> navigator.execute(NavigationCommand.Pop())
         }
     }
 }

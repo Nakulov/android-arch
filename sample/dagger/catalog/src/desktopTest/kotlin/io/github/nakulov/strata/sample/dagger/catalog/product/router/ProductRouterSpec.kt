@@ -18,7 +18,7 @@ class ProductRouterSpec : BehaviorSpec({
 
     given(name = "карточка закрыта") {
         `when` {
-            router.onNavigation(ProductNavigation.Close)
+            router.onNavigation(ProductNavigation.Closed)
             then {
                 navigator.commands shouldBe listOf(NavigationCommand.Pop())
             }

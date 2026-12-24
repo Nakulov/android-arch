@@ -76,7 +76,7 @@ class CatalogScreensSpec : BehaviorSpec({
                 setContent { StrataNavHost(holder) }
                 onNodeWithText(MUG_NAME).performClick()
                 waitForIdle()
-                onNodeWithText(BACK).performClick()
+                onNodeWithText(BACK_TEXT).performClick()
                 waitForIdle()
                 then {
                     onNodeWithText(MUG_DESCRIPTION).assertDoesNotExist()

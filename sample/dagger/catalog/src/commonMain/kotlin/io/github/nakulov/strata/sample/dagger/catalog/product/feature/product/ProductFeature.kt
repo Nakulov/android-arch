@@ -20,10 +20,10 @@ internal class ProductFeature
             is ProductEffect.Closed -> state
         }
     },
-    postProcessor = { _, effect ->
+    preProcessor = { _, effect ->
         when (effect) {
             is ProductEffect.Loaded -> emptyList()
-            is ProductEffect.Closed -> listOf(Reaction.Out(news = ProductNavigation.Close))
+            is ProductEffect.Closed -> listOf(Reaction.Out(news = ProductNavigation.Closed))
         }
     },
 )

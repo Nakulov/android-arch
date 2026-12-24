@@ -4,5 +4,5 @@ import io.github.nakulov.strata.screen.news.NavigationNews
 
 internal sealed interface ProductNavigation : NavigationNews {
 
-    data object Close : ProductNavigation
+    data object Closed : ProductNavigation
 }

@@ -1,7 +1,9 @@
 package io.github.nakulov.strata.sample.dagger.catalog.product.feature.product
 
+import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
+import io.github.nakulov.kotestkit.withGivens
 import io.github.nakulov.strata.core.accept
 import io.github.nakulov.strata.core.test.test
 import io.github.nakulov.strata.sample.dagger.catalog.product.feature.product.model.ProductAction
@@ -32,36 +34,31 @@ class ProductFeatureSpec : BehaviorSpec({
     }
     val feature = ProductFeature(ProductActor(ProductParams(id = MUG_ID), products))
 
-    given(name = "товар загружен по номеру из params") {
+    withGivens(
+        nameFn = { case -> "действие: ${case.arg1}" },
+        case(
+            arg1 = ProductAction.Load,
+            arg2 = emptyList(),
+            arg3 = ProductState(product = makeMug()),
+        ),
+        case(
+            arg1 = ProductAction.Close,
+            arg2 = listOf(ProductNavigation.Closed),
+            arg3 = ProductState(),
+        ),
+    ) { action, expectedNews, expectedState ->
         `when` {
             runTest {
                 feature.test(this) { news ->
-                    accept(ProductAction.Load)
+                    accept(action)
                     advanceUntilIdle()
                     newsConsumer(news)
                 }
             }
             then {
-                verifySequence { newsConsumer(emptyList()) }
+                verifySequence { newsConsumer(expectedNews) }
                 feature.state
-                    .value shouldBe ProductState(product = makeMug())
-            }
-        }
-    }
-
-    given(name = "карточка закрыта") {
-        `when` {
-            runTest {
-                feature.test(this) { news ->
-                    accept(ProductAction.Close)
-                    advanceUntilIdle()
-                    newsConsumer(news)
-                }
-            }
-            then {
-                verifySequence { newsConsumer(listOf(ProductNavigation.Close)) }
-                feature.state
-                    .value shouldBe ProductState()
+                    .value shouldBe expectedState
             }
         }
     }
