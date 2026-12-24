@@ -14,9 +14,10 @@ import io.github.nakulov.strata.dagger.ksp.symbol.isUnresolved
 
 private const val SCREEN_DECLARATION = "io.github.nakulov.strata.dagger.entry.ScreenDeclaration"
 private const val RESULT_ROUTE = "io.github.nakulov.strata.navigation.ResultRoute"
-private const val NOT_SCREEN_ENTRY = "@ScreenEntry ставится на свойство верхнего уровня со значением screenEntry<…>(…)"
+private const val NOT_SCREEN_ENTRY =
+    "@ScreenEntry ставится на свойство верхнего уровня со значением createScreenEntry<…>(…)"
 
-// Читает объявление `screenEntry<Route, Params, View, ViewModel>(…)` в модель.
+// Читает объявление `createScreenEntry<Route, Params, View, ViewModel>(…)` в модель.
 internal class ScreenEntryReader {
 
     private val typesReader = ScreenTypesReader()

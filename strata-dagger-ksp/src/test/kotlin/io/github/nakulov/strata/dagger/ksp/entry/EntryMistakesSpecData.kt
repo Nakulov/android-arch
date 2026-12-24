@@ -71,7 +71,7 @@ object ItemsRoute : Route
 class ItemsView @Inject constructor() : ListView<String>()
 class ItemsViewModel @Inject constructor() : ListViewModel<String>()
 
-@ScreenEntry internal val itemsEntry = screenEntry<ItemsRoute, ItemsView, ItemsViewModel>()
+@ScreenEntry internal val itemsEntry = createScreenEntry<ItemsRoute, ItemsView, ItemsViewModel>()
 
 @Component(modules = [ItemsEntryModule::class])
 interface AppComponent {
@@ -81,7 +81,7 @@ interface AppComponent {
 
 fun makePrivateEntry(): String {
     return makeMistakenEntry(
-        code = "@ScreenEntry private val searchEntry = screenEntry<SearchRoute, SearchView, SearchViewModel>()",
+        code = "@ScreenEntry private val searchEntry = createScreenEntry<SearchRoute, SearchView, SearchViewModel>()",
     )
 }
 
@@ -181,7 +181,7 @@ fun makeChildViewStateError(): List<String> {
 
 fun makeScopedViewEntry(): String {
     return makeMistakenEntry(
-        code = """@ScreenEntry internal val searchEntry = screenEntry<SearchRoute, ScopedView, SearchViewModel>()
+        code = """@ScreenEntry internal val searchEntry = createScreenEntry<SearchRoute, ScopedView, SearchViewModel>()
         $SCOPED_VIEW_CODE""",
     )
 }
@@ -192,7 +192,7 @@ fun makeScopedViewError(): List<String> {
 
 fun makePrivateScopedEntry(): String {
     return makeMistakenEntry(
-        code = """@ScreenEntry private val searchEntry = screenEntry<SearchRoute, ScopedView, SearchViewModel>()
+        code = """@ScreenEntry private val searchEntry = createScreenEntry<SearchRoute, ScopedView, SearchViewModel>()
         $SCOPED_VIEW_CODE""",
     )
 }
@@ -227,7 +227,7 @@ private fun makeOtherPartEntry(
     actions: String,
 ): String {
     return makeMistakenEntry(
-        code = """@ScreenEntry internal val searchEntry = screenEntry<SearchRoute, OtherView, SearchViewModel>()
+        code = """@ScreenEntry internal val searchEntry = createScreenEntry<SearchRoute, OtherView, SearchViewModel>()
 
         class OtherState : ViewState
         interface OtherEvent : ViewNews
@@ -246,7 +246,7 @@ private fun makeOtherPartEntry(
 // Экран со своей ViewModel: состояние задаётся и у View, и у ViewModel.
 private fun makeStatesEntry(viewState: String, viewModelState: String): String {
     return makeEntryCode(
-        code = """@ScreenEntry internal val itemEntry = screenEntry<SearchRoute, ItemView, ItemViewModel>()
+        code = """@ScreenEntry internal val itemEntry = createScreenEntry<SearchRoute, ItemView, ItemViewModel>()
 
         class ListState<T> : ViewState
         open class BaseState : ViewState

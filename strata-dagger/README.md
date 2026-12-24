@@ -6,7 +6,7 @@
 
 ```kotlin
 @ScreenEntry
-internal val searchEntry = screenEntry<SearchRoute, SearchView, SearchViewModel>()
+internal val searchEntry = createScreenEntry<SearchRoute, SearchView, SearchViewModel>()
 ```
 
 По объявлению `strata-dagger-ksp` при сборке создаёт модуль Dagger. Имя модуля — из имени объявления:
@@ -70,7 +70,7 @@ ViewModel `NoNavigationRouter`.
 
 ```kotlin
 @ScreenEntry
-internal val foundItemEntry = screenEntry<FoundItemRoute, FoundItemParams, FoundItemView, FoundItemViewModel>(
+internal val foundItemEntry = createScreenEntry<FoundItemRoute, FoundItemParams, FoundItemView, FoundItemViewModel>(
     params = { route -> FoundItemParams(route.id) },
 )
 ```
@@ -151,7 +151,7 @@ interface SearchTestComponent {
 
 | Ошибка                                              | Что исправить                                                         |
 |-----------------------------------------------------|-----------------------------------------------------------------------|
-| `@ScreenEntry ставится на свойство верхнего уровня` | вынеси объявление из класса; его значение — `screenEntry<…>(…)`       |
+| `@ScreenEntry ставится на свойство верхнего уровня` | вынеси объявление из класса; его значение — `createScreenEntry<…>(…)` |
 | `Объявление экрана не может быть private`           | сделай его `internal`: его читает созданный код                       |
 | `SearchView не подходит к SearchViewModel`          | укажи View и ViewModel одни и те же состояние, события и действия     |
 | `Убери @ScreenScope с SearchView`                   | убери аннотацию: View создаётся заново при каждом повороте            |
