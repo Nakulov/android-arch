@@ -96,12 +96,12 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: Процессор может назвать только нужные ему Effect
-  - [ ] Задача 1: Одно имя параметра состояния в интерфейсах процессоров
-  - [ ] Задача 2: `ReactionProcessor` с командами `out` и `next`
-  - [ ] Задача 3: Короткая форма `createReactions { }`
-  - [ ] Задача 4: README ядра показывает новую запись
-  - [ ] Задача 5: Тестовые фичи на `createReactions { }`
-  - [ ] Приёмка
+  - [x] Задача 1: Одно имя параметра состояния в интерфейсах процессоров
+  - [x] Задача 2: `ReactionProcessor` с командами `out` и `next`
+  - [x] Задача 3: Короткая форма `createReactions { }`
+  - [x] Задача 4: README ядра показывает новую запись
+  - [x] Задача 5: Тестовые фичи на `createReactions { }`
+  - [x] Приёмка
 - PR 2: Примеры с контейнерами показывают новую запись
   - [ ] Задача 6: Вкладки
   - [ ] Задача 7: Список и элемент
@@ -128,7 +128,7 @@
 
 Тест: новый не нужен — меняется только имя параметра, поведение проверяет прежняя `FeatureSpec`.
 
-- [ ] 1. `PreProcessor.kt`: в примере KDoc `stateBefore` → `state` (строки 20 и 21), тег и сигнатура:
+- [x] 1. `PreProcessor.kt`: в примере KDoc `stateBefore` → `state` (строки 20 и 21), тег и сигнатура:
   ```kotlin
      * @param state состояние до изменения
      * @param effect что произошло
@@ -136,7 +136,7 @@
      */
     public fun process(state: STATE, effect: EFFECT): List<Reaction<ACTION, NEWS>>
   ```
-- [ ] 2. `PostProcessor.kt`: в примере KDoc `stateAfter` → `state` (строка 20), тег и сигнатура:
+- [x] 2. `PostProcessor.kt`: в примере KDoc `stateAfter` → `state` (строка 20), тег и сигнатура:
   ```kotlin
      * @param state состояние после изменения
      * @param effect что произошло
@@ -144,8 +144,8 @@
      */
     public fun process(state: STATE, effect: EFFECT): List<Reaction<ACTION, NEWS>>
   ```
-- [ ] 3. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`, снимок API не изменился
-- [ ] 4. Коммит
+- [x] 3. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`, снимок API не изменился
+- [x] 4. Коммит
 
 ### Задача 2: `ReactionProcessor` с командами `out` и `next`
 - Создать: `strata-core/src/commonMain/kotlin/io/github/nakulov/strata/core/processor/ReactionScope.kt` — команды реакции
@@ -155,7 +155,7 @@
 - Создать: `strata-core/src/commonTest/kotlin/io/github/nakulov/strata/core/processor/ReactionProcessorSpec.kt` — случаи `ReactionProcessor`
 - Изменить: `strata-core/api/android/strata-core.api`, `strata-core/api/desktop/strata-core.api` — порождённые
 
-- [ ] 1. Тест: `out` и `next` по порядку, реакция получает состояние; реакция без команд; Effect без реакции; общий тип вместе с наследником; повтор типа
+- [x] 1. Тест: `out` и `next` по порядку, реакция получает состояние; реакция без команд; Effect без реакции; общий тип вместе с наследником; повтор типа
 
   `TestEffect.kt`:
   ```kotlin
@@ -268,7 +268,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код: команды и процессор
+- [x] 2. Минимальный код: команды и процессор
 
   `ReactionScope.kt`:
   ```kotlin
@@ -411,10 +411,10 @@
       }
   }
   ````
-- [ ] 3. Запустить `./gradlew :strata-core:desktopTest --tests '*ReactionProcessorSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-core:updateLegacyAbi` — код выхода 0; в `strata-core/api/*/strata-core.api` добавились `ReactionProcessor`, `ReactionScope`, `ReactionScopeKt`
-- [ ] 5. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`, предупреждений о `ReactionProcessor.kt` нет
-- [ ] 6. Коммит — тест, код и снимки API вместе
+- [x] 3. Запустить `./gradlew :strata-core:desktopTest --tests '*ReactionProcessorSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-core:updateLegacyAbi` — код выхода 0; в `strata-core/api/*/strata-core.api` добавились `ReactionProcessor`, `ReactionScope`, `ReactionScopeKt`
+- [x] 5. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`, предупреждений о `ReactionProcessor.kt` нет
+- [x] 6. Коммит — тест, код и снимки API вместе
 
 ### Задача 3: Короткая форма `createReactions { }`
 - Создать: `strata-core/src/commonMain/kotlin/io/github/nakulov/strata/core/processor/ReactionBuilder.kt` — регистрация внутри блока
@@ -425,7 +425,7 @@
 - Создать: `strata-core/src/commonTest/kotlin/io/github/nakulov/strata/core/processor/CreateReactionsSpec.kt` — случаи `createReactions`
 - Изменить: `strata-core/api/android/strata-core.api`, `strata-core/api/desktop/strata-core.api` — порождённые
 
-- [ ] 1. Тест: названный Effect, не названный Effect, повтор `on`
+- [x] 1. Тест: названный Effect, не названный Effect, повтор `on`
 
   `CreateReactionsSpecData.kt`:
   ```kotlin
@@ -479,7 +479,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код: регистрация в блоке и создание процессора
+- [x] 2. Минимальный код: регистрация в блоке и создание процессора
 
   `ReactionBuilder.kt`:
   ````kotlin
@@ -564,7 +564,7 @@
       return processor
   }
   ````
-- [ ] 3. KDoc
+- [x] 3. KDoc
 
   `ReactionProcessor.kt`, раздел «Когда»:
   ```kotlin
@@ -606,26 +606,26 @@
    * }
    * ```
   ````
-- [ ] 4. Запустить `./gradlew :strata-core:desktopTest --tests '*CreateReactionsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-core:updateLegacyAbi` — код выхода 0, добавились `CreateReactionsKt` и `ReactionBuilder`; затем отдельно `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и снимки API вместе
+- [x] 4. Запустить `./gradlew :strata-core:desktopTest --tests '*CreateReactionsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-core:updateLegacyAbi` — код выхода 0, добавились `CreateReactionsKt` и `ReactionBuilder`; затем отдельно `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и снимки API вместе
 
 ### Задача 4: README ядра показывает новую запись
 - Изменить: `strata-core/README.md:13,51,54,69,103`
 
 Тест и проверки языка: не применимы — текст без логики.
 
-- [ ] 1. Строка 13 таблицы:
+- [x] 1. Строка 13 таблицы:
   ```markdown
   | `PreProcessor` / `PostProcessor` | Реакции на Effect до и после Reducer: `out(news)` наружу, `next(internal)` обратно в Actor |
   ```
-- [ ] 2. Строка 51 в примере `SearchFeature`, вместо `postProcessor = SearchPostProcessor,`:
+- [x] 2. Строка 51 в примере `SearchFeature`, вместо `postProcessor = SearchPostProcessor,`:
   ```kotlin
       postProcessor = createReactions {
           on<SearchEffect.Found> { _, _ -> out(SearchNews.Found) }
       },
   ```
-- [ ] 3. Новый раздел перед «## Соглашение: наследник только передаёт части»:
+- [x] 3. Новый раздел перед «## Соглашение: наследник только передаёт части»:
   ````markdown
   ## Реакции
 
@@ -650,15 +650,15 @@
   для `preProcessor`, и для `postProcessor`: разница только в состоянии, до или после Reducer. Нужный параметр
   проверьте сами, компилятор их не различает.
   ````
-- [ ] 4. Раздел «Доставка», пункт «Каждый Effect проходит PreProcessor → …»:
+- [x] 4. Раздел «Доставка», пункт «Каждый Effect проходит PreProcessor → …»:
   ```markdown
   - Каждый Effect проходит PreProcessor → Reducer → PostProcessor в одной корутине; `next` встаёт в конец очереди.
   ```
-- [ ] 5. Раздел «Ошибки», пункт «Общий сценарий „что-то пошло не так“»:
+- [x] 5. Раздел «Ошибки», пункт «Общий сценарий „что-то пошло не так“»:
   ```markdown
   - Общий сценарий «что-то пошло не так» — обычная News: PostProcessor вызывает `out(ShowError(error))`.
   ```
-- [ ] 6. Коммит
+- [x] 6. Коммит
 
 ### Задача 5: Тестовые фичи на `createReactions { }`
 - Изменить: `strata-screen/src/commonTest/kotlin/io/github/nakulov/strata/screen/fixture/feature/ScreenTestFeature.kt:4,20-25`
@@ -666,26 +666,26 @@
 
 Рефакторинг без изменения поведения: тест — прежние спеки обоих модулей, без правок. В обоих файлах импорт `io.github.nakulov.strata.core.processor.Reaction` → `io.github.nakulov.strata.core.processor.createReactions`.
 
-- [ ] 1. `ScreenTestFeature.kt`, параметр `postProcessor` целиком:
+- [x] 1. `ScreenTestFeature.kt`, параметр `postProcessor` целиком:
   ```kotlin
       postProcessor = createReactions {
           on<ScreenTestAction.Emit> { emit, _ -> out(emit.news) }
       },
   ```
-- [ ] 2. `SampleFeature.kt`, параметр `postProcessor` целиком:
+- [x] 2. `SampleFeature.kt`, параметр `postProcessor` целиком:
   ```kotlin
       postProcessor = createReactions {
           on<SampleAction.Emit> { emit, _ -> out(emit.news) }
       },
   ```
-- [ ] 3. Запустить `./gradlew :strata-screen:check :strata-screen-test:check --parallel` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит
+- [x] 3. Запустить `./gradlew :strata-screen:check :strata-screen-test:check --parallel` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `createReactions { }` и `ReactionProcessor` доступны, Effect без `on` не даёт реакций
-- [ ] Крайние случаи обработаны: реакция без команд, общий тип вместе с наследником, повтор типа
-- [ ] Документация: `strata-core/README.md` и KDoc описывают новую запись
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `createReactions { }` и `ReactionProcessor` доступны, Effect без `on` не даёт реакций
+- [x] Крайние случаи обработаны: реакция без команд, общий тип вместе с наследником, повтор типа
+- [x] Документация: `strata-core/README.md` и KDoc описывают новую запись
 
 ## PR 2: Примеры с контейнерами показывают новую запись
 **Объём:** `sample/tabs`, `sample/list-detail`, `sample/wizard` — процессоры; ≈ 9 файлов

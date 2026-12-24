@@ -1,7 +1,7 @@
 package io.github.nakulov.strata.screen.fixture.feature
 
 import io.github.nakulov.strata.core.Feature
-import io.github.nakulov.strata.core.processor.Reaction
+import io.github.nakulov.strata.core.processor.createReactions
 import io.github.nakulov.strata.core.saving.Saver
 import io.github.nakulov.strata.screen.news.ScreenNews
 
@@ -17,11 +17,8 @@ class ScreenTestFeature(
             is ScreenTestAction.Emit -> state
         }
     },
-    postProcessor = { _, effect ->
-        when (effect) {
-            is ScreenTestAction.Count -> emptyList()
-            is ScreenTestAction.Emit -> listOf(Reaction.Out(effect.news))
-        }
+    postProcessor = createReactions {
+        on<ScreenTestAction.Emit> { emit, _ -> out(emit.news) }
     },
     saver = saver,
 )
