@@ -13,11 +13,14 @@ import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
 import io.github.nakulov.strata.navigation.screen.Screens
 import io.github.nakulov.strata.navigation.test.testNavigationHolder
 import io.github.nakulov.strata.sample.dagger.catalog.main.router.CatalogRoute
+import io.github.nakulov.strata.sample.dagger.order.storage.api.OrderStorage
 import io.github.nakulov.strata.sample.dagger.products.api.ProductStorage
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.mockk.every
+import io.mockk.justRun
 import io.mockk.mockk
+import io.mockk.verifySequence
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -36,8 +39,11 @@ class CatalogScreensSpec : BehaviorSpec({
         every { getProducts() } returns makeProducts()
         every { getProduct(MUG_ID) } returns makeMug()
     }
+    val orders = mockk<OrderStorage> {
+        justRun { addOrder(any()) }
+    }
     val component = DaggerCatalogTestComponent.factory()
-        .create(products)
+        .create(products, orders)
     // Мок без заглушек: предупреждение держателя роняет тест.
     val holder = testNavigationHolder(
         Screens(component.screens()),
@@ -86,6 +92,23 @@ class CatalogScreensSpec : BehaviorSpec({
                 then {
                     onNodeWithText(text = "2").assertExists()
                     onNodeWithText(DECREASE_TEXT).assertIsEnabled()
+                }
+            }
+        }
+    }
+
+    given(name = "товар заказан на карточке") {
+        `when` {
+            runComposeUiTest {
+                setContent { StrataNavHost(holder) }
+                onNodeWithText(MUG_NAME).performClick()
+                waitForIdle()
+                onNodeWithText(ORDER_TEXT).performClick()
+                waitForIdle()
+                then {
+                    onNodeWithText(ORDERED_TEXT).assertExists()
+                    onNodeWithText(MUG_DESCRIPTION).assertExists()
+                    verifySequence { orders.addOrder(makeMugOrder()) }
                 }
             }
         }
