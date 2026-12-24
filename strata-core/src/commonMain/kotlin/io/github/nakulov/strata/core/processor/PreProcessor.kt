@@ -17,8 +17,8 @@ import io.github.nakulov.strata.core.news.News
  * ```
  * object SearchPreProcessor : PreProcessor<SearchState, SearchEffect, SearchAction, SearchNews> {
  *
- *     override fun process(stateBefore: SearchState, effect: SearchEffect): List<Reaction<SearchAction, SearchNews>> {
- *         val isFirstFound = effect is SearchEffect.Found && !stateBefore.hasResults
+ *     override fun process(state: SearchState, effect: SearchEffect): List<Reaction<SearchAction, SearchNews>> {
+ *         val isFirstFound = effect is SearchEffect.Found && !state.hasResults
  *         return if (isFirstFound) listOf(Reaction.Out(news = SearchNews.FirstFound)) else emptyList()
  *     }
  * }
@@ -34,9 +34,9 @@ public fun interface PreProcessor<in STATE, in EFFECT : Any, out ACTION : Action
     /**
      * Возвращает реакции на Effect.
      *
-     * @param stateBefore состояние до изменения
+     * @param state состояние до изменения
      * @param effect что произошло
      * @return реакции по порядку отправки; пустой список — реакции нет
      */
-    public fun process(stateBefore: STATE, effect: EFFECT): List<Reaction<ACTION, NEWS>>
+    public fun process(state: STATE, effect: EFFECT): List<Reaction<ACTION, NEWS>>
 }

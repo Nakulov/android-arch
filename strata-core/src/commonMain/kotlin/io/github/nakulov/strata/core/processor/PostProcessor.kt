@@ -17,7 +17,7 @@ import io.github.nakulov.strata.core.news.News
  * ```
  * object SearchPostProcessor : PostProcessor<SearchState, SearchEffect, SearchAction, SearchNews> {
  *
- *     override fun process(stateAfter: SearchState, effect: SearchEffect): List<Reaction<SearchAction, SearchNews>> {
+ *     override fun process(state: SearchState, effect: SearchEffect): List<Reaction<SearchAction, SearchNews>> {
  *         return when (effect) {
  *             is SearchEffect.Found -> emptyList()
  *             is SearchEffect.Failed -> listOf(Reaction.Out(news = SearchNews.ShowError))
@@ -36,9 +36,9 @@ public fun interface PostProcessor<in STATE, in EFFECT : Any, out ACTION : Actio
     /**
      * Возвращает реакции на Effect.
      *
-     * @param stateAfter состояние после изменения
+     * @param state состояние после изменения
      * @param effect что произошло
      * @return реакции по порядку отправки; пустой список — реакции нет
      */
-    public fun process(stateAfter: STATE, effect: EFFECT): List<Reaction<ACTION, NEWS>>
+    public fun process(state: STATE, effect: EFFECT): List<Reaction<ACTION, NEWS>>
 }

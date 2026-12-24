@@ -96,7 +96,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: Процессор может назвать только нужные ему Effect
-  - [ ] Задача 1: Одно имя параметра состояния в интерфейсах процессоров
+  - [x] Задача 1: Одно имя параметра состояния в интерфейсах процессоров
   - [ ] Задача 2: `ReactionProcessor` с командами `out` и `next`
   - [ ] Задача 3: Короткая форма `createReactions { }`
   - [ ] Задача 4: README ядра показывает новую запись
@@ -128,7 +128,7 @@
 
 Тест: новый не нужен — меняется только имя параметра, поведение проверяет прежняя `FeatureSpec`.
 
-- [ ] 1. `PreProcessor.kt`: в примере KDoc `stateBefore` → `state` (строки 20 и 21), тег и сигнатура:
+- [x] 1. `PreProcessor.kt`: в примере KDoc `stateBefore` → `state` (строки 20 и 21), тег и сигнатура:
   ```kotlin
      * @param state состояние до изменения
      * @param effect что произошло
@@ -136,7 +136,7 @@
      */
     public fun process(state: STATE, effect: EFFECT): List<Reaction<ACTION, NEWS>>
   ```
-- [ ] 2. `PostProcessor.kt`: в примере KDoc `stateAfter` → `state` (строка 20), тег и сигнатура:
+- [x] 2. `PostProcessor.kt`: в примере KDoc `stateAfter` → `state` (строка 20), тег и сигнатура:
   ```kotlin
      * @param state состояние после изменения
      * @param effect что произошло
@@ -144,8 +144,8 @@
      */
     public fun process(state: STATE, effect: EFFECT): List<Reaction<ACTION, NEWS>>
   ```
-- [ ] 3. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`, снимок API не изменился
-- [ ] 4. Коммит
+- [x] 3. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`, снимок API не изменился
+- [x] 4. Коммит
 
 ### Задача 2: `ReactionProcessor` с командами `out` и `next`
 - Создать: `strata-core/src/commonMain/kotlin/io/github/nakulov/strata/core/processor/ReactionScope.kt` — команды реакции
