@@ -1,7 +1,7 @@
 package io.github.nakulov.strata.sample.counter.picker.feature.picker
 
 import io.github.nakulov.strata.core.Feature
-import io.github.nakulov.strata.core.processor.Reaction
+import io.github.nakulov.strata.core.processor.createReactions
 import io.github.nakulov.strata.sample.counter.picker.feature.picker.model.CounterPickerAction
 import io.github.nakulov.strata.sample.counter.picker.feature.picker.model.CounterPickerState
 import io.github.nakulov.strata.sample.counter.picker.router.CounterPickerNavigation
@@ -14,9 +14,7 @@ internal class CounterPickerFeature :
         initialState = CounterPickerState(id = PICKED_ID),
         actor = CounterPickerActor(),
         reducer = { state, _ -> state },
-        postProcessor = { state, effect ->
-            when (effect) {
-                is CounterPickerAction.Pick -> listOf(Reaction.Out(CounterPickerNavigation.Picked(id = state.id)))
-            }
+        postProcessor = createReactions {
+            on<CounterPickerAction.Pick> { _, state -> out(CounterPickerNavigation.Picked(id = state.id)) }
         },
     )

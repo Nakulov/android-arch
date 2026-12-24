@@ -1,7 +1,7 @@
 package io.github.nakulov.strata.sample.payment.main.feature.payment
 
 import io.github.nakulov.strata.core.Feature
-import io.github.nakulov.strata.core.processor.Reaction
+import io.github.nakulov.strata.core.processor.createReactions
 import io.github.nakulov.strata.sample.payment.main.feature.payment.model.PaymentAction
 import io.github.nakulov.strata.sample.payment.main.router.PaymentNavigation
 
@@ -12,10 +12,8 @@ internal class PaymentFeature(
     initialState = orderId,
     actor = PaymentActor(),
     reducer = { state, _ -> state },
-    postProcessor = { state, effect ->
-        when (effect) {
-            is PaymentAction.Pay -> listOf(Reaction.Out(PaymentNavigation.Paid(orderId = state)))
-            is PaymentAction.Cancel -> listOf(Reaction.Out(PaymentNavigation.Cancelled))
-        }
+    postProcessor = createReactions {
+        on<PaymentAction.Pay> { _, state -> out(PaymentNavigation.Paid(orderId = state)) }
+        on<PaymentAction.Cancel> { _, _ -> out(PaymentNavigation.Cancelled) }
     },
 )

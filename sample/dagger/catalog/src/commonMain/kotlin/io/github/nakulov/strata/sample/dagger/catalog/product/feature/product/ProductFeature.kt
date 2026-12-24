@@ -1,7 +1,7 @@
 package io.github.nakulov.strata.sample.dagger.catalog.product.feature.product
 
 import io.github.nakulov.strata.core.Feature
-import io.github.nakulov.strata.core.processor.Reaction
+import io.github.nakulov.strata.core.processor.createReactions
 import io.github.nakulov.strata.sample.dagger.catalog.product.feature.product.model.ProductAction
 import io.github.nakulov.strata.sample.dagger.catalog.product.feature.product.model.ProductEffect
 import io.github.nakulov.strata.sample.dagger.catalog.product.feature.product.model.ProductState
@@ -26,17 +26,11 @@ internal class ProductFeature
             is ProductEffect.Closed -> state
         }
     },
-    preProcessor = { _, effect ->
-        when (effect) {
-            is ProductEffect.Closed -> listOf(Reaction.Out(news = ProductNavigation.Closed))
-            else -> emptyList()
-        }
+    preProcessor = createReactions {
+        on<ProductEffect.Closed> { _, _ -> out(ProductNavigation.Closed) }
     },
-    postProcessor = { _, effect ->
-        when (effect) {
-            is ProductEffect.Ordered -> listOf(Reaction.Out(news = ProductEvent.Ordered))
-            else -> emptyList()
-        }
+    postProcessor = createReactions {
+        on<ProductEffect.Ordered> { _, _ -> out(ProductEvent.Ordered) }
     },
     saver = ProductSaver(),
 )

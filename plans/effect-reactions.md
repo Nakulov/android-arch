@@ -108,13 +108,13 @@
   - [x] Задача 8: Мастер
   - [x] Приёмка
 - PR 3: Остальные примеры показывают новую запись
-  - [ ] Задача 9: Главный экран, выбор, оплата
-  - [ ] Задача 10: Счётчик
-  - [ ] Задача 11: Окна
-  - [ ] Задача 12: Sheet
-  - [ ] Задача 13: Палитра и сессия
-  - [ ] Задача 14: Магазин на Dagger
-  - [ ] Приёмка
+  - [x] Задача 9: Главный экран, выбор, оплата
+  - [x] Задача 10: Счётчик
+  - [x] Задача 11: Окна
+  - [x] Задача 12: Sheet
+  - [x] Задача 13: Палитра и сессия
+  - [x] Задача 14: Магазин на Dagger
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Nakulov/engineering-standards#460 — раскладка экрана в банке: процессор отдельным классом наследует `ReactionProcessor`
@@ -786,7 +786,7 @@
 - Изменить: `sample/picker/src/commonMain/kotlin/io/github/nakulov/strata/sample/picker/main/feature/picker/PickerFeature.kt:4,18-23`
 - Изменить: `sample/payment/src/commonMain/kotlin/io/github/nakulov/strata/sample/payment/main/feature/payment/PaymentFeature.kt:4,15-20`
 
-- [ ] 1. `HomeFeature.kt`:
+- [x] 1. `HomeFeature.kt`:
   ```kotlin
       postProcessor = createReactions {
           on<HomeAction.OpenItem> { openItem, state ->
@@ -797,61 +797,61 @@
           }
       },
   ```
-- [ ] 2. `PickerFeature.kt`:
+- [x] 2. `PickerFeature.kt`:
   ```kotlin
       postProcessor = createReactions {
           on<PickerAction.Pick> { pick, _ -> out(PickerNavigation.Picked(color = pick.color)) }
           on<PickerAction.Clear> { _, _ -> out(PickerNavigation.Cleared) }
       },
   ```
-- [ ] 3. `PaymentFeature.kt`:
+- [x] 3. `PaymentFeature.kt`:
   ```kotlin
       postProcessor = createReactions {
           on<PaymentAction.Pay> { _, state -> out(PaymentNavigation.Paid(orderId = state)) }
           on<PaymentAction.Cancel> { _, _ -> out(PaymentNavigation.Cancelled) }
       },
   ```
-- [ ] 4. Запустить `./gradlew :sample:home:check :sample:picker:check :sample:payment:check --parallel` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит
+- [x] 4. Запустить `./gradlew :sample:home:check :sample:picker:check :sample:payment:check --parallel` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит
 
 ### Задача 10: Счётчик
 - Изменить: `sample/counter/src/commonMain/kotlin/io/github/nakulov/strata/sample/counter/picker/feature/picker/CounterPickerFeature.kt:4,17-21`
 - Изменить: `sample/counter/src/commonMain/kotlin/io/github/nakulov/strata/sample/counter/main/feature/counter/CounterFeature.kt:4,17-23`
 
-- [ ] 1. `CounterPickerFeature.kt`:
+- [x] 1. `CounterPickerFeature.kt`:
   ```kotlin
           postProcessor = createReactions {
               on<CounterPickerAction.Pick> { _, state -> out(CounterPickerNavigation.Picked(id = state.id)) }
           },
   ```
-- [ ] 2. `CounterFeature.kt`:
+- [x] 2. `CounterFeature.kt`:
   ```kotlin
           postProcessor = createReactions {
               on<CounterAction.Save> { _, state -> out(CounterEvent.Saved(count = state.count)) }
               on<CounterAction.OpenPicker> { _, _ -> out(CounterNavigation.OpenPicker) }
           },
   ```
-- [ ] 3. Запустить `./gradlew :sample:counter:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит
+- [x] 3. Запустить `./gradlew :sample:counter:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит
 
 ### Задача 11: Окна
 - Изменить: `sample/windows/src/commonMain/kotlin/io/github/nakulov/strata/sample/windows/page/feature/page/PageFeature.kt:4,16-20`
 - Изменить: `sample/windows/src/commonMain/kotlin/io/github/nakulov/strata/sample/windows/dialog/feature/dialog/DialogFeature.kt:4,17-21`
 - Изменить: `sample/windows/src/commonMain/kotlin/io/github/nakulov/strata/sample/windows/main/feature/windows/WindowsFeature.kt:4,19-31`
 
-- [ ] 1. `PageFeature.kt`:
+- [x] 1. `PageFeature.kt`:
   ```kotlin
       postProcessor = createReactions {
           on<PageAction.OpenNext> { _, state -> out(PageNavigation.OpenPage(number = state.number + 1)) }
       },
   ```
-- [ ] 2. `DialogFeature.kt`:
+- [x] 2. `DialogFeature.kt`:
   ```kotlin
           postProcessor = createReactions {
               on<DialogAction.Close> { _, _ -> out(DialogNavigation.Closed) }
           },
   ```
-- [ ] 3. `WindowsFeature.kt`:
+- [x] 3. `WindowsFeature.kt`:
   ```kotlin
           postProcessor = createReactions {
               on<WindowsAction.ShowDialog> { _, _ -> out(WindowsNavigation.OpenDialog) }
@@ -859,39 +859,39 @@
               on<WindowsAction.OpenWindow> { _, _ -> out(WindowsNavigation.OpenWindow(number = FIRST_PAGE)) }
           },
   ```
-- [ ] 4. Запустить `./gradlew :sample:windows:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит
+- [x] 4. Запустить `./gradlew :sample:windows:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит
 
 ### Задача 12: Sheet
 - Изменить: `sample/sheet/src/commonMain/kotlin/io/github/nakulov/strata/sample/sheet/home/feature/home/SheetHomeFeature.kt:4,21-26`
 - Изменить: `sample/sheet/src/commonMain/kotlin/io/github/nakulov/strata/sample/sheet/counter/feature/sheet/SheetFeature.kt:4,20-25`
 
-- [ ] 1. `SheetHomeFeature.kt`:
+- [x] 1. `SheetHomeFeature.kt`:
   ```kotlin
           postProcessor = createReactions {
               on<SheetHomeAction.OpenSheet> { _, _ -> out(SheetHomeNavigation.OpenSheet) }
           },
   ```
-- [ ] 2. `SheetFeature.kt`:
+- [x] 2. `SheetFeature.kt`:
   ```kotlin
           postProcessor = createReactions {
               on<SheetAction.Finish> { _, state -> out(SheetNavigation.Finished(count = state.count)) }
           },
   ```
-- [ ] 3. Запустить `./gradlew :sample:sheet:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит
+- [x] 3. Запустить `./gradlew :sample:sheet:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит
 
 ### Задача 13: Палитра и сессия
 - Изменить: `sample/palette/src/commonMain/kotlin/io/github/nakulov/strata/sample/palette/main/feature/palette/PaletteFeature.kt:4,21-31`
 - Изменить: `sample/session/src/commonMain/kotlin/io/github/nakulov/strata/sample/session/main/feature/session/SessionFeature.kt:4,16-23`
 
-- [ ] 1. `PaletteFeature.kt`:
+- [x] 1. `PaletteFeature.kt`:
   ```kotlin
           postProcessor = createReactions {
               on<PaletteAction.OpenPicker> { _, state -> out(PaletteNavigation.OpenPicker(selected = state.color)) }
           },
   ```
-- [ ] 2. `SessionFeature.kt`:
+- [x] 2. `SessionFeature.kt`:
   ```kotlin
           postProcessor = createReactions {
               on<SessionAction.SignIn> { _, _ -> out(SessionNavigation.OpenHome) }
@@ -899,14 +899,14 @@
               on<SessionAction.Pay> { pay, _ -> out(SessionNavigation.OpenPayment(orderId = pay.orderId)) }
           },
   ```
-- [ ] 3. Запустить `./gradlew :sample:palette:check :sample:session:check --parallel` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит
+- [x] 3. Запустить `./gradlew :sample:palette:check :sample:session:check --parallel` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит
 
 ### Задача 14: Магазин на Dagger
 - Изменить: `sample/dagger/catalog/src/commonMain/kotlin/io/github/nakulov/strata/sample/dagger/catalog/product/feature/product/ProductFeature.kt:4,29-40`
 - Изменить: `sample/dagger/catalog/src/commonMain/kotlin/io/github/nakulov/strata/sample/dagger/catalog/main/feature/catalog/CatalogFeature.kt:4,24-30`
 
-- [ ] 1. `ProductFeature.kt`, оба процессора:
+- [x] 1. `ProductFeature.kt`, оба процессора:
   ```kotlin
       preProcessor = createReactions {
           on<ProductEffect.Closed> { _, _ -> out(ProductNavigation.Closed) }
@@ -915,22 +915,22 @@
           on<ProductEffect.Ordered> { _, _ -> out(ProductEvent.Ordered) }
       },
   ```
-- [ ] 2. `CatalogFeature.kt` (`emptyList()` в `initialState` остаётся — это данные):
+- [x] 2. `CatalogFeature.kt` (`emptyList()` в `initialState` остаётся — это данные):
   ```kotlin
       preProcessor = createReactions {
           on<CatalogEffect.ProductOpened> { opened, _ -> out(CatalogNavigation.OpenProduct(id = opened.id)) }
           on<CatalogEffect.OrdersOpened> { _, _ -> out(CatalogNavigation.OpenOrders) }
       },
   ```
-- [ ] 3. Запустить `./gradlew :sample:dagger:catalog:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит
+- [x] 3. Запустить `./gradlew :sample:dagger:catalog:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Запустить `! grep -rqE "core\.processor\.Reaction$" sample --include="*.kt"` — код выхода 0: в примерах нет процессоров со списком
-- [ ] Что даёт этот PR — проверено: все примеры называют только Effect с реакцией
-- [ ] Крайние случаи обработаны: прежние `*FeatureSpec` зелёные без правок
-- [ ] Критерии цели из «Обзора» — по пунктам
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Запустить `! grep -rqE "core\.processor\.Reaction$" sample --include="*.kt"` — код выхода 0: в примерах нет процессоров со списком
+- [x] Что даёт этот PR — проверено: все примеры называют только Effect с реакцией
+- [x] Крайние случаи обработаны: прежние `*FeatureSpec` зелёные без правок
+- [x] Критерии цели из «Обзора» — по пунктам
 
 ## Открыто
 - Нет
