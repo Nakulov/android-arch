@@ -15,7 +15,7 @@ internal class PickerFeature(
     initialState = PickerState(colors = COLORS, selected = selected),
     actor = PickerActor(),
     reducer = { state, _ -> state },
-    postProcessor = createReactions {
+    preProcessor = createReactions {
         on<PickerAction.Pick> { pick, _ -> out(PickerNavigation.Picked(color = pick.color)) }
         on<PickerAction.Clear> { _, _ -> out(PickerNavigation.Cleared) }
     },

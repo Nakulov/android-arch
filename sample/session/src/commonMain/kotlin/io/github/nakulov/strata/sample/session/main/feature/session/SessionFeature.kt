@@ -13,7 +13,7 @@ class SessionFeature :
         initialState = SessionState(isSignedIn = false, history = emptyList()),
         actor = SessionActor(),
         reducer = SessionReducer,
-        postProcessor = createReactions {
+        preProcessor = createReactions {
             on<SessionAction.SignIn> { _, _ -> out(SessionNavigation.OpenHome) }
             on<SessionAction.SignOut> { _, _ -> out(SessionNavigation.OpenLogin) }
             on<SessionAction.Pay> { pay, _ -> out(SessionNavigation.OpenPayment(orderId = pay.orderId)) }

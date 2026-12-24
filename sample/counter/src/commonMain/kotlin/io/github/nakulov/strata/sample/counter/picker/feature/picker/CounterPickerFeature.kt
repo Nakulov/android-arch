@@ -14,7 +14,7 @@ internal class CounterPickerFeature :
         initialState = CounterPickerState(id = PICKED_ID),
         actor = CounterPickerActor(),
         reducer = { state, _ -> state },
-        postProcessor = createReactions {
+        preProcessor = createReactions {
             on<CounterPickerAction.Pick> { _, state -> out(CounterPickerNavigation.Picked(id = state.id)) }
         },
     )

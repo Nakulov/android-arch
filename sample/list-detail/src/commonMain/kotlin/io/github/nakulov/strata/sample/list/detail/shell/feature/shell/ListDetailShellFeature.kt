@@ -14,7 +14,7 @@ internal class ListDetailShellFeature(
     initialState = ListDetailShellState(tabs = tabs),
     actor = ListDetailShellActor(),
     reducer = { state, _ -> state },
-    postProcessor = createReactions {
+    preProcessor = createReactions {
         on<ListDetailShellAction.Select> { select, _ -> out(ListDetailShellNavigation.SelectTab(tab = select.tab)) }
     },
 )

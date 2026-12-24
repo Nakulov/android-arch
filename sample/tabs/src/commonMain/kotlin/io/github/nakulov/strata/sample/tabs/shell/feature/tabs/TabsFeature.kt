@@ -14,7 +14,7 @@ internal class TabsFeature(
     initialState = TabsState(tabs = tabs),
     actor = TabsActor(),
     reducer = { state, _ -> state },
-    postProcessor = createReactions {
+    preProcessor = createReactions {
         on<TabsAction.Select> { select, _ -> out(TabsNavigation.SelectTab(tab = select.tab)) }
     },
 )

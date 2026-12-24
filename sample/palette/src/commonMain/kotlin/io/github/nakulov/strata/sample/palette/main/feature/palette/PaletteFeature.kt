@@ -18,7 +18,7 @@ internal class PaletteFeature :
                 is PaletteAction.OpenPicker -> state
             }
         },
-        postProcessor = createReactions {
+        preProcessor = createReactions {
             on<PaletteAction.OpenPicker> { _, state -> out(PaletteNavigation.OpenPicker(selected = state.color)) }
         },
     )

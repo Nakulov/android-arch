@@ -12,7 +12,7 @@ package io.github.nakulov.strata.dagger.stack
  * class MainActivity : ComponentActivity() {
  *
  *     private val screens: Screens by lazy {
- *         appComponent.mainStack()
+ *         appComponent.getMainStack()
  *             .create()
  *             .screens
  *     }

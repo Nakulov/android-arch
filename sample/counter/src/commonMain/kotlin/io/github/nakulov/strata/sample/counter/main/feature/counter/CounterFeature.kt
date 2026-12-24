@@ -14,9 +14,11 @@ internal class CounterFeature :
         initialState = CounterState(count = 0, visibilityLog = emptyList()),
         actor = CounterActor(),
         reducer = CounterReducer,
+        preProcessor = createReactions {
+            on<CounterAction.OpenPicker> { _, _ -> out(CounterNavigation.OpenPicker) }
+        },
         postProcessor = createReactions {
             on<CounterAction.Save> { _, state -> out(CounterEvent.Saved(count = state.count)) }
-            on<CounterAction.OpenPicker> { _, _ -> out(CounterNavigation.OpenPicker) }
         },
         saver = CounterSaver(),
     )

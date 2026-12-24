@@ -14,7 +14,7 @@ internal class ItemDetailFeature(
     initialState = ItemDetailState(id = id, count = 0),
     actor = ItemDetailActor(),
     reducer = ItemDetailReducer,
-    postProcessor = createReactions {
+    preProcessor = createReactions {
         on<ItemDetailAction.OpenSettings> { _, _ -> out(ItemDetailNavigation.OpenSettings) }
     },
     saver = ItemDetailSaver(),

@@ -9,5 +9,5 @@ import io.github.nakulov.strata.dagger.stack.StackFactory
 @Component(modules = [StrataAppModule::class])
 interface AppComponent {
 
-    fun mainStack(): StackFactory<MainStack>
+    fun getMainStack(): StackFactory<MainStack>
 }

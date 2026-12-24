@@ -16,7 +16,7 @@ internal class WindowsFeature :
         initialState = WindowsState(text = INITIAL_TEXT),
         actor = WindowsActor(),
         reducer = WindowsReducer,
-        postProcessor = createReactions {
+        preProcessor = createReactions {
             on<WindowsAction.ShowDialog> { _, _ -> out(WindowsNavigation.OpenDialog) }
             on<WindowsAction.OpenPage> { _, _ -> out(WindowsNavigation.OpenPage(number = FIRST_PAGE)) }
             on<WindowsAction.OpenWindow> { _, _ -> out(WindowsNavigation.OpenWindow(number = FIRST_PAGE)) }

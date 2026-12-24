@@ -72,7 +72,7 @@ import io.github.nakulov.strata.dagger.stack.StackFactory
 @StrataApp
 @Component(modules = [StrataAppModule::class])
 interface AppComponent {
-    fun mainStack(): StackFactory<MainStack>
+    fun getMainStack(): StackFactory<MainStack>
 }
 """
 
@@ -87,7 +87,7 @@ import io.github.nakulov.strata.dagger.stack.StackFactory
 @StrataApp
 @Component(modules = [StrataAppModule::class])
 interface AdminComponent {
-    fun mainStack(): StackFactory<MainStack>
+    fun getMainStack(): StackFactory<MainStack>
 }
 """
 
@@ -295,7 +295,7 @@ private fun makeAppCode(code: String): String {
         @StrataApp
         @Component(modules = [StrataAppModule::class])
         interface AppComponent {
-            fun mainStack(): StackFactory<MainStack>
+            fun getMainStack(): StackFactory<MainStack>
         }
 
         $code

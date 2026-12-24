@@ -14,7 +14,7 @@ internal class DialogFeature :
         initialState = DialogState(text = INITIAL_TEXT),
         actor = DialogActor(),
         reducer = { state, _ -> state },
-        postProcessor = createReactions {
+        preProcessor = createReactions {
             on<DialogAction.Close> { _, _ -> out(DialogNavigation.Closed) }
         },
     )
