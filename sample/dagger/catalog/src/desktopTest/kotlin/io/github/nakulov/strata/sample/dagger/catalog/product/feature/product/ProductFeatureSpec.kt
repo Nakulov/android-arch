@@ -39,9 +39,9 @@ class ProductFeatureSpec : BehaviorSpec({
         justRun { addOrder(any()) }
     }
     val actor = ProductActor(
-        params = ProductParams(id = MUG_ID),
-        products = products,
-        orders = orders,
+        ProductParams(id = MUG_ID),
+        products,
+        orders,
     )
     val feature = ProductFeature(actor)
 

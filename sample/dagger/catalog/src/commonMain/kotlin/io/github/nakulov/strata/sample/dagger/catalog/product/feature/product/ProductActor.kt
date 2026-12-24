@@ -33,14 +33,14 @@ internal class ProductActor
             flowOf(ProductEffect.Decreased)
         }
         on<ProductAction.Order>(Strategy.Sequential, errorFunction = { _ -> null }) { _, state ->
-            order(state.quantity)
+            createOrderEffects(state.quantity)
         }
         on<ProductAction.Close>(Strategy.Sequential, errorFunction = { _ -> null }) { _, _ ->
             flowOf(ProductEffect.Closed)
         }
     }
 
-    private fun order(quantity: Int): Flow<ProductEffect> {
+    private fun createOrderEffects(quantity: Int): Flow<ProductEffect> {
         val product = products.getProduct(params.id)
         orders.addOrder(OrderModel(productName = product.name, quantity = quantity))
         return flowOf(ProductEffect.Ordered)
