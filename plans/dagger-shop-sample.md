@@ -185,7 +185,7 @@
   - [x] Приёмка
 - PR 11: магазин запускается на desktop
   - [x] Задача 13: Реализация контракта
-  - [ ] Задача 14: Приложение для desktop
+  - [x] Задача 14: Приложение для desktop
   - [ ] Приёмка
 - PR 12: магазин запускается на Android
   - [ ] Задача 15: Пустые части Activity
@@ -3924,7 +3924,7 @@ fun createOrdersContract(): OrdersContract {
 - Изменить: `settings.gradle.kts` — новый модуль
 - Создать: `ShopAppSpec.kt`, `ShopAppSpecData.kt` — пути пользователя на настоящем графе
 
-- [ ] 1. Тест: карточка и «Назад», пустые «Заказы», «Чайник × 3»
+- [x] 1. Тест: карточка и «Назад», пустые «Заказы», «Чайник × 3»
 
 **Создать `sample/dagger/app-desktop/src/test/kotlin/io/github/nakulov/strata/sample/dagger/app/desktop/ShopAppSpec.kt`:**
 ```kotlin
@@ -4012,7 +4012,7 @@ const val ORDERS_TEXT = "Заказы"
 const val THREE_KETTLES_TEXT = "Чайник × 3"
 ```
 
-- [ ] 2. Минимальный код: граф приложения и окно
+- [x] 2. Минимальный код: граф приложения и окно
 
 **Изменить `settings.gradle.kts`:**
 ```diff
@@ -4157,9 +4157,9 @@ fun main() {
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:dagger:app-desktop:test --tests '*ShopAppSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:dagger:app-desktop:check` — `BUILD SUCCESSFUL`; падение — имя правила detekt или порог покрытия
-- [ ] 5. Коммит — тест и код вместе: «Магазин на Dagger для desktop»
+- [x] 3. Запустить `./gradlew :sample:dagger:app-desktop:test --tests '*ShopAppSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:dagger:app-desktop:check` — `BUILD SUCCESSFUL`; падение — имя правила detekt или порог покрытия
+- [x] 5. Коммит — тест и код вместе: «Магазин на Dagger для desktop»
 
 ### Приёмка
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
