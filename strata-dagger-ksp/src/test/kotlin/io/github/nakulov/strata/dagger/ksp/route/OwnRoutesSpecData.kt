@@ -40,6 +40,27 @@ fun makeThriceError(): List<String> {
     )
 }
 
+fun makeTwoRepeatsEntries(): String {
+    return makeEntries(
+        code = """$SEARCH_ENTRY
+        $PROMO_ENTRY
+        @ScreenEntry internal val itemEntry = screenEntry<ItemRoute, SearchView, SearchViewModel>()
+        @ScreenEntry internal val saleEntry = screenEntry<ItemRoute, SearchView, SearchViewModel>()
+
+        object ItemRoute : Route
+        """,
+    )
+}
+
+fun makeTwoRepeatsError(): List<String> {
+    return listOf(
+        COMPILATION_ERROR,
+        TWICE_TEXT,
+        "Source1.kt:14: Маршрут search.ItemRoute объявлен дважды: search.itemEntry и search.saleEntry. " +
+            "Оставь одно объявление",
+    )
+}
+
 // lateEntry читается вторым, хотя в файле стоит первым: до этого нет GeneratedRouter.
 fun makeLateEntries(): String {
     return makeEntries(

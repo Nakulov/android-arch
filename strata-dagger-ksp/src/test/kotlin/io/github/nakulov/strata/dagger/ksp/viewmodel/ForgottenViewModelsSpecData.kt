@@ -2,8 +2,14 @@ package io.github.nakulov.strata.dagger.ksp.viewmodel
 
 import io.github.nakulov.strata.dagger.ksp.COMPILATION_ERROR
 
+// Первая строка кода случая в makeModuleCode.
+private const val CODE_PLACE = "Source1.kt:11"
 private const val ITEM_FORGOTTEN =
     "Экран с ItemViewModel не объявлен: добавь @ScreenEntry со screenEntry<…, ItemViewModel>()"
+private const val ITEM_ERROR = "$CODE_PLACE: $ITEM_FORGOTTEN"
+private const val PROMO_FORGOTTEN =
+    "Экран с PromoViewModel не объявлен: добавь @ScreenEntry со screenEntry<…, PromoViewModel>()"
+private const val PRIVATE_ERROR = "$CODE_PLACE: Объявление экрана не может быть private: сделай его internal"
 
 const val VIEW_MODELS_CODE = """// search.ItemViewModel
 // search.SearchViewModel
@@ -16,7 +22,11 @@ fun makeForgotten(): String {
 }
 
 fun makeForgottenError(): List<String> {
-    return listOf(COMPILATION_ERROR, "Source1.kt:11: $ITEM_FORGOTTEN")
+    return listOf(COMPILATION_ERROR, ITEM_ERROR)
+}
+
+fun makeJakartaForgotten(): String {
+    return makeModuleCode(code = "class ItemViewModel @jakarta.inject.Inject constructor() : BaseViewModel()")
 }
 
 fun makeOpenForgotten(): String {
@@ -24,7 +34,7 @@ fun makeOpenForgotten(): String {
 }
 
 fun makeOpenForgottenError(): List<String> {
-    return listOf(COMPILATION_ERROR, "Source1.kt:11: $ITEM_FORGOTTEN. Если это базовый класс, убери @Inject")
+    return listOf(COMPILATION_ERROR, "$ITEM_ERROR. Если это базовый класс, убери @Inject")
 }
 
 fun makeForgottenChild(): String {
@@ -44,7 +54,7 @@ fun makeNestedForgotten(): String {
 }
 
 fun makeNestedForgottenError(): List<String> {
-    return listOf(COMPILATION_ERROR, "Source1.kt:11: $ITEM_FORGOTTEN")
+    return listOf(COMPILATION_ERROR, ITEM_ERROR)
 }
 
 fun makeTwoForgotten(): String {
@@ -58,8 +68,8 @@ fun makeTwoForgotten(): String {
 fun makeTwoForgottenErrors(): List<String> {
     return listOf(
         COMPILATION_ERROR,
-        "Source1.kt:11: $ITEM_FORGOTTEN",
-        "Source1.kt:12: Экран с PromoViewModel не объявлен: добавь @ScreenEntry со screenEntry<…, PromoViewModel>()",
+        ITEM_ERROR,
+        "Source1.kt:12: $PROMO_FORGOTTEN",
     )
 }
 
@@ -74,7 +84,7 @@ fun makeAbstractInjected(): String {
 fun makeAbstractInjectedError(): List<String> {
     return listOf(
         COMPILATION_ERROR,
-        "Source1.kt:11: @Inject is nonsense on the constructor of an abstract class",
+        "$CODE_PLACE: @Inject is nonsense on the constructor of an abstract class",
     )
 }
 
@@ -87,7 +97,24 @@ fun makeRejectedEntry(): String {
 }
 
 fun makeRejectedEntryError(): List<String> {
-    return listOf(COMPILATION_ERROR, "Source1.kt:11: Объявление экрана не может быть private: сделай его internal")
+    return listOf(COMPILATION_ERROR, PRIVATE_ERROR)
+}
+
+fun makeRejectedNearby(): String {
+    return makeModuleCode(
+        code = """@ScreenEntry private val itemEntry = screenEntry<SearchRoute, SearchView, ItemViewModel>()
+        class ItemViewModel @Inject constructor() : BaseViewModel()
+        class PromoViewModel @Inject constructor() : BaseViewModel()
+        """,
+    )
+}
+
+fun makeRejectedNearbyError(): List<String> {
+    return listOf(
+        COMPILATION_ERROR,
+        PRIVATE_ERROR,
+        "Source1.kt:13: $PROMO_FORGOTTEN",
+    )
 }
 
 fun makeUnresolvedNearby(): String {
@@ -99,7 +126,7 @@ fun makeUnresolvedNearby(): String {
 }
 
 fun makeUnresolvedNearbyError(): List<String> {
-    return listOf(COMPILATION_ERROR, "Source1.kt:11:76 Unresolved reference 'MissingViewModel'.")
+    return listOf(COMPILATION_ERROR, "$CODE_PLACE:76 Unresolved reference 'MissingViewModel'.")
 }
 
 fun makeLateViewModel(): String {

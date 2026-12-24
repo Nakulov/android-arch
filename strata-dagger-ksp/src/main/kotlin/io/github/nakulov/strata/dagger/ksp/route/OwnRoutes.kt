@@ -10,18 +10,20 @@ internal class OwnRoutes(
     private val logger: KSPLogger,
 ) {
 
-    private val routes = mutableListOf<RouteEntry>()
+    private val routeEntries = mutableListOf<RouteEntry>()
     private var duplicates = emptyMap<DuplicateRoute, KSPropertyDeclaration?>()
 
-    fun add(route: RouteEntry) {
-        routes += route
+    fun add(routeEntry: RouteEntry) {
+        routeEntries += routeEntry
     }
 
     // Вызывается в конце каждого прохода: объявление из прошлого прохода KSP показать уже не может и падает.
     // Ошибка — на втором объявлении: первое появилось раньше и, скорее всего, верное.
+    // Поиск свойства по имени в KSP помечен экспериментальным: другого способа найти в новом проходе объявление,
+    // прочитанное раньше, у него нет.
     @OptIn(KspExperimental::class)
     fun updateDuplicates(resolver: Resolver) {
-        duplicates = findDuplicateRoutes(routes).associateWith { duplicate ->
+        duplicates = findDuplicateRoutes(routeEntries).associateWith { duplicate ->
             val name = resolver.getKSNameFromString(duplicate.entries[1])
             resolver.getPropertyDeclarationByName(name, includeTopLevel = true)
         }

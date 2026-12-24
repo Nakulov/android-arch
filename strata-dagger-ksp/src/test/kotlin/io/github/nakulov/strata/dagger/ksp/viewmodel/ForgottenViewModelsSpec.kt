@@ -18,6 +18,11 @@ class ForgottenViewModelsSpec : BehaviorSpec({
             arg3 = makeForgottenError(),
         ),
         case(
+            arg1 = "с jakarta.inject.Inject без объявления",
+            arg2 = makeJakartaForgotten(),
+            arg3 = makeForgottenError(),
+        ),
+        case(
             arg1 = "open без объявления",
             arg2 = makeOpenForgotten(),
             arg3 = makeOpenForgottenError(),
@@ -53,6 +58,12 @@ class ForgottenViewModelsSpec : BehaviorSpec({
             arg1 = "в объявлении с ошибкой",
             arg2 = makeRejectedEntry(),
             arg3 = makeRejectedEntryError(),
+        ),
+        // Ошибка объявления не прячет забытую ViewModel другого экрана.
+        case(
+            arg1 = "без объявления, рядом private",
+            arg2 = makeRejectedNearby(),
+            arg3 = makeRejectedNearbyError(),
         ),
         case(
             arg1 = "без объявления, а в соседнем объявлении тип не найден",

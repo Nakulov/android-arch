@@ -9,28 +9,23 @@ const val SEARCH_ROUTE = "SearchRoute"
 const val FILTER_ROUTE = "FilterRoute"
 const val RECENT_ROUTE = "RecentRoute"
 private const val SUCCESS = "SUCCESS"
-private const val FILTER_ENTRY_PATH = "search/src/commonMain/kotlin/user/search/FilterEntry.kt"
-private const val FILTER_SCREEN_PATH = "search/src/commonMain/kotlin/user/search/FilterScreen.kt"
+private const val SEARCH_SOURCES = "search/src/commonMain/kotlin/user/search"
+private const val FILTER_ENTRY_PATH = "$SEARCH_SOURCES/FilterEntry.kt"
+private const val FILTER_ROUTE_PATH = "$SEARCH_SOURCES/filter/router/FilterRoute.kt"
+private const val RECENT_ROUTE_PATH = "$SEARCH_SOURCES/filter/router/RecentRoute.kt"
+private const val FILTER_VIEW_MODEL_PATH = "$SEARCH_SOURCES/filter/viewmodel/FilterViewModel.kt"
 
 // Второй экран модуля search. Маршрута два: объявление переключается с одного на другой.
-private const val FILTER_SCREEN_CODE = """package user.search
+private const val FILTER_VIEW_MODEL_CODE = """package user.search.filter.viewmodel
 
-import io.github.nakulov.strata.navigation.Route
 import io.github.nakulov.strata.screen.news.NoEvents
 import io.github.nakulov.strata.screen.news.NoNavigationRouter
 import io.github.nakulov.strata.screen.view.NoActions
 import io.github.nakulov.strata.screen.viewmodel.StrataViewModel
 import io.github.nakulov.strata.screen.viewmodel.viewStateOf
-import kotlinx.serialization.Serializable
 import user.shared.PlainViewState
 import user.shared.feature.plain.PlainFeature
 import javax.inject.Inject
-
-@Serializable
-data object FilterRoute : Route
-
-@Serializable
-data object RecentRoute : Route
 
 internal class FilterViewModel
 @Inject constructor(
@@ -106,7 +101,12 @@ fun makeAppPluginMissing(): List<String> {
 }
 
 fun makeAddedScreen(): Map<String, String?> {
-    return mapOf(FILTER_SCREEN_PATH to FILTER_SCREEN_CODE, FILTER_ENTRY_PATH to makeFilterEntry(FILTER_ROUTE))
+    return mapOf(
+        FILTER_ROUTE_PATH to makeRouteCode(FILTER_ROUTE),
+        RECENT_ROUTE_PATH to makeRouteCode(RECENT_ROUTE),
+        FILTER_VIEW_MODEL_PATH to FILTER_VIEW_MODEL_CODE,
+        FILTER_ENTRY_PATH to makeFilterEntry(FILTER_ROUTE),
+    )
 }
 
 fun makeChangedRoute(): Map<String, String?> {
@@ -118,14 +118,30 @@ fun makeDeletedEntry(): Map<String, String?> {
 }
 
 fun makeDeletedScreen(): Map<String, String?> {
-    return mapOf(FILTER_SCREEN_PATH to null, FILTER_ENTRY_PATH to null)
+    return mapOf(
+        FILTER_ROUTE_PATH to null,
+        RECENT_ROUTE_PATH to null,
+        FILTER_VIEW_MODEL_PATH to null,
+        FILTER_ENTRY_PATH to null,
+    )
 }
 
 fun makeForgottenViewModel(): List<String> {
     return listOf(
-        "user/search/FilterScreen.kt:20: Экран с FilterViewModel не объявлен: добавь @ScreenEntry со " +
-            "screenEntry<…, FilterViewModel>()",
+        "user/search/filter/viewmodel/FilterViewModel.kt:12: Экран с FilterViewModel не объявлен: добавь " +
+            "@ScreenEntry со screenEntry<…, FilterViewModel>()",
     )
+}
+
+private fun makeRouteCode(route: String): String {
+    return """package user.search.filter.router
+
+import io.github.nakulov.strata.navigation.Route
+import kotlinx.serialization.Serializable
+
+@Serializable
+data object $route : Route
+"""
 }
 
 private fun makeFilterEntry(route: String): String {
@@ -133,6 +149,8 @@ private fun makeFilterEntry(route: String): String {
 
 import io.github.nakulov.strata.dagger.entry.ScreenEntry
 import io.github.nakulov.strata.dagger.entry.screenEntry
+import user.search.filter.router.$route
+import user.search.filter.viewmodel.FilterViewModel
 import user.shared.PlainView
 
 @ScreenEntry

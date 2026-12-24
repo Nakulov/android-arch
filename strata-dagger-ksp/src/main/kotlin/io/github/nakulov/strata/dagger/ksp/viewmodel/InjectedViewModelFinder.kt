@@ -5,11 +5,14 @@ import com.google.devtools.ksp.isAbstract
 import com.google.devtools.ksp.processing.Resolver
 import com.google.devtools.ksp.symbol.KSClassDeclaration
 import com.google.devtools.ksp.symbol.KSDeclarationContainer
+import com.google.devtools.ksp.symbol.KSFunctionDeclaration
 import io.github.nakulov.strata.dagger.ksp.symbol.StrataTypes
 import io.github.nakulov.strata.dagger.ksp.symbol.findSuperClass
 import io.github.nakulov.strata.dagger.ksp.symbol.hasAnnotation
 
-private const val INJECT = "javax.inject.Inject"
+// Dagger принимает обе аннотации.
+private const val JAVAX_INJECT = "javax.inject.Inject"
+private const val JAKARTA_INJECT = "jakarta.inject.Inject"
 
 // Находит ViewModel модуля, которые создаёт Dagger. Без @Inject на конструкторе её собирают руками, а абстрактная —
 // база для других: объявлять их не нужно.
@@ -31,7 +34,11 @@ internal class InjectedViewModelFinder {
     private fun isInjectedViewModel(declaration: KSClassDeclaration): Boolean {
         val constructors = declaration.getConstructors()
         return !declaration.isAbstract() &&
-            constructors.any { constructor -> constructor.hasAnnotation(INJECT) } &&
+            constructors.any { constructor -> isInjected(constructor) } &&
             declaration.findSuperClass(StrataTypes.VIEW_MODEL) != null
+    }
+
+    private fun isInjected(constructor: KSFunctionDeclaration): Boolean {
+        return constructor.hasAnnotation(JAVAX_INJECT) || constructor.hasAnnotation(JAKARTA_INJECT)
     }
 }

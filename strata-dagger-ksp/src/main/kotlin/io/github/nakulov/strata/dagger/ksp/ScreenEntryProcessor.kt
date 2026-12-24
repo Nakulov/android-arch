@@ -115,7 +115,7 @@ internal class ScreenEntryProcessor(
         val names = EntryNames(entry.property)
         createEntryFile(entry, names).writeTo(codeGenerator, dependencies)
         createIndexFile(names.module, entry.routeEntry).writeTo(codeGenerator, dependencies)
-        ownScreens += IndexedScreen(module = names.module, route = entry.routeEntry)
+        ownScreens += IndexedScreen(module = names.module, routeEntry = entry.routeEntry)
         ownRoutes.add(entry.routeEntry)
         forgottenViewModels.addDeclared(entry.viewModel)
     }

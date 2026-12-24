@@ -44,6 +44,7 @@ internal class UserProject(
             if (text == null) {
                 file.delete()
             } else {
+                file.parentFile.mkdirs()
                 file.writeText(text)
             }
         }

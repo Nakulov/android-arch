@@ -3,6 +3,9 @@ package io.github.nakulov.strata.dagger.ksp.app
 import io.github.nakulov.strata.dagger.ksp.COMPILATION_ERROR
 import io.github.nakulov.strata.dagger.ksp.VIEW_MODEL_CODE
 
+private const val MODULES_REPEAT_TEXT =
+    "Маршрут search.SearchRoute объявлен дважды: promo.promoEntry и search.searchEntry. Оставь одно объявление"
+
 const val LIBRARY_CODE = """
 package search
 
@@ -100,6 +103,17 @@ import io.github.nakulov.strata.dagger.app.StrataApp
 interface AppComponent
 """
 
+const val OTHER_PACKAGE_BARE_APP_CODE = """
+package admin
+
+import dagger.Component
+import io.github.nakulov.strata.dagger.app.StrataApp
+
+@StrataApp
+@Component
+interface AdminComponent
+"""
+
 const val TWO_APPS_CODE = """
 package app
 
@@ -186,11 +200,11 @@ fun makeMissingType(): List<String> {
 }
 
 fun makeModulesRepeat(): List<String> {
-    return listOf(
-        COMPILATION_ERROR,
-        "Source0.kt:8: Маршрут search.SearchRoute объявлен дважды: promo.promoEntry и search.searchEntry. " +
-            "Оставь одно объявление",
-    )
+    return listOf(COMPILATION_ERROR, "Source0.kt:8: $MODULES_REPEAT_TEXT")
+}
+
+fun makeOneOfAppsRepeat(): List<List<String>> {
+    return listOf(makeModulesRepeat(), listOf(COMPILATION_ERROR, "Source1.kt:8: $MODULES_REPEAT_TEXT"))
 }
 
 fun makeRepeatedRouteApp(): String {
