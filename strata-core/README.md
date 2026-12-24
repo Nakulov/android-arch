@@ -10,7 +10,7 @@ Android, Compose и DI.
 | `Action` | Тип действий фичи — `sealed interface`; каждое действие — `Wish` (снаружи) или `Internal` (из Processor) |
 | `Actor` | По действию запускает обработчик и отдаёт поток Effect |
 | `Reducer` | `(State, Effect) -> State`, чистый |
-| `PreProcessor` / `PostProcessor` | Реакции на Effect до и после Reducer: `Out(news)` наружу, `Next(internal)` обратно в Actor |
+| `PreProcessor` / `PostProcessor` | Реакции на Effect до и после Reducer: `out(news)` наружу, `next(internal)` обратно в Actor |
 | `News` | Маркер сообщений фичи за её границу; тип News фичи — его наследник, другой тип не компилируется |
 | `Saver` | Что сохранить на случай убийства процесса, необязательный |
 
@@ -48,13 +48,38 @@ class SearchFeature(
     initialState = SearchState(),
     actor = actor,
     reducer = SearchReducer,
-    postProcessor = SearchPostProcessor,
+    postProcessor = createReactions {
+        on<SearchEffect.Found> { _, _ -> out(SearchNews.Found) }
+    },
     saver = SearchSaver,
 )
 ```
 
 Действию не нужны запросы и таймеры, а Effect — само действие, — обработчик готовый:
 `handle<FilterAction.Select>(PassThroughHandler())`.
+
+## Реакции
+
+Процессор называет только те Effect, на которые реагирует; остальные пропускаются. Короткий процессор пишется в
+конструкторе фичи через `createReactions { }`. Процессор со своим файлом, зависимостями или приватными методами —
+наследник `ReactionProcessor`:
+
+```kotlin
+object SearchPostProcessor : ReactionProcessor<SearchState, SearchEffect, SearchAction, SearchNews>() {
+
+    init {
+        on<SearchEffect.Found> { found, _ ->
+            if (found.results.isNotEmpty()) {
+                out(SearchNews.Found)
+            }
+        }
+    }
+}
+```
+
+`on` ловит класс Effect вместе с наследниками; подошли несколько — выполняются все, по порядку. Оба вида подходят и
+для `preProcessor`, и для `postProcessor`: разница только в состоянии, до или после Reducer. Нужный параметр
+проверьте сами, компилятор их не различает.
 
 ## Соглашение: наследник только передаёт части
 
@@ -66,7 +91,7 @@ class SearchFeature(
 
 - `feature.accept(wish)` — с любого потока; принимает только `Wish`: `Internal` не компилируется.
 - Действия идут по порядку и без потерь; до `start` ждут в очереди.
-- Каждый Effect проходит PreProcessor → Reducer → PostProcessor в одной корутине; `Next` встаёт в конец очереди.
+- Каждый Effect проходит PreProcessor → Reducer → PostProcessor в одной корутине; `next` встаёт в конец очереди.
 - Стратегия на обработчик: `Latest` отменяет выполняемое, `Sequential` — по очереди, `Merge` — параллельно.
 - `news` — для одного получателя; News до подписки ждут. Типы получателей ядро не знает: для экрана это `ScreenNews`
   из `strata-screen`.
@@ -100,7 +125,7 @@ on<SearchAction.Query>(Strategy.Latest, errorFunction = { error -> SearchEffect.
   делает.
 - Отмена корутины в `onError` не попадает; таймаут `withTimeout` внутри обработчика — ошибка, попадает.
 - Reducer и Processor не перехватываются: исключение там — баг чистого кода.
-- Общий сценарий «что-то пошло не так» — обычная News: PostProcessor отдаёт `Out(ShowError(error))`.
+- Общий сценарий «что-то пошло не так» — обычная News: PostProcessor вызывает `out(ShowError(error))`.
 
 ## Сохранение
 

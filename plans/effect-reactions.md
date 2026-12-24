@@ -99,7 +99,7 @@
   - [x] Задача 1: Одно имя параметра состояния в интерфейсах процессоров
   - [x] Задача 2: `ReactionProcessor` с командами `out` и `next`
   - [x] Задача 3: Короткая форма `createReactions { }`
-  - [ ] Задача 4: README ядра показывает новую запись
+  - [x] Задача 4: README ядра показывает новую запись
   - [ ] Задача 5: Тестовые фичи на `createReactions { }`
   - [ ] Приёмка
 - PR 2: Примеры с контейнерами показывают новую запись
@@ -615,17 +615,17 @@
 
 Тест и проверки языка: не применимы — текст без логики.
 
-- [ ] 1. Строка 13 таблицы:
+- [x] 1. Строка 13 таблицы:
   ```markdown
   | `PreProcessor` / `PostProcessor` | Реакции на Effect до и после Reducer: `out(news)` наружу, `next(internal)` обратно в Actor |
   ```
-- [ ] 2. Строка 51 в примере `SearchFeature`, вместо `postProcessor = SearchPostProcessor,`:
+- [x] 2. Строка 51 в примере `SearchFeature`, вместо `postProcessor = SearchPostProcessor,`:
   ```kotlin
       postProcessor = createReactions {
           on<SearchEffect.Found> { _, _ -> out(SearchNews.Found) }
       },
   ```
-- [ ] 3. Новый раздел перед «## Соглашение: наследник только передаёт части»:
+- [x] 3. Новый раздел перед «## Соглашение: наследник только передаёт части»:
   ````markdown
   ## Реакции
 
@@ -650,15 +650,15 @@
   для `preProcessor`, и для `postProcessor`: разница только в состоянии, до или после Reducer. Нужный параметр
   проверьте сами, компилятор их не различает.
   ````
-- [ ] 4. Раздел «Доставка», пункт «Каждый Effect проходит PreProcessor → …»:
+- [x] 4. Раздел «Доставка», пункт «Каждый Effect проходит PreProcessor → …»:
   ```markdown
   - Каждый Effect проходит PreProcessor → Reducer → PostProcessor в одной корутине; `next` встаёт в конец очереди.
   ```
-- [ ] 5. Раздел «Ошибки», пункт «Общий сценарий „что-то пошло не так“»:
+- [x] 5. Раздел «Ошибки», пункт «Общий сценарий „что-то пошло не так“»:
   ```markdown
   - Общий сценарий «что-то пошло не так» — обычная News: PostProcessor вызывает `out(ShowError(error))`.
   ```
-- [ ] 6. Коммит
+- [x] 6. Коммит
 
 ### Задача 5: Тестовые фичи на `createReactions { }`
 - Изменить: `strata-screen/src/commonTest/kotlin/io/github/nakulov/strata/screen/fixture/feature/ScreenTestFeature.kt:4,20-25`
