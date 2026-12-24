@@ -3151,7 +3151,7 @@ internal class ProductSaver : Saver<ProductState, ProductSaved>(serializer<Produ
 @@
              is ProductEffect.Loaded -> state.copy(product = effect.product)
 +            is ProductEffect.Increased -> state.copy(quantity = state.quantity + 1)
-+            is ProductEffect.Decreased -> decrease(state)
++            is ProductEffect.Decreased -> createDecreasedState(state)
 @@
 -            is ProductEffect.Loaded -> emptyList()
              is ProductEffect.Closed -> listOf(Reaction.Out(news = ProductNavigation.Closed))
@@ -3161,7 +3161,7 @@ internal class ProductSaver : Saver<ProductState, ProductSaved>(serializer<Produ
 +    saver = ProductSaver(),
  )
 +
-+private fun decrease(state: ProductState): ProductState {
++private fun createDecreasedState(state: ProductState): ProductState {
 +    if (!state.canDecrease) return state
 +    return state.copy(quantity = state.quantity - 1)
 +}
