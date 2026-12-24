@@ -164,8 +164,8 @@ ViewModel тестового проекта (PR 4):
   - [x] Задача 2: Таблица ошибок в README
   - [x] Приёмка
 - PR 2: повтор маршрута в одном модуле останавливает сборку
-  - [ ] Задача 3: Повтор маршрута в модуле
-  - [ ] Приёмка
+  - [x] Задача 3: Повтор маршрута в модуле
+  - [x] Приёмка
 - PR 3: повтор маршрута в разных модулях останавливает сборку приложения
   - [ ] Задача 4: Повтор маршрута между модулями
   - [ ] Приёмка
@@ -1035,7 +1035,7 @@ internal class ScreenEntryReader {
 - Создать: `KSPT/route/OwnRoutesSpec.kt`, `OwnRoutesSpecData.kt` — повторы в модуле
 - Изменить: `strata-dagger/README.md` — строка таблицы
 
-- [ ] 1. Падающий тест: два и три объявления, объявление с поздним типом, повтор рядом с другой ошибкой, одинаковые короткие имена
+- [x] 1. Падающий тест: два и три объявления, объявление с поздним типом, повтор рядом с другой ошибкой, одинаковые короткие имена
 
   `KSPT/route/OwnRoutesSpec.kt`:
 ```kotlin
@@ -1198,9 +1198,9 @@ private fun makeEntries(code: String): String {
 }
 ```
 
-- [ ] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests '*OwnRoutesSpec*'` — падает: 4 случая. У повторов — `expected:<["COMPILATION_ERROR", "Source1.kt:12: Маршрут search.SearchRoute объявлен дважды: …"]> but was:<["OK"]>`; рядом с `private` — `Missing elements from index 2`
+- [x] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests '*OwnRoutesSpec*'` — падает: 4 случая. У повторов — `expected:<["COMPILATION_ERROR", "Source1.kt:12: Маршрут search.SearchRoute объявлен дважды: …"]> but was:<["OK"]>`; рядом с `private` — `Missing elements from index 2`
 
-- [ ] 3. Минимальный код: маршрут в модели, поиск повторов, показ в конце
+- [x] 3. Минимальный код: маршрут в модели, поиск повторов, показ в конце
 
   `KSP/route/RouteEntry.kt`:
 ```kotlin
@@ -1347,18 +1347,18 @@ internal class OwnRoutes(
      }
 ```
 
-- [ ] 4. README, раздел «Ошибки сборки» — строка таблицы после «Убери @ScreenScope…»:
+- [x] 4. README, раздел «Ошибки сборки» — строка таблицы после «Убери @ScreenScope…»:
 ```markdown
 | `Маршрут search.SearchRoute объявлен дважды`        | оставь одно объявление: все они названы в тексте ошибки               |
 ```
-- [ ] 5. Запустить `./gradlew :strata-dagger-ksp:test --tests '*OwnRoutesSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 6. Запустить `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит — тест и код вместе: «Маршрут, объявленный в модуле дважды, останавливает сборку»
+- [x] 5. Запустить `./gradlew :strata-dagger-ksp:test --tests '*OwnRoutesSpec*'` — `BUILD SUCCESSFUL`
+- [x] 6. Запустить `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит — тест и код вместе: «Маршрут, объявленный в модуле дважды, останавливает сборку»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: второе объявление маршрута — ошибка на его строке
-- [ ] Крайние случаи обработаны: три объявления, объявление из позднего прохода, другая ошибка рядом, одинаковые короткие имена
+- [x] Запустить `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: второе объявление маршрута — ошибка на его строке
+- [x] Крайние случаи обработаны: три объявления, объявление из позднего прохода, другая ошибка рядом, одинаковые короткие имена
 
 ## PR 3: Повтор маршрута в разных модулях останавливает сборку приложения
 **Объём:** `strata-dagger` — поля указателя и снимок ABI; `strata-dagger-ksp` — указатели, приложение и спеки; README — абзац; ≈ 16 файлов

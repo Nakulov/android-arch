@@ -1,0 +1,43 @@
+package io.github.nakulov.strata.dagger.ksp.route
+
+import io.github.nakulov.kotestkit.case
+import io.github.nakulov.kotestkit.shouldReturnTest
+import io.github.nakulov.kotestkit.withGivens
+import io.github.nakulov.strata.dagger.ksp.SCREEN_CODE
+import io.github.nakulov.strata.dagger.ksp.fixture.compileEntry
+import io.github.nakulov.strata.dagger.ksp.makeCompiled
+import io.kotest.core.spec.style.BehaviorSpec
+
+class OwnRoutesSpec : BehaviorSpec({
+    withGivens(
+        nameFn = { case -> "объявления модуля: ${case.arg1}" },
+        case(
+            arg1 = "маршрут объявлен дважды",
+            arg2 = makeTwiceEntries(),
+            arg3 = makeTwiceError(),
+        ),
+        case(
+            arg1 = "маршрут объявлен трижды",
+            arg2 = makeThriceEntries(),
+            arg3 = makeThriceError(),
+        ),
+        case(
+            arg1 = "тип второго объявления создаёт другой процессор",
+            arg2 = makeLateEntries(),
+            arg3 = makeLateError(),
+        ),
+        // Ошибка одного объявления не прячет повтор маршрута у других.
+        case(
+            arg1 = "маршрут объявлен дважды, рядом private",
+            arg2 = makePrivateNearbyEntries(),
+            arg3 = makePrivateNearbyError(),
+        ),
+        case(
+            arg1 = "маршруты с одним именем в разных пакетах",
+            arg2 = makeSameNameEntries(),
+            arg3 = makeCompiled(),
+        ),
+    ) { _, entries, expected ->
+        shouldReturnTest(expected) { compileEntry(SCREEN_CODE, entries).outcome }
+    }
+})

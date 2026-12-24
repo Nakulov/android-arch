@@ -17,6 +17,7 @@ import io.github.nakulov.strata.dagger.ksp.code.createIndexFile
 import io.github.nakulov.strata.dagger.ksp.entry.EntryReading
 import io.github.nakulov.strata.dagger.ksp.entry.ScreenEntryModel
 import io.github.nakulov.strata.dagger.ksp.entry.ScreenEntryReader
+import io.github.nakulov.strata.dagger.ksp.route.OwnRoutes
 
 private const val SCREEN_ENTRY = "io.github.nakulov.strata.dagger.entry.ScreenEntry"
 private const val STRATA_APP = "io.github.nakulov.strata.dagger.app.StrataApp"
@@ -34,6 +35,7 @@ internal class ScreenEntryProcessor(
         logger,
         options,
     )
+    private val ownRoutes = OwnRoutes(logger)
     private val ownModules = mutableSetOf<ClassName>()
 
     // Объявления, из-за которых приложение ещё не собрано.
@@ -46,6 +48,7 @@ internal class ScreenEntryProcessor(
             .filterIsInstance<KSPropertyDeclaration>()
             .associateWith { property -> reader.read(property) }
         readings.forEach { (property, reading) -> applyReading(property, reading) }
+        ownRoutes.updateDuplicates(resolver)
         val unresolved = readings.filterValues { reading -> reading == EntryReading.Unresolved }
             .keys
             .toList()
@@ -67,7 +70,13 @@ internal class ScreenEntryProcessor(
 
     // Без этой ошибки пользователь увидел бы только сообщение Dagger, что StrataAppModule не найден.
     override fun finish() {
+        ownRoutes.reportDuplicates()
         blockingEntries.forEach { property -> logger.error(UNRESOLVED_ENTRY, property) }
+    }
+
+    // Вместо finish, когда ошибка уже есть: остальные ошибки модуля показываем за ту же сборку.
+    override fun onError() {
+        ownRoutes.reportDuplicates()
     }
 
     private fun applyReading(property: KSPropertyDeclaration, reading: EntryReading) {
@@ -87,6 +96,7 @@ internal class ScreenEntryProcessor(
         createEntryFile(entry, names).writeTo(codeGenerator, dependencies)
         createIndexFile(names.module).writeTo(codeGenerator, dependencies)
         ownModules += names.module
+        ownRoutes.add(entry.routeEntry)
     }
 
     private fun reportMistakes(property: KSPropertyDeclaration, messages: List<String>) {
