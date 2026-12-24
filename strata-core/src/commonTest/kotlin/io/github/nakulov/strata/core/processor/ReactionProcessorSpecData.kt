@@ -1,0 +1,35 @@
+package io.github.nakulov.strata.core.processor
+
+import io.github.nakulov.strata.core.fixture.FIRST_ID
+import io.github.nakulov.strata.core.fixture.SECOND_ID
+import io.github.nakulov.strata.core.fixture.TestAction
+import io.github.nakulov.strata.core.fixture.TestEffect
+import io.github.nakulov.strata.core.fixture.TestNews
+
+fun makeProcessor(): ReactionProcessor<Int, TestEffect, TestAction, TestNews> {
+    return object : ReactionProcessor<Int, TestEffect, TestAction, TestNews>() {
+
+        init {
+            on<TestEffect.Loaded> { loaded, state ->
+                out(TestNews(id = loaded.id))
+                out(TestNews(id = state))
+                next(TestAction.Reload)
+            }
+            on<TestEffect.Ignored> { _, _ ->
+                // Ни одной команды: так выглядит реакция, условие которой не выполнено.
+            }
+            on<TestEffect.Failed> { _, _ -> out(TestNews(id = FIRST_ID)) }
+            on<TestEffect.Failed.Network> { _, _ -> out(TestNews(id = SECOND_ID)) }
+        }
+    }
+}
+
+fun makeDuplicateProcessor(): ReactionProcessor<Int, TestEffect, TestAction, TestNews> {
+    return object : ReactionProcessor<Int, TestEffect, TestAction, TestNews>() {
+
+        init {
+            on<TestEffect.Failed> { _, _ -> out(TestNews(id = FIRST_ID)) }
+            on<TestEffect.Failed> { _, _ -> out(TestNews(id = SECOND_ID)) }
+        }
+    }
+}

@@ -97,7 +97,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: Процессор может назвать только нужные ему Effect
   - [x] Задача 1: Одно имя параметра состояния в интерфейсах процессоров
-  - [ ] Задача 2: `ReactionProcessor` с командами `out` и `next`
+  - [x] Задача 2: `ReactionProcessor` с командами `out` и `next`
   - [ ] Задача 3: Короткая форма `createReactions { }`
   - [ ] Задача 4: README ядра показывает новую запись
   - [ ] Задача 5: Тестовые фичи на `createReactions { }`
@@ -155,7 +155,7 @@
 - Создать: `strata-core/src/commonTest/kotlin/io/github/nakulov/strata/core/processor/ReactionProcessorSpec.kt` — случаи `ReactionProcessor`
 - Изменить: `strata-core/api/android/strata-core.api`, `strata-core/api/desktop/strata-core.api` — порождённые
 
-- [ ] 1. Тест: `out` и `next` по порядку, реакция получает состояние; реакция без команд; Effect без реакции; общий тип вместе с наследником; повтор типа
+- [x] 1. Тест: `out` и `next` по порядку, реакция получает состояние; реакция без команд; Effect без реакции; общий тип вместе с наследником; повтор типа
 
   `TestEffect.kt`:
   ```kotlin
@@ -268,7 +268,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код: команды и процессор
+- [x] 2. Минимальный код: команды и процессор
 
   `ReactionScope.kt`:
   ```kotlin
@@ -411,10 +411,10 @@
       }
   }
   ````
-- [ ] 3. Запустить `./gradlew :strata-core:desktopTest --tests '*ReactionProcessorSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-core:updateLegacyAbi` — код выхода 0; в `strata-core/api/*/strata-core.api` добавились `ReactionProcessor`, `ReactionScope`, `ReactionScopeKt`
-- [ ] 5. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`, предупреждений о `ReactionProcessor.kt` нет
-- [ ] 6. Коммит — тест, код и снимки API вместе
+- [x] 3. Запустить `./gradlew :strata-core:desktopTest --tests '*ReactionProcessorSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-core:updateLegacyAbi` — код выхода 0; в `strata-core/api/*/strata-core.api` добавились `ReactionProcessor`, `ReactionScope`, `ReactionScopeKt`
+- [x] 5. Запустить `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`, предупреждений о `ReactionProcessor.kt` нет
+- [x] 6. Коммит — тест, код и снимки API вместе
 
 ### Задача 3: Короткая форма `createReactions { }`
 - Создать: `strata-core/src/commonMain/kotlin/io/github/nakulov/strata/core/processor/ReactionBuilder.kt` — регистрация внутри блока

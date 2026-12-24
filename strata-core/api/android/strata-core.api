@@ -105,6 +105,20 @@ public final class io/github/nakulov/strata/core/processor/Reaction$Out : io/git
 	public fun toString ()Ljava/lang/String;
 }
 
+public class io/github/nakulov/strata/core/processor/ReactionProcessor : io/github/nakulov/strata/core/processor/PostProcessor, io/github/nakulov/strata/core/processor/PreProcessor {
+	public fun <init> ()V
+	public final fun process (Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
+	public final fun register (Lkotlin/reflect/KClass;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function1;)V
+}
+
+public final class io/github/nakulov/strata/core/processor/ReactionScope {
+	public final fun out (Lio/github/nakulov/strata/core/news/News;)V
+}
+
+public final class io/github/nakulov/strata/core/processor/ReactionScopeKt {
+	public static final fun next (Lio/github/nakulov/strata/core/processor/ReactionScope;Lio/github/nakulov/strata/core/action/Internal;)V
+}
+
 public abstract class io/github/nakulov/strata/core/saving/Saver {
 	public fun <init> (Lkotlinx/serialization/KSerializer;)V
 	public final fun getSerializer ()Lkotlinx/serialization/KSerializer;
