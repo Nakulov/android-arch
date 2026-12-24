@@ -111,7 +111,7 @@
   - [x] Задача 9: Главный экран, выбор, оплата
   - [x] Задача 10: Счётчик
   - [x] Задача 11: Окна
-  - [ ] Задача 12: Sheet
+  - [x] Задача 12: Sheet
   - [ ] Задача 13: Палитра и сессия
   - [ ] Задача 14: Магазин на Dagger
   - [ ] Приёмка
@@ -866,20 +866,20 @@
 - Изменить: `sample/sheet/src/commonMain/kotlin/io/github/nakulov/strata/sample/sheet/home/feature/home/SheetHomeFeature.kt:4,21-26`
 - Изменить: `sample/sheet/src/commonMain/kotlin/io/github/nakulov/strata/sample/sheet/counter/feature/sheet/SheetFeature.kt:4,20-25`
 
-- [ ] 1. `SheetHomeFeature.kt`:
+- [x] 1. `SheetHomeFeature.kt`:
   ```kotlin
           postProcessor = createReactions {
               on<SheetHomeAction.OpenSheet> { _, _ -> out(SheetHomeNavigation.OpenSheet) }
           },
   ```
-- [ ] 2. `SheetFeature.kt`:
+- [x] 2. `SheetFeature.kt`:
   ```kotlin
           postProcessor = createReactions {
               on<SheetAction.Finish> { _, state -> out(SheetNavigation.Finished(count = state.count)) }
           },
   ```
-- [ ] 3. Запустить `./gradlew :sample:sheet:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит
+- [x] 3. Запустить `./gradlew :sample:sheet:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит
 
 ### Задача 13: Палитра и сессия
 - Изменить: `sample/palette/src/commonMain/kotlin/io/github/nakulov/strata/sample/palette/main/feature/palette/PaletteFeature.kt:4,21-31`
