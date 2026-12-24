@@ -1,7 +1,7 @@
 package io.github.nakulov.strata.sample.list.detail.list.feature.list
 
 import io.github.nakulov.strata.core.Feature
-import io.github.nakulov.strata.core.processor.Reaction
+import io.github.nakulov.strata.core.processor.createReactions
 import io.github.nakulov.strata.sample.list.detail.api.model.ItemFilter
 import io.github.nakulov.strata.sample.list.detail.list.feature.list.model.ItemListAction
 import io.github.nakulov.strata.sample.list.detail.list.feature.list.model.ItemListState
@@ -22,12 +22,9 @@ internal class ItemListFeature(
     ),
     actor = ItemListActor(),
     reducer = ItemListReducer,
-    postProcessor = { _, effect ->
-        when (effect) {
-            is ItemListAction.OpenItem -> listOf(Reaction.Out(news = ItemListNavigation.OpenItem(id = effect.id)))
-            is ItemListAction.OpenFilter -> listOf(Reaction.Out(news = ItemListNavigation.OpenFilter))
-            is ItemListAction.ApplyFilter -> emptyList()
-        }
+    postProcessor = createReactions {
+        on<ItemListAction.OpenItem> { openItem, _ -> out(ItemListNavigation.OpenItem(id = openItem.id)) }
+        on<ItemListAction.OpenFilter> { _, _ -> out(ItemListNavigation.OpenFilter) }
     },
     saver = ItemListSaver(),
 )

@@ -1,7 +1,7 @@
 package io.github.nakulov.strata.sample.list.detail.filter.feature.filter
 
 import io.github.nakulov.strata.core.Feature
-import io.github.nakulov.strata.core.processor.Reaction
+import io.github.nakulov.strata.core.processor.createReactions
 import io.github.nakulov.strata.sample.list.detail.api.model.ItemFilter
 import io.github.nakulov.strata.sample.list.detail.filter.feature.filter.model.ItemFilterAction
 import io.github.nakulov.strata.sample.list.detail.filter.feature.filter.model.ItemFilterState
@@ -13,11 +13,7 @@ internal class ItemFilterFeature :
         initialState = ItemFilterState(filters = ItemFilter.entries),
         actor = ItemFilterActor(),
         reducer = { state, _ -> state },
-        postProcessor = { _, effect ->
-            when (effect) {
-                is ItemFilterAction.Select -> listOf(
-                    Reaction.Out(news = ItemFilterNavigation.Selected(filter = effect.filter)),
-                )
-            }
+        postProcessor = createReactions {
+            on<ItemFilterAction.Select> { select, _ -> out(ItemFilterNavigation.Selected(filter = select.filter)) }
         },
     )

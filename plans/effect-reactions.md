@@ -103,10 +103,10 @@
   - [x] Задача 5: Тестовые фичи на `createReactions { }`
   - [x] Приёмка
 - PR 2: Примеры с контейнерами показывают новую запись
-  - [ ] Задача 6: Вкладки
-  - [ ] Задача 7: Список и элемент
-  - [ ] Задача 8: Мастер
-  - [ ] Приёмка
+  - [x] Задача 6: Вкладки
+  - [x] Задача 7: Список и элемент
+  - [x] Задача 8: Мастер
+  - [x] Приёмка
 - PR 3: Остальные примеры показывают новую запись
   - [ ] Задача 9: Главный экран, выбор, оплата
   - [ ] Задача 10: Счётчик
@@ -697,27 +697,27 @@
 - Изменить: `sample/tabs/src/commonMain/kotlin/io/github/nakulov/strata/sample/tabs/page/feature/page/PageFeature.kt:4,22-28`
 - Изменить: `sample/tabs/src/commonMain/kotlin/io/github/nakulov/strata/sample/tabs/shell/feature/tabs/TabsFeature.kt:4,17-21`
 
-- [ ] 1. `NoteFeature.kt`:
+- [x] 1. `NoteFeature.kt`:
   ```kotlin
           postProcessor = createReactions {
               on<NoteAction.Close> { _, _ -> out(NoteNavigation.Closed) }
           },
   ```
-- [ ] 2. `PageFeature.kt` (функция `createOpenDeeper` остаётся):
+- [x] 2. `PageFeature.kt` (функция `createOpenDeeper` остаётся):
   ```kotlin
       postProcessor = createReactions {
           on<PageAction.OpenDeeper> { _, state -> out(createOpenDeeper(state)) }
           on<PageAction.OpenNote> { _, _ -> out(PageNavigation.OpenNote) }
       },
   ```
-- [ ] 3. `TabsFeature.kt`:
+- [x] 3. `TabsFeature.kt`:
   ```kotlin
       postProcessor = createReactions {
           on<TabsAction.Select> { select, _ -> out(TabsNavigation.SelectTab(tab = select.tab)) }
       },
   ```
-- [ ] 4. Запустить `./gradlew :sample:tabs:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит
+- [x] 4. Запустить `./gradlew :sample:tabs:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит
 
 ### Задача 7: Список и элемент
 - Изменить: `sample/list-detail/src/commonMain/kotlin/io/github/nakulov/strata/sample/list/detail/settings/feature/settings/ItemSettingsFeature.kt:4,17-21`
@@ -726,57 +726,57 @@
 - Изменить: `sample/list-detail/src/commonMain/kotlin/io/github/nakulov/strata/sample/list/detail/list/feature/list/ItemListFeature.kt:4,25-31`
 - Изменить: `sample/list-detail/src/commonMain/kotlin/io/github/nakulov/strata/sample/list/detail/filter/feature/filter/ItemFilterFeature.kt:4,16-22`
 
-- [ ] 1. `ItemSettingsFeature.kt`:
+- [x] 1. `ItemSettingsFeature.kt`:
   ```kotlin
           postProcessor = createReactions {
               on<ItemSettingsAction.Close> { _, _ -> out(ItemSettingsNavigation.Closed) }
           },
   ```
-- [ ] 2. `ListDetailShellFeature.kt`:
+- [x] 2. `ListDetailShellFeature.kt`:
   ```kotlin
       postProcessor = createReactions {
           on<ListDetailShellAction.Select> { select, _ -> out(ListDetailShellNavigation.SelectTab(tab = select.tab)) }
       },
   ```
-- [ ] 3. `ItemDetailFeature.kt`:
+- [x] 3. `ItemDetailFeature.kt`:
   ```kotlin
       postProcessor = createReactions {
           on<ItemDetailAction.OpenSettings> { _, _ -> out(ItemDetailNavigation.OpenSettings) }
       },
   ```
-- [ ] 4. `ItemListFeature.kt`:
+- [x] 4. `ItemListFeature.kt`:
   ```kotlin
       postProcessor = createReactions {
           on<ItemListAction.OpenItem> { openItem, _ -> out(ItemListNavigation.OpenItem(id = openItem.id)) }
           on<ItemListAction.OpenFilter> { _, _ -> out(ItemListNavigation.OpenFilter) }
       },
   ```
-- [ ] 5. `ItemFilterFeature.kt`:
+- [x] 5. `ItemFilterFeature.kt`:
   ```kotlin
           postProcessor = createReactions {
               on<ItemFilterAction.Select> { select, _ -> out(ItemFilterNavigation.Selected(filter = select.filter)) }
           },
   ```
-- [ ] 6. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит
+- [x] 6. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит
 
 ### Задача 8: Мастер
 - Изменить: `sample/wizard/src/commonMain/kotlin/io/github/nakulov/strata/sample/wizard/shell/feature/wizard/WizardFeature.kt:4,24-29`
 
-- [ ] 1. `WizardFeature.kt` (функция `createNextNavigation` остаётся):
+- [x] 1. `WizardFeature.kt` (функция `createNextNavigation` остаётся):
   ```kotlin
       postProcessor = createReactions {
           on<WizardAction.Next> { nextAction, state -> out(createNextNavigation(state, nextAction.from)) }
       },
   ```
-- [ ] 2. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`
-- [ ] 3. Коммит
+- [x] 2. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`
+- [x] 3. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Запустить `! grep -rqE "core\.processor\.Reaction$" sample/tabs/src sample/list-detail/src sample/wizard/src` — код выхода 0: процессоров со списком нет
-- [ ] Что даёт этот PR — проверено: примеры с контейнерами называют только Effect с реакцией
-- [ ] Крайние случаи обработаны: прежние `*FeatureSpec` зелёные без правок
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Запустить `! grep -rqE "core\.processor\.Reaction$" sample/tabs/src sample/list-detail/src sample/wizard/src` — код выхода 0: процессоров со списком нет
+- [x] Что даёт этот PR — проверено: примеры с контейнерами называют только Effect с реакцией
+- [x] Крайние случаи обработаны: прежние `*FeatureSpec` зелёные без правок
 
 ## PR 3: Остальные примеры показывают новую запись
 **Объём:** `sample/home`, `picker`, `payment`, `counter`, `windows`, `sheet`, `palette`, `session`, `dagger/catalog` — процессоры; ≈ 14 файлов

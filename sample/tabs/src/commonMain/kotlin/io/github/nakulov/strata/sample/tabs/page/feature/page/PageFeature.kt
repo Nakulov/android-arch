@@ -1,7 +1,7 @@
 package io.github.nakulov.strata.sample.tabs.page.feature.page
 
 import io.github.nakulov.strata.core.Feature
-import io.github.nakulov.strata.core.processor.Reaction
+import io.github.nakulov.strata.core.processor.createReactions
 import io.github.nakulov.strata.sample.tabs.page.feature.page.model.PageAction
 import io.github.nakulov.strata.sample.tabs.page.feature.page.model.PageState
 import io.github.nakulov.strata.sample.tabs.page.feature.page.saving.PageSaver
@@ -19,12 +19,9 @@ internal class PageFeature(
     ),
     actor = PageActor(),
     reducer = PageReducer,
-    postProcessor = { state, effect ->
-        when (effect) {
-            is PageAction.Increment -> emptyList()
-            is PageAction.OpenDeeper -> listOf(Reaction.Out(news = createOpenDeeper(state)))
-            is PageAction.OpenNote -> listOf(Reaction.Out(news = PageNavigation.OpenNote))
-        }
+    postProcessor = createReactions {
+        on<PageAction.OpenDeeper> { _, state -> out(createOpenDeeper(state)) }
+        on<PageAction.OpenNote> { _, _ -> out(PageNavigation.OpenNote) }
     },
     saver = PageSaver(),
 )
