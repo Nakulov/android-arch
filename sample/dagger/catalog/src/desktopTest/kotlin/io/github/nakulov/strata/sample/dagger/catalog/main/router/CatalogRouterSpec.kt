@@ -25,9 +25,9 @@ class CatalogRouterSpec : BehaviorSpec({
     }
     val navigator = RecordingNavigator()
     val router = CatalogRouter(
-        navigator = navigator,
-        orders = orders,
-        logger = mockk<StrataScreenLogger>(),
+        navigator,
+        orders,
+        mockk<StrataScreenLogger>(),
     )
 
     withGivens(
