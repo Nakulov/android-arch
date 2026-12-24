@@ -12,7 +12,7 @@ internal class PaymentFeature(
     initialState = orderId,
     actor = PaymentActor(),
     reducer = { state, _ -> state },
-    postProcessor = createReactions {
+    preProcessor = createReactions {
         on<PaymentAction.Pay> { _, state -> out(PaymentNavigation.Paid(orderId = state)) }
         on<PaymentAction.Cancel> { _, _ -> out(PaymentNavigation.Cancelled) }
     },

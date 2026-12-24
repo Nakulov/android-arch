@@ -22,7 +22,7 @@ internal class ItemListFeature(
     ),
     actor = ItemListActor(),
     reducer = ItemListReducer,
-    postProcessor = createReactions {
+    preProcessor = createReactions {
         on<ItemListAction.OpenItem> { openItem, _ -> out(ItemListNavigation.OpenItem(id = openItem.id)) }
         on<ItemListAction.OpenFilter> { _, _ -> out(ItemListNavigation.OpenFilter) }
     },

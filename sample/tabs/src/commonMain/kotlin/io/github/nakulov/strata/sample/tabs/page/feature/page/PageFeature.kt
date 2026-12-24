@@ -19,7 +19,7 @@ internal class PageFeature(
     ),
     actor = PageActor(),
     reducer = PageReducer,
-    postProcessor = createReactions {
+    preProcessor = createReactions {
         on<PageAction.OpenDeeper> { _, state -> out(createOpenDeeper(state)) }
         on<PageAction.OpenNote> { _, _ -> out(PageNavigation.OpenNote) }
     },

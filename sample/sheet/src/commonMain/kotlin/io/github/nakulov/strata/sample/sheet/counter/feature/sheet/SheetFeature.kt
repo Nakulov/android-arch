@@ -17,7 +17,7 @@ internal class SheetFeature :
                 is SheetAction.Finish -> state
             }
         },
-        postProcessor = createReactions {
+        preProcessor = createReactions {
             on<SheetAction.Finish> { _, state -> out(SheetNavigation.Finished(count = state.count)) }
         },
     )
