@@ -72,6 +72,10 @@ public abstract interface class io/github/nakulov/strata/core/log/StrataCoreLogg
 public abstract interface class io/github/nakulov/strata/core/news/News {
 }
 
+public final class io/github/nakulov/strata/core/processor/CreateReactionsKt {
+	public static final fun createReactions (Lkotlin/jvm/functions/Function1;)Lio/github/nakulov/strata/core/processor/ReactionProcessor;
+}
+
 public abstract interface class io/github/nakulov/strata/core/processor/PostProcessor {
 	public abstract fun process (Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
 }
@@ -103,6 +107,10 @@ public final class io/github/nakulov/strata/core/processor/Reaction$Out : io/git
 	public final fun getNews ()Lio/github/nakulov/strata/core/news/News;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/nakulov/strata/core/processor/ReactionBuilder {
+	public final fun getProcessor ()Lio/github/nakulov/strata/core/processor/ReactionProcessor;
 }
 
 public class io/github/nakulov/strata/core/processor/ReactionProcessor : io/github/nakulov/strata/core/processor/PostProcessor, io/github/nakulov/strata/core/processor/PreProcessor {

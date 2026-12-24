@@ -13,13 +13,16 @@ import io.github.nakulov.strata.core.news.News
  * ### Как работает
  * Функция чистая. Исключение не перехватывается и роняет приложение.
  *
+ * Процессор создаёт [createReactions], а в своём файле он наследует [ReactionProcessor]. Реализация интерфейса
+ * напрямую нужна, когда реакция не зависит от типа Effect.
+ *
  * ### Пример
  * ```
- * object SearchPreProcessor : PreProcessor<SearchState, SearchEffect, SearchAction, SearchNews> {
- *
- *     override fun process(state: SearchState, effect: SearchEffect): List<Reaction<SearchAction, SearchNews>> {
- *         val isFirstFound = effect is SearchEffect.Found && !state.hasResults
- *         return if (isFirstFound) listOf(Reaction.Out(news = SearchNews.FirstFound)) else emptyList()
+ * preProcessor = createReactions {
+ *     on<SearchEffect.Found> { _, state ->
+ *         if (!state.hasResults) {
+ *             out(SearchNews.FirstFound)
+ *         }
  *     }
  * }
  * ```

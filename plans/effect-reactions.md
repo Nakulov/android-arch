@@ -98,7 +98,7 @@
 - PR 1: Процессор может назвать только нужные ему Effect
   - [x] Задача 1: Одно имя параметра состояния в интерфейсах процессоров
   - [x] Задача 2: `ReactionProcessor` с командами `out` и `next`
-  - [ ] Задача 3: Короткая форма `createReactions { }`
+  - [x] Задача 3: Короткая форма `createReactions { }`
   - [ ] Задача 4: README ядра показывает новую запись
   - [ ] Задача 5: Тестовые фичи на `createReactions { }`
   - [ ] Приёмка
@@ -425,7 +425,7 @@
 - Создать: `strata-core/src/commonTest/kotlin/io/github/nakulov/strata/core/processor/CreateReactionsSpec.kt` — случаи `createReactions`
 - Изменить: `strata-core/api/android/strata-core.api`, `strata-core/api/desktop/strata-core.api` — порождённые
 
-- [ ] 1. Тест: названный Effect, не названный Effect, повтор `on`
+- [x] 1. Тест: названный Effect, не названный Effect, повтор `on`
 
   `CreateReactionsSpecData.kt`:
   ```kotlin
@@ -479,7 +479,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код: регистрация в блоке и создание процессора
+- [x] 2. Минимальный код: регистрация в блоке и создание процессора
 
   `ReactionBuilder.kt`:
   ````kotlin
@@ -564,7 +564,7 @@
       return processor
   }
   ````
-- [ ] 3. KDoc
+- [x] 3. KDoc
 
   `ReactionProcessor.kt`, раздел «Когда»:
   ```kotlin
@@ -606,9 +606,9 @@
    * }
    * ```
   ````
-- [ ] 4. Запустить `./gradlew :strata-core:desktopTest --tests '*CreateReactionsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-core:updateLegacyAbi` — код выхода 0, добавились `CreateReactionsKt` и `ReactionBuilder`; затем отдельно `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и снимки API вместе
+- [x] 4. Запустить `./gradlew :strata-core:desktopTest --tests '*CreateReactionsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-core:updateLegacyAbi` — код выхода 0, добавились `CreateReactionsKt` и `ReactionBuilder`; затем отдельно `./gradlew :strata-core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и снимки API вместе
 
 ### Задача 4: README ядра показывает новую запись
 - Изменить: `strata-core/README.md:13,51,54,69,103`
