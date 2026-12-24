@@ -188,7 +188,7 @@
   - [x] Задача 14: Приложение для desktop
   - [x] Приёмка
 - PR 12: магазин запускается на Android
-  - [ ] Задача 15: Пустые части Activity
+  - [x] Задача 15: Пустые части Activity
   - [ ] Задача 16: Приложение для Android
   - [ ] Задача 17: Магазин в README
   - [ ] Приёмка
@@ -4175,7 +4175,7 @@ fun main() {
 - Изменить: `settings.gradle.kts` — новый модуль
 - Создать: `LaunchViewSpec.kt`, `LaunchViewSpecData.kt`
 
-- [ ] 1. Тест: View рисует стек экранов
+- [x] 1. Тест: View рисует стек экранов
 
 **Создать `sample/dagger/launch/src/desktopTest/kotlin/io/github/nakulov/strata/sample/dagger/launch/main/view/LaunchViewSpec.kt`:**
 ```kotlin
@@ -4224,7 +4224,7 @@ fun makeStackSlot(): StackSlot {
 }
 ```
 
-- [ ] 2. Минимальный код: модуль и пустые части
+- [x] 2. Минимальный код: модуль и пустые части
 
 **Изменить `settings.gradle.kts`:**
 ```diff
@@ -4368,9 +4368,9 @@ class LaunchViewModel(
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:dagger:launch:desktopTest --tests '*LaunchViewSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:dagger:launch:check` — `BUILD SUCCESSFUL`; падение — имя правила detekt или порог покрытия
-- [ ] 5. Коммит — тест и код вместе: «Пустые части Activity магазина»
+- [x] 3. Запустить `./gradlew :sample:dagger:launch:desktopTest --tests '*LaunchViewSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:dagger:launch:check` — `BUILD SUCCESSFUL`; падение — имя правила detekt или порог покрытия
+- [x] 5. Коммит — тест и код вместе: «Пустые части Activity магазина»
 
 ### Задача 16: Приложение для Android
 - Создать: модуль `sample/dagger/app-android` — `ShopApplication` с графом и `LaunchActivity`
