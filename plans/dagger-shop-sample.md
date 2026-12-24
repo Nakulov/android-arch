@@ -189,7 +189,7 @@
   - [x] Приёмка
 - PR 12: магазин запускается на Android
   - [x] Задача 15: Пустые части Activity
-  - [ ] Задача 16: Приложение для Android
+  - [x] Задача 16: Приложение для Android
   - [ ] Задача 17: Магазин в README
   - [ ] Приёмка
 
@@ -4376,8 +4376,8 @@ class LaunchViewModel(
 - Создать: модуль `sample/dagger/app-android` — `ShopApplication` с графом и `LaunchActivity`
 - Изменить: `settings.gradle.kts` — новый модуль
 
-- [ ] 1. Тест: не применим — в модуле только сборка частей: экраны проверены в своих модулях, граф с теми же модулями Dagger — в `ShopAppSpec`; на устройстве — «После завершения»
-- [ ] 2. Код: граф, Application и Activity
+- [x] 1. Тест: не применим — в модуле только сборка частей: экраны проверены в своих модулях, граф с теми же модулями Dagger — в `ShopAppSpec`; на устройстве — «После завершения»
+- [x] 2. Код: граф, Application и Activity
 
 **Изменить `settings.gradle.kts`:**
 ```diff
@@ -4549,8 +4549,8 @@ class LaunchActivity :
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:dagger:app-android:check :sample:dagger:app-android:assembleDebug` — `BUILD SUCCESSFUL`; падение — имя правила detekt, Android lint или ошибка графа Dagger
-- [ ] 4. Коммит: «Магазин на Dagger для Android»
+- [x] 3. Запустить `./gradlew :sample:dagger:app-android:check :sample:dagger:app-android:assembleDebug` — `BUILD SUCCESSFUL`; падение — имя правила detekt, Android lint или ошибка графа Dagger
+- [x] 4. Коммит: «Магазин на Dagger для Android»
 
 ### Задача 17: Магазин в README
 - Изменить: `README.md:54` — что это за пример, как запустить, что теряется после убийства процесса
