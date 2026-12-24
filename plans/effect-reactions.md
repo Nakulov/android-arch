@@ -108,7 +108,7 @@
   - [x] Задача 8: Мастер
   - [x] Приёмка
 - PR 3: Остальные примеры показывают новую запись
-  - [ ] Задача 9: Главный экран, выбор, оплата
+  - [x] Задача 9: Главный экран, выбор, оплата
   - [ ] Задача 10: Счётчик
   - [ ] Задача 11: Окна
   - [ ] Задача 12: Sheet
@@ -786,7 +786,7 @@
 - Изменить: `sample/picker/src/commonMain/kotlin/io/github/nakulov/strata/sample/picker/main/feature/picker/PickerFeature.kt:4,18-23`
 - Изменить: `sample/payment/src/commonMain/kotlin/io/github/nakulov/strata/sample/payment/main/feature/payment/PaymentFeature.kt:4,15-20`
 
-- [ ] 1. `HomeFeature.kt`:
+- [x] 1. `HomeFeature.kt`:
   ```kotlin
       postProcessor = createReactions {
           on<HomeAction.OpenItem> { openItem, state ->
@@ -797,22 +797,22 @@
           }
       },
   ```
-- [ ] 2. `PickerFeature.kt`:
+- [x] 2. `PickerFeature.kt`:
   ```kotlin
       postProcessor = createReactions {
           on<PickerAction.Pick> { pick, _ -> out(PickerNavigation.Picked(color = pick.color)) }
           on<PickerAction.Clear> { _, _ -> out(PickerNavigation.Cleared) }
       },
   ```
-- [ ] 3. `PaymentFeature.kt`:
+- [x] 3. `PaymentFeature.kt`:
   ```kotlin
       postProcessor = createReactions {
           on<PaymentAction.Pay> { _, state -> out(PaymentNavigation.Paid(orderId = state)) }
           on<PaymentAction.Cancel> { _, _ -> out(PaymentNavigation.Cancelled) }
       },
   ```
-- [ ] 4. Запустить `./gradlew :sample:home:check :sample:picker:check :sample:payment:check --parallel` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит
+- [x] 4. Запустить `./gradlew :sample:home:check :sample:picker:check :sample:payment:check --parallel` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит
 
 ### Задача 10: Счётчик
 - Изменить: `sample/counter/src/commonMain/kotlin/io/github/nakulov/strata/sample/counter/picker/feature/picker/CounterPickerFeature.kt:4,17-21`
