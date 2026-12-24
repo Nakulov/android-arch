@@ -113,7 +113,7 @@
   - [x] Задача 11: Окна
   - [x] Задача 12: Sheet
   - [x] Задача 13: Палитра и сессия
-  - [ ] Задача 14: Магазин на Dagger
+  - [x] Задача 14: Магазин на Dagger
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -906,7 +906,7 @@
 - Изменить: `sample/dagger/catalog/src/commonMain/kotlin/io/github/nakulov/strata/sample/dagger/catalog/product/feature/product/ProductFeature.kt:4,29-40`
 - Изменить: `sample/dagger/catalog/src/commonMain/kotlin/io/github/nakulov/strata/sample/dagger/catalog/main/feature/catalog/CatalogFeature.kt:4,24-30`
 
-- [ ] 1. `ProductFeature.kt`, оба процессора:
+- [x] 1. `ProductFeature.kt`, оба процессора:
   ```kotlin
       preProcessor = createReactions {
           on<ProductEffect.Closed> { _, _ -> out(ProductNavigation.Closed) }
@@ -915,15 +915,15 @@
           on<ProductEffect.Ordered> { _, _ -> out(ProductEvent.Ordered) }
       },
   ```
-- [ ] 2. `CatalogFeature.kt` (`emptyList()` в `initialState` остаётся — это данные):
+- [x] 2. `CatalogFeature.kt` (`emptyList()` в `initialState` остаётся — это данные):
   ```kotlin
       preProcessor = createReactions {
           on<CatalogEffect.ProductOpened> { opened, _ -> out(CatalogNavigation.OpenProduct(id = opened.id)) }
           on<CatalogEffect.OrdersOpened> { _, _ -> out(CatalogNavigation.OpenOrders) }
       },
   ```
-- [ ] 3. Запустить `./gradlew :sample:dagger:catalog:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит
+- [x] 3. Запустить `./gradlew :sample:dagger:catalog:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит
 
 ### Приёмка
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
