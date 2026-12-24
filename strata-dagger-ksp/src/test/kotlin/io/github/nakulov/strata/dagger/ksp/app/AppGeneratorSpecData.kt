@@ -1,6 +1,7 @@
 package io.github.nakulov.strata.dagger.ksp.app
 
 import io.github.nakulov.strata.dagger.ksp.COMPILATION_ERROR
+import io.github.nakulov.strata.dagger.ksp.VIEW_MODEL_CODE
 
 const val LIBRARY_CODE = """
 package search
@@ -8,7 +9,7 @@ package search
 import io.github.nakulov.strata.dagger.entry.*
 
 @ScreenEntry internal val searchEntry = screenEntry<SearchRoute, SearchView, SearchViewModel>()
-"""
+$VIEW_MODEL_CODE"""
 
 const val PROMO_CODE = """
 package promo

@@ -1,6 +1,7 @@
 package io.github.nakulov.strata.dagger.ksp.entry
 
 import io.github.nakulov.strata.dagger.ksp.COMPILATION_ERROR
+import io.github.nakulov.strata.dagger.ksp.VIEW_MODEL_CODE
 
 private const val PRIVATE_TEXT = "Объявление экрана не может быть private: сделай его internal"
 private const val SCOPED_VIEW_TEXT =
@@ -183,7 +184,7 @@ fun makeAliasStateEntry(): String {
 }
 
 fun makeGeneratedStateEntry(): String {
-    return makeMistakenEntry(
+    return makeEntryCode(
         code = """@ScreenEntry internal val itemEntry = screenEntry<SearchRoute, ItemView, ItemViewModel>()
 
         class ItemView @Inject constructor() : StrataView<GeneratedState, NoEvents, NoActions>() {
@@ -229,8 +230,12 @@ private fun makeOtherPartEntry(
     )
 }
 
-// Без компонента приложения: иначе к ошибке объявления добавилась бы ошибка Dagger о ненайденном модуле экрана.
 private fun makeMistakenEntry(code: String): String {
+    return makeEntryCode(code = "$code\n$VIEW_MODEL_CODE")
+}
+
+// Без компонента приложения: иначе к ошибке объявления добавилась бы ошибка Dagger о ненайденном модуле экрана.
+private fun makeEntryCode(code: String): String {
     return """
         package search
 

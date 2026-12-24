@@ -1,6 +1,7 @@
 package io.github.nakulov.strata.dagger.ksp.route
 
 import io.github.nakulov.strata.dagger.ksp.COMPILATION_ERROR
+import io.github.nakulov.strata.dagger.ksp.VIEW_MODEL_CODE
 
 private const val SEARCH_ENTRY =
     "@ScreenEntry internal val searchEntry = screenEntry<SearchRoute, SearchView, SearchViewModel>()"
@@ -119,5 +120,6 @@ private fun makeEntries(code: String): String {
         import kotlinx.coroutines.flow.*
 
         $code
+        $VIEW_MODEL_CODE
     """
 }
