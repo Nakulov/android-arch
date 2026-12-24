@@ -21,7 +21,7 @@ internal class WizardFeature(
             is WizardAction.Next -> state
         }
     },
-    postProcessor = createReactions {
+    preProcessor = createReactions {
         on<WizardAction.Next> { nextAction, state -> out(createNextNavigation(state, nextAction.from)) }
     },
     saver = WizardSaver(),

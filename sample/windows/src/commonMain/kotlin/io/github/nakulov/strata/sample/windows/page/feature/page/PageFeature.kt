@@ -13,7 +13,7 @@ internal class PageFeature(
     initialState = PageState(number = number),
     actor = PageActor(),
     reducer = { state, _ -> state },
-    postProcessor = createReactions {
+    preProcessor = createReactions {
         on<PageAction.OpenNext> { _, state -> out(PageNavigation.OpenPage(number = state.number + 1)) }
     },
 )

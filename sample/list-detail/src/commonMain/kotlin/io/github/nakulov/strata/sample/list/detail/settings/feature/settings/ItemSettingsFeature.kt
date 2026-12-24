@@ -14,7 +14,7 @@ internal class ItemSettingsFeature :
         initialState = ItemSettingsState(title = TITLE),
         actor = ItemSettingsActor(),
         reducer = { state, _ -> state },
-        postProcessor = createReactions {
+        preProcessor = createReactions {
             on<ItemSettingsAction.Close> { _, _ -> out(ItemSettingsNavigation.Closed) }
         },
     )

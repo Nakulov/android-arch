@@ -13,7 +13,7 @@ internal class ItemFilterFeature :
         initialState = ItemFilterState(filters = ItemFilter.entries),
         actor = ItemFilterActor(),
         reducer = { state, _ -> state },
-        postProcessor = createReactions {
+        preProcessor = createReactions {
             on<ItemFilterAction.Select> { select, _ -> out(ItemFilterNavigation.Selected(filter = select.filter)) }
         },
     )

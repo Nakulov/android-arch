@@ -18,7 +18,7 @@ internal class SheetHomeFeature :
                 is SheetHomeAction.OpenSheet -> state
             }
         },
-        postProcessor = createReactions {
+        preProcessor = createReactions {
             on<SheetHomeAction.OpenSheet> { _, _ -> out(SheetHomeNavigation.OpenSheet) }
         },
         saver = SheetHomeSaver(),

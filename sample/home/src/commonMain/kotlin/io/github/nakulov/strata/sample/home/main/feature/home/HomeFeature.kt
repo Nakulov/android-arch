@@ -14,7 +14,7 @@ internal class HomeFeature(
     initialState = HomeState(items = items),
     actor = HomeActor(),
     reducer = { state, _ -> state },
-    postProcessor = createReactions {
+    preProcessor = createReactions {
         on<HomeAction.OpenItem> { openItem, state ->
             // first, а не find: id не из списка — ошибка в коде, молча она не проходит.
             val openedItem = state.items

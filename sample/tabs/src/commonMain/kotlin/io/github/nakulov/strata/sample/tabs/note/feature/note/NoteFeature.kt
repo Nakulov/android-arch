@@ -14,7 +14,7 @@ internal class NoteFeature :
         initialState = NoteState(text = NOTE),
         actor = NoteActor(),
         reducer = { state, _ -> state },
-        postProcessor = createReactions {
+        preProcessor = createReactions {
             on<NoteAction.Close> { _, _ -> out(NoteNavigation.Closed) }
         },
     )
