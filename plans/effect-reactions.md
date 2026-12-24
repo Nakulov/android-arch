@@ -106,7 +106,7 @@
   - [x] Задача 6: Вкладки
   - [x] Задача 7: Список и элемент
   - [x] Задача 8: Мастер
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 3: Остальные примеры показывают новую запись
   - [ ] Задача 9: Главный экран, выбор, оплата
   - [ ] Задача 10: Счётчик
@@ -773,10 +773,10 @@
 - [x] 3. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Запустить `! grep -rqE "core\.processor\.Reaction$" sample/tabs/src sample/list-detail/src sample/wizard/src` — код выхода 0: процессоров со списком нет
-- [ ] Что даёт этот PR — проверено: примеры с контейнерами называют только Effect с реакцией
-- [ ] Крайние случаи обработаны: прежние `*FeatureSpec` зелёные без правок
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Запустить `! grep -rqE "core\.processor\.Reaction$" sample/tabs/src sample/list-detail/src sample/wizard/src` — код выхода 0: процессоров со списком нет
+- [x] Что даёт этот PR — проверено: примеры с контейнерами называют только Effect с реакцией
+- [x] Крайние случаи обработаны: прежние `*FeatureSpec` зелёные без правок
 
 ## PR 3: Остальные примеры показывают новую запись
 **Объём:** `sample/home`, `picker`, `payment`, `counter`, `windows`, `sheet`, `palette`, `session`, `dagger/catalog` — процессоры; ≈ 14 файлов
