@@ -1,7 +1,7 @@
 package io.github.nakulov.strata.sample.session.main.feature.session
 
 import io.github.nakulov.strata.core.Feature
-import io.github.nakulov.strata.core.processor.Reaction
+import io.github.nakulov.strata.core.processor.createReactions
 import io.github.nakulov.strata.sample.session.main.feature.session.model.SessionAction
 import io.github.nakulov.strata.sample.session.main.feature.session.model.SessionState
 import io.github.nakulov.strata.sample.session.main.feature.session.saving.SessionSaver
@@ -13,13 +13,10 @@ class SessionFeature :
         initialState = SessionState(isSignedIn = false, history = emptyList()),
         actor = SessionActor(),
         reducer = SessionReducer,
-        postProcessor = { _, effect ->
-            when (effect) {
-                is SessionAction.SignIn -> listOf(Reaction.Out(news = SessionNavigation.OpenHome))
-                is SessionAction.SignOut -> listOf(Reaction.Out(news = SessionNavigation.OpenLogin))
-                is SessionAction.Pay -> listOf(Reaction.Out(SessionNavigation.OpenPayment(orderId = effect.orderId)))
-                else -> emptyList()
-            }
+        postProcessor = createReactions {
+            on<SessionAction.SignIn> { _, _ -> out(SessionNavigation.OpenHome) }
+            on<SessionAction.SignOut> { _, _ -> out(SessionNavigation.OpenLogin) }
+            on<SessionAction.Pay> { pay, _ -> out(SessionNavigation.OpenPayment(orderId = pay.orderId)) }
         },
         saver = SessionSaver(),
     )

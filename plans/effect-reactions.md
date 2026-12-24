@@ -112,7 +112,7 @@
   - [x] Задача 10: Счётчик
   - [x] Задача 11: Окна
   - [x] Задача 12: Sheet
-  - [ ] Задача 13: Палитра и сессия
+  - [x] Задача 13: Палитра и сессия
   - [ ] Задача 14: Магазин на Dagger
   - [ ] Приёмка
 
@@ -885,13 +885,13 @@
 - Изменить: `sample/palette/src/commonMain/kotlin/io/github/nakulov/strata/sample/palette/main/feature/palette/PaletteFeature.kt:4,21-31`
 - Изменить: `sample/session/src/commonMain/kotlin/io/github/nakulov/strata/sample/session/main/feature/session/SessionFeature.kt:4,16-23`
 
-- [ ] 1. `PaletteFeature.kt`:
+- [x] 1. `PaletteFeature.kt`:
   ```kotlin
           postProcessor = createReactions {
               on<PaletteAction.OpenPicker> { _, state -> out(PaletteNavigation.OpenPicker(selected = state.color)) }
           },
   ```
-- [ ] 2. `SessionFeature.kt`:
+- [x] 2. `SessionFeature.kt`:
   ```kotlin
           postProcessor = createReactions {
               on<SessionAction.SignIn> { _, _ -> out(SessionNavigation.OpenHome) }
@@ -899,8 +899,8 @@
               on<SessionAction.Pay> { pay, _ -> out(SessionNavigation.OpenPayment(orderId = pay.orderId)) }
           },
   ```
-- [ ] 3. Запустить `./gradlew :sample:palette:check :sample:session:check --parallel` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит
+- [x] 3. Запустить `./gradlew :sample:palette:check :sample:session:check --parallel` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит
 
 ### Задача 14: Магазин на Dagger
 - Изменить: `sample/dagger/catalog/src/commonMain/kotlin/io/github/nakulov/strata/sample/dagger/catalog/product/feature/product/ProductFeature.kt:4,29-40`
