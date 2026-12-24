@@ -184,9 +184,9 @@
   - [x] Задача 12: Контракт истории заказов
   - [x] Приёмка
 - PR 11: магазин запускается на desktop
-  - [ ] Задача 13: Реализация контракта
-  - [ ] Задача 14: Приложение для desktop
-  - [ ] Приёмка
+  - [x] Задача 13: Реализация контракта
+  - [x] Задача 14: Приложение для desktop
+  - [x] Приёмка
 - PR 12: магазин запускается на Android
   - [ ] Задача 15: Пустые части Activity
   - [ ] Задача 16: Приложение для Android
@@ -3873,7 +3873,7 @@ fun interface OrdersContract : ScreenContract<Unit>
 - Изменить: `sample/dagger/orders/build.gradle.kts` — зависимость от `orders-api`
 - Создать: `CreateOrdersContractSpec.kt`
 
-- [ ] 1. Тест: контракт отдаёт `OrdersRoute`
+- [x] 1. Тест: контракт отдаёт `OrdersRoute`
 
 **Создать `sample/dagger/orders/src/desktopTest/kotlin/io/github/nakulov/strata/sample/dagger/orders/CreateOrdersContractSpec.kt`:**
 ```kotlin
@@ -3892,7 +3892,7 @@ class CreateOrdersContractSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Минимальный код: функция контракта
+- [x] 2. Минимальный код: функция контракта
 
 **Изменить `sample/dagger/orders/build.gradle.kts`:**
 ```diff
@@ -3915,16 +3915,16 @@ fun createOrdersContract(): OrdersContract {
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:dagger:orders:desktopTest --tests '*CreateOrdersContractSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:dagger:orders:check` — `BUILD SUCCESSFUL`; падение — имя правила detekt или порог покрытия
-- [ ] 5. Коммит — тест и код вместе: «Контракт ведёт на историю заказов»
+- [x] 3. Запустить `./gradlew :sample:dagger:orders:desktopTest --tests '*CreateOrdersContractSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:dagger:orders:check` — `BUILD SUCCESSFUL`; падение — имя правила detekt или порог покрытия
+- [x] 5. Коммит — тест и код вместе: «Контракт ведёт на историю заказов»
 
 ### Задача 14: Приложение для desktop
 - Создать: модуль `sample/dagger/app-desktop` — окно магазина на `AppComponent`
 - Изменить: `settings.gradle.kts` — новый модуль
 - Создать: `ShopAppSpec.kt`, `ShopAppSpecData.kt` — пути пользователя на настоящем графе
 
-- [ ] 1. Тест: карточка и «Назад», пустые «Заказы», «Чайник × 3»
+- [x] 1. Тест: карточка и «Назад», пустые «Заказы», «Чайник × 3»
 
 **Создать `sample/dagger/app-desktop/src/test/kotlin/io/github/nakulov/strata/sample/dagger/app/desktop/ShopAppSpec.kt`:**
 ```kotlin
@@ -4012,7 +4012,7 @@ const val ORDERS_TEXT = "Заказы"
 const val THREE_KETTLES_TEXT = "Чайник × 3"
 ```
 
-- [ ] 2. Минимальный код: граф приложения и окно
+- [x] 2. Минимальный код: граф приложения и окно
 
 **Изменить `settings.gradle.kts`:**
 ```diff
@@ -4157,15 +4157,15 @@ fun main() {
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:dagger:app-desktop:test --tests '*ShopAppSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:dagger:app-desktop:check` — `BUILD SUCCESSFUL`; падение — имя правила detekt или порог покрытия
-- [ ] 5. Коммит — тест и код вместе: «Магазин на Dagger для desktop»
+- [x] 3. Запустить `./gradlew :sample:dagger:app-desktop:test --tests '*ShopAppSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:dagger:app-desktop:check` — `BUILD SUCCESSFUL`; падение — имя правила detekt или порог покрытия
+- [x] 5. Коммит — тест и код вместе: «Магазин на Dagger для desktop»
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: три пути пользователя проходят на настоящем `AppComponent`
-- [ ] Граф собран с `ProductsModule` и `OrderStorageModule`: хранилищам хватает библиотеки Dagger без процессора
-- [ ] Крайние случаи обработаны: «Заказы» до первого заказа показывают «Заказов пока нет»
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: три пути пользователя проходят на настоящем `AppComponent`
+- [x] Граф собран с `ProductsModule` и `OrderStorageModule`: хранилищам хватает библиотеки Dagger без процессора
+- [x] Крайние случаи обработаны: «Заказы» до первого заказа показывают «Заказов пока нет»
 
 ## PR 12: магазин запускается на Android
 **Объём:** модули `launch` и `app-android`, `settings.gradle.kts`, два README; 19 файлов
