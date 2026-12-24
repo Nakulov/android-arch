@@ -14,34 +14,38 @@ import io.kotest.core.spec.style.BehaviorSpec
 
 class ReactionProcessorSpec : BehaviorSpec({
     withGivens(
-        nameFn = { case -> "${case.arg1}, состояние ${case.arg2}" },
+        nameFn = { case -> "${case.arg2}, состояние ${case.arg3}" },
         case(
-            arg1 = TestEffect.Loaded(id = FIRST_ID),
-            arg2 = INITIAL_STATE,
-            arg3 = listOf(
+            arg1 = makeOrderedCommandsProcessor(),
+            arg2 = TestEffect.Loaded(id = FIRST_ID),
+            arg3 = INITIAL_STATE,
+            arg4 = listOf(
                 Reaction.Out(news = TestNews(id = FIRST_ID)),
                 Reaction.Out(news = TestNews(id = INITIAL_STATE)),
                 Reaction.Next(action = TestAction.Reload),
             ),
         ),
         case(
-            arg1 = TestEffect.Ignored,
-            arg2 = INITIAL_STATE,
-            arg3 = emptyList(),
+            arg1 = makeNoCommandsProcessor(),
+            arg2 = TestEffect.Ignored,
+            arg3 = INITIAL_STATE,
+            arg4 = emptyList(),
         ),
         case(
-            arg1 = TestEffect.Skipped,
-            arg2 = INITIAL_STATE,
-            arg3 = emptyList(),
+            arg1 = makeOrderedCommandsProcessor(),
+            arg2 = TestEffect.Skipped,
+            arg3 = INITIAL_STATE,
+            arg4 = emptyList(),
         ),
         case(
-            arg1 = TestEffect.Failed.Network,
-            arg2 = INITIAL_STATE,
-            arg3 = listOf(Reaction.Out(news = TestNews(id = FIRST_ID)), Reaction.Out(news = TestNews(id = SECOND_ID))),
+            arg1 = makeParentAndChildProcessor(),
+            arg2 = TestEffect.Failed.Network,
+            arg3 = INITIAL_STATE,
+            arg4 = listOf(Reaction.Out(news = TestNews(id = FIRST_ID)), Reaction.Out(news = TestNews(id = SECOND_ID))),
         ),
-    ) { effect, state, expected ->
+    ) { processor, effect, state, expected ->
         shouldReturnTest(expected) {
-            makeProcessor().process(state, effect)
+            processor.process(state, effect)
         }
     }
     shouldThrowWithMessageTest<IllegalArgumentException>(message = "Вторая реакция для Failed") {
