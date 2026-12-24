@@ -1,7 +1,9 @@
 package io.github.nakulov.strata.sample.dagger.catalog.main.feature.catalog
 
+import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
+import io.github.nakulov.kotestkit.withGivens
 import io.github.nakulov.strata.core.accept
 import io.github.nakulov.strata.core.test.test
 import io.github.nakulov.strata.sample.dagger.catalog.main.feature.catalog.model.CatalogAction
@@ -48,17 +50,21 @@ class CatalogFeatureSpec : BehaviorSpec({
         }
     }
 
-    given(name = "открыт товар") {
+    withGivens(
+        nameFn = { case -> "переход: ${case.arg1}" },
+        case(arg1 = CatalogAction.OpenProduct(id = 2), arg2 = CatalogNavigation.OpenProduct(id = 2)),
+        case(arg1 = CatalogAction.OpenOrders, arg2 = CatalogNavigation.OpenOrders),
+    ) { action, navigation ->
         `when` {
             runTest {
                 feature.test(this) { news ->
-                    accept(CatalogAction.OpenProduct(id = 2))
+                    accept(action)
                     advanceUntilIdle()
                     newsConsumer(news)
                 }
             }
             then {
-                verifySequence { newsConsumer(listOf(CatalogNavigation.OpenProduct(id = 2))) }
+                verifySequence { newsConsumer(listOf(navigation)) }
                 feature.state
                     .value shouldBe CatalogState(products = emptyList())
             }

@@ -181,7 +181,7 @@
   - [x] Задача 11: Заказ
   - [x] Приёмка
 - PR 10: каталог открывает заказы по контракту
-  - [ ] Задача 12: Контракт истории заказов
+  - [x] Задача 12: Контракт истории заказов
   - [ ] Приёмка
 - PR 11: магазин запускается на desktop
   - [ ] Задача 13: Реализация контракта
@@ -3573,7 +3573,7 @@ internal sealed interface ProductEvent : ViewNews {
 
 Порядок — как у нового кода: тест обращается к новым типам и на старом коде не компилируется.
 
-- [ ] 1. Тест: оба перехода в фиче и в Router, нажатие «Заказы» на экране
+- [x] 1. Тест: оба перехода в фиче и в Router, нажатие «Заказы» на экране
 
 **Изменить `sample/dagger/catalog/src/desktopTest/kotlin/io/github/nakulov/strata/sample/dagger/catalog/main/feature/catalog/CatalogFeatureSpec.kt`:**
 ```diff
@@ -3702,7 +3702,7 @@ class CatalogRouterSpec : BehaviorSpec({
      given(name = "количество меняли на карточке") {
 ```
 
-- [ ] 2. Минимальный код: модуль контракта и кнопка в каталоге
+- [x] 2. Минимальный код: модуль контракта и кнопка в каталоге
 
 **Изменить `settings.gradle.kts`:**
 ```diff
@@ -3856,9 +3856,9 @@ fun interface OrdersContract : ScreenContract<Unit>
 +    }
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:dagger:catalog:desktopTest --tests '*Catalog*Spec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:dagger:catalog:check :sample:dagger:orders-api:check` — `BUILD SUCCESSFUL`; падение — имя правила detekt или порог покрытия
-- [ ] 5. Коммит — тест и код вместе: «Каталог открывает заказы по контракту»
+- [x] 3. Запустить `./gradlew :sample:dagger:catalog:desktopTest --tests '*Catalog*Spec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:dagger:catalog:check :sample:dagger:orders-api:check` — `BUILD SUCCESSFUL`; падение — имя правила detekt или порог покрытия
+- [x] 5. Коммит — тест и код вместе: «Каталог открывает заказы по контракту»
 
 ### Приёмка
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`

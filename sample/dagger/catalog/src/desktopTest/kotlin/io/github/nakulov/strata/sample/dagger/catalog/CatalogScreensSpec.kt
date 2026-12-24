@@ -13,7 +13,9 @@ import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
 import io.github.nakulov.strata.navigation.screen.Screens
 import io.github.nakulov.strata.navigation.test.testNavigationHolder
 import io.github.nakulov.strata.sample.dagger.catalog.main.router.CatalogRoute
+import io.github.nakulov.strata.sample.dagger.catalog.product.router.ProductRoute
 import io.github.nakulov.strata.sample.dagger.order.storage.api.OrderStorage
+import io.github.nakulov.strata.sample.dagger.orders.api.OrdersContract
 import io.github.nakulov.strata.sample.dagger.products.api.ProductStorage
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
@@ -42,8 +44,16 @@ class CatalogScreensSpec : BehaviorSpec({
     val orders = mockk<OrderStorage> {
         justRun { addOrder(any()) }
     }
+    // Экрана заказов в этом модуле нет: контракт теста ведёт на карточку, по ней виден переход.
+    val contract = mockk<OrdersContract> {
+        every { createRoute(Unit) } returns ProductRoute(id = MUG_ID)
+    }
     val component = DaggerCatalogTestComponent.factory()
-        .create(products, orders)
+        .create(
+            products,
+            orders,
+            contract,
+        )
     // Мок без заглушек: предупреждение держателя роняет тест.
     val holder = testNavigationHolder(
         Screens(component.screens()),
@@ -73,6 +83,19 @@ class CatalogScreensSpec : BehaviorSpec({
                 then {
                     onNodeWithText(MUG_DESCRIPTION).assertExists()
                     onNodeWithText(KETTLE_NAME).assertDoesNotExist()
+                }
+            }
+        }
+    }
+
+    given(name = "«Заказы» нажаты в каталоге") {
+        `when` {
+            runComposeUiTest {
+                setContent { StrataNavHost(holder) }
+                onNodeWithText(ORDERS_TEXT).performClick()
+                waitForIdle()
+                then {
+                    onNodeWithText(MUG_DESCRIPTION).assertExists()
                 }
             }
         }

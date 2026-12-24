@@ -8,6 +8,7 @@ const val DECREASE_TEXT = "−"
 const val INCREASE_TEXT = "+"
 const val ORDER_TEXT = "Заказать"
 const val ORDERED_TEXT = "Заказ оформлен"
+const val ORDERS_TEXT = "Заказы"
 const val KETTLE_ID = 1L
 const val KETTLE_NAME = "Чайник"
 private const val KETTLE_DESCRIPTION = "Кипятит литр воды"
