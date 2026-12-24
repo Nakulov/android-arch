@@ -69,4 +69,20 @@ class CatalogScreensSpec : BehaviorSpec({
             }
         }
     }
+
+    given(name = "«Назад» нажато на карточке") {
+        `when` {
+            runComposeUiTest {
+                setContent { StrataNavHost(holder) }
+                onNodeWithText(MUG_NAME).performClick()
+                waitForIdle()
+                onNodeWithText(BACK_TEXT).performClick()
+                waitForIdle()
+                then {
+                    onNodeWithText(MUG_DESCRIPTION).assertDoesNotExist()
+                    onNodeWithText(KETTLE_NAME).assertExists()
+                }
+            }
+        }
+    }
 })

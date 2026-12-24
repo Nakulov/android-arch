@@ -172,8 +172,8 @@
   - [x] Задача 8: Переход на карточку
   - [x] Приёмка
 - PR 7: карточка закрывается кнопкой «Назад»
-  - [ ] Задача 9: «Назад» с карточки
-  - [ ] Приёмка
+  - [x] Задача 9: «Назад» с карточки
+  - [x] Приёмка
 - PR 8: на карточке выбирают количество
   - [ ] Задача 10: Количество с сохранением
   - [ ] Приёмка
@@ -2637,7 +2637,7 @@ internal class CatalogRouter
 
 Порядок — как у нового кода: тест обращается к новым типам и на старом коде не компилируется.
 
-- [ ] 1. Тест: новость закрытия, команда Router, возврат в каталог
+- [x] 1. Тест: новость закрытия, команда Router, возврат в каталог
 
 **Создать `sample/dagger/catalog/src/desktopTest/kotlin/io/github/nakulov/strata/sample/dagger/catalog/product/router/ProductRouterSpec.kt`:**
 ```kotlin
@@ -2752,7 +2752,7 @@ class ProductRouterSpec : BehaviorSpec({
 +    }
 ```
 
-- [ ] 2. Минимальный код: действие, новость, Router и кнопка
+- [x] 2. Минимальный код: действие, новость, Router и кнопка
 
 **Создать `sample/dagger/catalog/src/commonMain/kotlin/io/github/nakulov/strata/sample/dagger/catalog/product/router/ProductNavigation.kt`:**
 ```kotlin
@@ -2913,14 +2913,14 @@ internal class ProductRouter
 +    }
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:dagger:catalog:desktopTest --tests '*Product*Spec*' --tests '*CatalogScreensSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:dagger:catalog:check` — `BUILD SUCCESSFUL`; падение — имя правила detekt или порог покрытия
-- [ ] 5. Коммит — тест и код вместе: «Карточка закрывается кнопкой „Назад“»
+- [x] 3. Запустить `./gradlew :sample:dagger:catalog:desktopTest --tests '*Product*Spec*' --tests '*CatalogScreensSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:dagger:catalog:check` — `BUILD SUCCESSFUL`; падение — имя правила detekt или порог покрытия
+- [x] 5. Коммит — тест и код вместе: «Карточка закрывается кнопкой „Назад“»
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: «Назад» возвращает в каталог
-- [ ] Крайние случаи обработаны: описания товара после возврата на экране нет
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: «Назад» возвращает в каталог
+- [x] Крайние случаи обработаны: описания товара после возврата на экране нет
 
 ## PR 8: на карточке выбирают количество
 **Объём:** экран `product` в модуле `catalog` — «−»/«+» и `ProductSaver`; 17 файлов
@@ -2987,41 +2987,45 @@ const val PRODUCT_SAVED_RESOURCE = "catalog/product_saved.json"
 **Изменить `sample/dagger/catalog/src/desktopTest/kotlin/io/github/nakulov/strata/sample/dagger/catalog/product/feature/product/ProductFeatureSpec.kt`:**
 ```diff
 @@
-+import io.github.nakulov.kotestkit.case
- import io.github.nakulov.kotestkit.then
- import io.github.nakulov.kotestkit.`when`
-+import io.github.nakulov.kotestkit.withGivens
+-        nameFn = { case -> "действие: ${case.arg1}" },
++        nameFn = { case -> "действия: ${case.arg1}" },
 @@
-+    withGivens(
-+        nameFn = { case -> "количество: ${case.arg1}" },
-+        case(arg1 = listOf(ProductAction.Increase, ProductAction.Increase), arg2 = 3),
-+        case(arg1 = listOf(ProductAction.Increase, ProductAction.Decrease), arg2 = 1),
+-            arg1 = ProductAction.Load,
++            arg1 = listOf(ProductAction.Load),
+@@
++        case(
++            arg1 = listOf(ProductAction.Increase, ProductAction.Increase),
++            arg2 = emptyList(),
++            arg3 = ProductState(quantity = 3),
++        ),
++        case(
++            arg1 = listOf(ProductAction.Increase, ProductAction.Decrease),
++            arg2 = emptyList(),
++            arg3 = ProductState(quantity = 1),
++        ),
 +        // Меньше одного не бывает: лишнее «−» фича пропускает.
-+        case(arg1 = listOf(ProductAction.Decrease), arg2 = 1),
-+    ) { actions, quantity ->
-+        `when` {
-+            runTest {
-+                feature.test(this) { _ ->
++        case(
++            arg1 = listOf(ProductAction.Decrease),
++            arg2 = emptyList(),
++            arg3 = ProductState(quantity = 1),
++        ),
+         case(
+-            arg1 = ProductAction.Close,
++            arg1 = listOf(ProductAction.Close),
+@@
+-    ) { action, expectedNews, expectedState ->
++    ) { actions, expectedNews, expectedState ->
+@@
+-                    accept(action)
 +                    actions.forEach { action -> accept(action) }
-+                    advanceUntilIdle()
-+                }
-+            }
-+            then {
-+                feature.state
-+                    .value shouldBe ProductState(quantity = quantity)
-+            }
-+        }
-+    }
-+
-     given(name = "карточка закрыта") {
 ```
 
 **Изменить `sample/dagger/catalog/src/desktopTest/kotlin/io/github/nakulov/strata/sample/dagger/catalog/CatalogScreensSpecData.kt`:**
 ```diff
 @@
- const val BACK = "Назад"
-+const val DECREASE = "−"
-+const val INCREASE = "+"
+ const val BACK_TEXT = "Назад"
++const val DECREASE_TEXT = "−"
++const val INCREASE_TEXT = "+"
 ```
 
 **Изменить `sample/dagger/catalog/src/desktopTest/kotlin/io/github/nakulov/strata/sample/dagger/catalog/CatalogScreensSpec.kt`:**
@@ -3037,14 +3041,14 @@ const val PRODUCT_SAVED_RESOURCE = "catalog/product_saved.json"
 +                setContent { StrataNavHost(holder) }
 +                onNodeWithText(MUG_NAME).performClick()
 +                waitForIdle()
-+                onNodeWithText(DECREASE).assertIsNotEnabled()
-+                onNodeWithText(INCREASE).performClick()
-+                onNodeWithText(INCREASE).performClick()
-+                onNodeWithText(DECREASE).performClick()
++                onNodeWithText(DECREASE_TEXT).assertIsNotEnabled()
++                onNodeWithText(INCREASE_TEXT).performClick()
++                onNodeWithText(INCREASE_TEXT).performClick()
++                onNodeWithText(DECREASE_TEXT).performClick()
 +                waitForIdle()
 +                then {
 +                    onNodeWithText(text = "2").assertExists()
-+                    onNodeWithText(DECREASE).assertIsEnabled()
++                    onNodeWithText(DECREASE_TEXT).assertIsEnabled()
 +                }
 +            }
 +        }
@@ -3150,7 +3154,7 @@ internal class ProductSaver : Saver<ProductState, ProductSaved>(serializer<Produ
 +            is ProductEffect.Decreased -> decrease(state)
 @@
 -            is ProductEffect.Loaded -> emptyList()
-             is ProductEffect.Closed -> listOf(Reaction.Out(news = ProductNavigation.Close))
+             is ProductEffect.Closed -> listOf(Reaction.Out(news = ProductNavigation.Closed))
 +            else -> emptyList()
          }
      },
@@ -3299,6 +3303,11 @@ internal class ProductSaver : Saver<ProductState, ProductSaved>(serializer<Produ
 +    )
 +    val feature = ProductFeature(actor)
 @@
+                     .value shouldBe expectedState
+             }
+         }
+     }
++
 +    given(name = "заказаны две штуки") {
 +        `when` {
 +            runTest {
@@ -3318,8 +3327,6 @@ internal class ProductSaver : Saver<ProductState, ProductSaved>(serializer<Produ
 +            }
 +        }
 +    }
-+
-     given(name = "карточка закрыта") {
 ```
 
 **Изменить `sample/dagger/catalog/src/desktopTest/kotlin/io/github/nakulov/strata/sample/dagger/catalog/CatalogTestComponent.kt`:**
@@ -3339,9 +3346,9 @@ internal class ProductSaver : Saver<ProductState, ProductSaved>(serializer<Produ
 +import io.github.nakulov.strata.sample.dagger.order.storage.api.model.OrderModel
  import io.github.nakulov.strata.sample.dagger.products.api.model.ProductModel
 @@
- const val INCREASE = "+"
-+const val ORDER = "Заказать"
-+const val ORDERED = "Заказ оформлен"
+ const val INCREASE_TEXT = "+"
++const val ORDER_TEXT = "Заказать"
++const val ORDERED_TEXT = "Заказ оформлен"
 @@
          description = MUG_DESCRIPTION,
      )
@@ -3376,10 +3383,10 @@ internal class ProductSaver : Saver<ProductState, ProductSaved>(serializer<Produ
 +                setContent { StrataNavHost(holder) }
 +                onNodeWithText(MUG_NAME).performClick()
 +                waitForIdle()
-+                onNodeWithText(ORDER).performClick()
++                onNodeWithText(ORDER_TEXT).performClick()
 +                waitForIdle()
 +                then {
-+                    onNodeWithText(ORDERED).assertExists()
++                    onNodeWithText(ORDERED_TEXT).assertExists()
 +                    onNodeWithText(MUG_DESCRIPTION).assertExists()
 +                    verifySequence { orders.addOrder(makeMugOrder()) }
 +                }
@@ -3469,8 +3476,13 @@ internal sealed interface ProductEvent : ViewNews {
 +            is ProductEffect.Ordered -> state
              is ProductEffect.Closed -> state
 @@
++    postProcessor = { _, effect ->
++        when (effect) {
 +            is ProductEffect.Ordered -> listOf(Reaction.Out(news = ProductEvent.Ordered))
-             is ProductEffect.Closed -> listOf(Reaction.Out(news = ProductNavigation.Close))
++            else -> emptyList()
++        }
++    },
+     saver = ProductSaver(),
 ```
 
 **Изменить `sample/dagger/catalog/src/commonMain/kotlin/io/github/nakulov/strata/sample/dagger/catalog/product/view/ProductActions.kt`:**
@@ -3650,8 +3662,8 @@ class CatalogRouterSpec : BehaviorSpec({
 **Изменить `sample/dagger/catalog/src/desktopTest/kotlin/io/github/nakulov/strata/sample/dagger/catalog/CatalogScreensSpecData.kt`:**
 ```diff
 @@
- const val ORDERED = "Заказ оформлен"
-+const val ORDERS = "Заказы"
+ const val ORDERED_TEXT = "Заказ оформлен"
++const val ORDERS_TEXT = "Заказы"
 ```
 
 **Изменить `sample/dagger/catalog/src/desktopTest/kotlin/io/github/nakulov/strata/sample/dagger/catalog/CatalogScreensSpec.kt`:**
@@ -3678,7 +3690,7 @@ class CatalogRouterSpec : BehaviorSpec({
 +        `when` {
 +            runComposeUiTest {
 +                setContent { StrataNavHost(holder) }
-+                onNodeWithText(ORDERS).performClick()
++                onNodeWithText(ORDERS_TEXT).performClick()
 +                waitForIdle()
 +                then {
 +                    onNodeWithText(MUG_DESCRIPTION).assertExists()
@@ -3938,13 +3950,13 @@ class ShopAppSpec : BehaviorSpec({
         `when` {
             runComposeUiTest {
                 setContent { ShopApp(component) }
-                onNodeWithText(KETTLE).performClick()
+                onNodeWithText(KETTLE_TEXT).performClick()
                 waitForIdle()
-                onNodeWithText(ORDER).assertExists()
-                onNodeWithText(BACK).performClick()
+                onNodeWithText(ORDER_TEXT).assertExists()
+                onNodeWithText(BACK_TEXT).performClick()
                 waitForIdle()
                 then {
-                    onNodeWithText(ORDER).assertDoesNotExist()
+                    onNodeWithText(ORDER_TEXT).assertDoesNotExist()
                     onNodeWithText(CATALOG_TITLE).assertExists()
                 }
             }
@@ -3955,10 +3967,10 @@ class ShopAppSpec : BehaviorSpec({
         `when` {
             runComposeUiTest {
                 setContent { ShopApp(component) }
-                onNodeWithText(ORDERS).performClick()
+                onNodeWithText(ORDERS_TEXT).performClick()
                 waitForIdle()
                 then {
-                    onNodeWithText(NO_ORDERS).assertExists()
+                    onNodeWithText(NO_ORDERS_TEXT).assertExists()
                 }
             }
         }
@@ -3968,17 +3980,17 @@ class ShopAppSpec : BehaviorSpec({
         `when` {
             runComposeUiTest {
                 setContent { ShopApp(component) }
-                onNodeWithText(KETTLE).performClick()
+                onNodeWithText(KETTLE_TEXT).performClick()
                 waitForIdle()
-                onNodeWithText(INCREASE).performClick()
-                onNodeWithText(INCREASE).performClick()
-                onNodeWithText(ORDER).performClick()
-                onNodeWithText(BACK).performClick()
+                onNodeWithText(INCREASE_TEXT).performClick()
+                onNodeWithText(INCREASE_TEXT).performClick()
+                onNodeWithText(ORDER_TEXT).performClick()
+                onNodeWithText(BACK_TEXT).performClick()
                 waitForIdle()
-                onNodeWithText(ORDERS).performClick()
+                onNodeWithText(ORDERS_TEXT).performClick()
                 waitForIdle()
                 then {
-                    onNodeWithText(THREE_KETTLES).assertExists()
+                    onNodeWithText(THREE_KETTLES_TEXT).assertExists()
                 }
             }
         }
@@ -3990,14 +4002,14 @@ class ShopAppSpec : BehaviorSpec({
 ```kotlin
 package io.github.nakulov.strata.sample.dagger.app.desktop
 
-const val BACK = "Назад"
+const val BACK_TEXT = "Назад"
 const val CATALOG_TITLE = "Каталог"
-const val INCREASE = "+"
-const val KETTLE = "Чайник"
-const val NO_ORDERS = "Заказов пока нет"
-const val ORDER = "Заказать"
-const val ORDERS = "Заказы"
-const val THREE_KETTLES = "Чайник × 3"
+const val INCREASE_TEXT = "+"
+const val KETTLE_TEXT = "Чайник"
+const val NO_ORDERS_TEXT = "Заказов пока нет"
+const val ORDER_TEXT = "Заказать"
+const val ORDERS_TEXT = "Заказы"
+const val THREE_KETTLES_TEXT = "Чайник × 3"
 ```
 
 - [ ] 2. Минимальный код: граф приложения и окно

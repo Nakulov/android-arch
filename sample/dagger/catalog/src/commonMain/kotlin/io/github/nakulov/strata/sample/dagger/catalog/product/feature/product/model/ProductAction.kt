@@ -6,4 +6,6 @@ import io.github.nakulov.strata.core.action.Wish
 internal sealed interface ProductAction : Action {
 
     data object Load : ProductAction, Wish
+
+    data object Close : ProductAction, Wish
 }

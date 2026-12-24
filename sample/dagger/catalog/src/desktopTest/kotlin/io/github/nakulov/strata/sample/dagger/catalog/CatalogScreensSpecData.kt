@@ -2,6 +2,7 @@ package io.github.nakulov.strata.sample.dagger.catalog
 
 import io.github.nakulov.strata.sample.dagger.products.api.model.ProductModel
 
+const val BACK_TEXT = "Назад"
 const val KETTLE_ID = 1L
 const val KETTLE_NAME = "Чайник"
 private const val KETTLE_DESCRIPTION = "Кипятит литр воды"

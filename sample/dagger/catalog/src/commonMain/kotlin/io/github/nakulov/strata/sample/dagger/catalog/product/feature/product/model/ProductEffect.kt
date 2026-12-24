@@ -7,4 +7,6 @@ internal sealed interface ProductEffect {
     data class Loaded(
         val product: ProductModel,
     ) : ProductEffect
+
+    data object Closed : ProductEffect
 }

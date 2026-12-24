@@ -22,5 +22,8 @@ internal class ProductActor
         on<ProductAction.Load>(Strategy.Latest, errorFunction = { _ -> null }) { _, _ ->
             flowOf(ProductEffect.Loaded(product = products.getProduct(params.id)))
         }
+        on<ProductAction.Close>(Strategy.Sequential, errorFunction = { _ -> null }) { _, _ ->
+            flowOf(ProductEffect.Closed)
+        }
     }
 }
