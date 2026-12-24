@@ -5,6 +5,7 @@ import io.github.nakulov.strata.core.processor.Reaction
 import io.github.nakulov.strata.sample.dagger.catalog.product.feature.product.model.ProductAction
 import io.github.nakulov.strata.sample.dagger.catalog.product.feature.product.model.ProductEffect
 import io.github.nakulov.strata.sample.dagger.catalog.product.feature.product.model.ProductState
+import io.github.nakulov.strata.sample.dagger.catalog.product.feature.product.saving.ProductSaver
 import io.github.nakulov.strata.sample.dagger.catalog.product.router.ProductNavigation
 import javax.inject.Inject
 
@@ -17,13 +18,21 @@ internal class ProductFeature
     reducer = { state, effect ->
         when (effect) {
             is ProductEffect.Loaded -> state.copy(product = effect.product)
+            is ProductEffect.Increased -> state.copy(quantity = state.quantity + 1)
+            is ProductEffect.Decreased -> decrease(state)
             is ProductEffect.Closed -> state
         }
     },
     preProcessor = { _, effect ->
         when (effect) {
-            is ProductEffect.Loaded -> emptyList()
             is ProductEffect.Closed -> listOf(Reaction.Out(news = ProductNavigation.Closed))
+            else -> emptyList()
         }
     },
+    saver = ProductSaver(),
 )
+
+private fun decrease(state: ProductState): ProductState {
+    if (!state.canDecrease) return state
+    return state.copy(quantity = state.quantity - 1)
+}
