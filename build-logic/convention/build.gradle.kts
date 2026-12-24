@@ -15,6 +15,8 @@ dependencies {
     implementation(libs.plugins.ksp.toMarker())
     // detekt применяет standards.kotlin; класс DetektExtension нужен для `detekt { }` в скриптах.
     implementation(libs.detekt.gradle.plugin)
+    // Kover тоже применяет standards.kotlin; класс KoverProjectExtension нужен strata.generated.
+    implementation(libs.kover.gradle.plugin)
     // Типизированный каталог в скриптах (`libs.kotestkit`): приём опирается на сгенерированный класс Gradle
     // и может сломаться при обновлении Gradle — опечатка в имени библиотеки зато видна при компиляции build-logic.
     val catalogClasses = libs.javaClass

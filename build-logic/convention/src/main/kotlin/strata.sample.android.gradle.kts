@@ -1,6 +1,6 @@
 import io.github.nakulov.strata.buildlogic.config.StrataBuild
 import io.github.nakulov.strata.buildlogic.config.createNamespace
-import io.github.nakulov.strata.buildlogic.publishing.substituteStrataArtifacts
+import io.github.nakulov.strata.buildlogic.publishing.substituteStrataModules
 
 // Android-приложение sample с Compose: Kotlin встроен в AGP 9, отдельный плагин Kotlin не применяется. Detekt с правилами
 // проекта и порог покрытия стандарта; порог задаёт модуль в `standards { coverageMinBound }`.
@@ -38,4 +38,4 @@ detekt {
     config.from(rootProject.file(/* path = */ "detekt-project.yml"))
 }
 
-substituteStrataArtifacts()
+substituteStrataModules()
