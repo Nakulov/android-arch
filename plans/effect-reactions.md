@@ -103,7 +103,7 @@
   - [x] Задача 5: Тестовые фичи на `createReactions { }`
   - [x] Приёмка
 - PR 2: Примеры с контейнерами показывают новую запись
-  - [ ] Задача 6: Вкладки
+  - [x] Задача 6: Вкладки
   - [ ] Задача 7: Список и элемент
   - [ ] Задача 8: Мастер
   - [ ] Приёмка
@@ -697,27 +697,27 @@
 - Изменить: `sample/tabs/src/commonMain/kotlin/io/github/nakulov/strata/sample/tabs/page/feature/page/PageFeature.kt:4,22-28`
 - Изменить: `sample/tabs/src/commonMain/kotlin/io/github/nakulov/strata/sample/tabs/shell/feature/tabs/TabsFeature.kt:4,17-21`
 
-- [ ] 1. `NoteFeature.kt`:
+- [x] 1. `NoteFeature.kt`:
   ```kotlin
           postProcessor = createReactions {
               on<NoteAction.Close> { _, _ -> out(NoteNavigation.Closed) }
           },
   ```
-- [ ] 2. `PageFeature.kt` (функция `createOpenDeeper` остаётся):
+- [x] 2. `PageFeature.kt` (функция `createOpenDeeper` остаётся):
   ```kotlin
       postProcessor = createReactions {
           on<PageAction.OpenDeeper> { _, state -> out(createOpenDeeper(state)) }
           on<PageAction.OpenNote> { _, _ -> out(PageNavigation.OpenNote) }
       },
   ```
-- [ ] 3. `TabsFeature.kt`:
+- [x] 3. `TabsFeature.kt`:
   ```kotlin
       postProcessor = createReactions {
           on<TabsAction.Select> { select, _ -> out(TabsNavigation.SelectTab(tab = select.tab)) }
       },
   ```
-- [ ] 4. Запустить `./gradlew :sample:tabs:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит
+- [x] 4. Запустить `./gradlew :sample:tabs:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит
 
 ### Задача 7: Список и элемент
 - Изменить: `sample/list-detail/src/commonMain/kotlin/io/github/nakulov/strata/sample/list/detail/settings/feature/settings/ItemSettingsFeature.kt:4,17-21`
