@@ -5,6 +5,14 @@ import io.github.nakulov.strata.dagger.ksp.COMPILATION_ERROR
 private const val PRIVATE_TEXT = "Объявление экрана не может быть private: сделай его internal"
 private const val SCOPED_VIEW_TEXT =
     "Убери @ScreenScope с ScopedView: View переживёт поворот и останется со старыми данными"
+private const val MISMATCH_TEXT = "OtherView не подходит к SearchViewModel"
+private const val ENTRY_PLACE = "Source1.kt:12"
+private const val SEARCH_STATE = "SearchViewState"
+private const val OTHER_STATE = "OtherState"
+private const val NO_EVENTS = "NoEvents"
+private const val OTHER_EVENT = "OtherEvent"
+private const val NO_ACTIONS = "NoActions"
+private const val OTHER_ACTIONS = "OtherActions"
 private const val SCOPED_VIEW_CODE = """
         @ScreenScope
         class ScopedView @Inject constructor() : StrataView<SearchViewState, NoEvents, NoActions>() {
@@ -78,53 +86,51 @@ fun makePrivateError(): List<String> {
 
 fun makeOtherStateEntry(): String {
     return makeOtherPartEntry(
-        state = "OtherState",
-        event = "NoEvents",
-        actions = "NoActions",
+        state = OTHER_STATE,
+        event = NO_EVENTS,
+        actions = NO_ACTIONS,
     )
 }
 
 fun makeOtherStateError(): List<String> {
-    return makeError(
-        text = "OtherView не подходит к SearchViewModel: разные состояния — OtherState и SearchViewState",
-    )
+    return makeError(text = "$MISMATCH_TEXT: разные состояния — OtherState и SearchViewState")
 }
 
 fun makeOtherEventEntry(): String {
     return makeOtherPartEntry(
-        state = "SearchViewState",
-        event = "OtherEvent",
-        actions = "NoActions",
+        state = SEARCH_STATE,
+        event = OTHER_EVENT,
+        actions = NO_ACTIONS,
     )
 }
 
 fun makeOtherEventError(): List<String> {
-    return makeError(text = "OtherView не подходит к SearchViewModel: разные события — OtherEvent и NoEvents")
+    return makeError(text = "$MISMATCH_TEXT: разные события — OtherEvent и NoEvents")
 }
 
 fun makeOtherActionsEntry(): String {
     return makeOtherPartEntry(
-        state = "SearchViewState",
-        event = "NoEvents",
-        actions = "OtherActions",
+        state = SEARCH_STATE,
+        event = NO_EVENTS,
+        actions = OTHER_ACTIONS,
     )
 }
 
 fun makeOtherActionsError(): List<String> {
-    return makeError(text = "OtherView не подходит к SearchViewModel: разные действия — OtherActions и NoActions")
+    return makeError(text = "$MISMATCH_TEXT: разные действия — OtherActions и NoActions")
 }
 
 fun makeOtherViewEntry(): String {
     return makeOtherPartEntry(
-        state = "OtherState",
-        event = "OtherEvent",
-        actions = "OtherActions",
+        state = OTHER_STATE,
+        event = OTHER_EVENT,
+        actions = OTHER_ACTIONS,
     )
 }
 
 fun makeOtherViewError(): List<String> {
     return makeError(
-        text = "OtherView не подходит к SearchViewModel: разные состояния — OtherState и SearchViewState, " +
+        text = "$MISMATCH_TEXT: разные состояния — OtherState и SearchViewState, " +
             "разные события — OtherEvent и NoEvents, разные действия — OtherActions и NoActions",
     )
 }
@@ -133,16 +139,13 @@ fun makeOtherViewError(): List<String> {
 fun makeSameNameEntry(): String {
     return makeOtherPartEntry(
         state = "Other.SearchViewState",
-        event = "NoEvents",
-        actions = "NoActions",
+        event = NO_EVENTS,
+        actions = NO_ACTIONS,
     )
 }
 
 fun makeSameNameError(): List<String> {
-    return makeError(
-        text = "OtherView не подходит к SearchViewModel: разные состояния — search.Other.SearchViewState и " +
-            "search.SearchViewState",
-    )
+    return makeError(text = "$MISMATCH_TEXT: разные состояния — search.Other.SearchViewState и search.SearchViewState")
 }
 
 fun makeScopedViewEntry(): String {
@@ -166,16 +169,16 @@ fun makePrivateScopedEntry(): String {
 fun makePrivateScopedError(): List<String> {
     return listOf(
         COMPILATION_ERROR,
-        "Source1.kt:12: $PRIVATE_TEXT",
-        "Source1.kt:12: $SCOPED_VIEW_TEXT",
+        "$ENTRY_PLACE: $PRIVATE_TEXT",
+        "$ENTRY_PLACE: $SCOPED_VIEW_TEXT",
     )
 }
 
 fun makeAliasStateEntry(): String {
     return makeOtherPartEntry(
         state = "AliasState",
-        event = "NoEvents",
-        actions = "NoActions",
+        event = NO_EVENTS,
+        actions = NO_ACTIONS,
     )
 }
 
@@ -201,7 +204,7 @@ fun makeGeneratedStateEntry(): String {
 }
 
 private fun makeError(text: String): List<String> {
-    return listOf(COMPILATION_ERROR, "Source1.kt:12: $text")
+    return listOf(COMPILATION_ERROR, "$ENTRY_PLACE: $text")
 }
 
 private fun makeOtherPartEntry(

@@ -27,13 +27,14 @@ class GeneratedRouter @Inject constructor(
 
 class GeneratedState : ViewState
 
-abstract class GeneratedViewModel: StrataViewModel<SearchViewState, NoEvents, NoActions, SearchRouter>(
+abstract class GeneratedViewModel : StrataViewModel<SearchViewState, NoEvents, NoActions, SearchRouter>(
     features = emptyList(),
     eventClass = NoEvents::class,
 )
 """
 
-// Чужой процессор: создаёт Router и базовую ViewModel, которых ещё нет, когда объявление читается первый раз.
+// Чужой процессор: создаёт Router, состояние и базовую ViewModel, которых ещё нет, когда объявление читается
+// первый раз.
 // Исключение KT-TEST-6: мок не подойдёт — компилятору нужен настоящий файл, и создать его можно только один раз.
 internal class OtherProcessor(
     private val codeGenerator: CodeGenerator,

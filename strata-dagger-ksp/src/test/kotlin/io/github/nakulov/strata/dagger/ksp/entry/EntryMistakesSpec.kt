@@ -39,7 +39,7 @@ class EntryMistakesSpec : BehaviorSpec({
             arg3 = makeOtherViewError(),
         ),
         case(
-            arg1 = "состояния с одним именем в разных пакетах",
+            arg1 = "состояния с одним именем, одно вложенное",
             arg2 = makeSameNameEntry(),
             arg3 = makeSameNameError(),
         ),

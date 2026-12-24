@@ -73,7 +73,7 @@ internal class ScreenEntryProcessor(
     private fun applyReading(property: KSPropertyDeclaration, reading: EntryReading) {
         when (reading) {
             is EntryReading.Ready -> generate(property, reading.entry)
-            is EntryReading.Rejected -> reading.messages.forEach { message -> logger.error(message, property) }
+            is EntryReading.Rejected -> reportMistakes(property, reading.messages)
             is EntryReading.Unresolved -> Unit
         }
     }
@@ -87,5 +87,9 @@ internal class ScreenEntryProcessor(
         createEntryFile(entry, names).writeTo(codeGenerator, dependencies)
         createIndexFile(names.module).writeTo(codeGenerator, dependencies)
         ownModules += names.module
+    }
+
+    private fun reportMistakes(property: KSPropertyDeclaration, messages: List<String>) {
+        messages.forEach { message -> logger.error(message, property) }
     }
 }
