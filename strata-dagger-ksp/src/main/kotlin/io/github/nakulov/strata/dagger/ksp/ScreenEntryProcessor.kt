@@ -8,7 +8,6 @@ import com.google.devtools.ksp.processing.SymbolProcessor
 import com.google.devtools.ksp.symbol.KSAnnotated
 import com.google.devtools.ksp.symbol.KSClassDeclaration
 import com.google.devtools.ksp.symbol.KSPropertyDeclaration
-import com.squareup.kotlinpoet.ClassName
 import com.squareup.kotlinpoet.ksp.writeTo
 import io.github.nakulov.strata.dagger.ksp.app.AppGenerator
 import io.github.nakulov.strata.dagger.ksp.code.EntryNames
@@ -17,6 +16,7 @@ import io.github.nakulov.strata.dagger.ksp.code.createIndexFile
 import io.github.nakulov.strata.dagger.ksp.entry.EntryReading
 import io.github.nakulov.strata.dagger.ksp.entry.ScreenEntryModel
 import io.github.nakulov.strata.dagger.ksp.entry.ScreenEntryReader
+import io.github.nakulov.strata.dagger.ksp.index.IndexedScreen
 import io.github.nakulov.strata.dagger.ksp.route.OwnRoutes
 
 private const val SCREEN_ENTRY = "io.github.nakulov.strata.dagger.entry.ScreenEntry"
@@ -36,7 +36,7 @@ internal class ScreenEntryProcessor(
         options,
     )
     private val ownRoutes = OwnRoutes(logger)
-    private val ownModules = mutableSetOf<ClassName>()
+    private val ownScreens = mutableSetOf<IndexedScreen>()
 
     // Объявления, из-за которых приложение ещё не собрано.
     private var blockingEntries = emptyList<KSPropertyDeclaration>()
@@ -60,7 +60,7 @@ internal class ScreenEntryProcessor(
             appGenerator.generate(
                 resolver,
                 apps,
-                ownModules,
+                ownScreens,
             )
             emptyList()
         } else {
@@ -94,8 +94,8 @@ internal class ScreenEntryProcessor(
         val dependencies = Dependencies(aggregating = true, source)
         val names = EntryNames(entry.property)
         createEntryFile(entry, names).writeTo(codeGenerator, dependencies)
-        createIndexFile(names.module).writeTo(codeGenerator, dependencies)
-        ownModules += names.module
+        createIndexFile(names.module, entry.routeEntry).writeTo(codeGenerator, dependencies)
+        ownScreens += IndexedScreen(module = names.module, route = entry.routeEntry)
         ownRoutes.add(entry.routeEntry)
     }
 

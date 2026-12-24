@@ -235,8 +235,13 @@ package io.github.nakulov.strata.dagger.index
 import io.github.nakulov.strata.dagger.StrataDaggerGeneratedApi
 import kotlin.OptIn
 import search.SearchEntryModule
+import search.SearchRoute
 
-@ModuleIndex(module = SearchEntryModule::class)
+@ModuleIndex(
+  module = SearchEntryModule::class,
+  route = SearchRoute::class,
+  entry = "search.searchEntry",
+)
 public object search_SearchEntryModule
 """
 

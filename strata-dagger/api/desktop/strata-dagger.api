@@ -22,7 +22,9 @@ public final class io/github/nakulov/strata/dagger/entry/ScreenEntryBuilderKt {
 }
 
 public abstract interface annotation class io/github/nakulov/strata/dagger/index/ModuleIndex : java/lang/annotation/Annotation {
+	public abstract fun entry ()Ljava/lang/String;
 	public abstract fun module ()Ljava/lang/Class;
+	public abstract fun route ()Ljava/lang/Class;
 }
 
 public final class io/github/nakulov/strata/dagger/scope/RememberInjectedScreenKt {

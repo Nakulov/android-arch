@@ -23,16 +23,16 @@ internal fun compileEntry(vararg sources: String): CompiledEntry {
     return compile(sources.toList())
 }
 
-// Как compileEntry, но с собранным раньше модулем в classpath — так приложение видит подключённый модуль — и с
-// настройками, которые процессору передаёт Gradle-плагин.
-internal fun compileApp(
+// Как compileEntry, но с собранным раньше модулем в classpath — так приложение или другой модуль видит подключённый
+// модуль — и с настройками, которые процессору передаёт Gradle-плагин.
+internal fun compileWithLibrary(
     library: CompiledEntry,
-    app: String,
+    code: String,
     options: Map<String, String> = emptyMap(),
 ): CompiledEntry {
     return compile(
-        listOf(app),
-        listOf(library.classesDir),
+        listOf(code),
+        library.classpath,
         options,
     )
 }
@@ -66,7 +66,7 @@ private fun compile(
     return CompiledEntry(
         outcome = listOf(exitCode.name) + result.findErrors(),
         files,
-        classesDir = result.outputDirectory,
+        classpath = classpath + result.outputDirectory,
     )
 }
 

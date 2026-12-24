@@ -8,13 +8,17 @@ import kotlin.reflect.KClass
  *
  * ### Как работает
  * `strata-dagger-ksp` создаёт указатель рядом с модулем экрана. Все указатели лежат в одном пакете, поэтому
- * приложению не нужно знать пакеты экранов.
+ * приложению не нужно знать пакеты экранов. По [route] приложение при сборке находит маршрут, который объявлен дважды.
  *
  * @property module модуль Dagger, который открывает экран
+ * @property route маршрут экрана
+ * @property entry полное имя свойства с `@ScreenEntry`, например `search.searchEntry`; его называет текст ошибки
  */
 @StrataDaggerGeneratedApi
 @Target(AnnotationTarget.CLASS)
 @Retention(AnnotationRetention.BINARY)
 public annotation class ModuleIndex(
     val module: KClass<*>,
+    val route: KClass<*>,
+    val entry: String,
 )
