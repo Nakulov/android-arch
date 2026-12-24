@@ -170,8 +170,8 @@ ViewModel тестового проекта (PR 4):
   - [x] Задача 4: Повтор маршрута между модулями
   - [x] Приёмка
 - PR 4: у каждого экрана тестового проекта своя ViewModel
-  - [ ] Задача 5: ViewModel по модулям
-  - [ ] Приёмка
+  - [x] Задача 5: ViewModel по модулям
+  - [x] Приёмка
 - PR 5: экран без объявления останавливает сборку
   - [ ] Задача 6: Забытая ViewModel
   - [ ] Задача 7: Пересборка
@@ -1751,8 +1751,8 @@ internal data class IndexedScreen(
 - Изменить: `PRJ/search/src/commonMain/kotlin/user/search/SearchEntry.kt`, `PRJ/history/src/commonMain/kotlin/user/history/HistoryEntry.kt`, `PRJ/profile/src/commonMain/kotlin/user/profile/ProfileEntry.kt`
 - Удалить: `PRJ/shared/src/commonMain/kotlin/user/shared/PlainViewModel.kt`
 
-- [ ] 1. Тест: новый не нужен — поведение не меняется, прежние проверки держит `TK/UserProjectSpec.kt`: приложения собираются и видят те же экраны
-- [ ] 2. Минимальный код: фича, три ViewModel, три объявления
+- [x] 1. Тест: новый не нужен — поведение не меняется, прежние проверки держит `TK/UserProjectSpec.kt`: приложения собираются и видят те же экраны
+- [x] 2. Минимальный код: фича, три ViewModel, три объявления
 
   `PRJ/shared/src/commonMain/kotlin/user/shared/feature/plain/model/PlainAction.kt`:
 ```kotlin
@@ -1917,14 +1917,14 @@ internal class ProfileViewModel
 +internal val profileEntry = screenEntry<ProfileRoute, PlainView, ProfileViewModel>()
 ```
 
-- [ ] 3. Удалить `PRJ/shared/src/commonMain/kotlin/user/shared/PlainViewModel.kt`
-- [ ] 4. Запустить `./gradlew :strata-dagger-gradle-test:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «У экранов тестового проекта свои ViewModel»
+- [x] 3. Удалить `PRJ/shared/src/commonMain/kotlin/user/shared/PlainViewModel.kt`
+- [x] 4. Запустить `./gradlew :strata-dagger-gradle-test:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «У экранов тестового проекта свои ViewModel»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-dagger-gradle-test:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `PlainViewModel` в `strata-dagger-gradle-test` больше нет
-- [ ] Крайние случаи обработаны: проект без Android (`desktop-project`) не менялся и собирается
+- [x] Запустить `./gradlew :strata-dagger-gradle-test:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `PlainViewModel` в `strata-dagger-gradle-test` больше нет
+- [x] Крайние случаи обработаны: проект без Android (`desktop-project`) не менялся и собирается
 
 ## PR 5: Экран без объявления останавливает сборку
 **Объём:** `strata-dagger-ksp` — пакет `viewmodel`, сводный файл и спеки; `strata-dagger-gradle-test` — пересборка; README — строка и ограничения; ≈ 16 файлов
