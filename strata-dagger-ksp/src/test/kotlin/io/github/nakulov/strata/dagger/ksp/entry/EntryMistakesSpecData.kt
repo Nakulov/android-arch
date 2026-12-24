@@ -1,12 +1,17 @@
 package io.github.nakulov.strata.dagger.ksp.entry
 
 import io.github.nakulov.strata.dagger.ksp.COMPILATION_ERROR
+import io.github.nakulov.strata.dagger.ksp.VIEW_MODEL_CODE
 
 private const val PRIVATE_TEXT = "Объявление экрана не может быть private: сделай его internal"
 private const val SCOPED_VIEW_TEXT =
     "Убери @ScreenScope с ScopedView: View переживёт поворот и останется со старыми данными"
 private const val MISMATCH_TEXT = "OtherView не подходит к SearchViewModel"
+private const val STATES_MISMATCH_TEXT = "ItemView не подходит к ItemViewModel: разные состояния"
 private const val ENTRY_PLACE = "Source1.kt:12"
+private const val GENERATED_STATE = "GeneratedState"
+private const val BASE_STATE = "BaseState"
+private const val CHILD_STATE = "ChildState"
 private const val SEARCH_STATE = "SearchViewState"
 private const val OTHER_STATE = "OtherState"
 private const val NO_EVENTS = "NoEvents"
@@ -148,6 +153,32 @@ fun makeSameNameError(): List<String> {
     return makeError(text = "$MISMATCH_TEXT: разные состояния — search.Other.SearchViewState и search.SearchViewState")
 }
 
+fun makeOtherArgumentEntry(): String {
+    return makeStatesEntry(viewState = "ListState<String>", viewModelState = "ListState<Int>")
+}
+
+fun makeOtherArgumentError(): List<String> {
+    return makeError(
+        text = "$STATES_MISMATCH_TEXT — search.ListState<kotlin.String> и search.ListState<kotlin.Int>",
+    )
+}
+
+fun makeBaseViewStateEntry(): String {
+    return makeStatesEntry(BASE_STATE, CHILD_STATE)
+}
+
+fun makeBaseViewStateError(): List<String> {
+    return makeError(text = "$STATES_MISMATCH_TEXT — $BASE_STATE и $CHILD_STATE")
+}
+
+fun makeChildViewStateEntry(): String {
+    return makeStatesEntry(CHILD_STATE, BASE_STATE)
+}
+
+fun makeChildViewStateError(): List<String> {
+    return makeError(text = "$STATES_MISMATCH_TEXT — $CHILD_STATE и $BASE_STATE")
+}
+
 fun makeScopedViewEntry(): String {
     return makeMistakenEntry(
         code = """@ScreenEntry internal val searchEntry = screenEntry<SearchRoute, ScopedView, SearchViewModel>()
@@ -183,24 +214,7 @@ fun makeAliasStateEntry(): String {
 }
 
 fun makeGeneratedStateEntry(): String {
-    return makeMistakenEntry(
-        code = """@ScreenEntry internal val itemEntry = screenEntry<SearchRoute, ItemView, ItemViewModel>()
-
-        class ItemView @Inject constructor() : StrataView<GeneratedState, NoEvents, NoActions>() {
-            @Composable
-            override fun Content(state: GeneratedState, actions: NoActions) = Unit
-        }
-
-        class ItemViewModel @Inject constructor() :
-            StrataViewModel<GeneratedState, NoEvents, NoActions, SearchRouter>(
-                features = emptyList(),
-                eventClass = NoEvents::class,
-            ) {
-            override val viewState: StateFlow<GeneratedState> = MutableStateFlow(GeneratedState())
-            override val actions: NoActions = NoActions
-        }
-        """,
-    )
+    return makeStatesEntry(GENERATED_STATE, GENERATED_STATE)
 }
 
 private fun makeError(text: String): List<String> {
@@ -229,8 +243,38 @@ private fun makeOtherPartEntry(
     )
 }
 
-// Без компонента приложения: иначе к ошибке объявления добавилась бы ошибка Dagger о ненайденном модуле экрана.
+// Экран со своей ViewModel: состояние задаётся и у View, и у ViewModel.
+private fun makeStatesEntry(viewState: String, viewModelState: String): String {
+    return makeEntryCode(
+        code = """@ScreenEntry internal val itemEntry = screenEntry<SearchRoute, ItemView, ItemViewModel>()
+
+        class ListState<T> : ViewState
+        open class BaseState : ViewState
+        class ChildState : BaseState()
+
+        class ItemView @Inject constructor() : StrataView<$viewState, NoEvents, NoActions>() {
+            @Composable
+            override fun Content(state: $viewState, actions: NoActions) = Unit
+        }
+
+        class ItemViewModel @Inject constructor() :
+            StrataViewModel<$viewModelState, NoEvents, NoActions, SearchRouter>(
+                features = emptyList(),
+                eventClass = NoEvents::class,
+            ) {
+            override val viewState: StateFlow<$viewModelState> = MutableStateFlow($viewModelState())
+            override val actions: NoActions = NoActions
+        }
+        """,
+    )
+}
+
 private fun makeMistakenEntry(code: String): String {
+    return makeEntryCode(code = "$code\n$VIEW_MODEL_CODE")
+}
+
+// Без компонента приложения: иначе к ошибке объявления добавилась бы ошибка Dagger о ненайденном модуле экрана.
+private fun makeEntryCode(code: String): String {
     return """
         package search
 

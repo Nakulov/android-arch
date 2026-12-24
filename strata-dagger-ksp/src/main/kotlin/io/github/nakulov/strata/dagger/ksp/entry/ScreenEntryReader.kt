@@ -26,13 +26,14 @@ internal class ScreenEntryReader {
         val declaration = property.type
             .resolve()
         if (declaration.isUnresolved()) return EntryReading.Unresolved
-        if (!isScreenEntry(property, declaration)) return EntryReading.Rejected(messages = listOf(NOT_SCREEN_ENTRY))
+        if (!isScreenDeclaration(declaration)) return EntryReading.Rejected(messages = listOf(NOT_SCREEN_ENTRY))
         // Порядок — как в ScreenDeclaration: маршрут, данные, View, ViewModel.
         val arguments = declaration.arguments
             .map { argument -> requireNotNull(argument.type).resolve() }
         val view = arguments[2].expandAlias()
         val viewModel = arguments.last()
             .expandAlias()
+        if (property.parentDeclaration != null) return createRejected(listOf(NOT_SCREEN_ENTRY), viewModel)
         val types = typesReader.read(view, viewModel) ?: return EntryReading.Unresolved
         val messages = mistakes.find(
             property = property,
@@ -48,8 +49,12 @@ internal class ScreenEntryReader {
             )
             EntryReading.Ready(entry = entry)
         } else {
-            EntryReading.Rejected(messages = messages)
+            createRejected(messages, viewModel)
         }
+    }
+
+    private fun createRejected(messages: List<String>, viewModel: KSType): EntryReading {
+        return EntryReading.Rejected(messages = messages, viewModel = viewModel.toClassName())
     }
 
     private fun createModel(
@@ -81,9 +86,9 @@ internal class ScreenEntryReader {
         return MemberName(packageName.asString(), simpleName.asString())
     }
 
-    private fun isScreenEntry(property: KSPropertyDeclaration, type: KSType): Boolean {
-        val name = type.declaration
+    private fun isScreenDeclaration(type: KSType): Boolean {
+        return type.declaration
             .qualifiedName
-        return property.parentDeclaration == null && name?.asString() == SCREEN_DECLARATION
+            ?.asString() == SCREEN_DECLARATION
     }
 }

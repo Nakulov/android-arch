@@ -6,5 +6,5 @@ import io.github.nakulov.strata.dagger.ksp.route.RouteEntry
 // Экран, каким его знает указатель: модуль Dagger и объявленный маршрут.
 internal data class IndexedScreen(
     val module: ClassName,
-    val route: RouteEntry,
+    val routeEntry: RouteEntry,
 )

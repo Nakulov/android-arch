@@ -44,6 +44,22 @@ class EntryMistakesSpec : BehaviorSpec({
             arg3 = makeSameNameError(),
         ),
         case(
+            arg1 = "состояния одного класса с разным параметром типа",
+            arg2 = makeOtherArgumentEntry(),
+            arg3 = makeOtherArgumentError(),
+        ),
+        // Наследник подходит только в одну сторону, поэтому сравнение проверяется в обе.
+        case(
+            arg1 = "состояние View — базовое для состояния ViewModel",
+            arg2 = makeBaseViewStateEntry(),
+            arg3 = makeBaseViewStateError(),
+        ),
+        case(
+            arg1 = "состояние ViewModel — базовое для состояния View",
+            arg2 = makeChildViewStateEntry(),
+            arg3 = makeChildViewStateError(),
+        ),
+        case(
             arg1 = "@ScreenScope на View",
             arg2 = makeScopedViewEntry(),
             arg3 = makeScopedViewError(),

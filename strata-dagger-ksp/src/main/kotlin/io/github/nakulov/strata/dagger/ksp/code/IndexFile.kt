@@ -11,14 +11,14 @@ private const val WORD_SEPARATOR = "_"
 
 // Указатель на модуль экрана: по нему модуль находит приложение. Пакет у всех указателей один, поэтому имя — из
 // полного имени модуля. Подчёркивание удваивается, чтобы a.b_c и a_b.c не дали одно имя.
-internal fun createIndexFile(module: ClassName, route: RouteEntry): FileSpec {
+internal fun createIndexFile(module: ClassName, routeEntry: RouteEntry): FileSpec {
     val name = module.canonicalName
         .replace(WORD_SEPARATOR, WORD_SEPARATOR + WORD_SEPARATOR)
         .replace(PACKAGE_SEPARATOR, WORD_SEPARATOR)
     val annotation = AnnotationSpec.builder(StrataNames.moduleIndex)
         .addMember(format = "module = %T::class", module)
-        .addMember(format = "route = %T::class", route.route)
-        .addMember(format = "entry = %S", route.entry)
+        .addMember(format = "route = %T::class", routeEntry.route)
+        .addMember(format = "entry = %S", routeEntry.entry)
         .build()
     val index = TypeSpec.objectBuilder(name)
         .addAnnotation(annotation)

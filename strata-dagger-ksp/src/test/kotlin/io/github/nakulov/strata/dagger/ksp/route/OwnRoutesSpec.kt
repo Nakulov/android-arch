@@ -21,6 +21,12 @@ class OwnRoutesSpec : BehaviorSpec({
             arg2 = makeThriceEntries(),
             arg3 = makeThriceError(),
         ),
+        // Все повторы сразу: иначе их пришлось бы исправлять по одному за сборку.
+        case(
+            arg1 = "два маршрута объявлены дважды",
+            arg2 = makeTwoRepeatsEntries(),
+            arg3 = makeTwoRepeatsError(),
+        ),
         case(
             arg1 = "тип второго объявления создаёт другой процессор",
             arg2 = makeLateEntries(),
@@ -33,7 +39,7 @@ class OwnRoutesSpec : BehaviorSpec({
             arg3 = makePrivateNearbyError(),
         ),
         case(
-            arg1 = "маршруты с одним именем в разных пакетах",
+            arg1 = "маршруты с одним именем, один вложенный",
             arg2 = makeSameNameEntries(),
             arg3 = makeCompiled(),
         ),

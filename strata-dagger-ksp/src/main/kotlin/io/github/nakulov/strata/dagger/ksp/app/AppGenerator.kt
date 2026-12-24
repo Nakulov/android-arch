@@ -70,10 +70,10 @@ internal class AppGenerator(
         ownScreens: Set<IndexedScreen>,
     ): List<DuplicateRoute> {
         // Повтор внутри самого приложения уже показан на строке объявления.
-        val ownRoutes = ownScreens.map { screen -> screen.route }
-            .distinctBy { route -> route.route }
-        val routes = connectedScreens.map { screen -> screen.route } + ownRoutes
-        return findDuplicateRoutes(routes.sortedBy { route -> route.entry })
+        val ownRouteEntries = ownScreens.map { screen -> screen.routeEntry }
+            .distinctBy { routeEntry -> routeEntry.route }
+        val routeEntries = connectedScreens.map { screen -> screen.routeEntry } + ownRouteEntries
+        return findDuplicateRoutes(routeEntries.sortedBy { routeEntry -> routeEntry.entry })
     }
 
     private fun findError(

@@ -36,7 +36,7 @@ internal class IndexReader {
             .map { argument -> argument.value }
         return IndexedScreen(
             module = (module as KSType).toClassName(),
-            route = RouteEntry(route = (route as KSType).toClassName(), entry = entry as String),
+            routeEntry = RouteEntry(route = (route as KSType).toClassName(), entry = entry as String),
         )
     }
 }

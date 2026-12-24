@@ -173,9 +173,9 @@ ViewModel тестового проекта (PR 4):
   - [x] Задача 5: ViewModel по модулям
   - [x] Приёмка
 - PR 5: экран без объявления останавливает сборку
-  - [ ] Задача 6: Забытая ViewModel
-  - [ ] Задача 7: Пересборка
-  - [ ] Приёмка
+  - [x] Задача 6: Забытая ViewModel
+  - [x] Задача 7: Пересборка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - клик по ошибке в IDE ведёт на строку ViewModel
@@ -1936,7 +1936,7 @@ internal class ProfileViewModel
 - Изменить: `KSPT/ScreenEntryProcessorSpecData.kt`, `KSPT/entry/EntryMistakesSpecData.kt`, `KSPT/route/OwnRoutesSpecData.kt`, `KSPT/app/AppGeneratorSpecData.kt` — `SearchViewModel` только там, где её объявляют
 - Изменить: `strata-dagger/README.md` — строка таблицы и ограничения
 
-- [ ] 1. Падающий тест: обычная, `open`, наследник, вложенная, две забытые; четыре случая без нашей ошибки или без второго сообщения; сводный файл называет и ViewModel, чей базовый класс создаёт другой процессор
+- [x] 1. Падающий тест: обычная, `open`, наследник, вложенная, две забытые; четыре случая без нашей ошибки или без второго сообщения; сводный файл называет и ViewModel, чей базовый класс создаёт другой процессор
 
   `KSPT/viewmodel/ForgottenViewModelsSpec.kt`:
 ```kotlin
@@ -2249,9 +2249,9 @@ private fun makeModuleCode(code: String): String {
 +$VIEW_MODEL_CODE"""
 ```
 
-- [ ] 2. Запустить `./gradlew :strata-dagger-ksp:test` — падает: 6 случаев `ForgottenViewModelsSpec`. У пяти — `expected:<["COMPILATION_ERROR", "Source1.kt:11: Экран с ItemViewModel не объявлен: …"]> but was:<["OK"]>`, у сводного файла — вместо текста `null`. Остальные спеки зелёные: перенос `SearchViewModel` ничего не сломал
+- [x] 2. Запустить `./gradlew :strata-dagger-ksp:test` — падает: 6 случаев `ForgottenViewModelsSpec`. У пяти — `expected:<["COMPILATION_ERROR", "Source1.kt:11: Экран с ItemViewModel не объявлен: …"]> but was:<["OK"]>`, у сводного файла — вместо текста `null`. Остальные спеки зелёные: перенос `SearchViewModel` ничего не сломал
 
-- [ ] 3. Минимальный код: поиск ViewModel, сводный файл, ViewModel в отклонённом объявлении
+- [x] 3. Минимальный код: поиск ViewModel, сводный файл, ViewModel в отклонённом объявлении
 
   `KSP/viewmodel/InjectedViewModelFinder.kt`:
 ```kotlin
@@ -2555,7 +2555,7 @@ internal class ScreenEntryProcessor(
 }
 ```
 
-- [ ] 4. README, раздел «Ошибки сборки» — строка таблицы после «Маршрут … объявлен дважды»:
+- [x] 4. README, раздел «Ошибки сборки» — строка таблицы после «Маршрут … объявлен дважды»:
 ```markdown
 | `Экран с SearchViewModel не объявлен`               | добавь объявление; у базового класса убери `@Inject`                  |
 ```
@@ -2573,9 +2573,9 @@ internal class ScreenEntryProcessor(
 - экран открывается по двум маршрутам, а объявлен один.
 
 ```
-- [ ] 5. Запустить `./gradlew :strata-dagger-ksp:test --tests '*ForgottenViewModelsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 6. Запустить `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит — тест и код вместе: «ViewModel без объявления экрана останавливает сборку»
+- [x] 5. Запустить `./gradlew :strata-dagger-ksp:test --tests '*ForgottenViewModelsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 6. Запустить `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит — тест и код вместе: «ViewModel без объявления экрана останавливает сборку»
 
 ### Задача 7: Пересборка
 - Изменить: `TK/UserProject.kt:14,40,53` — правка исходников между сборками, текст искомой ошибки
@@ -2583,7 +2583,7 @@ internal class ScreenEntryProcessor(
 
 Код задачи 6 уже есть, поэтому шаги — как у нового кода. На процессоре без задачи 6 два случая с ошибкой падают с `UnexpectedBuildSuccess` — проверено при подготовке плана.
 
-- [ ] 1. Тест: экран добавлен → маршрут изменён → объявление удалено → повтор без правок → объявление возвращено → экран удалён
+- [x] 1. Тест: экран добавлен → маршрут изменён → объявление удалено → повтор без правок → объявление возвращено → экран удалён
 
   `TK/UserProjectSpec.kt`:
 ```diff
@@ -2784,7 +2784,7 @@ internal val filterEntry = screenEntry<$route, PlainView, FilterViewModel>()
 }
 ```
 
-- [ ] 2. Минимальный код: `TK/UserProject.kt`
+- [x] 2. Минимальный код: `TK/UserProject.kt`
 ```diff
  private const val ERROR_PREFIX = "e: "
 -private const val STRATA_APP = "@StrataApp"
@@ -2814,21 +2814,21 @@ internal val filterEntry = screenEntry<$route, PlainView, FilterViewModel>()
 -            .filter { line -> line.startsWith(ERROR_PREFIX) && STRATA_APP in line }
 +            .filter { line -> line.startsWith(ERROR_PREFIX) && text in line }
 ```
-- [ ] 3. Запустить `./gradlew :strata-dagger-gradle-test:test --tests '*UserProjectSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-dagger-gradle-test:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе: «Проверка забытого экрана работает и при пересборке»
+- [x] 3. Запустить `./gradlew :strata-dagger-gradle-test:test --tests '*UserProjectSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-dagger-gradle-test:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе: «Проверка забытого экрана работает и при пересборке»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `./gradlew :strata-dagger-gradle-test:check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`: весь проект, магазин в `sample/dagger` без правок
-- [ ] Что даёт этот PR — проверено: удалили объявление, ViewModel осталась — сборка упала; вернули — собралась без `clean`
-- [ ] Крайние случаи обработаны: `open` и `abstract` базы, ViewModel без `@Inject`, вложенная, объявление с ошибкой, тип не найден
-- [ ] Критерии цели из «Обзора»:
-  - [ ] тексты и строки всех ошибок проверены спеками kctfork: `EntryMistakesSpec`, `OwnRoutesSpec`, `AppGeneratorSpec`, `ForgottenViewModelsSpec`
-  - [ ] пересборка проверена спекой TestKit: `UserProjectSpec`
-  - [ ] в `sample/dagger` нет изменений за все пять PR
-- [ ] Документация: в `strata-dagger/README.md` есть все девять текстов ошибок процессора
+- [x] Запустить `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew :strata-dagger-gradle-test:check` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`: весь проект, магазин в `sample/dagger` без правок
+- [x] Что даёт этот PR — проверено: удалили объявление, ViewModel осталась — сборка упала; вернули — собралась без `clean`
+- [x] Крайние случаи обработаны: `open` и `abstract` базы, ViewModel без `@Inject`, вложенная, объявление с ошибкой, тип не найден
+- [x] Критерии цели из «Обзора»:
+  - [x] тексты и строки всех ошибок проверены спеками kctfork: `EntryMistakesSpec`, `OwnRoutesSpec`, `AppGeneratorSpec`, `ForgottenViewModelsSpec`
+  - [x] пересборка проверена спекой TestKit: `UserProjectSpec`
+  - [x] в `sample/dagger` нет изменений за все пять PR
+- [x] Документация: в `strata-dagger/README.md` есть все девять текстов ошибок процессора
 
 ## Открыто
 - нет

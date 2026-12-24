@@ -1,6 +1,7 @@
 package io.github.nakulov.strata.dagger.ksp.route
 
 import io.github.nakulov.strata.dagger.ksp.COMPILATION_ERROR
+import io.github.nakulov.strata.dagger.ksp.VIEW_MODEL_CODE
 
 private const val SEARCH_ENTRY =
     "@ScreenEntry internal val searchEntry = screenEntry<SearchRoute, SearchView, SearchViewModel>()"
@@ -36,6 +37,27 @@ fun makeThriceError(): List<String> {
         COMPILATION_ERROR,
         "Source1.kt:12: Маршрут search.SearchRoute объявлен несколько раз: search.searchEntry, search.promoEntry, " +
             "search.saleEntry. Оставь одно объявление",
+    )
+}
+
+fun makeTwoRepeatsEntries(): String {
+    return makeEntries(
+        code = """$SEARCH_ENTRY
+        $PROMO_ENTRY
+        @ScreenEntry internal val itemEntry = screenEntry<ItemRoute, SearchView, SearchViewModel>()
+        @ScreenEntry internal val saleEntry = screenEntry<ItemRoute, SearchView, SearchViewModel>()
+
+        object ItemRoute : Route
+        """,
+    )
+}
+
+fun makeTwoRepeatsError(): List<String> {
+    return listOf(
+        COMPILATION_ERROR,
+        TWICE_TEXT,
+        "Source1.kt:14: Маршрут search.ItemRoute объявлен дважды: search.itemEntry и search.saleEntry. " +
+            "Оставь одно объявление",
     )
 }
 
@@ -119,5 +141,6 @@ private fun makeEntries(code: String): String {
         import kotlinx.coroutines.flow.*
 
         $code
+        $VIEW_MODEL_CODE
     """
 }

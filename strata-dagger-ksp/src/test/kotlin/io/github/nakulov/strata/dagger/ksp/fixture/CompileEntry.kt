@@ -27,11 +27,11 @@ internal fun compileEntry(vararg sources: String): CompiledEntry {
 // модуль — и с настройками, которые процессору передаёт Gradle-плагин.
 internal fun compileWithLibrary(
     library: CompiledEntry,
-    code: String,
+    vararg sources: String,
     options: Map<String, String> = emptyMap(),
 ): CompiledEntry {
     return compile(
-        listOf(code),
+        sources.toList(),
         library.classpath,
         options,
     )
