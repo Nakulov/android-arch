@@ -1,0 +1,8 @@
+package io.github.nakulov.strata.dagger.ksp.symbol
+
+// Полные имена классов Strata, которые нужны нескольким пакетам процессора.
+internal object StrataTypes {
+
+    const val VIEW_MODEL = "io.github.nakulov.strata.screen.viewmodel.StrataViewModel"
+    const val SCREEN_SCOPE = "io.github.nakulov.strata.dagger.scope.ScreenScope"
+}

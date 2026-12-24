@@ -20,7 +20,6 @@ import io.github.nakulov.strata.dagger.ksp.entry.ScreenEntryReader
 
 private const val SCREEN_ENTRY = "io.github.nakulov.strata.dagger.entry.ScreenEntry"
 private const val STRATA_APP = "io.github.nakulov.strata.dagger.app.StrataApp"
-private const val NOT_SCREEN_ENTRY = "@ScreenEntry ставится на свойство верхнего уровня со значением screenEntry<…>(…)"
 private const val UNRESOLVED_ENTRY = "Тип в объявлении экрана не найден, поэтому StrataAppModule не создан"
 
 internal class ScreenEntryProcessor(
@@ -74,7 +73,7 @@ internal class ScreenEntryProcessor(
     private fun applyReading(property: KSPropertyDeclaration, reading: EntryReading) {
         when (reading) {
             is EntryReading.Ready -> generate(property, reading.entry)
-            is EntryReading.NotScreenEntry -> logger.error(NOT_SCREEN_ENTRY, property)
+            is EntryReading.Rejected -> reading.messages.forEach { message -> logger.error(message, property) }
             is EntryReading.Unresolved -> Unit
         }
     }

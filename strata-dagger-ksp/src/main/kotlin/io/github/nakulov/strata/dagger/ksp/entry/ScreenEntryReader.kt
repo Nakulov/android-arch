@@ -1,61 +1,73 @@
 package io.github.nakulov.strata.dagger.ksp.entry
 
-import com.google.devtools.ksp.getAllSuperTypes
-import com.google.devtools.ksp.getDeclaredFunctions
 import com.google.devtools.ksp.symbol.KSClassDeclaration
-import com.google.devtools.ksp.symbol.KSFunctionDeclaration
 import com.google.devtools.ksp.symbol.KSPropertyDeclaration
 import com.google.devtools.ksp.symbol.KSType
-import com.google.devtools.ksp.symbol.KSTypeAlias
 import com.squareup.kotlinpoet.MemberName
 import com.squareup.kotlinpoet.UNIT
 import com.squareup.kotlinpoet.ksp.toClassName
 import com.squareup.kotlinpoet.ksp.toTypeName
+import io.github.nakulov.strata.dagger.ksp.symbol.expandAlias
+import io.github.nakulov.strata.dagger.ksp.symbol.findSuperClass
+import io.github.nakulov.strata.dagger.ksp.symbol.isUnresolved
 
 private const val SCREEN_DECLARATION = "io.github.nakulov.strata.dagger.entry.ScreenDeclaration"
 private const val RESULT_ROUTE = "io.github.nakulov.strata.navigation.ResultRoute"
-private const val VIEW_MODEL = "io.github.nakulov.strata.screen.viewmodel.StrataViewModel"
-private const val CONNECT = "connect"
+private const val NOT_SCREEN_ENTRY = "@ScreenEntry ставится на свойство верхнего уровня со значением screenEntry<…>(…)"
 
 // Читает объявление `screenEntry<Route, Params, View, ViewModel>(…)` в модель.
 internal class ScreenEntryReader {
 
+    private val typesReader = ScreenTypesReader()
+    private val mistakes = EntryMistakes()
+
     fun read(property: KSPropertyDeclaration): EntryReading {
         val declaration = property.type
             .resolve()
-        if (isUnresolved(declaration)) return EntryReading.Unresolved
-        if (!isScreenEntry(property, declaration)) return EntryReading.NotScreenEntry
+        if (declaration.isUnresolved()) return EntryReading.Unresolved
+        if (!isScreenEntry(property, declaration)) return EntryReading.Rejected(messages = listOf(NOT_SCREEN_ENTRY))
         // Порядок — как в ScreenDeclaration: маршрут, данные, View, ViewModel.
-        val types = declaration.arguments
+        val arguments = declaration.arguments
             .map { argument -> requireNotNull(argument.type).resolve() }
-        val router = findRouter(types.last())
-        return if (router == null || isUnresolved(router)) {
-            EntryReading.Unresolved
-        } else {
+        val view = arguments[2].expandAlias()
+        val viewModel = arguments.last()
+            .expandAlias()
+        val types = typesReader.read(view, viewModel) ?: return EntryReading.Unresolved
+        val messages = mistakes.find(
+            property = property,
+            view = view,
+            viewModel = viewModel,
+            types = types,
+        )
+        return if (messages.isEmpty()) {
             val entry = createModel(
                 property,
-                types,
-                router,
+                arguments,
+                types.router,
             )
             EntryReading.Ready(entry = entry)
+        } else {
+            EntryReading.Rejected(messages = messages)
         }
     }
 
     private fun createModel(
         property: KSPropertyDeclaration,
-        types: List<KSType>,
+        arguments: List<KSType>,
         router: KSType,
     ): ScreenEntryModel {
-        val route = expandAlias(types[0])
+        val route = arguments.first()
+            .expandAlias()
         return ScreenEntryModel(
             property = createPropertyName(property),
             route = route.toTypeName(),
-            isResultRoute = isResultRoute(route),
-            view = types[2].toTypeName(),
-            viewModel = expandAlias(types.last())
+            isResultRoute = (route.declaration as KSClassDeclaration).findSuperClass(RESULT_ROUTE) != null,
+            view = arguments[2].toTypeName(),
+            viewModel = arguments.last()
+                .expandAlias()
                 .toClassName(),
             router = router.toTypeName(),
-            params = types[1].toTypeName()
+            params = arguments[1].toTypeName()
                 .takeIf { type -> type != UNIT },
         )
     }
@@ -66,52 +78,9 @@ internal class ScreenEntryReader {
         return MemberName(packageName.asString(), simpleName.asString())
     }
 
-    private fun isUnresolved(type: KSType): Boolean {
-        val expanded = expandAlias(type)
-        return expanded.isError || expanded.arguments
-            .mapNotNull { argument -> argument.type }
-            .any { argumentType -> isUnresolved(argumentType.resolve()) }
-    }
-
-    // Тип, записанный через typealias, сам не класс: его объявление — псевдоним.
-    private fun expandAlias(type: KSType): KSType {
-        val alias = type.declaration as? KSTypeAlias ?: return type
-        val target = alias.type
-        return expandAlias(target.resolve())
-    }
-
     private fun isScreenEntry(property: KSPropertyDeclaration, type: KSType): Boolean {
-        return property.parentDeclaration == null && getName(type) == SCREEN_DECLARATION
-    }
-
-    private fun isResultRoute(route: KSType): Boolean {
-        return (route.declaration as KSClassDeclaration).getAllSuperTypes()
-            .any { type -> getName(type) == RESULT_ROUTE }
-    }
-
-    // Тип Router известен только StrataViewModel: параметр её функции connect, увиденный из ViewModel экрана. Так
-    // параметры типа промежуточных базовых классов подставляет сам KSP. null — базовый класс ещё не создан.
-    private fun findRouter(viewModel: KSType): KSType? {
-        val expanded = expandAlias(viewModel)
-        return findConnect(expanded)?.asMemberOf(expanded)
-            ?.parameterTypes
-            ?.first()
-    }
-
-    // Только функция самого StrataViewModel: у ViewModel экрана могут быть свои функции и действия connect.
-    private fun findConnect(viewModel: KSType): KSFunctionDeclaration? {
-        val base = (viewModel.declaration as KSClassDeclaration).getAllSuperTypes()
-            .firstOrNull { type -> getName(type) == VIEW_MODEL }
-        return (base?.declaration as KSClassDeclaration?)?.getDeclaredFunctions()
-            ?.firstOrNull { function ->
-                val name = function.simpleName
-                name.asString() == CONNECT
-            }
-    }
-
-    private fun getName(type: KSType): String? {
-        return type.declaration
+        val name = type.declaration
             .qualifiedName
-            ?.asString()
+        return property.parentDeclaration == null && name?.asString() == SCREEN_DECLARATION
     }
 }

@@ -160,7 +160,7 @@ ViewModel тестового проекта (PR 4):
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: ошибка внутри одного объявления останавливает сборку
-  - [ ] Задача 1: Ошибки одного объявления
+  - [x] Задача 1: Ошибки одного объявления
   - [ ] Задача 2: Таблица ошибок в README
   - [ ] Приёмка
 - PR 2: повтор маршрута в одном модуле останавливает сборку
@@ -193,7 +193,7 @@ ViewModel тестового проекта (PR 4):
 - Создать: `KSPT/entry/EntryMistakesSpec.kt`, `EntryMistakesSpecData.kt` — каждая ошибка и случаи без ошибки
 - Изменить: `KSPT/fixture/OtherProcessor.kt:17,26` — состояние от чужого процессора
 
-- [ ] 1. Падающий тест: каждая ошибка объявления, две сразу и три случая без ошибки
+- [x] 1. Падающий тест: каждая ошибка объявления, две сразу и три случая без ошибки
 
   `KSPT/entry/EntryMistakesSpec.kt`:
 ```kotlin
@@ -542,9 +542,9 @@ private fun makeMistakenEntry(code: String): String {
  abstract class GeneratedViewModel : StrataViewModel<SearchViewState, NoEvents, NoActions, SearchRouter>(
 ```
 
-- [ ] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests '*EntryMistakesSpec*'` — падает: 8 случаев. У `@ScreenScope` — `expected:<["COMPILATION_ERROR", "Source1.kt:12: Убери @ScreenScope с ScopedView: …"]> but was:<["OK"]>`; у остальных вместо нашего текста — ошибка в созданном `SearchEntryModule.kt`: `Cannot access 'val searchEntry…'` или `Argument type mismatch`. Три случая без ошибки зелёные
+- [x] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests '*EntryMistakesSpec*'` — падает: 8 случаев. У `@ScreenScope` — `expected:<["COMPILATION_ERROR", "Source1.kt:12: Убери @ScreenScope с ScopedView: …"]> but was:<["OK"]>`; у остальных вместо нашего текста — ошибка в созданном `SearchEntryModule.kt`: `Cannot access 'val searchEntry…'` или `Argument type mismatch`. Три случая без ошибки зелёные
 
-- [ ] 3. Минимальный код: чтение типов, проверки, показ всех ошибок объявления
+- [x] 3. Минимальный код: чтение типов, проверки, показ всех ошибок объявления
 
   `KSP/symbol/ExpandAlias.kt`:
 ```kotlin
@@ -985,9 +985,9 @@ internal class ScreenEntryReader {
              is EntryReading.Unresolved -> Unit
 ```
 
-- [ ] 4. Запустить `./gradlew :strata-dagger-ksp:test --tests '*EntryMistakesSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Ошибка в объявлении экрана видна на его строке»
+- [x] 4. Запустить `./gradlew :strata-dagger-ksp:test --tests '*EntryMistakesSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Ошибка в объявлении экрана видна на его строке»
 
 ### Задача 2: Таблица ошибок в README
 - Изменить: `strata-dagger/README.md:146,155` — раздел «Ошибки сборки» и абзац о `@ScreenScope`

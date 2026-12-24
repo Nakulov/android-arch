@@ -14,6 +14,7 @@ import io.github.nakulov.strata.screen.news.NoEvents
 import io.github.nakulov.strata.screen.news.NoNavigation
 import io.github.nakulov.strata.screen.news.Router
 import io.github.nakulov.strata.screen.view.NoActions
+import io.github.nakulov.strata.screen.view.ViewState
 import io.github.nakulov.strata.screen.viewmodel.StrataViewModel
 import javax.inject.Inject
 
@@ -24,7 +25,9 @@ class GeneratedRouter @Inject constructor(
     override fun onNavigation(news: NoNavigation) = Unit
 }
 
-abstract class GeneratedViewModel : StrataViewModel<SearchViewState, NoEvents, NoActions, SearchRouter>(
+class GeneratedState : ViewState
+
+abstract class GeneratedViewModel: StrataViewModel<SearchViewState, NoEvents, NoActions, SearchRouter>(
     features = emptyList(),
     eventClass = NoEvents::class,
 )
