@@ -12,6 +12,8 @@ kotlin {
             implementation(projects.strataNavigation)
             implementation(projects.strataScreen)
             implementation(projects.sample.dagger.orderStorageApi)
+            // OrdersContract — в сигнатуре createOrdersContract().
+            api(projects.sample.dagger.ordersApi)
             implementation(libs.compose.foundation)
             implementation(libs.compose.material3)
         }

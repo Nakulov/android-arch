@@ -184,7 +184,7 @@
   - [x] Задача 12: Контракт истории заказов
   - [x] Приёмка
 - PR 11: магазин запускается на desktop
-  - [ ] Задача 13: Реализация контракта
+  - [x] Задача 13: Реализация контракта
   - [ ] Задача 14: Приложение для desktop
   - [ ] Приёмка
 - PR 12: магазин запускается на Android
@@ -3873,7 +3873,7 @@ fun interface OrdersContract : ScreenContract<Unit>
 - Изменить: `sample/dagger/orders/build.gradle.kts` — зависимость от `orders-api`
 - Создать: `CreateOrdersContractSpec.kt`
 
-- [ ] 1. Тест: контракт отдаёт `OrdersRoute`
+- [x] 1. Тест: контракт отдаёт `OrdersRoute`
 
 **Создать `sample/dagger/orders/src/desktopTest/kotlin/io/github/nakulov/strata/sample/dagger/orders/CreateOrdersContractSpec.kt`:**
 ```kotlin
@@ -3892,7 +3892,7 @@ class CreateOrdersContractSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Минимальный код: функция контракта
+- [x] 2. Минимальный код: функция контракта
 
 **Изменить `sample/dagger/orders/build.gradle.kts`:**
 ```diff
@@ -3915,9 +3915,9 @@ fun createOrdersContract(): OrdersContract {
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:dagger:orders:desktopTest --tests '*CreateOrdersContractSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:dagger:orders:check` — `BUILD SUCCESSFUL`; падение — имя правила detekt или порог покрытия
-- [ ] 5. Коммит — тест и код вместе: «Контракт ведёт на историю заказов»
+- [x] 3. Запустить `./gradlew :sample:dagger:orders:desktopTest --tests '*CreateOrdersContractSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:dagger:orders:check` — `BUILD SUCCESSFUL`; падение — имя правила detekt или порог покрытия
+- [x] 5. Коммит — тест и код вместе: «Контракт ведёт на историю заказов»
 
 ### Задача 14: Приложение для desktop
 - Создать: модуль `sample/dagger/app-desktop` — окно магазина на `AppComponent`
