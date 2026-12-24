@@ -109,7 +109,7 @@
   - [x] Приёмка
 - PR 3: Остальные примеры показывают новую запись
   - [x] Задача 9: Главный экран, выбор, оплата
-  - [ ] Задача 10: Счётчик
+  - [x] Задача 10: Счётчик
   - [ ] Задача 11: Окна
   - [ ] Задача 12: Sheet
   - [ ] Задача 13: Палитра и сессия
@@ -818,21 +818,21 @@
 - Изменить: `sample/counter/src/commonMain/kotlin/io/github/nakulov/strata/sample/counter/picker/feature/picker/CounterPickerFeature.kt:4,17-21`
 - Изменить: `sample/counter/src/commonMain/kotlin/io/github/nakulov/strata/sample/counter/main/feature/counter/CounterFeature.kt:4,17-23`
 
-- [ ] 1. `CounterPickerFeature.kt`:
+- [x] 1. `CounterPickerFeature.kt`:
   ```kotlin
           postProcessor = createReactions {
               on<CounterPickerAction.Pick> { _, state -> out(CounterPickerNavigation.Picked(id = state.id)) }
           },
   ```
-- [ ] 2. `CounterFeature.kt`:
+- [x] 2. `CounterFeature.kt`:
   ```kotlin
           postProcessor = createReactions {
               on<CounterAction.Save> { _, state -> out(CounterEvent.Saved(count = state.count)) }
               on<CounterAction.OpenPicker> { _, _ -> out(CounterNavigation.OpenPicker) }
           },
   ```
-- [ ] 3. Запустить `./gradlew :sample:counter:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит
+- [x] 3. Запустить `./gradlew :sample:counter:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит
 
 ### Задача 11: Окна
 - Изменить: `sample/windows/src/commonMain/kotlin/io/github/nakulov/strata/sample/windows/page/feature/page/PageFeature.kt:4,16-20`

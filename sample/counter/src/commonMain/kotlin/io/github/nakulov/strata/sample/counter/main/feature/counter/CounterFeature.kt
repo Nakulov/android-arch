@@ -1,7 +1,7 @@
 package io.github.nakulov.strata.sample.counter.main.feature.counter
 
 import io.github.nakulov.strata.core.Feature
-import io.github.nakulov.strata.core.processor.Reaction
+import io.github.nakulov.strata.core.processor.createReactions
 import io.github.nakulov.strata.sample.counter.main.feature.counter.model.CounterAction
 import io.github.nakulov.strata.sample.counter.main.feature.counter.model.CounterState
 import io.github.nakulov.strata.sample.counter.main.feature.counter.saving.CounterSaver
@@ -14,12 +14,9 @@ internal class CounterFeature :
         initialState = CounterState(count = 0, visibilityLog = emptyList()),
         actor = CounterActor(),
         reducer = CounterReducer,
-        postProcessor = { state, effect ->
-            when (effect) {
-                is CounterAction.Save -> listOf(Reaction.Out(news = CounterEvent.Saved(count = state.count)))
-                is CounterAction.OpenPicker -> listOf(Reaction.Out(news = CounterNavigation.OpenPicker))
-                else -> emptyList()
-            }
+        postProcessor = createReactions {
+            on<CounterAction.Save> { _, state -> out(CounterEvent.Saved(count = state.count)) }
+            on<CounterAction.OpenPicker> { _, _ -> out(CounterNavigation.OpenPicker) }
         },
         saver = CounterSaver(),
     )
