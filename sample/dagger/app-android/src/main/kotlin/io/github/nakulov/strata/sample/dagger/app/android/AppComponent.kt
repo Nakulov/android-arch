@@ -20,5 +20,5 @@ import javax.inject.Singleton
 )
 internal interface AppComponent {
 
-    fun mainStack(): StackFactory<MainStack>
+    fun getMainStack(): StackFactory<MainStack>
 }

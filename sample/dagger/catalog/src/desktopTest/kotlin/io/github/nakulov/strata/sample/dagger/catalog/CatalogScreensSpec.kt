@@ -9,8 +9,10 @@ import androidx.compose.ui.test.runComposeUiTest
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
 import io.github.nakulov.strata.navigation.host.StrataNavHost
+import io.github.nakulov.strata.navigation.host.rememberNavigationHolder
 import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
 import io.github.nakulov.strata.navigation.screen.Screens
+import io.github.nakulov.strata.navigation.test.process.TestProcess
 import io.github.nakulov.strata.navigation.test.testNavigationHolder
 import io.github.nakulov.strata.sample.dagger.catalog.main.router.CatalogRoute
 import io.github.nakulov.strata.sample.dagger.catalog.product.router.ProductRoute
@@ -55,10 +57,11 @@ class CatalogScreensSpec : BehaviorSpec({
             contract,
         )
     // Мок без заглушек: предупреждение держателя роняет тест.
+    val logger = mockk<StrataNavigationLogger>()
     val holder = testNavigationHolder(
         Screens(component.screens()),
         CatalogRoute,
-        mockk<StrataNavigationLogger>(),
+        logger,
     )
 
     given(name = "каталог открыт") {
@@ -115,6 +118,35 @@ class CatalogScreensSpec : BehaviorSpec({
                 then {
                     onNodeWithText(text = "2").assertExists()
                     onNodeWithText(DECREASE_TEXT).assertIsEnabled()
+                }
+            }
+        }
+    }
+
+    given(name = "количество выбрано на карточке, затем процесс убит и восстановлен") {
+        val process = TestProcess()
+        `when` {
+            runComposeUiTest {
+                setContent {
+                    process.Content {
+                        StrataNavHost(
+                            rememberNavigationHolder(
+                                Screens(component.screens()),
+                                CatalogRoute,
+                                logger,
+                            ),
+                        )
+                    }
+                }
+                onNodeWithText(MUG_NAME).performClick()
+                waitForIdle()
+                onNodeWithText(INCREASE_TEXT).performClick()
+                onNodeWithText(INCREASE_TEXT).performClick()
+                runOnIdle { process.restart() }
+                waitForIdle()
+                then {
+                    onNodeWithText(MUG_DESCRIPTION).assertExists()
+                    onNodeWithText(text = "3").assertExists()
                 }
             }
         }

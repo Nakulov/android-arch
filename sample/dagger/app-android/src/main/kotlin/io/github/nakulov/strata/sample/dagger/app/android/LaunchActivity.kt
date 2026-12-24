@@ -26,7 +26,7 @@ class LaunchActivity :
     // by lazy: Application у Activity появляется после конструктора.
     override val screens: Screens by lazy {
         (application as ShopApplication).component
-            .mainStack()
+            .getMainStack()
             .create()
             .screens
     }

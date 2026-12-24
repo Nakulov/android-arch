@@ -10,7 +10,7 @@ import io.github.nakulov.strata.sample.dagger.catalog.main.router.CatalogRoute
 @Composable
 internal fun ShopApp(component: AppComponent) {
     val screens = remember {
-        component.mainStack()
+        component.getMainStack()
             .create()
             .screens
     }
