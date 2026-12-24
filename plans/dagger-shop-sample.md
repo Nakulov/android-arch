@@ -169,8 +169,8 @@
   - [x] Задача 7: Карточка товара
   - [x] Приёмка
 - PR 6: каталог открывает карточку
-  - [ ] Задача 8: Переход на карточку
-  - [ ] Приёмка
+  - [x] Задача 8: Переход на карточку
+  - [x] Приёмка
 - PR 7: карточка закрывается кнопкой «Назад»
   - [ ] Задача 9: «Назад» с карточки
   - [ ] Приёмка
@@ -2355,7 +2355,7 @@ internal val productEntry = screenEntry<ProductRoute, ProductParams, ProductView
 
 Порядок — как у нового кода: тест обращается к новым типам и на старом коде не компилируется.
 
-- [ ] 1. Тест: новость перехода, команда Router, нажатие на товар на экране
+- [x] 1. Тест: новость перехода, команда Router, нажатие на товар на экране
 
 **Создать `sample/dagger/catalog/src/desktopTest/kotlin/io/github/nakulov/strata/sample/dagger/catalog/main/router/CatalogRouterSpec.kt`:**
 ```kotlin
@@ -2457,7 +2457,7 @@ class CatalogRouterSpec : BehaviorSpec({
 +                onNodeWithText(MUG_NAME).performClick()
 ```
 
-- [ ] 2. Минимальный код: действие, новость, Router и нажатие
+- [x] 2. Минимальный код: действие, новость, Router и нажатие
 
 **Создать `sample/dagger/catalog/src/commonMain/kotlin/io/github/nakulov/strata/sample/dagger/catalog/main/router/CatalogNavigation.kt`:**
 ```kotlin
@@ -2618,14 +2618,14 @@ internal class CatalogRouter
 +    }
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:dagger:catalog:desktopTest --tests '*Catalog*Spec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:dagger:catalog:check` — `BUILD SUCCESSFUL`; падение — имя правила detekt или порог покрытия
-- [ ] 5. Коммит — тест и код вместе: «Каталог открывает карточку товара»
+- [x] 3. Запустить `./gradlew :sample:dagger:catalog:desktopTest --tests '*Catalog*Spec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:dagger:catalog:check` — `BUILD SUCCESSFUL`; падение — имя правила detekt или порог покрытия
+- [x] 5. Коммит — тест и код вместе: «Каталог открывает карточку товара»
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: нажатие на «Кружка» открывает её карточку
-- [ ] Крайние случаи обработаны: открывается именно нажатый товар, а не первый
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: нажатие на «Кружка» открывает её карточку
+- [x] Крайние случаи обработаны: открывается именно нажатый товар, а не первый
 
 ## PR 7: карточка закрывается кнопкой «Назад»
 **Объём:** экран `product` в модуле `catalog` — действия, новости и Router; 13 файлов
@@ -2849,7 +2849,7 @@ internal class ProductRouter
 +    postProcessor = { _, effect ->
 +        when (effect) {
 +            is ProductEffect.Loaded -> emptyList()
-+            is ProductEffect.Closed -> listOf(Reaction.Out(ProductNavigation.Close))
++            is ProductEffect.Closed -> listOf(Reaction.Out(news = ProductNavigation.Close))
 ```
 
 **Изменить `sample/dagger/catalog/src/commonMain/kotlin/io/github/nakulov/strata/sample/dagger/catalog/product/view/ProductView.kt`:**
@@ -3150,7 +3150,7 @@ internal class ProductSaver : Saver<ProductState, ProductSaved>(serializer<Produ
 +            is ProductEffect.Decreased -> decrease(state)
 @@
 -            is ProductEffect.Loaded -> emptyList()
-             is ProductEffect.Closed -> listOf(Reaction.Out(ProductNavigation.Close))
+             is ProductEffect.Closed -> listOf(Reaction.Out(news = ProductNavigation.Close))
 +            else -> emptyList()
          }
      },
@@ -3469,8 +3469,8 @@ internal sealed interface ProductEvent : ViewNews {
 +            is ProductEffect.Ordered -> state
              is ProductEffect.Closed -> state
 @@
-+            is ProductEffect.Ordered -> listOf(Reaction.Out(ProductEvent.Ordered))
-             is ProductEffect.Closed -> listOf(Reaction.Out(ProductNavigation.Close))
++            is ProductEffect.Ordered -> listOf(Reaction.Out(news = ProductEvent.Ordered))
+             is ProductEffect.Closed -> listOf(Reaction.Out(news = ProductNavigation.Close))
 ```
 
 **Изменить `sample/dagger/catalog/src/commonMain/kotlin/io/github/nakulov/strata/sample/dagger/catalog/product/view/ProductActions.kt`:**
@@ -3771,8 +3771,8 @@ fun interface OrdersContract : ScreenContract<Unit>
              is CatalogEffect.ProductOpened -> state
 +            is CatalogEffect.OrdersOpened -> state
 @@
-             is CatalogEffect.ProductOpened -> listOf(Reaction.Out(CatalogNavigation.OpenProduct(id = effect.id)))
-+            is CatalogEffect.OrdersOpened -> listOf(Reaction.Out(CatalogNavigation.OpenOrders))
+             is CatalogEffect.ProductOpened -> listOf(Reaction.Out(news = CatalogNavigation.OpenProduct(id = effect.id)))
++            is CatalogEffect.OrdersOpened -> listOf(Reaction.Out(news = CatalogNavigation.OpenOrders))
 ```
 
 **Изменить `sample/dagger/catalog/src/commonMain/kotlin/io/github/nakulov/strata/sample/dagger/catalog/main/router/CatalogNavigation.kt`:**
