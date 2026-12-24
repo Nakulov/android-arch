@@ -168,7 +168,7 @@ ViewModel тестового проекта (PR 4):
   - [x] Приёмка
 - PR 3: повтор маршрута в разных модулях останавливает сборку приложения
   - [x] Задача 4: Повтор маршрута между модулями
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 4: у каждого экрана тестового проекта своя ViewModel
   - [ ] Задача 5: ViewModel по модулям
   - [ ] Приёмка
@@ -1734,11 +1734,11 @@ internal data class IndexedScreen(
 - [x] 7. Коммит — тест, код и снимки ABI вместе: «Маршрут, объявленный в двух модулях, останавливает сборку приложения»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `./gradlew :strata-dagger-gradle-test:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: ошибка на компоненте называет оба объявления
-- [ ] Крайние случаи обработаны: три объявления, повтор внутри приложения без второго сообщения, `internal`-маршрут
+- [x] Запустить `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew :strata-dagger-gradle-test:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: ошибка на компоненте называет оба объявления
+- [x] Крайние случаи обработаны: три объявления, повтор внутри приложения без второго сообщения, `internal`-маршрут
 
 ## PR 4: У каждого экрана тестового проекта своя ViewModel
 **Объём:** `strata-dagger-gradle-test/project` — фича в `shared`, ViewModel и объявления трёх модулей; ≈ 10 файлов и один удалённый
