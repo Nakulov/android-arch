@@ -110,7 +110,7 @@
 - PR 3: Остальные примеры показывают новую запись
   - [x] Задача 9: Главный экран, выбор, оплата
   - [x] Задача 10: Счётчик
-  - [ ] Задача 11: Окна
+  - [x] Задача 11: Окна
   - [ ] Задача 12: Sheet
   - [ ] Задача 13: Палитра и сессия
   - [ ] Задача 14: Магазин на Dagger
@@ -839,19 +839,19 @@
 - Изменить: `sample/windows/src/commonMain/kotlin/io/github/nakulov/strata/sample/windows/dialog/feature/dialog/DialogFeature.kt:4,17-21`
 - Изменить: `sample/windows/src/commonMain/kotlin/io/github/nakulov/strata/sample/windows/main/feature/windows/WindowsFeature.kt:4,19-31`
 
-- [ ] 1. `PageFeature.kt`:
+- [x] 1. `PageFeature.kt`:
   ```kotlin
       postProcessor = createReactions {
           on<PageAction.OpenNext> { _, state -> out(PageNavigation.OpenPage(number = state.number + 1)) }
       },
   ```
-- [ ] 2. `DialogFeature.kt`:
+- [x] 2. `DialogFeature.kt`:
   ```kotlin
           postProcessor = createReactions {
               on<DialogAction.Close> { _, _ -> out(DialogNavigation.Closed) }
           },
   ```
-- [ ] 3. `WindowsFeature.kt`:
+- [x] 3. `WindowsFeature.kt`:
   ```kotlin
           postProcessor = createReactions {
               on<WindowsAction.ShowDialog> { _, _ -> out(WindowsNavigation.OpenDialog) }
@@ -859,8 +859,8 @@
               on<WindowsAction.OpenWindow> { _, _ -> out(WindowsNavigation.OpenWindow(number = FIRST_PAGE)) }
           },
   ```
-- [ ] 4. Запустить `./gradlew :sample:windows:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит
+- [x] 4. Запустить `./gradlew :sample:windows:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит
 
 ### Задача 12: Sheet
 - Изменить: `sample/sheet/src/commonMain/kotlin/io/github/nakulov/strata/sample/sheet/home/feature/home/SheetHomeFeature.kt:4,21-26`
