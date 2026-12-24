@@ -7,6 +7,7 @@ import com.squareup.kotlinpoet.MemberName
 import com.squareup.kotlinpoet.UNIT
 import com.squareup.kotlinpoet.ksp.toClassName
 import com.squareup.kotlinpoet.ksp.toTypeName
+import io.github.nakulov.strata.dagger.ksp.route.RouteEntry
 import io.github.nakulov.strata.dagger.ksp.symbol.expandAlias
 import io.github.nakulov.strata.dagger.ksp.symbol.findSuperClass
 import io.github.nakulov.strata.dagger.ksp.symbol.isUnresolved
@@ -58,10 +59,12 @@ internal class ScreenEntryReader {
     ): ScreenEntryModel {
         val route = arguments.first()
             .expandAlias()
+        val name = createPropertyName(property)
         return ScreenEntryModel(
-            property = createPropertyName(property),
+            property = name,
             route = route.toTypeName(),
             isResultRoute = (route.declaration as KSClassDeclaration).findSuperClass(RESULT_ROUTE) != null,
+            routeEntry = RouteEntry(route = route.toClassName(), entry = name.canonicalName),
             view = arguments[2].toTypeName(),
             viewModel = arguments.last()
                 .expandAlias()
