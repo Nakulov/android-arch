@@ -1,7 +1,7 @@
 package io.github.nakulov.strata.sample.list.detail.detail.feature.detail
 
 import io.github.nakulov.strata.core.Feature
-import io.github.nakulov.strata.core.processor.Reaction
+import io.github.nakulov.strata.core.processor.createReactions
 import io.github.nakulov.strata.sample.list.detail.detail.feature.detail.model.ItemDetailAction
 import io.github.nakulov.strata.sample.list.detail.detail.feature.detail.model.ItemDetailState
 import io.github.nakulov.strata.sample.list.detail.detail.feature.detail.saving.ItemDetailSaver
@@ -14,11 +14,8 @@ internal class ItemDetailFeature(
     initialState = ItemDetailState(id = id, count = 0),
     actor = ItemDetailActor(),
     reducer = ItemDetailReducer,
-    postProcessor = { _, effect ->
-        when (effect) {
-            is ItemDetailAction.Increment -> emptyList()
-            is ItemDetailAction.OpenSettings -> listOf(Reaction.Out(news = ItemDetailNavigation.OpenSettings))
-        }
+    postProcessor = createReactions {
+        on<ItemDetailAction.OpenSettings> { _, _ -> out(ItemDetailNavigation.OpenSettings) }
     },
     saver = ItemDetailSaver(),
 )

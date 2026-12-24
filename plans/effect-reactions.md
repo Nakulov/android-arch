@@ -104,7 +104,7 @@
   - [x] Приёмка
 - PR 2: Примеры с контейнерами показывают новую запись
   - [x] Задача 6: Вкладки
-  - [ ] Задача 7: Список и элемент
+  - [x] Задача 7: Список и элемент
   - [ ] Задача 8: Мастер
   - [ ] Приёмка
 - PR 3: Остальные примеры показывают новую запись
@@ -726,39 +726,39 @@
 - Изменить: `sample/list-detail/src/commonMain/kotlin/io/github/nakulov/strata/sample/list/detail/list/feature/list/ItemListFeature.kt:4,25-31`
 - Изменить: `sample/list-detail/src/commonMain/kotlin/io/github/nakulov/strata/sample/list/detail/filter/feature/filter/ItemFilterFeature.kt:4,16-22`
 
-- [ ] 1. `ItemSettingsFeature.kt`:
+- [x] 1. `ItemSettingsFeature.kt`:
   ```kotlin
           postProcessor = createReactions {
               on<ItemSettingsAction.Close> { _, _ -> out(ItemSettingsNavigation.Closed) }
           },
   ```
-- [ ] 2. `ListDetailShellFeature.kt`:
+- [x] 2. `ListDetailShellFeature.kt`:
   ```kotlin
       postProcessor = createReactions {
           on<ListDetailShellAction.Select> { select, _ -> out(ListDetailShellNavigation.SelectTab(tab = select.tab)) }
       },
   ```
-- [ ] 3. `ItemDetailFeature.kt`:
+- [x] 3. `ItemDetailFeature.kt`:
   ```kotlin
       postProcessor = createReactions {
           on<ItemDetailAction.OpenSettings> { _, _ -> out(ItemDetailNavigation.OpenSettings) }
       },
   ```
-- [ ] 4. `ItemListFeature.kt`:
+- [x] 4. `ItemListFeature.kt`:
   ```kotlin
       postProcessor = createReactions {
           on<ItemListAction.OpenItem> { openItem, _ -> out(ItemListNavigation.OpenItem(id = openItem.id)) }
           on<ItemListAction.OpenFilter> { _, _ -> out(ItemListNavigation.OpenFilter) }
       },
   ```
-- [ ] 5. `ItemFilterFeature.kt`:
+- [x] 5. `ItemFilterFeature.kt`:
   ```kotlin
           postProcessor = createReactions {
               on<ItemFilterAction.Select> { select, _ -> out(ItemFilterNavigation.Selected(filter = select.filter)) }
           },
   ```
-- [ ] 6. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит
+- [x] 6. Запустить `./gradlew :sample:list-detail:check` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит
 
 ### Задача 8: Мастер
 - Изменить: `sample/wizard/src/commonMain/kotlin/io/github/nakulov/strata/sample/wizard/shell/feature/wizard/WizardFeature.kt:4,24-29`
