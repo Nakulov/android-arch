@@ -10,6 +10,8 @@ internal sealed interface EntryReading {
     // Тип ещё не найден: его может создать другой процессор.
     data object Unresolved : EntryReading
 
-    // Аннотация стоит не на объявлении экрана.
-    data object NotScreenEntry : EntryReading
+    // В объявлении ошибки: messages — все сразу, чтобы не исправлять их по одной за сборку.
+    data class Rejected(
+        val messages: List<String>,
+    ) : EntryReading
 }

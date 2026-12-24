@@ -160,9 +160,9 @@ ViewModel тестового проекта (PR 4):
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: ошибка внутри одного объявления останавливает сборку
-  - [ ] Задача 1: Ошибки одного объявления
-  - [ ] Задача 2: Таблица ошибок в README
-  - [ ] Приёмка
+  - [x] Задача 1: Ошибки одного объявления
+  - [x] Задача 2: Таблица ошибок в README
+  - [x] Приёмка
 - PR 2: повтор маршрута в одном модуле останавливает сборку
   - [ ] Задача 3: Повтор маршрута в модуле
   - [ ] Приёмка
@@ -193,7 +193,7 @@ ViewModel тестового проекта (PR 4):
 - Создать: `KSPT/entry/EntryMistakesSpec.kt`, `EntryMistakesSpecData.kt` — каждая ошибка и случаи без ошибки
 - Изменить: `KSPT/fixture/OtherProcessor.kt:17,26` — состояние от чужого процессора
 
-- [ ] 1. Падающий тест: каждая ошибка объявления, две сразу и три случая без ошибки
+- [x] 1. Падающий тест: каждая ошибка объявления, две сразу и три случая без ошибки
 
   `KSPT/entry/EntryMistakesSpec.kt`:
 ```kotlin
@@ -542,9 +542,9 @@ private fun makeMistakenEntry(code: String): String {
  abstract class GeneratedViewModel : StrataViewModel<SearchViewState, NoEvents, NoActions, SearchRouter>(
 ```
 
-- [ ] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests '*EntryMistakesSpec*'` — падает: 8 случаев. У `@ScreenScope` — `expected:<["COMPILATION_ERROR", "Source1.kt:12: Убери @ScreenScope с ScopedView: …"]> but was:<["OK"]>`; у остальных вместо нашего текста — ошибка в созданном `SearchEntryModule.kt`: `Cannot access 'val searchEntry…'` или `Argument type mismatch`. Три случая без ошибки зелёные
+- [x] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests '*EntryMistakesSpec*'` — падает: 8 случаев. У `@ScreenScope` — `expected:<["COMPILATION_ERROR", "Source1.kt:12: Убери @ScreenScope с ScopedView: …"]> but was:<["OK"]>`; у остальных вместо нашего текста — ошибка в созданном `SearchEntryModule.kt`: `Cannot access 'val searchEntry…'` или `Argument type mismatch`. Три случая без ошибки зелёные
 
-- [ ] 3. Минимальный код: чтение типов, проверки, показ всех ошибок объявления
+- [x] 3. Минимальный код: чтение типов, проверки, показ всех ошибок объявления
 
   `KSP/symbol/ExpandAlias.kt`:
 ```kotlin
@@ -985,15 +985,15 @@ internal class ScreenEntryReader {
              is EntryReading.Unresolved -> Unit
 ```
 
-- [ ] 4. Запустить `./gradlew :strata-dagger-ksp:test --tests '*EntryMistakesSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Ошибка в объявлении экрана видна на его строке»
+- [x] 4. Запустить `./gradlew :strata-dagger-ksp:test --tests '*EntryMistakesSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Ошибка в объявлении экрана видна на его строке»
 
 ### Задача 2: Таблица ошибок в README
 - Изменить: `strata-dagger/README.md:146,155` — раздел «Ошибки сборки» и абзац о `@ScreenScope`
 
-- [ ] 1. Тест: не применим — текст без логики
-- [ ] 2. Раздел — перед «Сколько живут части экрана», после примера `SearchTestComponent`:
+- [x] 1. Тест: не применим — текст без логики
+- [x] 2. Раздел — перед «Сколько живут части экрана», после примера `SearchTestComponent`:
 ```markdown
 ## Ошибки сборки
 
@@ -1012,19 +1012,19 @@ internal class ScreenEntryReader {
 Рядом может быть сообщение Dagger о том, что `StrataAppModule` не найден. Это следствие: сначала исправь ошибку Strata.
 
 ```
-- [ ] 3. Последний абзац файла:
+- [x] 3. Последний абзац файла:
 ```diff
 -`@ScreenScope` — один объект на весь экран, например общий для двух фич. На View и Router его не ставь. С Router сборка
 -упадёт, а с View пройдёт, но View переживёт поворот и останется со старыми данными.
 +`@ScreenScope` — один объект на весь экран, например общий для двух фич. На View и Router его не ставь: сборка упадёт.
 ```
-- [ ] 4. Коммит: «README перечисляет ошибки сборки экранов»
+- [x] 4. Коммит: «README перечисляет ошибки сборки экранов»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `./gradlew :sample:dagger:app-desktop:check :sample:dagger:app-android:assembleDebug` — `BUILD SUCCESSFUL`, магазин без правок
-- [ ] Что даёт этот PR — проверено: `private`, чужая View и `@ScreenScope` на View — ошибка на строке объявления
-- [ ] Крайние случаи обработаны: две ошибки сразу, `typealias`, тип от чужого процессора, базовые классы из другого модуля
+- [x] Запустить `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew :sample:dagger:app-desktop:check :sample:dagger:app-android:assembleDebug` — `BUILD SUCCESSFUL`, магазин без правок
+- [x] Что даёт этот PR — проверено: `private`, чужая View и `@ScreenScope` на View — ошибка на строке объявления
+- [x] Крайние случаи обработаны: две ошибки сразу, `typealias`, тип от чужого процессора, базовые классы из другого модуля
 
 ## PR 2: Повтор маршрута в одном модуле останавливает сборку
 **Объём:** `strata-dagger-ksp` — пакет `route` и спека; `strata-dagger/README.md` — строка таблицы; ≈ 10 файлов
