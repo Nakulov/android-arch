@@ -162,7 +162,7 @@ ViewModel тестового проекта (PR 4):
 - PR 1: ошибка внутри одного объявления останавливает сборку
   - [x] Задача 1: Ошибки одного объявления
   - [x] Задача 2: Таблица ошибок в README
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 2: повтор маршрута в одном модуле останавливает сборку
   - [ ] Задача 3: Повтор маршрута в модуле
   - [ ] Приёмка
@@ -1021,10 +1021,10 @@ internal class ScreenEntryReader {
 - [x] 4. Коммит: «README перечисляет ошибки сборки экранов»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `./gradlew :sample:dagger:app-desktop:check :sample:dagger:app-android:assembleDebug` — `BUILD SUCCESSFUL`, магазин без правок
-- [ ] Что даёт этот PR — проверено: `private`, чужая View и `@ScreenScope` на View — ошибка на строке объявления
-- [ ] Крайние случаи обработаны: две ошибки сразу, `typealias`, тип от чужого процессора, базовые классы из другого модуля
+- [x] Запустить `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew :sample:dagger:app-desktop:check :sample:dagger:app-android:assembleDebug` — `BUILD SUCCESSFUL`, магазин без правок
+- [x] Что даёт этот PR — проверено: `private`, чужая View и `@ScreenScope` на View — ошибка на строке объявления
+- [x] Крайние случаи обработаны: две ошибки сразу, `typealias`, тип от чужого процессора, базовые классы из другого модуля
 
 ## PR 2: Повтор маршрута в одном модуле останавливает сборку
 **Объём:** `strata-dagger-ksp` — пакет `route` и спека; `strata-dagger/README.md` — строка таблицы; ≈ 10 файлов
