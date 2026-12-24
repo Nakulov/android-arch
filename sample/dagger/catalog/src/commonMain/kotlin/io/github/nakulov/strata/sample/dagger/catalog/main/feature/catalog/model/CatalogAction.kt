@@ -11,4 +11,6 @@ internal sealed interface CatalogAction : Action {
         val id: Long,
     ) : CatalogAction,
         Wish
+
+    data object OpenOrders : CatalogAction, Wish
 }
