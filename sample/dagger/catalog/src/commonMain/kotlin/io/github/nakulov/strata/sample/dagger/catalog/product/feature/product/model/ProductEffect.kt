@@ -12,5 +12,7 @@ internal sealed interface ProductEffect {
 
     data object Decreased : ProductEffect
 
+    data object Ordered : ProductEffect
+
     data object Closed : ProductEffect
 }

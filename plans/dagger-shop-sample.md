@@ -178,7 +178,7 @@
   - [x] Задача 10: Количество с сохранением
   - [x] Приёмка
 - PR 9: товар заказывают с карточки
-  - [ ] Задача 11: Заказ
+  - [x] Задача 11: Заказ
   - [ ] Приёмка
 - PR 10: каталог открывает заказы по контракту
   - [ ] Задача 12: Контракт истории заказов
@@ -3258,7 +3258,7 @@ internal class ProductSaver : Saver<ProductState, ProductSaved>(serializer<Produ
 
 Порядок — как у нового кода: тест обращается к новым типам и на старом коде не компилируется.
 
-- [ ] 1. Тест: заказ двух штук, Snackbar и хранилище после нажатия «Заказать»
+- [x] 1. Тест: заказ двух штук, Snackbar и хранилище после нажатия «Заказать»
 
 **Изменить `sample/dagger/catalog/src/desktopTest/kotlin/io/github/nakulov/strata/sample/dagger/catalog/product/feature/product/ProductFeatureSpecData.kt`:**
 ```diff
@@ -3397,7 +3397,7 @@ internal class ProductSaver : Saver<ProductState, ProductSaved>(serializer<Produ
      given(name = "«Назад» нажато на карточке") {
 ```
 
-- [ ] 2. Минимальный код: запись заказа, событие и кнопка
+- [x] 2. Минимальный код: запись заказа, событие и кнопка
 
 **Изменить `sample/dagger/catalog/build.gradle.kts`:**
 ```diff
@@ -3553,9 +3553,9 @@ internal sealed interface ProductEvent : ViewNews {
      override fun close() {
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:dagger:catalog:desktopTest --tests '*Product*Spec*' --tests '*CatalogScreensSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:dagger:catalog:check` — `BUILD SUCCESSFUL`; падение — имя правила detekt или порог покрытия
-- [ ] 5. Коммит — тест и код вместе: «Товар заказывают с карточки»
+- [x] 3. Запустить `./gradlew :sample:dagger:catalog:desktopTest --tests '*Product*Spec*' --tests '*CatalogScreensSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:dagger:catalog:check` — `BUILD SUCCESSFUL`; падение — имя правила detekt или порог покрытия
+- [x] 5. Коммит — тест и код вместе: «Товар заказывают с карточки»
 
 ### Приёмка
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`

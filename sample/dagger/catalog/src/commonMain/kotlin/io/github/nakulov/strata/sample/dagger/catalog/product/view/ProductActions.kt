@@ -8,5 +8,7 @@ internal interface ProductActions : ViewActions {
 
     fun decrease()
 
+    fun order()
+
     fun close()
 }

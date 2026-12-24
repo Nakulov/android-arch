@@ -11,6 +11,7 @@ kotlin {
             implementation(projects.strataCore)
             implementation(projects.strataNavigation)
             implementation(projects.strataScreen)
+            implementation(projects.sample.dagger.orderStorageApi)
             implementation(projects.sample.dagger.productsApi)
             implementation(libs.compose.foundation)
             implementation(libs.compose.material3)

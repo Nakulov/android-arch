@@ -10,7 +10,10 @@ import io.github.nakulov.strata.sample.dagger.catalog.product.feature.product.mo
 import io.github.nakulov.strata.sample.dagger.catalog.product.feature.product.model.ProductParams
 import io.github.nakulov.strata.sample.dagger.catalog.product.feature.product.model.ProductState
 import io.github.nakulov.strata.sample.dagger.catalog.product.router.ProductNavigation
+import io.github.nakulov.strata.sample.dagger.catalog.product.view.model.ProductEvent
+import io.github.nakulov.strata.sample.dagger.order.storage.api.OrderStorage
 import io.github.nakulov.strata.sample.dagger.products.api.ProductStorage
+import io.github.nakulov.strata.screen.news.ScreenNews
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.kotest.matchers.shouldBe
@@ -26,13 +29,21 @@ import kotlinx.coroutines.test.runTest
 class ProductFeatureSpec : BehaviorSpec({
     isolationMode = IsolationMode.InstancePerRoot
 
-    val newsConsumer = mockk<(List<ProductNavigation>) -> Unit> {
+    val newsConsumer = mockk<(List<ScreenNews>) -> Unit> {
         justRun { this@mockk(any()) }
     }
     val products = mockk<ProductStorage> {
         every { getProduct(MUG_ID) } returns makeMug()
     }
-    val feature = ProductFeature(ProductActor(ProductParams(id = MUG_ID), products))
+    val orders = mockk<OrderStorage> {
+        justRun { addOrder(any()) }
+    }
+    val actor = ProductActor(
+        params = ProductParams(id = MUG_ID),
+        products = products,
+        orders = orders,
+    )
+    val feature = ProductFeature(actor)
 
     withGivens(
         nameFn = { case -> "действия: ${case.arg1}" },
@@ -75,6 +86,26 @@ class ProductFeatureSpec : BehaviorSpec({
                 verifySequence { newsConsumer(expectedNews) }
                 feature.state
                     .value shouldBe expectedState
+            }
+        }
+    }
+
+    given(name = "заказаны две штуки") {
+        `when` {
+            runTest {
+                feature.test(this) { news ->
+                    accept(ProductAction.Increase)
+                    advanceUntilIdle()
+                    accept(ProductAction.Order)
+                    advanceUntilIdle()
+                    newsConsumer(news)
+                }
+            }
+            then {
+                verifySequence { orders.addOrder(makeMugOrder()) }
+                verifySequence { newsConsumer(listOf(ProductEvent.Ordered)) }
+                feature.state
+                    .value shouldBe ProductState(quantity = 2)
             }
         }
     }

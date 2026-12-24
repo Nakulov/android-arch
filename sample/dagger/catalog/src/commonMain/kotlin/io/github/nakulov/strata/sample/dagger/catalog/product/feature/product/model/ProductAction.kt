@@ -11,5 +11,7 @@ internal sealed interface ProductAction : Action {
 
     data object Decrease : ProductAction, Wish
 
+    data object Order : ProductAction, Wish
+
     data object Close : ProductAction, Wish
 }
