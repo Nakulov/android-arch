@@ -1,7 +1,7 @@
 package io.github.nakulov.strata.sample.list.detail.shell.feature.shell
 
 import io.github.nakulov.strata.core.Feature
-import io.github.nakulov.strata.core.processor.Reaction
+import io.github.nakulov.strata.core.processor.createReactions
 import io.github.nakulov.strata.sample.list.detail.shell.feature.shell.model.ListDetailShellAction
 import io.github.nakulov.strata.sample.list.detail.shell.feature.shell.model.ListDetailShellState
 import io.github.nakulov.strata.sample.list.detail.shell.feature.shell.model.TabItem
@@ -14,11 +14,7 @@ internal class ListDetailShellFeature(
     initialState = ListDetailShellState(tabs = tabs),
     actor = ListDetailShellActor(),
     reducer = { state, _ -> state },
-    postProcessor = { _, effect ->
-        when (effect) {
-            is ListDetailShellAction.Select -> listOf(
-                Reaction.Out(news = ListDetailShellNavigation.SelectTab(tab = effect.tab)),
-            )
-        }
+    postProcessor = createReactions {
+        on<ListDetailShellAction.Select> { select, _ -> out(ListDetailShellNavigation.SelectTab(tab = select.tab)) }
     },
 )

@@ -72,6 +72,10 @@ public abstract interface class io/github/nakulov/strata/core/log/StrataCoreLogg
 public abstract interface class io/github/nakulov/strata/core/news/News {
 }
 
+public final class io/github/nakulov/strata/core/processor/CreateReactionsKt {
+	public static final fun createReactions (Lkotlin/jvm/functions/Function1;)Lio/github/nakulov/strata/core/processor/ReactionProcessor;
+}
+
 public abstract interface class io/github/nakulov/strata/core/processor/PostProcessor {
 	public abstract fun process (Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
 }
@@ -103,6 +107,24 @@ public final class io/github/nakulov/strata/core/processor/Reaction$Out : io/git
 	public final fun getNews ()Lio/github/nakulov/strata/core/news/News;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/nakulov/strata/core/processor/ReactionBuilder {
+	public final fun getProcessor ()Lio/github/nakulov/strata/core/processor/ReactionProcessor;
+}
+
+public class io/github/nakulov/strata/core/processor/ReactionProcessor : io/github/nakulov/strata/core/processor/PostProcessor, io/github/nakulov/strata/core/processor/PreProcessor {
+	public fun <init> ()V
+	public final fun process (Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
+	public final fun register (Lkotlin/reflect/KClass;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function1;)V
+}
+
+public final class io/github/nakulov/strata/core/processor/ReactionScope {
+	public final fun out (Lio/github/nakulov/strata/core/news/News;)V
+}
+
+public final class io/github/nakulov/strata/core/processor/ReactionScopeKt {
+	public static final fun next (Lio/github/nakulov/strata/core/processor/ReactionScope;Lio/github/nakulov/strata/core/action/Internal;)V
 }
 
 public abstract class io/github/nakulov/strata/core/saving/Saver {

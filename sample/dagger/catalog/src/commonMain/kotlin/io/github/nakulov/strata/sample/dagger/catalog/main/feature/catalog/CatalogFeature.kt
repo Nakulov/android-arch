@@ -1,7 +1,7 @@
 package io.github.nakulov.strata.sample.dagger.catalog.main.feature.catalog
 
 import io.github.nakulov.strata.core.Feature
-import io.github.nakulov.strata.core.processor.Reaction
+import io.github.nakulov.strata.core.processor.createReactions
 import io.github.nakulov.strata.sample.dagger.catalog.main.feature.catalog.model.CatalogAction
 import io.github.nakulov.strata.sample.dagger.catalog.main.feature.catalog.model.CatalogEffect
 import io.github.nakulov.strata.sample.dagger.catalog.main.feature.catalog.model.CatalogState
@@ -21,11 +21,8 @@ internal class CatalogFeature
             is CatalogEffect.OrdersOpened -> state
         }
     },
-    preProcessor = { _, effect ->
-        when (effect) {
-            is CatalogEffect.Loaded -> emptyList()
-            is CatalogEffect.ProductOpened -> listOf(Reaction.Out(news = CatalogNavigation.OpenProduct(id = effect.id)))
-            is CatalogEffect.OrdersOpened -> listOf(Reaction.Out(news = CatalogNavigation.OpenOrders))
-        }
+    preProcessor = createReactions {
+        on<CatalogEffect.ProductOpened> { opened, _ -> out(CatalogNavigation.OpenProduct(id = opened.id)) }
+        on<CatalogEffect.OrdersOpened> { _, _ -> out(CatalogNavigation.OpenOrders) }
     },
 )

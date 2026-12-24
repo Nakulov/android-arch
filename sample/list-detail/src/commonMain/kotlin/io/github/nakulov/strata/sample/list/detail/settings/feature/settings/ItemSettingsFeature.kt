@@ -1,7 +1,7 @@
 package io.github.nakulov.strata.sample.list.detail.settings.feature.settings
 
 import io.github.nakulov.strata.core.Feature
-import io.github.nakulov.strata.core.processor.Reaction
+import io.github.nakulov.strata.core.processor.createReactions
 import io.github.nakulov.strata.sample.list.detail.settings.feature.settings.model.ItemSettingsAction
 import io.github.nakulov.strata.sample.list.detail.settings.feature.settings.model.ItemSettingsState
 import io.github.nakulov.strata.sample.list.detail.settings.router.ItemSettingsNavigation
@@ -14,9 +14,7 @@ internal class ItemSettingsFeature :
         initialState = ItemSettingsState(title = TITLE),
         actor = ItemSettingsActor(),
         reducer = { state, _ -> state },
-        postProcessor = { _, effect ->
-            when (effect) {
-                is ItemSettingsAction.Close -> listOf(Reaction.Out(news = ItemSettingsNavigation.Closed))
-            }
+        postProcessor = createReactions {
+            on<ItemSettingsAction.Close> { _, _ -> out(ItemSettingsNavigation.Closed) }
         },
     )

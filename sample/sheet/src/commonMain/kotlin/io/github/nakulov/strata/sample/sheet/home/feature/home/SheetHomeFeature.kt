@@ -1,7 +1,7 @@
 package io.github.nakulov.strata.sample.sheet.home.feature.home
 
 import io.github.nakulov.strata.core.Feature
-import io.github.nakulov.strata.core.processor.Reaction
+import io.github.nakulov.strata.core.processor.createReactions
 import io.github.nakulov.strata.sample.sheet.home.feature.home.model.SheetHomeAction
 import io.github.nakulov.strata.sample.sheet.home.feature.home.model.SheetHomeState
 import io.github.nakulov.strata.sample.sheet.home.feature.home.saving.SheetHomeSaver
@@ -18,11 +18,8 @@ internal class SheetHomeFeature :
                 is SheetHomeAction.OpenSheet -> state
             }
         },
-        postProcessor = { _, effect ->
-            when (effect) {
-                is SheetHomeAction.OpenSheet -> listOf(Reaction.Out(news = SheetHomeNavigation.OpenSheet))
-                is SheetHomeAction.ShowResult -> emptyList()
-            }
+        postProcessor = createReactions {
+            on<SheetHomeAction.OpenSheet> { _, _ -> out(SheetHomeNavigation.OpenSheet) }
         },
         saver = SheetHomeSaver(),
     )

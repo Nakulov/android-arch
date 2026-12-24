@@ -1,7 +1,7 @@
 package io.github.nakulov.strata.sample.palette.main.feature.palette
 
 import io.github.nakulov.strata.core.Feature
-import io.github.nakulov.strata.core.processor.Reaction
+import io.github.nakulov.strata.core.processor.createReactions
 import io.github.nakulov.strata.sample.palette.main.feature.palette.model.PaletteAction
 import io.github.nakulov.strata.sample.palette.main.feature.palette.model.PaletteState
 import io.github.nakulov.strata.sample.palette.main.router.PaletteNavigation
@@ -18,15 +18,7 @@ internal class PaletteFeature :
                 is PaletteAction.OpenPicker -> state
             }
         },
-        postProcessor = { state, effect ->
-            when (effect) {
-                is PaletteAction.OpenPicker -> listOf(
-                    Reaction.Out(news = PaletteNavigation.OpenPicker(selected = state.color)),
-                )
-
-                is PaletteAction.Select,
-                is PaletteAction.Clear,
-                -> emptyList()
-            }
+        postProcessor = createReactions {
+            on<PaletteAction.OpenPicker> { _, state -> out(PaletteNavigation.OpenPicker(selected = state.color)) }
         },
     )

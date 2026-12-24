@@ -1,7 +1,7 @@
 package io.github.nakulov.strata.sample.wizard.shell.feature.wizard
 
 import io.github.nakulov.strata.core.Feature
-import io.github.nakulov.strata.core.processor.Reaction
+import io.github.nakulov.strata.core.processor.createReactions
 import io.github.nakulov.strata.navigation.Route
 import io.github.nakulov.strata.sample.wizard.shell.feature.wizard.model.WizardAction
 import io.github.nakulov.strata.sample.wizard.shell.feature.wizard.model.WizardState
@@ -21,11 +21,8 @@ internal class WizardFeature(
             is WizardAction.Next -> state
         }
     },
-    postProcessor = { state, effect ->
-        when (effect) {
-            is WizardAction.Next -> listOf(Reaction.Out(news = createNextNavigation(state, effect.from)))
-            is WizardAction.Mark -> emptyList()
-        }
+    postProcessor = createReactions {
+        on<WizardAction.Next> { nextAction, state -> out(createNextNavigation(state, nextAction.from)) }
     },
     saver = WizardSaver(),
 )

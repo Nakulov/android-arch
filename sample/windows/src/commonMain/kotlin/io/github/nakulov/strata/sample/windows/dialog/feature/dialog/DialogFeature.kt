@@ -1,7 +1,7 @@
 package io.github.nakulov.strata.sample.windows.dialog.feature.dialog
 
 import io.github.nakulov.strata.core.Feature
-import io.github.nakulov.strata.core.processor.Reaction
+import io.github.nakulov.strata.core.processor.createReactions
 import io.github.nakulov.strata.sample.windows.dialog.feature.dialog.model.DialogAction
 import io.github.nakulov.strata.sample.windows.dialog.feature.dialog.model.DialogState
 import io.github.nakulov.strata.sample.windows.dialog.router.DialogNavigation
@@ -14,9 +14,7 @@ internal class DialogFeature :
         initialState = DialogState(text = INITIAL_TEXT),
         actor = DialogActor(),
         reducer = { state, _ -> state },
-        postProcessor = { _, effect ->
-            when (effect) {
-                is DialogAction.Close -> listOf(Reaction.Out(news = DialogNavigation.Closed))
-            }
+        postProcessor = createReactions {
+            on<DialogAction.Close> { _, _ -> out(DialogNavigation.Closed) }
         },
     )
