@@ -71,6 +71,35 @@ class AppGeneratorSpec : BehaviorSpec({
             arg5 = makeMissingType(),
         ),
         case(
+            arg1 = "маршрут объявлен в двух подключённых модулях",
+            arg2 = compileApp(library, PROMO_CODE),
+            arg3 = BARE_APP_CODE,
+            arg4 = emptyMap(),
+            arg5 = makeModulesRepeat(),
+        ),
+        case(
+            arg1 = "маршрут объявлен в модуле и в приложении",
+            arg2 = library,
+            arg3 = makeRepeatedRouteApp(),
+            arg4 = emptyMap(),
+            arg5 = makeRepeatedRoute(),
+        ),
+        case(
+            arg1 = "маршрут объявлен в двух подключённых модулях и в приложении",
+            arg2 = compileApp(library, PROMO_CODE),
+            arg3 = makeRepeatedRouteApp(),
+            arg4 = emptyMap(),
+            arg5 = makeThreeRepeats(),
+        ),
+        // Повтор внутри приложения — одна ошибка на объявлении, без второй на компоненте.
+        case(
+            arg1 = "маршрут объявлен дважды в самом приложении",
+            arg2 = library,
+            arg3 = makeOwnRepeatApp(),
+            arg4 = emptyMap(),
+            arg5 = makeOwnRepeat(),
+        ),
+        case(
             arg1 = "плагин .app не подключён",
             arg2 = library,
             arg3 = BARE_APP_CODE,

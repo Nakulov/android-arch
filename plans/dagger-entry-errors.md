@@ -167,7 +167,7 @@ ViewModel тестового проекта (PR 4):
   - [x] Задача 3: Повтор маршрута в модуле
   - [x] Приёмка
 - PR 3: повтор маршрута в разных модулях останавливает сборку приложения
-  - [ ] Задача 4: Повтор маршрута между модулями
+  - [x] Задача 4: Повтор маршрута между модулями
   - [ ] Приёмка
 - PR 4: у каждого экрана тестового проекта своя ViewModel
   - [ ] Задача 5: ViewModel по модулям
@@ -1372,7 +1372,7 @@ internal class OwnRoutes(
 - Изменить: `KSPT/fixture/CompiledEntry.kt`, `CompileEntry.kt` — приложение видит модули модуля
 - Изменить: `strata-dagger/README.md` — где показана ошибка
 
-- [ ] 1. Падающий тест: повтор в двух модулях, в модуле и приложении, в трёх местах, внутри приложения; новый вид указателя
+- [x] 1. Падающий тест: повтор в двух модулях, в модуле и приложении, в трёх местах, внутри приложения; новый вид указателя
 
   `KSPT/fixture/CompiledEntry.kt`:
 ```diff
@@ -1557,9 +1557,9 @@ fun makeInternalRouteEntry(): String {
 }
 ```
 
-- [ ] 2. Запустить `./gradlew :strata-dagger-ksp:test` — падает: 4 случая. Три повтора между модулями — `expected:<["COMPILATION_ERROR", "Source0.kt:8: Маршрут search.SearchRoute объявлен дважды: …"]> but was:<["OK"]>`; указатель — `Contents did not match exactly`. Повтор внутри приложения и `internal`-маршрут уже зелёные
+- [x] 2. Запустить `./gradlew :strata-dagger-ksp:test` — падает: 4 случая. Три повтора между модулями — `expected:<["COMPILATION_ERROR", "Source0.kt:8: Маршрут search.SearchRoute объявлен дважды: …"]> but was:<["OK"]>`; указатель — `Contents did not match exactly`. Повтор внутри приложения и `internal`-маршрут уже зелёные
 
-- [ ] 3. Минимальный код: поля указателя, чтение экранов, проверка в приложении
+- [x] 3. Минимальный код: поля указателя, чтение экранов, проверка в приложении
 
   `strata-dagger/src/commonMain/kotlin/io/github/nakulov/strata/dagger/index/ModuleIndex.kt`:
 ```diff
@@ -1723,15 +1723,15 @@ internal data class IndexedScreen(
          ownRoutes.add(entry.routeEntry)
 ```
 
-- [ ] 4. README, раздел «Ошибки сборки» — абзац сразу после таблицы:
+- [x] 4. README, раздел «Ошибки сборки» — абзац сразу после таблицы:
 ```markdown
 Маршрут, объявленный в двух модулях, видит только приложение: сборка модулей пройдёт, а ошибка появится на компоненте с
 `@StrataApp`.
 
 ```
-- [ ] 5. Запустить `./gradlew :strata-dagger:updateKotlinAbi` — `BUILD SUCCESSFUL`; в обоих `strata-dagger.api` у `ModuleIndex` появились `entry ()Ljava/lang/String;` и `route ()Ljava/lang/Class;`. Отдельной командой: в одном вызове с `check` Gradle её не пускает
-- [ ] 6. Запустить `./gradlew :strata-dagger-ksp:check :strata-dagger:check` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит — тест, код и снимки ABI вместе: «Маршрут, объявленный в двух модулях, останавливает сборку приложения»
+- [x] 5. Запустить `./gradlew :strata-dagger:updateKotlinAbi` — `BUILD SUCCESSFUL`; в обоих `strata-dagger.api` у `ModuleIndex` появились `entry ()Ljava/lang/String;` и `route ()Ljava/lang/Class;`. Отдельной командой: в одном вызове с `check` Gradle её не пускает
+- [x] 6. Запустить `./gradlew :strata-dagger-ksp:check :strata-dagger:check` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит — тест, код и снимки ABI вместе: «Маршрут, объявленный в двух модулях, останавливает сборку приложения»
 
 ### Приёмка
 - [ ] Запустить `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`

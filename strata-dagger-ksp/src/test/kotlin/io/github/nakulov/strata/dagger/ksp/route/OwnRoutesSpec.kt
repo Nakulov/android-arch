@@ -37,6 +37,11 @@ class OwnRoutesSpec : BehaviorSpec({
             arg2 = makeSameNameEntries(),
             arg3 = makeCompiled(),
         ),
+        case(
+            arg1 = "маршрут internal",
+            arg2 = makeInternalRouteEntry(),
+            arg3 = makeCompiled(),
+        ),
     ) { _, entries, expected ->
         shouldReturnTest(expected) { compileEntry(SCREEN_CODE, entries).outcome }
     }

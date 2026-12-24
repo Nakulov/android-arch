@@ -32,7 +32,7 @@ internal fun compileApp(
 ): CompiledEntry {
     return compile(
         listOf(app),
-        listOf(library.classesDir),
+        library.classpath,
         options,
     )
 }
@@ -66,7 +66,7 @@ private fun compile(
     return CompiledEntry(
         outcome = listOf(exitCode.name) + result.findErrors(),
         files,
-        classesDir = result.outputDirectory,
+        classpath = classpath + result.outputDirectory,
     )
 }
 

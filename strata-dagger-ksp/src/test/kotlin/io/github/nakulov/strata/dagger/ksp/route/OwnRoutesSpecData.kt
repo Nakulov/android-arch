@@ -95,6 +95,16 @@ fun makeSameNameEntries(): String {
     )
 }
 
+// Указатель публичный, а маршрут — нет.
+fun makeInternalRouteEntry(): String {
+    return makeEntries(
+        code = """@ScreenEntry internal val itemEntry = screenEntry<ItemRoute, SearchView, SearchViewModel>()
+
+        internal object ItemRoute : Route
+        """,
+    )
+}
+
 // Без компонента приложения: повтор показывает сам модуль.
 private fun makeEntries(code: String): String {
     return """

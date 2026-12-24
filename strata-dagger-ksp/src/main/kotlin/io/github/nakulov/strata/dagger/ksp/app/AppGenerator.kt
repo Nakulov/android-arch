@@ -11,6 +11,8 @@ import com.squareup.kotlinpoet.ksp.writeTo
 import io.github.nakulov.strata.dagger.ksp.code.StrataNames
 import io.github.nakulov.strata.dagger.ksp.code.createAppFile
 import io.github.nakulov.strata.dagger.ksp.index.IndexReader
+import io.github.nakulov.strata.dagger.ksp.index.IndexedScreen
+import io.github.nakulov.strata.dagger.ksp.route.findDuplicateRoutes
 
 private const val APP_PLUGIN_OPTION = "strata.dagger.appPlugin"
 private const val MISSING = "missing"
@@ -28,15 +30,21 @@ internal class AppGenerator(
 
     private val indexReader = IndexReader()
 
-    // ownModules — экраны самого приложения: их указатели созданы в этой же сборке, и KSP показал бы их не сразу.
+    // ownScreens — экраны самого приложения: их указатели созданы в этой же сборке, и KSP показал бы их не сразу.
     fun generate(
         resolver: Resolver,
         apps: List<KSClassDeclaration>,
-        ownModules: Set<ClassName>,
+        ownScreens: Set<IndexedScreen>,
     ) {
         if (apps.isEmpty()) return
+        val connectedScreens = indexReader.readScreens(resolver) - ownScreens
+        val hasDuplicates = reportDuplicates(
+            apps.first(),
+            connectedScreens,
+            ownScreens,
+        )
         // Порядок — по имени: созданный код не зависит от порядка модулей в classpath.
-        val screenModules = (indexReader.readModules(resolver) + ownModules).distinct()
+        val screenModules = (connectedScreens + ownScreens).map { screen -> screen.module }
             .sorted()
         apps.groupBy { app -> getPackage(app) }
             .forEach { (packageName, samePackage) ->
@@ -45,16 +53,32 @@ internal class AppGenerator(
                     packageName,
                     samePackage,
                 )
-                if (error == null) {
+                if (error != null) {
+                    logger.error(error, samePackage.last())
+                } else if (!hasDuplicates) {
                     generateApp(
                         samePackage.first(),
                         packageName,
                         screenModules,
                     )
-                } else {
-                    logger.error(error, samePackage.last())
                 }
             }
+    }
+
+    // Исходников подключённых модулей здесь нет, поэтому ошибка — на компоненте. Компонентов несколько — на первом:
+    // причина одна.
+    private fun reportDuplicates(
+        app: KSClassDeclaration,
+        connectedScreens: List<IndexedScreen>,
+        ownScreens: Set<IndexedScreen>,
+    ): Boolean {
+        // Повтор внутри самого приложения уже показан на строке объявления.
+        val ownRoutes = ownScreens.map { screen -> screen.route }
+            .distinctBy { route -> route.route }
+        val routes = connectedScreens.map { screen -> screen.route } + ownRoutes
+        val duplicates = findDuplicateRoutes(routes.sortedBy { route -> route.entry })
+        duplicates.forEach { duplicate -> logger.error(duplicate.message, app) }
+        return duplicates.isNotEmpty()
     }
 
     private fun findError(
