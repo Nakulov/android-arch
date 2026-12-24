@@ -100,7 +100,7 @@
   - [x] Задача 2: `ReactionProcessor` с командами `out` и `next`
   - [x] Задача 3: Короткая форма `createReactions { }`
   - [x] Задача 4: README ядра показывает новую запись
-  - [ ] Задача 5: Тестовые фичи на `createReactions { }`
+  - [x] Задача 5: Тестовые фичи на `createReactions { }`
   - [ ] Приёмка
 - PR 2: Примеры с контейнерами показывают новую запись
   - [ ] Задача 6: Вкладки
@@ -666,20 +666,20 @@
 
 Рефакторинг без изменения поведения: тест — прежние спеки обоих модулей, без правок. В обоих файлах импорт `io.github.nakulov.strata.core.processor.Reaction` → `io.github.nakulov.strata.core.processor.createReactions`.
 
-- [ ] 1. `ScreenTestFeature.kt`, параметр `postProcessor` целиком:
+- [x] 1. `ScreenTestFeature.kt`, параметр `postProcessor` целиком:
   ```kotlin
       postProcessor = createReactions {
           on<ScreenTestAction.Emit> { emit, _ -> out(emit.news) }
       },
   ```
-- [ ] 2. `SampleFeature.kt`, параметр `postProcessor` целиком:
+- [x] 2. `SampleFeature.kt`, параметр `postProcessor` целиком:
   ```kotlin
       postProcessor = createReactions {
           on<SampleAction.Emit> { emit, _ -> out(emit.news) }
       },
   ```
-- [ ] 3. Запустить `./gradlew :strata-screen:check :strata-screen-test:check --parallel` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит
+- [x] 3. Запустить `./gradlew :strata-screen:check :strata-screen-test:check --parallel` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит
 
 ### Приёмка
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
