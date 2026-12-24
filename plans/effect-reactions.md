@@ -105,7 +105,7 @@
 - PR 2: Примеры с контейнерами показывают новую запись
   - [x] Задача 6: Вкладки
   - [x] Задача 7: Список и элемент
-  - [ ] Задача 8: Мастер
+  - [x] Задача 8: Мастер
   - [ ] Приёмка
 - PR 3: Остальные примеры показывают новую запись
   - [ ] Задача 9: Главный экран, выбор, оплата
@@ -763,14 +763,14 @@
 ### Задача 8: Мастер
 - Изменить: `sample/wizard/src/commonMain/kotlin/io/github/nakulov/strata/sample/wizard/shell/feature/wizard/WizardFeature.kt:4,24-29`
 
-- [ ] 1. `WizardFeature.kt` (функция `createNextNavigation` остаётся):
+- [x] 1. `WizardFeature.kt` (функция `createNextNavigation` остаётся):
   ```kotlin
       postProcessor = createReactions {
           on<WizardAction.Next> { nextAction, state -> out(createNextNavigation(state, nextAction.from)) }
       },
   ```
-- [ ] 2. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`
-- [ ] 3. Коммит
+- [x] 2. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`
+- [x] 3. Коммит
 
 ### Приёмка
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
