@@ -175,7 +175,7 @@ ViewModel тестового проекта (PR 4):
 - PR 5: экран без объявления останавливает сборку
   - [x] Задача 6: Забытая ViewModel
   - [x] Задача 7: Пересборка
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - клик по ошибке в IDE ведёт на строку ViewModel
@@ -2819,16 +2819,16 @@ internal val filterEntry = screenEntry<$route, PlainView, FilterViewModel>()
 - [x] 5. Коммит — тест и код вместе: «Проверка забытого экрана работает и при пересборке»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `./gradlew :strata-dagger-gradle-test:check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`: весь проект, магазин в `sample/dagger` без правок
-- [ ] Что даёт этот PR — проверено: удалили объявление, ViewModel осталась — сборка упала; вернули — собралась без `clean`
-- [ ] Крайние случаи обработаны: `open` и `abstract` базы, ViewModel без `@Inject`, вложенная, объявление с ошибкой, тип не найден
-- [ ] Критерии цели из «Обзора»:
-  - [ ] тексты и строки всех ошибок проверены спеками kctfork: `EntryMistakesSpec`, `OwnRoutesSpec`, `AppGeneratorSpec`, `ForgottenViewModelsSpec`
-  - [ ] пересборка проверена спекой TestKit: `UserProjectSpec`
-  - [ ] в `sample/dagger` нет изменений за все пять PR
-- [ ] Документация: в `strata-dagger/README.md` есть все девять текстов ошибок процессора
+- [x] Запустить `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew :strata-dagger-gradle-test:check` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`: весь проект, магазин в `sample/dagger` без правок
+- [x] Что даёт этот PR — проверено: удалили объявление, ViewModel осталась — сборка упала; вернули — собралась без `clean`
+- [x] Крайние случаи обработаны: `open` и `abstract` базы, ViewModel без `@Inject`, вложенная, объявление с ошибкой, тип не найден
+- [x] Критерии цели из «Обзора»:
+  - [x] тексты и строки всех ошибок проверены спеками kctfork: `EntryMistakesSpec`, `OwnRoutesSpec`, `AppGeneratorSpec`, `ForgottenViewModelsSpec`
+  - [x] пересборка проверена спекой TestKit: `UserProjectSpec`
+  - [x] в `sample/dagger` нет изменений за все пять PR
+- [x] Документация: в `strata-dagger/README.md` есть все девять текстов ошибок процессора
 
 ## Открыто
 - нет
