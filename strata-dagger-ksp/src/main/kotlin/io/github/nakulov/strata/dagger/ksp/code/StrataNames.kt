@@ -2,6 +2,7 @@ package io.github.nakulov.strata.dagger.ksp.code
 
 import com.squareup.kotlinpoet.ClassName
 import com.squareup.kotlinpoet.MemberName
+import io.github.nakulov.strata.dagger.ksp.symbol.StrataTypes
 
 private const val DAGGER = "io.github.nakulov.strata.dagger"
 private const val DAGGER_SCOPE = "$DAGGER.scope"
@@ -27,7 +28,7 @@ internal object StrataNames {
     val stackFactory = ClassName(DAGGER_STACK, "StackFactory")
     val strataStack = ClassName(DAGGER_STACK, "StrataStack")
     val noScreensModule = ClassName(DAGGER_STACK, "NoScreensModule")
-    val screenScope = ClassName(DAGGER_SCOPE, "ScreenScope")
+    val screenScope = ClassName.bestGuess(StrataTypes.SCREEN_SCOPE)
     val rememberInjectedScreen = MemberName(DAGGER_SCOPE, simpleName = "rememberInjectedScreen")
     val screenParts = ClassName(DAGGER_SCREEN, "ScreenParts")
     val routerFactory = ClassName(DAGGER_SCREEN, "RouterFactory")

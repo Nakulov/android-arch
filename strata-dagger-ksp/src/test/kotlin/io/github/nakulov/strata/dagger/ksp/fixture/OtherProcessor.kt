@@ -14,6 +14,7 @@ import io.github.nakulov.strata.screen.news.NoEvents
 import io.github.nakulov.strata.screen.news.NoNavigation
 import io.github.nakulov.strata.screen.news.Router
 import io.github.nakulov.strata.screen.view.NoActions
+import io.github.nakulov.strata.screen.view.ViewState
 import io.github.nakulov.strata.screen.viewmodel.StrataViewModel
 import javax.inject.Inject
 
@@ -24,13 +25,16 @@ class GeneratedRouter @Inject constructor(
     override fun onNavigation(news: NoNavigation) = Unit
 }
 
+class GeneratedState : ViewState
+
 abstract class GeneratedViewModel : StrataViewModel<SearchViewState, NoEvents, NoActions, SearchRouter>(
     features = emptyList(),
     eventClass = NoEvents::class,
 )
 """
 
-// Чужой процессор: создаёт Router и базовую ViewModel, которых ещё нет, когда объявление читается первый раз.
+// Чужой процессор: создаёт Router, состояние и базовую ViewModel, которых ещё нет, когда объявление читается
+// первый раз.
 // Исключение KT-TEST-6: мок не подойдёт — компилятору нужен настоящий файл, и создать его можно только один раз.
 internal class OtherProcessor(
     private val codeGenerator: CodeGenerator,

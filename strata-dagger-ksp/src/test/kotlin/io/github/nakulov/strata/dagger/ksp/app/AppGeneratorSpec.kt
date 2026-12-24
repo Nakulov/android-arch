@@ -5,14 +5,18 @@ import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.withGivens
 import io.github.nakulov.strata.dagger.ksp.SCREEN_CODE
-import io.github.nakulov.strata.dagger.ksp.fixture.compileApp
 import io.github.nakulov.strata.dagger.ksp.fixture.compileEntry
+import io.github.nakulov.strata.dagger.ksp.fixture.compileWithLibrary
 import io.github.nakulov.strata.dagger.ksp.makeCompiled
 import io.kotest.core.spec.style.BehaviorSpec
+import io.kotest.matchers.collections.beIn
 
 class AppGeneratorSpec : BehaviorSpec({
     // Модуль экранов, подключённый к приложению: один на все случаи, приложение его не меняет.
     val library = compileEntry(SCREEN_CODE, LIBRARY_CODE)
+
+    // Второй модуль экранов с маршрутом из library: приложение, которое подключает его, видит оба модуля.
+    val promo = compileWithLibrary(library, PROMO_CODE)
 
     shouldReturnTest(expected = makeCompiled(), options = TestOptions(name = "подключённый модуль собирается")) {
         library.outcome
@@ -31,7 +35,7 @@ class AppGeneratorSpec : BehaviorSpec({
             arg3 = APP_MODULE_CODE,
         ),
     ) { _, app, expected ->
-        val compiled = compileApp(library, app)
+        val compiled = compileWithLibrary(library, app)
         shouldReturnTest(expected = makeCompiled(), options = TestOptions(name = "собирается с Dagger")) {
             compiled.outcome
         }
@@ -71,6 +75,35 @@ class AppGeneratorSpec : BehaviorSpec({
             arg5 = makeMissingType(),
         ),
         case(
+            arg1 = "маршрут объявлен в двух подключённых модулях",
+            arg2 = promo,
+            arg3 = BARE_APP_CODE,
+            arg4 = emptyMap(),
+            arg5 = makeModulesRepeat(),
+        ),
+        case(
+            arg1 = "маршрут объявлен в модуле и в приложении",
+            arg2 = library,
+            arg3 = makeRepeatedRouteApp(),
+            arg4 = emptyMap(),
+            arg5 = makeRepeatedRoute(),
+        ),
+        case(
+            arg1 = "маршрут объявлен в двух подключённых модулях и в приложении",
+            arg2 = promo,
+            arg3 = makeRepeatedRouteApp(),
+            arg4 = emptyMap(),
+            arg5 = makeThreeRepeats(),
+        ),
+        // Повтор внутри приложения — одна ошибка на объявлении, без второй на компоненте.
+        case(
+            arg1 = "маршрут объявлен дважды в самом приложении",
+            arg2 = library,
+            arg3 = makeOwnRepeatApp(),
+            arg4 = emptyMap(),
+            arg5 = makeOwnRepeat(),
+        ),
+        case(
             arg1 = "плагин .app не подключён",
             arg2 = library,
             arg3 = BARE_APP_CODE,
@@ -79,13 +112,27 @@ class AppGeneratorSpec : BehaviorSpec({
         ),
     ) { _, connected, app, options, expected ->
         shouldReturnTest(expected) {
-            val compiled = compileApp(
+            val compiled = compileWithLibrary(
                 connected,
                 app,
-                options,
+                options = options,
             )
             compiled.outcome
         }
+    }
+
+    // Причина одна, поэтому и ошибка одна — на первом компоненте. Какой файл первый, решает порядок файлов в папке: он
+    // зависит от файловой системы, поэтому подходит любой из двух.
+    shouldReturnTest(
+        expected = beIn(makeOneOfAppsRepeat()),
+        options = TestOptions(name = "маршрут объявлен в двух подключённых модулях, @StrataApp в двух пакетах"),
+    ) {
+        val compiled = compileWithLibrary(
+            promo,
+            BARE_APP_CODE,
+            OTHER_PACKAGE_BARE_APP_CODE,
+        )
+        compiled.outcome
     }
 
     withGivens(

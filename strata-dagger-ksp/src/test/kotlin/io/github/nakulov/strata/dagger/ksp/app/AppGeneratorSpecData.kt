@@ -1,6 +1,10 @@
 package io.github.nakulov.strata.dagger.ksp.app
 
 import io.github.nakulov.strata.dagger.ksp.COMPILATION_ERROR
+import io.github.nakulov.strata.dagger.ksp.VIEW_MODEL_CODE
+
+private const val MODULES_REPEAT_TEXT =
+    "Маршрут search.SearchRoute объявлен дважды: promo.promoEntry и search.searchEntry. Оставь одно объявление"
 
 const val LIBRARY_CODE = """
 package search
@@ -8,6 +12,15 @@ package search
 import io.github.nakulov.strata.dagger.entry.*
 
 @ScreenEntry internal val searchEntry = screenEntry<SearchRoute, SearchView, SearchViewModel>()
+$VIEW_MODEL_CODE"""
+
+const val PROMO_CODE = """
+package promo
+
+import io.github.nakulov.strata.dagger.entry.*
+import search.*
+
+@ScreenEntry internal val promoEntry = screenEntry<SearchRoute, SearchView, SearchViewModel>()
 """
 
 const val APP_MODULE_CODE = """@file:OptIn(StrataDaggerGeneratedApi::class)
@@ -88,6 +101,17 @@ import io.github.nakulov.strata.dagger.app.StrataApp
 @StrataApp
 @Component
 interface AppComponent
+"""
+
+const val OTHER_PACKAGE_BARE_APP_CODE = """
+package admin
+
+import dagger.Component
+import io.github.nakulov.strata.dagger.app.StrataApp
+
+@StrataApp
+@Component
+interface AdminComponent
 """
 
 const val TWO_APPS_CODE = """
@@ -175,12 +199,78 @@ fun makeMissingType(): List<String> {
     )
 }
 
+fun makeModulesRepeat(): List<String> {
+    return listOf(COMPILATION_ERROR, "Source0.kt:8: $MODULES_REPEAT_TEXT")
+}
+
+fun makeOneOfAppsRepeat(): List<List<String>> {
+    return listOf(makeModulesRepeat(), listOf(COMPILATION_ERROR, "Source1.kt:8: $MODULES_REPEAT_TEXT"))
+}
+
+fun makeRepeatedRouteApp(): String {
+    return makeBareEntryApp(
+        code = "@ScreenEntry internal val homeEntry = screenEntry<SearchRoute, SearchView, SearchViewModel>()",
+    )
+}
+
+fun makeRepeatedRoute(): List<String> {
+    return listOf(
+        COMPILATION_ERROR,
+        "Source0.kt:11: Маршрут search.SearchRoute объявлен дважды: app.homeEntry и search.searchEntry. " +
+            "Оставь одно объявление",
+    )
+}
+
+fun makeThreeRepeats(): List<String> {
+    return listOf(
+        COMPILATION_ERROR,
+        "Source0.kt:11: Маршрут search.SearchRoute объявлен несколько раз: app.homeEntry, promo.promoEntry, " +
+            "search.searchEntry. Оставь одно объявление",
+    )
+}
+
+fun makeOwnRepeatApp(): String {
+    return makeBareEntryApp(
+        code = """object HistoryRoute : Route
+        @ScreenEntry internal val historyEntry = screenEntry<HistoryRoute, SearchView, SearchViewModel>()
+        @ScreenEntry internal val recentEntry = screenEntry<HistoryRoute, SearchView, SearchViewModel>()
+        """,
+    )
+}
+
+fun makeOwnRepeat(): List<String> {
+    return listOf(
+        COMPILATION_ERROR,
+        "Source0.kt:15: Маршрут app.HistoryRoute объявлен дважды: app.historyEntry и app.recentEntry. " +
+            "Оставь одно объявление",
+    )
+}
+
 fun makeAppPluginMissing(): List<String> {
     return listOf(
         COMPILATION_ERROR,
         "Source0.kt:8: @StrataApp — только в модуле приложения: подключи к нему плагин " +
             "io.github.nakulov.strata.dagger.app",
     )
+}
+
+// Без StrataAppModule в modules, как BARE_APP_CODE: к ошибке маршрута не добавляются ошибки Dagger.
+private fun makeBareEntryApp(code: String): String {
+    return """
+        package app
+
+        import dagger.Component
+        import io.github.nakulov.strata.dagger.app.StrataApp
+        import io.github.nakulov.strata.dagger.entry.*
+        import io.github.nakulov.strata.navigation.Route
+        import search.*
+
+        @StrataApp
+        @Component
+        interface AppComponent
+
+        $code
+    """
 }
 
 private fun makeAppCode(code: String): String {

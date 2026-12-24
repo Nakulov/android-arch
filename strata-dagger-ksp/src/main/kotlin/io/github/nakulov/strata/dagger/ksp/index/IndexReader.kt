@@ -4,20 +4,20 @@ import com.google.devtools.ksp.KspExperimental
 import com.google.devtools.ksp.processing.Resolver
 import com.google.devtools.ksp.symbol.KSAnnotation
 import com.google.devtools.ksp.symbol.KSType
-import com.squareup.kotlinpoet.ClassName
 import com.squareup.kotlinpoet.ksp.toClassName
 import io.github.nakulov.strata.dagger.ksp.code.StrataNames
+import io.github.nakulov.strata.dagger.ksp.route.RouteEntry
 
-// Находит модули экранов по указателям подключённых модулей.
+// Находит экраны по указателям подключённых модулей.
 internal class IndexReader {
 
     // Чтение пакета в KSP помечено экспериментальным: другого способа найти классы подключённых модулей у него нет.
     @OptIn(KspExperimental::class)
-    fun readModules(resolver: Resolver): List<ClassName> {
+    fun readScreens(resolver: Resolver): List<IndexedScreen> {
         return resolver.getDeclarationsFromPackage(StrataNames.INDEX_PACKAGE)
             .flatMap { declaration -> declaration.annotations }
             .filter { annotation -> isModuleIndex(annotation) }
-            .map { annotation -> readModule(annotation) }
+            .map { annotation -> readScreen(annotation) }
             .toList()
     }
 
@@ -30,10 +30,13 @@ internal class IndexReader {
             ?.asString() == moduleIndex.canonicalName
     }
 
-    private fun readModule(annotation: KSAnnotation): ClassName {
-        val module = annotation.arguments
-            .first()
-            .value as KSType
-        return module.toClassName()
+    // Порядок — как в ModuleIndex: модуль, маршрут, имя объявления.
+    private fun readScreen(annotation: KSAnnotation): IndexedScreen {
+        val (module, route, entry) = annotation.arguments
+            .map { argument -> argument.value }
+        return IndexedScreen(
+            module = (module as KSType).toClassName(),
+            routeEntry = RouteEntry(route = (route as KSType).toClassName(), entry = entry as String),
+        )
     }
 }

@@ -17,10 +17,7 @@ import io.github.nakulov.strata.screen.news.Router
 import io.github.nakulov.strata.screen.view.NoActions
 import io.github.nakulov.strata.screen.view.StrataView
 import io.github.nakulov.strata.screen.view.ViewState
-import io.github.nakulov.strata.screen.viewmodel.StrataViewModel
 import javax.inject.Inject
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
 
 object SearchRoute : Route
 
@@ -39,14 +36,23 @@ class SearchRouter @Inject constructor(
 
     override fun onNavigation(news: NoNavigation) = Unit
 }
+"""
 
-class SearchViewModel @Inject constructor() : StrataViewModel<SearchViewState, NoEvents, NoActions, SearchRouter>(
+// ViewModel экрана поиска — отдельно: процессор требует объявить её в том же модуле, поэтому её добавляет только код,
+// который её объявляет. Полные имена вместо импортов: она дописывается в конец чужого файла.
+const val VIEW_MODEL_CODE = """
+class SearchViewModel @javax.inject.Inject constructor() : io.github.nakulov.strata.screen.viewmodel.StrataViewModel<
+    SearchViewState,
+    io.github.nakulov.strata.screen.news.NoEvents,
+    io.github.nakulov.strata.screen.view.NoActions,
+    SearchRouter,
+>(
     features = emptyList(),
-    eventClass = NoEvents::class,
+    eventClass = io.github.nakulov.strata.screen.news.NoEvents::class,
 ) {
 
-    override val viewState: StateFlow<SearchViewState> = MutableStateFlow(SearchViewState())
-    override val actions: NoActions = NoActions
+    override val viewState = kotlinx.coroutines.flow.MutableStateFlow(SearchViewState())
+    override val actions = io.github.nakulov.strata.screen.view.NoActions
 }
 """
 
@@ -235,8 +241,13 @@ package io.github.nakulov.strata.dagger.index
 import io.github.nakulov.strata.dagger.StrataDaggerGeneratedApi
 import kotlin.OptIn
 import search.SearchEntryModule
+import search.SearchRoute
 
-@ModuleIndex(module = SearchEntryModule::class)
+@ModuleIndex(
+  module = SearchEntryModule::class,
+  route = SearchRoute::class,
+  entry = "search.searchEntry",
+)
 public object search_SearchEntryModule
 """
 
@@ -264,7 +275,7 @@ fun makeMissingRouterParts(): List<String> {
 }
 
 fun makePlainEntry(): String {
-    return makeEntryCode(
+    return makeSearchEntryCode(
         modules = "SearchEntryModule::class",
         code = "@ScreenEntry internal val searchEntry = screenEntry<SearchRoute, SearchView, SearchViewModel>()",
     )
@@ -297,7 +308,7 @@ fun makeParamsEntry(): String {
 }
 
 fun makeComplexParamsEntry(): String {
-    return makeEntryCode(
+    return makeSearchEntryCode(
         modules = "FilterEntryModule::class",
         code = """
             class FilterRoute : Route
@@ -320,7 +331,7 @@ fun makeComplexParamsEntry(): String {
 }
 
 fun makeResultEntry(): String {
-    return makeEntryCode(
+    return makeSearchEntryCode(
         modules = "PickerEntryModule::class",
         code = """
             class PickedItem : NavigationResult
@@ -333,7 +344,7 @@ fun makeResultEntry(): String {
 }
 
 fun makeTwoRoutesEntry(): String {
-    return makeEntryCode(
+    return makeSearchEntryCode(
         modules = "SearchEntryModule::class, HistoryEntryModule::class",
         code = """
             object HistoryRoute : Route
@@ -371,7 +382,7 @@ fun makeBaseViewModelEntry(): String {
 }
 
 fun makeRouteInjectedEntry(): String {
-    return makeEntryCode(
+    return makeSearchEntryCode(
         modules = "ItemEntryModule::class",
         code = """
             class ItemRoute(val id: Long) : Route
@@ -477,7 +488,7 @@ private fun makeOwnConnectEntry(connect: String): String {
 }
 
 fun makeAliasEntry(): String {
-    return makeEntryCode(
+    return makeSearchEntryCode(
         modules = "ItemEntryModule::class",
         code = """
             typealias ItemRoute = SearchRoute
@@ -507,7 +518,8 @@ fun makeTextEntry(): String {
 
 fun makeNestedEntry(): String {
     return makeWrongEntry(
-        code = "object Entries { @ScreenEntry val item = screenEntry<SearchRoute, SearchView, SearchViewModel>() }",
+        code = """object Entries { @ScreenEntry val item = screenEntry<SearchRoute, SearchView, SearchViewModel>() }
+        $VIEW_MODEL_CODE""",
     )
 }
 
@@ -527,6 +539,11 @@ private fun makeWrongEntry(code: String): String {
 
         $code
     """
+}
+
+// Объявление с SearchViewModel.
+private fun makeSearchEntryCode(modules: String, code: String): String {
+    return makeEntryCode(modules, code = "$code\n$VIEW_MODEL_CODE")
 }
 
 private fun makeEntryCode(modules: String, code: String): String {

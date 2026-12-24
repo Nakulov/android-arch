@@ -8,7 +8,6 @@ import com.google.devtools.ksp.processing.SymbolProcessor
 import com.google.devtools.ksp.symbol.KSAnnotated
 import com.google.devtools.ksp.symbol.KSClassDeclaration
 import com.google.devtools.ksp.symbol.KSPropertyDeclaration
-import com.squareup.kotlinpoet.ClassName
 import com.squareup.kotlinpoet.ksp.writeTo
 import io.github.nakulov.strata.dagger.ksp.app.AppGenerator
 import io.github.nakulov.strata.dagger.ksp.code.EntryNames
@@ -17,10 +16,12 @@ import io.github.nakulov.strata.dagger.ksp.code.createIndexFile
 import io.github.nakulov.strata.dagger.ksp.entry.EntryReading
 import io.github.nakulov.strata.dagger.ksp.entry.ScreenEntryModel
 import io.github.nakulov.strata.dagger.ksp.entry.ScreenEntryReader
+import io.github.nakulov.strata.dagger.ksp.index.IndexedScreen
+import io.github.nakulov.strata.dagger.ksp.route.OwnRoutes
+import io.github.nakulov.strata.dagger.ksp.viewmodel.ForgottenViewModels
 
 private const val SCREEN_ENTRY = "io.github.nakulov.strata.dagger.entry.ScreenEntry"
 private const val STRATA_APP = "io.github.nakulov.strata.dagger.app.StrataApp"
-private const val NOT_SCREEN_ENTRY = "@ScreenEntry ставится на свойство верхнего уровня со значением screenEntry<…>(…)"
 private const val UNRESOLVED_ENTRY = "Тип в объявлении экрана не найден, поэтому StrataAppModule не создан"
 
 internal class ScreenEntryProcessor(
@@ -35,7 +36,10 @@ internal class ScreenEntryProcessor(
         logger,
         options,
     )
-    private val ownModules = mutableSetOf<ClassName>()
+    private val ownRoutes = OwnRoutes(logger)
+    private val forgottenViewModels = ForgottenViewModels(codeGenerator, logger)
+    private val ownScreens = mutableSetOf<IndexedScreen>()
+    private var areEntriesRead = false
 
     // Объявления, из-за которых приложение ещё не собрано.
     private var blockingEntries = emptyList<KSPropertyDeclaration>()
@@ -47,18 +51,22 @@ internal class ScreenEntryProcessor(
             .filterIsInstance<KSPropertyDeclaration>()
             .associateWith { property -> reader.read(property) }
         readings.forEach { (property, reading) -> applyReading(property, reading) }
+        ownRoutes.updateDuplicates(resolver)
+        forgottenViewModels.updateInjected(resolver)
         val unresolved = readings.filterValues { reading -> reading == EntryReading.Unresolved }
             .keys
             .toList()
+        areEntriesRead = unresolved.isEmpty()
         val apps = resolver.getSymbolsWithAnnotation(STRATA_APP)
             .filterIsInstance<KSClassDeclaration>()
             .toList()
         blockingEntries = if (apps.isEmpty()) emptyList() else unresolved
-        return if (unresolved.isEmpty()) {
+        return if (areEntriesRead) {
+            forgottenViewModels.generateFile()
             appGenerator.generate(
                 resolver,
                 apps,
-                ownModules,
+                ownScreens,
             )
             emptyList()
         } else {
@@ -68,15 +76,35 @@ internal class ScreenEntryProcessor(
 
     // Без этой ошибки пользователь увидел бы только сообщение Dagger, что StrataAppModule не найден.
     override fun finish() {
+        reportModule()
         blockingEntries.forEach { property -> logger.error(UNRESOLVED_ENTRY, property) }
+    }
+
+    // Вместо finish, когда ошибка уже есть: остальные ошибки модуля показываем за ту же сборку.
+    override fun onError() {
+        reportModule()
+    }
+
+    // Проверки всего модуля — в конце: раньше прочитаны ещё не все объявления.
+    private fun reportModule() {
+        ownRoutes.reportDuplicates()
+        // Объявление, тип которого не нашёлся, могло назвать любую ViewModel: пока его не исправят, о забытых молчим.
+        if (areEntriesRead) {
+            forgottenViewModels.report()
+        }
     }
 
     private fun applyReading(property: KSPropertyDeclaration, reading: EntryReading) {
         when (reading) {
             is EntryReading.Ready -> generate(property, reading.entry)
-            is EntryReading.NotScreenEntry -> logger.error(NOT_SCREEN_ENTRY, property)
+            is EntryReading.Rejected -> reject(property, reading)
             is EntryReading.Unresolved -> Unit
         }
+    }
+
+    private fun reject(property: KSPropertyDeclaration, reading: EntryReading.Rejected) {
+        reading.viewModel?.let { viewModel -> forgottenViewModels.addDeclared(viewModel) }
+        reading.messages.forEach { message -> logger.error(message, property) }
     }
 
     private fun generate(property: KSPropertyDeclaration, entry: ScreenEntryModel) {
@@ -86,7 +114,9 @@ internal class ScreenEntryProcessor(
         val dependencies = Dependencies(aggregating = true, source)
         val names = EntryNames(entry.property)
         createEntryFile(entry, names).writeTo(codeGenerator, dependencies)
-        createIndexFile(names.module).writeTo(codeGenerator, dependencies)
-        ownModules += names.module
+        createIndexFile(names.module, entry.routeEntry).writeTo(codeGenerator, dependencies)
+        ownScreens += IndexedScreen(module = names.module, routeEntry = entry.routeEntry)
+        ownRoutes.add(entry.routeEntry)
+        forgottenViewModels.addDeclared(entry.viewModel)
     }
 }
