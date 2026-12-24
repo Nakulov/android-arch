@@ -12,6 +12,7 @@ import io.github.nakulov.strata.dagger.ksp.code.StrataNames
 import io.github.nakulov.strata.dagger.ksp.code.createAppFile
 import io.github.nakulov.strata.dagger.ksp.index.IndexReader
 import io.github.nakulov.strata.dagger.ksp.index.IndexedScreen
+import io.github.nakulov.strata.dagger.ksp.route.DuplicateRoute
 import io.github.nakulov.strata.dagger.ksp.route.findDuplicateRoutes
 
 private const val APP_PLUGIN_OPTION = "strata.dagger.appPlugin"
@@ -38,11 +39,10 @@ internal class AppGenerator(
     ) {
         if (apps.isEmpty()) return
         val connectedScreens = indexReader.readScreens(resolver) - ownScreens
-        val hasDuplicates = reportDuplicates(
-            apps.first(),
-            connectedScreens,
-            ownScreens,
-        )
+        val duplicates = findDuplicates(connectedScreens, ownScreens)
+        // Исходников подключённых модулей здесь нет, поэтому ошибка — на компоненте. Компонентов несколько — на первом:
+        // причина одна.
+        duplicates.forEach { duplicate -> logger.error(duplicate.message, apps.first()) }
         // Порядок — по имени: созданный код не зависит от порядка модулей в classpath.
         val screenModules = (connectedScreens + ownScreens).map { screen -> screen.module }
             .sorted()
@@ -55,7 +55,7 @@ internal class AppGenerator(
                 )
                 if (error != null) {
                     logger.error(error, samePackage.last())
-                } else if (!hasDuplicates) {
+                } else if (duplicates.isEmpty()) {
                     generateApp(
                         samePackage.first(),
                         packageName,
@@ -65,20 +65,15 @@ internal class AppGenerator(
             }
     }
 
-    // Исходников подключённых модулей здесь нет, поэтому ошибка — на компоненте. Компонентов несколько — на первом:
-    // причина одна.
-    private fun reportDuplicates(
-        app: KSClassDeclaration,
+    private fun findDuplicates(
         connectedScreens: List<IndexedScreen>,
         ownScreens: Set<IndexedScreen>,
-    ): Boolean {
+    ): List<DuplicateRoute> {
         // Повтор внутри самого приложения уже показан на строке объявления.
         val ownRoutes = ownScreens.map { screen -> screen.route }
             .distinctBy { route -> route.route }
         val routes = connectedScreens.map { screen -> screen.route } + ownRoutes
-        val duplicates = findDuplicateRoutes(routes.sortedBy { route -> route.entry })
-        duplicates.forEach { duplicate -> logger.error(duplicate.message, app) }
-        return duplicates.isNotEmpty()
+        return findDuplicateRoutes(routes.sortedBy { route -> route.entry })
     }
 
     private fun findError(

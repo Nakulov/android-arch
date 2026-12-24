@@ -5,8 +5,8 @@ import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.withGivens
 import io.github.nakulov.strata.dagger.ksp.SCREEN_CODE
-import io.github.nakulov.strata.dagger.ksp.fixture.compileApp
 import io.github.nakulov.strata.dagger.ksp.fixture.compileEntry
+import io.github.nakulov.strata.dagger.ksp.fixture.compileWithLibrary
 import io.github.nakulov.strata.dagger.ksp.makeCompiled
 import io.kotest.core.spec.style.BehaviorSpec
 
@@ -74,6 +74,6 @@ class EntryMistakesSpec : BehaviorSpec({
     ) {
         // Без SCREEN_CODE не соберётся код чужого процессора из фикстуры.
         val library = compileEntry(SCREEN_CODE, BASE_CODE)
-        compileApp(library, TYPICAL_ENTRY_CODE).outcome
+        compileWithLibrary(library, TYPICAL_ENTRY_CODE).outcome
     }
 })
