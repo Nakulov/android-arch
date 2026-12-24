@@ -9,7 +9,7 @@ import io.github.nakulov.strata.navigation.screen.Screens
  *
  * ### Пример
  * ```
- * val stack = appComponent.mainStack()
+ * val stack = appComponent.getMainStack()
  *     .create()
  * val screens = stack.screens
  * ```

@@ -10,7 +10,7 @@ import io.github.nakulov.strata.dagger.stack.StackFactory
 @Component(modules = [StrataAppModule::class, HomeScreenModule::class])
 interface ResultsAppComponent {
 
-    fun mainStack(): StackFactory<MainStack>
+    fun getMainStack(): StackFactory<MainStack>
 
     // Вложенный вопреки KT-CLASS-9: Dagger требует объявлять фабрику внутри компонента.
     @Component.Factory
