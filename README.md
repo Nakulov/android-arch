@@ -51,6 +51,21 @@ dependencies {
 
 Отключить правило — своим конфигом detekt: набор `strata`, правила `FeatureOnlyPassesParts` и `SingleActionMarker`.
 
+## Магазин на Dagger
+
+Пример `strata-dagger` — в `sample/dagger`: каталог, карточка товара и история заказов. Экраны общие для Android и
+desktop, у каждого приложения свой `AppComponent`.
+
+- desktop — `./gradlew :sample:dagger:app-desktop:run`
+- Android — `./gradlew :sample:dagger:app-android:installDebug`, приложение «Strata Dagger»
+
+На что смотреть:
+
+- карточка пишет заказ в `OrderStorage`, история читает его: модули не знают друг о друге, хранилище им даёт Dagger;
+- каталог открывает заказы через `OrdersContract`, а карточка получает номер товара через `ProductParams`;
+- после поворота на месте всё, после убийства процесса — открытые экраны и количество на карточке. Заказы лежат в
+  памяти, поэтому пропадают.
+
 ## Sample на опубликованных артефактах
 
 Sample по умолчанию зависит от исходников модулей. Проверка того, что видит потребитель:

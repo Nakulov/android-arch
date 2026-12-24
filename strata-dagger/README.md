@@ -12,6 +12,9 @@ internal val searchEntry = screenEntry<SearchRoute, SearchView, SearchViewModel>
 По объявлению `strata-dagger-ksp` при сборке создаёт модуль Dagger. Имя модуля — из имени объявления:
 `searchEntry` → `SearchEntryModule`.
 
+Рабочий пример на Android и desktop — магазин в `sample/dagger`, как его запустить — в
+[README репозитория](../README.md#магазин-на-dagger).
+
 ## Подключение
 
 Модулю экранов нужен один плагин. Библиотеку, KSP, Dagger и его процессор он подключает сам — ко всем платформам и к

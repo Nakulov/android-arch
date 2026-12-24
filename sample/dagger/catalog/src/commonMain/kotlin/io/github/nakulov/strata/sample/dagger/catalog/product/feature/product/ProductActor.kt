@@ -9,7 +9,6 @@ import io.github.nakulov.strata.sample.dagger.catalog.product.feature.product.mo
 import io.github.nakulov.strata.sample.dagger.order.storage.api.OrderStorage
 import io.github.nakulov.strata.sample.dagger.order.storage.api.model.OrderModel
 import io.github.nakulov.strata.sample.dagger.products.api.ProductStorage
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
 import javax.inject.Inject
 
@@ -33,16 +32,16 @@ internal class ProductActor
             flowOf(ProductEffect.Decreased)
         }
         on<ProductAction.Order>(Strategy.Sequential, errorFunction = { _ -> null }) { _, state ->
-            createOrderEffects(state.quantity)
+            addOrder(state.quantity)
+            flowOf(ProductEffect.Ordered)
         }
         on<ProductAction.Close>(Strategy.Sequential, errorFunction = { _ -> null }) { _, _ ->
             flowOf(ProductEffect.Closed)
         }
     }
 
-    private fun createOrderEffects(quantity: Int): Flow<ProductEffect> {
+    private fun addOrder(quantity: Int) {
         val product = products.getProduct(params.id)
         orders.addOrder(OrderModel(productName = product.name, quantity = quantity))
-        return flowOf(ProductEffect.Ordered)
     }
 }

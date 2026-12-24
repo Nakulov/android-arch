@@ -1,0 +1,21 @@
+plugins {
+    alias(libs.plugins.strata.sample.android)
+    alias(libs.plugins.strata.generated)
+    alias(libs.plugins.strata.dagger.app)
+}
+
+dependencies {
+    implementation(projects.strataNavigation)
+    implementation(projects.strataScreen)
+    implementation(projects.sample.dagger.catalog)
+    implementation(projects.sample.dagger.launch)
+    implementation(projects.sample.dagger.orders)
+    implementation(projects.sample.dagger.orderStorage)
+    implementation(projects.sample.dagger.products)
+    implementation(libs.androidx.activity.compose)
+}
+
+// Порог — замер (KT-TEST-7): тестов в модуле нет.
+standards {
+    coverageMinBound = 0
+}

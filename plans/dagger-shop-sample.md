@@ -188,10 +188,10 @@
   - [x] Задача 14: Приложение для desktop
   - [x] Приёмка
 - PR 12: магазин запускается на Android
-  - [ ] Задача 15: Пустые части Activity
-  - [ ] Задача 16: Приложение для Android
-  - [ ] Задача 17: Магазин в README
-  - [ ] Приёмка
+  - [x] Задача 15: Пустые части Activity
+  - [x] Задача 16: Приложение для Android
+  - [x] Задача 17: Магазин в README
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - запуск на desktop
@@ -4175,7 +4175,7 @@ fun main() {
 - Изменить: `settings.gradle.kts` — новый модуль
 - Создать: `LaunchViewSpec.kt`, `LaunchViewSpecData.kt`
 
-- [ ] 1. Тест: View рисует стек экранов
+- [x] 1. Тест: View рисует стек экранов
 
 **Создать `sample/dagger/launch/src/desktopTest/kotlin/io/github/nakulov/strata/sample/dagger/launch/main/view/LaunchViewSpec.kt`:**
 ```kotlin
@@ -4224,7 +4224,7 @@ fun makeStackSlot(): StackSlot {
 }
 ```
 
-- [ ] 2. Минимальный код: модуль и пустые части
+- [x] 2. Минимальный код: модуль и пустые части
 
 **Изменить `settings.gradle.kts`:**
 ```diff
@@ -4368,16 +4368,16 @@ class LaunchViewModel(
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:dagger:launch:desktopTest --tests '*LaunchViewSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:dagger:launch:check` — `BUILD SUCCESSFUL`; падение — имя правила detekt или порог покрытия
-- [ ] 5. Коммит — тест и код вместе: «Пустые части Activity магазина»
+- [x] 3. Запустить `./gradlew :sample:dagger:launch:desktopTest --tests '*LaunchViewSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:dagger:launch:check` — `BUILD SUCCESSFUL`; падение — имя правила detekt или порог покрытия
+- [x] 5. Коммит — тест и код вместе: «Пустые части Activity магазина»
 
 ### Задача 16: Приложение для Android
 - Создать: модуль `sample/dagger/app-android` — `ShopApplication` с графом и `LaunchActivity`
 - Изменить: `settings.gradle.kts` — новый модуль
 
-- [ ] 1. Тест: не применим — в модуле только сборка частей: экраны проверены в своих модулях, граф с теми же модулями Dagger — в `ShopAppSpec`; на устройстве — «После завершения»
-- [ ] 2. Код: граф, Application и Activity
+- [x] 1. Тест: не применим — в модуле только сборка частей: экраны проверены в своих модулях, граф с теми же модулями Dagger — в `ShopAppSpec`; на устройстве — «После завершения»
+- [x] 2. Код: граф, Application и Activity
 
 **Изменить `settings.gradle.kts`:**
 ```diff
@@ -4549,15 +4549,15 @@ class LaunchActivity :
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:dagger:app-android:check :sample:dagger:app-android:assembleDebug` — `BUILD SUCCESSFUL`; падение — имя правила detekt, Android lint или ошибка графа Dagger
-- [ ] 4. Коммит: «Магазин на Dagger для Android»
+- [x] 3. Запустить `./gradlew :sample:dagger:app-android:check :sample:dagger:app-android:assembleDebug` — `BUILD SUCCESSFUL`; падение — имя правила detekt, Android lint или ошибка графа Dagger
+- [x] 4. Коммит: «Магазин на Dagger для Android»
 
 ### Задача 17: Магазин в README
 - Изменить: `README.md:54` — что это за пример, как запустить, что теряется после убийства процесса
 - Изменить: `strata-dagger/README.md:13` — ссылка на магазин
 
-- [ ] 1. Тест: не применим — текст
-- [ ] 2. Текст в двух README
+- [x] 1. Тест: не применим — текст
+- [x] 2. Текст в двух README
 
 **Изменить `README.md`:**
 ```diff
@@ -4591,18 +4591,18 @@ class LaunchActivity :
 +
 ```
 
-- [ ] 3. Коммит: «Магазин на Dagger описан в README»
+- [x] 3. Коммит: «Магазин на Dagger описан в README»
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `app-android` собирается со своим `AppComponent`
-- [ ] Крайние случаи обработаны: компонент живёт в `ShopApplication`, поэтому поворот не создаёт новое хранилище заказов
-- [ ] Критерии цели из «Обзора»:
-  - [ ] магазин запускается на desktop и собирается для Android, экраны общие
-  - [ ] три пути пользователя проходят в `ShopAppSpec` на настоящем `AppComponent`
-  - [ ] `./gradlew build` зелёный
-  - [ ] поворот и убийство процесса на Android, сборка с `-Pstrata.useArtifacts` — переданы пользователю в «После завершения»
-- [ ] Документация: `README.md` и `strata-dagger/README.md` обновлены
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `app-android` собирается со своим `AppComponent`
+- [x] Крайние случаи обработаны: компонент живёт в `ShopApplication`, поэтому поворот не создаёт новое хранилище заказов
+- [x] Критерии цели из «Обзора»:
+  - [x] магазин запускается на desktop и собирается для Android, экраны общие
+  - [x] три пути пользователя проходят в `ShopAppSpec` на настоящем `AppComponent`
+  - [x] `./gradlew build` зелёный
+  - [x] поворот и убийство процесса на Android, сборка с `-Pstrata.useArtifacts` — переданы пользователю в «После завершения»
+- [x] Документация: `README.md` и `strata-dagger/README.md` обновлены
 
 ## Открыто
 - Нет.
