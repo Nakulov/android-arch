@@ -69,7 +69,7 @@ object SearchPostProcessor : ReactionProcessor<SearchState, SearchEffect, Search
 
     init {
         on<SearchEffect.Found> { found, _ ->
-            if (found.results.isNotEmpty()) {
+            if (found.hasResults) {
                 out(SearchNews.Found)
             }
         }

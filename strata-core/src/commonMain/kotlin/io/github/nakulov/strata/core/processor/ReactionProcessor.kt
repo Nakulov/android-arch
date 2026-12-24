@@ -26,7 +26,7 @@ import kotlin.reflect.KClass
  *
  *     init {
  *         on<SearchEffect.Found> { found, _ ->
- *             if (found.results.isEmpty()) {
+ *             if (!found.hasResults) {
  *                 out(SearchNews.ShowNothingFound)
  *             }
  *         }
