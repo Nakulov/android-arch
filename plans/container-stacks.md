@@ -131,8 +131,8 @@
   - [x] Задача 6: `SelectStack`
   - [x] Приёмка
 - PR 5: Оболочка получает стеки из `ContainerScope`
-  - [ ] Задача 7: `scope.stacks` и `scope.activeStack`
-  - [ ] Приёмка
+  - [x] Задача 7: `scope.stacks` и `scope.activeStack`
+  - [x] Приёмка
 - PR 6: Контейнер с одним стеком регистрируется первым экраном
   - [ ] Задача 8: Формы `startRouteFunction`
   - [ ] Задача 9: Мастер на `startRouteFunction`
@@ -778,7 +778,7 @@
 - Изменить: `listDetail/shell/view/ListDetailShellView.kt:28,30-31`, `tabs/shell/view/TabsShellView.kt:28-29`
 - Изменить: данные спек — см. шаг 1
 
-- [ ] 1. Тест: данные спек под новые имена
+- [x] 1. Тест: данные спек под новые имена
 
   | Файл | Было | Стало |
   |------|------|-------|
@@ -786,7 +786,7 @@
   | `navDesktop/host/ContainerPanelSpecData.kt:24` | `scope.activeTab in scope.shownRoutes` | `scope.activeStack in scope.shownRoutes` |
   | `navDesktop/host/ContainerTestShell.kt:24` | `scope.activeTab.toString()` | `scope.activeStack.toString()` |
   | `strata-screen/…/fixture/view/TestContainerView.kt:29` | `CONTAINER_TAB_PREFIX + scope.activeTab` | `CONTAINER_TAB_PREFIX + scope.activeStack` |
-- [ ] 2. Минимальный код
+- [x] 2. Минимальный код
 
   `nav/screen/ContainerScope.kt` — KDoc и конструктор:
   ```kotlin
@@ -858,20 +858,20 @@
   | `StrataContainerView.kt:18-19` | `Вкладки, показанную вкладку и вложенный экран View берёт из [ContainerScope], остальное — из состояния. Вкладку` / `меняют ещё «назад» и ссылка, поэтому копия в состоянии отставала бы от показанного экрана.` | `Стеки, показанный стек и вложенный экран View берёт из [ContainerScope], остальное — из состояния. Стек меняют` / `ещё «назад» и ссылка, поэтому копия в состоянии отставала бы от показанного экрана.` |
   | `StrataContainerView.kt:29` | `HomeTabs(scope.tabs, scope.activeTab, tabConsumer` | `HomeTabs(scope.stacks, scope.activeStack, tabConsumer` |
   | `StrataContainerView.kt:45` | `@param scope вкладки и вложенный экран;` | `@param scope стеки и вложенный экран;` |
-  | `StrataContainerScreen.kt:20` | `вкладки с панелью или мастер из шагов.` | `вкладки с панелью, список разделов или мастер.` |
+  | `StrataContainerScreen.kt:20-21` | `вкладки с панелью или мастер из шагов. Для экрана без вложенных есть` / `[StrataScreen].` | `вкладки с панелью, список разделов или мастер. Для экрана без вложенных` / `есть [StrataScreen].` |
   | `StrataContainerScreen.kt:24` | `Вкладки и показанный экран View` | `Стеки и показанный экран View` |
   | `StrataContainerScreen.kt:78` | «вкладку переключает `SelectTab`» | «стек переключает `SelectStack`» |
   | `ListDetailShellView.kt:28` | `scope.activeTab in scope.shownRoutes` | `scope.activeStack in scope.shownRoutes` |
   | `ListDetailShellView.kt:30-31`, `TabsShellView.kt:28-29` | `tabs = scope.tabs,` / `activeTab = scope.activeTab,` | `tabs = scope.stacks,` / `activeTab = scope.activeStack,` |
-- [ ] 3. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`, в дампах `getTabs` и `getActiveTab` сменились на `getStacks` и `getActiveStack`
-- [ ] 4. Запустить `./gradlew :strata-navigation:desktopTest :strata-screen:desktopTest --parallel` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-navigation:check :strata-screen:check :sample:tabs:check :sample:list-detail:check --parallel` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и дампы вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`, в дампах `getTabs` и `getActiveTab` сменились на `getStacks` и `getActiveStack`
+- [x] 4. Запустить `./gradlew :strata-navigation:desktopTest :strata-screen:desktopTest --parallel` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-navigation:check :strata-screen:check :sample:tabs:check :sample:list-detail:check --parallel` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и дампы вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `git grep -n Tab -- 'strata-*/api/*'` ничего не находит
-- [ ] Крайние случаи обработаны: UI-тесты семплов `tabs` и `list-detail` прошли без правки ожиданий
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `git grep -n Tab -- 'strata-*/api/*'` ничего не находит
+- [x] Крайние случаи обработаны: UI-тесты семплов `tabs` и `list-detail` прошли без правки ожиданий
 
 ## PR 6: Контейнер с одним стеком регистрируется первым экраном
 **Объём:** `ContainerBuilder.kt`, `WizardScreens.kt`, 9 файлов спек и данных; ≈ 11 файлов. Дампы API не меняются: `inline reified` в них не попадает (опыт)

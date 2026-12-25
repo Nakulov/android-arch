@@ -96,8 +96,8 @@ fun makeSlotContainer(): ScreenFactory<TestRoute.Tabs> {
 fun makeSlotScope(shownSlots: MutableSet<String>): ContainerScope {
     return ContainerScope(
         containerId = TABS_ID,
-        tabs = listOf(TestRoute.Feed),
-        activeTab = TestRoute.Feed,
+        stacks = listOf(TestRoute.Feed),
+        activeStack = TestRoute.Feed,
         shownRoutes = listOf(TestRoute.Feed),
         contentAction = { shownSlots += CONTAINER_SLOT },
     )

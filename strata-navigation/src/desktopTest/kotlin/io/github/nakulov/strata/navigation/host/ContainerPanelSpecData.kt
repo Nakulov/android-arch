@@ -21,7 +21,7 @@ fun makePanelScreens(): Screens {
         setOf(
             container<TestRoute.Tabs>(tabsFunction = { _ -> listOf(TestRoute.Feed) }) { _, scope ->
                 Column {
-                    if (scope.activeTab in scope.shownRoutes) {
+                    if (scope.activeStack in scope.shownRoutes) {
                         BasicText(
                             text = "Панель",
                             modifier = Modifier.containerPanel(scope)
