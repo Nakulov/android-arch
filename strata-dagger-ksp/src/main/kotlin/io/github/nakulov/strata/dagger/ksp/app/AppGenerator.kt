@@ -6,11 +6,11 @@ import com.google.devtools.ksp.processing.Dependencies
 import com.google.devtools.ksp.processing.KSPLogger
 import com.google.devtools.ksp.processing.Resolver
 import com.google.devtools.ksp.symbol.KSClassDeclaration
-import com.squareup.kotlinpoet.ClassName
 import com.squareup.kotlinpoet.ksp.writeTo
 import io.github.nakulov.strata.dagger.ksp.code.StrataNames
 import io.github.nakulov.strata.dagger.ksp.code.createAppFile
 import io.github.nakulov.strata.dagger.ksp.index.IndexReader
+import io.github.nakulov.strata.dagger.ksp.index.IndexedModules
 import io.github.nakulov.strata.dagger.ksp.index.IndexedScreen
 import io.github.nakulov.strata.dagger.ksp.route.DuplicateRoute
 import io.github.nakulov.strata.dagger.ksp.route.findDuplicateRoutes
@@ -31,21 +31,26 @@ internal class AppGenerator(
 
     private val indexReader = IndexReader()
 
-    // ownScreens — экраны самого приложения: их указатели созданы в этой же сборке, и KSP показал бы их не сразу.
+    // own — экраны и контракты самого приложения: их указатели созданы в этой же сборке, и KSP показал бы их не сразу.
     fun generate(
         resolver: Resolver,
         apps: List<KSClassDeclaration>,
-        ownScreens: Set<IndexedScreen>,
+        own: IndexedModules,
     ) {
         if (apps.isEmpty()) return
-        val connectedScreens = indexReader.readScreens(resolver) - ownScreens
-        val duplicates = findDuplicates(connectedScreens, ownScreens)
+        val indexed = indexReader.read(resolver)
+        val connected = IndexedModules(
+            screens = indexed.screens - own.screens,
+            contracts = indexed.contracts - own.contracts,
+        )
+        val duplicates = findDuplicates(connected.screens, own.screens)
         // Исходников подключённых модулей здесь нет, поэтому ошибка — на компоненте. Компонентов несколько — на первом:
         // причина одна.
         duplicates.forEach { duplicate -> logger.error(duplicate.message, apps.first()) }
-        // Порядок — по имени: созданный код не зависит от порядка модулей в classpath.
-        val screenModules = (connectedScreens + ownScreens).map { screen -> screen.module }
-            .sorted()
+        val all = IndexedModules(
+            screens = connected.screens + own.screens,
+            contracts = connected.contracts + own.contracts,
+        )
         apps.groupBy { app -> getPackage(app) }
             .forEach { (packageName, samePackage) ->
                 val error = findError(
@@ -59,14 +64,14 @@ internal class AppGenerator(
                     generateApp(
                         samePackage.first(),
                         packageName,
-                        screenModules,
+                        all,
                     )
                 }
             }
     }
 
     private fun findDuplicates(
-        connectedScreens: List<IndexedScreen>,
+        connectedScreens: Set<IndexedScreen>,
         ownScreens: Set<IndexedScreen>,
     ): List<DuplicateRoute> {
         // Повтор внутри самого приложения уже показан на строке объявления.
@@ -92,11 +97,21 @@ internal class AppGenerator(
     private fun generateApp(
         app: KSClassDeclaration,
         packageName: String,
-        screenModules: List<ClassName>,
+        modules: IndexedModules,
     ) {
-        // aggregating: новый экран меняет StrataAppModule, хотя сам компонент не правили.
+        // Порядок — по имени: созданный код не зависит от порядка модулей в classpath.
+        val file = createAppFile(
+            packageName = packageName,
+            screenModules = modules.screens
+                .map { screen -> screen.module }
+                .sorted(),
+            contractModules = modules.contracts
+                .map { contract -> contract.module }
+                .sorted(),
+        )
+        // aggregating: новый экран или контракт меняет StrataAppModule, хотя сам компонент не правили.
         val source = requireNotNull(app.containingFile)
-        createAppFile(packageName, screenModules).writeTo(codeGenerator, Dependencies(aggregating = true, source))
+        file.writeTo(codeGenerator, Dependencies(aggregating = true, source))
     }
 
     private fun getPackage(app: KSClassDeclaration): String {

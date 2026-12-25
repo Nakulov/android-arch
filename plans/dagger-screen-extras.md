@@ -112,8 +112,8 @@
   - [x] Задача 6: чтение и модуль контракта
   - [x] Приёмка
 - PR 6: контракт попадает в приложение сам
-  - [ ] Задача 7: указатель контракта и `StrataAppModule`
-  - [ ] Приёмка
+  - [x] Задача 7: указатель контракта и `StrataAppModule`
+  - [x] Приёмка
 - PR 7: повтор контракта останавливает сборку
   - [ ] Задача 8: общий поиск повторов
   - [ ] Приёмка
@@ -3581,7 +3581,7 @@ internal class ContractEntries(
 - Изменить: `strata-dagger-ksp/src/test/kotlin/io/github/nakulov/strata/dagger/ksp/contract/ContractEntriesSpec.kt`, `ContractEntriesSpecData.kt` — указатель и приложение
 - Изменить: `strata-dagger/README.md` — раздел «Контракты», ошибки контракта
 
-- [ ] 1. Падающий тест: указатель создан, приложение получает свой и подключённый контракт
+- [x] 1. Падающий тест: указатель создан, приложение получает свой и подключённый контракт
 
 `ContractEntriesSpec.kt`:
 ```diff
@@ -3763,8 +3763,8 @@ private fun makeContractApp(contract: String, code: String): String {
 }
 ```
 
-- [ ] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests '*ContractEntriesSpec*'` — падает на проверке: указателя `orders_CreateOrdersContractModule.kt` нет (`null`), приложению не хватает `OrdersContract` (`[Dagger/MissingBinding]`)
-- [ ] 3. Минимальный код: указатель, чтение и модуль приложения
+- [x] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests '*ContractEntriesSpec*'` — падает на проверке: указателя `orders_CreateOrdersContractModule.kt` нет (`null`), приложению не хватает `OrdersContract` (`[Dagger/MissingBinding]`)
+- [x] 3. Минимальный код: указатель, чтение и модуль приложения
 
 `ContractIndex.kt`:
 ```kotlin
@@ -4186,8 +4186,8 @@ internal data class IndexedModules(
      private fun applyReading(property: KSPropertyDeclaration, reading: EntryReading) {
 ```
 
-- [ ] 4. Обновить файлы API: `./gradlew :strata-dagger:updateKotlinAbi` — `BUILD SUCCESSFUL`; в обоих `strata-dagger.api` появился `ContractIndex`
-- [ ] 5. README `strata-dagger/README.md`
+- [x] 4. Обновить файлы API: `./gradlew :strata-dagger:updateKotlinAbi` — `BUILD SUCCESSFUL`; в обоих `strata-dagger.api` появился `ContractIndex`
+- [x] 5. README `strata-dagger/README.md`
 
 Перед разделом «Компонент приложения»:
 ````markdown
@@ -4220,15 +4220,15 @@ internal fun createSearchContract(): SearchContract {
 +| `Тип контракта не найден`                           | исправь ошибку компилятора в этой функции                             |
 ```
 
-- [ ] 6. Запустить `./gradlew :strata-dagger-ksp:test --tests '*ContractEntriesSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 7. Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
-- [ ] 8. Коммит — тест, код, файлы API и README вместе: «Контракт с @ContractEntry попадает в приложение сам»
+- [x] 6. Запустить `./gradlew :strata-dagger-ksp:test --tests '*ContractEntriesSpec*'` — `BUILD SUCCESSFUL`
+- [x] 7. Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
+- [x] 8. Коммит — тест, код, файлы API и README вместе: «Контракт с @ContractEntry попадает в приложение сам»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check :sample:dagger:app-desktop:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `StrataAppModule` подключает контракты самого приложения и его модулей
-- [ ] Крайние случаи обработаны: `internal`-контракт чужого модуля, тип из другого процессора, тип не найден
-- [ ] Документация: `strata-dagger/README.md`
+- [x] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check :sample:dagger:app-desktop:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `StrataAppModule` подключает контракты самого приложения и его модулей
+- [x] Крайние случаи обработаны: `internal`-контракт чужого модуля, тип из другого процессора, тип не найден
+- [x] Документация: `strata-dagger/README.md`
 
 ## PR 7: повтор контракта останавливает сборку
 **Объём:** `strata-dagger-ksp` — общий поиск повторов, README; 16 файлов, ещё 3 удаляются
