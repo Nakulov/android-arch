@@ -13,6 +13,7 @@ import io.github.nakulov.strata.dagger.ksp.app.AppGenerator
 import io.github.nakulov.strata.dagger.ksp.code.EntryNames
 import io.github.nakulov.strata.dagger.ksp.code.createEntryFile
 import io.github.nakulov.strata.dagger.ksp.code.createIndexFile
+import io.github.nakulov.strata.dagger.ksp.contract.ContractEntries
 import io.github.nakulov.strata.dagger.ksp.entry.EntryReading
 import io.github.nakulov.strata.dagger.ksp.entry.ScreenEntryModel
 import io.github.nakulov.strata.dagger.ksp.entry.ScreenEntryReader
@@ -38,6 +39,7 @@ internal class ScreenEntryProcessor(
     )
     private val ownRoutes = OwnRoutes(logger)
     private val forgottenClasses = ForgottenClasses(codeGenerator, logger)
+    private val contractEntries = ContractEntries(codeGenerator, logger)
     private val ownScreens = mutableSetOf<IndexedScreen>()
     private var areEntriesRead = false
 
@@ -56,6 +58,7 @@ internal class ScreenEntryProcessor(
         val unresolved = readings.filterValues { reading -> reading == EntryReading.Unresolved }
             .keys
             .toList()
+        val unresolvedContracts = contractEntries.processNew(resolver)
         areEntriesRead = unresolved.isEmpty()
         val apps = resolver.getSymbolsWithAnnotation(STRATA_APP)
             .filterIsInstance<KSClassDeclaration>()
@@ -68,9 +71,9 @@ internal class ScreenEntryProcessor(
                 apps,
                 ownScreens,
             )
-            emptyList()
+            unresolvedContracts
         } else {
-            unresolved + apps
+            unresolved + unresolvedContracts + apps
         }
     }
 

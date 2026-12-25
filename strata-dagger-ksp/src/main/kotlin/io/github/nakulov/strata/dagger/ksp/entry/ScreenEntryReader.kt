@@ -5,7 +5,6 @@ import com.google.devtools.ksp.symbol.KSClassDeclaration
 import com.google.devtools.ksp.symbol.KSPropertyDeclaration
 import com.google.devtools.ksp.symbol.KSType
 import com.squareup.kotlinpoet.ClassName
-import com.squareup.kotlinpoet.MemberName
 import com.squareup.kotlinpoet.UNIT
 import com.squareup.kotlinpoet.ksp.toClassName
 import com.squareup.kotlinpoet.ksp.toTypeName
@@ -14,6 +13,7 @@ import io.github.nakulov.strata.dagger.ksp.symbol.expandAlias
 import io.github.nakulov.strata.dagger.ksp.symbol.findSuperClass
 import io.github.nakulov.strata.dagger.ksp.symbol.getQualifiedName
 import io.github.nakulov.strata.dagger.ksp.symbol.isUnresolved
+import io.github.nakulov.strata.dagger.ksp.symbol.toMemberName
 
 private const val SCREEN_DECLARATION = "io.github.nakulov.strata.dagger.entry.ScreenDeclaration"
 private const val CUSTOM_SCREEN_DECLARATION = "io.github.nakulov.strata.dagger.entry.CustomScreenDeclaration"
@@ -73,7 +73,7 @@ internal class ScreenEntryReader {
     ): ScreenEntryModel {
         val route = arguments.first()
             .expandAlias()
-        val name = createPropertyName(property)
+        val name = property.toMemberName()
         return ScreenEntryModel(
             property = name,
             route = route.toTypeName(),
@@ -84,11 +84,5 @@ internal class ScreenEntryReader {
             params = arguments[1].toTypeName()
                 .takeIf { type -> type != UNIT },
         )
-    }
-
-    private fun createPropertyName(property: KSPropertyDeclaration): MemberName {
-        val packageName = property.packageName
-        val simpleName = property.simpleName
-        return MemberName(packageName.asString(), simpleName.asString())
     }
 }
