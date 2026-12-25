@@ -8,7 +8,7 @@ plugins {
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            // OrdersContract — в сигнатуре созданного CreateOrdersContractModule.
+            // OrdersContract нужен графу приложения: его отдаёт созданный CreateOrdersContractBindings.
             api(projects.sample.dagger.ordersApi)
             implementation(projects.strataCore)
             implementation(projects.strataNavigation)

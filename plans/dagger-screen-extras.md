@@ -4692,7 +4692,7 @@ internal class OwnDeclarations(
 `sample/dagger/orders/build.gradle.kts`:
 ```diff
 -            // OrdersContract — в сигнатуре createOrdersContract().
-+            // OrdersContract — в сигнатуре созданного CreateOrdersContractModule.
++            // OrdersContract нужен графу приложения: его отдаёт созданный CreateOrdersContractBindings.
              api(projects.sample.dagger.ordersApi)
 ```
 
