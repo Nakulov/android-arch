@@ -402,9 +402,7 @@ private fun makeOuterParentContainer(): ScreenFactory<TestRoute.Tabs> {
 }
 
 private fun makeInnerParentContainer(): ScreenFactory<TestRoute.Flow> {
-    return container<TestRoute.Flow>(
-        startRouteFunction = { route -> TestRoute.Item(id = route.itemId) },
-    ) { _, scope ->
+    return container<TestRoute.Flow>(startRouteFunction = { route -> TestRoute.Item(id = route.itemId) }) { _, scope ->
         viewModel { ShellTestViewModel(label = HOST_INNER_SHELL_LABEL) }
         scope.Content()
     }
@@ -422,9 +420,7 @@ private fun makeOuterShellContainer(): ScreenFactory<TestRoute.Tabs> {
 }
 
 private fun makeInnerShellContainer(): ScreenFactory<TestRoute.Flow> {
-    return container<TestRoute.Flow>(
-        startRouteFunction = { route -> TestRoute.Item(id = route.itemId) },
-    ) { _, scope ->
+    return container<TestRoute.Flow>(startRouteFunction = { route -> TestRoute.Item(id = route.itemId) }) { _, scope ->
         ContainerTestShell(
             scope = scope,
             tag = HOST_INNER_SHELL_TAG,

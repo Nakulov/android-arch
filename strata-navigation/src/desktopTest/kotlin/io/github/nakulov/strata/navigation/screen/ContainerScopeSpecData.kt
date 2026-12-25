@@ -27,9 +27,7 @@ fun makeScopeScreens(): Screens {
                     scope.Content()
                 }
             },
-            container<TestRoute.Flow>(
-                startRouteFunction = { route -> TestRoute.Item(id = route.itemId) },
-            ) { _, scope ->
+            container<TestRoute.Flow>(startRouteFunction = { route -> TestRoute.Item(id = route.itemId) }) { _, scope ->
                 Column {
                     BasicText(text = "Мастер: ${scope.shownRoutes}")
                     scope.Content()

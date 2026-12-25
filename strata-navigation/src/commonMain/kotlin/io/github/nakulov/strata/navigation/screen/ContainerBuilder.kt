@@ -95,9 +95,7 @@ public inline fun <reified R : ResultRoute<O>, reified O : NavigationResult> con
  *
  * ### Пример
  * ```
- * container<FilterWizardRoute>(
- *     startRouteFunction = { _ -> CategoryStepRoute },
- * ) { _, scope -> scope.Content() }
+ * container<FilterWizardRoute>(startRouteFunction = { _ -> CategoryStepRoute }) { _, scope -> scope.Content() }
  * ```
  *
  * @param R маршрут контейнера
