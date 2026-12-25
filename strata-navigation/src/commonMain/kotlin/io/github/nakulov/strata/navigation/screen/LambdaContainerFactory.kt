@@ -5,10 +5,10 @@ import io.github.nakulov.strata.navigation.Route
 import kotlinx.serialization.KSerializer
 import kotlin.reflect.KClass
 
-private const val INVALID_TABS = "Вкладки контейнера пусты или повторяются: "
+private const val INVALID_STACKS = "Стеки контейнера пусты или повторяются: "
 
-// @PublishedApi — её создаёт inline-сборщик container<R> { … } в коде приложения. Пустые вкладки уронили бы выбор
-// стартовой, повторы — выбор стека вкладки: ошибка — сразу с именем маршрута.
+// @PublishedApi — её создаёт inline-сборщик container<R> { … } в коде приложения. Пустой список уронил бы выбор
+// стартового стека, повторы — выбор стека по маршруту: ошибка — сразу с именем маршрута.
 @PublishedApi
 internal class LambdaContainerFactory<R : Route>(
     routeClass: KClass<R>,
@@ -26,7 +26,7 @@ internal class LambdaContainerFactory<R : Route>(
 
     override fun findTabs(route: R): List<Route> {
         val tabs = tabsFunction(route)
-        require(tabs.isNotEmpty() && tabs.distinct() == tabs) { INVALID_TABS + routeClass.simpleName }
+        require(tabs.isNotEmpty() && tabs.distinct() == tabs) { INVALID_STACKS + routeClass.simpleName }
         return tabs
     }
 

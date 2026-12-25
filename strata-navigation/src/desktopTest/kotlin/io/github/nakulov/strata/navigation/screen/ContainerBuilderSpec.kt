@@ -63,11 +63,11 @@ class ContainerBuilderSpec : BehaviorSpec({
         factory.findTabs(makeFlowRoute())
     }
     withGivens(
-        nameFn = { case -> "неверные вкладки: ${case.arg1}" },
+        nameFn = { case -> "неверные стеки: ${case.arg1}" },
         case(arg1 = "пустые", arg2 = makeEmptyTabsContainer()),
         case(arg1 = "с повтором", arg2 = makeRepeatedTabsContainer()),
     ) { _, invalidFactory ->
-        shouldThrowWithMessageTest<IllegalArgumentException>(message = INVALID_TABS_MESSAGE) {
+        shouldThrowWithMessageTest<IllegalArgumentException>(message = INVALID_STACKS_MESSAGE) {
             invalidFactory.findTabs(TestRoute.Tabs)
         }
     }

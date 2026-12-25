@@ -38,7 +38,7 @@ fun makePickerRouteSerializer(): KSerializer<TestRoute.Picker> {
     return serializer<TestRoute.Picker>()
 }
 
-const val INVALID_TABS_MESSAGE = "Вкладки контейнера пусты или повторяются: Tabs"
+const val INVALID_STACKS_MESSAGE = "Стеки контейнера пусты или повторяются: Tabs"
 
 // Мастер: первый шаг получает поле маршрута контейнера.
 fun makeFlowContainer(): ScreenFactory<TestRoute.Flow> {

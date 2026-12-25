@@ -138,7 +138,7 @@
   - [x] Задача 9: Мастер на `startRouteFunction`
   - [x] Приёмка
 - PR 7: Контейнер с несколькими стеками регистрируется через `stacksFunction`
-  - [ ] Задача 10: Текст ошибки о пустых стеках
+  - [x] Задача 10: Текст ошибки о пустых стеках
   - [ ] Задача 11: `stacksFunction`
   - [ ] Приёмка
 - PR 8: «Назад» с первого экрана не первого стека настраивается
@@ -1033,18 +1033,18 @@
 - Изменить: `nav/screen/LambdaContainerFactory.kt:8-11,29`
 - Изменить: `navTest/screen/ScreenSpecData.kt:41`, `navDesktop/screen/ContainerBuilderSpec.kt:56,60`
 
-- [ ] 1. Падающий тест: `ScreenSpecData.kt` — `const val INVALID_STACKS_MESSAGE = "Стеки контейнера пусты или повторяются: Tabs"` вместо `INVALID_TABS_MESSAGE`; в `ContainerBuilderSpec.kt` — `message = INVALID_STACKS_MESSAGE`, `"неверные вкладки: ${case.arg1}"` → `"неверные стеки: ${case.arg1}"`
-- [ ] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ContainerBuilderSpec*'` — падает: ожидалось «Стеки контейнера пусты или повторяются: Tabs», пришло «Вкладки контейнера пусты или повторяются: Tabs»
-- [ ] 3. Минимальный код: константа и её вызов, комментарий класса
+- [x] 1. Падающий тест: `ScreenSpecData.kt` — `const val INVALID_STACKS_MESSAGE = "Стеки контейнера пусты или повторяются: Tabs"` вместо `INVALID_TABS_MESSAGE`; в `ContainerBuilderSpec.kt` — `message = INVALID_STACKS_MESSAGE`, `"неверные вкладки: ${case.arg1}"` → `"неверные стеки: ${case.arg1}"`
+- [x] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ContainerBuilderSpec*'` — падает: ожидалось «Стеки контейнера пусты или повторяются: Tabs», пришло «Вкладки контейнера пусты или повторяются: Tabs»
+- [x] 3. Минимальный код: константа и её вызов, комментарий класса
   ```kotlin
   private const val INVALID_STACKS = "Стеки контейнера пусты или повторяются: "
 
   // @PublishedApi — её создаёт inline-сборщик container<R> { … } в коде приложения. Пустой список уронил бы выбор
   // стартового стека, повторы — выбор стека по маршруту: ошибка — сразу с именем маршрута.
   ```
-- [ ] 4. Запустить команду шага 2 — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить команду шага 2 — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 11: `stacksFunction`
 - Изменить: `nav/screen/ContainerBuilder.kt`, `LambdaContainerFactory.kt`, `ScreenFactory.kt:47-50,68-73`, `Screens.kt:64-66`, `nav/command/EntryFactory.kt`
