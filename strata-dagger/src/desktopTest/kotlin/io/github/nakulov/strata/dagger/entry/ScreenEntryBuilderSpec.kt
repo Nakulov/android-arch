@@ -12,16 +12,16 @@ import io.kotest.core.spec.style.BehaviorSpec
 
 class ScreenEntryBuilderSpec : BehaviorSpec({
     shouldReturnTest(expected = Unit, options = TestOptions(name = "экран без данных")) {
-        screenEntry<SearchRoute.Home, SearchView, SearchViewModel>().params(SearchRoute.Home)
+        createScreenEntry<SearchRoute.Home, SearchView, SearchViewModel>().params(SearchRoute.Home)
     }
     shouldReturnTest(expected = SearchParams(query = QUERY), options = TestOptions(name = "данные из маршрута")) {
-        val entry = screenEntry<SearchRoute.Results, SearchParams, SearchView, SearchViewModel>(
+        val entry = createScreenEntry<SearchRoute.Results, SearchParams, SearchView, SearchViewModel>(
             params = { route -> SearchParams(query = route.query) },
         )
         entry.params(SearchRoute.Results(query = QUERY))
     }
     given(name = "экран без данных со своими показом и переходом") {
-        val entry = screenEntry<SearchRoute.Home, SearchView, SearchViewModel>(
+        val entry = createScreenEntry<SearchRoute.Home, SearchView, SearchViewModel>(
             presentation = DialogPresentation(),
             transitions = StrataTransitions.default,
         )
@@ -33,7 +33,7 @@ class ScreenEntryBuilderSpec : BehaviorSpec({
         }
     }
     given(name = "экран с данными со своими показом и переходом") {
-        val entry = screenEntry<SearchRoute.Results, SearchParams, SearchView, SearchViewModel>(
+        val entry = createScreenEntry<SearchRoute.Results, SearchParams, SearchView, SearchViewModel>(
             presentation = DialogPresentation(),
             transitions = StrataTransitions.default,
             params = { route -> SearchParams(query = route.query) },

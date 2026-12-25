@@ -5,10 +5,10 @@ import io.github.nakulov.strata.dagger.ksp.COMPILATION_ERROR
 // Первая строка кода случая в makeModuleCode.
 private const val CODE_PLACE = "Source1.kt:11"
 private const val ITEM_FORGOTTEN =
-    "Экран с ItemViewModel не объявлен: добавь @ScreenEntry со screenEntry<…, ItemViewModel>()"
+    "Экран с ItemViewModel не объявлен: добавь @ScreenEntry с createScreenEntry<…, ItemViewModel>()"
 private const val ITEM_ERROR = "$CODE_PLACE: $ITEM_FORGOTTEN"
 private const val PROMO_FORGOTTEN =
-    "Экран с PromoViewModel не объявлен: добавь @ScreenEntry со screenEntry<…, PromoViewModel>()"
+    "Экран с PromoViewModel не объявлен: добавь @ScreenEntry с createScreenEntry<…, PromoViewModel>()"
 private const val PRIVATE_ERROR = "$CODE_PLACE: Объявление экрана не может быть private: сделай его internal"
 
 const val VIEW_MODELS_CODE = """// search.ItemViewModel
@@ -90,7 +90,7 @@ fun makeAbstractInjectedError(): List<String> {
 
 fun makeRejectedEntry(): String {
     return makeModuleCode(
-        code = """@ScreenEntry private val itemEntry = screenEntry<SearchRoute, SearchView, ItemViewModel>()
+        code = """@ScreenEntry private val itemEntry = createScreenEntry<SearchRoute, SearchView, ItemViewModel>()
         class ItemViewModel @Inject constructor() : BaseViewModel()
         """,
     )
@@ -102,7 +102,7 @@ fun makeRejectedEntryError(): List<String> {
 
 fun makeRejectedNearby(): String {
     return makeModuleCode(
-        code = """@ScreenEntry private val itemEntry = screenEntry<SearchRoute, SearchView, ItemViewModel>()
+        code = """@ScreenEntry private val itemEntry = createScreenEntry<SearchRoute, SearchView, ItemViewModel>()
         class ItemViewModel @Inject constructor() : BaseViewModel()
         class PromoViewModel @Inject constructor() : BaseViewModel()
         """,
@@ -119,20 +119,20 @@ fun makeRejectedNearbyError(): List<String> {
 
 fun makeUnresolvedNearby(): String {
     return makeModuleCode(
-        code = """@ScreenEntry internal val itemEntry = screenEntry<SearchRoute, SearchView, MissingViewModel>()
+        code = """@ScreenEntry internal val itemEntry = createScreenEntry<SearchRoute, SearchView, MissingViewModel>()
         class ItemViewModel @Inject constructor() : BaseViewModel()
         """,
     )
 }
 
 fun makeUnresolvedNearbyError(): List<String> {
-    return listOf(COMPILATION_ERROR, "$CODE_PLACE:76 Unresolved reference 'MissingViewModel'.")
+    return listOf(COMPILATION_ERROR, "$CODE_PLACE:82 Unresolved reference 'MissingViewModel'.")
 }
 
 fun makeLateViewModel(): String {
     return makeModuleCode(
-        code = """@ScreenEntry internal val searchEntry = screenEntry<SearchRoute, SearchView, SearchViewModel>()
-        @ScreenEntry internal val itemEntry = screenEntry<ItemRoute, SearchView, ItemViewModel>()
+        code = """@ScreenEntry internal val searchEntry = createScreenEntry<SearchRoute, SearchView, SearchViewModel>()
+        @ScreenEntry internal val itemEntry = createScreenEntry<ItemRoute, SearchView, ItemViewModel>()
 
         object ItemRoute : io.github.nakulov.strata.navigation.Route
         class SearchViewModel @Inject constructor() : BaseViewModel()
