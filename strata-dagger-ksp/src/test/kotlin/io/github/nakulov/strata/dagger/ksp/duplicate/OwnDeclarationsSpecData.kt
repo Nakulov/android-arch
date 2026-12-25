@@ -1,4 +1,4 @@
-package io.github.nakulov.strata.dagger.ksp.route
+package io.github.nakulov.strata.dagger.ksp.duplicate
 
 import io.github.nakulov.strata.dagger.ksp.COMPILATION_ERROR
 import io.github.nakulov.strata.dagger.ksp.VIEW_MODEL_CODE
@@ -125,6 +125,47 @@ fun makeInternalRouteEntry(): String {
         internal object ItemRoute : Route
         """,
     )
+}
+
+fun makeTwiceContract(): String {
+    return makeContracts(
+        code = """@ContractEntry internal fun createItemContract(): ItemContract = ItemContract { _ -> SearchRoute }
+        internal fun createPromoContract(route: Route): ItemContract = ItemContract { _ -> route }
+        @ContractEntry internal fun createPromoContract(): ItemContract = ItemContract { _ -> SearchRoute }
+
+        fun interface ItemContract : ScreenContract<Unit>
+        """,
+    )
+}
+
+fun makeTwiceContractError(): List<String> {
+    return listOf(
+        COMPILATION_ERROR,
+        "Source1.kt:9: Контракт search.ItemContract объявлен дважды: search.createItemContract и " +
+            "search.createPromoContract. Оставь одно объявление",
+    )
+}
+
+fun makeOtherArgumentContracts(): String {
+    return makeContracts(
+        code = """@ContractEntry
+        internal fun createTextContract(): ScreenContract<String> = ScreenContract { _ -> SearchRoute }
+        @ContractEntry
+        internal fun createNumberContract(): ScreenContract<Int> = ScreenContract { _ -> SearchRoute }
+        """,
+    )
+}
+
+private fun makeContracts(code: String): String {
+    return """
+        package search
+
+        import io.github.nakulov.strata.dagger.contract.ContractEntry
+        import io.github.nakulov.strata.navigation.Route
+        import io.github.nakulov.strata.navigation.contract.ScreenContract
+
+        $code
+    """
 }
 
 // Без компонента приложения: повтор показывает сам модуль.

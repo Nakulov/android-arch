@@ -7,6 +7,7 @@ import com.google.devtools.ksp.processing.Resolver
 import com.google.devtools.ksp.symbol.KSFunctionDeclaration
 import com.squareup.kotlinpoet.ksp.writeTo
 import io.github.nakulov.strata.dagger.ksp.code.createContractIndexFile
+import io.github.nakulov.strata.dagger.ksp.duplicate.OwnDeclarations
 import io.github.nakulov.strata.dagger.ksp.index.IndexedContract
 import io.github.nakulov.strata.dagger.ksp.symbol.StrataTypes
 
@@ -14,6 +15,7 @@ import io.github.nakulov.strata.dagger.ksp.symbol.StrataTypes
 internal class ContractEntries(
     private val codeGenerator: CodeGenerator,
     private val logger: KSPLogger,
+    private val ownDeclarations: OwnDeclarations,
 ) {
 
     val contracts: Set<IndexedContract>
@@ -60,5 +62,6 @@ internal class ContractEntries(
         createContractFile(entry, names).writeTo(codeGenerator, dependencies)
         indexFile.writeTo(codeGenerator, dependencies)
         ownContracts += ownContract
+        ownDeclarations.add(ownContract.declared)
     }
 }

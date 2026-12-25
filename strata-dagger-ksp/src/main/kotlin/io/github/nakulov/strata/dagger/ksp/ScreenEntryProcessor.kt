@@ -14,13 +14,13 @@ import io.github.nakulov.strata.dagger.ksp.code.EntryNames
 import io.github.nakulov.strata.dagger.ksp.code.createEntryFile
 import io.github.nakulov.strata.dagger.ksp.code.createIndexFile
 import io.github.nakulov.strata.dagger.ksp.contract.ContractEntries
+import io.github.nakulov.strata.dagger.ksp.duplicate.OwnDeclarations
 import io.github.nakulov.strata.dagger.ksp.entry.EntryReading
 import io.github.nakulov.strata.dagger.ksp.entry.ScreenEntryModel
 import io.github.nakulov.strata.dagger.ksp.entry.ScreenEntryReader
 import io.github.nakulov.strata.dagger.ksp.forgotten.ForgottenClasses
 import io.github.nakulov.strata.dagger.ksp.index.IndexedModules
 import io.github.nakulov.strata.dagger.ksp.index.IndexedScreen
-import io.github.nakulov.strata.dagger.ksp.route.OwnRoutes
 import io.github.nakulov.strata.dagger.ksp.symbol.StrataTypes
 
 private const val STRATA_APP = "io.github.nakulov.strata.dagger.app.StrataApp"
@@ -39,9 +39,13 @@ internal class ScreenEntryProcessor(
         logger,
         options,
     )
-    private val ownRoutes = OwnRoutes(logger)
+    private val ownDeclarations = OwnDeclarations(logger)
     private val forgottenClasses = ForgottenClasses(codeGenerator, logger)
-    private val contractEntries = ContractEntries(codeGenerator, logger)
+    private val contractEntries = ContractEntries(
+        codeGenerator,
+        logger,
+        ownDeclarations,
+    )
     private val ownScreens = mutableSetOf<IndexedScreen>()
     private var areEntriesRead = false
 
@@ -56,6 +60,7 @@ internal class ScreenEntryProcessor(
         val unresolved = unresolvedEntries.associateWith { _ -> UNRESOLVED_ENTRY } +
             contractEntries.processNew(resolver)
                 .associateWith { _ -> UNRESOLVED_CONTRACT }
+        ownDeclarations.updateDuplicates(resolver)
         areEntriesRead = unresolvedEntries.isEmpty()
         if (areEntriesRead) {
             forgottenClasses.generateFiles()
@@ -89,7 +94,7 @@ internal class ScreenEntryProcessor(
 
     // Проверки всего модуля — в конце: раньше прочитаны ещё не все объявления.
     private fun reportModule() {
-        ownRoutes.reportDuplicates()
+        ownDeclarations.reportDuplicates()
         // Объявление, тип которого не нашёлся, могло назвать любой класс: пока его не исправят, о забытых молчим.
         if (areEntriesRead) {
             forgottenClasses.report()
@@ -102,7 +107,6 @@ internal class ScreenEntryProcessor(
             .filterIsInstance<KSPropertyDeclaration>()
             .associateWith { property -> reader.read(property) }
         readings.forEach { (property, reading) -> applyReading(property, reading) }
-        ownRoutes.updateDuplicates(resolver)
         forgottenClasses.updateInjected(resolver)
         return readings.filterValues { reading -> reading == EntryReading.Unresolved }
             .keys
@@ -128,10 +132,11 @@ internal class ScreenEntryProcessor(
         val source = requireNotNull(property.containingFile)
         val dependencies = Dependencies(aggregating = true, source)
         val names = EntryNames(entry.property)
+        val routeEntry = entry.routeEntry
         createEntryFile(entry, names).writeTo(codeGenerator, dependencies)
-        createIndexFile(names.module, entry.routeEntry).writeTo(codeGenerator, dependencies)
-        ownScreens += IndexedScreen(module = names.module, routeEntry = entry.routeEntry)
-        ownRoutes.add(entry.routeEntry)
+        createIndexFile(names.module, routeEntry).writeTo(codeGenerator, dependencies)
+        ownScreens += IndexedScreen(module = names.module, routeEntry = routeEntry)
+        ownDeclarations.add(routeEntry.declared)
         forgottenClasses.addDeclared(entry.content)
     }
 }
