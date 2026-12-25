@@ -38,7 +38,7 @@ import kotlin.reflect.KClass
  *     }
  * }
  *
- * container<HomeRoute>(tabsFunction = { _ -> listOf(SearchRoute, FavoritesRoute) }) { _, scope ->
+ * container<HomeRoute>(stacksFunction = { _ -> listOf(SearchRoute, FavoritesRoute) }) { _, scope ->
  *     remember { HomeScreen() }.Content(scope)
  * }
  * ```

@@ -23,7 +23,7 @@ class ScreensSpec : BehaviorSpec({
         screens.requireFactory(makeScreensItemRoute())
     }
     shouldReturnTest(expected = null) {
-        screens.findTabs(TestRoute.Home)
+        screens.findStacks(TestRoute.Home)
     }
     shouldReturnTest(expected = Unit) {
         screens.requireDeclaredResult(TestRoute.Picker, makeScreensPickedResult())

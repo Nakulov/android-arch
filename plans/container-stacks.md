@@ -139,7 +139,7 @@
   - [x] Приёмка
 - PR 7: Контейнер с несколькими стеками регистрируется через `stacksFunction`
   - [x] Задача 10: Текст ошибки о пустых стеках
-  - [ ] Задача 11: `stacksFunction`
+  - [x] Задача 11: `stacksFunction`
   - [ ] Приёмка
 - PR 8: «Назад» с первого экрана не первого стека настраивается
   - [ ] Задача 12: `StackBack` в регистрации
@@ -1051,7 +1051,7 @@
 - Изменить: `screen/host/StrataContainerScreen.kt:41`, `listDetail/ListDetailScreens.kt:58`, `tabs/TabsScreens.kt:47`
 - Изменить: спеки — см. шаг 1
 
-- [ ] 1. Тест: прежние проверки под новые имена
+- [x] 1. Тест: прежние проверки под новые имена
 
   | Файл | Было | Стало |
   |------|------|-------|
@@ -1061,7 +1061,7 @@
   | `navDesktop/screen/ContainerBuilderSpec.kt:57-58,61` | `makeEmptyTabsContainer()`, `makeRepeatedTabsContainer()`, `invalidFactory.findTabs(` | `makeEmptyStacksContainer()`, `makeRepeatedStacksContainer()`, `invalidFactory.findStacks(` |
   | `navTest/screen/ScreenSpecData.kt` | `makeFlowTabs`, `makeEmptyTabsContainer`, `makeRepeatedTabsContainer`, `tabsFunction = ` | `makeFlowStacks`, `makeEmptyStacksContainer`, `makeRepeatedStacksContainer`, `stacksFunction = ` |
   | `navDesktop/host/StrataNavHostSpecData.kt:416,487`, `navDesktop/host/saving/RememberContainerStatesSpecData.kt:70`, `adaptiveTest/RememberListDetailStrategySpecData.kt:45`, `strata-screen/…/host/StrataContainerScreenSpecData.kt:89` | `tabsFunction = ` | `stacksFunction = ` |
-- [ ] 2. Минимальный код
+- [x] 2. Минимальный код
 
   `ContainerBuilder.kt` — первые две функции; в формах с одним стеком (задача 8) `tabsFunction = { route -> … }` → `stacksFunction = { route -> … }`:
   ```kotlin
@@ -1188,10 +1188,10 @@
   | `EntryFactory.kt` | `screens.findTabs(route)` | `screens.findStacks(route)` |
   | `StrataContainerScreen.kt:41`, `ListDetailScreens.kt:58`, `TabsScreens.kt:47` | `tabsFunction = ` | `stacksFunction = ` |
   | `ListDetailScreens.kt:56` | `// Один список на вкладки контейнера и на надписи панели:` | `// Один список на стеки контейнера и на надписи панели:` |
-- [ ] 3. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`, дампы без изменений
-- [ ] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ContainerBuilderSpec*' --tests '*ScreensSpec*' --tests '*EntryFactorySpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-navigation:check :strata-navigation-adaptive:check :strata-screen:check :sample:tabs:check :sample:list-detail:check --parallel` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`, дампы без изменений
+- [x] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ContainerBuilderSpec*' --tests '*ScreensSpec*' --tests '*EntryFactorySpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-navigation:check :strata-navigation-adaptive:check :strata-screen:check :sample:tabs:check :sample:list-detail:check --parallel` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`

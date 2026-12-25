@@ -14,7 +14,7 @@ internal class EntryFactory(
 ) {
 
     fun createEntry(route: Route): StackEntry {
-        val startRoutes = screens.findTabs(route)
+        val startRoutes = screens.findStacks(route)
         return StackEntry(
             id = idSupplier(),
             route = route,

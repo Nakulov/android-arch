@@ -63,14 +63,14 @@ fun makeTransitionSingleFlowContainer(): ScreenFactory<TestRoute.Flow> {
 
 fun makeTransitionContainer(): ScreenFactory<TestRoute.Tabs> {
     return container<TestRoute.Tabs>(
-        tabsFunction = { _ -> listOf(TestRoute.Feed) },
+        stacksFunction = { _ -> listOf(TestRoute.Feed) },
         transitions = StrataTransitions.default,
     ) { _, _ -> }
 }
 
 fun makeTransitionFlowContainer(): ScreenFactory<TestRoute.Flow> {
     return container<TestRoute.Flow, TestResult>(
-        tabsFunction = { _ -> listOf(TestRoute.Feed) },
+        stacksFunction = { _ -> listOf(TestRoute.Feed) },
         transitions = StrataTransitions.default,
     ) { _, _ -> }
 }
@@ -79,7 +79,7 @@ fun makeFlowRoute(): TestRoute.Flow {
     return TestRoute.Flow(itemId = ITEM_KEY)
 }
 
-fun makeFlowTabs(): List<Route> {
+fun makeFlowStacks(): List<Route> {
     return listOf(TestRoute.Item(id = ITEM_KEY))
 }
 
@@ -87,12 +87,12 @@ fun makeFlowRouteSerializer(): KSerializer<TestRoute.Flow> {
     return serializer<TestRoute.Flow>()
 }
 
-fun makeEmptyTabsContainer(): ScreenFactory<TestRoute.Tabs> {
-    return container<TestRoute.Tabs>(tabsFunction = { _ -> emptyList() }) { _, _ -> }
+fun makeEmptyStacksContainer(): ScreenFactory<TestRoute.Tabs> {
+    return container<TestRoute.Tabs>(stacksFunction = { _ -> emptyList() }) { _, _ -> }
 }
 
-fun makeRepeatedTabsContainer(): ScreenFactory<TestRoute.Tabs> {
-    return container<TestRoute.Tabs>(tabsFunction = { _ -> listOf(TestRoute.Feed, TestRoute.Feed) }) { _, _ -> }
+fun makeRepeatedStacksContainer(): ScreenFactory<TestRoute.Tabs> {
+    return container<TestRoute.Tabs>(stacksFunction = { _ -> listOf(TestRoute.Feed, TestRoute.Feed) }) { _, _ -> }
 }
 
 const val NO_CONTAINER_SCOPE_MESSAGE =

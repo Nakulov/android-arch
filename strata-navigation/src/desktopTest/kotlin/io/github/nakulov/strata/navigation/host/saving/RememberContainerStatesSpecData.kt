@@ -67,7 +67,7 @@ fun makeSelectProfileCommand(): NavigationCommand.StackCommand {
 }
 
 private fun makeOuterContainer(): ScreenFactory<TestRoute.Tabs> {
-    return container<TestRoute.Tabs>(tabsFunction = { _ -> listOf(TestRoute.Feed, TestRoute.Profile) }) { _, scope ->
+    return container<TestRoute.Tabs>(stacksFunction = { _ -> listOf(TestRoute.Feed, TestRoute.Profile) }) { _, scope ->
         CountTestShell(OUTER_LABEL, scope)
     }
 }

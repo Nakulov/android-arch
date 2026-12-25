@@ -44,8 +44,8 @@ public abstract class ScreenFactory<R : Route>(
     public val transitions: StrataTransitions? = null,
 ) {
 
-    // Вкладки задаёт регистрация контейнера от его маршрута; обычный экран — не контейнер.
-    internal open fun findTabs(route: R): List<Route>? {
+    // Стеки задаёт регистрация контейнера от его маршрута; обычный экран — не контейнер.
+    internal open fun findStacks(route: R): List<Route>? {
         return null
     }
 
@@ -65,11 +65,11 @@ public abstract class ScreenFactory<R : Route>(
         Content(route as R)
     }
 
-    internal fun findRouteTabs(route: Route): List<Route>? {
+    internal fun findRouteStacks(route: Route): List<Route>? {
         // Как в RouteContent: фабрика взята по классу маршрута (Screens.requireFactory) — приведение к R проверено
         // реестром; подавление согласовано планом #68 (KT-DOC-7).
         @Suppress("UNCHECKED_CAST")
-        return findTabs(route as R)
+        return findStacks(route as R)
     }
 
     internal fun registerRoute(builder: PolymorphicModuleBuilder<Route>) {

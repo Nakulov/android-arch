@@ -15,7 +15,7 @@ internal class LambdaContainerFactory<R : Route>(
     routeSerializer: KSerializer<R>,
     resultType: ResultType<*>?,
     transitions: StrataTransitions?,
-    private val tabsFunction: (R) -> List<Route>,
+    private val stacksFunction: (R) -> List<Route>,
     private val contentConsumer: @Composable (R, ContainerScope) -> Unit,
 ) : ScreenFactory<R>(
     routeClass = routeClass,
@@ -24,10 +24,10 @@ internal class LambdaContainerFactory<R : Route>(
     transitions = transitions,
 ) {
 
-    override fun findTabs(route: R): List<Route> {
-        val tabs = tabsFunction(route)
-        require(tabs.isNotEmpty() && tabs.distinct() == tabs) { INVALID_STACKS + routeClass.simpleName }
-        return tabs
+    override fun findStacks(route: R): List<Route> {
+        val stacks = stacksFunction(route)
+        require(stacks.isNotEmpty() && stacks.distinct() == stacks) { INVALID_STACKS + routeClass.simpleName }
+        return stacks
     }
 
     @Composable
