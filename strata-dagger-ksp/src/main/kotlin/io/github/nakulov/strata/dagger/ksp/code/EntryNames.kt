@@ -5,7 +5,7 @@ import com.squareup.kotlinpoet.MemberName
 
 // Имена созданных классов — из имени объявления: `searchEntry` → `SearchEntryModule`.
 internal class EntryNames(
-    private val property: MemberName,
+    property: MemberName,
 ) {
 
     companion object {
@@ -19,22 +19,18 @@ internal class EntryNames(
         // Функции созданных компонентов и их фабрик: объявляются в одном файле созданного кода, вызываются в другом.
         const val CREATE = "create"
         const val PARTS = "parts"
+        const val SCREEN = "screen"
         const val ROUTER = "router"
 
         // Аннотация модуля, который объявляет созданный компонент.
         const val SUBCOMPONENTS_FORMAT = "subcomponents = [%T::class]"
     }
 
-    val module = ClassName(property.packageName, "${prefix}Module")
-    val bindings = ClassName(property.packageName, "${prefix}Bindings")
-    val component = ClassName(property.packageName, "${prefix}Component")
+    val module: ClassName = property.createClassName(suffix = "Module")
+    val bindings: ClassName = property.createClassName(suffix = "Bindings")
+    val component: ClassName = property.createClassName(suffix = "Component")
     val componentFactory: ClassName = component.nestedClass(FACTORY)
-    val routerComponent = ClassName(property.packageName, "${prefix}RouterComponent")
+    val routerComponent: ClassName = property.createClassName(suffix = "RouterComponent")
     val routerComponentFactory: ClassName = routerComponent.nestedClass(FACTORY)
-    val routerBindings = ClassName(property.packageName, "${prefix}RouterBindings")
-
-    // Без поля хранения: свойства выше читают prefix уже при инициализации.
-    private val prefix: String
-        get() = property.simpleName
-            .replaceFirstChar { char -> char.uppercase() }
+    val routerBindings: ClassName = property.createClassName(suffix = "RouterBindings")
 }

@@ -6,6 +6,11 @@ import io.github.nakulov.strata.dagger.ksp.VIEW_MODEL_CODE
 private const val MODULES_REPEAT_TEXT =
     "Маршрут search.SearchRoute объявлен дважды: promo.promoEntry и search.searchEntry. Оставь одно объявление"
 
+// Только следствие ненайденного типа, поэтому в ожидаемых ошибках стоит после причины.
+private const val APP_MODULE_UNRESOLVED_TEXT =
+    "e: [ksp] ComponentProcessingStep was unable to process 'app.AppComponent' because 'StrataAppModule' " +
+        "could not be resolved."
+
 const val LIBRARY_CODE = """
 package search
 
@@ -21,6 +26,29 @@ import io.github.nakulov.strata.dagger.entry.*
 import search.*
 
 @ScreenEntry internal val promoEntry = createScreenEntry<SearchRoute, SearchView, SearchViewModel>()
+"""
+
+const val CONTRACT_CODE = """
+package orders
+
+import io.github.nakulov.strata.dagger.contract.ContractEntry
+import io.github.nakulov.strata.navigation.Route
+import io.github.nakulov.strata.navigation.contract.ScreenContract
+
+object OrdersRoute : Route
+
+fun interface OrdersContract : ScreenContract<Unit>
+
+@ContractEntry internal fun createOrdersContract(): OrdersContract = OrdersContract { _ -> OrdersRoute }
+"""
+
+const val PROMO_CONTRACT_CODE = """
+package promo
+
+import io.github.nakulov.strata.dagger.contract.ContractEntry
+import orders.*
+
+@ContractEntry internal fun createPromoContract(): OrdersContract = OrdersContract { _ -> OrdersRoute }
 """
 
 const val APP_MODULE_CODE = """@file:OptIn(StrataDaggerGeneratedApi::class)
@@ -50,6 +78,50 @@ internal object StrataAppModule {
   NoScreensModule::class,
   HistoryEntryModule::class,
   SearchEntryModule::class,
+])
+internal interface MainStackComponent {
+  public fun screens(): Set<ScreenFactory<*>>
+
+  @Subcomponent.Factory
+  public interface Factory {
+    public fun create(): MainStackComponent
+  }
+}
+"""
+
+const val CONTRACTS_APP_MODULE_CODE = """@file:OptIn(StrataDaggerGeneratedApi::class)
+
+package app
+
+import dagger.Module
+import dagger.Provides
+import dagger.Subcomponent
+import io.github.nakulov.strata.dagger.StrataDaggerGeneratedApi
+import io.github.nakulov.strata.dagger.stack.MainStack
+import io.github.nakulov.strata.dagger.stack.NoScreensModule
+import io.github.nakulov.strata.dagger.stack.StackFactory
+import io.github.nakulov.strata.dagger.stack.StrataStack
+import io.github.nakulov.strata.navigation.screen.ScreenFactory
+import kotlin.OptIn
+import kotlin.collections.Set
+import orders.CreateHiddenContractModule
+import orders.CreateOrdersContractModule
+
+@Module(
+  subcomponents = [MainStackComponent::class],
+  includes = [
+    CreateItemContractModule::class,
+    CreateHiddenContractModule::class,
+    CreateOrdersContractModule::class,
+  ],
+)
+internal object StrataAppModule {
+  @Provides
+  public fun provideMainStack(components: MainStackComponent.Factory): StackFactory<MainStack> = StackFactory { StrataStack(components.create().screens()) }
+}
+
+@Subcomponent(modules = [
+  NoScreensModule::class,
 ])
 internal interface MainStackComponent {
   public fun screens(): Set<ScreenFactory<*>>
@@ -180,6 +252,38 @@ fun makeMissingTypeApp(): String {
     )
 }
 
+fun makeContractsApp(): String {
+    return makeContractApp(
+        contract = "orders.OrdersContract",
+        code = """
+        fun interface ItemContract : ScreenContract<Unit>
+
+        @ContractEntry
+        internal fun createItemContract(): ItemContract = ItemContract { _ -> ItemRoute }
+        """,
+    )
+}
+
+fun makeGeneratedContractApp(): String {
+    return makeContractApp(
+        contract = "search.GeneratedContract",
+        code = """
+        @ContractEntry
+        internal fun createItemContract(): search.GeneratedContract = search.GeneratedContract { _ -> ItemRoute }
+        """,
+    )
+}
+
+fun makeMissingContractApp(): String {
+    return makeContractApp(
+        contract = "Any",
+        code = """
+        @ContractEntry
+        internal fun createItemContract(): MissingContract = MissingContract { _ -> ItemRoute }
+        """,
+    )
+}
+
 fun makeMissingPluginOptions(): Map<String, String> {
     return mapOf("strata.dagger.appPlugin" to "missing")
 }
@@ -191,13 +295,19 @@ fun makeAppModuleExists(line: Int): List<String> {
     )
 }
 
-// Причина — первой: сообщение Dagger о ненайденном StrataAppModule — только её следствие.
 fun makeMissingType(): List<String> {
     return listOf(
         COMPILATION_ERROR,
         "Source0.kt:24: Тип в объявлении экрана не найден, поэтому StrataAppModule не создан",
-        "e: [ksp] ComponentProcessingStep was unable to process 'app.AppComponent' because 'StrataAppModule' " +
-            "could not be resolved.",
+        APP_MODULE_UNRESOLVED_TEXT,
+    )
+}
+
+fun makeMissingContractError(): List<String> {
+    return listOf(
+        COMPILATION_ERROR,
+        "Source1.kt:18: Тип контракта не найден, поэтому StrataAppModule не создан",
+        APP_MODULE_UNRESOLVED_TEXT,
     )
 }
 
@@ -248,6 +358,45 @@ fun makeOwnRepeat(): List<String> {
     )
 }
 
+fun makeContractRepeat(): List<String> {
+    return listOf(
+        COMPILATION_ERROR,
+        "Source0.kt:8: Контракт orders.OrdersContract объявлен дважды: orders.createOrdersContract и " +
+            "promo.createPromoContract. Оставь одно объявление",
+    )
+}
+
+fun makeRepeatedContractApp(): String {
+    return makeBareContractApp(
+        code = "@ContractEntry internal fun createHomeContract(): OrdersContract = OrdersContract { _ -> OrdersRoute }",
+    )
+}
+
+fun makeRepeatedContract(): List<String> {
+    return listOf(
+        COMPILATION_ERROR,
+        "Source0.kt:11: Контракт orders.OrdersContract объявлен дважды: app.createHomeContract и " +
+            "orders.createOrdersContract. Оставь одно объявление",
+    )
+}
+
+fun makeOwnContractRepeatApp(): String {
+    return makeBareContractApp(
+        code = """fun interface ItemContract : ScreenContract<Unit>
+        @ContractEntry internal fun createItemContract(): ItemContract = ItemContract { _ -> OrdersRoute }
+        @ContractEntry internal fun createRecentContract(): ItemContract = ItemContract { _ -> OrdersRoute }
+        """,
+    )
+}
+
+fun makeOwnContractRepeat(): List<String> {
+    return listOf(
+        COMPILATION_ERROR,
+        "Source0.kt:15: Контракт app.ItemContract объявлен дважды: app.createItemContract и " +
+            "app.createRecentContract. Оставь одно объявление",
+    )
+}
+
 fun makeAppPluginMissing(): List<String> {
     return listOf(
         COMPILATION_ERROR,
@@ -271,6 +420,47 @@ private fun makeBareEntryApp(code: String): String {
         @Component
         interface AppComponent
 
+        $code
+    """
+}
+
+// Без StrataAppModule в modules, как BARE_APP_CODE: к ошибке контракта не добавляются ошибки Dagger.
+private fun makeBareContractApp(code: String): String {
+    return """
+        package app
+
+        import dagger.Component
+        import io.github.nakulov.strata.dagger.app.StrataApp
+        import io.github.nakulov.strata.dagger.contract.ContractEntry
+        import io.github.nakulov.strata.navigation.contract.ScreenContract
+        import orders.*
+
+        @StrataApp
+        @Component
+        interface AppComponent
+
+        $code
+    """
+}
+
+// Приложение: модули контрактов StrataAppModule подключает сам.
+private fun makeContractApp(contract: String, code: String): String {
+    return """
+        package app
+
+        import dagger.Component
+        import io.github.nakulov.strata.dagger.app.StrataApp
+        import io.github.nakulov.strata.dagger.contract.ContractEntry
+        import io.github.nakulov.strata.navigation.*
+        import io.github.nakulov.strata.navigation.contract.*
+
+        object ItemRoute : Route
+
+        @StrataApp
+        @Component(modules = [StrataAppModule::class])
+        interface AppComponent {
+            fun getContract(): $contract
+        }
         $code
     """
 }

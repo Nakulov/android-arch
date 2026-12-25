@@ -59,6 +59,7 @@ rootProject.name = "strata-dagger-user"
 include(":shared")
 include(":search")
 include(":history")
+include(":history-api")
 include(":profile")
 include(":app-android")
 include(":app-desktop")

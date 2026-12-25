@@ -8,8 +8,10 @@ import com.squareup.kotlinpoet.ParameterSpec
 import com.squareup.kotlinpoet.ParameterizedTypeName.Companion.parameterizedBy
 import com.squareup.kotlinpoet.TypeName
 import com.squareup.kotlinpoet.TypeSpec
+import com.squareup.kotlinpoet.joinToCode
 import dagger.BindsInstance
 import dagger.Subcomponent
+import io.github.nakulov.strata.dagger.ksp.entry.ScreenContent
 import io.github.nakulov.strata.dagger.ksp.entry.ScreenEntryModel
 
 // Компонент экрана: живёт вместе с ViewModel, данные экрана получает при создании.
@@ -19,25 +21,38 @@ internal fun createComponent(entry: ScreenEntryModel, names: EntryNames): TypeSp
     } else {
         names.routerBindings
     }
+    val modules = createModuleReferences(listOf(routerModule) + entry.modules)
+        .joinToCode(prefix = "modules = [", suffix = "]")
     val subcomponent = AnnotationSpec.builder(Subcomponent::class)
-        .addMember(format = "modules = [%T::class]", routerModule)
+        .addMember(modules)
         .build()
-    val parts = StrataNames.screenParts
-        .parameterizedBy(
-            entry.view,
-            entry.viewModel,
-            entry.router,
-        )
     val params = entry.params
     val instances = listOfNotNull(params?.let { type -> "params" to type })
     val component = createSubcomponent(
         names.component,
         subcomponent,
-        result = EntryNames.PARTS to parts,
+        result = createContentResult(entry.content),
     )
     return component.addAnnotation(StrataNames.screenScope)
         .addType(createFactory(names.component, instances))
         .build()
+}
+
+// Имя и тип функции, через которую компонент отдаёт содержимое экрана.
+private fun createContentResult(content: ScreenContent): Pair<String, TypeName> {
+    return when (content) {
+        is ScreenContent.Parts -> EntryNames.PARTS to createPartsType(content)
+        is ScreenContent.Custom -> EntryNames.SCREEN to content.screen
+    }
+}
+
+private fun createPartsType(content: ScreenContent.Parts): TypeName {
+    return StrataNames.screenParts
+        .parameterizedBy(
+            content.view,
+            content.viewModel,
+            content.router,
+        )
 }
 
 // Компонент Router: создаётся заново при каждом появлении экрана, навигацию и лог видит только он.

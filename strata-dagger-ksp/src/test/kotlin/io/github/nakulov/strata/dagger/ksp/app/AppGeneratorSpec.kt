@@ -5,6 +5,7 @@ import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.withGivens
 import io.github.nakulov.strata.dagger.ksp.SCREEN_CODE
+import io.github.nakulov.strata.dagger.ksp.contract.CONTRACT_LIBRARY_CODE
 import io.github.nakulov.strata.dagger.ksp.fixture.compileEntry
 import io.github.nakulov.strata.dagger.ksp.fixture.compileWithLibrary
 import io.github.nakulov.strata.dagger.ksp.makeCompiled
@@ -18,6 +19,9 @@ class AppGeneratorSpec : BehaviorSpec({
     // Второй модуль экранов с маршрутом из library: приложение, которое подключает его, видит оба модуля.
     val promo = compileWithLibrary(library, PROMO_CODE)
 
+    // Модуль с контрактом: его повтор ищут в другом модуле и в приложении.
+    val contracts = compileEntry(SCREEN_CODE, CONTRACT_CODE)
+
     shouldReturnTest(expected = makeCompiled(), options = TestOptions(name = "подключённый модуль собирается")) {
         library.outcome
     }
@@ -26,16 +30,24 @@ class AppGeneratorSpec : BehaviorSpec({
         nameFn = { case -> "приложение: ${case.arg1}" },
         case(
             arg1 = "экраны подключённого модуля и свой",
-            arg2 = makeOwnEntryApp(),
-            arg3 = APP_MODULE_CODE,
+            arg2 = library,
+            arg3 = makeOwnEntryApp(),
+            arg4 = APP_MODULE_CODE,
         ),
         case(
             arg1 = "тип своего экрана создаёт другой процессор",
-            arg2 = makeGeneratedRouterApp(),
-            arg3 = APP_MODULE_CODE,
+            arg2 = library,
+            arg3 = makeGeneratedRouterApp(),
+            arg4 = APP_MODULE_CODE,
         ),
-    ) { _, app, expected ->
-        val compiled = compileWithLibrary(library, app)
+        case(
+            arg1 = "контракты подключённого модуля и свой",
+            arg2 = compileEntry(SCREEN_CODE, CONTRACT_LIBRARY_CODE),
+            arg3 = makeContractsApp(),
+            arg4 = CONTRACTS_APP_MODULE_CODE,
+        ),
+    ) { _, connected, app, expected ->
+        val compiled = compileWithLibrary(connected, app)
         shouldReturnTest(expected = makeCompiled(), options = TestOptions(name = "собирается с Dagger")) {
             compiled.outcome
         }
@@ -104,6 +116,28 @@ class AppGeneratorSpec : BehaviorSpec({
             arg5 = makeOwnRepeat(),
         ),
         case(
+            arg1 = "контракт объявлен в двух подключённых модулях",
+            arg2 = compileWithLibrary(contracts, PROMO_CONTRACT_CODE),
+            arg3 = BARE_APP_CODE,
+            arg4 = emptyMap(),
+            arg5 = makeContractRepeat(),
+        ),
+        case(
+            arg1 = "контракт объявлен в модуле и в приложении",
+            arg2 = contracts,
+            arg3 = makeRepeatedContractApp(),
+            arg4 = emptyMap(),
+            arg5 = makeRepeatedContract(),
+        ),
+        // Как у маршрута: одна ошибка на объявлении, без второй на компоненте.
+        case(
+            arg1 = "контракт объявлен дважды в самом приложении",
+            arg2 = contracts,
+            arg3 = makeOwnContractRepeatApp(),
+            arg4 = emptyMap(),
+            arg5 = makeOwnContractRepeat(),
+        ),
+        case(
             arg1 = "плагин .app не подключён",
             arg2 = library,
             arg3 = BARE_APP_CODE,
@@ -137,7 +171,11 @@ class AppGeneratorSpec : BehaviorSpec({
 
     withGivens(
         nameFn = { case -> "сборка без подключённых модулей: ${case.arg1}" },
-        case(arg1 = "приложение без экранов", arg2 = compileEntry(SCREEN_CODE, EMPTY_APP_CODE)),
+        case(
+            arg1 = "приложение без экранов",
+            arg2 = compileEntry(SCREEN_CODE, EMPTY_APP_CODE),
+            arg3 = makeCompiled(),
+        ),
         // Каждому компоненту нужен StrataAppModule своего пакета: не создан хотя бы один — сборка падает.
         case(
             arg1 = "два @StrataApp в разных пакетах",
@@ -146,8 +184,19 @@ class AppGeneratorSpec : BehaviorSpec({
                 EMPTY_APP_CODE,
                 OTHER_PACKAGE_APP_CODE,
             ),
+            arg3 = makeCompiled(),
         ),
-    ) { _, compiled ->
-        shouldReturnTest(expected = makeCompiled()) { compiled.outcome }
+        case(
+            arg1 = "тип контракта создаёт другой процессор",
+            arg2 = compileEntry(SCREEN_CODE, makeGeneratedContractApp()),
+            arg3 = makeCompiled(),
+        ),
+        case(
+            arg1 = "тип контракта не найден",
+            arg2 = compileEntry(SCREEN_CODE, makeMissingContractApp()),
+            arg3 = makeMissingContractError(),
+        ),
+    ) { _, compiled, expected ->
+        shouldReturnTest(expected) { compiled.outcome }
     }
 })

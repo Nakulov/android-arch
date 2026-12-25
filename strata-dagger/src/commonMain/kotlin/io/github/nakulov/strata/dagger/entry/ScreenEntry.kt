@@ -1,18 +1,29 @@
 package io.github.nakulov.strata.dagger.entry
 
+import kotlin.reflect.KClass
+
 /**
  * Помечает объявление экрана. По нему `strata-dagger-ksp` создаёт модуль Dagger, который открывает экран.
  *
  * ### Как работает
- * Ставится на свойство верхнего уровня, значение которого — [createScreenEntry]. Имя модуля — из имени свойства:
- * `searchEntry` → `SearchEntryModule`. В компонент приложения с `@StrataApp` модуль попадает сам.
+ * Ставится на свойство верхнего уровня, значение которого — [createScreenEntry] или [createCustomScreenEntry]. Имя
+ * модуля — из имени свойства: `searchEntry` → `SearchEntryModule`. В компонент приложения с `@StrataApp` модуль
+ * попадает сам.
+ *
+ * Объекты из [modules] видит только этот экран: его View, ViewModel, Router и свой класс. Созданный модулем объект
+ * с `@ScreenScope` живёт, пока экран есть в стеке. Тот же модуль у другого экрана создаст свои объекты.
  *
  * ### Пример
  * ```
- * @ScreenEntry
+ * @ScreenEntry(modules = [SearchFormatModule::class])
  * internal val searchEntry = createScreenEntry<SearchRoute, SearchView, SearchViewModel>()
  * ```
+ *
+ * @property modules модули Dagger, которые нужны только этому экрану; могут быть `internal`; по умолчанию своих модулей
+ * у экрана нет
  */
 @Target(AnnotationTarget.PROPERTY)
 @Retention(AnnotationRetention.BINARY)
-public annotation class ScreenEntry
+public annotation class ScreenEntry(
+    val modules: Array<KClass<*>> = [],
+)

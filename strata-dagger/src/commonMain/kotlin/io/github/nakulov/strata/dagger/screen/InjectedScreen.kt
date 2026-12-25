@@ -16,22 +16,31 @@ import kotlin.reflect.KClass
  * Базовый класс экрана, части которого создаёт Dagger.
  *
  * ### Когда
- * У экрана есть свой код, поэтому готового [plainScreen] ему мало. Класс ещё может измениться вместе с созданным
- * кодом, поэтому наследнику нужен `@OptIn`.
+ * У экрана есть свой код или общий с другими экранами базовый класс. Экрану без своего кода класс не нужен.
  *
  * ### Как работает
- * View берётся из [ScreenParts] сразу. ViewModel и Router создаются, когда их просит [StrataScreen]. ViewModel
- * создаётся один раз, пока экран есть в стеке. Router создаётся при каждом появлении экрана.
+ * Объект экрана создаётся заново при каждом появлении экрана, в том числе после поворота. Поэтому состояние в его
+ * полях не хранят, а код в `init` может сработать несколько раз. View берётся из [ScreenParts] сразу. ViewModel и
+ * Router создаются, когда их просит [StrataScreen]. ViewModel создаётся один раз, пока экран есть в стеке. Router
+ * создаётся при каждом появлении экрана.
+ *
+ * Наследовать можно через свои базовые классы. `@Inject` нужен только последнему наследнику.
  *
  * ### Пример
  * ```
- * @OptIn(StrataDaggerGeneratedApi::class)
- * class SearchScreen(
+ * class SearchScreen
+ * @Inject constructor(
  *     parts: ScreenParts<SearchView, SearchViewModel, SearchRouter>,
+ *     analytics: Analytics,
  * ) : InjectedScreen<SearchViewState, SearchEvent, SearchActions, SearchRouter, SearchViewModel>(
  *     viewModelClass = SearchViewModel::class,
  *     parts = parts,
- * )
+ * ) {
+ *
+ *     init {
+ *         analytics.onScreenShown(name = "search")
+ *     }
+ * }
  * ```
  *
  * @param STATE состояние View
@@ -45,7 +54,7 @@ import kotlin.reflect.KClass
 // Подавление согласовано в плане: класс абстрактный намеренно — это база для экранов со своим кодом, а готовый экран
 // даёт plainScreen.
 @Suppress("AbstractClassCanBeConcreteClass")
-@StrataDaggerGeneratedApi
+@OptIn(StrataDaggerGeneratedApi::class)
 public abstract class InjectedScreen<
     STATE : ViewState,
     EVENT : ViewNews,

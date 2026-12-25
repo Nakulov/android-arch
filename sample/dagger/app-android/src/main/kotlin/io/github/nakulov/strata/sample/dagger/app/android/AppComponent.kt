@@ -14,7 +14,6 @@ import javax.inject.Singleton
     modules = [
         StrataAppModule::class,
         OrderStorageModule::class,
-        OrdersContractModule::class,
         ProductsModule::class,
     ],
 )

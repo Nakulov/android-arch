@@ -17,4 +17,11 @@ sealed interface SearchRoute : Route {
         @SerialName("query")
         val query: String,
     ) : SearchRoute
+
+    @Serializable
+    @SerialName("suggestions")
+    data class Suggestions(
+        @SerialName("query")
+        val query: String,
+    ) : SearchRoute
 }

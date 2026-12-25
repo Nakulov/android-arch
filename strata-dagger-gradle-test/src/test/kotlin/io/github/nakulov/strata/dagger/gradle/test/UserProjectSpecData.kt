@@ -40,6 +40,155 @@ internal class FilterViewModel
 }
 """
 
+private const val HISTORY_SOURCES = "history/src/commonMain/kotlin/user/history"
+private const val HISTORY_ENTRY_PATH = "$HISTORY_SOURCES/HistoryEntry.kt"
+private const val HISTORY_SCREEN_PATH = "$HISTORY_SOURCES/main/HistoryScreen.kt"
+
+// Свойство historyEntry в HISTORY_ENTRY_CODE.
+private const val HISTORY_ENTRY_PLACE = "user/history/HistoryEntry.kt:8"
+private const val APP_SOURCES = "app-desktop/src/main/kotlin/user/app"
+
+private const val HISTORY_ENTRY_CODE = """package user.history
+
+import io.github.nakulov.strata.dagger.entry.ScreenEntry
+import io.github.nakulov.strata.dagger.entry.createCustomScreenEntry
+import user.history.main.HistoryScreen
+
+@ScreenEntry
+internal val historyEntry = createCustomScreenEntry<HistoryRoute, HistoryScreen>()
+"""
+
+private const val ARCHIVE_ROUTE_CODE = """package user.history
+
+import io.github.nakulov.strata.navigation.Route
+import kotlinx.serialization.Serializable
+
+@Serializable
+data object ArchiveRoute : Route
+"""
+
+private const val ARCHIVE_CONTRACT_CODE = """package user.history
+
+import io.github.nakulov.strata.dagger.contract.ContractEntry
+import user.history.api.HistoryContract
+
+@ContractEntry
+internal fun createArchiveContract(): HistoryContract {
+    return HistoryContract { _ -> ArchiveRoute }
+}
+"""
+
+private const val USER_SESSION_CODE = """package user.shared
+
+class UserSession
+"""
+
+private const val SESSION_SCREEN_CODE = """package user.history.main
+
+import io.github.nakulov.strata.dagger.screen.InjectedScreen
+import io.github.nakulov.strata.dagger.screen.ScreenParts
+import io.github.nakulov.strata.screen.news.NoEvents
+import io.github.nakulov.strata.screen.news.NoNavigationRouter
+import io.github.nakulov.strata.screen.view.NoActions
+import user.history.main.viewmodel.HistoryViewModel
+import user.shared.PlainView
+import user.shared.PlainViewState
+import user.shared.UserSession
+import javax.inject.Inject
+
+internal class HistoryScreen
+@Inject constructor(
+    parts: ScreenParts<PlainView, HistoryViewModel, NoNavigationRouter>,
+    val session: UserSession,
+) : InjectedScreen<PlainViewState, NoEvents, NoActions, NoNavigationRouter, HistoryViewModel>(
+    HistoryViewModel::class,
+    parts,
+)
+"""
+
+private const val SESSION_COMPONENT_CODE = """package user.app
+
+import dagger.Component
+import user.shared.UserSession
+
+@Component(modules = [SessionModule::class])
+interface SessionComponent {
+
+    fun getSession(): UserSession
+}
+"""
+
+private const val SESSION_MODULE_CODE = """package user.app
+
+import dagger.Module
+import dagger.Provides
+import user.shared.UserSession
+
+@Module
+object SessionModule {
+
+    @Provides
+    fun provideSession(): UserSession = UserSession()
+}
+"""
+
+private const val SESSION_APP_CODE = """package user.app
+
+import dagger.Component
+import io.github.nakulov.strata.dagger.app.StrataApp
+import io.github.nakulov.strata.dagger.stack.MainStack
+import io.github.nakulov.strata.dagger.stack.StackFactory
+
+@StrataApp
+@Component(modules = [StrataAppModule::class], dependencies = [SessionComponent::class])
+interface AppComponent {
+
+    fun getMainStack(): StackFactory<MainStack>
+}
+"""
+
+private const val SESSION_ROUTES_CODE = """package user.app
+
+import dagger.Component
+import user.history.api.HistoryContract
+
+@Component(modules = [StrataAppModule::class], dependencies = [SessionComponent::class])
+internal interface RoutesComponent {
+
+    fun getStackComponents(): MainStackComponent.Factory
+
+    fun getHistoryContract(): HistoryContract
+}
+"""
+
+private const val SESSION_MAIN_CODE = """package user.app
+
+import io.github.nakulov.strata.navigation.contract.createRoute
+
+fun main() {
+    val session = DaggerSessionComponent.create()
+    DaggerAppComponent.builder()
+        .sessionComponent(session)
+        .build()
+        .getMainStack()
+        .create()
+        .screens
+    val routes = DaggerRoutesComponent.builder()
+        .sessionComponent(session)
+        .build()
+    routes.getStackComponents()
+        .create()
+        .screens()
+        .map { factory -> factory.routeClass }
+        .mapNotNull { routeClass -> routeClass.simpleName }
+        .sorted()
+        .forEach { route -> println("route: " + route) }
+    val contractRoute = routes.getHistoryContract()
+        .createRoute()
+    println("contract: " + contractRoute)
+}
+"""
+
 fun makeAppTasks(): List<String> {
     return listOf(
         ANDROID_ASSEMBLE,
@@ -64,8 +213,13 @@ internal fun makeAppsBuild(): UserBuild {
             SUCCESS,
             SUCCESS,
         ),
-        androidScreens = listOf("HistoryEntryModule::class,", "SearchEntryModule::class,"),
+        androidModules = listOf(
+            "CreateHistoryContractModule::class,",
+            "HistoryEntryModule::class,",
+            "SearchEntryModule::class,",
+        ),
         desktopRoutes = listOf(HISTORY_ROUTE, SEARCH_ROUTE),
+        contractRoutes = listOf(HISTORY_ROUTE),
     )
 }
 
@@ -80,16 +234,18 @@ internal fun makeProfileBuild(): UserBuild {
 internal fun makeDesktopBuild(vararg routes: String): UserBuild {
     return UserBuild(
         outcomes = listOf(SUCCESS),
-        androidScreens = emptyList(),
+        androidModules = emptyList(),
         desktopRoutes = routes.toList(),
+        contractRoutes = listOf(HISTORY_ROUTE),
     )
 }
 
 internal fun makeNoAndroidBuild(): UserBuild {
     return UserBuild(
         outcomes = listOf(SUCCESS),
-        androidScreens = emptyList(),
+        androidModules = emptyList(),
         desktopRoutes = emptyList(),
+        contractRoutes = emptyList(),
     )
 }
 
@@ -131,6 +287,102 @@ fun makeForgottenViewModel(): List<String> {
         "user/search/filter/viewmodel/FilterViewModel.kt:12: Экран с FilterViewModel не объявлен: добавь " +
             "@ScreenEntry с createScreenEntry<…, FilterViewModel>()",
     )
+}
+
+fun makeDeletedHistoryEntry(): Map<String, String?> {
+    return mapOf(HISTORY_ENTRY_PATH to null)
+}
+
+// ViewModel забытого экрана отдельной ошибкой не показана: причина у них одна.
+fun makeForgottenScreen(): List<String> {
+    return listOf(
+        "user/history/main/HistoryScreen.kt:13: Экран HistoryScreen не объявлен: добавь @ScreenEntry с " +
+            "createCustomScreenEntry<…, HistoryScreen>(). Если это базовый класс, сделай его abstract",
+    )
+}
+
+// Объявление и класс экрана — как в самом проекте, без ошибок.
+fun makeCorrectHistory(): Map<String, String?> {
+    return mapOf(
+        HISTORY_ENTRY_PATH to HISTORY_ENTRY_CODE,
+        HISTORY_SCREEN_PATH to makeHistoryScreen(declaration = "internal class HistoryScreen\n@Inject constructor("),
+    )
+}
+
+fun makeManualHistoryScreen(): Map<String, String?> {
+    return mapOf(HISTORY_SCREEN_PATH to makeHistoryScreen(declaration = "internal class HistoryScreen("))
+}
+
+fun makeManualScreenError(): List<String> {
+    return listOf(element = "$HISTORY_ENTRY_PLACE: Добавь @Inject конструктору HistoryScreen: экран создаёт Dagger")
+}
+
+fun makeScopedHistoryScreen(): Map<String, String?> {
+    val declaration = """@io.github.nakulov.strata.dagger.scope.ScreenScope
+internal class HistoryScreen
+@Inject constructor("""
+    return mapOf(HISTORY_SCREEN_PATH to makeHistoryScreen(declaration))
+}
+
+fun makeScopedScreenError(): List<String> {
+    return listOf(
+        "$HISTORY_ENTRY_PLACE: Убери @ScreenScope с HistoryScreen: экран переживёт поворот вместе со старой " +
+            "View",
+    )
+}
+
+fun makeReplacedContract(): Map<String, String?> {
+    return mapOf(
+        "$HISTORY_SOURCES/CreateHistoryContract.kt" to null,
+        "$HISTORY_SOURCES/ArchiveRoute.kt" to ARCHIVE_ROUTE_CODE,
+        "$HISTORY_SOURCES/CreateArchiveContract.kt" to ARCHIVE_CONTRACT_CODE,
+    )
+}
+
+// Экраны прежние, а маршрут контракта — уже из новой функции.
+internal fun makeReplacedContractBuild(): UserBuild {
+    return UserBuild(
+        outcomes = listOf(SUCCESS),
+        androidModules = emptyList(),
+        desktopRoutes = listOf(HISTORY_ROUTE, SEARCH_ROUTE),
+        contractRoutes = listOf(element = "ArchiveRoute"),
+    )
+}
+
+// HistoryScreen просит UserSession, а отдаёт его только SessionComponent: без dependencies граф не соберётся.
+fun makeComponentDependency(): Map<String, String?> {
+    return mapOf(
+        "shared/src/commonMain/kotlin/user/shared/UserSession.kt" to USER_SESSION_CODE,
+        HISTORY_SCREEN_PATH to SESSION_SCREEN_CODE,
+        "$APP_SOURCES/SessionModule.kt" to SESSION_MODULE_CODE,
+        "$APP_SOURCES/SessionComponent.kt" to SESSION_COMPONENT_CODE,
+        "$APP_SOURCES/AppComponent.kt" to SESSION_APP_CODE,
+        "$APP_SOURCES/RoutesComponent.kt" to SESSION_ROUTES_CODE,
+        "$APP_SOURCES/Main.kt" to SESSION_MAIN_CODE,
+    )
+}
+
+// declaration — объявление класса экрана до параметров конструктора.
+private fun makeHistoryScreen(declaration: String): String {
+    return """package user.history.main
+
+import io.github.nakulov.strata.dagger.screen.InjectedScreen
+import io.github.nakulov.strata.dagger.screen.ScreenParts
+import io.github.nakulov.strata.screen.news.NoEvents
+import io.github.nakulov.strata.screen.news.NoNavigationRouter
+import io.github.nakulov.strata.screen.view.NoActions
+import user.history.main.viewmodel.HistoryViewModel
+import user.shared.PlainView
+import user.shared.PlainViewState
+import javax.inject.Inject
+
+$declaration
+    parts: ScreenParts<PlainView, HistoryViewModel, NoNavigationRouter>,
+) : InjectedScreen<PlainViewState, NoEvents, NoActions, NoNavigationRouter, HistoryViewModel>(
+    HistoryViewModel::class,
+    parts,
+)
+"""
 }
 
 private fun makeRouteCode(route: String): String {
