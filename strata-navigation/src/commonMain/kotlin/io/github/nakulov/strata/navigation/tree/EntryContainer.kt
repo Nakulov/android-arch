@@ -14,9 +14,9 @@ private const val UNKNOWN_TAB = "Вкладки нет в контейнере: 
  */
 @Serializable
 public data class EntryContainer(
-    @SerialName("tabs")
+    @SerialName("stacks")
     public val tabs: List<TabStack>,
-    @SerialName("active_tab")
+    @SerialName("activeStack")
     public val activeTab: Route,
 ) {
 

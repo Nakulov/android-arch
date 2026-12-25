@@ -27,6 +27,6 @@ public data class StackEntry(
     public val container: EntryContainer? = null,
     @SerialName("result")
     public val result: NavigationResult? = null,
-    @SerialName("opener_id")
+    @SerialName("openerId")
     public val openerId: String? = null,
 )

@@ -117,9 +117,9 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: Сохранённое дерево пишется новыми ключами
-  - [ ] Задача 1: Ключи стеков контейнера
-  - [ ] Задача 2: Ключи результата и открывшего
-  - [ ] Приёмка
+  - [x] Задача 1: Ключи стеков контейнера
+  - [x] Задача 2: Ключи результата и открывшего
+  - [x] Приёмка
 - PR 2: Дерево навигации называет стеки стеками
   - [ ] Задача 3: `ContainerStack` и поля `EntryContainer`
   - [ ] Приёмка
@@ -166,7 +166,7 @@
 - Изменить: `strata-navigation/src/commonTest/resources/codec/tabs_state.json` — образец
 - Изменить: `navTest/holder/CreateNavigationHolderSpec.kt:123`, `CreateNavigationHolderSpecData.kt:14` — дерево с прежними ключами
 
-- [ ] 1. Падающий тест: образец с новыми ключами; дерево с прежними ключами даёт стартовый экран и предупреждение
+- [x] 1. Падающий тест: образец с новыми ключами; дерево с прежними ключами даёт стартовый экран и предупреждение
 
   `tabs_state.json` — целиком:
   ```json
@@ -261,23 +261,23 @@
           }
       }
   ```
-- [ ] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*CreateNavigationHolderSpec*' --tests '*NavigationStateCodecSpec*'` — падают три случая: `data class diff for …NavigationState` (старое дерево прочиталось), `Encountered an unknown key 'stacks' at path: $.root[1].container` и `object has extra field(s) [tabs,active_tab] and missing field(s) [stacks,activeStack]`
-- [ ] 3. Минимальный код: ключи
+- [x] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*CreateNavigationHolderSpec*' --tests '*NavigationStateCodecSpec*'` — падают три случая: `data class diff for …NavigationState` (старое дерево прочиталось), `Encountered an unknown key 'stacks' at path: $.root[1].container` и `object has extra field(s) [tabs,active_tab] and missing field(s) [stacks,activeStack]`
+- [x] 3. Минимальный код: ключи
 
   | Файл | Было | Стало |
   |------|------|-------|
   | `EntryContainer.kt` | `@SerialName("tabs")` | `@SerialName("stacks")` |
   | `EntryContainer.kt` | `@SerialName("active_tab")` | `@SerialName("activeStack")` |
   | `TabStack.kt` | `@SerialName("tab")` | `@SerialName("startRoute")` |
-- [ ] 4. Запустить команду шага 2 — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить команду шага 2 — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 2: Ключи результата и открывшего
 - Изменить: `nav/tree/NavigationState.kt:28`, `nav/tree/StackEntry.kt:30` — ключи
 - Изменить: `strata-navigation/src/commonTest/resources/codec/{opener_state,host_result_state}.json` — образцы
 
-- [ ] 1. Падающий тест: образцы с новыми ключами
+- [x] 1. Падающий тест: образцы с новыми ключами
 
   `opener_state.json` — целиком:
   ```json
@@ -300,16 +300,16 @@
   }
   ```
   `host_result_state.json` — `"host_result": {` → `"hostResult": {`
-- [ ] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationStateCodecSpec*'` — падает: `Encountered an unknown key 'openerId'` и `Encountered an unknown key 'hostResult'`
-- [ ] 3. Минимальный код: `NavigationState.kt` — `@SerialName("host_result")` → `@SerialName("hostResult")`; `StackEntry.kt` — `@SerialName("opener_id")` → `@SerialName("openerId")`
-- [ ] 4. Запустить команду шага 2 — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationStateCodecSpec*'` — падает: `Encountered an unknown key 'openerId'` и `Encountered an unknown key 'hostResult'`
+- [x] 3. Минимальный код: `NavigationState.kt` — `@SerialName("host_result")` → `@SerialName("hostResult")`; `StackEntry.kt` — `@SerialName("opener_id")` → `@SerialName("openerId")`
+- [x] 4. Запустить команду шага 2 — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: в `nav/tree/` нет ключей `tabs`, `tab`, `active_tab`, `host_result`, `opener_id`
-- [ ] Крайние случаи обработаны: дерево с прежними ключами не роняет запуск
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: в `nav/tree/` нет ключей `tabs`, `tab`, `active_tab`, `host_result`, `opener_id`
+- [x] Крайние случаи обработаны: дерево с прежними ключами не роняет запуск
 
 ## PR 2: Дерево навигации называет стеки стеками
 **Объём:** 10 файлов `nav/` (`TabStack.kt` удалён и не считается), 5 файлов данных спек, 2 дампа API; ≈ 17 файлов
