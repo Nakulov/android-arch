@@ -40,6 +40,131 @@ internal class FilterViewModel
 }
 """
 
+private const val HISTORY_SOURCES = "history/src/commonMain/kotlin/user/history"
+private const val HISTORY_ENTRY_PATH = "$HISTORY_SOURCES/HistoryEntry.kt"
+private const val APP_SOURCES = "app-desktop/src/main/kotlin/user/app"
+
+private const val HISTORY_ENTRY_CODE = """package user.history
+
+import io.github.nakulov.strata.dagger.entry.ScreenEntry
+import io.github.nakulov.strata.dagger.entry.createCustomScreenEntry
+import user.history.main.HistoryScreen
+
+@ScreenEntry
+internal val historyEntry = createCustomScreenEntry<HistoryRoute, HistoryScreen>()
+"""
+
+private const val USER_SESSION_CODE = """package user.shared
+
+class UserSession
+"""
+
+private const val SESSION_SCREEN_CODE = """package user.history.main
+
+import io.github.nakulov.strata.dagger.screen.InjectedScreen
+import io.github.nakulov.strata.dagger.screen.ScreenParts
+import io.github.nakulov.strata.screen.news.NoEvents
+import io.github.nakulov.strata.screen.news.NoNavigationRouter
+import io.github.nakulov.strata.screen.view.NoActions
+import user.history.main.viewmodel.HistoryViewModel
+import user.shared.PlainView
+import user.shared.PlainViewState
+import user.shared.UserSession
+import javax.inject.Inject
+
+internal class HistoryScreen
+@Inject constructor(
+    parts: ScreenParts<PlainView, HistoryViewModel, NoNavigationRouter>,
+    val session: UserSession,
+) : InjectedScreen<PlainViewState, NoEvents, NoActions, NoNavigationRouter, HistoryViewModel>(
+    HistoryViewModel::class,
+    parts,
+)
+"""
+
+private const val SESSION_COMPONENT_CODE = """package user.app
+
+import dagger.Component
+import user.shared.UserSession
+
+@Component(modules = [SessionModule::class])
+interface SessionComponent {
+
+    fun session(): UserSession
+}
+"""
+
+private const val SESSION_MODULE_CODE = """package user.app
+
+import dagger.Module
+import dagger.Provides
+import user.shared.UserSession
+
+@Module
+object SessionModule {
+
+    @Provides
+    fun provideSession(): UserSession = UserSession()
+}
+"""
+
+private const val SESSION_APP_CODE = """package user.app
+
+import dagger.Component
+import io.github.nakulov.strata.dagger.app.StrataApp
+import io.github.nakulov.strata.dagger.stack.MainStack
+import io.github.nakulov.strata.dagger.stack.StackFactory
+
+@StrataApp
+@Component(modules = [StrataAppModule::class], dependencies = [SessionComponent::class])
+interface AppComponent {
+
+    fun getMainStack(): StackFactory<MainStack>
+}
+"""
+
+private const val SESSION_ROUTES_CODE = """package user.app
+
+import dagger.Component
+import user.history.api.HistoryContract
+
+@Component(modules = [StrataAppModule::class], dependencies = [SessionComponent::class])
+internal interface RoutesComponent {
+
+    fun stackComponents(): MainStackComponent.Factory
+
+    fun historyContract(): HistoryContract
+}
+"""
+
+private const val SESSION_MAIN_CODE = """package user.app
+
+import io.github.nakulov.strata.navigation.contract.createRoute
+
+fun main() {
+    val session = DaggerSessionComponent.create()
+    DaggerAppComponent.builder()
+        .sessionComponent(session)
+        .build()
+        .getMainStack()
+        .create()
+        .screens
+    val routes = DaggerRoutesComponent.builder()
+        .sessionComponent(session)
+        .build()
+    routes.stackComponents()
+        .create()
+        .screens()
+        .map { factory -> factory.routeClass }
+        .mapNotNull { routeClass -> routeClass.simpleName }
+        .sorted()
+        .forEach { route -> println("route: " + route) }
+    val contractRoute = routes.historyContract()
+        .createRoute()
+    println("contract: " + contractRoute)
+}
+"""
+
 fun makeAppTasks(): List<String> {
     return listOf(
         ANDROID_ASSEMBLE,
@@ -64,8 +189,13 @@ internal fun makeAppsBuild(): UserBuild {
             SUCCESS,
             SUCCESS,
         ),
-        androidScreens = listOf("HistoryEntryModule::class,", "SearchEntryModule::class,"),
+        androidModules = listOf(
+            "CreateHistoryContractModule::class,",
+            "HistoryEntryModule::class,",
+            "SearchEntryModule::class,",
+        ),
         desktopRoutes = listOf(HISTORY_ROUTE, SEARCH_ROUTE),
+        contractRoutes = listOf(HISTORY_ROUTE),
     )
 }
 
@@ -80,16 +210,18 @@ internal fun makeProfileBuild(): UserBuild {
 internal fun makeDesktopBuild(vararg routes: String): UserBuild {
     return UserBuild(
         outcomes = listOf(SUCCESS),
-        androidScreens = emptyList(),
+        androidModules = emptyList(),
         desktopRoutes = routes.toList(),
+        contractRoutes = listOf(HISTORY_ROUTE),
     )
 }
 
 internal fun makeNoAndroidBuild(): UserBuild {
     return UserBuild(
         outcomes = listOf(SUCCESS),
-        androidScreens = emptyList(),
+        androidModules = emptyList(),
         desktopRoutes = emptyList(),
+        contractRoutes = emptyList(),
     )
 }
 
@@ -130,6 +262,35 @@ fun makeForgottenViewModel(): List<String> {
     return listOf(
         "user/search/filter/viewmodel/FilterViewModel.kt:12: Экран с FilterViewModel не объявлен: добавь " +
             "@ScreenEntry с createScreenEntry<…, FilterViewModel>()",
+    )
+}
+
+fun makeDeletedHistoryEntry(): Map<String, String?> {
+    return mapOf(HISTORY_ENTRY_PATH to null)
+}
+
+// ViewModel забытого экрана отдельной ошибкой не показана: причина у них одна.
+fun makeForgottenScreen(): List<String> {
+    return listOf(
+        "user/history/main/HistoryScreen.kt:13: Экран HistoryScreen не объявлен: добавь @ScreenEntry с " +
+            "createCustomScreenEntry<…, HistoryScreen>(). Если это базовый класс, сделай его abstract",
+    )
+}
+
+fun makeRestoredHistoryEntry(): Map<String, String?> {
+    return mapOf(HISTORY_ENTRY_PATH to HISTORY_ENTRY_CODE)
+}
+
+// HistoryScreen просит UserSession, а отдаёт его только SessionComponent: без dependencies граф не соберётся.
+fun makeComponentDependency(): Map<String, String?> {
+    return mapOf(
+        "shared/src/commonMain/kotlin/user/shared/UserSession.kt" to USER_SESSION_CODE,
+        "$HISTORY_SOURCES/main/HistoryScreen.kt" to SESSION_SCREEN_CODE,
+        "$APP_SOURCES/SessionModule.kt" to SESSION_MODULE_CODE,
+        "$APP_SOURCES/SessionComponent.kt" to SESSION_COMPONENT_CODE,
+        "$APP_SOURCES/AppComponent.kt" to SESSION_APP_CODE,
+        "$APP_SOURCES/RoutesComponent.kt" to SESSION_ROUTES_CODE,
+        "$APP_SOURCES/Main.kt" to SESSION_MAIN_CODE,
     )
 }
 

@@ -121,7 +121,7 @@
   - [x] Задача 9: `@ContractEntry` в магазине
   - [x] Приёмка
 - PR 9: проект пользователя собирается с контрактом и своим классом экрана
-  - [ ] Задача 10: контракт, свой класс и `dependencies` в проекте пользователя
+  - [x] Задача 10: контракт, свой класс и `dependencies` в проекте пользователя
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -4738,7 +4738,7 @@ internal class OwnDeclarations(
 - Изменить: `strata-dagger-gradle-test/src/test/kotlin/io/github/nakulov/strata/dagger/gradle/test/UserBuild.kt`, `strata-dagger-gradle-test/src/test/kotlin/io/github/nakulov/strata/dagger/gradle/test/UserProject.kt` — итог сборки с контрактами
 - Изменить: `strata-dagger-gradle-test/src/test/kotlin/io/github/nakulov/strata/dagger/gradle/test/UserProjectSpec.kt:135`, `strata-dagger-gradle-test/src/test/kotlin/io/github/nakulov/strata/dagger/gradle/test/UserProjectSpecData.kt` — новые случаи
 
-- [ ] 1. Тест: контракт в обоих приложениях, забытый экран, `dependencies` компонента
+- [x] 1. Тест: контракт в обоих приложениях, забытый экран, `dependencies` компонента
 
 `UserBuild.kt`:
 ```kotlin
@@ -5024,7 +5024,7 @@ fun main() {
  private fun makeRouteCode(route: String): String {
 ```
 
-- [ ] 2. Минимальный код: проект пользователя с контрактом и своим классом экрана
+- [x] 2. Минимальный код: проект пользователя с контрактом и своим классом экрана
 
 `history-api/build.gradle.kts`:
 ```kotlin
@@ -5163,9 +5163,9 @@ internal interface RoutesComponent {
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :strata-dagger-gradle-test:test --tests '*UserProjectSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-dagger-gradle-test:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и проект вместе: «Проект пользователя собирается с контрактом и своим классом экрана»
+- [x] 3. Запустить `./gradlew :strata-dagger-gradle-test:test --tests '*UserProjectSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-dagger-gradle-test:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и проект вместе: «Проект пользователя собирается с контрактом и своим классом экрана»
 
 ### Приёмка
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`

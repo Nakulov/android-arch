@@ -10,6 +10,7 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             implementation(project(path = ":shared"))
+            implementation(project(path = ":history-api"))
         }
     }
 }

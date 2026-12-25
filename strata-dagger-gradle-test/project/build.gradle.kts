@@ -19,7 +19,9 @@ subprojects {
             jvm(name = "desktop")
             targets.withType<KotlinMultiplatformAndroidLibraryTarget>()
                 .configureEach {
-                    namespace = "user.${project.name}"
+                    val packageName = project.name
+                        .replace(oldChar = '-', newChar = '.')
+                    namespace = "user.$packageName"
                     compileSdk {
                         version = release(version = 37) { minorApiLevel = 1 }
                     }

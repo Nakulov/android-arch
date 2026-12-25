@@ -133,4 +133,34 @@ class UserProjectSpec : BehaviorSpec({
             }
         }
     }
+
+    given(name = "пересборка: объявление удалено, класс экрана остался") {
+        rebuiltProject.replaceSources(makeDeletedHistoryEntry())
+        `when` {
+            val errors = rebuiltProject.findStrataErrors(listOf(DESKTOP_RUN), text = "@ScreenEntry")
+            then {
+                errors shouldBe makeForgottenScreen()
+            }
+        }
+    }
+
+    withGivens(
+        nameFn = { case -> "пересборка своего класса: ${case.arg1}" },
+        case(
+            arg1 = "объявление возвращено",
+            arg2 = makeRestoredHistoryEntry(),
+        ),
+        case(
+            arg1 = "класс экрана получает объект из dependencies компонента",
+            arg2 = makeComponentDependency(),
+        ),
+    ) { _, sources ->
+        `when` {
+            rebuiltProject.replaceSources(sources)
+            val build = rebuiltProject.createBuild(listOf(DESKTOP_RUN))
+            then {
+                build shouldBe makeDesktopBuild(HISTORY_ROUTE, SEARCH_ROUTE)
+            }
+        }
+    }
 })
