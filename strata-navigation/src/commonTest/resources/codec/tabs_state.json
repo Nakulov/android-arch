@@ -2,37 +2,54 @@
   "root": [
     {
       "id": "home",
-      "route": {"type": "home"}
+      "route": {
+        "type": "home"
+      }
     },
     {
       "id": "tabs",
-      "route": {"type": "tabs"},
+      "route": {
+        "type": "tabs"
+      },
       "container": {
-        "tabs": [
+        "stacks": [
           {
-            "tab": {"type": "feed"},
+            "startRoute": {
+              "type": "feed"
+            },
             "entries": [
               {
                 "id": "feed",
-                "route": {"type": "feed"}
+                "route": {
+                  "type": "feed"
+                }
               },
               {
                 "id": "item",
-                "route": {"type": "item", "id": 7}
+                "route": {
+                  "type": "item",
+                  "id": 7
+                }
               }
             ]
           },
           {
-            "tab": {"type": "profile"},
+            "startRoute": {
+              "type": "profile"
+            },
             "entries": [
               {
                 "id": "profile",
-                "route": {"type": "profile"}
+                "route": {
+                  "type": "profile"
+                }
               }
             ]
           }
         ],
-        "active_tab": {"type": "feed"}
+        "activeStack": {
+          "type": "feed"
+        }
       }
     }
   ]

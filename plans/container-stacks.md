@@ -117,7 +117,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: Сохранённое дерево пишется новыми ключами
-  - [ ] Задача 1: Ключи стеков контейнера
+  - [x] Задача 1: Ключи стеков контейнера
   - [ ] Задача 2: Ключи результата и открывшего
   - [ ] Приёмка
 - PR 2: Дерево навигации называет стеки стеками
@@ -166,7 +166,7 @@
 - Изменить: `strata-navigation/src/commonTest/resources/codec/tabs_state.json` — образец
 - Изменить: `navTest/holder/CreateNavigationHolderSpec.kt:123`, `CreateNavigationHolderSpecData.kt:14` — дерево с прежними ключами
 
-- [ ] 1. Падающий тест: образец с новыми ключами; дерево с прежними ключами даёт стартовый экран и предупреждение
+- [x] 1. Падающий тест: образец с новыми ключами; дерево с прежними ключами даёт стартовый экран и предупреждение
 
   `tabs_state.json` — целиком:
   ```json
@@ -261,17 +261,17 @@
           }
       }
   ```
-- [ ] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*CreateNavigationHolderSpec*' --tests '*NavigationStateCodecSpec*'` — падают три случая: `data class diff for …NavigationState` (старое дерево прочиталось), `Encountered an unknown key 'stacks' at path: $.root[1].container` и `object has extra field(s) [tabs,active_tab] and missing field(s) [stacks,activeStack]`
-- [ ] 3. Минимальный код: ключи
+- [x] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*CreateNavigationHolderSpec*' --tests '*NavigationStateCodecSpec*'` — падают три случая: `data class diff for …NavigationState` (старое дерево прочиталось), `Encountered an unknown key 'stacks' at path: $.root[1].container` и `object has extra field(s) [tabs,active_tab] and missing field(s) [stacks,activeStack]`
+- [x] 3. Минимальный код: ключи
 
   | Файл | Было | Стало |
   |------|------|-------|
   | `EntryContainer.kt` | `@SerialName("tabs")` | `@SerialName("stacks")` |
   | `EntryContainer.kt` | `@SerialName("active_tab")` | `@SerialName("activeStack")` |
   | `TabStack.kt` | `@SerialName("tab")` | `@SerialName("startRoute")` |
-- [ ] 4. Запустить команду шага 2 — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить команду шага 2 — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 2: Ключи результата и открывшего
 - Изменить: `nav/tree/NavigationState.kt:28`, `nav/tree/StackEntry.kt:30` — ключи

@@ -12,7 +12,7 @@ import kotlinx.serialization.Serializable
  */
 @Serializable
 public data class TabStack(
-    @SerialName("tab")
+    @SerialName("startRoute")
     public val tab: Route,
     @SerialName("entries")
     public val entries: List<StackEntry>,
