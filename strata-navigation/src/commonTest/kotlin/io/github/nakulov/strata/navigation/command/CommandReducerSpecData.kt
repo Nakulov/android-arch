@@ -11,12 +11,12 @@ import io.github.nakulov.strata.navigation.makeFeedEntry
 import io.github.nakulov.strata.navigation.makeHomeOnlyState
 import io.github.nakulov.strata.navigation.makeNestedTreeState
 import io.github.nakulov.strata.navigation.makeProfileEntry
+import io.github.nakulov.strata.navigation.tree.ContainerStack
 import io.github.nakulov.strata.navigation.tree.EntryContainer
 import io.github.nakulov.strata.navigation.tree.NavigationState
 import io.github.nakulov.strata.navigation.tree.StackAddress
 import io.github.nakulov.strata.navigation.tree.StackEntry
 import io.github.nakulov.strata.navigation.tree.StackTarget
-import io.github.nakulov.strata.navigation.tree.TabStack
 
 const val COMMAND_MISSING_ID = "missing"
 const val FIRST_WARNING = "первое"
@@ -49,9 +49,9 @@ fun makeCommandOpenedTreeState(): NavigationState {
         id = TABS_ID,
         route = TestRoute.Tabs,
         container = EntryContainer(
-            tabs = listOf(
-                TabStack(
-                    tab = TestRoute.Feed,
+            stacks = listOf(
+                ContainerStack(
+                    startRoute = TestRoute.Feed,
                     entries = listOf(
                         StackEntry(id = FEED_ID, route = TestRoute.Feed),
                         StackEntry(id = ITEM_ID, route = TestRoute.Item(id = ITEM_KEY)),
@@ -63,7 +63,7 @@ fun makeCommandOpenedTreeState(): NavigationState {
                     ),
                 ),
             ),
-            activeTab = TestRoute.Feed,
+            activeStack = TestRoute.Feed,
         ),
     )
     return NavigationState(root = listOf(StackEntry(id = HOME_ID, route = TestRoute.Home), tabs))
@@ -74,16 +74,16 @@ fun makeCommandTreeState(): NavigationState {
         id = TABS_ID,
         route = TestRoute.Tabs,
         container = EntryContainer(
-            tabs = listOf(
-                TabStack(
-                    tab = TestRoute.Feed,
+            stacks = listOf(
+                ContainerStack(
+                    startRoute = TestRoute.Feed,
                     entries = listOf(
                         StackEntry(id = FEED_ID, route = TestRoute.Feed),
                         StackEntry(id = ITEM_ID, route = TestRoute.Item(id = ITEM_KEY)),
                     ),
                 ),
             ),
-            activeTab = TestRoute.Feed,
+            activeStack = TestRoute.Feed,
         ),
     )
     return NavigationState(root = listOf(StackEntry(id = HOME_ID, route = TestRoute.Home), tabs))
@@ -167,11 +167,11 @@ fun makeProfileTreeState(): NavigationState {
         id = TABS_ID,
         route = TestRoute.Tabs,
         container = EntryContainer(
-            tabs = listOf(
-                TabStack(tab = TestRoute.Feed, entries = listOf(makeFeedEntry())),
-                TabStack(tab = TestRoute.Profile, entries = listOf(makeProfileEntry())),
+            stacks = listOf(
+                ContainerStack(startRoute = TestRoute.Feed, entries = listOf(makeFeedEntry())),
+                ContainerStack(startRoute = TestRoute.Profile, entries = listOf(makeProfileEntry())),
             ),
-            activeTab = TestRoute.Profile,
+            activeStack = TestRoute.Profile,
         ),
     )
     return NavigationState(root = listOf(tabs))

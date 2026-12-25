@@ -6,12 +6,12 @@ import io.github.nakulov.strata.navigation.ITEM_KEY
 import io.github.nakulov.strata.navigation.TABS_ID
 import io.github.nakulov.strata.navigation.TestResult
 import io.github.nakulov.strata.navigation.TestRoute
+import io.github.nakulov.strata.navigation.tree.ContainerStack
 import io.github.nakulov.strata.navigation.tree.EntryContainer
 import io.github.nakulov.strata.navigation.tree.NavigationState
 import io.github.nakulov.strata.navigation.tree.StackAddress
 import io.github.nakulov.strata.navigation.tree.StackEntry
 import io.github.nakulov.strata.navigation.tree.StackTarget
-import io.github.nakulov.strata.navigation.tree.TabStack
 
 const val POP_WITHOUT_TARGET_MESSAGE = "Pop без цели: в стеке одна запись — решает Router по CommandResult.NotExecuted"
 const val POP_TO_WITHOUT_TARGET_MESSAGE = "PopTo без цели: записи этого класса в стеке нет"
@@ -211,8 +211,8 @@ private fun makePopTabsEntry(feedEntry: StackEntry): StackEntry {
         id = TABS_ID,
         route = TestRoute.Tabs,
         container = EntryContainer(
-            tabs = listOf(TabStack(tab = TestRoute.Feed, entries = listOf(feedEntry))),
-            activeTab = TestRoute.Feed,
+            stacks = listOf(ContainerStack(startRoute = TestRoute.Feed, entries = listOf(feedEntry))),
+            activeStack = TestRoute.Feed,
         ),
     )
 }

@@ -13,12 +13,12 @@ internal class TabReducer {
         val entries = target.entries
         val top = entries.last()
         val container = checkNotNull(top.container) { NOT_CONTAINER }
-        val tabEntries = container.requireTab(tab)
+        val tabEntries = container.requireStack(tab)
             .entries
-        val selected = if (container.activeTab == tab) {
-            container.withTabEntries(tab, tabEntries.take(n = 1))
+        val selected = if (container.activeStack == tab) {
+            container.withStackEntries(tab, tabEntries.take(n = 1))
         } else {
-            container.copy(activeTab = tab)
+            container.copy(activeStack = tab)
         }
         val current = target.state
         return Reduction.Applied(state = current.withEntry(top.id) { entry -> entry.copy(container = selected) })

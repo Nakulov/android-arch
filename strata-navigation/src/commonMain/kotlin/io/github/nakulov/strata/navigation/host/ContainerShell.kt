@@ -28,8 +28,8 @@ internal class ContainerShell(
         val outerRegistryOwner = LocalSavedStateRegistryOwner.current
         val scope = ContainerScope(
             containerId = containerId,
-            tabs = container.tabs.map { stack -> stack.tab },
-            activeTab = container.activeTab,
+            tabs = container.stacks.map { stack -> stack.startRoute },
+            activeTab = container.activeStack,
             shownRoutes = shownRoutes,
             contentAction = {
                 CompositionLocalProvider(

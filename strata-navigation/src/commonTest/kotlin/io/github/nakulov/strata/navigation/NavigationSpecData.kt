@@ -1,9 +1,9 @@
 package io.github.nakulov.strata.navigation
 
+import io.github.nakulov.strata.navigation.tree.ContainerStack
 import io.github.nakulov.strata.navigation.tree.EntryContainer
 import io.github.nakulov.strata.navigation.tree.NavigationState
 import io.github.nakulov.strata.navigation.tree.StackEntry
-import io.github.nakulov.strata.navigation.tree.TabStack
 
 // Общие данные спек пакетов tree, command и screen: дерево «главная + вкладки», его записи и ключ маршрута.
 const val HOME_ID = "home"
@@ -36,8 +36,8 @@ fun makePickerEntry(): StackEntry {
     return StackEntry(id = PICKER_ID, route = TestRoute.Picker)
 }
 
-fun makeTabState(feedEntries: List<StackEntry>, activeTab: TestRoute): NavigationState {
-    return NavigationState(root = listOf(makeHomeEntry(), makeTabsEntry(feedEntries, activeTab)))
+fun makeTabState(feedEntries: List<StackEntry>, activeStack: TestRoute): NavigationState {
+    return NavigationState(root = listOf(makeHomeEntry(), makeTabsEntry(feedEntries, activeStack)))
 }
 
 fun makeTreeState(): NavigationState {
@@ -79,8 +79,8 @@ fun makeInnerTabsEntry(): StackEntry {
         id = INNER_TABS_ID,
         route = TestRoute.Tabs,
         container = EntryContainer(
-            tabs = listOf(TabStack(tab = TestRoute.Feed, entries = listOf(makeInnerFeedEntry()))),
-            activeTab = TestRoute.Feed,
+            stacks = listOf(ContainerStack(startRoute = TestRoute.Feed, entries = listOf(makeInnerFeedEntry()))),
+            activeStack = TestRoute.Feed,
         ),
     )
 }
@@ -91,18 +91,18 @@ fun makeInnerFeedEntry(): StackEntry {
 
 fun makeTabsEntry(
     feedEntries: List<StackEntry>,
-    activeTab: TestRoute,
+    activeStack: TestRoute,
     profileEntries: List<StackEntry> = listOf(makeProfileEntry()),
 ): StackEntry {
     return StackEntry(
         id = TABS_ID,
         route = TestRoute.Tabs,
         container = EntryContainer(
-            tabs = listOf(
-                TabStack(tab = TestRoute.Feed, entries = feedEntries),
-                TabStack(tab = TestRoute.Profile, entries = profileEntries),
+            stacks = listOf(
+                ContainerStack(startRoute = TestRoute.Feed, entries = feedEntries),
+                ContainerStack(startRoute = TestRoute.Profile, entries = profileEntries),
             ),
-            activeTab = activeTab,
+            activeStack = activeStack,
         ),
     )
 }

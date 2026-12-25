@@ -264,6 +264,6 @@ internal class CommandReducer(
     private fun findChild(target: StackTarget): StackTarget {
         val top = target.entries.last()
         val container = checkNotNull(top.container) { ON_CHILD_NOT_CONTAINER }
-        return target.copy(address = StackAddress.Tab(containerId = top.id, tab = container.activeTab))
+        return target.copy(address = StackAddress.Tab(containerId = top.id, tab = container.activeStack))
     }
 }
