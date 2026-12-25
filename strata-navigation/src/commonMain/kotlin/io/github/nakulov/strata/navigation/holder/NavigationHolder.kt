@@ -109,9 +109,16 @@ public class NavigationHolder internal constructor(
         }
     }
 
-    // Хост спрашивает на каждой рекомпозиции: дерево не меняется, отказ не пишется в лог.
-    internal fun canGoBack(state: NavigationState): Boolean {
-        return findStateAfterBack(state) != null
+    // Жест Nav3 показывает предыдущую видимую запись. true — «назад» откроет другую, и показывать её нельзя. Хост
+    // спрашивает на каждой рекомпозиции: дерево не меняется, отказ не пишется в лог.
+    internal fun isBackWithoutPreview(state: NavigationState): Boolean {
+        val stateAfterBack = findStateAfterBack(state) ?: return false
+        val previewIds = state.getVisibleEntries()
+            .dropLast(n = 1)
+            .map { entry -> entry.id }
+        val idsAfterBack = stateAfterBack.getVisibleEntries()
+            .map { entry -> entry.id }
+        return idsAfterBack != previewIds
     }
 
     // Каким станет дерево, если жест «назад» завершат; null — возвращаться некуда.

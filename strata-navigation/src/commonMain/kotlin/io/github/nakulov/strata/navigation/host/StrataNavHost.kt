@@ -7,14 +7,11 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.navigation3.scene.SceneStrategy
+import androidx.navigation3.scene.rememberNavigationEventState
 import androidx.navigation3.ui.NavDisplay
-import androidx.navigationevent.NavigationEventInfo
-import androidx.navigationevent.compose.NavigationBackHandler
-import androidx.navigationevent.compose.rememberNavigationEventState
 import io.github.nakulov.strata.navigation.Route
 import io.github.nakulov.strata.navigation.holder.NavigationHolder
 import io.github.nakulov.strata.navigation.host.transition.TransitionSelector
@@ -62,19 +59,18 @@ public fun StrataNavHost(
     val treeEntries = rememberTreeNavEntries(state, entryFactory)
     // Не onDispose контента контейнера: оболочка при переходе рисуется в двух сценах, уход одной — не уход контейнера.
     SideEffect { containerOwners.retainIn(state) }
-    val visibleEntries = treeEntries.visibleEntries
-    // Декоратор один на хост: NavDisplay не пересчитывает сцены по смене декоратора, поэтому оболочки он читает из
-    // State при отрисовке.
-    val shellsState = rememberUpdatedState(treeEntries.shellsByContentKey)
-    val sceneDecorator = remember(shellsState) { createContainerSceneDecorator(shellsState) }
-    val sceneStrategy = remember(sceneStrategies) { createSceneStrategy(sceneStrategies) }
     val transitionSelector = remember(holder, transitions) { TransitionSelector(holder, transitions) }
-    // NavDisplay включает свой «назад», только когда видимых записей больше одной; на корне контейнера видима одна,
-    // и «назад» на стартовую вкладку решает дерево — без предпросмотра жеста.
-    NavigationBackHandler(
-        state = rememberNavigationEventState(currentInfo = NavigationEventInfo.None),
-        isBackEnabled = visibleEntries.size == 1 && holder.canGoBack(state),
-        onBackCompleted = { holder.back() },
+    val sceneState = rememberHostSceneState(
+        treeEntries,
+        sceneStrategies,
+        onBackAction = { holder.back() },
+    )
+    val sceneEventState = rememberNavigationEventState(sceneState)
+    HostBackHandlers(
+        holder = holder,
+        state = state,
+        sceneState = sceneState,
+        sceneEventState = sceneEventState,
     )
     val hostLifecycleOwner = LocalLifecycleOwner.current
     // SharedTransitionScope без своего layout: модификатор хоста остаётся у NavDisplay. В NavDisplay область не
@@ -86,16 +82,14 @@ public fun StrataNavHost(
             LocalContainerPanelTransition provides panelTransition,
         ) {
             NavDisplay(
-                entries = visibleEntries,
+                sceneState = sceneState,
+                navigationEventState = sceneEventState,
                 modifier = modifier.then(rootModifier),
-                sceneStrategies = listOf(sceneStrategy),
-                sceneDecoratorStrategies = listOf(sceneDecorator),
                 transitionSpec = { createForwardTransform(transitionSelector) },
                 popTransitionSpec = { createBackwardTransform(transitionSelector) },
                 predictivePopTransitionSpec = { swipeEdge ->
                     createPredictiveBackTransform(transitionSelector, swipeEdge)
                 },
-                onBack = { holder.back() },
             )
         }
     }
