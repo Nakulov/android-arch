@@ -1,11 +1,11 @@
 package io.github.nakulov.strata.dagger.ksp.entry
 
-import com.google.devtools.ksp.getDeclaredFunctions
 import com.google.devtools.ksp.getDeclaredProperties
 import com.google.devtools.ksp.symbol.KSClassDeclaration
 import com.google.devtools.ksp.symbol.KSType
 import io.github.nakulov.strata.dagger.ksp.symbol.StrataTypes
 import io.github.nakulov.strata.dagger.ksp.symbol.findSuperClass
+import io.github.nakulov.strata.dagger.ksp.symbol.getFunction
 import io.github.nakulov.strata.dagger.ksp.symbol.isUnresolved
 
 private const val VIEW = "io.github.nakulov.strata.screen.view.StrataView"
@@ -82,12 +82,7 @@ internal class ScreenTypesReader {
         base: KSClassDeclaration,
         name: String,
     ): List<KSType> {
-        return base.getDeclaredFunctions()
-            .first { function ->
-                val simpleName = function.simpleName
-                simpleName.asString() == name
-            }
-            .asMemberOf(part)
+        return base.getFunction(name, part)
             .parameterTypes
             .map { type -> requireNotNull(type) }
     }

@@ -61,7 +61,8 @@ class InjectedScreenSpec : BehaviorSpec({
                 waitForIdle()
             }
             then {
-                // Класс экрана, View и Router новые, общий объект и ViewModel прежние.
+                // Класс экрана, View и Router новые, общий объект и ViewModel прежние. Лишний Router в середине: ядро
+                // даёт экрану новый навигатор, когда над ним открывается другой.
                 verifySequence {
                     probe.onCreated(SESSION_PART)
                     probe.onCreated(VIEW_PART)

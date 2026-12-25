@@ -3,7 +3,7 @@ package io.github.nakulov.strata.dagger.ksp.entry
 import io.github.nakulov.strata.dagger.ksp.VIEW_MODEL_CODE
 
 private const val SEARCH_MODULE = "SearchEntryModule::class"
-private const val SEARCH_ROUTER = "SearchRouter"
+private const val ITEM_MODULE = "ItemEntryModule::class"
 private const val SEARCH_ENTRY =
     "@ScreenEntry internal val searchEntry = createCustomScreenEntry<SearchRoute, SearchScreen>()"
 private const val SEARCH_SCREEN_CODE = """
@@ -93,7 +93,7 @@ fun makeCustomScreen(): String {
 // Данные получает сам класс экрана.
 fun makeParamsScreen(): String {
     return makeScreenCode(
-        module = "ItemEntryModule::class",
+        module = ITEM_MODULE,
         code = """
         class ItemRoute(val id: Long) : Route
         class ItemParams(val id: Long)
@@ -167,7 +167,7 @@ fun makeAliasScreen(): String {
 
         class SearchScreen @Inject constructor(
             parts: ScreenParts<SearchView, SearchViewModel, SearchRouter>,
-        ) : InjectedScreen<SearchViewState, NoEvents, NoActions, $SEARCH_ROUTER, AliasViewModel>(
+        ) : InjectedScreen<SearchViewState, NoEvents, NoActions, SearchRouter, AliasViewModel>(
             SearchViewModel::class,
             parts,
         )
@@ -198,7 +198,7 @@ fun makeGenericScreen(): String {
 
 private fun makeItemScreen(router: String): String {
     return makeScreenCode(
-        module = "ItemEntryModule::class",
+        module = ITEM_MODULE,
         code = """
         class ItemViewModel @Inject constructor() :
             StrataViewModel<SearchViewState, NoEvents, NoActions, $router>(

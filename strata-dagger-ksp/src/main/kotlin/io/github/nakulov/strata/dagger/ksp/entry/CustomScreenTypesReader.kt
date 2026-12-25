@@ -1,6 +1,5 @@
 package io.github.nakulov.strata.dagger.ksp.entry
 
-import com.google.devtools.ksp.getDeclaredFunctions
 import com.google.devtools.ksp.symbol.KSClassDeclaration
 import com.google.devtools.ksp.symbol.KSType
 import com.squareup.kotlinpoet.ksp.toClassName
@@ -8,6 +7,7 @@ import com.squareup.kotlinpoet.ksp.toTypeName
 import io.github.nakulov.strata.dagger.ksp.symbol.StrataTypes
 import io.github.nakulov.strata.dagger.ksp.symbol.expandAlias
 import io.github.nakulov.strata.dagger.ksp.symbol.findSuperClass
+import io.github.nakulov.strata.dagger.ksp.symbol.getFunction
 import io.github.nakulov.strata.dagger.ksp.symbol.isUnresolved
 
 // Как и у ScreenTypesReader, параметры типа промежуточных базовых классов подставляет сам KSP.
@@ -38,12 +38,7 @@ internal class CustomScreenTypesReader {
         base: KSClassDeclaration,
         name: String,
     ): KSType {
-        val function = base.getDeclaredFunctions()
-            .first { function ->
-                val simpleName = function.simpleName
-                simpleName.asString() == name
-            }
-            .asMemberOf(screen)
+        val function = base.getFunction(name, screen)
         return requireNotNull(function.returnType)
     }
 }
