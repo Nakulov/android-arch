@@ -7,6 +7,6 @@ import io.kotest.core.spec.style.BehaviorSpec
 
 class OrderFormatterSpec : BehaviorSpec({
     shouldReturnTest(expected = "Чайник, 2", options = TestOptions(name = "товар и количество через разделитель")) {
-        OrderFormatter(separator = ", ").createLine(order = OrderModel(productName = "Чайник", quantity = 2))
+        OrderFormatter(separator = ", ").createLine(OrderModel(productName = "Чайник", quantity = 2))
     }
 })

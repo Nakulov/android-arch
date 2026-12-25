@@ -22,8 +22,7 @@ internal fun createComponent(entry: ScreenEntryModel, names: EntryNames): TypeSp
     } else {
         names.routerBindings
     }
-    val modules = (listOf(routerModule) + entry.modules)
-        .map { module -> CodeBlock.of(format = "%T::class", module) }
+    val modules = (listOf(routerModule) + entry.modules).map { module -> CodeBlock.of(format = "%T::class", module) }
         .joinToCode(prefix = "modules = [", suffix = "]")
     val subcomponent = AnnotationSpec.builder(Subcomponent::class)
         .addMember(modules)
