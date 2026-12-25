@@ -12,9 +12,14 @@ internal data class ScreenEntryModel(
     val isResultRoute: Boolean,
     // Тот же маршрут для поиска повторов: класс без параметров типа.
     val routeEntry: RouteEntry,
-    val view: TypeName,
-    val viewModel: ClassName,
-    val router: TypeName,
+    val content: ScreenContent,
     // null — экрану не нужны данные при открытии.
     val params: TypeName? = null,
-)
+) {
+
+    // ViewModel и Router есть у экрана в любой форме объявления.
+    val viewModel: ClassName
+        get() = content.viewModel
+    val router: TypeName
+        get() = content.router
+}

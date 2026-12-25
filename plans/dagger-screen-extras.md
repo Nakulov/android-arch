@@ -99,7 +99,7 @@
   - [x] Задача 1: `createCustomScreenEntry` и открытый `InjectedScreen`
   - [x] Приёмка
 - PR 2: процессор создаёт экран со своим классом
-  - [ ] Задача 2: чтение второй формы объявления
+  - [x] Задача 2: чтение второй формы объявления
   - [ ] Приёмка
 - PR 3: ошибки своего класса видны при сборке
   - [ ] Задача 3: ошибки класса и его объявления
@@ -507,7 +507,7 @@ public fun <R : Route, P : Any, S : InjectedScreen<*, *, *, *, *>> createCustomS
 - Создать: `strata-dagger/src/desktopTest/kotlin/io/github/nakulov/strata/dagger/graph/SuggestionsEntry.kt` — объявление экрана со своим классом
 - Создать: `strata-dagger/src/desktopTest/kotlin/io/github/nakulov/strata/dagger/screen/InjectedScreenSpec.kt` — экран открывается и пересоздаётся
 
-- [ ] 1. Падающий тест: экран со своим классом собирается с Dagger
+- [x] 1. Падающий тест: экран со своим классом собирается с Dagger
 
 `CustomContentReaderSpec.kt`:
 ```kotlin
@@ -923,10 +923,10 @@ class InjectedScreenSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests '*CustomContentReaderSpec*' --tests '*ScreenEntryProcessorSpec*' :strata-dagger:desktopTest --tests '*InjectedScreenSpec*' --continue` — падают обе задачи:
+- [x] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests '*CustomContentReaderSpec*' --tests '*ScreenEntryProcessorSpec*' :strata-dagger:desktopTest --tests '*InjectedScreenSpec*' --continue` — падают обе задачи:
   - `:strata-dagger-ksp:test` — на проверке, 11 случаев: 9 в `CustomContentReaderSpec` — вместо успешной сборки ошибка «@ScreenEntry ставится на свойство верхнего уровня со значением createScreenEntry<…>(…)»; 2 в `ScreenEntryProcessorSpec` («на строке», «внутри объекта») — приходит прежний текст этой ошибки;
   - `:strata-dagger:kspTestKotlinDesktop` — та же ошибка на `SuggestionsEntry.kt:9`: процессор ещё не знает вторую форму, поэтому до самой спеки дело не доходит
-- [ ] 3. Минимальный код: чтение обеих форм в одну модель
+- [x] 3. Минимальный код: чтение обеих форм в одну модель
 
 `ScreenContent.kt`:
 ```kotlin
@@ -1353,9 +1353,9 @@ internal class CustomScreenTypesReader {
          |⇤).Content()
 ```
 
-- [ ] 4. Запустить `./gradlew :strata-dagger-ksp:test --tests '*CustomContentReaderSpec*' :strata-dagger:desktopTest --tests '*InjectedScreenSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-dagger-ksp:check :strata-dagger:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Процессор создаёт экран со своим классом»
+- [x] 4. Запустить `./gradlew :strata-dagger-ksp:test --tests '*CustomContentReaderSpec*' :strata-dagger:desktopTest --tests '*InjectedScreenSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-dagger-ksp:check :strata-dagger:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Процессор создаёт экран со своим классом»
 
 ### Приёмка
 - [ ] Запустить `./gradlew :strata-dagger-ksp:check :strata-dagger:check` — `BUILD SUCCESSFUL`
