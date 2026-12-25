@@ -102,7 +102,9 @@ internal object EntryTreeWalker {
     }
 
     private fun findContainerPathInStacks(entry: StackEntry, entryId: String): List<StackEntry>? {
-        val stacks = entry.container?.stacks ?: return null
+        val stacks = entry.container
+            ?.stacks
+            ?: return null
         val innerPath = stacks.firstNotNullOfOrNull { stack -> findContainerPathIn(stack.entries, entryId) }
         return innerPath?.let { path -> listOf(entry) + path }
     }
