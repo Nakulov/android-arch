@@ -152,7 +152,7 @@
   - [x] Задача 15: KDoc и комментарии
   - [x] Задача 16: README `strata-navigation`
   - [x] Задача 17: README `strata-screen`
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - ручная проверка жеста на Android — перед слиянием PR 9;
@@ -2028,11 +2028,11 @@
 - [x] 3. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `git grep -nE 'tabsFunction|scope\.tabs|scope\.activeTab|NavigationCommand\.SelectTab|TabStack' -- ':!plans'` ничего не находит
-- [ ] Крайние случаи обработаны: `git grep -niE 'вклад' -- 'strata-*/src/commonMain/*' 'strata-navigation/README.md' 'strata-screen/README.md'` — остались только места, где экран рисует вкладки
-- [ ] Критерии цели из «Обзора» — по пунктам
-- [ ] Документация: README обоих модулей — задачи 16 и 17
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `git grep -nE 'tabsFunction|scope\.tabs|scope\.activeTab|NavigationCommand\.SelectTab|TabStack' -- ':!plans'` ничего не находит
+- [x] Крайние случаи обработаны: `git grep -niE 'вклад' -- 'strata-*/src/commonMain/*' 'strata-navigation/README.md' 'strata-screen/README.md'` — остались только места, где экран рисует вкладки
+- [x] Критерии цели из «Обзора» — по пунктам; жест на Android — ✋ вручную: не автоматизируется, проверяет человек
+- [x] Документация: README обоих модулей — задачи 16 и 17
 
 ## Открыто
 - Нет.
