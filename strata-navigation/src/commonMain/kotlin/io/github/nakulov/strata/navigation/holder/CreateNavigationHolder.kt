@@ -36,7 +36,7 @@ internal fun createNavigationHolder(
             stackReducer = StackReducer(),
             stackTrimmer = StackTrimmer(),
         ),
-        backReducer = BackReducer(popReducer),
+        backReducer = BackReducer(popReducer, screens),
         codec = codec,
         logger = logger,
     )

@@ -1,9 +1,13 @@
 package io.github.nakulov.strata.navigation.command
 
+import io.github.nakulov.kotestkit.TestOptions
 import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.withGivens
+import io.github.nakulov.strata.navigation.TestRoute
 import io.github.nakulov.strata.navigation.makeHomeOnlyState
+import io.github.nakulov.strata.navigation.screen.Screens
+import io.github.nakulov.strata.navigation.screen.StackBack
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.mockk.every
@@ -15,18 +19,65 @@ class BackReducerSpec : BehaviorSpec({
     val popReducer = mockk<PopReducer> {
         every { pop(makeBackFeedTarget(), result = null) } returns makeBackPopped()
         every { pop(makeBackRootTarget(), result = null) } returns makeBackPopped()
+        every { pop(makeBackProfileRootTarget(), result = null) } returns makeBackPopped()
+        every { pop(makeBackDeepProfileTarget(), result = null) } returns makeBackPopped()
+        every { pop(makeBackNestedOuterTarget(), result = null) } returns makeBackPopped()
     }
-    val reducer = BackReducer(popReducer)
+    val screens = mockk<Screens>()
+    val reducer = BackReducer(popReducer, screens)
 
     withGivens(
-        nameFn = { case -> "Назад: ${case.arg1}" },
+        nameFn = { case -> "Назад, ToStart: ${case.arg1}" },
         case(arg1 = makeBackDeepFeedState(), arg2 = makeBackPopped()),
         case(arg1 = makeBackProfileState(), arg2 = makeBackStartTabApplied()),
         case(arg1 = makeBackFeedRootState(), arg2 = makeBackPopped()),
         case(arg1 = makeHomeOnlyState(), arg2 = makeRejected(BACK_AT_ROOT_MESSAGE)),
     ) { state, expected ->
         shouldReturnTest(expected) {
+            every { screens.getStackBack(TestRoute.Tabs) } returns StackBack.ToStart
             reducer.back(state)
+        }
+    }
+    withGivens(
+        nameFn = { case -> "Назад, Close: ${case.arg1}" },
+        case(arg1 = "второй стек, два экрана", arg2 = makeBackDeepProfileState(), arg3 = makeBackPopped()),
+        case(arg1 = "второй стек, первый экран", arg2 = makeBackProfileState(), arg3 = makeBackPopped()),
+        case(
+            arg1 = "второй стек, контейнер в корне",
+            arg2 = makeBackOnlyTabsState(),
+            arg3 = makeRejected(BACK_AT_ROOT_MESSAGE),
+        ),
+    ) { name, state, expected ->
+        shouldReturnTest(expected, options = TestOptions(name)) {
+            every { screens.getStackBack(TestRoute.Tabs) } returns StackBack.Close
+            reducer.back(state)
+        }
+    }
+    withGivens(
+        nameFn = { case -> "Назад из вложенного контейнера: ${case.arg1}" },
+        case(
+            arg1 = "вложенный закрывается, внешний возвращает на первый стек",
+            arg2 = StackBack.Close,
+            arg3 = StackBack.ToStart,
+            arg4 = makeBackNestedStartApplied(),
+        ),
+        case(
+            arg1 = "вложенный возвращает на первый стек, внешний закрывается",
+            arg2 = StackBack.ToStart,
+            arg3 = StackBack.Close,
+            arg4 = makeBackNestedInnerApplied(),
+        ),
+        case(
+            arg1 = "закрываются оба",
+            arg2 = StackBack.Close,
+            arg3 = StackBack.Close,
+            arg4 = makeBackPopped(),
+        ),
+    ) { name, innerBack, outerBack, expected ->
+        shouldReturnTest(expected, options = TestOptions(name)) {
+            every { screens.getStackBack(makeBackInnerRoute()) } returns innerBack
+            every { screens.getStackBack(TestRoute.Tabs) } returns outerBack
+            reducer.back(makeBackNestedState())
         }
     }
 })

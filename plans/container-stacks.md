@@ -143,7 +143,7 @@
   - [x] Приёмка
 - PR 8: «Назад» с первого экрана не первого стека настраивается
   - [x] Задача 12: `StackBack` в регистрации
-  - [ ] Задача 13: `BackReducer` учитывает `StackBack`
+  - [x] Задача 13: `BackReducer` учитывает `StackBack`
   - [ ] Приёмка
 - PR 9: Жест «назад» не показывает экран, который не откроется
   - [ ] Задача 14: Жест без ложного предпросмотра
@@ -1295,7 +1295,7 @@
 - Изменить: `nav/command/BackReducer.kt`, `nav/holder/CreateNavigationHolder.kt:39`, KDoc `nav/holder/NavigationHolder.kt:78`, `nav/host/StrataNavHost.kt:26-27`
 - Изменить: `navTest/command/BackReducerSpec.kt`, `BackReducerSpecData.kt`
 
-- [ ] 1. Тест: `ToStart`, `Close`, вложенные контейнеры с разными режимами
+- [x] 1. Тест: `ToStart`, `Close`, вложенные контейнеры с разными режимами
 
   `BackReducerSpec.kt` — целиком:
   ```kotlin
@@ -1452,7 +1452,7 @@
       return NavigationState(root = listOf(makeHomeEntry(), outer))
   }
   ```
-- [ ] 2. Минимальный код
+- [x] 2. Минимальный код
 
   `BackReducer.kt` — импорты `screen.Screens` и `screen.StackBack`, комментарий, конструктор, условие в `selectStartStack`:
   ```kotlin
@@ -1478,9 +1478,9 @@
    * Экран хранит ViewModel и `rememberSaveable`, пока он есть в дереве навигации, даже в фоновом стеке контейнера.
    * «Назад» закрывает верхний экран, а с первого экрана не первого стека ведёт туда, куда задано `StackBack` контейнера.
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*BackReducerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*BackReducerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Приёмка
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
