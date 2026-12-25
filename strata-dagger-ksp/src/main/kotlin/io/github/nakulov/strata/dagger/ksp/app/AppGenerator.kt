@@ -9,11 +9,10 @@ import com.google.devtools.ksp.symbol.KSClassDeclaration
 import com.squareup.kotlinpoet.ksp.writeTo
 import io.github.nakulov.strata.dagger.ksp.code.StrataNames
 import io.github.nakulov.strata.dagger.ksp.code.createAppFile
+import io.github.nakulov.strata.dagger.ksp.duplicate.Duplicate
+import io.github.nakulov.strata.dagger.ksp.duplicate.findDuplicates
 import io.github.nakulov.strata.dagger.ksp.index.IndexReader
 import io.github.nakulov.strata.dagger.ksp.index.IndexedModules
-import io.github.nakulov.strata.dagger.ksp.index.IndexedScreen
-import io.github.nakulov.strata.dagger.ksp.route.DuplicateRoute
-import io.github.nakulov.strata.dagger.ksp.route.findDuplicateRoutes
 
 private const val APP_PLUGIN_OPTION = "strata.dagger.appPlugin"
 private const val MISSING = "missing"
@@ -43,7 +42,7 @@ internal class AppGenerator(
             screens = indexed.screens - own.screens,
             contracts = indexed.contracts - own.contracts,
         )
-        val duplicates = findDuplicates(connected.screens, own.screens)
+        val duplicates = findAppDuplicates(connected, own)
         // Исходников подключённых модулей здесь нет, поэтому ошибка — на компоненте. Компонентов несколько — на первом:
         // причина одна.
         duplicates.forEach { duplicate -> logger.error(duplicate.message, apps.first()) }
@@ -70,15 +69,12 @@ internal class AppGenerator(
             }
     }
 
-    private fun findDuplicates(
-        connectedScreens: Set<IndexedScreen>,
-        ownScreens: Set<IndexedScreen>,
-    ): List<DuplicateRoute> {
+    private fun findAppDuplicates(connected: IndexedModules, own: IndexedModules): List<Duplicate> {
         // Повтор внутри самого приложения уже показан на строке объявления.
-        val ownRouteEntries = ownScreens.map { screen -> screen.routeEntry }
-            .distinctBy { routeEntry -> routeEntry.route }
-        val routeEntries = connectedScreens.map { screen -> screen.routeEntry } + ownRouteEntries
-        return findDuplicateRoutes(routeEntries.sortedBy { routeEntry -> routeEntry.entry })
+        val ownDeclared = own.declared
+            .distinctBy { declared -> declared.kind to declared.name }
+        val allDeclared = connected.declared + ownDeclared
+        return findDuplicates(allDeclared.sortedBy { declared -> declared.entry })
     }
 
     private fun findError(

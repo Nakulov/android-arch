@@ -113,6 +113,13 @@ class AppGeneratorSpec : BehaviorSpec({
             arg5 = makeOwnRepeat(),
         ),
         case(
+            arg1 = "контракт объявлен в двух подключённых модулях",
+            arg2 = compileWithLibrary(compileEntry(SCREEN_CODE, CONTRACT_CODE), PROMO_CONTRACT_CODE),
+            arg3 = BARE_APP_CODE,
+            arg4 = emptyMap(),
+            arg5 = makeContractRepeat(),
+        ),
+        case(
             arg1 = "плагин .app не подключён",
             arg2 = library,
             arg3 = BARE_APP_CODE,

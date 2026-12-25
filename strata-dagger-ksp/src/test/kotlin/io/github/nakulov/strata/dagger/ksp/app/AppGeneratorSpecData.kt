@@ -28,6 +28,29 @@ import search.*
 @ScreenEntry internal val promoEntry = createScreenEntry<SearchRoute, SearchView, SearchViewModel>()
 """
 
+const val CONTRACT_CODE = """
+package orders
+
+import io.github.nakulov.strata.dagger.contract.ContractEntry
+import io.github.nakulov.strata.navigation.Route
+import io.github.nakulov.strata.navigation.contract.ScreenContract
+
+object OrdersRoute : Route
+
+fun interface OrdersContract : ScreenContract<Unit>
+
+@ContractEntry internal fun createOrdersContract(): OrdersContract = OrdersContract { _ -> OrdersRoute }
+"""
+
+const val PROMO_CONTRACT_CODE = """
+package promo
+
+import io.github.nakulov.strata.dagger.contract.ContractEntry
+import orders.*
+
+@ContractEntry internal fun createPromoContract(): OrdersContract = OrdersContract { _ -> OrdersRoute }
+"""
+
 const val APP_MODULE_CODE = """@file:OptIn(StrataDaggerGeneratedApi::class)
 
 package app
@@ -332,6 +355,14 @@ fun makeOwnRepeat(): List<String> {
         COMPILATION_ERROR,
         "Source0.kt:15: Маршрут app.HistoryRoute объявлен дважды: app.historyEntry и app.recentEntry. " +
             "Оставь одно объявление",
+    )
+}
+
+fun makeContractRepeat(): List<String> {
+    return listOf(
+        COMPILATION_ERROR,
+        "Source0.kt:8: Контракт orders.OrdersContract объявлен дважды: orders.createOrdersContract и " +
+            "promo.createPromoContract. Оставь одно объявление",
     )
 }
 

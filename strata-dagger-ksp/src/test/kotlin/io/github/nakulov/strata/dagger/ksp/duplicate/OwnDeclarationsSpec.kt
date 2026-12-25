@@ -1,4 +1,4 @@
-package io.github.nakulov.strata.dagger.ksp.route
+package io.github.nakulov.strata.dagger.ksp.duplicate
 
 import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
@@ -8,7 +8,7 @@ import io.github.nakulov.strata.dagger.ksp.fixture.compileEntry
 import io.github.nakulov.strata.dagger.ksp.makeCompiled
 import io.kotest.core.spec.style.BehaviorSpec
 
-class OwnRoutesSpec : BehaviorSpec({
+class OwnDeclarationsSpec : BehaviorSpec({
     withGivens(
         nameFn = { case -> "объявления модуля: ${case.arg1}" },
         case(
@@ -46,6 +46,17 @@ class OwnRoutesSpec : BehaviorSpec({
         case(
             arg1 = "маршрут internal",
             arg2 = makeInternalRouteEntry(),
+            arg3 = makeCompiled(),
+        ),
+        // Ошибка — на функции с аннотацией, а не на её перегрузке с параметром.
+        case(
+            arg1 = "контракт объявлен дважды",
+            arg2 = makeTwiceContract(),
+            arg3 = makeTwiceContractError(),
+        ),
+        case(
+            arg1 = "контракты с разным параметром типа",
+            arg2 = makeOtherArgumentContracts(),
             arg3 = makeCompiled(),
         ),
     ) { _, entries, expected ->

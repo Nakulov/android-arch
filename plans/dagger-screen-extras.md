@@ -115,8 +115,8 @@
   - [x] Задача 7: указатель контракта и `StrataAppModule`
   - [x] Приёмка
 - PR 7: повтор контракта останавливает сборку
-  - [ ] Задача 8: общий поиск повторов
-  - [ ] Приёмка
+  - [x] Задача 8: общий поиск повторов
+  - [x] Приёмка
 - PR 8: приложения магазина не подключают контракт руками
   - [ ] Задача 9: `@ContractEntry` в магазине
   - [ ] Приёмка
@@ -4247,7 +4247,7 @@ internal fun createSearchContract(): SearchContract {
 - Изменить: `strata-dagger-ksp/src/test/kotlin/io/github/nakulov/strata/dagger/ksp/app/AppGeneratorSpec.kt:105`, `AppGeneratorSpecData.kt` — повтор контракта между модулями
 - Изменить: `strata-dagger/README.md` — ошибка повтора
 
-- [ ] 1. Падающие тесты: контракт объявлен дважды в модуле и в двух модулях
+- [x] 1. Падающие тесты: контракт объявлен дважды в модуле и в двух модулях
 
 Перенести файлы: `git mv` каждого в пакет `duplicate`, остальные случаи маршрутов — без изменений.
 
@@ -4370,8 +4370,8 @@ fun makeContractRepeat(): List<String> {
 }
 ```
 
-- [ ] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests '*OwnDeclarationsSpec*' --tests '*AppGeneratorSpec*'` — падает на проверке, 2 случая: ожидается «Контракт … объявлен дважды», а приходит `but was:<["OK"]>` — повтор проходит молча и в модуле, и в приложении; случаи маршрутов зелёные
-- [ ] 3. Минимальный код: один поиск для маршрутов и контрактов
+- [x] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests '*OwnDeclarationsSpec*' --tests '*AppGeneratorSpec*'` — падает на проверке, 2 случая: ожидается «Контракт … объявлен дважды», а приходит `but was:<["OK"]>` — повтор проходит молча и в модуле, и в приложении; случаи маршрутов зелёные
+- [x] 3. Минимальный код: один поиск для маршрутов и контрактов
 
 Удалить `route/OwnRoutes.kt`, `route/FindDuplicateRoutes.kt`, `route/DuplicateRoute.kt`.
 
@@ -4638,7 +4638,7 @@ internal class OwnDeclarations(
          forgottenClasses.addDeclared(entry.content)
 ```
 
-- [ ] 4. README `strata-dagger/README.md`
+- [x] 4. README `strata-dagger/README.md`
 ```diff
  | `Контракт не может быть private`                    | сделай функцию `internal`: её вызывает созданный код                  |
 +| `Контракт orders.OrdersContract объявлен дважды`    | оставь одну функцию: все они названы в тексте ошибки                  |
@@ -4649,15 +4649,15 @@ internal class OwnDeclarations(
 +компоненте с `@StrataApp`.
 ```
 
-- [ ] 5. Запустить `./gradlew :strata-dagger-ksp:test --tests '*OwnDeclarationsSpec*' --tests '*AppGeneratorSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 6. Запустить `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит — тест, код и README вместе: «Повтор контракта останавливает сборку»
+- [x] 5. Запустить `./gradlew :strata-dagger-ksp:test --tests '*OwnDeclarationsSpec*' --tests '*AppGeneratorSpec*'` — `BUILD SUCCESSFUL`
+- [x] 6. Запустить `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит — тест, код и README вместе: «Повтор контракта останавливает сборку»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: повтор в модуле — ошибка на втором объявлении, между модулями — на компоненте приложения
-- [ ] Крайние случаи обработаны: перегрузка функции, один контракт с разными параметрами типа, прежние случаи маршрутов
-- [ ] Документация: `strata-dagger/README.md`
+- [x] Запустить `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: повтор в модуле — ошибка на втором объявлении, между модулями — на компоненте приложения
+- [x] Крайние случаи обработаны: перегрузка функции, один контракт с разными параметрами типа, прежние случаи маршрутов
+- [x] Документация: `strata-dagger/README.md`
 
 ## PR 8: приложения магазина не подключают контракт руками
 **Объём:** `sample/dagger` и исключения покрытия; 5 файлов, ещё 2 удаляются
