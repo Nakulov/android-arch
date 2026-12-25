@@ -190,7 +190,7 @@ fun makeOwnFlowScreens(events: HostEvents, flowTransitions: StrataTransitions): 
 
 private fun makeOwnFlowContainer(flowTransitions: StrataTransitions): ScreenFactory<TestRoute.Flow> {
     return container<TestRoute.Flow>(
-        tabsFunction = { route -> listOf(TestRoute.Item(id = route.itemId)) },
+        startRouteFunction = { route -> TestRoute.Item(id = route.itemId) },
         transitions = flowTransitions,
     ) { _, scope ->
         ContainerTestShell(
@@ -395,7 +395,7 @@ fun makeHostWizardScreens(events: HostEvents): Screens {
 
 // Оболочка создаёт ViewModel в хранилище записи-контейнера раньше слота, как StrataScreen контейнера.
 private fun makeOuterParentContainer(): ScreenFactory<TestRoute.Tabs> {
-    return container<TestRoute.Tabs>(tabsFunction = { _ -> listOf(TestRoute.Feed) }) { _, scope ->
+    return container<TestRoute.Tabs>(startRouteFunction = { _ -> TestRoute.Feed }) { _, scope ->
         viewModel { ShellTestViewModel(label = HOST_OUTER_SHELL_LABEL) }
         scope.Content()
     }
@@ -403,9 +403,7 @@ private fun makeOuterParentContainer(): ScreenFactory<TestRoute.Tabs> {
 
 private fun makeInnerParentContainer(): ScreenFactory<TestRoute.Flow> {
     return container<TestRoute.Flow>(
-        tabsFunction = { route ->
-            listOf(TestRoute.Item(id = route.itemId))
-        },
+        startRouteFunction = { route -> TestRoute.Item(id = route.itemId) },
     ) { _, scope ->
         viewModel { ShellTestViewModel(label = HOST_INNER_SHELL_LABEL) }
         scope.Content()
@@ -425,9 +423,7 @@ private fun makeOuterShellContainer(): ScreenFactory<TestRoute.Tabs> {
 
 private fun makeInnerShellContainer(): ScreenFactory<TestRoute.Flow> {
     return container<TestRoute.Flow>(
-        tabsFunction = { route ->
-            listOf(TestRoute.Item(id = route.itemId))
-        },
+        startRouteFunction = { route -> TestRoute.Item(id = route.itemId) },
     ) { _, scope ->
         ContainerTestShell(
             scope = scope,

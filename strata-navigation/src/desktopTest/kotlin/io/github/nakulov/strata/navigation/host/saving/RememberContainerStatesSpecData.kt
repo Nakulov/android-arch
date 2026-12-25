@@ -74,8 +74,6 @@ private fun makeOuterContainer(): ScreenFactory<TestRoute.Tabs> {
 
 private fun makeInnerContainer(): ScreenFactory<TestRoute.Flow> {
     return container<TestRoute.Flow>(
-        tabsFunction = { route ->
-            listOf(TestRoute.Item(id = route.itemId))
-        },
+        startRouteFunction = { route -> TestRoute.Item(id = route.itemId) },
     ) { _, scope -> CountTestShell(INNER_LABEL, scope) }
 }

@@ -43,7 +43,21 @@ const val INVALID_TABS_MESSAGE = "Вкладки контейнера пусты
 // Мастер: первый шаг получает поле маршрута контейнера.
 fun makeFlowContainer(): ScreenFactory<TestRoute.Flow> {
     return container<TestRoute.Flow, TestResult>(
-        tabsFunction = { route -> listOf(TestRoute.Item(id = route.itemId)) },
+        startRouteFunction = { route -> TestRoute.Item(id = route.itemId) },
+    ) { _, _ -> }
+}
+
+fun makeTransitionSingleContainer(): ScreenFactory<TestRoute.Tabs> {
+    return container<TestRoute.Tabs>(
+        startRouteFunction = { _ -> TestRoute.Feed },
+        transitions = StrataTransitions.default,
+    ) { _, _ -> }
+}
+
+fun makeTransitionSingleFlowContainer(): ScreenFactory<TestRoute.Flow> {
+    return container<TestRoute.Flow, TestResult>(
+        startRouteFunction = { _ -> TestRoute.Feed },
+        transitions = StrataTransitions.default,
     ) { _, _ -> }
 }
 
@@ -85,9 +99,9 @@ const val NO_CONTAINER_SCOPE_MESSAGE =
     "Нет области контейнера: оболочку рисует StrataNavHost — контейнер вызван вне хоста"
 const val CONTAINER_SLOT = "slot"
 
-// Оболочка рисует слот активной вкладки из области, которую дал хост.
+// Оболочка рисует слот активного стека из области, которую дал хост.
 fun makeSlotContainer(): ScreenFactory<TestRoute.Tabs> {
-    return container<TestRoute.Tabs>(tabsFunction = { _ -> listOf(TestRoute.Feed) }) { _, scope ->
+    return container<TestRoute.Tabs>(startRouteFunction = { _ -> TestRoute.Feed }) { _, scope ->
         scope.Content()
     }
 }

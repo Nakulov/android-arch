@@ -11,7 +11,7 @@ import kotlin.jvm.JvmName
  * Описывает контейнер: экран со вкладками, у каждой из которых свой стек.
  *
  * ### Когда
- * Нужны вкладки с общей панелью или мастер из нескольких шагов. Мастер — контейнер с одной вкладкой.
+ * Нужны вкладки с общей панелью или мастер из нескольких шагов.
  *
  * ### Как работает
  * Контейнер рисует только оболочку, то есть панель вкладок и общий заголовок. Экран вкладки появляется там,
@@ -83,6 +83,73 @@ public inline fun <reified R : ResultRoute<O>, reified O : NavigationResult> con
         resultType = ResultType.of<O>(),
         transitions = transitions,
         tabsFunction = tabsFunction,
+        contentConsumer = contentConsumer,
+    )
+}
+
+/**
+ * Описывает контейнер с одним стеком.
+ *
+ * ### Когда
+ * Мастер из нескольких шагов или экран с общим заголовком: стек внутри один, и переключать нечего.
+ *
+ * ### Пример
+ * ```
+ * container<FilterWizardRoute>(
+ *     startRouteFunction = { _ -> CategoryStepRoute },
+ * ) { _, scope -> scope.Content() }
+ * ```
+ *
+ * @param R маршрут контейнера
+ * @param startRouteFunction по маршруту контейнера возвращает маршрут первого экрана
+ * @param transitions переход, с которым контейнер открывается, закрывается и ведётся жестом «назад» — целиком, вместе
+ * с оболочкой, на любом шаге; `null` — переход хоста. Экраны внутри контейнера открываются со своими переходами
+ * @param contentConsumer рисует оболочку; получает маршрут контейнера и область со стеком
+ * @return фабрика для [Screens]
+ */
+@JvmName("singleStackContainer")
+public inline fun <reified R : Route> container(
+    noinline startRouteFunction: (R) -> Route,
+    transitions: StrataTransitions? = null,
+    noinline contentConsumer: @Composable (R, ContainerScope) -> Unit,
+): ScreenFactory<R> {
+    return container<R>(
+        tabsFunction = { route -> listOf(startRouteFunction(route)) },
+        transitions = transitions,
+        contentConsumer = contentConsumer,
+    )
+}
+
+/**
+ * Описывает контейнер с одним стеком, который возвращает результат при закрытии.
+ *
+ * ### Когда
+ * Мастер из нескольких шагов отдаёт итог экрану, который его открыл.
+ *
+ * ### Пример
+ * ```
+ * container<FilterWizardRoute, FilterResult>(
+ *     startRouteFunction = { route -> CategoryStepRoute(route.category) },
+ * ) { _, scope -> scope.Content() }
+ * ```
+ *
+ * @param R маршрут контейнера; он же объявляет тип результата
+ * @param O тип результата; должен совпадать с типом в маршруте, иначе код не скомпилируется
+ * @param startRouteFunction по маршруту контейнера возвращает маршрут первого экрана
+ * @param transitions переход, с которым контейнер открывается, закрывается и ведётся жестом «назад» — целиком, вместе
+ * с оболочкой, на любом шаге; `null` — переход хоста. Экраны внутри контейнера открываются со своими переходами
+ * @param contentConsumer рисует оболочку; получает маршрут контейнера и область со стеком
+ * @return фабрика для [Screens]
+ */
+@JvmName("singleStackContainerWithResult")
+public inline fun <reified R : ResultRoute<O>, reified O : NavigationResult> container(
+    noinline startRouteFunction: (R) -> Route,
+    transitions: StrataTransitions? = null,
+    noinline contentConsumer: @Composable (R, ContainerScope) -> Unit,
+): ScreenFactory<R> {
+    return container<R, O>(
+        tabsFunction = { route -> listOf(startRouteFunction(route)) },
+        transitions = transitions,
         contentConsumer = contentConsumer,
     )
 }

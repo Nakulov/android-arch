@@ -25,7 +25,7 @@ const val HALF_SWIPE = 0.5f
 internal fun makeTrackedScreens(events: PaneEvents): Screens {
     return Screens(
         setOf(
-            container<PaneTestRoute.Tabs>(tabsFunction = { _ -> listOf(PaneTestRoute.Mail) }) { _, scope ->
+            container<PaneTestRoute.Tabs>(startRouteFunction = { _ -> PaneTestRoute.Mail }) { _, scope ->
                 Column {
                     BasicText(text = "Видны: ${scope.shownRoutes}")
                     scope.Content()

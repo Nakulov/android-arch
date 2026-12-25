@@ -23,7 +23,7 @@ const val ABOVE_PICKER_SCREEN = "Выбор"
 fun makeAboveScreens(): Screens {
     return Screens(
         setOf(
-            container<TestRoute.Tabs>(tabsFunction = { _ -> listOf(TestRoute.Feed) }) { _, scope -> scope.Content() },
+            container<TestRoute.Tabs>(startRouteFunction = { _ -> TestRoute.Feed }) { _, scope -> scope.Content() },
             screen<TestRoute.Feed> { _ ->
                 val navigator = LocalNavigator.current
                 BasicText(

@@ -43,6 +43,16 @@ class ContainerBuilderSpec : BehaviorSpec({
             arg2 = makeTransitionFlowContainer(),
             arg3 = StrataTransitions.default,
         ),
+        case(
+            arg1 = "контейнер с одним стеком",
+            arg2 = makeTransitionSingleContainer(),
+            arg3 = StrataTransitions.default,
+        ),
+        case(
+            arg1 = "контейнер с одним стеком и результатом",
+            arg2 = makeTransitionSingleFlowContainer(),
+            arg3 = StrataTransitions.default,
+        ),
         case(arg1 = "не задан", arg2 = makeFlowContainer(), arg3 = null),
     ) { name, transitionFactory, expected ->
         shouldReturnTest(expected, options = TestOptions(name)) {
