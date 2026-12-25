@@ -27,29 +27,52 @@ class BackReducerSpec : BehaviorSpec({
     val reducer = BackReducer(popReducer, screens)
 
     withGivens(
-        nameFn = { case -> "Назад, ToStart: ${case.arg1}" },
-        case(arg1 = makeBackDeepFeedState(), arg2 = makeBackPopped()),
-        case(arg1 = makeBackProfileState(), arg2 = makeBackStartTabApplied()),
-        case(arg1 = makeBackFeedRootState(), arg2 = makeBackPopped()),
-        case(arg1 = makeHomeOnlyState(), arg2 = makeRejected(BACK_AT_ROOT_MESSAGE)),
-    ) { state, expected ->
-        shouldReturnTest(expected) {
-            every { screens.getStackBack(TestRoute.Tabs) } returns StackBack.ToStart
-            reducer.back(state)
-        }
-    }
-    withGivens(
-        nameFn = { case -> "Назад, Close: ${case.arg1}" },
-        case(arg1 = "второй стек, два экрана", arg2 = makeBackDeepProfileState(), arg3 = makeBackPopped()),
-        case(arg1 = "второй стек, первый экран", arg2 = makeBackProfileState(), arg3 = makeBackPopped()),
+        nameFn = { case -> "Назад, ${case.arg2}: ${case.arg1}" },
+        case(
+            arg1 = "первый стек, два экрана",
+            arg2 = StackBack.ToStart,
+            arg3 = makeBackDeepFeedState(),
+            arg4 = makeBackPopped(),
+        ),
+        case(
+            arg1 = "второй стек, первый экран",
+            arg2 = StackBack.ToStart,
+            arg3 = makeBackProfileState(),
+            arg4 = makeBackStartTabApplied(),
+        ),
+        case(
+            arg1 = "первый стек, первый экран",
+            arg2 = StackBack.ToStart,
+            arg3 = makeBackFeedRootState(),
+            arg4 = makeBackPopped(),
+        ),
+        case(
+            arg1 = "один экран без контейнера",
+            arg2 = StackBack.ToStart,
+            arg3 = makeHomeOnlyState(),
+            arg4 = makeRejected(BACK_AT_ROOT_MESSAGE),
+        ),
+        case(
+            arg1 = "второй стек, два экрана",
+            arg2 = StackBack.Close,
+            arg3 = makeBackDeepProfileState(),
+            arg4 = makeBackPopped(),
+        ),
+        case(
+            arg1 = "второй стек, первый экран",
+            arg2 = StackBack.Close,
+            arg3 = makeBackProfileState(),
+            arg4 = makeBackPopped(),
+        ),
         case(
             arg1 = "второй стек, контейнер в корне",
-            arg2 = makeBackOnlyTabsState(),
-            arg3 = makeRejected(BACK_AT_ROOT_MESSAGE),
+            arg2 = StackBack.Close,
+            arg3 = makeBackOnlyTabsState(),
+            arg4 = makeRejected(BACK_AT_ROOT_MESSAGE),
         ),
-    ) { name, state, expected ->
+    ) { name, stackBack, state, expected ->
         shouldReturnTest(expected, options = TestOptions(name)) {
-            every { screens.getStackBack(TestRoute.Tabs) } returns StackBack.Close
+            every { screens.getStackBack(TestRoute.Tabs) } returns stackBack
             reducer.back(state)
         }
     }
