@@ -19,7 +19,8 @@ import kotlin.reflect.KClass
  * internal val searchEntry = createScreenEntry<SearchRoute, SearchView, SearchViewModel>()
  * ```
  *
- * @property modules модули Dagger, которые нужны только этому экрану; могут быть `internal`
+ * @property modules модули Dagger, которые нужны только этому экрану; могут быть `internal`; по умолчанию своих модулей
+ * у экрана нет
  */
 @Target(AnnotationTarget.PROPERTY)
 @Retention(AnnotationRetention.BINARY)

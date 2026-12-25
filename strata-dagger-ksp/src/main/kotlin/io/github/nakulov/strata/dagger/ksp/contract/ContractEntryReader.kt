@@ -8,6 +8,7 @@ import com.google.devtools.ksp.symbol.KSType
 import com.squareup.kotlinpoet.ksp.toTypeName
 import io.github.nakulov.strata.dagger.ksp.symbol.expandAlias
 import io.github.nakulov.strata.dagger.ksp.symbol.findSuperClass
+import io.github.nakulov.strata.dagger.ksp.symbol.getExpandedName
 import io.github.nakulov.strata.dagger.ksp.symbol.getQualifiedName
 import io.github.nakulov.strata.dagger.ksp.symbol.isUnresolved
 import io.github.nakulov.strata.dagger.ksp.symbol.toMemberName
@@ -29,6 +30,7 @@ internal class ContractEntryReader {
                 function = function.toMemberName(),
                 contract = contract.expandAlias()
                     .toTypeName(),
+                contractName = contract.getExpandedName(),
             )
             ContractReading.Ready(entry = entry)
         } else {

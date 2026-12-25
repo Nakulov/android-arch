@@ -76,7 +76,7 @@ private fun createStackComponent(component: ClassName, screenModules: List<Class
 
 // Аргумент аннотации со списком модулей — по модулю на строку.
 private fun createModuleList(name: String, modules: List<ClassName>): CodeBlock {
-    return modules.map { module -> CodeBlock.of(format = "%T::class", module) }
+    return createModuleReferences(modules)
         .joinToCode(
             separator = ",\n",
             prefix = "$name = [\n⇥",

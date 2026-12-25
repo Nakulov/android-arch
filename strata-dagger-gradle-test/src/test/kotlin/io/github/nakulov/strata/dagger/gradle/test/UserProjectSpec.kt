@@ -134,32 +134,57 @@ class UserProjectSpec : BehaviorSpec({
         }
     }
 
-    given(name = "пересборка: объявление удалено, класс экрана остался") {
-        rebuiltProject.replaceSources(makeDeletedHistoryEntry())
+    // Перед каждой ошибкой проект собирается без неё: только после удачной сборки KSP покажет один изменённый файл.
+    withGivens(
+        nameFn = { case -> "пересборка: ${case.arg1}" },
+        case(
+            arg1 = "объявление удалено, класс экрана остался",
+            arg2 = makeDeletedHistoryEntry(),
+            arg3 = makeForgottenScreen(),
+        ),
+        case(
+            arg1 = "у класса экрана убран @Inject",
+            arg2 = makeManualHistoryScreen(),
+            arg3 = makeManualScreenError(),
+        ),
+        case(
+            arg1 = "классу экрана добавлен @ScreenScope",
+            arg2 = makeScopedHistoryScreen(),
+            arg3 = makeScopedScreenError(),
+        ),
+    ) { _, sources, expected ->
+        rebuiltProject.replaceSources(makeCorrectHistory())
+        rebuiltProject.createBuild(listOf(DESKTOP_RUN))
         `when` {
-            val errors = rebuiltProject.findStrataErrors(listOf(DESKTOP_RUN), text = "@ScreenEntry")
+            rebuiltProject.replaceSources(sources)
+            val errors = rebuiltProject.findStrataErrors(listOf(DESKTOP_RUN), text = "History")
             then {
-                errors shouldBe makeForgottenScreen()
+                errors shouldBe expected
             }
         }
     }
 
     withGivens(
         nameFn = { case -> "пересборка своего класса: ${case.arg1}" },
-        case(
-            arg1 = "объявление возвращено",
-            arg2 = makeRestoredHistoryEntry(),
-        ),
-        case(
-            arg1 = "класс экрана получает объект из dependencies компонента",
-            arg2 = makeComponentDependency(),
-        ),
+        case(arg1 = "объявление и класс экрана возвращены", arg2 = makeCorrectHistory()),
+        case(arg1 = "класс экрана получает объект из dependencies компонента", arg2 = makeComponentDependency()),
     ) { _, sources ->
         `when` {
             rebuiltProject.replaceSources(sources)
             val build = rebuiltProject.createBuild(listOf(DESKTOP_RUN))
             then {
                 build shouldBe makeDesktopBuild(HISTORY_ROUTE, SEARCH_ROUTE)
+            }
+        }
+    }
+
+    // Код приложения не меняется: новый контракт попадает в StrataAppModule, а удалённый из него уходит.
+    given(name = "пересборка: контракт объявлен новой функцией, прежняя удалена") {
+        rebuiltProject.replaceSources(makeReplacedContract())
+        `when` {
+            val build = rebuiltProject.createBuild(listOf(DESKTOP_RUN))
+            then {
+                build shouldBe makeReplacedContractBuild()
             }
         }
     }

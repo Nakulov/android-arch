@@ -33,6 +33,13 @@ fun makeNullableContract(): String {
     return makeContractCode(function = "@ContractEntry fun createOrdersContract(): OrdersContract? = null")
 }
 
+fun makeNullableAliasContract(): String {
+    return makeContractCode(
+        function = """@ContractEntry fun createOrdersContract(): OptionalContract = null
+        typealias OptionalContract = OrdersContract?""",
+    )
+}
+
 fun makeNotContractError(): List<String> {
     return listOf(
         COMPILATION_ERROR,

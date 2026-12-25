@@ -16,7 +16,7 @@ fun main() {
         .mapNotNull { factory -> factory.routeClass.simpleName }
         .sorted()
         .forEach { route -> println(message = "route: $route") }
-    val contractRoute = routes.historyContract()
+    val contractRoute = routes.getHistoryContract()
         .createRoute()
     println(message = "contract: $contractRoute")
 }

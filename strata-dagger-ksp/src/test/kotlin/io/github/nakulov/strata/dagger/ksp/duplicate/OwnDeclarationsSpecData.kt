@@ -146,6 +146,28 @@ fun makeTwiceContractError(): List<String> {
     )
 }
 
+fun makeAliasArgumentContracts(): String {
+    return makeContracts(
+        code = """@ContractEntry
+        internal fun createTextsContract(): ScreenContract<Map<*, String?>> = ScreenContract { _ -> SearchRoute }
+        @ContractEntry
+        internal fun createAliasContract(): ScreenContract<Items<Text>> = ScreenContract { _ -> SearchRoute }
+
+        typealias Text = String?
+        typealias Items<T> = Map<*, T>
+        """,
+    )
+}
+
+fun makeAliasArgumentError(): List<String> {
+    return listOf(
+        COMPILATION_ERROR,
+        "Source1.kt:10: Контракт io.github.nakulov.strata.navigation.contract.ScreenContract<" +
+            "kotlin.collections.Map<*, kotlin.String?>> объявлен дважды: search.createTextsContract и " +
+            "search.createAliasContract. Оставь одно объявление",
+    )
+}
+
 fun makeOtherArgumentContracts(): String {
     return makeContracts(
         code = """@ContractEntry

@@ -97,7 +97,7 @@ internal class AppGenerator(
     ) {
         // Порядок — по имени: созданный код не зависит от порядка модулей в classpath.
         val file = createAppFile(
-            packageName = packageName,
+            packageName,
             screenModules = modules.screens
                 .map { screen -> screen.module }
                 .sorted(),

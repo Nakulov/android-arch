@@ -7,4 +7,6 @@ import com.squareup.kotlinpoet.TypeName
 internal data class ContractEntryModel(
     val function: MemberName,
     val contract: TypeName,
+    // Тот же тип для указателя и поиска повторов: полное имя без typealias.
+    val contractName: String,
 )

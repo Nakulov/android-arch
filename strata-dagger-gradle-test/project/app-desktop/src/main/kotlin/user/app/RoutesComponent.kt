@@ -9,5 +9,5 @@ internal interface RoutesComponent {
 
     fun stackComponents(): MainStackComponent.Factory
 
-    fun historyContract(): HistoryContract
+    fun getHistoryContract(): HistoryContract
 }

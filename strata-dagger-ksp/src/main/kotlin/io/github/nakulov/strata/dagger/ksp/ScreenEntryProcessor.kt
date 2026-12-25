@@ -49,6 +49,9 @@ internal class ScreenEntryProcessor(
     private val ownScreens = mutableSetOf<IndexedScreen>()
     private var areEntriesRead = false
 
+    // Объявления экранов последнего прохода, у которых тип ещё не найден.
+    private var unresolvedEntries = emptyList<KSPropertyDeclaration>()
+
     // Объявления, из-за которых приложение ещё не собрано, и сообщение о каждом.
     private var blockingEntries: Map<out KSAnnotated, String> = emptyMap()
 
@@ -56,10 +59,11 @@ internal class ScreenEntryProcessor(
     // ошибку на исходной строке показывает компилятор. Приложение ждёт вместе с ними: иначе экран или контракт в него
     // не попал бы.
     override fun process(resolver: Resolver): List<KSAnnotated> {
-        val unresolvedEntries = processEntries(resolver)
+        processEntries(resolver)
+        contractEntries.processNew(resolver)
+        val unresolvedContracts = contractEntries.unresolved
         val unresolved = unresolvedEntries.associateWith { _ -> UNRESOLVED_ENTRY } +
-            contractEntries.processNew(resolver)
-                .associateWith { _ -> UNRESOLVED_CONTRACT }
+            unresolvedContracts.associateWith { _ -> UNRESOLVED_CONTRACT }
         ownDeclarations.updateDuplicates(resolver)
         areEntriesRead = unresolvedEntries.isEmpty()
         if (areEntriesRead) {
@@ -101,14 +105,14 @@ internal class ScreenEntryProcessor(
         }
     }
 
-    // Создаёт код экранов этого прохода. Возвращает объявления, у которых тип ещё не найден.
-    private fun processEntries(resolver: Resolver): List<KSPropertyDeclaration> {
+    // Создаёт код экранов этого прохода.
+    private fun processEntries(resolver: Resolver) {
         val readings = resolver.getSymbolsWithAnnotation(StrataTypes.SCREEN_ENTRY)
             .filterIsInstance<KSPropertyDeclaration>()
             .associateWith { property -> reader.read(property) }
         readings.forEach { (property, reading) -> applyReading(property, reading) }
         forgottenClasses.updateInjected(resolver)
-        return readings.filterValues { reading -> reading == EntryReading.Unresolved }
+        unresolvedEntries = readings.filterValues { reading -> reading == EntryReading.Unresolved }
             .keys
             .toList()
     }
