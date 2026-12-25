@@ -15,8 +15,8 @@ import kotlinx.coroutines.flow.StateFlow
  * У каждого экрана на `StrataContainerScreen` своя View. Для экрана без вложенных есть [StrataView].
  *
  * ### Как работает
- * Вкладки, показанную вкладку и вложенный экран View берёт из [ContainerScope], остальное — из состояния. Вкладку
- * меняют ещё «назад» и ссылка, поэтому копия в состоянии отставала бы от показанного экрана.
+ * Стеки, показанный стек и вложенный экран View берёт из [ContainerScope], остальное — из состояния. Стек меняют
+ * ещё «назад» и ссылка, поэтому копия в состоянии отставала бы от показанного экрана.
  *
  * ### Пример
  * ```
@@ -26,7 +26,7 @@ import kotlinx.coroutines.flow.StateFlow
  *     override fun Content(scope: ContainerScope, state: HomeViewState, actions: HomeActions) {
  *         Column {
  *             Box(modifier = Modifier.weight(weight = 1f)) { scope.Content() }
- *             HomeTabs(scope.tabs, scope.activeTab, tabConsumer = { tab -> actions.selectTab(tab) })
+ *             HomeTabs(scope.stacks, scope.activeStack, tabConsumer = { tab -> actions.selectTab(tab) })
  *         }
  *     }
  * }
@@ -42,7 +42,7 @@ public abstract class StrataContainerView<STATE : ViewState, EVENT : ViewNews, A
      * Рисует оболочку. Вложенный экран появляется там, где вызван `scope.Content()`. В превью функцию не вызвать:
      * область создаёт только хост. Для превью панель выносят в отдельную функцию.
      *
-     * @param scope вкладки и вложенный экран; при каждой перерисовке новый, хранить его нельзя
+     * @param scope стеки и вложенный экран; при каждой перерисовке новый, хранить его нельзя
      * @param state текущее состояние
      * @param actions что вызвать по действиям пользователя
      */

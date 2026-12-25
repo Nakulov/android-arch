@@ -25,8 +25,8 @@ internal class TabsShellView : StrataContainerView<TabsViewState, NoEvents, Tabs
                 scope.Content()
             }
             TabsPanel(
-                tabs = scope.tabs,
-                activeTab = scope.activeTab,
+                tabs = scope.stacks,
+                activeTab = scope.activeStack,
                 titles = state.titles,
                 tabConsumer = { tab -> actions.selectTab(tab) },
                 modifier = Modifier.containerPanel(scope),

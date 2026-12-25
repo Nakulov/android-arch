@@ -308,9 +308,9 @@ public final class io/github/nakulov/strata/navigation/screen/ActivityScreenFact
 public final class io/github/nakulov/strata/navigation/screen/ContainerScope {
 	public static final field $stable I
 	public final fun Content (Landroidx/compose/runtime/Composer;I)V
-	public final fun getActiveTab ()Lio/github/nakulov/strata/navigation/Route;
+	public final fun getActiveStack ()Lio/github/nakulov/strata/navigation/Route;
 	public final fun getShownRoutes ()Ljava/util/List;
-	public final fun getTabs ()Ljava/util/List;
+	public final fun getStacks ()Ljava/util/List;
 }
 
 public final class io/github/nakulov/strata/navigation/screen/DialogPresentation : io/github/nakulov/strata/navigation/screen/Presentation {
