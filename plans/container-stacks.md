@@ -135,7 +135,7 @@
   - [x] Приёмка
 - PR 6: Контейнер с одним стеком регистрируется первым экраном
   - [x] Задача 8: Формы `startRouteFunction`
-  - [ ] Задача 9: Мастер на `startRouteFunction`
+  - [x] Задача 9: Мастер на `startRouteFunction`
   - [ ] Приёмка
 - PR 7: Контейнер с несколькими стеками регистрируется через `stacksFunction`
   - [ ] Задача 10: Текст ошибки о пустых стеках
@@ -1015,11 +1015,11 @@
 ### Задача 9: Мастер на `startRouteFunction`
 - Изменить: `sample/wizard/src/commonMain/kotlin/io/github/nakulov/strata/sample/wizard/WizardScreens.kt:69`
 
-- [ ] 1. Тест: новый не нужен — `WizardScreensSpec` уже проверяет первый шаг, результат и жест
-- [ ] 2. Минимальный код: `tabsFunction = { _ -> listOf(steps.first()) },` → `startRouteFunction = { _ -> steps.first() },`
-- [ ] 3. Запустить `./gradlew :sample:wizard:desktopTest --tests '*WizardScreensSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит
+- [x] 1. Тест: новый не нужен — `WizardScreensSpec` уже проверяет первый шаг, результат и жест
+- [x] 2. Минимальный код: `tabsFunction = { _ -> listOf(steps.first()) },` → `startRouteFunction = { _ -> steps.first() },`
+- [x] 3. Запустить `./gradlew :sample:wizard:desktopTest --tests '*WizardScreensSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит
 
 ### Приёмка
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`

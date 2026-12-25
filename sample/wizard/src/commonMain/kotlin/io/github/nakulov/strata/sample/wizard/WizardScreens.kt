@@ -66,7 +66,7 @@ fun createWizardScreens(): Set<ScreenFactory<*>> {
 // Порядок шагов задаёт steps: первый — стартовый, после последнего мастер завершается.
 private fun createContainer(steps: List<Route>): ScreenFactory<WizardRoute> {
     return container<WizardRoute, WizardResult>(
-        tabsFunction = { _ -> listOf(steps.first()) },
+        startRouteFunction = { _ -> steps.first() },
         transitions = createWizardTransitions(),
     ) { _, scope ->
         val shellScreen = remember { WizardShellScreen(steps) }
