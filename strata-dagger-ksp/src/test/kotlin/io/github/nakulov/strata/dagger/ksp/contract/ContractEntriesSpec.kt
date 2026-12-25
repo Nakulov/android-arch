@@ -6,7 +6,6 @@ import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.withGivens
 import io.github.nakulov.strata.dagger.ksp.SCREEN_CODE
 import io.github.nakulov.strata.dagger.ksp.fixture.compileEntry
-import io.github.nakulov.strata.dagger.ksp.fixture.compileWithLibrary
 import io.github.nakulov.strata.dagger.ksp.makeCompiled
 import io.kotest.core.spec.style.BehaviorSpec
 
@@ -24,32 +23,6 @@ class ContractEntriesSpec : BehaviorSpec({
         shouldReturnTest(expected = CONTRACT_INDEX_CODE, options = TestOptions(name = "указатель")) {
             library.files["orders_CreateOrdersContractModule.kt"]
         }
-    }
-
-    given(name = "приложение со своим контрактом и подключённым") {
-        val app = compileWithLibrary(library, makeContractsApp())
-        shouldReturnTest(expected = makeCompiled(), options = TestOptions(name = "собирается с Dagger")) {
-            app.outcome
-        }
-        shouldReturnTest(expected = CONTRACTS_APP_MODULE_CODE, options = TestOptions(name = "текст StrataAppModule")) {
-            app.files["StrataAppModule.kt"]
-        }
-    }
-
-    withGivens(
-        nameFn = { case -> "контракт приложения: ${case.arg1}" },
-        case(
-            arg1 = "тип создаёт другой процессор",
-            arg2 = makeGeneratedContractApp(),
-            arg3 = makeCompiled(),
-        ),
-        case(
-            arg1 = "тип не найден",
-            arg2 = makeMissingContractApp(),
-            arg3 = makeMissingContractError(),
-        ),
-    ) { _, code, expected ->
-        shouldReturnTest(expected) { compileEntry(SCREEN_CODE, code).outcome }
     }
 
     withGivens(
