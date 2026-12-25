@@ -51,7 +51,7 @@ internal class ScreenEntryReader {
             )
             EntryReading.Ready(entry = entry)
         } else {
-            EntryReading.Rejected(messages = messages, viewModel = content.viewModel)
+            EntryReading.Rejected(messages = messages, content = content)
         }
     }
 

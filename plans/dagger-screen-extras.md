@@ -102,8 +102,8 @@
   - [x] Задача 2: чтение второй формы объявления
   - [x] Приёмка
 - PR 3: ошибки своего класса видны при сборке
-  - [ ] Задача 3: ошибки класса и его объявления
-  - [ ] Приёмка
+  - [x] Задача 3: ошибки класса и его объявления
+  - [x] Приёмка
 - PR 4: зависимость подключается к одному экрану
   - [ ] Задача 4: `modules` в `@ScreenEntry`
   - [ ] Задача 5: `OrderFormatter` в магазине
@@ -1387,7 +1387,7 @@ internal class CustomScreenTypesReader {
 - Создать: `strata-dagger-ksp/src/test/kotlin/io/github/nakulov/strata/dagger/ksp/forgotten/ForgottenScreensSpec.kt`, `ForgottenScreensSpecData.kt` — класс без объявления
 - Изменить: `strata-dagger/README.md` — раздел «Свой класс экрана», ошибки, время жизни
 
-- [ ] 1. Падающие тесты: ошибки объявленного класса и класса без объявления
+- [x] 1. Падающие тесты: ошибки объявленного класса и класса без объявления
 
 `CustomScreenMistakesSpec.kt`:
 ```kotlin
@@ -1748,14 +1748,14 @@ private fun makeScreenCode(code: String): String {
 }
 ```
 
-- [ ] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests '*CustomScreenMistakesSpec*' --tests '*ForgottenScreensSpec*'` — падает на проверке, что приходит вместо ожидаемого:
+- [x] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests '*CustomScreenMistakesSpec*' --tests '*ForgottenScreensSpec*'` — падает на проверке, что приходит вместо ожидаемого:
   - «без @Inject», «с @ScreenScope», «с @ScreenScope на View», «без объявления, а его View и ViewModel объявлены без класса» — `but was:<["OK"]>`;
   - «private-объявление, без @Inject и с @ScreenScope» — только ошибка о `private`;
   - «без объявления» — «Экран с SearchViewModel не объявлен: добавь @ScreenEntry с createScreenEntry<…, SearchViewModel>()»;
   - «без объявления, ViewModel не найдена» — только строка `InjectProcessingStep`;
   - «open с параметром типа, без объявления» — `but was:<["OK"]>`;
   - «сводный файл называет класс экрана» — файла нет, `null`
-- [ ] 3. Минимальный код: ошибки объявленного класса
+- [x] 3. Минимальный код: ошибки объявленного класса
 
 `IsInjected.kt`:
 ```kotlin
@@ -1932,7 +1932,7 @@ internal class CustomScreenMistakes {
 +            EntryReading.Rejected(messages = messages, content = content)
 ```
 
-- [ ] 4. Минимальный код: классы экранов без объявления
+- [x] 4. Минимальный код: классы экранов без объявления
 
 Удалить `code/ViewModelsFile.kt` и `viewmodel/InjectedViewModelFinder.kt`.
 
@@ -2258,7 +2258,7 @@ internal class ForgottenClasses(
 +        forgottenClasses.addDeclared(entry.content)
 ```
 
-- [ ] 5. README `strata-dagger/README.md`
+- [x] 5. README `strata-dagger/README.md`
 
 Перед разделом «Компонент приложения»:
 ````markdown
@@ -2310,15 +2310,15 @@ internal val searchEntry = createCustomScreenEntry<SearchRoute, SearchScreen>()
 +| View, Router, свой класс экрана         | новые   | отпускаются  | создаются с нуля  |
 ```
 
-- [ ] 6. Запустить `./gradlew :strata-dagger-ksp:test --tests '*CustomScreenMistakesSpec*' --tests '*ForgottenScreensSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 7. Запустить `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
-- [ ] 8. Коммит — тест, код и README вместе: «Ошибки своего класса экрана видны при сборке»
+- [x] 6. Запустить `./gradlew :strata-dagger-ksp:test --tests '*CustomScreenMistakesSpec*' --tests '*ForgottenScreensSpec*'` — `BUILD SUCCESSFUL`
+- [x] 7. Запустить `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
+- [x] 8. Коммит — тест, код и README вместе: «Ошибки своего класса экрана видны при сборке»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-dagger-ksp:check :strata-dagger:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: забытый класс, нет `@Inject`, `@ScreenScope` — каждая ошибка на своей строке
-- [ ] Крайние случаи обработаны: класс без `@Inject` и `abstract` ошибок не дают; `open` с параметром типа — даёт; о ViewModel забытого экрана второго сообщения нет
-- [ ] Документация: `strata-dagger/README.md`
+- [x] Запустить `./gradlew :strata-dagger-ksp:check :strata-dagger:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: забытый класс, нет `@Inject`, `@ScreenScope` — каждая ошибка на своей строке
+- [x] Крайние случаи обработаны: класс без `@Inject` и `abstract` ошибок не дают; `open` с параметром типа — даёт; о ViewModel забытого экрана второго сообщения нет
+- [x] Документация: `strata-dagger/README.md`
 
 ## PR 4: зависимость подключается к одному экрану
 **Объём:** `modules` в `@ScreenEntry`, процессор, экран заказов в магазине, README; 20 файлов
