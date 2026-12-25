@@ -15,6 +15,7 @@ internal class LambdaContainerFactory<R : Route>(
     routeSerializer: KSerializer<R>,
     resultType: ResultType<*>?,
     transitions: StrataTransitions?,
+    override val stackBack: StackBack,
     private val stacksFunction: (R) -> List<Route>,
     private val contentConsumer: @Composable (R, ContainerScope) -> Unit,
 ) : ScreenFactory<R>(

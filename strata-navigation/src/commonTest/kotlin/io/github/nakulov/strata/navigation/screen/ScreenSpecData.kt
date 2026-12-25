@@ -75,6 +75,20 @@ fun makeTransitionFlowContainer(): ScreenFactory<TestRoute.Flow> {
     ) { _, _ -> }
 }
 
+fun makeCloseContainer(): ScreenFactory<TestRoute.Tabs> {
+    return container<TestRoute.Tabs>(
+        stacksFunction = { _ -> listOf(TestRoute.Feed, TestRoute.Profile) },
+        stackBack = StackBack.Close,
+    ) { _, _ -> }
+}
+
+fun makeCloseFlowContainer(): ScreenFactory<TestRoute.Flow> {
+    return container<TestRoute.Flow, TestResult>(
+        stacksFunction = { _ -> listOf(TestRoute.Feed, TestRoute.Profile) },
+        stackBack = StackBack.Close,
+    ) { _, _ -> }
+}
+
 fun makeFlowRoute(): TestRoute.Flow {
     return TestRoute.Flow(itemId = ITEM_KEY)
 }

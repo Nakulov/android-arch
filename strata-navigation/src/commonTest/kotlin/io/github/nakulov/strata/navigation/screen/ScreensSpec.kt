@@ -25,6 +25,9 @@ class ScreensSpec : BehaviorSpec({
     shouldReturnTest(expected = null) {
         screens.findStacks(TestRoute.Home)
     }
+    shouldReturnTest(expected = StackBack.Close) {
+        Screens(setOf(makeCloseContainer())).getStackBack(TestRoute.Tabs)
+    }
     shouldReturnTest(expected = Unit) {
         screens.requireDeclaredResult(TestRoute.Picker, makeScreensPickedResult())
     }

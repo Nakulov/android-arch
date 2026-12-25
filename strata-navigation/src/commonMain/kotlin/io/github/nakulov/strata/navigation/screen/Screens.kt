@@ -65,6 +65,10 @@ public class Screens(
         return requireFactory(route).findRouteStacks(route)
     }
 
+    internal fun getStackBack(route: Route): StackBack {
+        return requireFactory(route).stackBack
+    }
+
     internal fun requireDeclaredResult(route: Route, result: NavigationResult) {
         val resultClass = requireFactory(route).resultType
             ?.resultClass

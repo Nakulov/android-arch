@@ -142,7 +142,7 @@
   - [x] Задача 11: `stacksFunction`
   - [x] Приёмка
 - PR 8: «Назад» с первого экрана не первого стека настраивается
-  - [ ] Задача 12: `StackBack` в регистрации
+  - [x] Задача 12: `StackBack` в регистрации
   - [ ] Задача 13: `BackReducer` учитывает `StackBack`
   - [ ] Приёмка
 - PR 9: Жест «назад» не показывает экран, который не откроется
@@ -1206,7 +1206,7 @@
 - Изменить: `nav/screen/ContainerBuilder.kt`, `LambdaContainerFactory.kt`, `ScreenFactory.kt`, `Screens.kt`
 - Изменить: `navTest/screen/ScreenSpecData.kt`, `ScreensSpec.kt`, `navDesktop/screen/ContainerBuilderSpec.kt`
 
-- [ ] 1. Тест: значение по умолчанию, `Close` в обеих формах, `Screens` отдаёт значение по маршруту
+- [x] 1. Тест: значение по умолчанию, `Close` в обеих формах, `Screens` отдаёт значение по маршруту
 
   `ScreenSpecData.kt`:
   ```kotlin
@@ -1243,7 +1243,7 @@
           Screens(setOf(makeCloseContainer())).getStackBack(TestRoute.Tabs)
       }
   ```
-- [ ] 2. Минимальный код
+- [x] 2. Минимальный код
 
   `nav/screen/StackBack.kt`:
   ```kotlin
@@ -1286,10 +1286,10 @@
           return requireFactory(route).stackBack
       }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`, в дампах появился `StackBack`, у `LambdaContainerFactory` — новый параметр
-- [ ] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ContainerBuilderSpec*' --tests '*ScreensSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и дампы вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`, в дампах появился `StackBack`, у `LambdaContainerFactory` — новый параметр
+- [x] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ContainerBuilderSpec*' --tests '*ScreensSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и дампы вместе
 
 ### Задача 13: `BackReducer` учитывает `StackBack`
 - Изменить: `nav/command/BackReducer.kt`, `nav/holder/CreateNavigationHolder.kt:39`, KDoc `nav/holder/NavigationHolder.kt:78`, `nav/host/StrataNavHost.kt:26-27`
