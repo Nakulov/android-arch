@@ -62,6 +62,11 @@ class ContainerBuilderSpec : BehaviorSpec({
     withGivens(
         nameFn = { case -> "«назад» с первого экрана не первого стека: ${case.arg1}" },
         case(arg1 = "не задан", arg2 = makeTransitionContainer(), arg3 = StackBack.ToStart),
+        case(
+            arg1 = "контейнер с результатом, не задан",
+            arg2 = makeTransitionFlowContainer(),
+            arg3 = StackBack.ToStart,
+        ),
         case(arg1 = "контейнер", arg2 = makeCloseContainer(), arg3 = StackBack.Close),
         case(arg1 = "контейнер с результатом", arg2 = makeCloseFlowContainer(), arg3 = StackBack.Close),
     ) { name, stackBackFactory, expected ->

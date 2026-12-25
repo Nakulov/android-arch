@@ -1,7 +1,6 @@
 package io.github.nakulov.strata.navigation.command
 
 import io.github.nakulov.strata.navigation.INNER_TABS_ID
-import io.github.nakulov.strata.navigation.ITEM_KEY
 import io.github.nakulov.strata.navigation.TABS_ID
 import io.github.nakulov.strata.navigation.TestRoute
 import io.github.nakulov.strata.navigation.makeHomeEntry
@@ -12,6 +11,7 @@ import io.github.nakulov.strata.navigation.makePickerEntry
 import io.github.nakulov.strata.navigation.makeProfileEntry
 import io.github.nakulov.strata.navigation.makeTabState
 import io.github.nakulov.strata.navigation.makeTabsEntry
+import io.github.nakulov.strata.navigation.screen.makeFlowRoute
 import io.github.nakulov.strata.navigation.tree.ContainerStack
 import io.github.nakulov.strata.navigation.tree.EntryContainer
 import io.github.nakulov.strata.navigation.tree.NavigationState
@@ -86,14 +86,10 @@ internal fun makeBackNestedOuterTarget(): StackTarget {
     return StackTarget(state = makeBackNestedState(), address = StackAddress.Root)
 }
 
-fun makeBackInnerRoute(): TestRoute {
-    return TestRoute.Flow(itemId = ITEM_KEY)
-}
-
 private fun makeBackNested(outerStack: TestRoute, innerStack: TestRoute): NavigationState {
     val inner = StackEntry(
         id = INNER_TABS_ID,
-        route = makeBackInnerRoute(),
+        route = makeFlowRoute(),
         container = EntryContainer(
             stacks = listOf(
                 ContainerStack(startRoute = TestRoute.Home, entries = listOf(makeInnerFeedEntry())),
