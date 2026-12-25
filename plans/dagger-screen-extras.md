@@ -109,8 +109,8 @@
   - [x] Задача 5: `OrderFormatter` в магазине
   - [x] Приёмка
 - PR 5: функция с `@ContractEntry` создаёт модуль Dagger
-  - [ ] Задача 6: чтение и модуль контракта
-  - [ ] Приёмка
+  - [x] Задача 6: чтение и модуль контракта
+  - [x] Приёмка
 - PR 6: контракт попадает в приложение сам
   - [ ] Задача 7: указатель контракта и `StrataAppModule`
   - [ ] Приёмка
@@ -2930,7 +2930,7 @@ internal object OrderFormatterModule {
 - Создать: `strata-dagger-ksp/src/test/kotlin/io/github/nakulov/strata/dagger/ksp/contract/ContractEntriesSpec.kt`, `ContractEntriesSpecData.kt` — созданный модуль
 - Изменить: `strata-dagger-ksp/src/test/kotlin/io/github/nakulov/strata/dagger/ksp/fixture/OtherProcessor.kt` — контракт, который создаёт другой процессор
 
-- [ ] 1. Тест: ошибки объявления и созданный модуль
+- [x] 1. Тест: ошибки объявления и созданный модуль
 
 `ContractEntryReaderSpec.kt`:
 ```kotlin
@@ -3237,7 +3237,7 @@ private fun makeContractComponent(contract: String, code: String): String {
 +// объявление читается первый раз.
 ```
 
-- [ ] 2. Минимальный код: аннотация, чтение и созданный модуль
+- [x] 2. Минимальный код: аннотация, чтение и созданный модуль
 
 `ContractEntry.kt`:
 ````kotlin
@@ -3553,15 +3553,15 @@ internal class ContractEntries(
          }
 ```
 
-- [ ] 3. Обновить файлы API: `./gradlew :strata-dagger:updateKotlinAbi` — `BUILD SUCCESSFUL`; в обоих `strata-dagger.api` появился `ContractEntry`
-- [ ] 4. Запустить `./gradlew :strata-dagger-ksp:test --tests '*ContractEntryReaderSpec*' --tests '*ContractEntriesSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и файлы API вместе: «Функция с @ContractEntry создаёт модуль Dagger»
+- [x] 3. Обновить файлы API: `./gradlew :strata-dagger:updateKotlinAbi` — `BUILD SUCCESSFUL`; в обоих `strata-dagger.api` появился `ContractEntry`
+- [x] 4. Запустить `./gradlew :strata-dagger-ksp:test --tests '*ContractEntryReaderSpec*' --tests '*ContractEntriesSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и файлы API вместе: «Функция с @ContractEntry создаёт модуль Dagger»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: компонент, который подключил `CreateItemContractModule`, получает контракт
-- [ ] Крайние случаи обработаны: вход, результат, сам `ScreenContract`, `typealias`, тип из другого процессора; семь неверных мест аннотации и `private`
+- [x] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: компонент, который подключил `CreateItemContractModule`, получает контракт
+- [x] Крайние случаи обработаны: вход, результат, сам `ScreenContract`, `typealias`, тип из другого процессора; семь неверных мест аннотации и `private`
 
 ## PR 6: контракт попадает в приложение сам
 **Объём:** указатель контракта, чтение указателей, `StrataAppModule`, README; 15 файлов

@@ -13,16 +13,6 @@ import dagger.multibindings.IntoSet
 import io.github.nakulov.strata.dagger.ksp.entry.ScreenContent
 import io.github.nakulov.strata.dagger.ksp.entry.ScreenEntryModel
 
-// Публичный модуль: только его пользователь видит и подключает к своему компоненту.
-internal fun createModule(names: EntryNames): TypeSpec {
-    val module = AnnotationSpec.builder(Module::class)
-        .addMember(format = "includes = [%T::class]", names.bindings)
-        .build()
-    return TypeSpec.objectBuilder(names.module)
-        .addAnnotation(module)
-        .build()
-}
-
 // Кладёт фабрику экрана в общий набор экранов приложения.
 internal fun createBindings(entry: ScreenEntryModel, names: EntryNames): TypeSpec {
     val module = AnnotationSpec.builder(Module::class)

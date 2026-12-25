@@ -4,6 +4,9 @@ public abstract interface annotation class io/github/nakulov/strata/dagger/Strat
 public abstract interface annotation class io/github/nakulov/strata/dagger/app/StrataApp : java/lang/annotation/Annotation {
 }
 
+public abstract interface annotation class io/github/nakulov/strata/dagger/contract/ContractEntry : java/lang/annotation/Annotation {
+}
+
 public final class io/github/nakulov/strata/dagger/entry/CreateCustomScreenEntryKt {
 	public static final fun createCustomScreenEntry (Lio/github/nakulov/strata/navigation/screen/Presentation;Lio/github/nakulov/strata/navigation/screen/StrataTransitions;)Lio/github/nakulov/strata/dagger/entry/CustomScreenDeclaration;
 	public static final fun createCustomScreenEntry (Lio/github/nakulov/strata/navigation/screen/Presentation;Lio/github/nakulov/strata/navigation/screen/StrataTransitions;Lkotlin/jvm/functions/Function1;)Lio/github/nakulov/strata/dagger/entry/CustomScreenDeclaration;

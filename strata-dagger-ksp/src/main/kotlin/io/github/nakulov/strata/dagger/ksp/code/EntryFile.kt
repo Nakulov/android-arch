@@ -7,7 +7,7 @@ import io.github.nakulov.strata.dagger.ksp.entry.ScreenEntryModel
 internal fun createEntryFile(entry: ScreenEntryModel, names: EntryNames): FileSpec {
     val file = FileSpec.builder(names.module)
         .addAnnotation(createGeneratedApiOptIn())
-        .addType(createModule(names))
+        .addType(createIncludingModule(names.module, names.bindings))
         .addType(createBindings(entry, names))
         .addType(createComponent(entry, names))
     if (entry.router != StrataNames.noNavigationRouter) {
