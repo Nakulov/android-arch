@@ -5,11 +5,12 @@ import com.google.devtools.ksp.symbol.FunctionKind
 import com.google.devtools.ksp.symbol.KSClassDeclaration
 import com.google.devtools.ksp.symbol.KSFunctionDeclaration
 import com.google.devtools.ksp.symbol.KSType
-import com.squareup.kotlinpoet.MemberName
 import com.squareup.kotlinpoet.ksp.toTypeName
 import io.github.nakulov.strata.dagger.ksp.symbol.expandAlias
 import io.github.nakulov.strata.dagger.ksp.symbol.findSuperClass
+import io.github.nakulov.strata.dagger.ksp.symbol.getQualifiedName
 import io.github.nakulov.strata.dagger.ksp.symbol.isUnresolved
+import io.github.nakulov.strata.dagger.ksp.symbol.toMemberName
 
 private const val SCREEN_CONTRACT = "io.github.nakulov.strata.navigation.contract.ScreenContract"
 private const val NOT_CONTRACT_ENTRY =
@@ -24,10 +25,8 @@ internal class ContractEntryReader {
         if (contract.isUnresolved()) return ContractReading.Unresolved
         val message = findMessage(function, contract)
         return if (message == null) {
-            val packageName = function.packageName
-            val simpleName = function.simpleName
             val entry = ContractEntryModel(
-                function = MemberName(packageName.asString(), simpleName.asString()),
+                function = function.toMemberName(),
                 contract = contract.expandAlias()
                     .toTypeName(),
             )
@@ -56,8 +55,7 @@ internal class ContractEntryReader {
     private fun isContract(type: KSType): Boolean {
         val expanded = type.expandAlias()
         val declaration = expanded.declaration as? KSClassDeclaration ?: return false
-        val name = declaration.qualifiedName
-        val isScreenContract = name?.asString() == SCREEN_CONTRACT
+        val isScreenContract = expanded.getQualifiedName() == SCREEN_CONTRACT
         val isNullable = type.isMarkedNullable || expanded.isMarkedNullable
         return !isNullable && (isScreenContract || declaration.findSuperClass(SCREEN_CONTRACT) != null)
     }
