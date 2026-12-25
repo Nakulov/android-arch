@@ -30,7 +30,7 @@ internal object StrataNames {
     val noScreensModule = ClassName(DAGGER_STACK, "NoScreensModule")
     val screenScope = ClassName.bestGuess(StrataTypes.SCREEN_SCOPE)
     val rememberInjectedScreen = MemberName(DAGGER_SCOPE, simpleName = "rememberInjectedScreen")
-    val screenParts = ClassName(DAGGER_SCREEN, "ScreenParts")
+    val screenParts = ClassName.bestGuess(StrataTypes.SCREEN_PARTS)
     val routerFactory = ClassName(DAGGER_SCREEN, "RouterFactory")
     val noNavigationModule = ClassName(DAGGER_SCREEN, "NoNavigationModule")
     val plainScreen = MemberName(DAGGER_SCREEN, simpleName = "plainScreen")

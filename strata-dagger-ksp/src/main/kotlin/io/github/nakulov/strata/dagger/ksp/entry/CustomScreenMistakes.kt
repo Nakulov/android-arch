@@ -5,11 +5,10 @@ import com.google.devtools.ksp.symbol.KSClassDeclaration
 import com.google.devtools.ksp.symbol.KSType
 import io.github.nakulov.strata.dagger.ksp.symbol.StrataTypes
 import io.github.nakulov.strata.dagger.ksp.symbol.expandAlias
+import io.github.nakulov.strata.dagger.ksp.symbol.getQualifiedName
 import io.github.nakulov.strata.dagger.ksp.symbol.getShortName
 import io.github.nakulov.strata.dagger.ksp.symbol.hasAnnotation
 import io.github.nakulov.strata.dagger.ksp.symbol.isInjected
-
-private const val SCREEN_PARTS = "io.github.nakulov.strata.dagger.screen.ScreenParts"
 
 // Находит ошибки в своём классе экрана. Типы частей сверяет компилятор: их связывает InjectedScreen.
 internal class CustomScreenMistakes {
@@ -33,16 +32,13 @@ internal class CustomScreenMistakes {
             .map { parameter -> parameter.type }
             .map { reference -> reference.resolve() }
             .map { type -> type.expandAlias() }
-            .firstOrNull { type -> isScreenParts(type) }
-        val view = parts?.let { type -> type.arguments.first() }
+            .firstOrNull { type -> type.getQualifiedName() == StrataTypes.SCREEN_PARTS }
+        val view = parts?.let { type ->
+            type.arguments
+                .first()
+        }
         return view?.type
             ?.resolve()
             ?.expandAlias()
-    }
-
-    private fun isScreenParts(type: KSType): Boolean {
-        return type.declaration
-            .qualifiedName
-            ?.asString() == SCREEN_PARTS
     }
 }

@@ -11,6 +11,7 @@ import com.squareup.kotlinpoet.ksp.toTypeName
 import io.github.nakulov.strata.dagger.ksp.route.RouteEntry
 import io.github.nakulov.strata.dagger.ksp.symbol.expandAlias
 import io.github.nakulov.strata.dagger.ksp.symbol.findSuperClass
+import io.github.nakulov.strata.dagger.ksp.symbol.getQualifiedName
 import io.github.nakulov.strata.dagger.ksp.symbol.isUnresolved
 
 private const val SCREEN_DECLARATION = "io.github.nakulov.strata.dagger.entry.ScreenDeclaration"
@@ -35,7 +36,7 @@ internal class ScreenEntryReader {
         val declaration = property.type
             .resolve()
         if (declaration.isUnresolved()) return EntryReading.Unresolved
-        val contentReader = contentReaders[getQualifiedName(declaration)]
+        val contentReader = contentReaders[declaration.getQualifiedName()]
             ?: return EntryReading.Rejected(messages = listOf(NOT_SCREEN_ENTRY))
         // Порядок — как в классах объявлений: маршрут, данные, содержимое экрана.
         val arguments = declaration.arguments
@@ -84,11 +85,5 @@ internal class ScreenEntryReader {
         val packageName = property.packageName
         val simpleName = property.simpleName
         return MemberName(packageName.asString(), simpleName.asString())
-    }
-
-    private fun getQualifiedName(type: KSType): String? {
-        return type.declaration
-            .qualifiedName
-            ?.asString()
     }
 }
