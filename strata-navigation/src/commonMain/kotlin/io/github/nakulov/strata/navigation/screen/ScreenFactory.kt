@@ -44,6 +44,9 @@ public abstract class ScreenFactory<R : Route>(
     public val transitions: StrataTransitions? = null,
 ) {
 
+    // Читается только у контейнера; у обычного экрана и контейнера с одним стеком выбирать не из чего.
+    internal open val stackBack: StackBack = StackBack.ToStart
+
     // Стеки задаёт регистрация контейнера от его маршрута; обычный экран — не контейнер.
     internal open fun findStacks(route: R): List<Route>? {
         return null

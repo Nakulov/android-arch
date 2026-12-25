@@ -59,6 +59,16 @@ class ContainerBuilderSpec : BehaviorSpec({
             transitionFactory.transitions
         }
     }
+    withGivens(
+        nameFn = { case -> "«назад» с первого экрана не первого стека: ${case.arg1}" },
+        case(arg1 = "не задан", arg2 = makeTransitionContainer(), arg3 = StackBack.ToStart),
+        case(arg1 = "контейнер", arg2 = makeCloseContainer(), arg3 = StackBack.Close),
+        case(arg1 = "контейнер с результатом", arg2 = makeCloseFlowContainer(), arg3 = StackBack.Close),
+    ) { name, stackBackFactory, expected ->
+        shouldReturnTest(expected, options = TestOptions(name)) {
+            stackBackFactory.stackBack
+        }
+    }
     shouldReturnTest(expected = makeFlowStacks()) {
         factory.findStacks(makeFlowRoute())
     }

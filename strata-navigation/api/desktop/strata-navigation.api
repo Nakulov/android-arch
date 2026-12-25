@@ -334,7 +334,7 @@ public final class io/github/nakulov/strata/navigation/screen/FullScreenPresenta
 
 public final class io/github/nakulov/strata/navigation/screen/LambdaContainerFactory : io/github/nakulov/strata/navigation/screen/ScreenFactory {
 	public static final field $stable I
-	public fun <init> (Lkotlin/reflect/KClass;Lkotlinx/serialization/KSerializer;Lio/github/nakulov/strata/navigation/screen/ResultType;Lio/github/nakulov/strata/navigation/screen/StrataTransitions;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function4;)V
+	public fun <init> (Lkotlin/reflect/KClass;Lkotlinx/serialization/KSerializer;Lio/github/nakulov/strata/navigation/screen/ResultType;Lio/github/nakulov/strata/navigation/screen/StrataTransitions;Lio/github/nakulov/strata/navigation/screen/StackBack;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function4;)V
 	public fun Content (Lio/github/nakulov/strata/navigation/Route;Landroidx/compose/runtime/Composer;I)V
 }
 
@@ -374,6 +374,14 @@ public abstract class io/github/nakulov/strata/navigation/screen/ScreenFactory {
 public final class io/github/nakulov/strata/navigation/screen/Screens {
 	public static final field $stable I
 	public fun <init> (Ljava/util/Set;)V
+}
+
+public final class io/github/nakulov/strata/navigation/screen/StackBack : java/lang/Enum {
+	public static final field Close Lio/github/nakulov/strata/navigation/screen/StackBack;
+	public static final field ToStart Lio/github/nakulov/strata/navigation/screen/StackBack;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/nakulov/strata/navigation/screen/StackBack;
+	public static fun values ()[Lio/github/nakulov/strata/navigation/screen/StackBack;
 }
 
 public final class io/github/nakulov/strata/navigation/screen/StrataTransitions {

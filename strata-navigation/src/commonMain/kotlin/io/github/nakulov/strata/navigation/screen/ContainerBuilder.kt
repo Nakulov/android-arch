@@ -31,6 +31,7 @@ import kotlin.jvm.JvmName
  * @param R маршрут контейнера
  * @param stacksFunction по маршруту контейнера возвращает маршруты первых экранов, по одному на стек; первый стек —
  * стартовый
+ * @param stackBack куда ведёт «назад» с первого экрана не первого стека; по умолчанию — на первый стек
  * @param transitions переход, с которым контейнер открывается, закрывается и ведётся жестом «назад» — целиком, вместе
  * с оболочкой, на любом шаге; `null` — переход хоста. Экраны внутри контейнера открываются со своими переходами
  * @param contentConsumer рисует оболочку; получает маршрут контейнера и область со стеками
@@ -38,6 +39,7 @@ import kotlin.jvm.JvmName
  */
 public inline fun <reified R : Route> container(
     noinline stacksFunction: (R) -> List<Route>,
+    stackBack: StackBack = StackBack.ToStart,
     transitions: StrataTransitions? = null,
     noinline contentConsumer: @Composable (R, ContainerScope) -> Unit,
 ): ScreenFactory<R> {
@@ -46,6 +48,7 @@ public inline fun <reified R : Route> container(
         routeSerializer = serializer<R>(),
         resultType = null,
         transitions = transitions,
+        stackBack = stackBack,
         stacksFunction = stacksFunction,
         contentConsumer = contentConsumer,
     )
@@ -71,6 +74,7 @@ public inline fun <reified R : Route> container(
  * @param O тип результата; должен совпадать с типом в маршруте, иначе код не скомпилируется
  * @param stacksFunction по маршруту контейнера возвращает маршруты первых экранов, по одному на стек; первый стек —
  * стартовый
+ * @param stackBack куда ведёт «назад» с первого экрана не первого стека; по умолчанию — на первый стек
  * @param transitions переход, с которым контейнер открывается, закрывается и ведётся жестом «назад» — целиком, вместе
  * с оболочкой, на любом шаге; `null` — переход хоста. Экраны внутри контейнера открываются со своими переходами
  * @param contentConsumer рисует оболочку; получает маршрут контейнера и область со стеками
@@ -79,6 +83,7 @@ public inline fun <reified R : Route> container(
 @JvmName("containerWithResult")
 public inline fun <reified R : ResultRoute<O>, reified O : NavigationResult> container(
     noinline stacksFunction: (R) -> List<Route>,
+    stackBack: StackBack = StackBack.ToStart,
     transitions: StrataTransitions? = null,
     noinline contentConsumer: @Composable (R, ContainerScope) -> Unit,
 ): ScreenFactory<R> {
@@ -87,6 +92,7 @@ public inline fun <reified R : ResultRoute<O>, reified O : NavigationResult> con
         routeSerializer = serializer<R>(),
         resultType = ResultType.of<O>(),
         transitions = transitions,
+        stackBack = stackBack,
         stacksFunction = stacksFunction,
         contentConsumer = contentConsumer,
     )

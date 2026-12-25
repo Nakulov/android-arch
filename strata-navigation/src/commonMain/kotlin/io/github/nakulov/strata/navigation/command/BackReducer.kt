@@ -1,5 +1,7 @@
 package io.github.nakulov.strata.navigation.command
 
+import io.github.nakulov.strata.navigation.screen.Screens
+import io.github.nakulov.strata.navigation.screen.StackBack
 import io.github.nakulov.strata.navigation.tree.NavigationState
 import io.github.nakulov.strata.navigation.tree.StackAddress
 import io.github.nakulov.strata.navigation.tree.StackTarget
@@ -7,10 +9,11 @@ import io.github.nakulov.strata.navigation.tree.StackTarget
 private const val BACK_AT_ROOT = "«Назад» на корне: снимать нечего — решает платформа"
 private const val CONTAINER_GONE = "Контейнера активного пути нет в дереве"
 
-// От самого глубокого стека активного пути вверх: снять верхнюю запись, с первого экрана не первого стека — на
-// первый, иначе — уровнем выше; на корне — отказ, «назад» решает платформа.
+// От самого глубокого стека активного пути вверх: снять верхнюю запись, с первого экрана не первого стека — по
+// stackBack контейнера, иначе — уровнем выше; на корне — отказ, «назад» решает платформа.
 internal class BackReducer(
     private val popReducer: PopReducer,
+    private val screens: Screens,
 ) {
 
     fun back(state: NavigationState): Reduction {
@@ -36,7 +39,7 @@ internal class BackReducer(
         val startRoute = container.stacks
             .first()
             .startRoute
-        if (address.startRoute == startRoute) return null
+        if (address.startRoute == startRoute || screens.getStackBack(entry.route) == StackBack.Close) return null
         val selected = container.copy(activeStack = startRoute)
         return Reduction.Applied(state = state.withEntry(entry.id) { current -> current.copy(container = selected) })
     }
