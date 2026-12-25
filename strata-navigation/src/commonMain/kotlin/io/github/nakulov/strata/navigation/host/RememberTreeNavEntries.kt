@@ -13,7 +13,7 @@ import io.github.nakulov.strata.navigation.tree.NavigationState
 import io.github.nakulov.strata.navigation.tree.StackEntry
 
 // Декораторы Nav3 очищают ViewModel и rememberSaveable записи, ушедшей из их списка, — поэтому в список идут все
-// записи дерева, а не только видимые: фоновая вкладка живёт, пока она в дереве. Записям-контейнерам
+// записи дерева, а не только видимые: фоновый стек живёт, пока он в дереве. Записям-контейнерам
 // декоратор rememberSaveable Nav3 не подходит: оболочка при переходе рисуется в двух сценах сразу, а
 // SaveableStateProvider по одному ключу дважды падает. Их хранилища — в rememberContainerStates, одно на обе сцены.
 // Порядок декораторов важен: ViewModel берёт SavedStateHandle из хранилища, которое дал предыдущий.

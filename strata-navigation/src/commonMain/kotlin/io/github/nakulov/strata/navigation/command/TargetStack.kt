@@ -17,7 +17,7 @@ public sealed interface TargetStack {
     public data object Parent : TargetStack
 
     /**
-     * Корневой стек: экран откроется на всё окно, поверх вкладок.
+     * Корневой стек: экран откроется на всё окно, поверх контейнеров.
      */
     public data object Root : TargetStack
 }
