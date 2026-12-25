@@ -146,7 +146,7 @@
   - [x] Задача 13: `BackReducer` учитывает `StackBack`
   - [x] Приёмка
 - PR 9: Жест «назад» не показывает экран, который не откроется
-  - [ ] Задача 14: Жест без ложного предпросмотра
+  - [x] Задача 14: Жест без ложного предпросмотра
   - [ ] Приёмка
 - PR 10: Документация описывает стеки
   - [ ] Задача 15: KDoc и комментарии
@@ -1496,7 +1496,7 @@
 - Изменить: `nav/host/StrataNavHost.kt`, `nav/holder/NavigationHolder.kt:111-114`
 - Изменить: `navDesktop/host/StrataNavHostSpec.kt`, `StrataNavHostSpecData.kt`, `navTest/holder/NavigationHolderSpec.kt`, `NavigationHolderSpecData.kt`
 
-- [ ] 1. Падающий тест: жест со второго стека контейнера над главным экраном; рядом — контейнер в корне и обработчик самого экрана
+- [x] 1. Падающий тест: жест со второго стека контейнера над главным экраном; рядом — контейнер в корне и обработчик самого экрана
 
   `NavigationHolderSpec` меняется в шаге 3: до появления `isBackWithoutPreview` её новые случаи не компилируются, и падение ничего бы не показало.
 
@@ -1689,8 +1689,8 @@
       ) { _, scope -> scope.Content() }
   }
   ```
-- [ ] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StrataNavHostSpec*'` — падает один случай, `ToStart`: `Failed to assert count of nodes. Reason: Did not expect any node but found '1' node that satisfies: (… contains 'Главный' …)`
-- [ ] 3. Минимальный код
+- [x] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StrataNavHostSpec*'` — падает один случай, `ToStart`: `Failed to assert count of nodes. Reason: Did not expect any node but found '1' node that satisfies: (… contains 'Главный' …)`
+- [x] 3. Минимальный код
 
   `NavigationHolder.kt` — вместо `canGoBack`:
   ```kotlin
@@ -1832,9 +1832,9 @@
           }
       }
   ```
-- [ ] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StrataNavHostSpec*' --tests '*NavigationHolderSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StrataNavHostSpec*' --tests '*NavigationHolderSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`

@@ -4,6 +4,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertLeftPositionInRootIsEqualTo
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
@@ -12,6 +13,7 @@ import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithTag
@@ -33,6 +35,7 @@ import io.github.nakulov.strata.navigation.TestRoute
 import io.github.nakulov.strata.navigation.command.CommandResult
 import io.github.nakulov.strata.navigation.holder.createDetachedNavigationHolder
 import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
+import io.github.nakulov.strata.navigation.screen.StackBack
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.kotest.matchers.comparables.shouldBeGreaterThan
@@ -362,6 +365,121 @@ class StrataNavHostSpec : BehaviorSpec({
                     events.onShown(label = HOST_FEED_LABEL, count = HOST_SECOND_SHOW)
                 }
                 confirmVerified(logger)
+            }
+        }
+    }
+    given(name = "жест «назад» со второго стека контейнера в корне — без предпросмотра") {
+        excludeRecords {
+            events.equals(any())
+            events.onResult(any())
+            events.onExecuted(any())
+        }
+        `when` {
+            runComposeUiTest {
+                setContent {
+                    HostBackInputEffect(backInput)
+                    StrataNavHost(tabsHolder)
+                }
+                onNodeWithText(HOST_FEED_LABEL).performClick()
+                waitForIdle()
+                backInput.swipe(HOST_HALF_SWIPE)
+                waitForIdle()
+                onAllNodesWithText(HOST_FEED_LABEL).assertCountEquals(HOST_NO_NODES)
+                backInput.back()
+                waitForIdle()
+                onNodeWithText(HOST_FEED_LABEL).assertExists()
+            }
+            then {
+                verifySequence {
+                    events.onShown(label = HOST_FEED_LABEL, count = HOST_FIRST_SHOW)
+                    events.onShown(label = HOST_PROFILE_LABEL, count = HOST_FIRST_SHOW)
+                    events.onShown(label = HOST_FEED_LABEL, count = HOST_SECOND_SHOW)
+                }
+            }
+        }
+    }
+    withGivens(
+        nameFn = { case -> "жест «назад» со второго стека контейнера над главным экраном: ${case.arg1}" },
+        case(
+            arg1 = StackBack.ToStart,
+            arg2 = HOST_NO_NODES,
+            arg3 = HOST_FEED_LABEL,
+        ),
+        case(
+            arg1 = StackBack.Close,
+            arg2 = HOST_ONE_NODE,
+            arg3 = HOST_HOME_LABEL,
+        ),
+    ) { stackBack, previewedHomes, labelAfterBack ->
+        val stackBackHolder = createDetachedNavigationHolder(
+            makeHostStackBackScreens(events, stackBack),
+            TestRoute.Home,
+            logger,
+        )
+        excludeRecords {
+            events.equals(any())
+            events.onResult(any())
+            events.onExecuted(any())
+            events.onViewModelCleared(any())
+        }
+        `when` {
+            runComposeUiTest {
+                setContent {
+                    HostBackInputEffect(backInput)
+                    StrataNavHost(stackBackHolder)
+                }
+                onNodeWithText(HOST_HOME_LABEL).performClick()
+                waitForIdle()
+                onNodeWithText(HOST_FEED_LABEL).performClick()
+                waitForIdle()
+                backInput.swipe(HOST_HALF_SWIPE)
+                waitForIdle()
+                onAllNodesWithText(HOST_HOME_LABEL).assertCountEquals(previewedHomes)
+                backInput.back()
+                waitForIdle()
+                onNodeWithText(labelAfterBack).assertExists()
+            }
+            then {
+                verifySequence {
+                    events.onShown(label = HOST_HOME_LABEL, count = HOST_FIRST_SHOW)
+                    events.onShown(label = HOST_FEED_LABEL, count = HOST_FIRST_SHOW)
+                    events.onShown(label = HOST_PROFILE_LABEL, count = HOST_FIRST_SHOW)
+                    events.onShown(labelAfterBack, count = HOST_SECOND_SHOW)
+                }
+            }
+        }
+    }
+    given(name = "свой обработчик «назад» экрана во втором стеке — раньше возврата на первый стек") {
+        val ownBackHolder = createDetachedNavigationHolder(
+            makeHostOwnBackScreens(events),
+            TestRoute.Home,
+            logger,
+        )
+        excludeRecords {
+            events.equals(any())
+            events.onResult(any())
+            events.onExecuted(any())
+        }
+        `when` {
+            runComposeUiTest {
+                setContent {
+                    HostBackInputEffect(backInput)
+                    StrataNavHost(ownBackHolder)
+                }
+                onNodeWithText(HOST_HOME_LABEL).performClick()
+                waitForIdle()
+                onNodeWithText(HOST_FEED_LABEL).performClick()
+                waitForIdle()
+                backInput.back()
+                waitForIdle()
+            }
+            then {
+                verifySequence {
+                    events.onShown(label = HOST_HOME_LABEL, count = HOST_FIRST_SHOW)
+                    events.onShown(label = HOST_FEED_LABEL, count = HOST_FIRST_SHOW)
+                    events.onShown(label = HOST_PROFILE_LABEL, count = HOST_FIRST_SHOW)
+                    events.onAppBack()
+                }
             }
         }
     }
