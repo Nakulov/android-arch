@@ -18,12 +18,14 @@ import io.github.nakulov.strata.dagger.ksp.entry.EntryReading
 import io.github.nakulov.strata.dagger.ksp.entry.ScreenEntryModel
 import io.github.nakulov.strata.dagger.ksp.entry.ScreenEntryReader
 import io.github.nakulov.strata.dagger.ksp.forgotten.ForgottenClasses
+import io.github.nakulov.strata.dagger.ksp.index.IndexedModules
 import io.github.nakulov.strata.dagger.ksp.index.IndexedScreen
 import io.github.nakulov.strata.dagger.ksp.route.OwnRoutes
 import io.github.nakulov.strata.dagger.ksp.symbol.StrataTypes
 
 private const val STRATA_APP = "io.github.nakulov.strata.dagger.app.StrataApp"
 private const val UNRESOLVED_ENTRY = "Тип в объявлении экрана не найден, поэтому StrataAppModule не создан"
+private const val UNRESOLVED_CONTRACT = "Тип контракта не найден, поэтому StrataAppModule не создан"
 
 internal class ScreenEntryProcessor(
     private val codeGenerator: CodeGenerator,
@@ -43,44 +45,41 @@ internal class ScreenEntryProcessor(
     private val ownScreens = mutableSetOf<IndexedScreen>()
     private var areEntriesRead = false
 
-    // Объявления, из-за которых приложение ещё не собрано.
-    private var blockingEntries = emptyList<KSPropertyDeclaration>()
+    // Объявления, из-за которых приложение ещё не собрано, и сообщение о каждом.
+    private var blockingEntries: Map<out KSAnnotated, String> = emptyMap()
 
     // Возвращает объявления, у которых тип ещё не найден: KSP покажет их на следующем проходе. Тип не появился —
-    // ошибку на исходной строке показывает компилятор. Приложение ждёт вместе с ними: иначе экран в него не попал бы.
+    // ошибку на исходной строке показывает компилятор. Приложение ждёт вместе с ними: иначе экран или контракт в него
+    // не попал бы.
     override fun process(resolver: Resolver): List<KSAnnotated> {
-        val readings = resolver.getSymbolsWithAnnotation(StrataTypes.SCREEN_ENTRY)
-            .filterIsInstance<KSPropertyDeclaration>()
-            .associateWith { property -> reader.read(property) }
-        readings.forEach { (property, reading) -> applyReading(property, reading) }
-        ownRoutes.updateDuplicates(resolver)
-        forgottenClasses.updateInjected(resolver)
-        val unresolved = readings.filterValues { reading -> reading == EntryReading.Unresolved }
-            .keys
-            .toList()
-        val unresolvedContracts = contractEntries.processNew(resolver)
-        areEntriesRead = unresolved.isEmpty()
+        val unresolvedEntries = processEntries(resolver)
+        val unresolved = unresolvedEntries.associateWith { _ -> UNRESOLVED_ENTRY } +
+            contractEntries.processNew(resolver)
+                .associateWith { _ -> UNRESOLVED_CONTRACT }
+        areEntriesRead = unresolvedEntries.isEmpty()
+        if (areEntriesRead) {
+            forgottenClasses.generateFiles()
+        }
         val apps = resolver.getSymbolsWithAnnotation(STRATA_APP)
             .filterIsInstance<KSClassDeclaration>()
             .toList()
-        blockingEntries = if (apps.isEmpty()) emptyList() else unresolved
-        return if (areEntriesRead) {
-            forgottenClasses.generateFiles()
+        blockingEntries = if (apps.isEmpty()) emptyMap() else unresolved
+        return if (unresolved.isEmpty()) {
             appGenerator.generate(
                 resolver,
                 apps,
-                ownScreens,
+                own = IndexedModules(screens = ownScreens, contracts = contractEntries.contracts),
             )
-            unresolvedContracts
+            emptyList()
         } else {
-            unresolved + unresolvedContracts + apps
+            (unresolved.keys + apps).toList()
         }
     }
 
     // Без этой ошибки пользователь увидел бы только сообщение Dagger, что StrataAppModule не найден.
     override fun finish() {
         reportModule()
-        blockingEntries.forEach { property -> logger.error(UNRESOLVED_ENTRY, property) }
+        blockingEntries.forEach { (entry, message) -> logger.error(message, entry) }
     }
 
     // Вместо finish, когда ошибка уже есть: остальные ошибки модуля показываем за ту же сборку.
@@ -95,6 +94,19 @@ internal class ScreenEntryProcessor(
         if (areEntriesRead) {
             forgottenClasses.report()
         }
+    }
+
+    // Создаёт код экранов этого прохода. Возвращает объявления, у которых тип ещё не найден.
+    private fun processEntries(resolver: Resolver): List<KSPropertyDeclaration> {
+        val readings = resolver.getSymbolsWithAnnotation(StrataTypes.SCREEN_ENTRY)
+            .filterIsInstance<KSPropertyDeclaration>()
+            .associateWith { property -> reader.read(property) }
+        readings.forEach { (property, reading) -> applyReading(property, reading) }
+        ownRoutes.updateDuplicates(resolver)
+        forgottenClasses.updateInjected(resolver)
+        return readings.filterValues { reading -> reading == EntryReading.Unresolved }
+            .keys
+            .toList()
     }
 
     private fun applyReading(property: KSPropertyDeclaration, reading: EntryReading) {

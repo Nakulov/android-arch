@@ -20,6 +20,9 @@ class ContractEntriesSpec : BehaviorSpec({
         shouldReturnTest(expected = CONTRACT_MODULE_CODE, options = TestOptions(name = "созданный модуль Dagger")) {
             library.files["CreateOrdersContractModule.kt"]
         }
+        shouldReturnTest(expected = CONTRACT_INDEX_CODE, options = TestOptions(name = "указатель")) {
+            library.files["orders_CreateOrdersContractModule.kt"]
+        }
     }
 
     withGivens(

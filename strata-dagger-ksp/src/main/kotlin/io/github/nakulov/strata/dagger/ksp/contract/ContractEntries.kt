@@ -6,15 +6,21 @@ import com.google.devtools.ksp.processing.KSPLogger
 import com.google.devtools.ksp.processing.Resolver
 import com.google.devtools.ksp.symbol.KSFunctionDeclaration
 import com.squareup.kotlinpoet.ksp.writeTo
+import io.github.nakulov.strata.dagger.ksp.code.createContractIndexFile
+import io.github.nakulov.strata.dagger.ksp.index.IndexedContract
 import io.github.nakulov.strata.dagger.ksp.symbol.StrataTypes
 
-// Контракты самого модуля: для каждого объявления создаёт модуль Dagger.
+// Контракты самого модуля: для каждого объявления создаёт модуль Dagger и указатель.
 internal class ContractEntries(
     private val codeGenerator: CodeGenerator,
     private val logger: KSPLogger,
 ) {
 
+    val contracts: Set<IndexedContract>
+        get() = ownContracts
+
     private val reader = ContractEntryReader()
+    private val ownContracts = mutableSetOf<IndexedContract>()
 
     // Создаёт код объявлений этого прохода. Возвращает те, тип которых ещё не найден: KSP покажет их на следующем.
     fun processNew(resolver: Resolver): List<KSFunctionDeclaration> {
@@ -39,7 +45,20 @@ internal class ContractEntries(
         // aggregating — как у модуля экрана: иначе после правки одного @Component Dagger не увидит созданный модуль.
         val source = requireNotNull(function.containingFile)
         val dependencies = Dependencies(aggregating = true, source)
-        val names = ContractNames(entry.function)
+        val (contractFunction, contract) = entry
+        val names = ContractNames(contractFunction)
+        val ownContract = IndexedContract(
+            module = names.module,
+            contract = contract.toString(),
+            entry = contractFunction.canonicalName,
+        )
+        val indexFile = createContractIndexFile(
+            ownContract.module,
+            ownContract.contract,
+            ownContract.entry,
+        )
         createContractFile(entry, names).writeTo(codeGenerator, dependencies)
+        indexFile.writeTo(codeGenerator, dependencies)
+        ownContracts += ownContract
     }
 }

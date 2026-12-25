@@ -17,20 +17,27 @@ import dagger.Subcomponent
 
 private const val SCREENS = "screens"
 
-// Граф экранов приложения: модуль, который подключает пользователь, и компонент основного стека.
-internal fun createAppFile(packageName: String, screenModules: List<ClassName>): FileSpec {
+// Граф приложения: модуль, который подключает пользователь, и компонент основного стека.
+internal fun createAppFile(
+    packageName: String,
+    screenModules: List<ClassName>,
+    contractModules: List<ClassName>,
+): FileSpec {
     val component = ClassName(packageName, "MainStackComponent")
     return FileSpec.builder(ClassName(packageName, StrataNames.APP_MODULE))
         .addAnnotation(createGeneratedApiOptIn())
-        .addType(createAppModule(component))
+        .addType(createAppModule(component, contractModules))
         .addType(createStackComponent(component, screenModules))
         .build()
 }
 
-private fun createAppModule(component: ClassName): TypeSpec {
+// Контракты — на уровне приложения, а не в компоненте стека: их видят экраны всех стеков.
+private fun createAppModule(component: ClassName, contractModules: List<ClassName>): TypeSpec {
     val module = AnnotationSpec.builder(Module::class)
         .addMember(format = EntryNames.SUBCOMPONENTS_FORMAT, component)
-        .build()
+    if (contractModules.isNotEmpty()) {
+        module.addMember(createModuleList(name = "includes", contractModules))
+    }
     val stackFactory = StrataNames.stackFactory
         .parameterizedBy(StrataNames.mainStack)
     val provideMainStack = FunSpec.builder(name = "provideMainStack")
@@ -45,20 +52,14 @@ private fun createAppModule(component: ClassName): TypeSpec {
         .build()
     return TypeSpec.objectBuilder(StrataNames.APP_MODULE)
         .addModifiers(KModifier.INTERNAL)
-        .addAnnotation(module)
+        .addAnnotation(module.build())
         .addFunction(provideMainStack)
         .build()
 }
 
 // Экраны, собранные руками, лежат в компоненте приложения: Dagger сам складывает их с экранами этого компонента.
 private fun createStackComponent(component: ClassName, screenModules: List<ClassName>): TypeSpec {
-    val screens = listOf(StrataNames.noScreensModule) + screenModules
-    val modules = screens.map { module -> CodeBlock.of(format = "%T::class", module) }
-        .joinToCode(
-            separator = ",\n",
-            prefix = "modules = [\n⇥",
-            suffix = ",\n⇤]",
-        )
+    val modules = createModuleList(name = "modules", modules = listOf(StrataNames.noScreensModule) + screenModules)
     val subcomponent = AnnotationSpec.builder(Subcomponent::class)
         .addMember(modules)
         .build()
@@ -71,4 +72,14 @@ private fun createStackComponent(component: ClassName, screenModules: List<Class
     )
     return stackComponent.addType(createFactory(component, instances = emptyList()))
         .build()
+}
+
+// Аргумент аннотации со списком модулей — по модулю на строку.
+private fun createModuleList(name: String, modules: List<ClassName>): CodeBlock {
+    return modules.map { module -> CodeBlock.of(format = "%T::class", module) }
+        .joinToCode(
+            separator = ",\n",
+            prefix = "$name = [\n⇥",
+            suffix = ",\n⇤]",
+        )
 }

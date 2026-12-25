@@ -36,6 +36,22 @@ internal object CreateOrdersContractBindings {
 }
 """
 
+const val CONTRACT_INDEX_CODE = """@file:OptIn(StrataDaggerGeneratedApi::class)
+
+package io.github.nakulov.strata.dagger.index
+
+import io.github.nakulov.strata.dagger.StrataDaggerGeneratedApi
+import kotlin.OptIn
+import orders.CreateOrdersContractModule
+
+@ContractIndex(
+  module = CreateOrdersContractModule::class,
+  contract = "orders.OrdersContract",
+  entry = "orders.createOrdersContract",
+)
+public object orders_CreateOrdersContractModule
+"""
+
 fun makeInputContract(): String {
     return makeContractComponent(
         contract = "ItemContract",
