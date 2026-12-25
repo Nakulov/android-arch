@@ -4,5 +4,6 @@ package io.github.nakulov.strata.dagger.ksp.symbol
 internal object StrataTypes {
 
     const val VIEW_MODEL = "io.github.nakulov.strata.screen.viewmodel.StrataViewModel"
+    const val INJECTED_SCREEN = "io.github.nakulov.strata.dagger.screen.InjectedScreen"
     const val SCREEN_SCOPE = "io.github.nakulov.strata.dagger.scope.ScreenScope"
 }

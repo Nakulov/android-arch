@@ -10,6 +10,7 @@ import com.squareup.kotlinpoet.TypeSpec
 import dagger.Module
 import dagger.Provides
 import dagger.multibindings.IntoSet
+import io.github.nakulov.strata.dagger.ksp.entry.ScreenContent
 import io.github.nakulov.strata.dagger.ksp.entry.ScreenEntryModel
 
 // Публичный модуль: только его пользователь видит и подключает к своему компоненту.
@@ -49,12 +50,16 @@ private fun createFactoryBody(entry: ScreenEntryModel): CodeBlock {
     // Тип результата компилятор выводит сам: из ResultRoute<…> маршрута.
     val resultArgument = if (entry.isResultRoute) ",·_" else ""
     val paramsArgument = if (entry.params == null) "" else "%entry:M.params(route)"
+    val screen = when (entry.content) {
+        is ScreenContent.Parts -> "%plainScreen:M(%viewModel:T::class,·component.${EntryNames.PARTS}())"
+        is ScreenContent.Custom -> "component.${EntryNames.SCREEN}()"
+    }
     val format = """
         |return·%screen:M<%route:T$resultArgument>(%entry:M.presentation,·%entry:M.transitions)·{·route·->
         |⇥%remember:M(
         |⇥key·=·%key:S,
         |componentSupplier·=·{·${EntryNames.COMPONENTS}.${EntryNames.CREATE}($paramsArgument)·},
-        |screenFunction·=·{·component·->·%plainScreen:M(%viewModel:T::class,·component.${EntryNames.PARTS}())·},
+        |screenFunction·=·{·component·->·$screen·},
         |⇤).Content()
         |⇤}
     """.trimMargin()

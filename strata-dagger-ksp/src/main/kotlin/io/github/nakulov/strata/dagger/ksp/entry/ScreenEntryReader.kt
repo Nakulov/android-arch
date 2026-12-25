@@ -1,5 +1,6 @@
 package io.github.nakulov.strata.dagger.ksp.entry
 
+import com.google.devtools.ksp.isPrivate
 import com.google.devtools.ksp.symbol.KSClassDeclaration
 import com.google.devtools.ksp.symbol.KSPropertyDeclaration
 import com.google.devtools.ksp.symbol.KSType
@@ -13,55 +14,57 @@ import io.github.nakulov.strata.dagger.ksp.symbol.findSuperClass
 import io.github.nakulov.strata.dagger.ksp.symbol.isUnresolved
 
 private const val SCREEN_DECLARATION = "io.github.nakulov.strata.dagger.entry.ScreenDeclaration"
+private const val CUSTOM_SCREEN_DECLARATION = "io.github.nakulov.strata.dagger.entry.CustomScreenDeclaration"
 private const val RESULT_ROUTE = "io.github.nakulov.strata.navigation.ResultRoute"
-private const val NOT_SCREEN_ENTRY =
-    "@ScreenEntry ставится на свойство верхнего уровня со значением createScreenEntry<…>(…)"
+private const val NOT_SCREEN_ENTRY = "@ScreenEntry ставится на свойство верхнего уровня со значением " +
+    "createScreenEntry<…>(…) или createCustomScreenEntry<…>(…)"
+private const val PRIVATE_ENTRY = "Объявление экрана не может быть private: сделай его internal"
 
-// Читает объявление `createScreenEntry<Route, Params, View, ViewModel>(…)` в модель.
+// Маршрут и данные: они есть у обеих форм объявления и стоят первыми.
+private const val COMMON_ARGUMENTS = 2
+
+// Читает объявление экрана в модель: `createScreenEntry<…>(…)` или `createCustomScreenEntry<…>(…)`.
 internal class ScreenEntryReader {
 
-    private val typesReader = ScreenTypesReader()
-    private val mistakes = EntryMistakes()
+    private val contentReaders = mapOf(
+        SCREEN_DECLARATION to PartsContentReader(),
+        CUSTOM_SCREEN_DECLARATION to CustomContentReader(),
+    )
 
     fun read(property: KSPropertyDeclaration): EntryReading {
         val declaration = property.type
             .resolve()
         if (declaration.isUnresolved()) return EntryReading.Unresolved
-        if (!isScreenDeclaration(declaration)) return EntryReading.Rejected(messages = listOf(NOT_SCREEN_ENTRY))
-        // Порядок — как в ScreenDeclaration: маршрут, данные, View, ViewModel.
+        val contentReader = contentReaders[getQualifiedName(declaration)]
+            ?: return EntryReading.Rejected(messages = listOf(NOT_SCREEN_ENTRY))
+        // Порядок — как в классах объявлений: маршрут, данные, содержимое экрана.
         val arguments = declaration.arguments
             .map { argument -> requireNotNull(argument.type).resolve() }
-        val view = arguments[2].expandAlias()
-        val viewModel = arguments.last()
-            .expandAlias()
-        if (property.parentDeclaration != null) return createRejected(listOf(NOT_SCREEN_ENTRY), viewModel)
-        val types = typesReader.read(view, viewModel) ?: return EntryReading.Unresolved
-        val messages = mistakes.find(
-            property = property,
-            view = view,
-            viewModel = viewModel,
-            types = types,
-        )
+        val reading = contentReader.read(arguments.drop(COMMON_ARGUMENTS)) ?: return EntryReading.Unresolved
+        val content = reading.content
+        val messages = findMessages(property, reading)
         return if (messages.isEmpty()) {
             val entry = createModel(
                 property,
                 arguments,
-                types.router,
+                content,
             )
             EntryReading.Ready(entry = entry)
         } else {
-            createRejected(messages, viewModel)
+            EntryReading.Rejected(messages = messages, viewModel = content.viewModel)
         }
     }
 
-    private fun createRejected(messages: List<String>, viewModel: KSType): EntryReading {
-        return EntryReading.Rejected(messages = messages, viewModel = viewModel.toClassName())
+    private fun findMessages(property: KSPropertyDeclaration, reading: ContentReading): List<String> {
+        if (property.parentDeclaration != null) return listOf(NOT_SCREEN_ENTRY)
+        val privateMessage = PRIVATE_ENTRY.takeIf { _ -> property.isPrivate() }
+        return listOfNotNull(privateMessage) + reading.messages
     }
 
     private fun createModel(
         property: KSPropertyDeclaration,
         arguments: List<KSType>,
-        router: KSType,
+        content: ScreenContent,
     ): ScreenEntryModel {
         val route = arguments.first()
             .expandAlias()
@@ -71,11 +74,7 @@ internal class ScreenEntryReader {
             route = route.toTypeName(),
             isResultRoute = (route.declaration as KSClassDeclaration).findSuperClass(RESULT_ROUTE) != null,
             routeEntry = RouteEntry(route = route.toClassName(), entry = name.canonicalName),
-            view = arguments[2].toTypeName(),
-            viewModel = arguments.last()
-                .expandAlias()
-                .toClassName(),
-            router = router.toTypeName(),
+            content = content,
             params = arguments[1].toTypeName()
                 .takeIf { type -> type != UNIT },
         )
@@ -87,9 +86,9 @@ internal class ScreenEntryReader {
         return MemberName(packageName.asString(), simpleName.asString())
     }
 
-    private fun isScreenDeclaration(type: KSType): Boolean {
+    private fun getQualifiedName(type: KSType): String? {
         return type.declaration
             .qualifiedName
-            ?.asString() == SCREEN_DECLARATION
+            ?.asString()
     }
 }

@@ -19,6 +19,7 @@ internal class EntryNames(
         // Функции созданных компонентов и их фабрик: объявляются в одном файле созданного кода, вызываются в другом.
         const val CREATE = "create"
         const val PARTS = "parts"
+        const val SCREEN = "screen"
         const val ROUTER = "router"
 
         // Аннотация модуля, который объявляет созданный компонент.

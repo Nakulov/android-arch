@@ -1,19 +1,14 @@
 package io.github.nakulov.strata.dagger.ksp.entry
 
-import com.google.devtools.ksp.isPrivate
-import com.google.devtools.ksp.symbol.KSPropertyDeclaration
 import com.google.devtools.ksp.symbol.KSType
 import com.squareup.kotlinpoet.ksp.toTypeName
 import io.github.nakulov.strata.dagger.ksp.symbol.StrataTypes
 import io.github.nakulov.strata.dagger.ksp.symbol.hasAnnotation
 
-private const val PRIVATE_ENTRY = "Объявление экрана не может быть private: сделай его internal"
-
-// Находит ошибки объявления, все типы которого известны.
+// Находит ошибки в View и ViewModel объявления, все типы которого известны.
 internal class EntryMistakes {
 
     fun find(
-        property: KSPropertyDeclaration,
         view: KSType,
         viewModel: KSType,
         types: ScreenTypes,
@@ -22,7 +17,6 @@ internal class EntryMistakes {
         val viewName = getSimpleName(view)
         val viewClass = view.declaration
         return listOfNotNull(
-            PRIVATE_ENTRY.takeIf { _ -> property.isPrivate() },
             "$viewName не подходит к ${getSimpleName(viewModel)}: ${differences.joinToString()}"
                 .takeIf { _ -> differences.isNotEmpty() },
             "Убери @ScreenScope с $viewName: View переживёт поворот и останется со старыми данными"
