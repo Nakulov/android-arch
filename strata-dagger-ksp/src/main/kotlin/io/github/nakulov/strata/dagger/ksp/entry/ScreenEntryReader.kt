@@ -4,6 +4,7 @@ import com.google.devtools.ksp.isPrivate
 import com.google.devtools.ksp.symbol.KSClassDeclaration
 import com.google.devtools.ksp.symbol.KSPropertyDeclaration
 import com.google.devtools.ksp.symbol.KSType
+import com.squareup.kotlinpoet.ClassName
 import com.squareup.kotlinpoet.MemberName
 import com.squareup.kotlinpoet.UNIT
 import com.squareup.kotlinpoet.ksp.toClassName
@@ -27,6 +28,7 @@ private const val COMMON_ARGUMENTS = 2
 // Читает объявление экрана в модель: `createScreenEntry<…>(…)` или `createCustomScreenEntry<…>(…)`.
 internal class ScreenEntryReader {
 
+    private val modulesReader = EntryModulesReader()
     private val contentReaders = mapOf(
         SCREEN_DECLARATION to PartsContentReader(),
         CUSTOM_SCREEN_DECLARATION to CustomContentReader(),
@@ -42,17 +44,18 @@ internal class ScreenEntryReader {
         val arguments = declaration.arguments
             .map { argument -> requireNotNull(argument.type).resolve() }
         val reading = contentReader.read(arguments.drop(COMMON_ARGUMENTS)) ?: return EntryReading.Unresolved
-        val content = reading.content
+        val modules = modulesReader.read(property) ?: return EntryReading.Unresolved
         val messages = findMessages(property, reading)
         return if (messages.isEmpty()) {
             val entry = createModel(
-                property,
-                arguments,
-                content,
+                property = property,
+                arguments = arguments,
+                content = reading.content,
+                modules = modules,
             )
             EntryReading.Ready(entry = entry)
         } else {
-            EntryReading.Rejected(messages = messages, content = content)
+            EntryReading.Rejected(messages = messages, content = reading.content)
         }
     }
 
@@ -66,6 +69,7 @@ internal class ScreenEntryReader {
         property: KSPropertyDeclaration,
         arguments: List<KSType>,
         content: ScreenContent,
+        modules: List<ClassName>,
     ): ScreenEntryModel {
         val route = arguments.first()
             .expandAlias()
@@ -76,6 +80,7 @@ internal class ScreenEntryReader {
             isResultRoute = (route.declaration as KSClassDeclaration).findSuperClass(RESULT_ROUTE) != null,
             routeEntry = RouteEntry(route = route.toClassName(), entry = name.canonicalName),
             content = content,
+            modules = modules,
             params = arguments[1].toTypeName()
                 .takeIf { type -> type != UNIT },
         )

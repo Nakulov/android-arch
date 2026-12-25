@@ -19,8 +19,8 @@ import io.github.nakulov.strata.dagger.ksp.entry.ScreenEntryReader
 import io.github.nakulov.strata.dagger.ksp.forgotten.ForgottenClasses
 import io.github.nakulov.strata.dagger.ksp.index.IndexedScreen
 import io.github.nakulov.strata.dagger.ksp.route.OwnRoutes
+import io.github.nakulov.strata.dagger.ksp.symbol.StrataTypes
 
-private const val SCREEN_ENTRY = "io.github.nakulov.strata.dagger.entry.ScreenEntry"
 private const val STRATA_APP = "io.github.nakulov.strata.dagger.app.StrataApp"
 private const val UNRESOLVED_ENTRY = "Тип в объявлении экрана не найден, поэтому StrataAppModule не создан"
 
@@ -47,7 +47,7 @@ internal class ScreenEntryProcessor(
     // Возвращает объявления, у которых тип ещё не найден: KSP покажет их на следующем проходе. Тип не появился —
     // ошибку на исходной строке показывает компилятор. Приложение ждёт вместе с ними: иначе экран в него не попал бы.
     override fun process(resolver: Resolver): List<KSAnnotated> {
-        val readings = resolver.getSymbolsWithAnnotation(SCREEN_ENTRY)
+        val readings = resolver.getSymbolsWithAnnotation(StrataTypes.SCREEN_ENTRY)
             .filterIsInstance<KSPropertyDeclaration>()
             .associateWith { property -> reader.read(property) }
         readings.forEach { (property, reading) -> applyReading(property, reading) }

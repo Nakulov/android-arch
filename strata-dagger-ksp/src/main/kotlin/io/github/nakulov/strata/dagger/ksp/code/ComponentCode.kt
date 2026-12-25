@@ -2,12 +2,14 @@ package io.github.nakulov.strata.dagger.ksp.code
 
 import com.squareup.kotlinpoet.AnnotationSpec
 import com.squareup.kotlinpoet.ClassName
+import com.squareup.kotlinpoet.CodeBlock
 import com.squareup.kotlinpoet.FunSpec
 import com.squareup.kotlinpoet.KModifier
 import com.squareup.kotlinpoet.ParameterSpec
 import com.squareup.kotlinpoet.ParameterizedTypeName.Companion.parameterizedBy
 import com.squareup.kotlinpoet.TypeName
 import com.squareup.kotlinpoet.TypeSpec
+import com.squareup.kotlinpoet.joinToCode
 import dagger.BindsInstance
 import dagger.Subcomponent
 import io.github.nakulov.strata.dagger.ksp.entry.ScreenContent
@@ -20,8 +22,11 @@ internal fun createComponent(entry: ScreenEntryModel, names: EntryNames): TypeSp
     } else {
         names.routerBindings
     }
+    val modules = (listOf(routerModule) + entry.modules)
+        .map { module -> CodeBlock.of(format = "%T::class", module) }
+        .joinToCode(prefix = "modules = [", suffix = "]")
     val subcomponent = AnnotationSpec.builder(Subcomponent::class)
-        .addMember(format = "modules = [%T::class]", routerModule)
+        .addMember(modules)
         .build()
     val params = entry.params
     val instances = listOfNotNull(params?.let { type -> "params" to type })
