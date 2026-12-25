@@ -134,9 +134,9 @@
   - [x] Задача 7: `scope.stacks` и `scope.activeStack`
   - [x] Приёмка
 - PR 6: Контейнер с одним стеком регистрируется первым экраном
-  - [ ] Задача 8: Формы `startRouteFunction`
-  - [ ] Задача 9: Мастер на `startRouteFunction`
-  - [ ] Приёмка
+  - [x] Задача 8: Формы `startRouteFunction`
+  - [x] Задача 9: Мастер на `startRouteFunction`
+  - [x] Приёмка
 - PR 7: Контейнер с несколькими стеками регистрируется через `stacksFunction`
   - [ ] Задача 10: Текст ошибки о пустых стеках
   - [ ] Задача 11: `stacksFunction`
@@ -881,7 +881,7 @@
 - Изменить: `navTest/screen/ScreenSpecData.kt`, `navDesktop/screen/ContainerBuilderSpec.kt` — новые случаи
 - Изменить: остальные данные спек, где у контейнера один стек, — таблица шага 1
 
-- [ ] 1. Тест: переход форм с одним стеком; первый экран получает поле маршрута; контейнер без результата
+- [x] 1. Тест: переход форм с одним стеком; первый экран получает поле маршрута; контейнер без результата
 
   `ScreenSpecData.kt` — `makeFlowContainer` и `makeSlotContainer` переходят на новую форму, две функции добавляются:
   ```kotlin
@@ -937,7 +937,7 @@
   | `StrataNavHostSpecData.kt:406-408,428-430`, `saving/RememberContainerStatesSpecData.kt:77-79` | `tabsFunction = { route ->` / `listOf(TestRoute.Item(id = route.itemId))` / `},` | `startRouteFunction = { route -> TestRoute.Item(id = route.itemId) },` |
 
   Строка `LocalRoutesAboveSpecData.kt:26` после замены остаётся одной: она короче 120.
-- [ ] 2. Минимальный код: в `ContainerBuilder.kt` — фраза `Мастер — контейнер с одной вкладкой.` в KDoc первой функции удаляется, в конец файла:
+- [x] 2. Минимальный код: в `ContainerBuilder.kt` — фраза `Мастер — контейнер с одной вкладкой.` в KDoc первой функции удаляется, в конец файла:
   ```kotlin
 
   /**
@@ -1007,24 +1007,24 @@
       )
   }
   ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`, дампы без изменений
-- [ ] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ContainerBuilderSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-navigation:check :strata-navigation-adaptive:check --parallel` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`, дампы без изменений
+- [x] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ContainerBuilderSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-navigation:check :strata-navigation-adaptive:check --parallel` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 9: Мастер на `startRouteFunction`
 - Изменить: `sample/wizard/src/commonMain/kotlin/io/github/nakulov/strata/sample/wizard/WizardScreens.kt:69`
 
-- [ ] 1. Тест: новый не нужен — `WizardScreensSpec` уже проверяет первый шаг, результат и жест
-- [ ] 2. Минимальный код: `tabsFunction = { _ -> listOf(steps.first()) },` → `startRouteFunction = { _ -> steps.first() },`
-- [ ] 3. Запустить `./gradlew :sample:wizard:desktopTest --tests '*WizardScreensSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит
+- [x] 1. Тест: новый не нужен — `WizardScreensSpec` уже проверяет первый шаг, результат и жест
+- [x] 2. Минимальный код: `tabsFunction = { _ -> listOf(steps.first()) },` → `startRouteFunction = { _ -> steps.first() },`
+- [x] 3. Запустить `./gradlew :sample:wizard:desktopTest --tests '*WizardScreensSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:wizard:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: мастер зарегистрирован через `startRouteFunction`
-- [ ] Крайние случаи обработаны: обе формы, с результатом и без, — в `ContainerBuilderSpec`
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: мастер зарегистрирован через `startRouteFunction`
+- [x] Крайние случаи обработаны: обе формы, с результатом и без, — в `ContainerBuilderSpec`
 
 ## PR 7: Контейнер с несколькими стеками регистрируется через `stacksFunction`
 **Объём:** 5 файлов `nav/`, `StrataContainerScreen.kt` (KDoc), 8 файлов спек и данных, 2 семпла; ≈ 16 файлов
