@@ -26,7 +26,11 @@ import kotlinx.coroutines.flow.StateFlow
  *     override fun Content(scope: ContainerScope, state: HomeViewState, actions: HomeActions) {
  *         Column {
  *             Box(modifier = Modifier.weight(weight = 1f)) { scope.Content() }
- *             HomeTabs(scope.stacks, scope.activeStack, tabConsumer = { tab -> actions.selectTab(tab) })
+ *             HomeTabs(
+ *                 scope.stacks,
+ *                 scope.activeStack,
+ *                 tabConsumer = { tab -> actions.selectTab(tab) },
+ *             )
  *         }
  *     }
  * }

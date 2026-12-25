@@ -28,7 +28,8 @@ internal class ContainerShell(
         val outerRegistryOwner = LocalSavedStateRegistryOwner.current
         val scope = ContainerScope(
             containerId = containerId,
-            stacks = container.stacks.map { stack -> stack.startRoute },
+            stacks = container.stacks
+                .map { stack -> stack.startRoute },
             activeStack = container.activeStack,
             shownRoutes = shownRoutes,
             contentAction = {
