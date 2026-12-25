@@ -4,7 +4,6 @@ import androidx.compose.runtime.Composable
 import androidx.navigation3.scene.NavigationBackHandler
 import androidx.navigation3.scene.SceneInfo
 import androidx.navigation3.scene.SceneState
-import androidx.navigation3.scene.rememberNavigationEventState
 import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.NavigationEventState
@@ -13,15 +12,15 @@ import io.github.nakulov.strata.navigation.Route
 import io.github.nakulov.strata.navigation.holder.NavigationHolder
 import io.github.nakulov.strata.navigation.tree.NavigationState
 
-// Подключает «назад» хоста и отдаёт состояние жеста для NavDisplay. Сильнее тот обработчик, который добавлен позже,
-// поэтому порядок важен: обработчик Nav3, за ним — без предпросмотра, а обработчики экранов NavDisplay добавит после.
+// Сильнее тот обработчик, который добавлен позже, поэтому порядок важен: обработчик Nav3, за ним — без предпросмотра,
+// а обработчики экранов NavDisplay добавит после. Вызывается до NavDisplay.
 @Composable
-internal fun rememberHostBackState(
+internal fun HostBackHandlers(
     holder: NavigationHolder,
     state: NavigationState,
     sceneState: SceneState<Route>,
-): NavigationEventState<SceneInfo<Route>> {
-    val sceneEventState = rememberNavigationEventState(sceneState)
+    sceneEventState: NavigationEventState<SceneInfo<Route>>,
+) {
     NavigationBackHandler(
         sceneState,
         sceneEventState,
@@ -33,5 +32,4 @@ internal fun rememberHostBackState(
         isBackEnabled = holder.isBackWithoutPreview(state),
         onBackCompleted = { holder.back() },
     )
-    return sceneEventState
 }

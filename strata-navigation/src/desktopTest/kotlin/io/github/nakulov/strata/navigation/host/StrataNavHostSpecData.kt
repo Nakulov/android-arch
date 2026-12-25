@@ -167,7 +167,7 @@ fun makeOwnDialogScreens(events: HostEvents, itemTransitions: StrataTransitions)
 fun makeOwnTabsScreens(events: HostEvents, tabTransitions: StrataTransitions): Screens {
     return Screens(
         setOf(
-            makeHostTabsContainer(),
+            makeHostTabsContainer(StackBack.ToStart),
             makeOwnFeedScreen(events, tabTransitions),
             makeOwnProfileScreen(events, tabTransitions),
         ),
@@ -312,21 +312,9 @@ fun makeHostComposeDialogScreens(events: HostEvents): Screens {
 fun makeHostTabsScreens(events: HostEvents): Screens {
     return Screens(
         setOf(
-            makeHostTabsContainer(),
-            screen<TestRoute.Feed> { _ ->
-                RouteTestScreen(
-                    HOST_FEED_LABEL,
-                    makeSelectStackCommand(TestRoute.Profile),
-                    events,
-                )
-            },
-            screen<TestRoute.Profile> { _ ->
-                RouteTestScreen(
-                    HOST_PROFILE_LABEL,
-                    makeSelectStackCommand(TestRoute.Feed),
-                    events,
-                )
-            },
+            makeHostTabsContainer(StackBack.ToStart),
+            makeHostFeedScreen(events),
+            makeHostProfileScreen(events),
         ),
     )
 }
@@ -336,15 +324,9 @@ fun makeHostStackBackScreens(events: HostEvents, stackBack: StackBack): Screens 
     return Screens(
         setOf(
             makeStackBackHomeScreen(events),
-            makeStackBackContainer(stackBack),
-            makeStackBackFeedScreen(events),
-            screen<TestRoute.Profile> { _ ->
-                RouteTestScreen(
-                    HOST_PROFILE_LABEL,
-                    makeSelectStackCommand(TestRoute.Feed),
-                    events,
-                )
-            },
+            makeHostTabsContainer(stackBack),
+            makeHostFeedScreen(events),
+            makeHostProfileScreen(events),
         ),
     )
 }
@@ -354,8 +336,8 @@ fun makeHostOwnBackScreens(events: HostEvents): Screens {
     return Screens(
         setOf(
             makeStackBackHomeScreen(events),
-            makeStackBackContainer(StackBack.ToStart),
-            makeStackBackFeedScreen(events),
+            makeHostTabsContainer(StackBack.ToStart),
+            makeHostFeedScreen(events),
             screen<TestRoute.Profile> { _ ->
                 AppBackHandler(events)
                 RouteTestScreen(
@@ -378,7 +360,7 @@ private fun makeStackBackHomeScreen(events: HostEvents): ScreenFactory<TestRoute
     }
 }
 
-private fun makeStackBackFeedScreen(events: HostEvents): ScreenFactory<TestRoute.Feed> {
+private fun makeHostFeedScreen(events: HostEvents): ScreenFactory<TestRoute.Feed> {
     return screen<TestRoute.Feed> { _ ->
         RouteTestScreen(
             HOST_FEED_LABEL,
@@ -388,11 +370,14 @@ private fun makeStackBackFeedScreen(events: HostEvents): ScreenFactory<TestRoute
     }
 }
 
-private fun makeStackBackContainer(stackBack: StackBack): ScreenFactory<TestRoute.Tabs> {
-    return container<TestRoute.Tabs>(
-        stacksFunction = { _ -> listOf(TestRoute.Feed, TestRoute.Profile) },
-        stackBack = stackBack,
-    ) { _, scope -> scope.Content() }
+private fun makeHostProfileScreen(events: HostEvents): ScreenFactory<TestRoute.Profile> {
+    return screen<TestRoute.Profile> { _ ->
+        RouteTestScreen(
+            HOST_PROFILE_LABEL,
+            makeSelectStackCommand(TestRoute.Feed),
+            events,
+        )
+    }
 }
 
 // Вкладки в оболочке: лента открывает вложенный контейнер, профиль — диалог; оболочка по клику выбирает профиль.
@@ -542,10 +527,11 @@ private fun makeSelectStackCommand(stack: TestRoute): NavigationCommand {
     return NavigationCommand.OnParent(command = NavigationCommand.SelectStack(stack = stack))
 }
 
-private fun makeHostTabsContainer(): ScreenFactory<TestRoute.Tabs> {
-    return container<TestRoute.Tabs>(stacksFunction = { _ -> listOf(TestRoute.Feed, TestRoute.Profile) }) { _, scope ->
-        scope.Content()
-    }
+private fun makeHostTabsContainer(stackBack: StackBack): ScreenFactory<TestRoute.Tabs> {
+    return container<TestRoute.Tabs>(
+        stacksFunction = { _ -> listOf(TestRoute.Feed, TestRoute.Profile) },
+        stackBack = stackBack,
+    ) { _, scope -> scope.Content() }
 }
 
 private fun makeHostFade(): ContentTransform {

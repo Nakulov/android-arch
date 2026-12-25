@@ -10,6 +10,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.navigation3.scene.SceneStrategy
+import androidx.navigation3.scene.rememberNavigationEventState
 import androidx.navigation3.ui.NavDisplay
 import io.github.nakulov.strata.navigation.Route
 import io.github.nakulov.strata.navigation.holder.NavigationHolder
@@ -64,10 +65,12 @@ public fun StrataNavHost(
         sceneStrategies,
         onBackAction = { holder.back() },
     )
-    val sceneEventState = rememberHostBackState(
-        holder,
-        state,
-        sceneState,
+    val sceneEventState = rememberNavigationEventState(sceneState)
+    HostBackHandlers(
+        holder = holder,
+        state = state,
+        sceneState = sceneState,
+        sceneEventState = sceneEventState,
     )
     val hostLifecycleOwner = LocalLifecycleOwner.current
     // SharedTransitionScope без своего layout: модификатор хоста остаётся у NavDisplay. В NavDisplay область не
