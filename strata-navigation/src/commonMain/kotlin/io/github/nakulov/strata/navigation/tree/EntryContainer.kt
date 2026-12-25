@@ -4,7 +4,7 @@ import io.github.nakulov.strata.navigation.Route
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
-private const val UNKNOWN_STACK = "Вкладки нет в контейнере: "
+private const val UNKNOWN_STACK = "Стека нет в контейнере: "
 
 /**
  * Стеки контейнера: экрана, внутри которого открываются другие экраны.

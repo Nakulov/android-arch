@@ -14,11 +14,11 @@ fun makeFeedRootState(): NavigationState {
 }
 
 internal fun makeFeedAddress(): StackAddress {
-    return StackAddress.Tab(containerId = TABS_ID, tab = TestRoute.Feed)
+    return StackAddress.Container(containerId = TABS_ID, startRoute = TestRoute.Feed)
 }
 
 internal fun makeProfileAddress(): StackAddress {
-    return StackAddress.Tab(containerId = TABS_ID, tab = TestRoute.Profile)
+    return StackAddress.Container(containerId = TABS_ID, startRoute = TestRoute.Profile)
 }
 
 internal fun makeRootLocation(isTopmost: Boolean): EntryLocation {

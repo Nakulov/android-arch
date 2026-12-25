@@ -50,7 +50,7 @@ public data class NavigationState(
         return when (address) {
             is StackAddress.Root -> null
 
-            is StackAddress.Tab -> findLocation(address.containerId)
+            is StackAddress.Container -> findLocation(address.containerId)
                 ?.address
         }
     }
@@ -59,8 +59,8 @@ public data class NavigationState(
         return when (address) {
             is StackAddress.Root -> root
 
-            is StackAddress.Tab -> requireContainer(address.containerId)
-                .requireStack(address.tab)
+            is StackAddress.Container -> requireContainer(address.containerId)
+                .requireStack(address.startRoute)
                 .entries
         }
     }
@@ -69,9 +69,9 @@ public data class NavigationState(
         return when (address) {
             is StackAddress.Root -> copy(root = entries)
 
-            is StackAddress.Tab -> {
+            is StackAddress.Container -> {
                 val container = requireContainer(address.containerId)
-                    .withStackEntries(address.tab, entries)
+                    .withStackEntries(address.startRoute, entries)
                 withEntry(address.containerId) { entry -> entry.copy(container = container) }
             }
         }

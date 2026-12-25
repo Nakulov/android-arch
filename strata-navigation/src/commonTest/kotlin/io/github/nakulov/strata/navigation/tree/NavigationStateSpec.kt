@@ -146,9 +146,9 @@ class NavigationStateSpec : BehaviorSpec({
         NavigationState(root = emptyList())
     }
     shouldThrowExactlyTest<IllegalStateException> {
-        state.getStack(StackAddress.Tab(containerId = MISSING_ID, tab = TestRoute.Feed))
+        state.getStack(StackAddress.Container(containerId = MISSING_ID, startRoute = TestRoute.Feed))
     }
     shouldThrowExactlyTest<IllegalArgumentException> {
-        state.getStack(StackAddress.Tab(containerId = TABS_ID, tab = TestRoute.Home))
+        state.getStack(StackAddress.Container(containerId = TABS_ID, startRoute = TestRoute.Home))
     }
 })
