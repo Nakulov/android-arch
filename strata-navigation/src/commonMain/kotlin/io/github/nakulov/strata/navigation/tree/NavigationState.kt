@@ -25,7 +25,7 @@ private const val ENTRY_GONE = "Записи нет в дереве: "
 public data class NavigationState(
     @SerialName("root")
     public val root: List<StackEntry>,
-    @SerialName("host_result")
+    @SerialName("hostResult")
     public val hostResult: NavigationResult? = null,
 ) {
 

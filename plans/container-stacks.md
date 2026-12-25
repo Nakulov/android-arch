@@ -118,7 +118,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: Сохранённое дерево пишется новыми ключами
   - [x] Задача 1: Ключи стеков контейнера
-  - [ ] Задача 2: Ключи результата и открывшего
+  - [x] Задача 2: Ключи результата и открывшего
   - [ ] Приёмка
 - PR 2: Дерево навигации называет стеки стеками
   - [ ] Задача 3: `ContainerStack` и поля `EntryContainer`
@@ -277,7 +277,7 @@
 - Изменить: `nav/tree/NavigationState.kt:28`, `nav/tree/StackEntry.kt:30` — ключи
 - Изменить: `strata-navigation/src/commonTest/resources/codec/{opener_state,host_result_state}.json` — образцы
 
-- [ ] 1. Падающий тест: образцы с новыми ключами
+- [x] 1. Падающий тест: образцы с новыми ключами
 
   `opener_state.json` — целиком:
   ```json
@@ -300,11 +300,11 @@
   }
   ```
   `host_result_state.json` — `"host_result": {` → `"hostResult": {`
-- [ ] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationStateCodecSpec*'` — падает: `Encountered an unknown key 'openerId'` и `Encountered an unknown key 'hostResult'`
-- [ ] 3. Минимальный код: `NavigationState.kt` — `@SerialName("host_result")` → `@SerialName("hostResult")`; `StackEntry.kt` — `@SerialName("opener_id")` → `@SerialName("openerId")`
-- [ ] 4. Запустить команду шага 2 — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*NavigationStateCodecSpec*'` — падает: `Encountered an unknown key 'openerId'` и `Encountered an unknown key 'hostResult'`
+- [x] 3. Минимальный код: `NavigationState.kt` — `@SerialName("host_result")` → `@SerialName("hostResult")`; `StackEntry.kt` — `@SerialName("opener_id")` → `@SerialName("openerId")`
+- [x] 4. Запустить команду шага 2 — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
