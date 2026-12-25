@@ -22,7 +22,7 @@ class TabsRouterSpec : BehaviorSpec({
         `when` {
             router.onNavigation(TabsNavigation.SelectTab(tab = TabsRoute))
             then {
-                navigator.commands shouldBe listOf(NavigationCommand.SelectTab(tab = TabsRoute))
+                navigator.commands shouldBe listOf(NavigationCommand.SelectStack(stack = TabsRoute))
             }
         }
     }

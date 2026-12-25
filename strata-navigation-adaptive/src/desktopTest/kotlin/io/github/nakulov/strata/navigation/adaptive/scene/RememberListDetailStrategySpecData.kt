@@ -70,7 +70,7 @@ internal fun makeOpenLetterAndSettings(): NavigationCommand.StackCommand {
 internal fun makeOpenLetterAndSettingsInArchive(): NavigationCommand.StackCommand {
     return NavigationCommand.Sequence(
         commands = listOf(
-            NavigationCommand.SelectTab(tab = PaneTestRoute.Archive),
+            NavigationCommand.SelectStack(stack = PaneTestRoute.Archive),
             NavigationCommand.OnChild(command = makeOpenLetterAndSettings()),
         ),
     )

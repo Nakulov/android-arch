@@ -59,11 +59,11 @@ fun makeOpenInnerInTabCommand(): NavigationCommand.StackCommand {
 }
 
 fun makeSelectFeedCommand(): NavigationCommand.StackCommand {
-    return NavigationCommand.SelectTab(tab = TestRoute.Feed)
+    return NavigationCommand.SelectStack(stack = TestRoute.Feed)
 }
 
 fun makeSelectProfileCommand(): NavigationCommand.StackCommand {
-    return NavigationCommand.SelectTab(tab = TestRoute.Profile)
+    return NavigationCommand.SelectStack(stack = TestRoute.Profile)
 }
 
 private fun makeOuterContainer(): ScreenFactory<TestRoute.Tabs> {

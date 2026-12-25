@@ -161,7 +161,7 @@ fun makePopThenOnParentSequence(): NavigationCommand.StackCommand {
     )
 }
 
-// Контейнер с лентой и профилем, активен профиль: дерево после SelectTab(Profile).
+// Контейнер с лентой и профилем, активен профиль: дерево после SelectStack(Profile).
 fun makeProfileTreeState(): NavigationState {
     val tabs = StackEntry(
         id = TABS_ID,
@@ -199,7 +199,7 @@ internal fun makeBackgroundFeedTarget(): StackTarget {
 fun makeSelectProfileThenStepSequence(): NavigationCommand.StackCommand {
     return NavigationCommand.Sequence(
         commands = listOf(
-            NavigationCommand.SelectTab(tab = TestRoute.Profile),
+            NavigationCommand.SelectStack(stack = TestRoute.Profile),
             NavigationCommand.OnChild(command = NavigationCommand.Push(route = TestRoute.Picker)),
         ),
     )

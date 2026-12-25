@@ -10,8 +10,8 @@ import io.github.nakulov.strata.navigation.command.NavigationCommand
  * Экран берёт свой [Navigator] из `LocalNavigator`. Команды от имени приложения отправляет [NavigationHolder].
  *
  * ### Как работает
- * Обычная команда принимается, пока экран на вершине своего стека. Фоновая вкладка команды принимает, экран под
- * диалогом — нет. [NavigationCommand.OnSelf] и [NavigationCommand.OnTop] принимаются и от экрана под другими.
+ * Обычная команда принимается, пока экран на вершине своего стека. Экран фонового стека команды принимает, экран
+ * под диалогом — нет. [NavigationCommand.OnSelf] и [NavigationCommand.OnTop] принимаются и от экрана под другими.
  */
 public fun interface Navigator {
 
@@ -21,7 +21,7 @@ public fun interface Navigator {
      * @param command команда
      * @return выполнена ли команда
      * @throws IllegalStateException если команде не подходит стек: например, `OnParent` в корневом стеке
-     * @throws IllegalArgumentException если `NewStack` пуст или вкладки нет в контейнере
+     * @throws IllegalArgumentException если `NewStack` пуст или стека нет в контейнере
      */
     public fun execute(command: NavigationCommand): CommandResult
 }

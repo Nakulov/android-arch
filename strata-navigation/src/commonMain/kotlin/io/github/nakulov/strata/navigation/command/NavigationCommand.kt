@@ -109,7 +109,7 @@ public sealed interface NavigationCommand {
     ) : StackCommand
 
     /**
-     * Применяет команду к корневому стеку. Так открывают экран на всё окно поверх вкладок.
+     * Применяет команду к корневому стеку. Так открывают экран на всё окно, поверх контейнера.
      *
      * @property command команда для корневого стека
      */
@@ -118,36 +118,37 @@ public sealed interface NavigationCommand {
     ) : StackCommand
 
     /**
-     * Применяет команду к активной вкладке контейнера, который лежит на вершине стека. Если на вершине не контейнер —
+     * Применяет команду к активному стеку контейнера, который лежит на вершине стека. Если на вершине не контейнер —
      * ошибка [IllegalStateException].
      *
      * ### Пример
      * ```
      * NavigationCommand.Sequence(
      *     commands = listOf(
-     *         NavigationCommand.SelectTab(tab = SearchRoute),
+     *         NavigationCommand.SelectStack(stack = SearchRoute),
      *         NavigationCommand.OnChild(NavigationCommand.Push(route = FoundItemRoute(id = 7))),
      *     ),
      * )
      * ```
      *
-     * @property command команда для стека активной вкладки
+     * @property command команда для активного стека контейнера
      */
     public data class OnChild(
         public val command: StackCommand,
     ) : StackCommand
 
     /**
-     * Показывает вкладку контейнера, который лежит на вершине стека. Если вкладка уже показана, закрывает в ней всё до
+     * Показывает стек контейнера, который лежит на вершине стека. Если этот стек уже показан, закрывает в нём всё до
      * первого экрана.
      *
-     * На вершине не контейнер — ошибка [IllegalStateException]. Вкладки нет в контейнере — ошибка
+     * На вершине не контейнер — ошибка [IllegalStateException]. Стека нет в контейнере — ошибка
      * [IllegalArgumentException].
      *
-     * @property tab маршрут вкладки из списка, с которым контейнер зарегистрирован
+     * @property stack маршрут, с которым стек создан при открытии контейнера. Он прежний, даже если первый экран
+     * стека заменён командой [Replace]
      */
-    public data class SelectTab(
-        public val tab: Route,
+    public data class SelectStack(
+        public val stack: Route,
     ) : StackCommand
 
     /**

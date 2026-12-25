@@ -196,7 +196,7 @@ private fun makeOwnFlowContainer(flowTransitions: StrataTransitions): ScreenFact
         ContainerTestShell(
             scope = scope,
             tag = HOST_INNER_SHELL_TAG,
-            tabCommand = NavigationCommand.SelectTab(tab = TestRoute.Item(id = HOST_ITEM_KEY)),
+            tabCommand = NavigationCommand.SelectStack(stack = TestRoute.Item(id = HOST_ITEM_KEY)),
             panelTag = HOST_INNER_PANEL_TAG,
         )
     }
@@ -231,7 +231,7 @@ private fun makeOwnFeedScreen(events: HostEvents, tabTransitions: StrataTransiti
         override fun Content(route: TestRoute.Feed) {
             RouteTestScreen(
                 HOST_FEED_LABEL,
-                makeSelectTabCommand(TestRoute.Profile),
+                makeSelectStackCommand(TestRoute.Profile),
                 events,
             )
         }
@@ -252,7 +252,7 @@ private fun makeOwnProfileScreen(
         override fun Content(route: TestRoute.Profile) {
             RouteTestScreen(
                 HOST_PROFILE_LABEL,
-                makeSelectTabCommand(TestRoute.Feed),
+                makeSelectStackCommand(TestRoute.Feed),
                 events,
             )
         }
@@ -313,14 +313,14 @@ fun makeHostTabsScreens(events: HostEvents): Screens {
             screen<TestRoute.Feed> { _ ->
                 RouteTestScreen(
                     HOST_FEED_LABEL,
-                    makeSelectTabCommand(TestRoute.Profile),
+                    makeSelectStackCommand(TestRoute.Profile),
                     events,
                 )
             },
             screen<TestRoute.Profile> { _ ->
                 RouteTestScreen(
                     HOST_PROFILE_LABEL,
-                    makeSelectTabCommand(TestRoute.Feed),
+                    makeSelectStackCommand(TestRoute.Feed),
                     events,
                 )
             },
@@ -417,7 +417,7 @@ private fun makeOuterShellContainer(): ScreenFactory<TestRoute.Tabs> {
         ContainerTestShell(
             scope = scope,
             tag = HOST_OUTER_SHELL_TAG,
-            tabCommand = NavigationCommand.SelectTab(tab = TestRoute.Profile),
+            tabCommand = NavigationCommand.SelectStack(stack = TestRoute.Profile),
             panelTag = HOST_OUTER_PANEL_TAG,
         )
     }
@@ -432,7 +432,7 @@ private fun makeInnerShellContainer(): ScreenFactory<TestRoute.Flow> {
         ContainerTestShell(
             scope = scope,
             tag = HOST_INNER_SHELL_TAG,
-            tabCommand = NavigationCommand.SelectTab(tab = TestRoute.Item(id = HOST_ITEM_KEY)),
+            tabCommand = NavigationCommand.SelectStack(stack = TestRoute.Item(id = HOST_ITEM_KEY)),
             panelTag = HOST_INNER_PANEL_TAG,
         )
     }
@@ -479,8 +479,8 @@ private fun makeShellPickerScreen(events: HostEvents): ScreenFactory<TestRoute.P
     }
 }
 
-private fun makeSelectTabCommand(tab: TestRoute): NavigationCommand {
-    return NavigationCommand.OnParent(command = NavigationCommand.SelectTab(tab = tab))
+private fun makeSelectStackCommand(stack: TestRoute): NavigationCommand {
+    return NavigationCommand.OnParent(command = NavigationCommand.SelectStack(stack = stack))
 }
 
 private fun makeHostTabsContainer(): ScreenFactory<TestRoute.Tabs> {

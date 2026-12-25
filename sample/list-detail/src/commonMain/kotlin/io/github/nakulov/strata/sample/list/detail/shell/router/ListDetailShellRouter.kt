@@ -17,7 +17,7 @@ internal class ListDetailShellRouter(
 
     override fun onNavigation(news: ListDetailShellNavigation) {
         when (news) {
-            is ListDetailShellNavigation.SelectTab -> navigator.execute(NavigationCommand.SelectTab(tab = news.tab))
+            is ListDetailShellNavigation.SelectTab -> navigator.execute(NavigationCommand.SelectStack(stack = news.tab))
         }
     }
 }

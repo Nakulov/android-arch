@@ -17,7 +17,7 @@ internal class TabsRouter(
 
     override fun onNavigation(news: TabsNavigation) {
         when (news) {
-            is TabsNavigation.SelectTab -> navigator.execute(NavigationCommand.SelectTab(tab = news.tab))
+            is TabsNavigation.SelectTab -> navigator.execute(NavigationCommand.SelectStack(stack = news.tab))
         }
     }
 }
