@@ -118,8 +118,8 @@
   - [x] Задача 8: общий поиск повторов
   - [x] Приёмка
 - PR 8: приложения магазина не подключают контракт руками
-  - [ ] Задача 9: `@ContractEntry` в магазине
-  - [ ] Приёмка
+  - [x] Задача 9: `@ContractEntry` в магазине
+  - [x] Приёмка
 - PR 9: проект пользователя собирается с контрактом и своим классом экрана
   - [ ] Задача 10: контракт, свой класс и `dependencies` в проекте пользователя
   - [ ] Приёмка
@@ -4669,8 +4669,8 @@ internal class OwnDeclarations(
 - Удалить: `sample/dagger/app-android/src/main/kotlin/io/github/nakulov/strata/sample/dagger/app/android/OrdersContractModule.kt`, `sample/dagger/app-desktop/src/main/kotlin/io/github/nakulov/strata/sample/dagger/app/desktop/OrdersContractModule.kt`
 - Изменить: `build-logic/convention/src/main/kotlin/strata.generated.gradle.kts:35` — созданные классы контракта не входят в покрытие
 
-- [ ] 1. Тест: новый не нужен — поведение магазина прежнее; граф без контракта не соберётся: Dagger остановит сборку приложения
-- [ ] 2. Минимальный код: контракт объявляет модуль заказов
+- [x] 1. Тест: новый не нужен — поведение магазина прежнее; граф без контракта не соберётся: Dagger остановит сборку приложения
+- [x] 2. Минимальный код: контракт объявляет модуль заказов
 
 `CreateOrdersContract.kt`:
 ```diff
@@ -4692,7 +4692,7 @@ internal class OwnDeclarations(
 `sample/dagger/orders/build.gradle.kts`:
 ```diff
 -            // OrdersContract — в сигнатуре createOrdersContract().
-+            // OrdersContract — в сигнатуре созданного CreateOrdersContractModule.
++            // OrdersContract нужен графу приложения: его отдаёт созданный CreateOrdersContractBindings.
              api(projects.sample.dagger.ordersApi)
 ```
 
@@ -4716,13 +4716,13 @@ internal class OwnDeclarations(
                          "*EntryModule",
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:dagger:orders:check :sample:dagger:app-desktop:check :sample:dagger:app-android:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит: «Контракт заказов в магазине попадает в граф сам»
+- [x] 3. Запустить `./gradlew :sample:dagger:orders:check :sample:dagger:app-desktop:check :sample:dagger:app-android:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит: «Контракт заказов в магазине попадает в граф сам»
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `OrdersContractModule` нет ни в одном приложении, каталог получает `OrdersContract`
-- [ ] Крайние случаи обработаны: созданные классы контракта не снижают покрытие `sample:dagger:orders`
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `OrdersContractModule` нет ни в одном приложении, каталог получает `OrdersContract`
+- [x] Крайние случаи обработаны: созданные классы контракта не снижают покрытие `sample:dagger:orders`
 
 ## PR 9: проект пользователя собирается с контрактом и своим классом экрана
 **Объём:** `strata-dagger-gradle-test` — проект пользователя и его тест; 15 файлов
