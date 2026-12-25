@@ -53,9 +53,9 @@ fun createListDetailScreens(): Set<ScreenFactory<*>> {
     )
 }
 
-// Один список на вкладки контейнера и на надписи панели: разойтись они не могут.
+// Один список на стеки контейнера и на надписи панели: разойтись они не могут.
 private fun createContainer(tabs: List<TabItem>): ScreenFactory<ListDetailRoute> {
-    return container<ListDetailRoute>(tabsFunction = { _ -> tabs.map { item -> item.route } }) { _, scope ->
+    return container<ListDetailRoute>(stacksFunction = { _ -> tabs.map { item -> item.route } }) { _, scope ->
         val shellScreen = remember { ListDetailShellScreen(tabs) }
         shellScreen.Content(scope)
     }

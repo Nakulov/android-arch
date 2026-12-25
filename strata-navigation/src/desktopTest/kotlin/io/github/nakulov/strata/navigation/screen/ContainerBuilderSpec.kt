@@ -59,16 +59,16 @@ class ContainerBuilderSpec : BehaviorSpec({
             transitionFactory.transitions
         }
     }
-    shouldReturnTest(expected = makeFlowTabs()) {
-        factory.findTabs(makeFlowRoute())
+    shouldReturnTest(expected = makeFlowStacks()) {
+        factory.findStacks(makeFlowRoute())
     }
     withGivens(
-        nameFn = { case -> "неверные вкладки: ${case.arg1}" },
-        case(arg1 = "пустые", arg2 = makeEmptyTabsContainer()),
-        case(arg1 = "с повтором", arg2 = makeRepeatedTabsContainer()),
+        nameFn = { case -> "неверные стеки: ${case.arg1}" },
+        case(arg1 = "пустые", arg2 = makeEmptyStacksContainer()),
+        case(arg1 = "с повтором", arg2 = makeRepeatedStacksContainer()),
     ) { _, invalidFactory ->
-        shouldThrowWithMessageTest<IllegalArgumentException>(message = INVALID_TABS_MESSAGE) {
-            invalidFactory.findTabs(TestRoute.Tabs)
+        shouldThrowWithMessageTest<IllegalArgumentException>(message = INVALID_STACKS_MESSAGE) {
+            invalidFactory.findStacks(TestRoute.Tabs)
         }
     }
     given(name = "контейнер получает область от хоста и рисует её слот") {

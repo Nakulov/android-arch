@@ -42,7 +42,7 @@ internal fun makePaneScreens(): Screens {
     return Screens(
         setOf(
             container<PaneTestRoute.Tabs>(
-                tabsFunction = { _ -> listOf(PaneTestRoute.Mail, PaneTestRoute.Archive) },
+                stacksFunction = { _ -> listOf(PaneTestRoute.Mail, PaneTestRoute.Archive) },
             ) { _, scope -> scope.Content() },
             screen<PaneTestRoute.Mail>(
                 presentation = ListPanePresentation { BasicText(text = MAIL_PLACEHOLDER) },

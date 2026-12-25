@@ -138,9 +138,9 @@
   - [x] Задача 9: Мастер на `startRouteFunction`
   - [x] Приёмка
 - PR 7: Контейнер с несколькими стеками регистрируется через `stacksFunction`
-  - [ ] Задача 10: Текст ошибки о пустых стеках
-  - [ ] Задача 11: `stacksFunction`
-  - [ ] Приёмка
+  - [x] Задача 10: Текст ошибки о пустых стеках
+  - [x] Задача 11: `stacksFunction`
+  - [x] Приёмка
 - PR 8: «Назад» с первого экрана не первого стека настраивается
   - [ ] Задача 12: `StackBack` в регистрации
   - [ ] Задача 13: `BackReducer` учитывает `StackBack`
@@ -1033,25 +1033,25 @@
 - Изменить: `nav/screen/LambdaContainerFactory.kt:8-11,29`
 - Изменить: `navTest/screen/ScreenSpecData.kt:41`, `navDesktop/screen/ContainerBuilderSpec.kt:56,60`
 
-- [ ] 1. Падающий тест: `ScreenSpecData.kt` — `const val INVALID_STACKS_MESSAGE = "Стеки контейнера пусты или повторяются: Tabs"` вместо `INVALID_TABS_MESSAGE`; в `ContainerBuilderSpec.kt` — `message = INVALID_STACKS_MESSAGE`, `"неверные вкладки: ${case.arg1}"` → `"неверные стеки: ${case.arg1}"`
-- [ ] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ContainerBuilderSpec*'` — падает: ожидалось «Стеки контейнера пусты или повторяются: Tabs», пришло «Вкладки контейнера пусты или повторяются: Tabs»
-- [ ] 3. Минимальный код: константа и её вызов, комментарий класса
+- [x] 1. Падающий тест: `ScreenSpecData.kt` — `const val INVALID_STACKS_MESSAGE = "Стеки контейнера пусты или повторяются: Tabs"` вместо `INVALID_TABS_MESSAGE`; в `ContainerBuilderSpec.kt` — `message = INVALID_STACKS_MESSAGE`, `"неверные вкладки: ${case.arg1}"` → `"неверные стеки: ${case.arg1}"`
+- [x] 2. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ContainerBuilderSpec*'` — падает: ожидалось «Стеки контейнера пусты или повторяются: Tabs», пришло «Вкладки контейнера пусты или повторяются: Tabs»
+- [x] 3. Минимальный код: константа и её вызов, комментарий класса
   ```kotlin
   private const val INVALID_STACKS = "Стеки контейнера пусты или повторяются: "
 
   // @PublishedApi — её создаёт inline-сборщик container<R> { … } в коде приложения. Пустой список уронил бы выбор
   // стартового стека, повторы — выбор стека по маршруту: ошибка — сразу с именем маршрута.
   ```
-- [ ] 4. Запустить команду шага 2 — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить команду шага 2 — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 11: `stacksFunction`
 - Изменить: `nav/screen/ContainerBuilder.kt`, `LambdaContainerFactory.kt`, `ScreenFactory.kt:47-50,68-73`, `Screens.kt:64-66`, `nav/command/EntryFactory.kt`
 - Изменить: `screen/host/StrataContainerScreen.kt:41`, `listDetail/ListDetailScreens.kt:58`, `tabs/TabsScreens.kt:47`
 - Изменить: спеки — см. шаг 1
 
-- [ ] 1. Тест: прежние проверки под новые имена
+- [x] 1. Тест: прежние проверки под новые имена
 
   | Файл | Было | Стало |
   |------|------|-------|
@@ -1061,7 +1061,7 @@
   | `navDesktop/screen/ContainerBuilderSpec.kt:57-58,61` | `makeEmptyTabsContainer()`, `makeRepeatedTabsContainer()`, `invalidFactory.findTabs(` | `makeEmptyStacksContainer()`, `makeRepeatedStacksContainer()`, `invalidFactory.findStacks(` |
   | `navTest/screen/ScreenSpecData.kt` | `makeFlowTabs`, `makeEmptyTabsContainer`, `makeRepeatedTabsContainer`, `tabsFunction = ` | `makeFlowStacks`, `makeEmptyStacksContainer`, `makeRepeatedStacksContainer`, `stacksFunction = ` |
   | `navDesktop/host/StrataNavHostSpecData.kt:416,487`, `navDesktop/host/saving/RememberContainerStatesSpecData.kt:70`, `adaptiveTest/RememberListDetailStrategySpecData.kt:45`, `strata-screen/…/host/StrataContainerScreenSpecData.kt:89` | `tabsFunction = ` | `stacksFunction = ` |
-- [ ] 2. Минимальный код
+- [x] 2. Минимальный код
 
   `ContainerBuilder.kt` — первые две функции; в формах с одним стеком (задача 8) `tabsFunction = { route -> … }` → `stacksFunction = { route -> … }`:
   ```kotlin
@@ -1188,15 +1188,15 @@
   | `EntryFactory.kt` | `screens.findTabs(route)` | `screens.findStacks(route)` |
   | `StrataContainerScreen.kt:41`, `ListDetailScreens.kt:58`, `TabsScreens.kt:47` | `tabsFunction = ` | `stacksFunction = ` |
   | `ListDetailScreens.kt:56` | `// Один список на вкладки контейнера и на надписи панели:` | `// Один список на стеки контейнера и на надписи панели:` |
-- [ ] 3. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`, дампы без изменений
-- [ ] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ContainerBuilderSpec*' --tests '*ScreensSpec*' --tests '*EntryFactorySpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-navigation:check :strata-navigation-adaptive:check :strata-screen:check :sample:tabs:check :sample:list-detail:check --parallel` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`, дампы без изменений
+- [x] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ContainerBuilderSpec*' --tests '*ScreensSpec*' --tests '*EntryFactorySpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-navigation:check :strata-navigation-adaptive:check :strata-screen:check :sample:tabs:check :sample:list-detail:check --parallel` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `git grep -nE 'tabsFunction|findTabs' -- '*.kt'` ничего не находит
-- [ ] Крайние случаи обработаны: пустой список и повтор — в `ContainerBuilderSpec`
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `git grep -nE 'tabsFunction|findTabs' -- '*.kt'` ничего не находит
+- [x] Крайние случаи обработаны: пустой список и повтор — в `ContainerBuilderSpec`
 
 ## PR 8: «Назад» с первого экрана не первого стека настраивается
 **Объём:** 9 файлов `nav/`, 5 файлов спек и данных, 2 дампа API; ≈ 16 файлов

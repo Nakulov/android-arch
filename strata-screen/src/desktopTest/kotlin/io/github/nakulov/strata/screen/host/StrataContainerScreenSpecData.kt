@@ -86,7 +86,7 @@ private fun makeContainer(
     containerScreenSupplier: () -> TestContainerScreen,
 ): ScreenFactory<ScreenTestRoute.Container> {
     return container<ScreenTestRoute.Container>(
-        tabsFunction = { _ -> listOf<Route>(ScreenTestRoute.Home, ScreenTestRoute.SecondTab) },
+        stacksFunction = { _ -> listOf<Route>(ScreenTestRoute.Home, ScreenTestRoute.SecondTab) },
     ) { _, scope -> containerScreenSupplier().Content(scope) }
 }
 

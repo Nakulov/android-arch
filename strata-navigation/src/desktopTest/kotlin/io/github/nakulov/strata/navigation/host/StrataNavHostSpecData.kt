@@ -409,7 +409,7 @@ private fun makeInnerParentContainer(): ScreenFactory<TestRoute.Flow> {
 }
 
 private fun makeOuterShellContainer(): ScreenFactory<TestRoute.Tabs> {
-    return container<TestRoute.Tabs>(tabsFunction = { _ -> listOf(TestRoute.Feed, TestRoute.Profile) }) { _, scope ->
+    return container<TestRoute.Tabs>(stacksFunction = { _ -> listOf(TestRoute.Feed, TestRoute.Profile) }) { _, scope ->
         ContainerTestShell(
             scope = scope,
             tag = HOST_OUTER_SHELL_TAG,
@@ -476,7 +476,7 @@ private fun makeSelectStackCommand(stack: TestRoute): NavigationCommand {
 }
 
 private fun makeHostTabsContainer(): ScreenFactory<TestRoute.Tabs> {
-    return container<TestRoute.Tabs>(tabsFunction = { _ -> listOf(TestRoute.Feed, TestRoute.Profile) }) { _, scope ->
+    return container<TestRoute.Tabs>(stacksFunction = { _ -> listOf(TestRoute.Feed, TestRoute.Profile) }) { _, scope ->
         scope.Content()
     }
 }
