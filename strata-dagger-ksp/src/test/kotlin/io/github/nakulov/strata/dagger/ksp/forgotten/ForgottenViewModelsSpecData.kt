@@ -1,4 +1,4 @@
-package io.github.nakulov.strata.dagger.ksp.viewmodel
+package io.github.nakulov.strata.dagger.ksp.forgotten
 
 import io.github.nakulov.strata.dagger.ksp.COMPILATION_ERROR
 

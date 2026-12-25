@@ -78,6 +78,35 @@ internal val foundItemEntry = createScreenEntry<FoundItemRoute, FoundItemParams,
 `FoundItemParams` получает любая часть экрана через `@Inject`. После убийства процесса `params` вызывается снова, поэтому
 результат должен зависеть только от маршрута.
 
+## Свой класс экрана
+
+Нужен, когда у экрана есть свой код или общий с другими экранами базовый класс. Экрану без своего кода хватает
+`createScreenEntry`.
+
+```kotlin
+class SearchScreen
+@Inject constructor(
+    parts: ScreenParts<SearchView, SearchViewModel, SearchRouter>,
+    analytics: Analytics,
+) : InjectedScreen<SearchViewState, SearchEvent, SearchActions, SearchRouter, SearchViewModel>(
+    viewModelClass = SearchViewModel::class,
+    parts = parts,
+) {
+
+    init {
+        analytics.onScreenShown(name = "search")
+    }
+}
+
+@ScreenEntry
+internal val searchEntry = createCustomScreenEntry<SearchRoute, SearchScreen>()
+```
+
+- Данные из маршрута — вторым типом и `params`, как у `createScreenEntry`.
+- Объект класса создаётся заново при повороте и при возврате на экран. Состояние в его полях не храни: ему место во
+  ViewModel. Код в `init` может сработать несколько раз.
+- Базовых классов может быть несколько. `@Inject` нужен только последнему, базовые — `abstract`.
+
 ## Компонент приложения
 
 Экраны приложение находит само: при сборке появляется `StrataAppModule` со всеми экранами самого приложения и его модулей,
@@ -151,12 +180,15 @@ interface SearchTestComponent {
 
 | Ошибка                                              | Что исправить                                                         |
 |-----------------------------------------------------|-----------------------------------------------------------------------|
-| `@ScreenEntry ставится на свойство верхнего уровня` | вынеси объявление из класса; его значение — `createScreenEntry<…>(…)` |
+| `@ScreenEntry ставится на свойство верхнего уровня` | вынеси объявление из класса; его значение — `createScreenEntry<…>(…)` или `createCustomScreenEntry<…>(…)` |
 | `Объявление экрана не может быть private`           | сделай его `internal`: его читает созданный код                       |
 | `SearchView не подходит к SearchViewModel`          | укажи View и ViewModel одни и те же состояние, события и действия     |
 | `Убери @ScreenScope с SearchView`                   | убери аннотацию: View создаётся заново при каждом повороте            |
 | `Маршрут search.SearchRoute объявлен дважды`        | оставь одно объявление: все они названы в тексте ошибки               |
 | `Экран с SearchViewModel не объявлен`               | добавь объявление; у базового класса убери `@Inject`                  |
+| `Экран SearchScreen не объявлен`                    | добавь объявление; базовый класс сделай `abstract`                    |
+| `Добавь @Inject конструктору SearchScreen`          | поставь `@Inject`: свой класс экрана создаёт Dagger                   |
+| `Убери @ScreenScope с SearchScreen`                 | убери аннотацию: экран создаётся заново при каждом повороте           |
 | `Тип в объявлении экрана не найден`                 | исправь ошибку компилятора в этом объявлении                          |
 | `@StrataApp — только в модуле приложения`           | подключи приложению плагин `io.github.nakulov.strata.dagger.app`      |
 | `StrataAppModule в этом пакете уже есть`            | перенеси второй компонент с `@StrataApp` в другой пакет               |
@@ -182,6 +214,6 @@ interface SearchTestComponent {
 | Часть                                   | Поворот | Экран закрыт | Убийство процесса |
 |-----------------------------------------|---------|--------------|-------------------|
 | ViewModel, фичи, объекты `@ScreenScope` | те же   | отпускаются  | создаются с нуля  |
-| View, Router                            | новые   | отпускаются  | создаются с нуля  |
+| View, Router, свой класс экрана         | новые   | отпускаются  | создаются с нуля  |
 
 `@ScreenScope` — один объект на весь экран, например общий для двух фич. На View и Router его не ставь: сборка упадёт.

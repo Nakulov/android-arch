@@ -16,9 +16,9 @@ import io.github.nakulov.strata.dagger.ksp.code.createIndexFile
 import io.github.nakulov.strata.dagger.ksp.entry.EntryReading
 import io.github.nakulov.strata.dagger.ksp.entry.ScreenEntryModel
 import io.github.nakulov.strata.dagger.ksp.entry.ScreenEntryReader
+import io.github.nakulov.strata.dagger.ksp.forgotten.ForgottenClasses
 import io.github.nakulov.strata.dagger.ksp.index.IndexedScreen
 import io.github.nakulov.strata.dagger.ksp.route.OwnRoutes
-import io.github.nakulov.strata.dagger.ksp.viewmodel.ForgottenViewModels
 
 private const val SCREEN_ENTRY = "io.github.nakulov.strata.dagger.entry.ScreenEntry"
 private const val STRATA_APP = "io.github.nakulov.strata.dagger.app.StrataApp"
@@ -37,7 +37,7 @@ internal class ScreenEntryProcessor(
         options,
     )
     private val ownRoutes = OwnRoutes(logger)
-    private val forgottenViewModels = ForgottenViewModels(codeGenerator, logger)
+    private val forgottenClasses = ForgottenClasses(codeGenerator, logger)
     private val ownScreens = mutableSetOf<IndexedScreen>()
     private var areEntriesRead = false
 
@@ -52,7 +52,7 @@ internal class ScreenEntryProcessor(
             .associateWith { property -> reader.read(property) }
         readings.forEach { (property, reading) -> applyReading(property, reading) }
         ownRoutes.updateDuplicates(resolver)
-        forgottenViewModels.updateInjected(resolver)
+        forgottenClasses.updateInjected(resolver)
         val unresolved = readings.filterValues { reading -> reading == EntryReading.Unresolved }
             .keys
             .toList()
@@ -62,7 +62,7 @@ internal class ScreenEntryProcessor(
             .toList()
         blockingEntries = if (apps.isEmpty()) emptyList() else unresolved
         return if (areEntriesRead) {
-            forgottenViewModels.generateFile()
+            forgottenClasses.generateFiles()
             appGenerator.generate(
                 resolver,
                 apps,
@@ -88,9 +88,9 @@ internal class ScreenEntryProcessor(
     // Проверки всего модуля — в конце: раньше прочитаны ещё не все объявления.
     private fun reportModule() {
         ownRoutes.reportDuplicates()
-        // Объявление, тип которого не нашёлся, могло назвать любую ViewModel: пока его не исправят, о забытых молчим.
+        // Объявление, тип которого не нашёлся, могло назвать любой класс: пока его не исправят, о забытых молчим.
         if (areEntriesRead) {
-            forgottenViewModels.report()
+            forgottenClasses.report()
         }
     }
 
@@ -103,7 +103,7 @@ internal class ScreenEntryProcessor(
     }
 
     private fun reject(property: KSPropertyDeclaration, reading: EntryReading.Rejected) {
-        reading.viewModel?.let { viewModel -> forgottenViewModels.addDeclared(viewModel) }
+        reading.content?.let { content -> forgottenClasses.addDeclared(content) }
         reading.messages.forEach { message -> logger.error(message, property) }
     }
 
@@ -117,6 +117,6 @@ internal class ScreenEntryProcessor(
         createIndexFile(names.module, entry.routeEntry).writeTo(codeGenerator, dependencies)
         ownScreens += IndexedScreen(module = names.module, routeEntry = entry.routeEntry)
         ownRoutes.add(entry.routeEntry)
-        forgottenViewModels.addDeclared(entry.viewModel)
+        forgottenClasses.addDeclared(entry.content)
     }
 }

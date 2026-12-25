@@ -8,6 +8,7 @@ import io.github.nakulov.strata.dagger.ksp.symbol.expandAlias
 internal class CustomContentReader : ContentReader {
 
     private val typesReader = CustomScreenTypesReader()
+    private val mistakes = CustomScreenMistakes()
 
     override fun read(types: List<KSType>): ContentReading? {
         val screen = types.single()
@@ -18,6 +19,6 @@ internal class CustomContentReader : ContentReader {
             viewModel = screenTypes.viewModel,
             router = screenTypes.router,
         )
-        return ContentReading(content = content, messages = emptyList())
+        return ContentReading(content = content, messages = mistakes.find(screen))
     }
 }
