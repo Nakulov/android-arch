@@ -63,7 +63,7 @@ public inline fun <reified R : Route> container(
  * ### Пример
  * ```
  * container<FilterRoute, FilterResult>(
- *     stacksFunction = { route -> listOf(CategoryRoute(route.category), PriceRoute) },
+ *     stacksFunction = { route -> listOf(CategoryRoute(category = route.category), PriceRoute) },
  * ) { _, scope -> FilterShell(scope) }
  * ```
  *
