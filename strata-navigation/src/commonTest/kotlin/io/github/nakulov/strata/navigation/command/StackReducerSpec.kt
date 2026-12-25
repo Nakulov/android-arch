@@ -2,7 +2,6 @@ package io.github.nakulov.strata.navigation.command
 
 import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
-import io.github.nakulov.kotestkit.shouldThrowExactlyTest
 import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
 import io.github.nakulov.kotestkit.withGivens
 import io.github.nakulov.strata.navigation.TestRoute
@@ -23,7 +22,7 @@ class StackReducerSpec : BehaviorSpec({
     shouldThrowWithMessageTest<IllegalStateException>(message = NOT_CONTAINER_MESSAGE) {
         reducer.selectStack(makeHomeOnlyRootTarget(), TestRoute.Feed)
     }
-    shouldThrowExactlyTest<IllegalArgumentException> {
+    shouldThrowWithMessageTest<IllegalArgumentException>(message = UNKNOWN_STACK_MESSAGE) {
         reducer.selectStack(makeTabRootTarget(), TestRoute.Home)
     }
 })

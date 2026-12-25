@@ -11,6 +11,7 @@ import io.github.nakulov.strata.navigation.tree.StackTarget
 
 const val NOT_CONTAINER_MESSAGE =
     "SelectTab: на вершине стека не контейнер — вкладку выбирает контейнер или OnParent(SelectTab) из вкладки"
+const val UNKNOWN_STACK_MESSAGE = "Стека нет в контейнере: Home"
 
 fun makeTabFeedEntries(): List<StackEntry> {
     return listOf(makeFeedEntry(), makeItemEntry())
