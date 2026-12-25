@@ -66,17 +66,17 @@ ViewModel `NoNavigationRouter`.
 
 ## Данные из маршрута
 
-Сам маршрут частям экрана не виден. Нужное из него достаёт `params`:
+Сам маршрут частям экрана не виден. Нужное из него достаёт `paramsFunction`:
 
 ```kotlin
 @ScreenEntry
 internal val foundItemEntry = createScreenEntry<FoundItemRoute, FoundItemParams, FoundItemView, FoundItemViewModel>(
-    params = { route -> FoundItemParams(route.id) },
+    paramsFunction = { route -> FoundItemParams(route.id) },
 )
 ```
 
-`FoundItemParams` получает любая часть экрана через `@Inject`. После убийства процесса `params` вызывается снова, поэтому
-результат должен зависеть только от маршрута.
+`FoundItemParams` получает любая часть экрана через `@Inject`. После убийства процесса `paramsFunction` вызывается снова,
+поэтому результат должен зависеть только от маршрута.
 
 ## Свой класс экрана
 
@@ -102,7 +102,7 @@ class SearchScreen
 internal val searchEntry = createCustomScreenEntry<SearchRoute, SearchScreen>()
 ```
 
-- Данные из маршрута — вторым типом и `params`, как у `createScreenEntry`.
+- Данные из маршрута — вторым типом и `paramsFunction`, как у `createScreenEntry`.
 - Объект класса создаётся заново при повороте и при возврате на экран. Состояние в его полях не храни: ему место во
   ViewModel. Код в `init` может сработать несколько раз.
 - Базовых классов может быть несколько. `@Inject` нужен только последнему, базовые — `abstract`.
@@ -122,7 +122,7 @@ internal val searchEntry = createScreenEntry<SearchRoute, SearchView, SearchView
 |---------------------------------------------------|---------------------------------------------------------|
 | База, HTTP-клиент, всё общее для экранов          | `modules` компонента приложения                         |
 | Нужна одному экрану                               | `modules` в `@ScreenEntry`                              |
-| Данные из маршрута                                | `params` объявления                                     |
+| Данные из маршрута                                | `paramsFunction` объявления                             |
 | Два разных объекта одного типа, например клиента  | свой `@Qualifier` у каждого                             |
 
 - Модуль, названный у двух экранов, даёт каждому свои объекты. Один объект на оба экрана — в компоненте приложения.

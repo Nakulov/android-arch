@@ -11,7 +11,7 @@ import io.github.nakulov.strata.screen.viewmodel.StrataViewModel
  * Объявляет экран, которому при открытии не нужны данные.
  *
  * ### Когда
- * Экран открывается одинаково при любом маршруте. Если данные нужны, есть вариант с `params`.
+ * Экран открывается одинаково при любом маршруте. Если данные нужны, есть вариант с `paramsFunction`.
  *
  * ### Пример
  * ```
@@ -34,7 +34,7 @@ public fun <R : Route, V : StrataView<*, *, *>, VM : StrataViewModel<*, *, *, *>
     return ScreenDeclaration(
         presentation,
         transitions,
-        params = { _ -> },
+        paramsFunction = { _ -> },
     )
 }
 
@@ -46,14 +46,14 @@ public fun <R : Route, V : StrataView<*, *, *>, VM : StrataViewModel<*, *, *, *>
  * через `@Inject`, а сам маршрут им не виден.
  *
  * ### Как работает
- * [params] вызывается, когда экран открывается, и ещё раз — после убийства процесса. Поэтому результат должен
+ * [paramsFunction] вызывается, когда экран открывается, и ещё раз — после убийства процесса. Поэтому результат должен
  * зависеть только от маршрута.
  *
  * ### Пример
  * ```
  * @ScreenEntry
  * internal val foundItemEntry = createScreenEntry<FoundItemRoute, FoundItemParams, FoundItemView, FoundItemViewModel>(
- *     params = { route -> FoundItemParams(route.id) },
+ *     paramsFunction = { route -> FoundItemParams(route.id) },
  * )
  * ```
  *
@@ -64,17 +64,17 @@ public fun <R : Route, V : StrataView<*, *, *>, VM : StrataViewModel<*, *, *, *>
  * @param presentation как показать экран; по умолчанию — на всё окно
  * @param transitions переход, с которым экран открывается, закрывается и ведётся жестом «назад»; `null` — переход
  * хоста
- * @param params строит данные экрана по маршруту
+ * @param paramsFunction строит данные экрана по маршруту
  * @return объявление для [ScreenEntry]
  */
 public fun <R : Route, P : Any, V : StrataView<*, *, *>, VM : StrataViewModel<*, *, *, *>> createScreenEntry(
     presentation: Presentation = FullScreenPresentation,
     transitions: StrataTransitions? = null,
-    params: (R) -> P,
+    paramsFunction: (R) -> P,
 ): ScreenDeclaration<R, P, V, VM> {
     return ScreenDeclaration(
         presentation,
         transitions,
-        params,
+        paramsFunction,
     )
 }

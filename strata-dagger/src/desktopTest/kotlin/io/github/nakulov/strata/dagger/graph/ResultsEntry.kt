@@ -7,5 +7,5 @@ import io.github.nakulov.strata.dagger.fixture.SearchRoute
 
 @ScreenEntry
 internal val resultsEntry = createScreenEntry<SearchRoute.Results, SearchParams, ResultsView, ResultsViewModel>(
-    params = { route -> SearchParams(query = route.query) },
+    paramsFunction = { route -> SearchParams(query = route.query) },
 )

@@ -15,7 +15,7 @@ import io.github.nakulov.strata.screen.viewmodel.StrataViewModel
  * @param VM ViewModel экрана
  * @property presentation как показать экран
  * @property transitions переход экрана; `null` — переход хоста
- * @property params строит данные экрана по маршруту
+ * @property paramsFunction строит данные экрана по маршруту
  */
 public class ScreenDeclaration<
     R : Route,
@@ -25,5 +25,5 @@ public class ScreenDeclaration<
     > internal constructor(
     public val presentation: Presentation,
     public val transitions: StrataTransitions?,
-    public val params: (R) -> P,
+    public val paramsFunction: (R) -> P,
 )

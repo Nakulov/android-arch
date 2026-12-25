@@ -32,7 +32,7 @@ public fun <R : Route, S : InjectedScreen<*, *, *, *, *>> createCustomScreenEntr
     return CustomScreenDeclaration(
         presentation,
         transitions,
-        params = { _ -> },
+        paramsFunction = { _ -> },
     )
 }
 
@@ -40,14 +40,14 @@ public fun <R : Route, S : InjectedScreen<*, *, *, *, *>> createCustomScreenEntr
  * Объявляет экран со своим классом, который при открытии получает данные [P].
  *
  * ### Как работает
- * [params] вызывается, когда экран открывается, и ещё раз — после убийства процесса. Поэтому результат должен
+ * [paramsFunction] вызывается, когда экран открывается, и ещё раз — после убийства процесса. Поэтому результат должен
  * зависеть только от маршрута. Данные получают через `@Inject` и класс экрана, и его части.
  *
  * ### Пример
  * ```
  * @ScreenEntry
  * internal val foundItemEntry = createCustomScreenEntry<FoundItemRoute, FoundItemParams, FoundItemScreen>(
- *     params = { route -> FoundItemParams(route.id) },
+ *     paramsFunction = { route -> FoundItemParams(route.id) },
  * )
  * ```
  *
@@ -57,17 +57,17 @@ public fun <R : Route, S : InjectedScreen<*, *, *, *, *>> createCustomScreenEntr
  * @param presentation как показать экран; по умолчанию — на всё окно
  * @param transitions переход, с которым экран открывается, закрывается и ведётся жестом «назад»; `null` — переход
  * хоста
- * @param params строит данные экрана по маршруту
+ * @param paramsFunction строит данные экрана по маршруту
  * @return объявление для [ScreenEntry]
  */
 public fun <R : Route, P : Any, S : InjectedScreen<*, *, *, *, *>> createCustomScreenEntry(
     presentation: Presentation = FullScreenPresentation,
     transitions: StrataTransitions? = null,
-    params: (R) -> P,
+    paramsFunction: (R) -> P,
 ): CustomScreenDeclaration<R, P, S> {
     return CustomScreenDeclaration(
         presentation,
         transitions,
-        params,
+        paramsFunction,
     )
 }

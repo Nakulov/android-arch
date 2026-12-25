@@ -16,14 +16,14 @@ public final class io/github/nakulov/strata/dagger/entry/CreateCustomScreenEntry
 
 public final class io/github/nakulov/strata/dagger/entry/CustomScreenDeclaration {
 	public static final field $stable I
-	public final fun getParams ()Lkotlin/jvm/functions/Function1;
+	public final fun getParamsFunction ()Lkotlin/jvm/functions/Function1;
 	public final fun getPresentation ()Lio/github/nakulov/strata/navigation/screen/Presentation;
 	public final fun getTransitions ()Lio/github/nakulov/strata/navigation/screen/StrataTransitions;
 }
 
 public final class io/github/nakulov/strata/dagger/entry/ScreenDeclaration {
 	public static final field $stable I
-	public final fun getParams ()Lkotlin/jvm/functions/Function1;
+	public final fun getParamsFunction ()Lkotlin/jvm/functions/Function1;
 	public final fun getPresentation ()Lio/github/nakulov/strata/navigation/screen/Presentation;
 	public final fun getTransitions ()Lio/github/nakulov/strata/navigation/screen/StrataTransitions;
 }
