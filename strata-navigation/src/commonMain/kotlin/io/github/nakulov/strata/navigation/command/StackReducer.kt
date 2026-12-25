@@ -4,7 +4,7 @@ import io.github.nakulov.strata.navigation.Route
 import io.github.nakulov.strata.navigation.tree.StackTarget
 
 private const val NOT_CONTAINER =
-    "SelectTab: на вершине стека не контейнер — вкладку выбирает контейнер или OnParent(SelectTab) из вкладки"
+    "SelectStack: на вершине стека не контейнер — стек выбирает контейнер или OnParent(SelectStack) из его экрана"
 
 // Повторный выбор активного стека закрывает в нём всё до первого экрана.
 internal class StackReducer {

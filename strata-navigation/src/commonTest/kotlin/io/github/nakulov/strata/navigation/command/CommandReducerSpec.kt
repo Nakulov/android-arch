@@ -77,9 +77,9 @@ class CommandReducerSpec : BehaviorSpec({
         every { popReducer.popTo(makeCommandRootTarget(), command) } returns makeFirstApplied()
         reducer.reduceAt(makeCommandRootTarget(), command)
     }
-    shouldReturnTest(expected = makeFirstApplied(), options = TestOptions(name = "SelectTab")) {
+    shouldReturnTest(expected = makeFirstApplied(), options = TestOptions(name = "SelectStack")) {
         every { stackReducer.selectStack(makeCommandRootTarget(), TestRoute.Feed) } returns makeFirstApplied()
-        reducer.reduceAt(makeCommandRootTarget(), NavigationCommand.SelectTab(tab = TestRoute.Feed))
+        reducer.reduceAt(makeCommandRootTarget(), NavigationCommand.SelectStack(stack = TestRoute.Feed))
     }
     val hostPush = NavigationCommand.Push(route = TestRoute.Picker)
     val hostPopToMissing = NavigationCommand.Push(route = TestRoute.Picker, ifExists = IfExists.PopTo)
@@ -182,7 +182,7 @@ class CommandReducerSpec : BehaviorSpec({
     }
     shouldReturnTest(
         expected = makeSequenceApplied(),
-        options = TestOptions(name = "Sequence: OnChild после SelectTab — в выбранную вкладку"),
+        options = TestOptions(name = "Sequence: OnChild после SelectStack — в выбранную вкладку"),
     ) {
         val push = NavigationCommand.Push(route = TestRoute.Picker)
         every { stackReducer.selectStack(makeCommandRootTarget(), TestRoute.Profile) } returns makeProfileApplied()

@@ -47,7 +47,7 @@ class TestContainerView(
     }
 
     private fun createSelectSecondTab(): ScreenTestNews.Opened {
-        return ScreenTestNews.Opened(command = NavigationCommand.SelectTab(tab = ScreenTestRoute.SecondTab))
+        return ScreenTestNews.Opened(command = NavigationCommand.SelectStack(stack = ScreenTestRoute.SecondTab))
     }
 
     private fun createOpenPicker(): ScreenTestNews.Opened {

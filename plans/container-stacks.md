@@ -128,8 +128,8 @@
   - [x] Задача 5: Текст ошибки о незнакомом стеке
   - [x] Приёмка
 - PR 4: Стек выбирает команда `SelectStack`
-  - [ ] Задача 6: `SelectStack`
-  - [ ] Приёмка
+  - [x] Задача 6: `SelectStack`
+  - [x] Приёмка
 - PR 5: Оболочка получает стеки из `ContainerScope`
   - [ ] Задача 7: `scope.stacks` и `scope.activeStack`
   - [ ] Приёмка
@@ -709,7 +709,7 @@
 - Изменить: `nav/command/NavigationCommand.kt:112,121,128,134,140-151`, `CommandReducer.kt:128`, `StackReducer.kt`, `nav/holder/NavigationHolder.kt:69,71`, `Navigator.kt:13,24`
 - Изменить: спеки, семплы — см. шаги 1 и 2
 
-- [ ] 1. Тест: спеки под новое имя команды и новый текст ошибки
+- [x] 1. Тест: спеки под новое имя команды и новый текст ошибки
 
   `StackReducerSpecData.kt`:
   ```kotlin
@@ -729,7 +729,7 @@
   | `strata-screen/…/host/StrataContainerScreenSpec.kt` | 75 | — |
   | `sample/list-detail/…/shell/router/ListDetailShellRouterSpec.kt` | 25 | News `ListDetailShellNavigation.SelectTab` не меняется |
   | `sample/tabs/…/shell/router/TabsRouterSpec.kt` | 25 | News `TabsNavigation.SelectTab` не меняется |
-- [ ] 2. Минимальный код
+- [x] 2. Минимальный код
 
   `NavigationCommand.kt` — вместо `SelectTab`:
   ```kotlin
@@ -760,15 +760,15 @@
   | `NavigationHolder.kt:71`, `Navigator.kt:24` | `или вкладки нет в контейнере` | `или стека нет в контейнере` |
   | `Navigator.kt:13-14` | `Фоновая вкладка команды принимает, экран под` / `диалогом — нет.` | `Экран фонового стека команды принимает, экран` / `под диалогом — нет.` |
   | `listDetail/shell/router/ListDetailShellRouter.kt:20`, `tabs/shell/router/TabsRouter.kt:20` | `NavigationCommand.SelectTab(tab = news.tab)` | `NavigationCommand.SelectStack(stack = news.tab)` |
-- [ ] 3. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`, в дампах `SelectTab` сменился на `SelectStack`
-- [ ] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StackReducerSpec*' --tests '*CommandReducerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-navigation:check :strata-navigation-adaptive:check :strata-screen:check :sample:tabs:check :sample:list-detail:check --parallel` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и дампы вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`, в дампах `SelectTab` сменился на `SelectStack`
+- [x] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*StackReducerSpec*' --tests '*CommandReducerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-navigation:check :strata-navigation-adaptive:check :strata-screen:check :sample:tabs:check :sample:list-detail:check --parallel` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и дампы вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `git grep -n 'NavigationCommand.SelectTab' -- ':!plans'` находит только README (их меняет PR 10)
-- [ ] Крайние случаи обработаны: на вершине не контейнер — текст называет `SelectStack`
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `git grep -n 'NavigationCommand.SelectTab' -- ':!plans'` находит только README (их меняет PR 10)
+- [x] Крайние случаи обработаны: на вершине не контейнер — текст называет `SelectStack`
 
 ## PR 5: Оболочка получает стеки из `ContainerScope`
 **Объём:** 2 файла `nav/`, 2 файла `screen/` (KDoc), 2 семпла, 4 файла данных спек, 2 дампа API; ≈ 12 файлов

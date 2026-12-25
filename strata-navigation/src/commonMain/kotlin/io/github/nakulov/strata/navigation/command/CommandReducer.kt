@@ -125,7 +125,7 @@ internal class CommandReducer(
 
             is NavigationCommand.PopTo -> popReducer.popTo(target, command)
 
-            is NavigationCommand.SelectTab -> stackReducer.selectStack(target, command.tab)
+            is NavigationCommand.SelectStack -> stackReducer.selectStack(target, command.stack)
 
             is NavigationCommand.Sequence -> reduceSequence(
                 target,
