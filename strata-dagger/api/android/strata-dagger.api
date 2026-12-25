@@ -26,6 +26,7 @@ public final class io/github/nakulov/strata/dagger/entry/ScreenDeclaration {
 }
 
 public abstract interface annotation class io/github/nakulov/strata/dagger/entry/ScreenEntry : java/lang/annotation/Annotation {
+	public abstract fun modules ()[Ljava/lang/Class;
 }
 
 public final class io/github/nakulov/strata/dagger/entry/ScreenEntryBuilderKt {

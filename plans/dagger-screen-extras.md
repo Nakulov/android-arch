@@ -105,9 +105,9 @@
   - [x] Задача 3: ошибки класса и его объявления
   - [x] Приёмка
 - PR 4: зависимость подключается к одному экрану
-  - [ ] Задача 4: `modules` в `@ScreenEntry`
-  - [ ] Задача 5: `OrderFormatter` в магазине
-  - [ ] Приёмка
+  - [x] Задача 4: `modules` в `@ScreenEntry`
+  - [x] Задача 5: `OrderFormatter` в магазине
+  - [x] Приёмка
 - PR 5: функция с `@ContractEntry` создаёт модуль Dagger
   - [ ] Задача 6: чтение и модуль контракта
   - [ ] Приёмка
@@ -2338,7 +2338,7 @@ internal val searchEntry = createCustomScreenEntry<SearchRoute, SearchScreen>()
 - Изменить: `strata-dagger-ksp/src/test/kotlin/io/github/nakulov/strata/dagger/ksp/fixture/OtherProcessor.kt:9` — модуль, который создаёт другой процессор
 - Изменить: `strata-dagger/README.md` — раздел «Модули экрана»
 
-- [ ] 1. Падающий тест: модуль из `modules` видит только его экран
+- [x] 1. Падающий тест: модуль из `modules` видит только его экран
 
 `EntryModulesReaderSpec.kt`:
 ```kotlin
@@ -2588,8 +2588,8 @@ private fun makeModulesCode(modules: String, code: String): String {
 +// читается первый раз.
 ```
 
-- [ ] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests '*EntryModulesReaderSpec*'` — падает на проверке, 5 случаев: `expected:<["OK"]> but was:<["COMPILATION_ERROR", "… [Dagger/MissingBinding] java.lang.String cannot be provided …"]>`, а у ненайденного модуля лишняя строка `No parameter with name 'modules' found.`; случай «второй экран не видит модуль первого» зелёный и на старом коде
-- [ ] 3. Минимальный код: параметр аннотации и модули в компоненте экрана
+- [x] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests '*EntryModulesReaderSpec*'` — падает на проверке, 5 случаев: `expected:<["OK"]> but was:<["COMPILATION_ERROR", "… [Dagger/MissingBinding] java.lang.String cannot be provided …"]>`, а у ненайденного модуля лишняя строка `No parameter with name 'modules' found.`; случай «второй экран не видит модуль первого» зелёный и на старом коде
+- [x] 3. Минимальный код: параметр аннотации и модули в компоненте экрана
 
 `ScreenEntry.kt`:
 ````diff
@@ -2775,8 +2775,8 @@ internal class EntryModulesReader {
 +        val readings = resolver.getSymbolsWithAnnotation(StrataTypes.SCREEN_ENTRY)
 ```
 
-- [ ] 4. Обновить файлы API: `./gradlew :strata-dagger:updateKotlinAbi` — `BUILD SUCCESSFUL`; у `ScreenEntry` в обоих `strata-dagger.api` появилась строка `public abstract fun modules ()[Ljava/lang/Class;`
-- [ ] 5. README `strata-dagger/README.md`, перед разделом «Компонент приложения»
+- [x] 4. Обновить файлы API: `./gradlew :strata-dagger:updateKotlinAbi` — `BUILD SUCCESSFUL`; у `ScreenEntry` в обоих `strata-dagger.api` появилась строка `public abstract fun modules ()[Ljava/lang/Class;`
+- [x] 5. README `strata-dagger/README.md`, перед разделом «Компонент приложения»
 ````markdown
 ## Модули экрана
 
@@ -2801,9 +2801,9 @@ internal val searchEntry = createScreenEntry<SearchRoute, SearchView, SearchView
 - Подменить такой модуль в тесте нельзя: он часть экрана. Зависимость, которую тест подменяет, подключай в компоненте.
 
 ````
-- [ ] 6. Запустить `./gradlew :strata-dagger-ksp:test --tests '*EntryModulesReaderSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 7. Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
-- [ ] 8. Коммит — тест, код, файлы API и README вместе: «Модули Dagger подключаются к одному экрану»
+- [x] 6. Запустить `./gradlew :strata-dagger-ksp:test --tests '*EntryModulesReaderSpec*'` — `BUILD SUCCESSFUL`
+- [x] 7. Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
+- [x] 8. Коммит — тест, код, файлы API и README вместе: «Модули Dagger подключаются к одному экрану»
 
 ### Задача 5: `OrderFormatter` в магазине
 - Создать: `sample/dagger/orders/src/commonMain/kotlin/io/github/nakulov/strata/sample/dagger/orders/main/view/OrderFormatter.kt` — строка заказа; вход: `createLine(order: OrderModel): String`
@@ -2812,7 +2812,7 @@ internal val searchEntry = createScreenEntry<SearchRoute, SearchView, SearchView
 - Изменить: `sample/dagger/orders/src/commonMain/kotlin/io/github/nakulov/strata/sample/dagger/orders/OrdersScreens.kt:9` — `modules` в объявлении
 - Создать: `sample/dagger/orders/src/desktopTest/kotlin/io/github/nakulov/strata/sample/dagger/orders/main/view/OrderFormatterSpec.kt` — строка заказа
 
-- [ ] 1. Тест: строка заказа — товар и количество через разделитель
+- [x] 1. Тест: строка заказа — товар и количество через разделитель
 
 `OrderFormatterSpec.kt`:
 ```kotlin
@@ -2830,7 +2830,7 @@ class OrderFormatterSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Минимальный код: форматирование в модуле экрана
+- [x] 2. Минимальный код: форматирование в модуле экрана
 
 `OrderFormatter.kt`:
 ```kotlin
@@ -2899,15 +2899,15 @@ internal object OrderFormatterModule {
  internal val ordersEntry = createScreenEntry<OrdersRoute, OrdersView, OrdersViewModel>()
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:dagger:orders:desktopTest --tests '*OrderFormatterSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:dagger:orders:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе: «Экран заказов в магазине подключает свой модуль Dagger»
+- [x] 3. Запустить `./gradlew :sample:dagger:orders:desktopTest --tests '*OrderFormatterSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:dagger:orders:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе: «Экран заказов в магазине подключает свой модуль Dagger»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check :sample:dagger:orders:check :sample:dagger:app-desktop:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: экран заказов получает `OrderFormatter` из своего модуля, приложения магазина не правились
-- [ ] Крайние случаи обработаны: два модуля, свой класс экрана, `typealias`, модуль из другого процессора, модуль чужого экрана не виден
-- [ ] Документация: `strata-dagger/README.md`
+- [x] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check :sample:dagger:orders:check :sample:dagger:app-desktop:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: экран заказов получает `OrderFormatter` из своего модуля, приложения магазина не правились
+- [x] Крайние случаи обработаны: два модуля, свой класс экрана, `typealias`, модуль из другого процессора, модуль чужого экрана не виден
+- [x] Документация: `strata-dagger/README.md`
 
 ## PR 5: функция с `@ContractEntry` создаёт модуль Dagger
 **Объём:** `contract` в `strata-dagger` и `strata-dagger-ksp`; 19 файлов

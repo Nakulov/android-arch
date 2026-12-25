@@ -22,11 +22,12 @@ import javax.inject.Inject
 private const val SCREEN_PADDING = 16
 private const val TITLE = "Заказы"
 private const val NO_ORDERS = "Заказов пока нет"
-private const val QUANTITY_SEPARATOR = " × "
 
 // В панели только заголовок: своего Router у экрана нет, назад возвращает система.
 internal class OrdersView
-@Inject constructor() : StrataView<OrdersViewState, NoEvents, NoActions>() {
+@Inject constructor(
+    private val orderFormatter: OrderFormatter,
+) : StrataView<OrdersViewState, NoEvents, NoActions>() {
 
     @OptIn(ExperimentalMaterial3Api::class)
     @Composable
@@ -50,7 +51,7 @@ internal class OrdersView
         LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = padding) {
             items(orders) { order ->
                 Text(
-                    text = order.productName + QUANTITY_SEPARATOR + order.quantity,
+                    text = orderFormatter.createLine(order),
                     modifier = Modifier.padding(all = SCREEN_PADDING.dp),
                 )
             }

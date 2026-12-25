@@ -13,6 +13,8 @@ internal data class ScreenEntryModel(
     // Тот же маршрут для поиска повторов: класс без параметров типа.
     val routeEntry: RouteEntry,
     val content: ScreenContent,
+    // Модули Dagger, которые пользователь подключил только к этому экрану.
+    val modules: List<ClassName>,
     // null — экрану не нужны данные при открытии.
     val params: TypeName? = null,
 ) {
