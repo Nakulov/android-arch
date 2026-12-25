@@ -19,6 +19,9 @@ class AppGeneratorSpec : BehaviorSpec({
     // Второй модуль экранов с маршрутом из library: приложение, которое подключает его, видит оба модуля.
     val promo = compileWithLibrary(library, PROMO_CODE)
 
+    // Модуль с контрактом: его повтор ищут в другом модуле и в приложении.
+    val contracts = compileEntry(SCREEN_CODE, CONTRACT_CODE)
+
     shouldReturnTest(expected = makeCompiled(), options = TestOptions(name = "подключённый модуль собирается")) {
         library.outcome
     }
@@ -114,10 +117,25 @@ class AppGeneratorSpec : BehaviorSpec({
         ),
         case(
             arg1 = "контракт объявлен в двух подключённых модулях",
-            arg2 = compileWithLibrary(compileEntry(SCREEN_CODE, CONTRACT_CODE), PROMO_CONTRACT_CODE),
+            arg2 = compileWithLibrary(contracts, PROMO_CONTRACT_CODE),
             arg3 = BARE_APP_CODE,
             arg4 = emptyMap(),
             arg5 = makeContractRepeat(),
+        ),
+        case(
+            arg1 = "контракт объявлен в модуле и в приложении",
+            arg2 = contracts,
+            arg3 = makeRepeatedContractApp(),
+            arg4 = emptyMap(),
+            arg5 = makeRepeatedContract(),
+        ),
+        // Как у маршрута: одна ошибка на объявлении, без второй на компоненте.
+        case(
+            arg1 = "контракт объявлен дважды в самом приложении",
+            arg2 = contracts,
+            arg3 = makeOwnContractRepeatApp(),
+            arg4 = emptyMap(),
+            arg5 = makeOwnContractRepeat(),
         ),
         case(
             arg1 = "плагин .app не подключён",

@@ -15,7 +15,7 @@ import javax.inject.Provider
  *     parts: ScreenParts<SearchView, SearchViewModel, SearchRouter>,
  * ) : InjectedScreen<SearchViewState, SearchEvent, SearchActions, SearchRouter, SearchViewModel>(
  *     viewModelClass = SearchViewModel::class,
- *     parts = parts,
+ *     parts,
  * )
  * ```
  *

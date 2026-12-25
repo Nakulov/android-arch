@@ -90,7 +90,7 @@ class SearchScreen
     analytics: Analytics,
 ) : InjectedScreen<SearchViewState, SearchEvent, SearchActions, SearchRouter, SearchViewModel>(
     viewModelClass = SearchViewModel::class,
-    parts = parts,
+    parts,
 ) {
 
     init {

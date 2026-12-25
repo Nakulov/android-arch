@@ -45,6 +45,11 @@ class ContractEntryReaderSpec : BehaviorSpec({
             arg3 = makeNotContractError(),
         ),
         case(
+            arg1 = "контракт может быть null через typealias",
+            arg2 = makeNullableAliasContract(),
+            arg3 = makeNotContractError(),
+        ),
+        case(
             arg1 = "на private-функции",
             arg2 = makePrivateContract(),
             arg3 = makePrivateContractError(),

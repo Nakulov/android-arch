@@ -55,6 +55,11 @@ class OwnDeclarationsSpec : BehaviorSpec({
             arg3 = makeTwiceContractError(),
         ),
         case(
+            arg1 = "контракт объявлен дважды, параметр типа — через typealias",
+            arg2 = makeAliasArgumentContracts(),
+            arg3 = makeAliasArgumentError(),
+        ),
+        case(
             arg1 = "контракты с разным параметром типа",
             arg2 = makeOtherArgumentContracts(),
             arg3 = makeCompiled(),

@@ -366,6 +366,37 @@ fun makeContractRepeat(): List<String> {
     )
 }
 
+fun makeRepeatedContractApp(): String {
+    return makeBareContractApp(
+        code = "@ContractEntry internal fun createHomeContract(): OrdersContract = OrdersContract { _ -> OrdersRoute }",
+    )
+}
+
+fun makeRepeatedContract(): List<String> {
+    return listOf(
+        COMPILATION_ERROR,
+        "Source0.kt:11: Контракт orders.OrdersContract объявлен дважды: app.createHomeContract и " +
+            "orders.createOrdersContract. Оставь одно объявление",
+    )
+}
+
+fun makeOwnContractRepeatApp(): String {
+    return makeBareContractApp(
+        code = """fun interface ItemContract : ScreenContract<Unit>
+        @ContractEntry internal fun createItemContract(): ItemContract = ItemContract { _ -> OrdersRoute }
+        @ContractEntry internal fun createRecentContract(): ItemContract = ItemContract { _ -> OrdersRoute }
+        """,
+    )
+}
+
+fun makeOwnContractRepeat(): List<String> {
+    return listOf(
+        COMPILATION_ERROR,
+        "Source0.kt:15: Контракт app.ItemContract объявлен дважды: app.createItemContract и " +
+            "app.createRecentContract. Оставь одно объявление",
+    )
+}
+
 fun makeAppPluginMissing(): List<String> {
     return listOf(
         COMPILATION_ERROR,
@@ -384,6 +415,25 @@ private fun makeBareEntryApp(code: String): String {
         import io.github.nakulov.strata.dagger.entry.*
         import io.github.nakulov.strata.navigation.Route
         import search.*
+
+        @StrataApp
+        @Component
+        interface AppComponent
+
+        $code
+    """
+}
+
+// Без StrataAppModule в modules, как BARE_APP_CODE: к ошибке контракта не добавляются ошибки Dagger.
+private fun makeBareContractApp(code: String): String {
+    return """
+        package app
+
+        import dagger.Component
+        import io.github.nakulov.strata.dagger.app.StrataApp
+        import io.github.nakulov.strata.dagger.contract.ContractEntry
+        import io.github.nakulov.strata.navigation.contract.ScreenContract
+        import orders.*
 
         @StrataApp
         @Component

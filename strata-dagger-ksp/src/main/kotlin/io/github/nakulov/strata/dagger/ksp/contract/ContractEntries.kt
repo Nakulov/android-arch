@@ -21,16 +21,21 @@ internal class ContractEntries(
     val contracts: Set<IndexedContract>
         get() = ownContracts
 
+    // Объявления последнего прохода, тип которых ещё не найден: KSP покажет их на следующем.
+    val unresolved: List<KSFunctionDeclaration>
+        get() = unresolvedFunctions
+
     private val reader = ContractEntryReader()
     private val ownContracts = mutableSetOf<IndexedContract>()
+    private var unresolvedFunctions = emptyList<KSFunctionDeclaration>()
 
-    // Создаёт код объявлений этого прохода. Возвращает те, тип которых ещё не найден: KSP покажет их на следующем.
-    fun processNew(resolver: Resolver): List<KSFunctionDeclaration> {
+    // Создаёт код объявлений этого прохода.
+    fun processNew(resolver: Resolver) {
         val readings = resolver.getSymbolsWithAnnotation(StrataTypes.CONTRACT_ENTRY)
             .filterIsInstance<KSFunctionDeclaration>()
             .associateWith { function -> reader.read(function) }
         readings.forEach { (function, reading) -> applyReading(function, reading) }
-        return readings.filterValues { reading -> reading == ContractReading.Unresolved }
+        unresolvedFunctions = readings.filterValues { reading -> reading == ContractReading.Unresolved }
             .keys
             .toList()
     }
@@ -47,11 +52,11 @@ internal class ContractEntries(
         // aggregating — как у модуля экрана: иначе после правки одного @Component Dagger не увидит созданный модуль.
         val source = requireNotNull(function.containingFile)
         val dependencies = Dependencies(aggregating = true, source)
-        val (contractFunction, contract) = entry
+        val contractFunction = entry.function
         val names = ContractNames(contractFunction)
         val ownContract = IndexedContract(
             module = names.module,
-            contract = contract.toString(),
+            contract = entry.contractName,
             entry = contractFunction.canonicalName,
         )
         val indexFile = createContractIndexFile(
