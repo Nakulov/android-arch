@@ -32,8 +32,11 @@ pluginManager.withPlugin(/* id = */ "org.jetbrains.kotlinx.kover") {
         reports {
             filters {
                 excludes {
-                    // Kotlin создаёт strata-dagger-ksp: имена — по объявлению экрана и по @StrataApp.
+                    // Kotlin создаёт strata-dagger-ksp: имена — по объявлению экрана, по функции контракта и по
+                    // @StrataApp.
                     classes(
+                        "*ContractModule",
+                        "*ContractBindings",
                         "*EntryModule",
                         "*EntryModule\$*",
                         "*EntryBindings",
