@@ -129,7 +129,7 @@ fun makeDeletedScreen(): Map<String, String?> {
 fun makeForgottenViewModel(): List<String> {
     return listOf(
         "user/search/filter/viewmodel/FilterViewModel.kt:12: Экран с FilterViewModel не объявлен: добавь " +
-            "@ScreenEntry со screenEntry<…, FilterViewModel>()",
+            "@ScreenEntry с createScreenEntry<…, FilterViewModel>()",
     )
 }
 
@@ -148,12 +148,12 @@ private fun makeFilterEntry(route: String): String {
     return """package user.search
 
 import io.github.nakulov.strata.dagger.entry.ScreenEntry
-import io.github.nakulov.strata.dagger.entry.screenEntry
+import io.github.nakulov.strata.dagger.entry.createScreenEntry
 import user.search.filter.router.$route
 import user.search.filter.viewmodel.FilterViewModel
 import user.shared.PlainView
 
 @ScreenEntry
-internal val filterEntry = screenEntry<$route, PlainView, FilterViewModel>()
+internal val filterEntry = createScreenEntry<$route, PlainView, FilterViewModel>()
 """
 }

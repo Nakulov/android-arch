@@ -5,18 +5,18 @@ import javax.inject.Inject
 import javax.inject.Provider
 
 /**
- * Части экрана, которые создаёт Dagger: View, ViewModel и Router.
+ * Части экрана, которые создаёт Dagger: View, ViewModel и Router. Свой класс экрана получает их через `@Inject` и
+ * передаёт в [InjectedScreen].
  *
  * ### Пример
  * ```
- * @OptIn(StrataDaggerGeneratedApi::class)
- * @Subcomponent
- * interface SearchComponent {
- *
- *     fun parts(): ScreenParts<SearchView, SearchViewModel, SearchRouter>
- * }
- *
- * plainScreen(SearchViewModel::class, component.parts()).Content()
+ * class SearchScreen
+ * @Inject constructor(
+ *     parts: ScreenParts<SearchView, SearchViewModel, SearchRouter>,
+ * ) : InjectedScreen<SearchViewState, SearchEvent, SearchActions, SearchRouter, SearchViewModel>(
+ *     viewModelClass = SearchViewModel::class,
+ *     parts = parts,
+ * )
  * ```
  *
  * @param V View экрана
@@ -26,9 +26,11 @@ import javax.inject.Provider
  * @property viewModels создаёт ViewModel; экран вызывает его один раз, пока он есть в стеке
  * @property routers создаёт Router при каждом появлении экрана
  */
-@StrataDaggerGeneratedApi
+@OptIn(StrataDaggerGeneratedApi::class)
 public class ScreenParts<V, VM, ROUTER>
-@Inject constructor(
+@Inject
+@StrataDaggerGeneratedApi
+constructor(
     internal val view: V,
     internal val viewModels: Provider<VM>,
     internal val routers: RouterFactory<ROUTER>,

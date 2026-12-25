@@ -277,7 +277,7 @@ fun makeMissingRouterParts(): List<String> {
 fun makePlainEntry(): String {
     return makeSearchEntryCode(
         modules = "SearchEntryModule::class",
-        code = "@ScreenEntry internal val searchEntry = screenEntry<SearchRoute, SearchView, SearchViewModel>()",
+        code = "@ScreenEntry internal val searchEntry = createScreenEntry<SearchRoute, SearchView, SearchViewModel>()",
     )
 }
 
@@ -300,7 +300,7 @@ fun makeParamsEntry(): String {
             }
 
             @ScreenEntry
-            internal val foundItemEntry = screenEntry<FoundItemRoute, FoundItemParams, SearchView, FoundItemViewModel>(
+            internal val foundItemEntry = createScreenEntry<FoundItemRoute, FoundItemParams, SearchView, FoundItemViewModel>(
                 params = { route -> FoundItemParams(route.id) },
             )
         """,
@@ -323,7 +323,7 @@ fun makeComplexParamsEntry(): String {
 
             @ScreenEntry
             internal val filterEntry =
-                screenEntry<FilterRoute, Map<String, List<Filter>?>, FilterView, SearchViewModel>(
+                createScreenEntry<FilterRoute, Map<String, List<Filter>?>, FilterView, SearchViewModel>(
                     params = { emptyMap() },
                 )
         """,
@@ -338,7 +338,7 @@ fun makeResultEntry(): String {
             interface PickRoute : ResultRoute<PickedItem>
             class PickerRoute : PickRoute
 
-            @ScreenEntry internal val pickerEntry = screenEntry<PickerRoute, SearchView, SearchViewModel>()
+            @ScreenEntry internal val pickerEntry = createScreenEntry<PickerRoute, SearchView, SearchViewModel>()
         """,
     )
 }
@@ -349,8 +349,8 @@ fun makeTwoRoutesEntry(): String {
         code = """
             object HistoryRoute : Route
 
-            @ScreenEntry internal val searchEntry = screenEntry<SearchRoute, SearchView, SearchViewModel>()
-            @ScreenEntry internal val historyEntry = screenEntry<HistoryRoute, SearchView, SearchViewModel>()
+            @ScreenEntry internal val searchEntry = createScreenEntry<SearchRoute, SearchView, SearchViewModel>()
+            @ScreenEntry internal val historyEntry = createScreenEntry<HistoryRoute, SearchView, SearchViewModel>()
         """,
     )
 }
@@ -376,7 +376,7 @@ fun makeBaseViewModelEntry(): String {
                 override val actions: NoActions = NoActions
             }
 
-            @ScreenEntry internal val baseEntry = screenEntry<SearchRoute, SearchView, ItemViewModel>()
+            @ScreenEntry internal val baseEntry = createScreenEntry<SearchRoute, SearchView, ItemViewModel>()
         """,
     )
 }
@@ -394,7 +394,7 @@ fun makeRouteInjectedEntry(): String {
                 override fun Content(state: SearchViewState, actions: NoActions) = Unit
             }
 
-            @ScreenEntry internal val itemEntry = screenEntry<ItemRoute, ItemView, SearchViewModel>()
+            @ScreenEntry internal val itemEntry = createScreenEntry<ItemRoute, ItemView, SearchViewModel>()
         """,
     )
 }
@@ -420,7 +420,7 @@ fun makeScopedRouterEntry(): String {
                 override val actions: NoActions = NoActions
             }
 
-            @ScreenEntry internal val scopedEntry = screenEntry<SearchRoute, SearchView, ScopedViewModel>()
+            @ScreenEntry internal val scopedEntry = createScreenEntry<SearchRoute, SearchView, ScopedViewModel>()
         """,
     )
 }
@@ -438,7 +438,7 @@ fun makeGeneratedRouterEntry(): String {
                 override val actions: NoActions = NoActions
             }
 
-            @ScreenEntry internal val itemEntry = screenEntry<SearchRoute, SearchView, ItemViewModel>()
+            @ScreenEntry internal val itemEntry = createScreenEntry<SearchRoute, SearchView, ItemViewModel>()
         """,
     )
 }
@@ -452,7 +452,7 @@ fun makeGeneratedViewModelEntry(): String {
                 override val actions: NoActions = NoActions
             }
 
-            @ScreenEntry internal val itemEntry = screenEntry<SearchRoute, SearchView, ItemViewModel>()
+            @ScreenEntry internal val itemEntry = createScreenEntry<SearchRoute, SearchView, ItemViewModel>()
         """,
     )
 }
@@ -482,7 +482,7 @@ private fun makeOwnConnectEntry(connect: String): String {
                 $connect
             }
 
-            @ScreenEntry internal val itemEntry = screenEntry<SearchRoute, SearchView, ItemViewModel>()
+            @ScreenEntry internal val itemEntry = createScreenEntry<SearchRoute, SearchView, ItemViewModel>()
         """,
     )
 }
@@ -494,21 +494,21 @@ fun makeAliasEntry(): String {
             typealias ItemRoute = SearchRoute
             typealias ItemViewModel = SearchViewModel
 
-            @ScreenEntry internal val itemEntry = screenEntry<ItemRoute, SearchView, ItemViewModel>()
+            @ScreenEntry internal val itemEntry = createScreenEntry<ItemRoute, SearchView, ItemViewModel>()
         """,
     )
 }
 
 fun makeMissingViewModelEntry(): String {
     return makeWrongEntry(
-        code = "@ScreenEntry val itemEntry = screenEntry<SearchRoute, SearchView, MissingViewModel>()",
+        code = "@ScreenEntry val itemEntry = createScreenEntry<SearchRoute, SearchView, MissingViewModel>()",
     )
 }
 
 fun makeMissingViewModel(): List<String> {
     return listOf(
         COMPILATION_ERROR,
-        "Source1.kt:5:67 Unresolved reference 'MissingViewModel'.",
+        "Source1.kt:5:73 Unresolved reference 'MissingViewModel'.",
     )
 }
 
@@ -518,7 +518,7 @@ fun makeTextEntry(): String {
 
 fun makeNestedEntry(): String {
     return makeWrongEntry(
-        code = """object Entries { @ScreenEntry val item = screenEntry<SearchRoute, SearchView, SearchViewModel>() }
+        code = """object Entries { @ScreenEntry val item = createScreenEntry<SearchRoute, SearchView, SearchViewModel>() }
         $VIEW_MODEL_CODE""",
     )
 }
@@ -526,7 +526,7 @@ fun makeNestedEntry(): String {
 fun makeNotScreenEntry(): List<String> {
     return listOf(
         COMPILATION_ERROR,
-        "Source1.kt:5: @ScreenEntry ставится на свойство верхнего уровня со значением screenEntry<…>(…)",
+        "Source1.kt:5: @ScreenEntry ставится на свойство верхнего уровня со значением createScreenEntry<…>(…)",
     )
 }
 

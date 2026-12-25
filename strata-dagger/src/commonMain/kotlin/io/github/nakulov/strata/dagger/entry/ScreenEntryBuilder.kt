@@ -16,7 +16,7 @@ import io.github.nakulov.strata.screen.viewmodel.StrataViewModel
  * ### Пример
  * ```
  * @ScreenEntry
- * internal val searchEntry = screenEntry<SearchRoute, SearchView, SearchViewModel>()
+ * internal val searchEntry = createScreenEntry<SearchRoute, SearchView, SearchViewModel>()
  * ```
  *
  * @param R маршрут экрана, класс с `@Serializable`
@@ -27,7 +27,7 @@ import io.github.nakulov.strata.screen.viewmodel.StrataViewModel
  * хоста
  * @return объявление для [ScreenEntry]
  */
-public fun <R : Route, V : StrataView<*, *, *>, VM : StrataViewModel<*, *, *, *>> screenEntry(
+public fun <R : Route, V : StrataView<*, *, *>, VM : StrataViewModel<*, *, *, *>> createScreenEntry(
     presentation: Presentation = FullScreenPresentation,
     transitions: StrataTransitions? = null,
 ): ScreenDeclaration<R, Unit, V, VM> {
@@ -52,7 +52,7 @@ public fun <R : Route, V : StrataView<*, *, *>, VM : StrataViewModel<*, *, *, *>
  * ### Пример
  * ```
  * @ScreenEntry
- * internal val foundItemEntry = screenEntry<FoundItemRoute, FoundItemParams, FoundItemView, FoundItemViewModel>(
+ * internal val foundItemEntry = createScreenEntry<FoundItemRoute, FoundItemParams, FoundItemView, FoundItemViewModel>(
  *     params = { route -> FoundItemParams(route.id) },
  * )
  * ```
@@ -67,7 +67,7 @@ public fun <R : Route, V : StrataView<*, *, *>, VM : StrataViewModel<*, *, *, *>
  * @param params строит данные экрана по маршруту
  * @return объявление для [ScreenEntry]
  */
-public fun <R : Route, P : Any, V : StrataView<*, *, *>, VM : StrataViewModel<*, *, *, *>> screenEntry(
+public fun <R : Route, P : Any, V : StrataView<*, *, *>, VM : StrataViewModel<*, *, *, *>> createScreenEntry(
     presentation: Presentation = FullScreenPresentation,
     transitions: StrataTransitions? = null,
     params: (R) -> P,
