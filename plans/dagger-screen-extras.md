@@ -106,7 +106,7 @@
   - [x] Приёмка
 - PR 4: зависимость подключается к одному экрану
   - [x] Задача 4: `modules` в `@ScreenEntry`
-  - [ ] Задача 5: `OrderFormatter` в магазине
+  - [x] Задача 5: `OrderFormatter` в магазине
   - [ ] Приёмка
 - PR 5: функция с `@ContractEntry` создаёт модуль Dagger
   - [ ] Задача 6: чтение и модуль контракта
@@ -2812,7 +2812,7 @@ internal val searchEntry = createScreenEntry<SearchRoute, SearchView, SearchView
 - Изменить: `sample/dagger/orders/src/commonMain/kotlin/io/github/nakulov/strata/sample/dagger/orders/OrdersScreens.kt:9` — `modules` в объявлении
 - Создать: `sample/dagger/orders/src/desktopTest/kotlin/io/github/nakulov/strata/sample/dagger/orders/main/view/OrderFormatterSpec.kt` — строка заказа
 
-- [ ] 1. Тест: строка заказа — товар и количество через разделитель
+- [x] 1. Тест: строка заказа — товар и количество через разделитель
 
 `OrderFormatterSpec.kt`:
 ```kotlin
@@ -2830,7 +2830,7 @@ class OrderFormatterSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Минимальный код: форматирование в модуле экрана
+- [x] 2. Минимальный код: форматирование в модуле экрана
 
 `OrderFormatter.kt`:
 ```kotlin
@@ -2899,9 +2899,9 @@ internal object OrderFormatterModule {
  internal val ordersEntry = createScreenEntry<OrdersRoute, OrdersView, OrdersViewModel>()
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:dagger:orders:desktopTest --tests '*OrderFormatterSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:dagger:orders:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе: «Экран заказов в магазине подключает свой модуль Dagger»
+- [x] 3. Запустить `./gradlew :sample:dagger:orders:desktopTest --tests '*OrderFormatterSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:dagger:orders:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе: «Экран заказов в магазине подключает свой модуль Dagger»
 
 ### Приёмка
 - [ ] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check :sample:dagger:orders:check :sample:dagger:app-desktop:check` — `BUILD SUCCESSFUL`
