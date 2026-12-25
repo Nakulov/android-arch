@@ -129,7 +129,7 @@
   - [x] Приёмка
 - PR 4: Стек выбирает команда `SelectStack`
   - [x] Задача 6: `SelectStack`
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 5: Оболочка получает стеки из `ContainerScope`
   - [ ] Задача 7: `scope.stacks` и `scope.activeStack`
   - [ ] Приёмка
@@ -766,9 +766,9 @@
 - [x] 6. Коммит — тест, код и дампы вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `git grep -n 'NavigationCommand.SelectTab' -- ':!plans'` находит только README (их меняет PR 10)
-- [ ] Крайние случаи обработаны: на вершине не контейнер — текст называет `SelectStack`
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `git grep -n 'NavigationCommand.SelectTab' -- ':!plans'` находит только README (их меняет PR 10)
+- [x] Крайние случаи обработаны: на вершине не контейнер — текст называет `SelectStack`
 
 ## PR 5: Оболочка получает стеки из `ContainerScope`
 **Объём:** 2 файла `nav/`, 2 файла `screen/` (KDoc), 2 семпла, 4 файла данных спек, 2 дампа API; ≈ 12 файлов
