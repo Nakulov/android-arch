@@ -107,7 +107,7 @@ fun makeParamsScreen(): String {
         )
 
         @ScreenEntry internal val itemEntry = createCustomScreenEntry<ItemRoute, ItemParams, ItemScreen>(
-            params = { route -> ItemParams(route.id) },
+            paramsFunction = { route -> ItemParams(route.id) },
         )
         $VIEW_MODEL_CODE""",
     )

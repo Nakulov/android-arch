@@ -7,5 +7,5 @@ import io.github.nakulov.strata.dagger.fixture.SearchRoute
 
 @ScreenEntry
 internal val suggestionsEntry = createCustomScreenEntry<SearchRoute.Suggestions, SearchParams, SuggestionsScreen>(
-    params = { route -> SearchParams(query = route.query) },
+    paramsFunction = { route -> SearchParams(query = route.query) },
 )

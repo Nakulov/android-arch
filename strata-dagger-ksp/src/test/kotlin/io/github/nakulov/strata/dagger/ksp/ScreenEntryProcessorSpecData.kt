@@ -151,7 +151,7 @@ internal object FoundItemEntryBindings {
   public fun provideFactory(components: FoundItemEntryComponent.Factory): ScreenFactory<*> = screen<FoundItemRoute>(foundItemEntry.presentation, foundItemEntry.transitions) { route ->
     rememberInjectedScreen(
       key = "search.foundItemEntry",
-      componentSupplier = { components.create(foundItemEntry.params(route)) },
+      componentSupplier = { components.create(foundItemEntry.paramsFunction(route)) },
       screenFunction = { component -> plainScreen(FoundItemViewModel::class, component.parts()) },
     ).Content()
   }
@@ -301,7 +301,7 @@ fun makeParamsEntry(): String {
 
             @ScreenEntry
             internal val foundItemEntry = createScreenEntry<FoundItemRoute, FoundItemParams, SearchView, FoundItemViewModel>(
-                params = { route -> FoundItemParams(route.id) },
+                paramsFunction = { route -> FoundItemParams(route.id) },
             )
         """,
     )
@@ -324,7 +324,7 @@ fun makeComplexParamsEntry(): String {
             @ScreenEntry
             internal val filterEntry =
                 createScreenEntry<FilterRoute, Map<String, List<Filter>?>, FilterView, SearchViewModel>(
-                    params = { emptyMap() },
+                    paramsFunction = { emptyMap() },
                 )
         """,
     )

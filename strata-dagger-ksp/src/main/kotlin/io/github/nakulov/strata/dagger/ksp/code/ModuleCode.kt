@@ -39,7 +39,7 @@ private fun createFactoryBody(entry: ScreenEntryModel): CodeBlock {
     val property = entry.property
     // Тип результата компилятор выводит сам: из ResultRoute<…> маршрута.
     val resultArgument = if (entry.isResultRoute) ",·_" else ""
-    val paramsArgument = if (entry.params == null) "" else "%entry:M.params(route)"
+    val paramsArgument = if (entry.params == null) "" else "%entry:M.paramsFunction(route)"
     val screen = when (entry.content) {
         is ScreenContent.Parts -> "%plainScreen:M(%viewModel:T::class,·component.${EntryNames.PARTS}())"
         is ScreenContent.Custom -> "component.${EntryNames.SCREEN}()"

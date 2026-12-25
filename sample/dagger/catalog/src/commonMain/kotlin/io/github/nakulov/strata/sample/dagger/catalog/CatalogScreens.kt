@@ -15,5 +15,5 @@ internal val catalogEntry = createScreenEntry<CatalogRoute, CatalogView, Catalog
 
 @ScreenEntry
 internal val productEntry = createScreenEntry<ProductRoute, ProductParams, ProductView, ProductViewModel>(
-    params = { route -> ProductParams(id = route.id) },
+    paramsFunction = { route -> ProductParams(id = route.id) },
 )
