@@ -107,7 +107,7 @@
 - PR 4: зависимость подключается к одному экрану
   - [x] Задача 4: `modules` в `@ScreenEntry`
   - [x] Задача 5: `OrderFormatter` в магазине
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 5: функция с `@ContractEntry` создаёт модуль Dagger
   - [ ] Задача 6: чтение и модуль контракта
   - [ ] Приёмка
@@ -2904,10 +2904,10 @@ internal object OrderFormatterModule {
 - [x] 5. Коммит — тест и код вместе: «Экран заказов в магазине подключает свой модуль Dagger»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check :sample:dagger:orders:check :sample:dagger:app-desktop:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: экран заказов получает `OrderFormatter` из своего модуля, приложения магазина не правились
-- [ ] Крайние случаи обработаны: два модуля, свой класс экрана, `typealias`, модуль из другого процессора, модуль чужого экрана не виден
-- [ ] Документация: `strata-dagger/README.md`
+- [x] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check :sample:dagger:orders:check :sample:dagger:app-desktop:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: экран заказов получает `OrderFormatter` из своего модуля, приложения магазина не правились
+- [x] Крайние случаи обработаны: два модуля, свой класс экрана, `typealias`, модуль из другого процессора, модуль чужого экрана не виден
+- [x] Документация: `strata-dagger/README.md`
 
 ## PR 5: функция с `@ContractEntry` создаёт модуль Dagger
 **Объём:** `contract` в `strata-dagger` и `strata-dagger-ksp`; 19 файлов
