@@ -9,6 +9,7 @@ import io.github.nakulov.strata.navigation.test.testNavigationHolder
 
 const val QUERY = "kotlin"
 const val SESSION_PART = "общий объект"
+const val SCREEN_PART = "класс экрана"
 const val VIEW_PART = "View"
 const val VIEW_MODEL_PART = "ViewModel"
 const val ROUTER_PART = "Router"

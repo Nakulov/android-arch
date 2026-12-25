@@ -96,7 +96,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: свой класс экрана можно объявить
-  - [ ] Задача 1: `createCustomScreenEntry` и открытый `InjectedScreen`
+  - [x] Задача 1: `createCustomScreenEntry` и открытый `InjectedScreen`
   - [ ] Приёмка
 - PR 2: процессор создаёт экран со своим классом
   - [ ] Задача 2: чтение второй формы объявления
@@ -141,7 +141,7 @@
 - Создать: `strata-dagger/src/desktopTest/kotlin/io/github/nakulov/strata/dagger/graph/AppScreen.kt`, `ListScreen.kt`, `SuggestionsScreen.kt` — экран с двумя базовыми классами
 - Изменить: `strata-dagger/src/desktopTest/kotlin/io/github/nakulov/strata/dagger/graph/ResultsEntrySpecData.kt:11` — `SCREEN_PART`
 
-- [ ] 1. Тест: объявление отдаёт данные, показ и переход
+- [x] 1. Тест: объявление отдаёт данные, показ и переход
 
 `CustomScreenEntryBuilderSpec.kt`:
 ```kotlin
@@ -274,7 +274,7 @@ class SuggestionsScreen
  const val VIEW_PART = "View"
 ```
 
-- [ ] 2. Минимальный код: объявление и открытая база
+- [x] 2. Минимальный код: объявление и открытая база
 
 `CustomScreenDeclaration.kt`:
 ```kotlin
@@ -472,10 +472,10 @@ public fun <R : Route, P : Any, S : InjectedScreen<*, *, *, *, *>> createCustomS
      internal val view: V,
 ````
 
-- [ ] 3. Обновить файлы API: `./gradlew :strata-dagger:updateKotlinAbi` — `BUILD SUCCESSFUL`; в обоих `strata-dagger.api` появились `CustomScreenDeclaration` и `CustomScreenEntryBuilderKt`
-- [ ] 4. Запустить `./gradlew :strata-dagger:desktopTest --tests '*CustomScreenEntryBuilderSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и файлы API вместе: «Экран со своим классом можно объявить»
+- [x] 3. Обновить файлы API: `./gradlew :strata-dagger:updateKotlinAbi` — `BUILD SUCCESSFUL`; в обоих `strata-dagger.api` появились `CustomScreenDeclaration` и `CustomScreenEntryBuilderKt`
+- [x] 4. Запустить `./gradlew :strata-dagger:desktopTest --tests '*CustomScreenEntryBuilderSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и файлы API вместе: «Экран со своим классом можно объявить»
 
 ### Приёмка
 - [ ] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
