@@ -4,9 +4,9 @@ import io.github.nakulov.strata.dagger.ksp.COMPILATION_ERROR
 import io.github.nakulov.strata.dagger.ksp.VIEW_MODEL_CODE
 
 private const val SEARCH_ENTRY =
-    "@ScreenEntry internal val searchEntry = screenEntry<SearchRoute, SearchView, SearchViewModel>()"
+    "@ScreenEntry internal val searchEntry = createScreenEntry<SearchRoute, SearchView, SearchViewModel>()"
 private const val PROMO_ENTRY =
-    "@ScreenEntry internal val promoEntry = screenEntry<SearchRoute, SearchView, SearchViewModel>()"
+    "@ScreenEntry internal val promoEntry = createScreenEntry<SearchRoute, SearchView, SearchViewModel>()"
 private const val TWICE_TEXT =
     "Source1.kt:12: Маршрут search.SearchRoute объявлен дважды: search.searchEntry и search.promoEntry. " +
         "Оставь одно объявление"
@@ -27,7 +27,7 @@ fun makeThriceEntries(): String {
     return makeEntries(
         code = """$SEARCH_ENTRY
         $PROMO_ENTRY
-        @ScreenEntry internal val saleEntry = screenEntry<SearchRoute, SearchView, SearchViewModel>()
+        @ScreenEntry internal val saleEntry = createScreenEntry<SearchRoute, SearchView, SearchViewModel>()
         """,
     )
 }
@@ -44,8 +44,8 @@ fun makeTwoRepeatsEntries(): String {
     return makeEntries(
         code = """$SEARCH_ENTRY
         $PROMO_ENTRY
-        @ScreenEntry internal val itemEntry = screenEntry<ItemRoute, SearchView, SearchViewModel>()
-        @ScreenEntry internal val saleEntry = screenEntry<ItemRoute, SearchView, SearchViewModel>()
+        @ScreenEntry internal val itemEntry = createScreenEntry<ItemRoute, SearchView, SearchViewModel>()
+        @ScreenEntry internal val saleEntry = createScreenEntry<ItemRoute, SearchView, SearchViewModel>()
 
         object ItemRoute : Route
         """,
@@ -64,7 +64,7 @@ fun makeTwoRepeatsError(): List<String> {
 // lateEntry читается вторым, хотя в файле стоит первым: до этого нет GeneratedRouter.
 fun makeLateEntries(): String {
     return makeEntries(
-        code = """@ScreenEntry internal val lateEntry = screenEntry<SearchRoute, SearchView, LateViewModel>()
+        code = """@ScreenEntry internal val lateEntry = createScreenEntry<SearchRoute, SearchView, LateViewModel>()
         $SEARCH_ENTRY
 
         class LateViewModel @Inject constructor() :
@@ -91,7 +91,7 @@ fun makePrivateNearbyEntries(): String {
     return makeEntries(
         code = """$SEARCH_ENTRY
         $PROMO_ENTRY
-        @ScreenEntry private val itemEntry = screenEntry<ItemRoute, SearchView, SearchViewModel>()
+        @ScreenEntry private val itemEntry = createScreenEntry<ItemRoute, SearchView, SearchViewModel>()
 
         object ItemRoute : Route
         """,
@@ -110,7 +110,7 @@ fun makePrivateNearbyError(): List<String> {
 fun makeSameNameEntries(): String {
     return makeEntries(
         code = """$SEARCH_ENTRY
-        @ScreenEntry internal val promoEntry = screenEntry<Promo.SearchRoute, SearchView, SearchViewModel>()
+        @ScreenEntry internal val promoEntry = createScreenEntry<Promo.SearchRoute, SearchView, SearchViewModel>()
 
         object Promo { object SearchRoute : Route }
         """,
@@ -120,7 +120,7 @@ fun makeSameNameEntries(): String {
 // Указатель публичный, а маршрут — нет.
 fun makeInternalRouteEntry(): String {
     return makeEntries(
-        code = """@ScreenEntry internal val itemEntry = screenEntry<ItemRoute, SearchView, SearchViewModel>()
+        code = """@ScreenEntry internal val itemEntry = createScreenEntry<ItemRoute, SearchView, SearchViewModel>()
 
         internal object ItemRoute : Route
         """,

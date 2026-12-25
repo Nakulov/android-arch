@@ -11,7 +11,7 @@ package search
 
 import io.github.nakulov.strata.dagger.entry.*
 
-@ScreenEntry internal val searchEntry = screenEntry<SearchRoute, SearchView, SearchViewModel>()
+@ScreenEntry internal val searchEntry = createScreenEntry<SearchRoute, SearchView, SearchViewModel>()
 $VIEW_MODEL_CODE"""
 
 const val PROMO_CODE = """
@@ -20,7 +20,7 @@ package promo
 import io.github.nakulov.strata.dagger.entry.*
 import search.*
 
-@ScreenEntry internal val promoEntry = screenEntry<SearchRoute, SearchView, SearchViewModel>()
+@ScreenEntry internal val promoEntry = createScreenEntry<SearchRoute, SearchView, SearchViewModel>()
 """
 
 const val APP_MODULE_CODE = """@file:OptIn(StrataDaggerGeneratedApi::class)
@@ -151,7 +151,8 @@ internal object StrataAppModule
 
 fun makeOwnEntryApp(): String {
     return makeAppCode(
-        code = "@ScreenEntry internal val historyEntry = screenEntry<HistoryRoute, SearchView, SearchViewModel>()",
+        code = """@ScreenEntry internal val historyEntry = createScreenEntry<HistoryRoute, SearchView, SearchViewModel>()
+        """,
     )
 }
 
@@ -167,14 +168,15 @@ fun makeGeneratedRouterApp(): String {
                 override val actions: NoActions = NoActions
             }
 
-            @ScreenEntry internal val historyEntry = screenEntry<HistoryRoute, SearchView, HistoryViewModel>()
+            @ScreenEntry internal val historyEntry = createScreenEntry<HistoryRoute, SearchView, HistoryViewModel>()
         """,
     )
 }
 
 fun makeMissingTypeApp(): String {
     return makeAppCode(
-        code = "@ScreenEntry internal val historyEntry = screenEntry<HistoryRoute, SearchView, MissingViewModel>()",
+        code = """@ScreenEntry internal val historyEntry = createScreenEntry<HistoryRoute, SearchView, MissingViewModel>()
+        """,
     )
 }
 
@@ -209,7 +211,7 @@ fun makeOneOfAppsRepeat(): List<List<String>> {
 
 fun makeRepeatedRouteApp(): String {
     return makeBareEntryApp(
-        code = "@ScreenEntry internal val homeEntry = screenEntry<SearchRoute, SearchView, SearchViewModel>()",
+        code = "@ScreenEntry internal val homeEntry = createScreenEntry<SearchRoute, SearchView, SearchViewModel>()",
     )
 }
 
@@ -232,8 +234,8 @@ fun makeThreeRepeats(): List<String> {
 fun makeOwnRepeatApp(): String {
     return makeBareEntryApp(
         code = """object HistoryRoute : Route
-        @ScreenEntry internal val historyEntry = screenEntry<HistoryRoute, SearchView, SearchViewModel>()
-        @ScreenEntry internal val recentEntry = screenEntry<HistoryRoute, SearchView, SearchViewModel>()
+        @ScreenEntry internal val historyEntry = createScreenEntry<HistoryRoute, SearchView, SearchViewModel>()
+        @ScreenEntry internal val recentEntry = createScreenEntry<HistoryRoute, SearchView, SearchViewModel>()
         """,
     )
 }

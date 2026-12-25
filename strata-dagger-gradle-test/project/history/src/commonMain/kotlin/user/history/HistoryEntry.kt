@@ -1,9 +1,9 @@
 package user.history
 
 import io.github.nakulov.strata.dagger.entry.ScreenEntry
-import io.github.nakulov.strata.dagger.entry.screenEntry
+import io.github.nakulov.strata.dagger.entry.createScreenEntry
 import user.history.main.viewmodel.HistoryViewModel
 import user.shared.PlainView
 
 @ScreenEntry
-internal val historyEntry = screenEntry<HistoryRoute, PlainView, HistoryViewModel>()
+internal val historyEntry = createScreenEntry<HistoryRoute, PlainView, HistoryViewModel>()
