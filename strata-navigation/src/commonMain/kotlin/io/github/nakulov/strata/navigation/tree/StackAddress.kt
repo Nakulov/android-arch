@@ -8,8 +8,8 @@ internal sealed interface StackAddress {
 
     data object Root : StackAddress
 
-    data class Tab(
+    data class Container(
         val containerId: String,
-        val tab: Route,
+        val startRoute: Route,
     ) : StackAddress
 }

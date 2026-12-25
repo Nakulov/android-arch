@@ -124,7 +124,7 @@
   - [x] Задача 3: `ContainerStack` и поля `EntryContainer`
   - [x] Приёмка
 - PR 3: Внутренний код команд называет стеки стеками
-  - [ ] Задача 4: `StackAddress.Container` и `StackReducer`
+  - [x] Задача 4: `StackAddress.Container` и `StackReducer`
   - [ ] Задача 5: Текст ошибки о незнакомом стеке
   - [ ] Приёмка
 - PR 4: Стек выбирает команда `SelectStack`
@@ -541,7 +541,7 @@
 - Изменить: `nav/tree/StackAddress.kt`, `EntryTreeWalker.kt`, `NavigationState.kt:53,62,72`, `nav/command/BackReducer.kt`, `CommandReducer.kt:32,128,267`, `nav/holder/CreateNavigationHolder.kt:11,36`
 - Изменить: спеки — см. шаг 1
 
-- [ ] 1. Тест: прежние проверки под новые имена
+- [x] 1. Тест: прежние проверки под новые имена
 
   `navTest/command/StackReducerSpec.kt`:
   ```kotlin
@@ -599,7 +599,7 @@
               arg2 = StackAddress.Container(containerId = TABS_ID, startRoute = TestRoute.Profile),
           ),
   ```
-- [ ] 2. Минимальный код
+- [x] 2. Минимальный код
 
   `nav/tree/StackAddress.kt` — вместо `Tab`:
   ```kotlin
@@ -671,9 +671,9 @@
   | `NavigationState.kt` | `address.tab` (два места) | `address.startRoute` |
   | `CreateNavigationHolder.kt:11` | `import …command.TabReducer` | `import …command.StackReducer` — перед `StackTrimmer` |
   | `CreateNavigationHolder.kt:36` | `tabReducer = TabReducer(),` | `stackReducer = StackReducer(),` |
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 5: Текст ошибки о незнакомом стеке
 - Изменить: `nav/tree/EntryContainer.kt:7`

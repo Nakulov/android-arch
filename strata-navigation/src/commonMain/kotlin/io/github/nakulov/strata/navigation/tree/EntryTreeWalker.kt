@@ -74,7 +74,7 @@ internal object EntryTreeWalker {
 
     fun findActiveStacks(top: StackEntry): List<StackAddress> {
         val container = top.container ?: return emptyList()
-        val address = StackAddress.Tab(containerId = top.id, tab = container.activeStack)
+        val address = StackAddress.Container(containerId = top.id, startRoute = container.activeStack)
         val activeEntries = container.getActiveEntries()
         return listOf(address) + findActiveStacks(activeEntries.last())
     }
@@ -119,7 +119,7 @@ internal object EntryTreeWalker {
         return stacks.firstNotNullOfOrNull { stack ->
             findLocationIn(
                 entries = stack.entries,
-                address = StackAddress.Tab(containerId = entry.id, tab = stack.startRoute),
+                address = StackAddress.Container(containerId = entry.id, startRoute = stack.startRoute),
                 isStackTopmost = isEntryTopmost,
                 entryId = entryId,
             )

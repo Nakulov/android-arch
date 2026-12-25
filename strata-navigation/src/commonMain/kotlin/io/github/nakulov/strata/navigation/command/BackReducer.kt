@@ -7,8 +7,8 @@ import io.github.nakulov.strata.navigation.tree.StackTarget
 private const val BACK_AT_ROOT = "«Назад» на корне: снимать нечего — решает платформа"
 private const val CONTAINER_GONE = "Контейнера активного пути нет в дереве"
 
-// От самого глубокого стека активного пути вверх: снять верхнюю запись, с корня нестартовой вкладки — на стартовую,
-// иначе — уровнем выше; на корне — отказ, «назад» решает платформа.
+// От самого глубокого стека активного пути вверх: снять верхнюю запись, с первого экрана не первого стека — на
+// первый, иначе — уровнем выше; на корне — отказ, «назад» решает платформа.
 internal class BackReducer(
     private val popReducer: PopReducer,
 ) {
@@ -25,19 +25,19 @@ internal class BackReducer(
         val address = target.address
         return when {
             entries.size > 1 -> popReducer.pop(target, result = null)
-            address is StackAddress.Tab -> selectStartTab(target.state, address)
+            address is StackAddress.Container -> selectStartStack(target.state, address)
             else -> null
         }
     }
 
-    private fun selectStartTab(state: NavigationState, address: StackAddress.Tab): Reduction? {
+    private fun selectStartStack(state: NavigationState, address: StackAddress.Container): Reduction? {
         val entry = checkNotNull(state.findEntry(address.containerId)) { CONTAINER_GONE }
         val container = checkNotNull(entry.container) { CONTAINER_GONE }
-        val startTab = container.stacks
+        val startRoute = container.stacks
             .first()
             .startRoute
-        if (address.tab == startTab) return null
-        val selected = container.copy(activeStack = startTab)
+        if (address.startRoute == startRoute) return null
+        val selected = container.copy(activeStack = startRoute)
         return Reduction.Applied(state = state.withEntry(entry.id) { current -> current.copy(container = selected) })
     }
 }

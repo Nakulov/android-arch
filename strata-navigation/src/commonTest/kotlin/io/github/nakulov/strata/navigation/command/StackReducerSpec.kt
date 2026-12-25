@@ -8,22 +8,22 @@ import io.github.nakulov.kotestkit.withGivens
 import io.github.nakulov.strata.navigation.TestRoute
 import io.kotest.core.spec.style.BehaviorSpec
 
-class TabReducerSpec : BehaviorSpec({
-    val reducer = TabReducer()
+class StackReducerSpec : BehaviorSpec({
+    val reducer = StackReducer()
 
     withGivens(
-        nameFn = { case -> "вкладка: ${case.arg1}" },
+        nameFn = { case -> "стек: ${case.arg1}" },
         case(arg1 = TestRoute.Profile, arg2 = makeTabApplied(makeTabFeedEntries(), TestRoute.Profile)),
         case(arg1 = TestRoute.Feed, arg2 = makeTabApplied(makeTabFeedRootEntries(), TestRoute.Feed)),
-    ) { tab, expected ->
+    ) { stack, expected ->
         shouldReturnTest(expected) {
-            reducer.selectTab(makeTabRootTarget(), tab)
+            reducer.selectStack(makeTabRootTarget(), stack)
         }
     }
     shouldThrowWithMessageTest<IllegalStateException>(message = NOT_CONTAINER_MESSAGE) {
-        reducer.selectTab(makeHomeOnlyRootTarget(), TestRoute.Feed)
+        reducer.selectStack(makeHomeOnlyRootTarget(), TestRoute.Feed)
     }
     shouldThrowExactlyTest<IllegalArgumentException> {
-        reducer.selectTab(makeTabRootTarget(), TestRoute.Home)
+        reducer.selectStack(makeTabRootTarget(), TestRoute.Home)
     }
 })

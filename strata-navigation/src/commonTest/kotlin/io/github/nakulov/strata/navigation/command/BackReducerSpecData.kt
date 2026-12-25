@@ -25,7 +25,7 @@ fun makeBackFeedRootState(): NavigationState {
 internal fun makeBackFeedTarget(): StackTarget {
     return StackTarget(
         state = makeBackDeepFeedState(),
-        address = StackAddress.Tab(containerId = TABS_ID, tab = TestRoute.Feed),
+        address = StackAddress.Container(containerId = TABS_ID, startRoute = TestRoute.Feed),
     )
 }
 

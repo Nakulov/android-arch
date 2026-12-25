@@ -96,7 +96,7 @@ internal fun makeCommandRootTarget(): StackTarget {
 internal fun makeCommandFeedTarget(): StackTarget {
     return StackTarget(
         state = makeCommandTreeState(),
-        address = StackAddress.Tab(containerId = TABS_ID, tab = TestRoute.Feed),
+        address = StackAddress.Container(containerId = TABS_ID, startRoute = TestRoute.Feed),
     )
 }
 
@@ -104,7 +104,7 @@ internal fun makeCommandFeedTarget(): StackTarget {
 internal fun makeCommandNestedParentTarget(): StackTarget {
     return StackTarget(
         state = makeNestedTreeState(),
-        address = StackAddress.Tab(containerId = TABS_ID, tab = TestRoute.Profile),
+        address = StackAddress.Container(containerId = TABS_ID, startRoute = TestRoute.Profile),
     )
 }
 
@@ -115,7 +115,7 @@ internal fun makeCommandNestedRootTarget(): StackTarget {
 internal fun makeHomeOnlyFeedTarget(): StackTarget {
     return StackTarget(
         state = makeHomeOnlyState(),
-        address = StackAddress.Tab(containerId = TABS_ID, tab = TestRoute.Feed),
+        address = StackAddress.Container(containerId = TABS_ID, startRoute = TestRoute.Feed),
     )
 }
 
@@ -184,7 +184,7 @@ internal fun makeProfileApplied(): Reduction {
 internal fun makeCommandProfileTarget(): StackTarget {
     return StackTarget(
         state = makeProfileTreeState(),
-        address = StackAddress.Tab(containerId = TABS_ID, tab = TestRoute.Profile),
+        address = StackAddress.Container(containerId = TABS_ID, startRoute = TestRoute.Profile),
     )
 }
 
@@ -192,7 +192,7 @@ internal fun makeCommandProfileTarget(): StackTarget {
 internal fun makeBackgroundFeedTarget(): StackTarget {
     return StackTarget(
         state = makeProfileTreeState(),
-        address = StackAddress.Tab(containerId = TABS_ID, tab = TestRoute.Feed),
+        address = StackAddress.Container(containerId = TABS_ID, startRoute = TestRoute.Feed),
     )
 }
 

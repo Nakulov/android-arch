@@ -65,9 +65,18 @@ class HostEntryFactorySpec : BehaviorSpec({
     withGivens(
         nameFn = { case -> "стек записи в её метаданных: ${case.arg1.id}" },
         case(arg1 = makeHomeEntry(), arg2 = StackAddress.Root),
-        case(arg1 = makeFeedEntry(), arg2 = StackAddress.Tab(containerId = TABS_ID, tab = TestRoute.Feed)),
-        case(arg1 = makeItemEntry(), arg2 = StackAddress.Tab(containerId = TABS_ID, tab = TestRoute.Feed)),
-        case(arg1 = makeProfileEntry(), arg2 = StackAddress.Tab(containerId = TABS_ID, tab = TestRoute.Profile)),
+        case(
+            arg1 = makeFeedEntry(),
+            arg2 = StackAddress.Container(containerId = TABS_ID, startRoute = TestRoute.Feed),
+        ),
+        case(
+            arg1 = makeItemEntry(),
+            arg2 = StackAddress.Container(containerId = TABS_ID, startRoute = TestRoute.Feed),
+        ),
+        case(
+            arg1 = makeProfileEntry(),
+            arg2 = StackAddress.Container(containerId = TABS_ID, startRoute = TestRoute.Profile),
+        ),
     ) { entry, expected ->
         every { holder.createNavigator(entry.id) } returns navigator
         every { holder.createResultReceiver(entry.id) } returns receiver

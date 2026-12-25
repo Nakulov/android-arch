@@ -24,6 +24,6 @@ internal fun makeTabRootTarget(): StackTarget {
     return StackTarget(state = makeTreeState(), address = StackAddress.Root)
 }
 
-internal fun makeTabApplied(feedEntries: List<StackEntry>, activeTab: TestRoute): Reduction {
-    return Reduction.Applied(state = makeTabState(feedEntries, activeTab))
+internal fun makeTabApplied(feedEntries: List<StackEntry>, activeStack: TestRoute): Reduction {
+    return Reduction.Applied(state = makeTabState(feedEntries, activeStack))
 }
