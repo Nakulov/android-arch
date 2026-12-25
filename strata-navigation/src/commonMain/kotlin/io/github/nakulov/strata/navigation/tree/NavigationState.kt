@@ -60,7 +60,7 @@ public data class NavigationState(
             is StackAddress.Root -> root
 
             is StackAddress.Tab -> requireContainer(address.containerId)
-                .requireTab(address.tab)
+                .requireStack(address.tab)
                 .entries
         }
     }
@@ -71,7 +71,7 @@ public data class NavigationState(
 
             is StackAddress.Tab -> {
                 val container = requireContainer(address.containerId)
-                    .withTabEntries(address.tab, entries)
+                    .withStackEntries(address.tab, entries)
                 withEntry(address.containerId) { entry -> entry.copy(container = container) }
             }
         }
@@ -82,7 +82,7 @@ public data class NavigationState(
     }
 
     internal fun findActivePath(): List<StackAddress> {
-        return listOf(StackAddress.Root) + EntryTreeWalker.findActiveTabs(root.last())
+        return listOf(StackAddress.Root) + EntryTreeWalker.findActiveStacks(root.last())
     }
 
     internal fun getVisibleEntries(): List<StackEntry> {

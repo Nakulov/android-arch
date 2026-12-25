@@ -1,6 +1,6 @@
 package io.github.nakulov.strata.navigation.tree
 
-// Рекурсивный обход записей: корневой стек и стеки вкладок записей-контейнеров. Состояния у обхода нет —
+// Рекурсивный обход записей: корневой стек и стеки записей-контейнеров. Состояния у обхода нет —
 // NavigationState держит только дерево и его публичные операции.
 internal object EntryTreeWalker {
 
@@ -19,7 +19,7 @@ internal object EntryTreeWalker {
             if (entry.id == entryId) {
                 emptyList()
             } else {
-                findContainerPathInTabs(entry, entryId)
+                findContainerPathInStacks(entry, entryId)
             }
         }
     }
@@ -72,11 +72,11 @@ internal object EntryTreeWalker {
         }
     }
 
-    fun findActiveTabs(top: StackEntry): List<StackAddress> {
+    fun findActiveStacks(top: StackEntry): List<StackAddress> {
         val container = top.container ?: return emptyList()
-        val tab = StackAddress.Tab(containerId = top.id, tab = container.activeTab)
+        val address = StackAddress.Tab(containerId = top.id, tab = container.activeStack)
         val activeEntries = container.getActiveEntries()
-        return listOf(tab) + findActiveTabs(activeEntries.last())
+        return listOf(address) + findActiveStacks(activeEntries.last())
     }
 
     fun flattenVisible(entries: List<StackEntry>): List<StackEntry> {
@@ -88,22 +88,24 @@ internal object EntryTreeWalker {
 
     fun flattenAll(entries: List<StackEntry>): List<StackEntry> {
         return entries.flatMap { entry ->
-            val tabs = entry.container
-                ?.tabs
+            val stacks = entry.container
+                ?.stacks
                 .orEmpty()
-            val tabEntries = tabs.flatMap { tab -> flattenAll(tab.entries) }
-            listOf(entry) + tabEntries
+            val innerEntries = stacks.flatMap { stack -> flattenAll(stack.entries) }
+            listOf(entry) + innerEntries
         }
     }
 
     private fun findEntryInContainer(container: EntryContainer?, entryId: String): StackEntry? {
-        return container?.tabs
-            ?.firstNotNullOfOrNull { tab -> findEntryIn(tab.entries, entryId) }
+        return container?.stacks
+            ?.firstNotNullOfOrNull { stack -> findEntryIn(stack.entries, entryId) }
     }
 
-    private fun findContainerPathInTabs(entry: StackEntry, entryId: String): List<StackEntry>? {
-        val tabs = entry.container?.tabs ?: return null
-        val innerPath = tabs.firstNotNullOfOrNull { tab -> findContainerPathIn(tab.entries, entryId) }
+    private fun findContainerPathInStacks(entry: StackEntry, entryId: String): List<StackEntry>? {
+        val stacks = entry.container
+            ?.stacks
+            ?: return null
+        val innerPath = stacks.firstNotNullOfOrNull { stack -> findContainerPathIn(stack.entries, entryId) }
         return innerPath?.let { path -> listOf(entry) + path }
     }
 
@@ -113,11 +115,11 @@ internal object EntryTreeWalker {
         entryId: String,
     ): EntryLocation? {
         val container = entry.container ?: return null
-        val tabs = container.tabs
-        return tabs.firstNotNullOfOrNull { tab ->
+        val stacks = container.stacks
+        return stacks.firstNotNullOfOrNull { stack ->
             findLocationIn(
-                entries = tab.entries,
-                address = StackAddress.Tab(containerId = entry.id, tab = tab.tab),
+                entries = stack.entries,
+                address = StackAddress.Tab(containerId = entry.id, tab = stack.startRoute),
                 isStackTopmost = isEntryTopmost,
                 entryId = entryId,
             )
@@ -129,12 +131,12 @@ internal object EntryTreeWalker {
         entryId: String,
         transformFunction: (StackEntry) -> StackEntry,
     ): EntryContainer {
-        val tabs = container.tabs
+        val stacks = container.stacks
         return container.copy(
-            tabs = tabs.map { tab ->
-                tab.copy(
+            stacks = stacks.map { stack ->
+                stack.copy(
                     entries = transformIn(
-                        tab.entries,
+                        stack.entries,
                         entryId,
                         transformFunction,
                     ),

@@ -33,11 +33,11 @@ internal class BackReducer(
     private fun selectStartTab(state: NavigationState, address: StackAddress.Tab): Reduction? {
         val entry = checkNotNull(state.findEntry(address.containerId)) { CONTAINER_GONE }
         val container = checkNotNull(entry.container) { CONTAINER_GONE }
-        val startTab = container.tabs
+        val startTab = container.stacks
             .first()
-            .tab
+            .startRoute
         if (address.tab == startTab) return null
-        val selected = container.copy(activeTab = startTab)
+        val selected = container.copy(activeStack = startTab)
         return Reduction.Applied(state = state.withEntry(entry.id) { current -> current.copy(container = selected) })
     }
 }

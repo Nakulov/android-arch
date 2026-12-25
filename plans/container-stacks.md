@@ -121,8 +121,8 @@
   - [x] Задача 2: Ключи результата и открывшего
   - [x] Приёмка
 - PR 2: Дерево навигации называет стеки стеками
-  - [ ] Задача 3: `ContainerStack` и поля `EntryContainer`
-  - [ ] Приёмка
+  - [x] Задача 3: `ContainerStack` и поля `EntryContainer`
+  - [x] Приёмка
 - PR 3: Внутренний код команд называет стеки стеками
   - [ ] Задача 4: `StackAddress.Container` и `StackReducer`
   - [ ] Задача 5: Текст ошибки о незнакомом стеке
@@ -321,7 +321,7 @@
 
 Поведение не меняется: прежние проверки переходят на новые имена.
 
-- [ ] 1. Тест: данные спек под новые имена
+- [x] 1. Тест: данные спек под новые имена
 
   Во всех файлах таблицы: импорт `tree.TabStack` → `tree.ContainerStack` (первым среди `tree`), `TabStack(tab = ` → `ContainerStack(startRoute = `; внутри `EntryContainer(…)`: `tabs = ` → `stacks = `, `activeTab = ` → `activeStack = `. Там, где `TabStack(` разбит на строки, меняются обе: `TabStack(` и `tab = `.
 
@@ -332,7 +332,7 @@
   | `navTest/command/EntryFactorySpecData.kt` | 6, 33–43 | — |
   | `navTest/command/PopReducerSpecData.kt` | 14, 214–215 | — |
   | `navTest/host/transition/TransitionSelectorSpecData.kt` | 23, 141–142 | параметр `activeTab` у `makeTabsState` (150, 154) → `activeStack` |
-- [ ] 2. Минимальный код: новые имена
+- [x] 2. Минимальный код: новые имена
 
   `nav/tree/ContainerStack.kt`:
   ```kotlin
@@ -523,15 +523,15 @@
   | `TabReducer.kt` | `container.copy(activeTab = tab)` | `container.copy(activeStack = tab)` |
   | `ContainerShell.kt` | `tabs = container.tabs.map { stack -> stack.tab },` | `tabs = container.stacks.map { stack -> stack.startRoute },` |
   | `ContainerShell.kt` | `activeTab = container.activeTab,` | `activeTab = container.activeStack,` |
-- [ ] 3. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`, в двух дампах `TabStack` сменился на `ContainerStack`
-- [ ] 4. Запустить `./gradlew :strata-navigation:desktopTest` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и дампы вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`, в двух дампах `TabStack` сменился на `ContainerStack`
+- [x] 4. Запустить `./gradlew :strata-navigation:desktopTest` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и дампы вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `git grep -n TabStack -- ':!plans'` ничего не находит
-- [ ] Крайние случаи обработаны: образцы JSON не менялись, формат прежний
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `git grep -n TabStack -- ':!plans'` ничего не находит
+- [x] Крайние случаи обработаны: образцы JSON не менялись, формат прежний
 
 ## PR 3: Внутренний код команд называет стеки стеками
 **Объём:** 8 файлов `nav/`, 8 файлов спек и данных; ≈ 16 файлов (`TabReducer*` удалены и не считаются)
