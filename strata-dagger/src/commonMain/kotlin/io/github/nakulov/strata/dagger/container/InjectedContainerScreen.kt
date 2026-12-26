@@ -53,7 +53,7 @@ import kotlin.reflect.KClass
  * @param parts части контейнера из Dagger
  */
 // Подавление согласовано в плане: класс абстрактный намеренно — это база для контейнеров со своим кодом, а готовый
-// контейнер даёт plainContainerScreen.
+// контейнер даёт createPlainContainerScreen.
 @Suppress("AbstractClassCanBeConcreteClass")
 @OptIn(StrataDaggerGeneratedApi::class)
 public abstract class InjectedContainerScreen<

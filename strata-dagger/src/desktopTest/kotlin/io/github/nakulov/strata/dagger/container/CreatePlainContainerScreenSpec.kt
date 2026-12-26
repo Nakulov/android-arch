@@ -17,7 +17,7 @@ import io.mockk.mockk
 import javax.inject.Provider
 
 @OptIn(StrataDaggerGeneratedApi::class)
-class PlainContainerScreenSpec : BehaviorSpec({
+class CreatePlainContainerScreenSpec : BehaviorSpec({
     isolationMode = IsolationMode.InstancePerRoot
 
     val view = mockk<SearchContainerView>()
@@ -36,7 +36,7 @@ class PlainContainerScreenSpec : BehaviorSpec({
         viewModels,
         routers,
     )
-    val screen = plainContainerScreen(SearchViewModel::class, parts)
+    val screen = createPlainContainerScreen(SearchViewModel::class, parts)
 
     shouldReturnTest(expected = view, options = TestOptions(name = "View — из частей")) {
         screen.view

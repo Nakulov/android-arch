@@ -16,7 +16,7 @@ import kotlin.reflect.KClass
  *
  * ### Пример
  * ```
- * plainContainerScreen(HomeViewModel::class, component.parts()).Content(scope)
+ * createPlainContainerScreen(HomeViewModel::class, component.parts()).Content(scope)
  * ```
  *
  * @param STATE состояние View
@@ -35,7 +35,7 @@ public fun <
     ACTIONS : ViewActions,
     ROUTER : Router<*, ACTIONS>,
     VM : StrataViewModel<STATE, EVENT, ACTIONS, ROUTER>,
-    > plainContainerScreen(
+    > createPlainContainerScreen(
     viewModelClass: KClass<VM>,
     parts: ScreenParts<out StrataContainerView<STATE, EVENT, ACTIONS>, VM, ROUTER>,
 ): StrataContainerScreen<STATE, EVENT, ACTIONS, ROUTER, VM> {
