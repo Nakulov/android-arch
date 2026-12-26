@@ -415,7 +415,7 @@ PR 19 — Заказ с карточки проходит через оформ�
   - [x] Задача 2: функция объявления контейнера и созданный для неё код
   - [x] Приёмка
 - PR 3: Контейнер берёт стеки из графа приложения
-  - [ ] Задача 3: контейнер с двумя стеками на настоящем графе Dagger
+  - [x] Задача 3: контейнер с двумя стеками на настоящем графе Dagger
   - [ ] Приёмка
 - PR 4: Контейнер объявляется со своим классом
   - [ ] Задача 4: функция `createCustomContainerEntry`
@@ -1809,7 +1809,7 @@ public fun <
 - Создать: `strata-dagger/src/desktopTest/kotlin/io/github/nakulov/strata/dagger/graph/overview/OverviewViewModel.kt` — ViewModel контейнера
 - Создать: `strata-dagger/src/desktopTest/kotlin/io/github/nakulov/strata/dagger/graph/overview/ResultsContract.kt` — контракт, который получает класс стеков
 
-- [ ] 1. Тест: `OverviewStacks` получает контракт через `@Inject`, стек из контракта открывается под заголовком контейнера; после возврата на контейнер ViewModel прежняя, View и Router новые
+- [x] 1. Тест: `OverviewStacks` получает контракт через `@Inject`, стек из контракта открывается под заголовком контейнера; после возврата на контейнер ViewModel прежняя, View и Router новые
 
 `strata-dagger/src/desktopTest/kotlin/io/github/nakulov/strata/dagger/entry/CreateContainerEntrySpec.kt` — правка:
 
@@ -2071,7 +2071,7 @@ import io.github.nakulov.strata.navigation.contract.ScreenContract
 fun interface ResultsContract : ScreenContract<String>
 ```
 
-- [ ] 2. Минимальный код: раздел README «Контейнер»: стеки, данные, `stackBack`, ограничения `HomeStacks`
+- [x] 2. Минимальный код: раздел README «Контейнер»: стеки, данные, `stackBack`, ограничения `HomeStacks`
 
 `strata-dagger/README.md` — правка:
 
@@ -2128,11 +2128,11 @@ fun interface ResultsContract : ScreenContract<String>
  | `Убери @ScreenScope с SearchView`                   | убери аннотацию: View создаётся заново при каждом повороте            |
 ````
 
-- [ ] 3. Запустить `./gradlew :strata-dagger:desktopTest --tests '*CreateContainerEntrySpec*'` — `BUILD SUCCESSFUL`
+- [x] 3. Запустить `./gradlew :strata-dagger:desktopTest --tests '*CreateContainerEntrySpec*'` — `BUILD SUCCESSFUL`
 
-- [ ] 4. Проверки языка: запустить `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`
+- [x] 4. Проверки языка: запустить `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`
 
-- [ ] 5. Коммит «Проверить контейнер в графе приложения и описать в README» — тест и код вместе
+- [x] 5. Коммит «Проверить контейнер в графе приложения и описать в README» — тест и код вместе
 
 ### Приёмка
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`, код выхода 0
