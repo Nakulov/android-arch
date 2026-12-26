@@ -409,7 +409,7 @@ PR 19 — Заказ с карточки проходит через оформ�
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе). Блок — один PR и одна задача: порог покрытия 100 не даёт влить код отдельно от его тестов, а тесты блока проверяют его целиком.
 - PR 1: Контейнер собирается из частей Dagger
-  - [ ] Задача 1: базовый класс контейнера и описание его стеков
+  - [x] Задача 1: базовый класс контейнера и описание его стеков
   - [ ] Приёмка
 - PR 2: Контейнер объявляется через `createContainerEntry`
   - [ ] Задача 2: функция объявления контейнера и созданный для неё код
@@ -482,7 +482,7 @@ PR 19 — Заказ с карточки проходит через оформ�
 - Изменить: `strata-dagger/api/android/strata-dagger.api` — дамп публичного API для Android, порождает команда
 - Изменить: `strata-dagger/api/desktop/strata-dagger.api` — дамп публичного API для desktop, порождает команда
 
-- [ ] 1. Тест: View — из частей, ViewModel создаёт Dagger, Router получает навигацию и лог контейнера; показ и пересоздание проверяет PR 3 — на настоящем графе
+- [x] 1. Тест: View — из частей, ViewModel создаёт Dagger, Router получает навигацию и лог контейнера; показ и пересоздание проверяет PR 3 — на настоящем графе
 
 `strata-dagger/src/desktopTest/kotlin/io/github/nakulov/strata/dagger/container/PlainContainerScreenSpec.kt`:
 
@@ -563,7 +563,7 @@ class SearchContainerView : StrataContainerView<SearchViewState, NoEvents, NoAct
 }
 ```
 
-- [ ] 2. Минимальный код: `ContainerStacks`, `InjectedContainerScreen`, `plainContainerScreen`
+- [x] 2. Минимальный код: `ContainerStacks`, `InjectedContainerScreen`, `plainContainerScreen`
 
 `strata-dagger/src/commonMain/kotlin/io/github/nakulov/strata/dagger/container/ContainerStacks.kt`:
 
@@ -749,13 +749,13 @@ public fun <
 }
 ````
 
-- [ ] 3. Запустить `./gradlew :strata-dagger:desktopTest --tests '*PlainContainerScreenSpec*'` — `BUILD SUCCESSFUL`
+- [x] 3. Запустить `./gradlew :strata-dagger:desktopTest --tests '*PlainContainerScreenSpec*'` — `BUILD SUCCESSFUL`
 
-- [ ] 4. Обновить дамп API отдельной командой: в одной сборке с `check` она падает. Запустить `./gradlew :strata-dagger:updateLegacyAbi` — `BUILD SUCCESSFUL`, изменены оба файла `strata-dagger/api/*/strata-dagger.api`
+- [x] 4. Обновить дамп API отдельной командой: в одной сборке с `check` она падает. Запустить `./gradlew :strata-dagger:updateLegacyAbi` — `BUILD SUCCESSFUL`, изменены оба файла `strata-dagger/api/*/strata-dagger.api`
 
-- [ ] 5. Проверки языка: запустить `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`
+- [x] 5. Проверки языка: запустить `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`
 
-- [ ] 6. Коммит «Собрать контейнер из частей Dagger» — тест и код вместе
+- [x] 6. Коммит «Собрать контейнер из частей Dagger» — тест и код вместе
 
 ### Приёмка
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`, код выхода 0
