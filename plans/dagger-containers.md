@@ -436,8 +436,8 @@ PR 19 — Заказ с карточки проходит через оформ�
   - [x] Задача 9: хранилище заказов отдаёт поток
   - [x] Приёмка
 - PR 10: Каталог открывается из другого модуля контрактом
-  - [ ] Задача 10: модуль `catalog-api` с контрактом каталога
-  - [ ] Приёмка
+  - [x] Задача 10: модуль `catalog-api` с контрактом каталога
+  - [x] Приёмка
 - PR 11: Разделы магазина живут в одном контейнере
   - [ ] Задача 11: модуль `home` — контейнер с двумя стеками и панелью
   - [ ] Приёмка
@@ -5176,7 +5176,7 @@ internal fun createSearchContract(): SearchContract {
 - Создать: `sample/dagger/catalog/src/desktopTest/kotlin/io/github/nakulov/strata/sample/dagger/catalog/CreateCatalogContractSpec.kt` — маршрут контракта
 - Изменить: `settings.gradle.kts:85` — модуль `catalog-api`
 
-- [ ] 1. Тест: контракт ведёт на каталог
+- [x] 1. Тест: контракт ведёт на каталог
 
 `sample/dagger/catalog/src/desktopTest/kotlin/io/github/nakulov/strata/sample/dagger/catalog/CreateCatalogContractSpec.kt`:
 
@@ -5196,7 +5196,7 @@ class CreateCatalogContractSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Минимальный код: `CatalogContract` и `createCatalogContract`
+- [x] 2. Минимальный код: `CatalogContract` и `createCatalogContract`
 
 `sample/dagger/catalog-api/build.gradle.kts`:
 
@@ -5274,15 +5274,15 @@ internal fun createCatalogContract(): CatalogContract {
  include(":sample:dagger:order-storage-api")
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:dagger:catalog:desktopTest --tests '*CreateCatalogContractSpec*'` — `BUILD SUCCESSFUL`
+- [x] 3. Запустить `./gradlew :sample:dagger:catalog:desktopTest --tests '*CreateCatalogContractSpec*'` — `BUILD SUCCESSFUL`
 
-- [ ] 4. Проверки языка: запустить `./gradlew :sample:dagger:catalog-api:check :sample:dagger:catalog:check` — `BUILD SUCCESSFUL`
+- [x] 4. Проверки языка: запустить `./gradlew :sample:dagger:catalog-api:check :sample:dagger:catalog:check` — `BUILD SUCCESSFUL`
 
-- [ ] 5. Коммит «Открывать каталог из другого модуля контрактом» — тест и код вместе
+- [x] 5. Коммит «Открывать каталог из другого модуля контрактом» — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`, код выхода 0
-- [ ] Контракт попадает в граф приложения сам, через `@ContractEntry`
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`, код выхода 0
+- [x] Контракт попадает в граф приложения сам, через `@ContractEntry`
 
 ## PR 11: Разделы магазина живут в одном контейнере
 **Объём:** новый модуль `sample/dagger/home`; ≈ 20 файлов
