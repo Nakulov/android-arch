@@ -17,10 +17,10 @@ import io.github.nakulov.strata.navigation.makeProfileEntry
 import io.github.nakulov.strata.navigation.makeTabsEntry
 import io.github.nakulov.strata.navigation.screen.StrataTransitions
 import io.github.nakulov.strata.navigation.screen.makeFlowRoute
+import io.github.nakulov.strata.navigation.tree.ContainerStack
 import io.github.nakulov.strata.navigation.tree.EntryContainer
 import io.github.nakulov.strata.navigation.tree.NavigationState
 import io.github.nakulov.strata.navigation.tree.StackEntry
-import io.github.nakulov.strata.navigation.tree.TabStack
 import io.mockk.mockk
 
 const val SELECTOR_FLOW_ID = "flow"
@@ -138,8 +138,8 @@ private fun makeFlowEntry(steps: List<StackEntry>): StackEntry {
         id = SELECTOR_FLOW_ID,
         route = makeFlowRoute(),
         container = EntryContainer(
-            tabs = listOf(TabStack(tab = TestRoute.Feed, entries = steps)),
-            activeTab = TestRoute.Feed,
+            stacks = listOf(ContainerStack(startRoute = TestRoute.Feed, entries = steps)),
+            activeStack = TestRoute.Feed,
         ),
     )
 }
@@ -147,11 +147,11 @@ private fun makeFlowEntry(steps: List<StackEntry>): StackEntry {
 private fun makeTabsState(
     feedEntries: List<StackEntry>,
     profileEntries: List<StackEntry>,
-    activeTab: TestRoute,
+    activeStack: TestRoute,
 ): NavigationState {
     val tabsEntry = makeTabsEntry(
         feedEntries,
-        activeTab,
+        activeStack,
         profileEntries,
     )
     return NavigationState(root = listOf(tabsEntry))

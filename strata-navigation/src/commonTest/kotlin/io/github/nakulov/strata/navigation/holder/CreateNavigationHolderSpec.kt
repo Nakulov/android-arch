@@ -120,12 +120,16 @@ class CreateNavigationHolderSpec : BehaviorSpec({
             }
         }
     }
-    given(name = "сохранённое дерево не читается") {
+    withGivens(
+        nameFn = { case -> "сохранённое дерево не читается: ${case.arg1}" },
+        case(arg1 = "неизвестный маршрут", arg2 = CREATE_HOLDER_BROKEN_JSON),
+        case(arg1 = "прежние ключи контейнера", arg2 = CREATE_HOLDER_OLD_KEYS_JSON),
+    ) { _, savedText ->
         `when` {
             val holder = createNavigationHolder(
                 screens = makeCreateHolderScreens(),
                 start = TestRoute.Home,
-                savedText = CREATE_HOLDER_BROKEN_JSON,
+                savedText = savedText,
                 logger = logger,
                 idSupplier = idSupplier,
             )

@@ -7,8 +7,8 @@ import io.github.nakulov.strata.navigation.command.CommandReducer
 import io.github.nakulov.strata.navigation.command.EntryFactory
 import io.github.nakulov.strata.navigation.command.PopReducer
 import io.github.nakulov.strata.navigation.command.PushReducer
+import io.github.nakulov.strata.navigation.command.StackReducer
 import io.github.nakulov.strata.navigation.command.StackTrimmer
-import io.github.nakulov.strata.navigation.command.TabReducer
 import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
 import io.github.nakulov.strata.navigation.log.createPlatformLogger
 import io.github.nakulov.strata.navigation.screen.Screens
@@ -33,10 +33,10 @@ internal fun createNavigationHolder(
         commandReducer = CommandReducer(
             pushReducer = PushReducer(entryFactory, screens),
             popReducer = popReducer,
-            tabReducer = TabReducer(),
+            stackReducer = StackReducer(),
             stackTrimmer = StackTrimmer(),
         ),
-        backReducer = BackReducer(popReducer),
+        backReducer = BackReducer(popReducer, screens),
         codec = codec,
         logger = logger,
     )

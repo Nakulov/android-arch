@@ -11,6 +11,12 @@ import io.github.nakulov.strata.navigation.tree.StackEntry
 const val CREATE_HOLDER_CREATED_ID = "created"
 const val CREATE_HOLDER_SAVED_ID = "saved"
 const val CREATE_HOLDER_BROKEN_JSON = """{"root":[{"id":"$CREATE_HOLDER_SAVED_ID","route":{"type":"unknown"}}]}"""
+
+// Дерево с ключами контейнера, какими они были до переименования вкладок в стеки.
+const val CREATE_HOLDER_OLD_KEYS_JSON =
+    """{"root":[{"id":"$CREATE_HOLDER_SAVED_ID","route":{"type":"home"},"container":{"tabs":[""" +
+        """{"tab":{"type":"home"},"entries":[{"id":"inner","route":{"type":"home"}}]}],""" +
+        """"active_tab":{"type":"home"}}}]}"""
 const val CREATE_HOLDER_SAVED_JSON = """{"root":[{"id":"$CREATE_HOLDER_SAVED_ID","route":{"type":"home"}}]}"""
 
 const val CREATE_HOLDER_DETAIL_ID = "detail"

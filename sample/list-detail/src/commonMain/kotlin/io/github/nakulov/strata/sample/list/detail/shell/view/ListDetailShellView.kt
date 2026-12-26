@@ -25,10 +25,10 @@ internal class ListDetailShellView :
             Box(modifier = Modifier.weight(weight = 1f)) {
                 scope.Content()
             }
-            if (scope.activeTab in scope.shownRoutes) {
+            if (scope.activeStack in scope.shownRoutes) {
                 TabsPanel(
-                    tabs = scope.tabs,
-                    activeTab = scope.activeTab,
+                    tabs = scope.stacks,
+                    activeTab = scope.activeStack,
                     titles = state.titles,
                     tabConsumer = { tab -> actions.selectTab(tab) },
                     modifier = Modifier.containerPanel(scope),

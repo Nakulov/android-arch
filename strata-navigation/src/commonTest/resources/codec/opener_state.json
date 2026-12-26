@@ -2,12 +2,16 @@
   "root": [
     {
       "id": "home",
-      "route": {"type": "home"}
+      "route": {
+        "type": "home"
+      }
     },
     {
       "id": "picker",
-      "route": {"type": "picker"},
-      "opener_id": "home"
+      "route": {
+        "type": "picker"
+      },
+      "openerId": "home"
     }
   ]
 }

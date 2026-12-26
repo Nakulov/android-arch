@@ -13,13 +13,13 @@ import io.mockk.mockk
 class EntryFactorySpec : BehaviorSpec({
     isolationMode = IsolationMode.InstancePerRoot
 
-    val tabs = makeFactoryTabs()
+    val startRoutes = makeFactoryTabs()
     val ids = makeFactoryIds()
     val screens = mockk<Screens> {
-        every { findTabs(TestRoute.Home) } returns null
-        every { findTabs(TestRoute.Feed) } returns null
-        every { findTabs(TestRoute.Profile) } returns null
-        every { findTabs(TestRoute.Tabs) } returns tabs
+        every { findStacks(TestRoute.Home) } returns null
+        every { findStacks(TestRoute.Feed) } returns null
+        every { findStacks(TestRoute.Profile) } returns null
+        every { findStacks(TestRoute.Tabs) } returns startRoutes
     }
     val idSupplier = mockk<() -> String> {
         every { this@mockk() } returnsMany ids

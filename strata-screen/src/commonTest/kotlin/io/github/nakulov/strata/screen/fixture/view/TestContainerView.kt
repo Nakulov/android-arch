@@ -26,7 +26,7 @@ class TestContainerView(
     ) {
         Column {
             scope.Content()
-            BasicText(text = CONTAINER_TAB_PREFIX + scope.activeTab)
+            BasicText(text = CONTAINER_TAB_PREFIX + scope.activeStack)
             BasicText(
                 text = SCREEN_SHOW_LABEL,
                 modifier = Modifier.clickable { actions.emit(ScreenTestNews.Shown(count = state.count)) },
@@ -47,7 +47,7 @@ class TestContainerView(
     }
 
     private fun createSelectSecondTab(): ScreenTestNews.Opened {
-        return ScreenTestNews.Opened(command = NavigationCommand.SelectTab(tab = ScreenTestRoute.SecondTab))
+        return ScreenTestNews.Opened(command = NavigationCommand.SelectStack(stack = ScreenTestRoute.SecondTab))
     }
 
     private fun createOpenPicker(): ScreenTestNews.Opened {

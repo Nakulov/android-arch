@@ -11,7 +11,7 @@ import kotlinx.serialization.Serializable
  * @property id ключ записи: по нему живут её ViewModel и сохранённое состояние. У двух записей с равным маршрутом id
  * разные
  * @property route маршрут экрана с аргументами
- * @property container вкладки экрана-контейнера; `null` — обычный экран
+ * @property container стеки экрана-контейнера; `null` — обычный экран
  * @property result результат закрытого экрана, который этот экран ещё не забрал; `null` — результата нет
  * @property openerId id записи, которая открыла эту командой `OnTop` и получит её результат. `strata.host` — экран
  * открыт командой `Push` держателя, результат получит владелец держателя (Activity или окно). `null` — экран открыт
@@ -27,6 +27,6 @@ public data class StackEntry(
     public val container: EntryContainer? = null,
     @SerialName("result")
     public val result: NavigationResult? = null,
-    @SerialName("opener_id")
+    @SerialName("openerId")
     public val openerId: String? = null,
 )

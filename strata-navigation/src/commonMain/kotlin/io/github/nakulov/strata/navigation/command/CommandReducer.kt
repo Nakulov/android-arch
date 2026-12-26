@@ -29,7 +29,7 @@ private const val CLOSED_ENTRY_FIRST =
 internal class CommandReducer(
     private val pushReducer: PushReducer,
     private val popReducer: PopReducer,
-    private val tabReducer: TabReducer,
+    private val stackReducer: StackReducer,
     private val stackTrimmer: StackTrimmer,
 ) {
 
@@ -125,7 +125,7 @@ internal class CommandReducer(
 
             is NavigationCommand.PopTo -> popReducer.popTo(target, command)
 
-            is NavigationCommand.SelectTab -> tabReducer.selectTab(target, command.tab)
+            is NavigationCommand.SelectStack -> stackReducer.selectStack(target, command.stack)
 
             is NavigationCommand.Sequence -> reduceSequence(
                 target,
@@ -264,6 +264,6 @@ internal class CommandReducer(
     private fun findChild(target: StackTarget): StackTarget {
         val top = target.entries.last()
         val container = checkNotNull(top.container) { ON_CHILD_NOT_CONTAINER }
-        return target.copy(address = StackAddress.Tab(containerId = top.id, tab = container.activeTab))
+        return target.copy(address = StackAddress.Container(containerId = top.id, startRoute = container.activeStack))
     }
 }

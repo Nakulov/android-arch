@@ -20,6 +20,7 @@ import io.github.nakulov.strata.navigation.screen.DialogPresentation
 import io.github.nakulov.strata.navigation.screen.LocalParentStoreOwner
 import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import io.github.nakulov.strata.navigation.screen.Screens
+import io.github.nakulov.strata.navigation.screen.StackBack
 import io.github.nakulov.strata.navigation.screen.StrataTransitions
 import io.github.nakulov.strata.navigation.screen.container
 import io.github.nakulov.strata.navigation.screen.screen
@@ -39,6 +40,8 @@ const val HOST_OWN_FORWARD = "own-forward"
 const val HOST_OWN_BACKWARD = "own-backward"
 const val HOST_OWN_PREDICTIVE_BACK = "own-predictive-back"
 const val HOST_HALF_SWIPE = 0.5f
+const val HOST_NO_NODES = 0
+const val HOST_ONE_NODE = 1
 const val HOST_FEED_LABEL = "Лента"
 const val HOST_PROFILE_LABEL = "Профиль"
 const val HOST_OUTER_SHELL_TAG = "outer-shell"
@@ -164,7 +167,7 @@ fun makeOwnDialogScreens(events: HostEvents, itemTransitions: StrataTransitions)
 fun makeOwnTabsScreens(events: HostEvents, tabTransitions: StrataTransitions): Screens {
     return Screens(
         setOf(
-            makeHostTabsContainer(),
+            makeHostTabsContainer(StackBack.ToStart),
             makeOwnFeedScreen(events, tabTransitions),
             makeOwnProfileScreen(events, tabTransitions),
         ),
@@ -190,13 +193,13 @@ fun makeOwnFlowScreens(events: HostEvents, flowTransitions: StrataTransitions): 
 
 private fun makeOwnFlowContainer(flowTransitions: StrataTransitions): ScreenFactory<TestRoute.Flow> {
     return container<TestRoute.Flow>(
-        tabsFunction = { route -> listOf(TestRoute.Item(id = route.itemId)) },
+        startRouteFunction = { route -> TestRoute.Item(id = route.itemId) },
         transitions = flowTransitions,
     ) { _, scope ->
         ContainerTestShell(
             scope = scope,
             tag = HOST_INNER_SHELL_TAG,
-            tabCommand = NavigationCommand.SelectTab(tab = TestRoute.Item(id = HOST_ITEM_KEY)),
+            tabCommand = NavigationCommand.SelectStack(stack = TestRoute.Item(id = HOST_ITEM_KEY)),
             panelTag = HOST_INNER_PANEL_TAG,
         )
     }
@@ -231,7 +234,7 @@ private fun makeOwnFeedScreen(events: HostEvents, tabTransitions: StrataTransiti
         override fun Content(route: TestRoute.Feed) {
             RouteTestScreen(
                 HOST_FEED_LABEL,
-                makeSelectTabCommand(TestRoute.Profile),
+                makeSelectStackCommand(TestRoute.Profile),
                 events,
             )
         }
@@ -252,7 +255,7 @@ private fun makeOwnProfileScreen(
         override fun Content(route: TestRoute.Profile) {
             RouteTestScreen(
                 HOST_PROFILE_LABEL,
-                makeSelectTabCommand(TestRoute.Feed),
+                makeSelectStackCommand(TestRoute.Feed),
                 events,
             )
         }
@@ -309,23 +312,72 @@ fun makeHostComposeDialogScreens(events: HostEvents): Screens {
 fun makeHostTabsScreens(events: HostEvents): Screens {
     return Screens(
         setOf(
-            makeHostTabsContainer(),
-            screen<TestRoute.Feed> { _ ->
-                RouteTestScreen(
-                    HOST_FEED_LABEL,
-                    makeSelectTabCommand(TestRoute.Profile),
-                    events,
-                )
-            },
+            makeHostTabsContainer(StackBack.ToStart),
+            makeHostFeedScreen(events),
+            makeHostProfileScreen(events),
+        ),
+    )
+}
+
+// Главный экран открывает контейнер из ленты и профиля; лента по клику выбирает профиль.
+fun makeHostStackBackScreens(events: HostEvents, stackBack: StackBack): Screens {
+    return Screens(
+        setOf(
+            makeStackBackHomeScreen(events),
+            makeHostTabsContainer(stackBack),
+            makeHostFeedScreen(events),
+            makeHostProfileScreen(events),
+        ),
+    )
+}
+
+// То же, но у профиля свой обработчик «назад».
+fun makeHostOwnBackScreens(events: HostEvents): Screens {
+    return Screens(
+        setOf(
+            makeStackBackHomeScreen(events),
+            makeHostTabsContainer(StackBack.ToStart),
+            makeHostFeedScreen(events),
             screen<TestRoute.Profile> { _ ->
+                AppBackHandler(events)
                 RouteTestScreen(
                     HOST_PROFILE_LABEL,
-                    makeSelectTabCommand(TestRoute.Feed),
+                    makeSelectStackCommand(TestRoute.Feed),
                     events,
                 )
             },
         ),
     )
+}
+
+private fun makeStackBackHomeScreen(events: HostEvents): ScreenFactory<TestRoute.Home> {
+    return screen<TestRoute.Home> { _ ->
+        RouteTestScreen(
+            HOST_HOME_LABEL,
+            NavigationCommand.Push(route = TestRoute.Tabs),
+            events,
+        )
+    }
+}
+
+private fun makeHostFeedScreen(events: HostEvents): ScreenFactory<TestRoute.Feed> {
+    return screen<TestRoute.Feed> { _ ->
+        RouteTestScreen(
+            HOST_FEED_LABEL,
+            makeSelectStackCommand(TestRoute.Profile),
+            events,
+        )
+    }
+}
+
+private fun makeHostProfileScreen(events: HostEvents): ScreenFactory<TestRoute.Profile> {
+    return screen<TestRoute.Profile> { _ ->
+        RouteTestScreen(
+            HOST_PROFILE_LABEL,
+            makeSelectStackCommand(TestRoute.Feed),
+            events,
+        )
+    }
 }
 
 // Вкладки в оболочке: лента открывает вложенный контейнер, профиль — диалог; оболочка по клику выбирает профиль.
@@ -395,44 +447,36 @@ fun makeHostWizardScreens(events: HostEvents): Screens {
 
 // Оболочка создаёт ViewModel в хранилище записи-контейнера раньше слота, как StrataScreen контейнера.
 private fun makeOuterParentContainer(): ScreenFactory<TestRoute.Tabs> {
-    return container<TestRoute.Tabs>(tabsFunction = { _ -> listOf(TestRoute.Feed) }) { _, scope ->
+    return container<TestRoute.Tabs>(startRouteFunction = { _ -> TestRoute.Feed }) { _, scope ->
         viewModel { ShellTestViewModel(label = HOST_OUTER_SHELL_LABEL) }
         scope.Content()
     }
 }
 
 private fun makeInnerParentContainer(): ScreenFactory<TestRoute.Flow> {
-    return container<TestRoute.Flow>(
-        tabsFunction = { route ->
-            listOf(TestRoute.Item(id = route.itemId))
-        },
-    ) { _, scope ->
+    return container<TestRoute.Flow>(startRouteFunction = { route -> TestRoute.Item(id = route.itemId) }) { _, scope ->
         viewModel { ShellTestViewModel(label = HOST_INNER_SHELL_LABEL) }
         scope.Content()
     }
 }
 
 private fun makeOuterShellContainer(): ScreenFactory<TestRoute.Tabs> {
-    return container<TestRoute.Tabs>(tabsFunction = { _ -> listOf(TestRoute.Feed, TestRoute.Profile) }) { _, scope ->
+    return container<TestRoute.Tabs>(stacksFunction = { _ -> listOf(TestRoute.Feed, TestRoute.Profile) }) { _, scope ->
         ContainerTestShell(
             scope = scope,
             tag = HOST_OUTER_SHELL_TAG,
-            tabCommand = NavigationCommand.SelectTab(tab = TestRoute.Profile),
+            tabCommand = NavigationCommand.SelectStack(stack = TestRoute.Profile),
             panelTag = HOST_OUTER_PANEL_TAG,
         )
     }
 }
 
 private fun makeInnerShellContainer(): ScreenFactory<TestRoute.Flow> {
-    return container<TestRoute.Flow>(
-        tabsFunction = { route ->
-            listOf(TestRoute.Item(id = route.itemId))
-        },
-    ) { _, scope ->
+    return container<TestRoute.Flow>(startRouteFunction = { route -> TestRoute.Item(id = route.itemId) }) { _, scope ->
         ContainerTestShell(
             scope = scope,
             tag = HOST_INNER_SHELL_TAG,
-            tabCommand = NavigationCommand.SelectTab(tab = TestRoute.Item(id = HOST_ITEM_KEY)),
+            tabCommand = NavigationCommand.SelectStack(stack = TestRoute.Item(id = HOST_ITEM_KEY)),
             panelTag = HOST_INNER_PANEL_TAG,
         )
     }
@@ -479,14 +523,15 @@ private fun makeShellPickerScreen(events: HostEvents): ScreenFactory<TestRoute.P
     }
 }
 
-private fun makeSelectTabCommand(tab: TestRoute): NavigationCommand {
-    return NavigationCommand.OnParent(command = NavigationCommand.SelectTab(tab = tab))
+private fun makeSelectStackCommand(stack: TestRoute): NavigationCommand {
+    return NavigationCommand.OnParent(command = NavigationCommand.SelectStack(stack = stack))
 }
 
-private fun makeHostTabsContainer(): ScreenFactory<TestRoute.Tabs> {
-    return container<TestRoute.Tabs>(tabsFunction = { _ -> listOf(TestRoute.Feed, TestRoute.Profile) }) { _, scope ->
-        scope.Content()
-    }
+private fun makeHostTabsContainer(stackBack: StackBack): ScreenFactory<TestRoute.Tabs> {
+    return container<TestRoute.Tabs>(
+        stacksFunction = { _ -> listOf(TestRoute.Feed, TestRoute.Profile) },
+        stackBack = stackBack,
+    ) { _, scope -> scope.Content() }
 }
 
 private fun makeHostFade(): ContentTransform {

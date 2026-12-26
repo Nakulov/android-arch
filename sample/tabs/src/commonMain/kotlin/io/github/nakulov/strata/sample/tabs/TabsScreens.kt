@@ -44,7 +44,7 @@ fun createTabsScreens(): Set<ScreenFactory<*>> {
 
 // Один список на вкладки контейнера и на надписи панели: разойтись они не могут.
 private fun createContainer(tabs: List<TabItem>): ScreenFactory<TabsRoute> {
-    return container<TabsRoute>(tabsFunction = { _ -> tabs.map { item -> item.route } }) { _, scope ->
+    return container<TabsRoute>(stacksFunction = { _ -> tabs.map { item -> item.route } }) { _, scope ->
         val shellScreen = remember { TabsShellScreen(tabs) }
         shellScreen.Content(scope)
     }

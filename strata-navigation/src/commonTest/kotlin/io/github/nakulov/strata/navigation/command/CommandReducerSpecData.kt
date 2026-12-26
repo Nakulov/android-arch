@@ -11,12 +11,12 @@ import io.github.nakulov.strata.navigation.makeFeedEntry
 import io.github.nakulov.strata.navigation.makeHomeOnlyState
 import io.github.nakulov.strata.navigation.makeNestedTreeState
 import io.github.nakulov.strata.navigation.makeProfileEntry
+import io.github.nakulov.strata.navigation.tree.ContainerStack
 import io.github.nakulov.strata.navigation.tree.EntryContainer
 import io.github.nakulov.strata.navigation.tree.NavigationState
 import io.github.nakulov.strata.navigation.tree.StackAddress
 import io.github.nakulov.strata.navigation.tree.StackEntry
 import io.github.nakulov.strata.navigation.tree.StackTarget
-import io.github.nakulov.strata.navigation.tree.TabStack
 
 const val COMMAND_MISSING_ID = "missing"
 const val FIRST_WARNING = "первое"
@@ -49,9 +49,9 @@ fun makeCommandOpenedTreeState(): NavigationState {
         id = TABS_ID,
         route = TestRoute.Tabs,
         container = EntryContainer(
-            tabs = listOf(
-                TabStack(
-                    tab = TestRoute.Feed,
+            stacks = listOf(
+                ContainerStack(
+                    startRoute = TestRoute.Feed,
                     entries = listOf(
                         StackEntry(id = FEED_ID, route = TestRoute.Feed),
                         StackEntry(id = ITEM_ID, route = TestRoute.Item(id = ITEM_KEY)),
@@ -63,7 +63,7 @@ fun makeCommandOpenedTreeState(): NavigationState {
                     ),
                 ),
             ),
-            activeTab = TestRoute.Feed,
+            activeStack = TestRoute.Feed,
         ),
     )
     return NavigationState(root = listOf(StackEntry(id = HOME_ID, route = TestRoute.Home), tabs))
@@ -74,16 +74,16 @@ fun makeCommandTreeState(): NavigationState {
         id = TABS_ID,
         route = TestRoute.Tabs,
         container = EntryContainer(
-            tabs = listOf(
-                TabStack(
-                    tab = TestRoute.Feed,
+            stacks = listOf(
+                ContainerStack(
+                    startRoute = TestRoute.Feed,
                     entries = listOf(
                         StackEntry(id = FEED_ID, route = TestRoute.Feed),
                         StackEntry(id = ITEM_ID, route = TestRoute.Item(id = ITEM_KEY)),
                     ),
                 ),
             ),
-            activeTab = TestRoute.Feed,
+            activeStack = TestRoute.Feed,
         ),
     )
     return NavigationState(root = listOf(StackEntry(id = HOME_ID, route = TestRoute.Home), tabs))
@@ -96,7 +96,7 @@ internal fun makeCommandRootTarget(): StackTarget {
 internal fun makeCommandFeedTarget(): StackTarget {
     return StackTarget(
         state = makeCommandTreeState(),
-        address = StackAddress.Tab(containerId = TABS_ID, tab = TestRoute.Feed),
+        address = StackAddress.Container(containerId = TABS_ID, startRoute = TestRoute.Feed),
     )
 }
 
@@ -104,7 +104,7 @@ internal fun makeCommandFeedTarget(): StackTarget {
 internal fun makeCommandNestedParentTarget(): StackTarget {
     return StackTarget(
         state = makeNestedTreeState(),
-        address = StackAddress.Tab(containerId = TABS_ID, tab = TestRoute.Profile),
+        address = StackAddress.Container(containerId = TABS_ID, startRoute = TestRoute.Profile),
     )
 }
 
@@ -115,7 +115,7 @@ internal fun makeCommandNestedRootTarget(): StackTarget {
 internal fun makeHomeOnlyFeedTarget(): StackTarget {
     return StackTarget(
         state = makeHomeOnlyState(),
-        address = StackAddress.Tab(containerId = TABS_ID, tab = TestRoute.Feed),
+        address = StackAddress.Container(containerId = TABS_ID, startRoute = TestRoute.Feed),
     )
 }
 
@@ -161,17 +161,17 @@ fun makePopThenOnParentSequence(): NavigationCommand.StackCommand {
     )
 }
 
-// Контейнер с лентой и профилем, активен профиль: дерево после SelectTab(Profile).
+// Контейнер с лентой и профилем, активен профиль: дерево после SelectStack(Profile).
 fun makeProfileTreeState(): NavigationState {
     val tabs = StackEntry(
         id = TABS_ID,
         route = TestRoute.Tabs,
         container = EntryContainer(
-            tabs = listOf(
-                TabStack(tab = TestRoute.Feed, entries = listOf(makeFeedEntry())),
-                TabStack(tab = TestRoute.Profile, entries = listOf(makeProfileEntry())),
+            stacks = listOf(
+                ContainerStack(startRoute = TestRoute.Feed, entries = listOf(makeFeedEntry())),
+                ContainerStack(startRoute = TestRoute.Profile, entries = listOf(makeProfileEntry())),
             ),
-            activeTab = TestRoute.Profile,
+            activeStack = TestRoute.Profile,
         ),
     )
     return NavigationState(root = listOf(tabs))
@@ -184,7 +184,7 @@ internal fun makeProfileApplied(): Reduction {
 internal fun makeCommandProfileTarget(): StackTarget {
     return StackTarget(
         state = makeProfileTreeState(),
-        address = StackAddress.Tab(containerId = TABS_ID, tab = TestRoute.Profile),
+        address = StackAddress.Container(containerId = TABS_ID, startRoute = TestRoute.Profile),
     )
 }
 
@@ -192,14 +192,14 @@ internal fun makeCommandProfileTarget(): StackTarget {
 internal fun makeBackgroundFeedTarget(): StackTarget {
     return StackTarget(
         state = makeProfileTreeState(),
-        address = StackAddress.Tab(containerId = TABS_ID, tab = TestRoute.Feed),
+        address = StackAddress.Container(containerId = TABS_ID, startRoute = TestRoute.Feed),
     )
 }
 
 fun makeSelectProfileThenStepSequence(): NavigationCommand.StackCommand {
     return NavigationCommand.Sequence(
         commands = listOf(
-            NavigationCommand.SelectTab(tab = TestRoute.Profile),
+            NavigationCommand.SelectStack(stack = TestRoute.Profile),
             NavigationCommand.OnChild(command = NavigationCommand.Push(route = TestRoute.Picker)),
         ),
     )

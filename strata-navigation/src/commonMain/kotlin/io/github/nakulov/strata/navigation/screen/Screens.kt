@@ -61,8 +61,12 @@ public class Screens(
         return checkNotNull(factoryByRoute[route::class]) { UNREGISTERED_ROUTE + route::class.simpleName }
     }
 
-    internal fun findTabs(route: Route): List<Route>? {
-        return requireFactory(route).findRouteTabs(route)
+    internal fun findStacks(route: Route): List<Route>? {
+        return requireFactory(route).findRouteStacks(route)
+    }
+
+    internal fun getStackBack(route: Route): StackBack {
+        return requireFactory(route).stackBack
     }
 
     internal fun requireDeclaredResult(route: Route, result: NavigationResult) {

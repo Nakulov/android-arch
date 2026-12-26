@@ -23,7 +23,7 @@ fun makeUnsavableHolder(logger: StrataNavigationLogger): NavigationHolder {
         Screens(
             setOf(
                 container<TestRoute.Tabs>(
-                    tabsFunction = { _ -> listOf(TestRoute.Feed) },
+                    startRouteFunction = { _ -> TestRoute.Feed },
                 ) { _, scope -> UnsavableTestShell(scope) },
                 screen<TestRoute.Feed> { _ -> BasicText(text = FEED_TEXT) },
             ),

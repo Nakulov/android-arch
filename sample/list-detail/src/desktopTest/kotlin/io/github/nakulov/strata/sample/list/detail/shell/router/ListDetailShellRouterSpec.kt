@@ -22,7 +22,7 @@ class ListDetailShellRouterSpec : BehaviorSpec({
         `when` {
             router.onNavigation(ListDetailShellNavigation.SelectTab(tab = ListDetailRoute))
             then {
-                navigator.commands shouldBe listOf(NavigationCommand.SelectTab(tab = ListDetailRoute))
+                navigator.commands shouldBe listOf(NavigationCommand.SelectStack(stack = ListDetailRoute))
             }
         }
     }

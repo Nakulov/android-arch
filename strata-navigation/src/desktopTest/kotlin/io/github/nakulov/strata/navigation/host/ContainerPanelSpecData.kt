@@ -19,9 +19,9 @@ const val PANEL_ITEM_KEY = 7L
 fun makePanelScreens(): Screens {
     return Screens(
         setOf(
-            container<TestRoute.Tabs>(tabsFunction = { _ -> listOf(TestRoute.Feed) }) { _, scope ->
+            container<TestRoute.Tabs>(startRouteFunction = { _ -> TestRoute.Feed }) { _, scope ->
                 Column {
-                    if (scope.activeTab in scope.shownRoutes) {
+                    if (scope.activeStack in scope.shownRoutes) {
                         BasicText(
                             text = "Панель",
                             modifier = Modifier.containerPanel(scope)

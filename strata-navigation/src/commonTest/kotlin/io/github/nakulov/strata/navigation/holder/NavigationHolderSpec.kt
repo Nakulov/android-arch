@@ -95,13 +95,14 @@ class NavigationHolderSpec : BehaviorSpec({
         }
     }
     withGivens(
-        nameFn = { case -> "можно ли «назад»: ${case.arg1}" },
-        case(arg1 = "дерево снимает запись", arg2 = makeHolderBackApplied(), arg3 = true),
-        case(arg1 = "дерево отказывает", arg2 = makeHolderRejected(), arg3 = false),
+        nameFn = { case -> "«назад» без предпросмотра: ${case.arg1}" },
+        case(arg1 = "откроется предыдущая запись", arg2 = makeHolderBackApplied(), arg3 = false),
+        case(arg1 = "откроется другая запись", arg2 = makeHolderOtherApplied(), arg3 = true),
+        case(arg1 = "возвращаться некуда", arg2 = makeHolderRejected(), arg3 = false),
     ) { name, reduction, expected ->
         shouldReturnTest(expected, options = TestOptions(name)) {
             every { backReducer.back(makeHolderStartState()) } returns reduction
-            holder.canGoBack(makeHolderStartState())
+            holder.isBackWithoutPreview(makeHolderStartState())
         }
     }
     withGivens(
@@ -117,7 +118,7 @@ class NavigationHolderSpec : BehaviorSpec({
     given(name = "проверка «назад» при возможном «назад»") {
         every { backReducer.back(makeHolderStartState()) } returns makeHolderBackApplied()
         `when` {
-            holder.canGoBack(makeHolderStartState())
+            holder.isBackWithoutPreview(makeHolderStartState())
             then {
                 holder.state
                     .value shouldBe makeHolderStartState()
@@ -127,7 +128,7 @@ class NavigationHolderSpec : BehaviorSpec({
     given(name = "проверка «назад» на корне") {
         every { backReducer.back(makeHolderStartState()) } returns makeHolderRejected()
         `when` {
-            holder.canGoBack(makeHolderStartState())
+            holder.isBackWithoutPreview(makeHolderStartState())
             then {
                 confirmVerified(logger)
             }

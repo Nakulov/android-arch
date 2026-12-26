@@ -1,9 +1,9 @@
 package io.github.nakulov.strata.navigation.command
 
 import io.github.nakulov.strata.navigation.TestRoute
+import io.github.nakulov.strata.navigation.tree.ContainerStack
 import io.github.nakulov.strata.navigation.tree.EntryContainer
 import io.github.nakulov.strata.navigation.tree.StackEntry
-import io.github.nakulov.strata.navigation.tree.TabStack
 
 const val FACTORY_FIRST_ID = "first"
 const val FACTORY_SECOND_ID = "second"
@@ -30,17 +30,17 @@ fun makeFactoryTabsEntry(): StackEntry {
         id = FACTORY_FIRST_ID,
         route = TestRoute.Tabs,
         container = EntryContainer(
-            tabs = listOf(
-                TabStack(
-                    tab = TestRoute.Feed,
+            stacks = listOf(
+                ContainerStack(
+                    startRoute = TestRoute.Feed,
                     entries = listOf(StackEntry(id = FACTORY_SECOND_ID, route = TestRoute.Feed)),
                 ),
-                TabStack(
-                    tab = TestRoute.Profile,
+                ContainerStack(
+                    startRoute = TestRoute.Profile,
                     entries = listOf(StackEntry(id = FACTORY_THIRD_ID, route = TestRoute.Profile)),
                 ),
             ),
-            activeTab = TestRoute.Feed,
+            activeStack = TestRoute.Feed,
         ),
     )
 }

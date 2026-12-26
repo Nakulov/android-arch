@@ -60,6 +60,12 @@ internal fun makeHolderBackApplied(): Reduction {
     return Reduction.Applied(state = makeHolderNextState())
 }
 
+// «Назад» показал другой экран, а не тот, что под верхним.
+internal fun makeHolderOtherApplied(): Reduction {
+    val otherEntry = StackEntry(id = HOLDER_MISSING_ID, route = TestRoute.Picker)
+    return Reduction.Applied(state = NavigationState(root = listOf(otherEntry)))
+}
+
 fun makeHolderHostResultState(): NavigationState {
     return NavigationState(
         root = listOf(StackEntry(id = HOLDER_HOME_ID, route = TestRoute.Home)),

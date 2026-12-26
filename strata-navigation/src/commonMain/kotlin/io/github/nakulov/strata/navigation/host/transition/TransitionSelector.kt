@@ -10,7 +10,7 @@ internal typealias TransitionFunction = AnimatedContentTransitionScope<*>.() -> 
 internal typealias PredictiveBackFunction = AnimatedContentTransitionScope<*>.(swipeEdge: Int) -> ContentTransform
 
 // Переход задаёт тот, кого открыли, а если никого не открыли — кого закрыли. Nav3 этого не знает: он видит только
-// верхний экран сцены, без контейнеров и вкладок. Своего перехода нет или только сменилась вкладка — переход хоста.
+// верхний экран сцены, без контейнеров. Своего перехода нет или только сменился стек — переход хоста.
 // Снимка нет, если своя SceneStrategy заменила метаданные записи.
 internal class TransitionSelector(
     private val holder: NavigationHolder,

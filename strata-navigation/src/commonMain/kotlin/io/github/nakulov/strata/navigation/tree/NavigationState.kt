@@ -25,7 +25,7 @@ private const val ENTRY_GONE = "Записи нет в дереве: "
 public data class NavigationState(
     @SerialName("root")
     public val root: List<StackEntry>,
-    @SerialName("host_result")
+    @SerialName("hostResult")
     public val hostResult: NavigationResult? = null,
 ) {
 
@@ -50,7 +50,7 @@ public data class NavigationState(
         return when (address) {
             is StackAddress.Root -> null
 
-            is StackAddress.Tab -> findLocation(address.containerId)
+            is StackAddress.Container -> findLocation(address.containerId)
                 ?.address
         }
     }
@@ -59,8 +59,8 @@ public data class NavigationState(
         return when (address) {
             is StackAddress.Root -> root
 
-            is StackAddress.Tab -> requireContainer(address.containerId)
-                .requireTab(address.tab)
+            is StackAddress.Container -> requireContainer(address.containerId)
+                .requireStack(address.startRoute)
                 .entries
         }
     }
@@ -69,9 +69,9 @@ public data class NavigationState(
         return when (address) {
             is StackAddress.Root -> copy(root = entries)
 
-            is StackAddress.Tab -> {
+            is StackAddress.Container -> {
                 val container = requireContainer(address.containerId)
-                    .withTabEntries(address.tab, entries)
+                    .withStackEntries(address.startRoute, entries)
                 withEntry(address.containerId) { entry -> entry.copy(container = container) }
             }
         }
@@ -82,7 +82,7 @@ public data class NavigationState(
     }
 
     internal fun findActivePath(): List<StackAddress> {
-        return listOf(StackAddress.Root) + EntryTreeWalker.findActiveTabs(root.last())
+        return listOf(StackAddress.Root) + EntryTreeWalker.findActiveStacks(root.last())
     }
 
     internal fun getVisibleEntries(): List<StackEntry> {

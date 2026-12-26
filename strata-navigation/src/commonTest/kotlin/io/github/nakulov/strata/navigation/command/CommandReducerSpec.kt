@@ -24,12 +24,12 @@ class CommandReducerSpec : BehaviorSpec({
 
     val pushReducer = mockk<PushReducer>()
     val popReducer = mockk<PopReducer>()
-    val tabReducer = mockk<TabReducer>()
+    val stackReducer = mockk<StackReducer>()
     val stackTrimmer = mockk<StackTrimmer>()
     val reducer = CommandReducer(
         pushReducer = pushReducer,
         popReducer = popReducer,
-        tabReducer = tabReducer,
+        stackReducer = stackReducer,
         stackTrimmer = stackTrimmer,
     )
     val state = makeCommandTreeState()
@@ -77,9 +77,9 @@ class CommandReducerSpec : BehaviorSpec({
         every { popReducer.popTo(makeCommandRootTarget(), command) } returns makeFirstApplied()
         reducer.reduceAt(makeCommandRootTarget(), command)
     }
-    shouldReturnTest(expected = makeFirstApplied(), options = TestOptions(name = "SelectTab")) {
-        every { tabReducer.selectTab(makeCommandRootTarget(), TestRoute.Feed) } returns makeFirstApplied()
-        reducer.reduceAt(makeCommandRootTarget(), NavigationCommand.SelectTab(tab = TestRoute.Feed))
+    shouldReturnTest(expected = makeFirstApplied(), options = TestOptions(name = "SelectStack")) {
+        every { stackReducer.selectStack(makeCommandRootTarget(), TestRoute.Feed) } returns makeFirstApplied()
+        reducer.reduceAt(makeCommandRootTarget(), NavigationCommand.SelectStack(stack = TestRoute.Feed))
     }
     val hostPush = NavigationCommand.Push(route = TestRoute.Picker)
     val hostPopToMissing = NavigationCommand.Push(route = TestRoute.Picker, ifExists = IfExists.PopTo)
@@ -182,10 +182,10 @@ class CommandReducerSpec : BehaviorSpec({
     }
     shouldReturnTest(
         expected = makeSequenceApplied(),
-        options = TestOptions(name = "Sequence: OnChild после SelectTab — в выбранную вкладку"),
+        options = TestOptions(name = "Sequence: OnChild после SelectStack — в выбранную вкладку"),
     ) {
         val push = NavigationCommand.Push(route = TestRoute.Picker)
-        every { tabReducer.selectTab(makeCommandRootTarget(), TestRoute.Profile) } returns makeProfileApplied()
+        every { stackReducer.selectStack(makeCommandRootTarget(), TestRoute.Profile) } returns makeProfileApplied()
         every { pushReducer.push(makeCommandProfileTarget(), push) } returns makeSecondApplied()
         reducer.reduceAt(makeCommandRootTarget(), makeSelectProfileThenStepSequence())
     }

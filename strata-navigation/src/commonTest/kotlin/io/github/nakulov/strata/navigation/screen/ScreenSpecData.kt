@@ -38,26 +38,54 @@ fun makePickerRouteSerializer(): KSerializer<TestRoute.Picker> {
     return serializer<TestRoute.Picker>()
 }
 
-const val INVALID_TABS_MESSAGE = "Вкладки контейнера пусты или повторяются: Tabs"
+const val INVALID_STACKS_MESSAGE = "Стеки контейнера пусты или повторяются: Tabs"
 
 // Мастер: первый шаг получает поле маршрута контейнера.
 fun makeFlowContainer(): ScreenFactory<TestRoute.Flow> {
     return container<TestRoute.Flow, TestResult>(
-        tabsFunction = { route -> listOf(TestRoute.Item(id = route.itemId)) },
+        startRouteFunction = { route -> TestRoute.Item(id = route.itemId) },
+    ) { _, _ -> }
+}
+
+fun makeTransitionSingleContainer(): ScreenFactory<TestRoute.Tabs> {
+    return container<TestRoute.Tabs>(
+        startRouteFunction = { _ -> TestRoute.Feed },
+        transitions = StrataTransitions.default,
+    ) { _, _ -> }
+}
+
+fun makeTransitionSingleFlowContainer(): ScreenFactory<TestRoute.Flow> {
+    return container<TestRoute.Flow, TestResult>(
+        startRouteFunction = { _ -> TestRoute.Feed },
+        transitions = StrataTransitions.default,
     ) { _, _ -> }
 }
 
 fun makeTransitionContainer(): ScreenFactory<TestRoute.Tabs> {
     return container<TestRoute.Tabs>(
-        tabsFunction = { _ -> listOf(TestRoute.Feed) },
+        stacksFunction = { _ -> listOf(TestRoute.Feed) },
         transitions = StrataTransitions.default,
     ) { _, _ -> }
 }
 
 fun makeTransitionFlowContainer(): ScreenFactory<TestRoute.Flow> {
     return container<TestRoute.Flow, TestResult>(
-        tabsFunction = { _ -> listOf(TestRoute.Feed) },
+        stacksFunction = { _ -> listOf(TestRoute.Feed) },
         transitions = StrataTransitions.default,
+    ) { _, _ -> }
+}
+
+fun makeCloseContainer(): ScreenFactory<TestRoute.Tabs> {
+    return container<TestRoute.Tabs>(
+        stacksFunction = { _ -> listOf(TestRoute.Feed, TestRoute.Profile) },
+        stackBack = StackBack.Close,
+    ) { _, _ -> }
+}
+
+fun makeCloseFlowContainer(): ScreenFactory<TestRoute.Flow> {
+    return container<TestRoute.Flow, TestResult>(
+        stacksFunction = { _ -> listOf(TestRoute.Feed, TestRoute.Profile) },
+        stackBack = StackBack.Close,
     ) { _, _ -> }
 }
 
@@ -65,7 +93,7 @@ fun makeFlowRoute(): TestRoute.Flow {
     return TestRoute.Flow(itemId = ITEM_KEY)
 }
 
-fun makeFlowTabs(): List<Route> {
+fun makeFlowStacks(): List<Route> {
     return listOf(TestRoute.Item(id = ITEM_KEY))
 }
 
@@ -73,21 +101,21 @@ fun makeFlowRouteSerializer(): KSerializer<TestRoute.Flow> {
     return serializer<TestRoute.Flow>()
 }
 
-fun makeEmptyTabsContainer(): ScreenFactory<TestRoute.Tabs> {
-    return container<TestRoute.Tabs>(tabsFunction = { _ -> emptyList() }) { _, _ -> }
+fun makeEmptyStacksContainer(): ScreenFactory<TestRoute.Tabs> {
+    return container<TestRoute.Tabs>(stacksFunction = { _ -> emptyList() }) { _, _ -> }
 }
 
-fun makeRepeatedTabsContainer(): ScreenFactory<TestRoute.Tabs> {
-    return container<TestRoute.Tabs>(tabsFunction = { _ -> listOf(TestRoute.Feed, TestRoute.Feed) }) { _, _ -> }
+fun makeRepeatedStacksContainer(): ScreenFactory<TestRoute.Tabs> {
+    return container<TestRoute.Tabs>(stacksFunction = { _ -> listOf(TestRoute.Feed, TestRoute.Feed) }) { _, _ -> }
 }
 
 const val NO_CONTAINER_SCOPE_MESSAGE =
     "Нет области контейнера: оболочку рисует StrataNavHost — контейнер вызван вне хоста"
 const val CONTAINER_SLOT = "slot"
 
-// Оболочка рисует слот активной вкладки из области, которую дал хост.
+// Оболочка рисует слот активного стека из области, которую дал хост.
 fun makeSlotContainer(): ScreenFactory<TestRoute.Tabs> {
-    return container<TestRoute.Tabs>(tabsFunction = { _ -> listOf(TestRoute.Feed) }) { _, scope ->
+    return container<TestRoute.Tabs>(startRouteFunction = { _ -> TestRoute.Feed }) { _, scope ->
         scope.Content()
     }
 }
@@ -96,8 +124,8 @@ fun makeSlotContainer(): ScreenFactory<TestRoute.Tabs> {
 fun makeSlotScope(shownSlots: MutableSet<String>): ContainerScope {
     return ContainerScope(
         containerId = TABS_ID,
-        tabs = listOf(TestRoute.Feed),
-        activeTab = TestRoute.Feed,
+        stacks = listOf(TestRoute.Feed),
+        activeStack = TestRoute.Feed,
         shownRoutes = listOf(TestRoute.Feed),
         contentAction = { shownSlots += CONTAINER_SLOT },
     )

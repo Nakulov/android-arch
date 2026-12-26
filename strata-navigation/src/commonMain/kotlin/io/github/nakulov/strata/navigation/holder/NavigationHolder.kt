@@ -66,16 +66,17 @@ public class NavigationHolder internal constructor(
      * @param command команда; [NavigationCommand.OnSelf] и [NavigationCommand.OnTop] не подходят, им нужен
      * экран-источник
      * @return выполнена ли команда
-     * @throws IllegalStateException если команде не подходит стек: например, `SelectTab`, когда на вершине не
+     * @throws IllegalStateException если команде не подходит стек: например, `SelectStack`, когда на вершине не
      * контейнер. Или `Replace` либо `NewStack` открывают чужую Activity
-     * @throws IllegalArgumentException если `NewStack` пуст или вкладки нет в контейнере
+     * @throws IllegalArgumentException если `NewStack` пуст или стека нет в контейнере
      */
     public fun execute(command: NavigationCommand.StackCommand): CommandResult {
         return update { current -> commandReducer.reduceFromHost(current, command) }
     }
 
     /**
-     * Возвращается на шаг назад: закрывает верхний экран, а с первого экрана вкладки переходит на стартовую вкладку.
+     * Возвращается на шаг назад: закрывает верхний экран. С первого экрана не первого стека контейнера — туда, куда
+     * ведёт `StackBack` этого контейнера.
      *
      * ### Когда
      * «Назад» решило само приложение. Нажатие клавиши или кнопки мыши сюда не передают: вызов идёт мимо обработчиков
@@ -108,9 +109,16 @@ public class NavigationHolder internal constructor(
         }
     }
 
-    // Хост спрашивает на каждой рекомпозиции: дерево не меняется, отказ не пишется в лог.
-    internal fun canGoBack(state: NavigationState): Boolean {
-        return findStateAfterBack(state) != null
+    // Жест Nav3 показывает предыдущую видимую запись. true — «назад» откроет другую, и показывать её нельзя. Хост
+    // спрашивает на каждой рекомпозиции: дерево не меняется, отказ не пишется в лог.
+    internal fun isBackWithoutPreview(state: NavigationState): Boolean {
+        val stateAfterBack = findStateAfterBack(state) ?: return false
+        val previewIds = state.getVisibleEntries()
+            .dropLast(n = 1)
+            .map { entry -> entry.id }
+        val idsAfterBack = stateAfterBack.getVisibleEntries()
+            .map { entry -> entry.id }
+        return idsAfterBack != previewIds
     }
 
     // Каким станет дерево, если жест «назад» завершат; null — возвращаться некуда.

@@ -59,23 +59,21 @@ fun makeOpenInnerInTabCommand(): NavigationCommand.StackCommand {
 }
 
 fun makeSelectFeedCommand(): NavigationCommand.StackCommand {
-    return NavigationCommand.SelectTab(tab = TestRoute.Feed)
+    return NavigationCommand.SelectStack(stack = TestRoute.Feed)
 }
 
 fun makeSelectProfileCommand(): NavigationCommand.StackCommand {
-    return NavigationCommand.SelectTab(tab = TestRoute.Profile)
+    return NavigationCommand.SelectStack(stack = TestRoute.Profile)
 }
 
 private fun makeOuterContainer(): ScreenFactory<TestRoute.Tabs> {
-    return container<TestRoute.Tabs>(tabsFunction = { _ -> listOf(TestRoute.Feed, TestRoute.Profile) }) { _, scope ->
+    return container<TestRoute.Tabs>(stacksFunction = { _ -> listOf(TestRoute.Feed, TestRoute.Profile) }) { _, scope ->
         CountTestShell(OUTER_LABEL, scope)
     }
 }
 
 private fun makeInnerContainer(): ScreenFactory<TestRoute.Flow> {
     return container<TestRoute.Flow>(
-        tabsFunction = { route ->
-            listOf(TestRoute.Item(id = route.itemId))
-        },
+        startRouteFunction = { route -> TestRoute.Item(id = route.itemId) },
     ) { _, scope -> CountTestShell(INNER_LABEL, scope) }
 }

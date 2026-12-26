@@ -21,15 +21,13 @@ const val SCOPE_PICKER_SCREEN = "Выбор"
 fun makeScopeScreens(): Screens {
     return Screens(
         setOf(
-            container<TestRoute.Tabs>(tabsFunction = { _ -> listOf(TestRoute.Feed) }) { _, scope ->
+            container<TestRoute.Tabs>(startRouteFunction = { _ -> TestRoute.Feed }) { _, scope ->
                 Column {
                     BasicText(text = "Вкладки: ${scope.shownRoutes}")
                     scope.Content()
                 }
             },
-            container<TestRoute.Flow>(
-                tabsFunction = { route -> listOf(TestRoute.Item(id = route.itemId)) },
-            ) { _, scope ->
+            container<TestRoute.Flow>(startRouteFunction = { route -> TestRoute.Item(id = route.itemId) }) { _, scope ->
                 Column {
                     BasicText(text = "Мастер: ${scope.shownRoutes}")
                     scope.Content()

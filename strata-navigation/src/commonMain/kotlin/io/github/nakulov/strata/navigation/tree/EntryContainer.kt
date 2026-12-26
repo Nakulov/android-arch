@@ -4,36 +4,37 @@ import io.github.nakulov.strata.navigation.Route
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
-private const val UNKNOWN_TAB = "Вкладки нет в контейнере: "
+private const val UNKNOWN_STACK = "Стека нет в контейнере: "
 
 /**
- * Вкладки контейнера: экрана, внутри которого открываются другие экраны. У каждой вкладки свой стек.
+ * Стеки контейнера: экрана, внутри которого открываются другие экраны.
  *
- * @property tabs стеки вкладок по порядку; первая вкладка — стартовая
- * @property activeTab маршрут вкладки, которая показана
+ * @property stacks стеки по порядку; первый — стартовый
+ * @property activeStack маршрут, с которым создан показанный стек
  */
 @Serializable
 public data class EntryContainer(
-    @SerialName("tabs")
-    public val tabs: List<TabStack>,
-    @SerialName("active_tab")
-    public val activeTab: Route,
+    @SerialName("stacks")
+    public val stacks: List<ContainerStack>,
+    @SerialName("activeStack")
+    public val activeStack: Route,
 ) {
 
-    internal fun requireTab(tab: Route): TabStack {
-        return requireNotNull(tabs.firstOrNull { stack -> stack.tab == tab }) { UNKNOWN_TAB + tab }
+    internal fun requireStack(startRoute: Route): ContainerStack {
+        val found = stacks.firstOrNull { stack -> stack.startRoute == startRoute }
+        return requireNotNull(found) { UNKNOWN_STACK + startRoute }
     }
 
     internal fun getActiveEntries(): List<StackEntry> {
-        return requireTab(activeTab)
+        return requireStack(activeStack)
             .entries
     }
 
-    internal fun withTabEntries(tab: Route, entries: List<StackEntry>): EntryContainer {
-        requireTab(tab)
+    internal fun withStackEntries(startRoute: Route, entries: List<StackEntry>): EntryContainer {
+        requireStack(startRoute)
         return copy(
-            tabs = tabs.map { stack ->
-                if (stack.tab == tab) {
+            stacks = stacks.map { stack ->
+                if (stack.startRoute == startRoute) {
                     stack.copy(entries = entries)
                 } else {
                     stack

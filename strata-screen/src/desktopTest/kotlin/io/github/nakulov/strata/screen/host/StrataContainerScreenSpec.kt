@@ -72,7 +72,7 @@ class StrataContainerScreenSpec : BehaviorSpec({
             runComposeUiTest {
                 setTestHost(holder, logger, isShown)
                 waitForIdle()
-                holder.execute(NavigationCommand.SelectTab(tab = ScreenTestRoute.SecondTab))
+                holder.execute(NavigationCommand.SelectStack(stack = ScreenTestRoute.SecondTab))
                 waitForIdle()
                 onNodeWithText(CONTAINER_SECOND_SHOWN).assertExists()
                 onNodeWithText(SCREEN_SHOW_LABEL).performClick()
