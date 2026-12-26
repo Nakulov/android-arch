@@ -26,8 +26,8 @@ internal class OrdersViewModel
 
     override val actions: NoActions = NoActions
 
-    // Один раз при открытии: пока история открыта, новый заказ оформить негде.
+    // Подписка, а не разовая загрузка: история живёт в своём стеке, а заказ оформляют в другом.
     override fun onCreate() {
-        feature.accept(OrdersAction.Load)
+        feature.accept(OrdersAction.Observe)
     }
 }

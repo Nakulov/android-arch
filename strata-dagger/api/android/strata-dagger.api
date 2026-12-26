@@ -4,7 +4,49 @@ public abstract interface annotation class io/github/nakulov/strata/dagger/Strat
 public abstract interface annotation class io/github/nakulov/strata/dagger/app/StrataApp : java/lang/annotation/Annotation {
 }
 
+public abstract interface class io/github/nakulov/strata/dagger/container/ContainerStacks {
+	public abstract fun createStartRoutes (Lio/github/nakulov/strata/navigation/Route;)Ljava/util/List;
+}
+
+public final class io/github/nakulov/strata/dagger/container/CreatePlainContainerScreenKt {
+	public static final fun createPlainContainerScreen (Lkotlin/reflect/KClass;Lio/github/nakulov/strata/dagger/screen/ScreenParts;)Lio/github/nakulov/strata/screen/host/StrataContainerScreen;
+}
+
+public abstract class io/github/nakulov/strata/dagger/container/InjectedContainerScreen : io/github/nakulov/strata/screen/host/StrataContainerScreen {
+	public static final field $stable I
+	public fun <init> (Lkotlin/reflect/KClass;Lio/github/nakulov/strata/dagger/screen/ScreenParts;)V
+	public final fun createRouter (Lio/github/nakulov/strata/navigation/holder/Navigator;Lio/github/nakulov/strata/screen/log/StrataScreenLogger;)Lio/github/nakulov/strata/screen/news/Router;
+	public final fun createViewModel ()Lio/github/nakulov/strata/screen/viewmodel/StrataViewModel;
+	public final fun getView ()Lio/github/nakulov/strata/screen/view/StrataContainerView;
+}
+
 public abstract interface annotation class io/github/nakulov/strata/dagger/contract/ContractEntry : java/lang/annotation/Annotation {
+}
+
+public final class io/github/nakulov/strata/dagger/entry/ContainerDeclaration {
+	public static final field $stable I
+	public final fun getParamsFunction ()Lkotlin/jvm/functions/Function1;
+	public final fun getStackBack ()Lio/github/nakulov/strata/navigation/screen/StackBack;
+	public final fun getTransitions ()Lio/github/nakulov/strata/navigation/screen/StrataTransitions;
+}
+
+public final class io/github/nakulov/strata/dagger/entry/CreateContainerEntryKt {
+	public static final fun createContainerEntry (Lio/github/nakulov/strata/navigation/screen/StackBack;Lio/github/nakulov/strata/navigation/screen/StrataTransitions;)Lio/github/nakulov/strata/dagger/entry/ContainerDeclaration;
+	public static final fun createContainerEntry (Lio/github/nakulov/strata/navigation/screen/StackBack;Lio/github/nakulov/strata/navigation/screen/StrataTransitions;Lkotlin/jvm/functions/Function1;)Lio/github/nakulov/strata/dagger/entry/ContainerDeclaration;
+	public static synthetic fun createContainerEntry$default (Lio/github/nakulov/strata/navigation/screen/StackBack;Lio/github/nakulov/strata/navigation/screen/StrataTransitions;ILjava/lang/Object;)Lio/github/nakulov/strata/dagger/entry/ContainerDeclaration;
+	public static synthetic fun createContainerEntry$default (Lio/github/nakulov/strata/navigation/screen/StackBack;Lio/github/nakulov/strata/navigation/screen/StrataTransitions;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lio/github/nakulov/strata/dagger/entry/ContainerDeclaration;
+}
+
+public final class io/github/nakulov/strata/dagger/entry/CreateCustomContainerEntryKt {
+	public static final fun createCustomContainerEntry (Lio/github/nakulov/strata/navigation/screen/StackBack;Lio/github/nakulov/strata/navigation/screen/StrataTransitions;)Lio/github/nakulov/strata/dagger/entry/CustomContainerDeclaration;
+	public static final fun createCustomContainerEntry (Lio/github/nakulov/strata/navigation/screen/StackBack;Lio/github/nakulov/strata/navigation/screen/StrataTransitions;Lkotlin/jvm/functions/Function1;)Lio/github/nakulov/strata/dagger/entry/CustomContainerDeclaration;
+	public static synthetic fun createCustomContainerEntry$default (Lio/github/nakulov/strata/navigation/screen/StackBack;Lio/github/nakulov/strata/navigation/screen/StrataTransitions;ILjava/lang/Object;)Lio/github/nakulov/strata/dagger/entry/CustomContainerDeclaration;
+	public static synthetic fun createCustomContainerEntry$default (Lio/github/nakulov/strata/navigation/screen/StackBack;Lio/github/nakulov/strata/navigation/screen/StrataTransitions;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lio/github/nakulov/strata/dagger/entry/CustomContainerDeclaration;
+}
+
+public final class io/github/nakulov/strata/dagger/entry/CreateCustomNestedScreenEntryKt {
+	public static final fun createCustomNestedScreenEntry (Lio/github/nakulov/strata/navigation/screen/Presentation;Lio/github/nakulov/strata/navigation/screen/StrataTransitions;Lkotlin/jvm/functions/Function2;)Lio/github/nakulov/strata/dagger/entry/CustomNestedScreenDeclaration;
+	public static synthetic fun createCustomNestedScreenEntry$default (Lio/github/nakulov/strata/navigation/screen/Presentation;Lio/github/nakulov/strata/navigation/screen/StrataTransitions;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lio/github/nakulov/strata/dagger/entry/CustomNestedScreenDeclaration;
 }
 
 public final class io/github/nakulov/strata/dagger/entry/CreateCustomScreenEntryKt {
@@ -14,9 +56,35 @@ public final class io/github/nakulov/strata/dagger/entry/CreateCustomScreenEntry
 	public static synthetic fun createCustomScreenEntry$default (Lio/github/nakulov/strata/navigation/screen/Presentation;Lio/github/nakulov/strata/navigation/screen/StrataTransitions;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lio/github/nakulov/strata/dagger/entry/CustomScreenDeclaration;
 }
 
+public final class io/github/nakulov/strata/dagger/entry/CreateNestedScreenEntryKt {
+	public static final fun createNestedScreenEntry (Lio/github/nakulov/strata/navigation/screen/Presentation;Lio/github/nakulov/strata/navigation/screen/StrataTransitions;Lkotlin/jvm/functions/Function2;)Lio/github/nakulov/strata/dagger/entry/NestedScreenDeclaration;
+	public static synthetic fun createNestedScreenEntry$default (Lio/github/nakulov/strata/navigation/screen/Presentation;Lio/github/nakulov/strata/navigation/screen/StrataTransitions;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lio/github/nakulov/strata/dagger/entry/NestedScreenDeclaration;
+}
+
+public final class io/github/nakulov/strata/dagger/entry/CustomContainerDeclaration {
+	public static final field $stable I
+	public final fun getParamsFunction ()Lkotlin/jvm/functions/Function1;
+	public final fun getStackBack ()Lio/github/nakulov/strata/navigation/screen/StackBack;
+	public final fun getTransitions ()Lio/github/nakulov/strata/navigation/screen/StrataTransitions;
+}
+
+public final class io/github/nakulov/strata/dagger/entry/CustomNestedScreenDeclaration {
+	public static final field $stable I
+	public final fun getParamsFunction ()Lkotlin/jvm/functions/Function2;
+	public final fun getPresentation ()Lio/github/nakulov/strata/navigation/screen/Presentation;
+	public final fun getTransitions ()Lio/github/nakulov/strata/navigation/screen/StrataTransitions;
+}
+
 public final class io/github/nakulov/strata/dagger/entry/CustomScreenDeclaration {
 	public static final field $stable I
 	public final fun getParamsFunction ()Lkotlin/jvm/functions/Function1;
+	public final fun getPresentation ()Lio/github/nakulov/strata/navigation/screen/Presentation;
+	public final fun getTransitions ()Lio/github/nakulov/strata/navigation/screen/StrataTransitions;
+}
+
+public final class io/github/nakulov/strata/dagger/entry/NestedScreenDeclaration {
+	public static final field $stable I
+	public final fun getParamsFunction ()Lkotlin/jvm/functions/Function2;
 	public final fun getPresentation ()Lio/github/nakulov/strata/navigation/screen/Presentation;
 	public final fun getTransitions ()Lio/github/nakulov/strata/navigation/screen/StrataTransitions;
 }

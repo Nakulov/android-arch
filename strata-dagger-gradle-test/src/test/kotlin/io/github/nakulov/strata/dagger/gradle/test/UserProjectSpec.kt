@@ -64,7 +64,7 @@ class UserProjectSpec : BehaviorSpec({
         case(
             arg1 = "первая сборка",
             arg2 = emptyMap(),
-            arg3 = makeDesktopBuild(HISTORY_ROUTE, SEARCH_ROUTE),
+            arg3 = makeHomeBuild(),
         ),
         case(
             arg1 = "экран добавлен",
@@ -72,6 +72,7 @@ class UserProjectSpec : BehaviorSpec({
             arg3 = makeDesktopBuild(
                 FILTER_ROUTE,
                 HISTORY_ROUTE,
+                HOME_ROUTE,
                 SEARCH_ROUTE,
             ),
         ),
@@ -80,6 +81,7 @@ class UserProjectSpec : BehaviorSpec({
             arg2 = makeChangedRoute(),
             arg3 = makeDesktopBuild(
                 HISTORY_ROUTE,
+                HOME_ROUTE,
                 RECENT_ROUTE,
                 SEARCH_ROUTE,
             ),
@@ -116,13 +118,14 @@ class UserProjectSpec : BehaviorSpec({
             arg3 = makeDesktopBuild(
                 FILTER_ROUTE,
                 HISTORY_ROUTE,
+                HOME_ROUTE,
                 SEARCH_ROUTE,
             ),
         ),
         case(
             arg1 = "экран удалён целиком",
             arg2 = makeDeletedScreen(),
-            arg3 = makeDesktopBuild(HISTORY_ROUTE, SEARCH_ROUTE),
+            arg3 = makeHomeBuild(),
         ),
     ) { _, sources, expected ->
         `when` {
@@ -173,7 +176,27 @@ class UserProjectSpec : BehaviorSpec({
             rebuiltProject.replaceSources(sources)
             val build = rebuiltProject.createBuild(listOf(DESKTOP_RUN))
             then {
-                build shouldBe makeDesktopBuild(HISTORY_ROUTE, SEARCH_ROUTE)
+                build shouldBe makeHomeBuild()
+            }
+        }
+    }
+
+    given(name = "пересборка: объявление контейнера удалено, его класс остался") {
+        rebuiltProject.replaceSources(makeDeletedHomeEntry())
+        `when` {
+            val errors = rebuiltProject.findStrataErrors(listOf(DESKTOP_RUN), text = "@ScreenEntry")
+            then {
+                errors shouldBe makeForgottenContainer()
+            }
+        }
+    }
+
+    given(name = "пересборка: объявление контейнера возвращено") {
+        rebuiltProject.replaceSources(makeReturnedHomeEntry())
+        `when` {
+            val build = rebuiltProject.createBuild(listOf(DESKTOP_RUN))
+            then {
+                build shouldBe makeHomeBuild()
             }
         }
     }

@@ -16,6 +16,9 @@ internal class EntryNames(
         // Параметр, через который созданный модуль получает эту фабрику.
         const val COMPONENTS = "components"
 
+        // Параметр, через который модуль контейнера получает его стеки.
+        const val STACKS = "stacks"
+
         // Функции созданных компонентов и их фабрик: объявляются в одном файле созданного кода, вызываются в другом.
         const val CREATE = "create"
         const val PARTS = "parts"

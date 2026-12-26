@@ -22,8 +22,5 @@ internal class CatalogActor
         on<CatalogAction.OpenProduct>(Strategy.Sequential, errorFunction = { _ -> null }) { action, _ ->
             flowOf(CatalogEffect.ProductOpened(id = action.id))
         }
-        on<CatalogAction.OpenOrders>(Strategy.Sequential, errorFunction = { _ -> null }) { _, _ ->
-            flowOf(CatalogEffect.OrdersOpened)
-        }
     }
 }

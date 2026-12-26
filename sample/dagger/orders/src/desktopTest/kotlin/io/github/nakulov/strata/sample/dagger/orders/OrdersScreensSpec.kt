@@ -10,6 +10,7 @@ import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
 import io.github.nakulov.strata.navigation.screen.Screens
 import io.github.nakulov.strata.navigation.test.testNavigationHolder
 import io.github.nakulov.strata.sample.dagger.order.storage.api.OrderStorage
+import io.github.nakulov.strata.sample.dagger.order.storage.api.model.OrderModel
 import io.github.nakulov.strata.sample.dagger.orders.main.router.OrdersRoute
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
@@ -17,6 +18,8 @@ import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
@@ -40,7 +43,7 @@ class OrdersScreensSpec : BehaviorSpec({
     )
 
     given(name = "в хранилище два заказа") {
-        every { storage.getOrders() } returns makeTwoOrders()
+        every { storage.observeOrders() } returns flowOf(makeTwoOrders())
         `when` {
             runComposeUiTest {
                 setContent { StrataNavHost(holder) }
@@ -55,13 +58,30 @@ class OrdersScreensSpec : BehaviorSpec({
     }
 
     given(name = "заказов ещё не было") {
-        every { storage.getOrders() } returns emptyList()
+        every { storage.observeOrders() } returns flowOf(emptyList())
         `when` {
             runComposeUiTest {
                 setContent { StrataNavHost(holder) }
                 waitForIdle()
                 then {
                     onNodeWithText(NO_ORDERS_TEXT).assertExists()
+                }
+            }
+        }
+    }
+
+    given(name = "заказы оформлены, пока история открыта") {
+        val orders = MutableStateFlow<List<OrderModel>>(emptyList())
+        every { storage.observeOrders() } returns orders
+        `when` {
+            runComposeUiTest {
+                setContent { StrataNavHost(holder) }
+                waitForIdle()
+                orders.value = makeTwoOrders()
+                waitForIdle()
+                then {
+                    onNodeWithText(MUG_ORDER_TEXT).assertExists()
+                    onNodeWithText(NO_ORDERS_TEXT).assertDoesNotExist()
                 }
             }
         }

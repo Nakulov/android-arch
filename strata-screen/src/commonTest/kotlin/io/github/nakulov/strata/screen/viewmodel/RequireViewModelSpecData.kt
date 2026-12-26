@@ -1,3 +1,4 @@
 package io.github.nakulov.strata.screen.viewmodel
 
-const val NOT_CREATED_MESSAGE = "ViewModel контейнера не создана: оболочка мастера — StrataContainerScreen"
+const val NOT_FOUND_MESSAGE =
+    "ContainerTestViewModel не найдена в ближайшем контейнере: открой экран внутри контейнера с этой ViewModel"

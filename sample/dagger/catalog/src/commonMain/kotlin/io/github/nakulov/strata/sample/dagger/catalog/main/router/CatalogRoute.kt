@@ -4,7 +4,6 @@ import io.github.nakulov.strata.navigation.Route
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
-/** Маршрут каталога: с него приложение начинает работу. */
 @Serializable
 @SerialName("catalog")
-data object CatalogRoute : Route
+internal data object CatalogRoute : Route

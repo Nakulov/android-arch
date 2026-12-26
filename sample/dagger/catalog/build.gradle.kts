@@ -8,11 +8,12 @@ plugins {
 kotlin {
     sourceSets {
         commonMain.dependencies {
+            // CatalogContract нужен графу приложения: его отдаёт созданный CreateCatalogContractBindings.
+            api(projects.sample.dagger.catalogApi)
             implementation(projects.strataCore)
             implementation(projects.strataNavigation)
             implementation(projects.strataScreen)
-            implementation(projects.sample.dagger.orderStorageApi)
-            implementation(projects.sample.dagger.ordersApi)
+            implementation(projects.sample.dagger.checkoutApi)
             implementation(projects.sample.dagger.productsApi)
             implementation(libs.compose.foundation)
             implementation(libs.compose.material3)

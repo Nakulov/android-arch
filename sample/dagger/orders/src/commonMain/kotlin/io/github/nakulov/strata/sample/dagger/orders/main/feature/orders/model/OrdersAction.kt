@@ -5,5 +5,5 @@ import io.github.nakulov.strata.core.action.Wish
 
 internal sealed interface OrdersAction : Action {
 
-    data object Load : OrdersAction, Wish
+    data object Observe : OrdersAction, Wish
 }

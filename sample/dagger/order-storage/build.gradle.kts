@@ -10,6 +10,9 @@ kotlin {
             api(projects.sample.dagger.orderStorageApi)
             implementation(libs.dagger)
         }
+        getByName(/* name = */ "desktopTest").dependencies {
+            implementation(libs.kotlinx.coroutines.test)
+        }
     }
 }
 

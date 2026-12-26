@@ -11,7 +11,6 @@ import io.github.nakulov.strata.sample.dagger.catalog.product.feature.product.mo
 import io.github.nakulov.strata.sample.dagger.catalog.product.feature.product.model.ProductState
 import io.github.nakulov.strata.sample.dagger.catalog.product.router.ProductNavigation
 import io.github.nakulov.strata.sample.dagger.catalog.product.view.model.ProductEvent
-import io.github.nakulov.strata.sample.dagger.order.storage.api.OrderStorage
 import io.github.nakulov.strata.sample.dagger.products.api.ProductStorage
 import io.github.nakulov.strata.screen.news.ScreenNews
 import io.kotest.core.spec.IsolationMode
@@ -35,15 +34,7 @@ class ProductFeatureSpec : BehaviorSpec({
     val products = mockk<ProductStorage> {
         every { getProduct(MUG_ID) } returns makeMug()
     }
-    val orders = mockk<OrderStorage> {
-        justRun { addOrder(any()) }
-    }
-    val actor = ProductActor(
-        ProductParams(id = MUG_ID),
-        products,
-        orders,
-    )
-    val feature = ProductFeature(actor)
+    val feature = ProductFeature(ProductActor(ProductParams(id = MUG_ID), products))
 
     withGivens(
         nameFn = { case -> "действия: ${case.arg1}" },
@@ -67,6 +58,11 @@ class ProductFeatureSpec : BehaviorSpec({
             arg1 = listOf(ProductAction.Decrease),
             arg2 = emptyList(),
             arg3 = ProductState(quantity = 1),
+        ),
+        case(
+            arg1 = listOf(ProductAction.ShowOrdered),
+            arg2 = listOf(ProductEvent.Ordered),
+            arg3 = ProductState(),
         ),
         case(
             arg1 = listOf(ProductAction.Close),
@@ -102,8 +98,9 @@ class ProductFeatureSpec : BehaviorSpec({
                 }
             }
             then {
-                verifySequence { orders.addOrder(makeMugOrder()) }
-                verifySequence { newsConsumer(listOf(ProductEvent.Ordered)) }
+                verifySequence {
+                    newsConsumer(listOf(ProductNavigation.OpenCheckout(productId = MUG_ID, quantity = 2)))
+                }
                 feature.state
                     .value shouldBe ProductState(quantity = 2)
             }

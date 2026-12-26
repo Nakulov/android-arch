@@ -1,6 +1,11 @@
 package io.github.nakulov.strata.dagger.ksp.forgotten
 
 import io.github.nakulov.strata.dagger.ksp.COMPILATION_ERROR
+import io.github.nakulov.strata.dagger.ksp.CONTAINER_BASE
+import io.github.nakulov.strata.dagger.ksp.CONTAINER_CODE
+import io.github.nakulov.strata.dagger.ksp.CONTAINER_PARTS
+import io.github.nakulov.strata.dagger.ksp.HOME_VIEW_CODE
+import io.github.nakulov.strata.dagger.ksp.SEARCH_STACKS_CODE
 import io.github.nakulov.strata.dagger.ksp.VIEW_MODEL_CODE
 
 private const val FORGOTTEN = "Экран SearchScreen не объявлен: добавь @ScreenEntry с " +
@@ -13,6 +18,11 @@ private const val BASE =
 private const val SCREEN = "class SearchScreen @Inject constructor($PARAMETERS) : $BASE"
 
 const val SCREENS_CODE = """// search.SearchScreen
+package io.github.nakulov.strata.dagger.index
+
+"""
+
+const val CONTAINERS_CODE = """// search.HomeScreen
 package io.github.nakulov.strata.dagger.index
 
 """
@@ -102,6 +112,59 @@ fun makeDeclaredScreen(): String {
         code = """@ScreenEntry internal val searchEntry = createCustomScreenEntry<SearchRoute, SearchScreen>()
         $SCREEN""",
     )
+}
+
+fun makeForgottenContainer(): String {
+    return makeContainerCode(code = CONTAINER_CODE)
+}
+
+fun makeForgottenContainerError(): List<String> {
+    return listOf(
+        COMPILATION_ERROR,
+        "Source1.kt:14: Экран HomeScreen не объявлен: добавь @ScreenEntry с " +
+            "createCustomContainerEntry<…, HomeScreen>(). Если это базовый класс, сделай его abstract",
+    )
+}
+
+fun makeBaseContainer(): String {
+    return makeContainerCode(
+        code = """
+        @ScreenEntry
+        internal val homeEntry = createContainerEntry<HomeRoute, HomeStacks, HomeView, SearchViewModel>()
+        abstract class HomeScreen($CONTAINER_PARTS) : $CONTAINER_BASE""",
+    )
+}
+
+fun makeDeclaredContainer(): String {
+    return makeContainerCode(
+        code = """
+        @ScreenEntry internal val homeEntry = createCustomContainerEntry<HomeRoute, HomeStacks, HomeScreen>()
+        $CONTAINER_CODE""",
+    )
+}
+
+private fun makeContainerCode(code: String): String {
+    return """
+        package search
+
+        import androidx.compose.runtime.Composable
+        import io.github.nakulov.strata.dagger.container.*
+        import io.github.nakulov.strata.dagger.entry.*
+        import io.github.nakulov.strata.dagger.screen.*
+        import io.github.nakulov.strata.navigation.Route
+        import io.github.nakulov.strata.navigation.screen.ContainerScope
+        import io.github.nakulov.strata.screen.news.*
+        import io.github.nakulov.strata.screen.view.*
+        import io.github.nakulov.strata.screen.viewmodel.StrataViewModel
+        import javax.inject.Inject
+        import kotlinx.coroutines.flow.*
+        $code
+        $VIEW_MODEL_CODE
+
+        class HomeRoute : Route
+        $SEARCH_STACKS_CODE
+        $HOME_VIEW_CODE
+    """
 }
 
 private fun makeScreenCode(code: String): String {

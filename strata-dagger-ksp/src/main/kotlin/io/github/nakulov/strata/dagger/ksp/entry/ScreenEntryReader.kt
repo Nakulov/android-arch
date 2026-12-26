@@ -9,6 +9,7 @@ import com.squareup.kotlinpoet.UNIT
 import com.squareup.kotlinpoet.ksp.toClassName
 import com.squareup.kotlinpoet.ksp.toTypeName
 import io.github.nakulov.strata.dagger.ksp.route.RouteEntry
+import io.github.nakulov.strata.dagger.ksp.symbol.StrataTypes
 import io.github.nakulov.strata.dagger.ksp.symbol.expandAlias
 import io.github.nakulov.strata.dagger.ksp.symbol.findSuperClass
 import io.github.nakulov.strata.dagger.ksp.symbol.getQualifiedName
@@ -17,21 +18,33 @@ import io.github.nakulov.strata.dagger.ksp.symbol.toMemberName
 
 private const val SCREEN_DECLARATION = "io.github.nakulov.strata.dagger.entry.ScreenDeclaration"
 private const val CUSTOM_SCREEN_DECLARATION = "io.github.nakulov.strata.dagger.entry.CustomScreenDeclaration"
+private const val CONTAINER_DECLARATION = "io.github.nakulov.strata.dagger.entry.ContainerDeclaration"
+private const val CUSTOM_CONTAINER_DECLARATION = "io.github.nakulov.strata.dagger.entry.CustomContainerDeclaration"
+private const val NESTED_SCREEN_DECLARATION = "io.github.nakulov.strata.dagger.entry.NestedScreenDeclaration"
+private const val CUSTOM_NESTED_SCREEN_DECLARATION =
+    "io.github.nakulov.strata.dagger.entry.CustomNestedScreenDeclaration"
+private const val VIEW = "io.github.nakulov.strata.screen.view.StrataView"
+private const val CONTAINER_VIEW = "io.github.nakulov.strata.screen.view.StrataContainerView"
 private const val RESULT_ROUTE = "io.github.nakulov.strata.navigation.ResultRoute"
-private const val NOT_SCREEN_ENTRY = "@ScreenEntry ставится на свойство верхнего уровня со значением " +
-    "createScreenEntry<…>(…) или createCustomScreenEntry<…>(…)"
+private const val NOT_SCREEN_ENTRY = "@ScreenEntry ставится на свойство верхнего уровня, значение которого создаёт " +
+    "функция объявления экрана, например createScreenEntry<…>(…)"
 private const val PRIVATE_ENTRY = "Объявление экрана не может быть private: сделай его internal"
 
-// Маршрут и данные: они есть у обеих форм объявления и стоят первыми.
+// Маршрут и данные: они есть у всех форм объявления и стоят первыми.
 private const val COMMON_ARGUMENTS = 2
 
-// Читает объявление экрана в модель: `createScreenEntry<…>(…)` или `createCustomScreenEntry<…>(…)`.
+// Читает объявление экрана в модель. Форму объявления называет класс его значения.
 internal class ScreenEntryReader {
 
     private val modulesReader = EntryModulesReader()
     private val contentReaders = mapOf(
-        SCREEN_DECLARATION to PartsContentReader(),
-        CUSTOM_SCREEN_DECLARATION to CustomContentReader(),
+        SCREEN_DECLARATION to PartsContentReader(VIEW),
+        CUSTOM_SCREEN_DECLARATION to CustomContentReader(StrataTypes.INJECTED_SCREEN),
+        CONTAINER_DECLARATION to ContainerContentReader(PartsContentReader(CONTAINER_VIEW)),
+        CUSTOM_CONTAINER_DECLARATION to
+            ContainerContentReader(CustomContentReader(StrataTypes.INJECTED_CONTAINER_SCREEN)),
+        NESTED_SCREEN_DECLARATION to NestedContentReader(PartsContentReader(VIEW)),
+        CUSTOM_NESTED_SCREEN_DECLARATION to NestedContentReader(CustomContentReader(StrataTypes.INJECTED_SCREEN)),
     )
 
     fun read(property: KSPropertyDeclaration): EntryReading {
@@ -50,7 +63,7 @@ internal class ScreenEntryReader {
             val entry = createModel(
                 property = property,
                 arguments = arguments,
-                content = reading.content,
+                reading = reading,
                 modules = modules,
             )
             EntryReading.Ready(entry = entry)
@@ -68,7 +81,7 @@ internal class ScreenEntryReader {
     private fun createModel(
         property: KSPropertyDeclaration,
         arguments: List<KSType>,
-        content: ScreenContent,
+        reading: ContentReading,
         modules: List<ClassName>,
     ): ScreenEntryModel {
         val route = arguments.first()
@@ -79,7 +92,8 @@ internal class ScreenEntryReader {
             route = route.toTypeName(),
             isResultRoute = (route.declaration as KSClassDeclaration).findSuperClass(RESULT_ROUTE) != null,
             routeEntry = RouteEntry(route = route.toClassName(), entry = name.canonicalName),
-            content = content,
+            kind = reading.kind,
+            content = reading.content,
             modules = modules,
             params = arguments[1].toTypeName()
                 .takeIf { type -> type != UNIT },

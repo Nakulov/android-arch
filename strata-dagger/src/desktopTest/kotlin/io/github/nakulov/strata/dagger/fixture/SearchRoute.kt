@@ -11,6 +11,26 @@ sealed interface SearchRoute : Route {
     @SerialName("home")
     data object Home : SearchRoute
 
+    // Контейнер.
+    @Serializable
+    @SerialName("overview")
+    data object Overview : SearchRoute
+
+    // Контейнер со своим классом.
+    @Serializable
+    @SerialName("sections")
+    data object Sections : SearchRoute
+
+    // Экран, которому нужны данные контейнера Overview.
+    @Serializable
+    @SerialName("summary")
+    data object Summary : SearchRoute
+
+    // Экран, которому нужны данные контейнера, а такого контейнера нет.
+    @Serializable
+    @SerialName("lost")
+    data object Lost : SearchRoute
+
     @Serializable
     @SerialName("results")
     data class Results(

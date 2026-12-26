@@ -6,7 +6,8 @@ import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.viewmodel.CreationExtras
 import kotlin.reflect.KClass
 
-private const val NOT_CREATED = "ViewModel контейнера не создана: оболочка мастера — StrataContainerScreen"
+private const val NOT_FOUND =
+    "не найдена в ближайшем контейнере: открой экран внутри контейнера с этой ViewModel"
 
 /**
  * Достаёт ViewModel, которую уже создал владелец хранилища. Сама её не создаёт.
@@ -36,7 +37,7 @@ public inline fun <reified VM : ViewModel> ViewModelStoreOwner.requireViewModel(
 internal fun <VM : ViewModel> ViewModelStoreOwner.requireViewModel(viewModelClass: KClass<VM>): VM {
     val refusingFactory = object : ViewModelProvider.Factory {
         override fun <T : ViewModel> create(modelClass: KClass<T>, extras: CreationExtras): T {
-            error(NOT_CREATED)
+            error(message = "${modelClass.simpleName} $NOT_FOUND")
         }
     }
     return ViewModelProvider.create(viewModelStore, refusingFactory)

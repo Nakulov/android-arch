@@ -29,7 +29,7 @@ class RequireViewModelSpec : BehaviorSpec({
             owner.requireViewModel<ContainerTestViewModel>()
         }
     }
-    shouldThrowWithMessageTest<IllegalStateException>(message = NOT_CREATED_MESSAGE) {
+    shouldThrowWithMessageTest<IllegalStateException>(message = NOT_FOUND_MESSAGE) {
         owner.requireViewModel<ContainerTestViewModel>()
     }
 })

@@ -7,6 +7,4 @@ internal sealed interface CatalogNavigation : NavigationNews {
     data class OpenProduct(
         val id: Long,
     ) : CatalogNavigation
-
-    data object OpenOrders : CatalogNavigation
 }

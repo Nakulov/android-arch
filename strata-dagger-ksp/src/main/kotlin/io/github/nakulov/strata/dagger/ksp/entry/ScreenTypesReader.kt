@@ -8,20 +8,23 @@ import io.github.nakulov.strata.dagger.ksp.symbol.findSuperClass
 import io.github.nakulov.strata.dagger.ksp.symbol.getFunction
 import io.github.nakulov.strata.dagger.ksp.symbol.isUnresolved
 
-private const val VIEW = "io.github.nakulov.strata.screen.view.StrataView"
+// Последние параметры Content у любой View: состояние и действия. У контейнера перед ними его область.
+private const val CONTENT_TYPES = 2
 
 // Типы известны только базовым классам Strata: это параметры их функций и типы свойств, увиденные из класса экрана.
 // Так параметры типа промежуточных базовых классов подставляет сам KSP. Ищутся члены самого базового класса: у класса
-// экрана могут быть свои с тем же именем.
-internal class ScreenTypesReader {
+// экрана могут быть свои с тем же именем. viewBase — базовый класс View.
+internal class ScreenTypesReader(
+    private val viewBase: String,
+) {
 
     // null — базовый класс или один из типов ещё не найден.
     fun read(view: KSType, viewModel: KSType): ScreenTypes? {
-        val viewBase = findBase(view, VIEW)
+        val viewBaseClass = findBase(view, viewBase)
         val viewModelBase = findBase(viewModel, StrataTypes.VIEW_MODEL)
-        if (viewBase == null || viewModelBase == null) return null
+        if (viewBaseClass == null || viewModelBase == null) return null
         val types = ScreenTypes(
-            view = readView(view, viewBase),
+            view = readView(view, viewBaseClass),
             viewModel = readViewModel(viewModel, viewModelBase),
             router = readParameters(
                 viewModel,
@@ -38,6 +41,7 @@ internal class ScreenTypesReader {
             base,
             name = "Content",
         )
+            .takeLast(CONTENT_TYPES)
         val event = readParameters(
             view,
             base,

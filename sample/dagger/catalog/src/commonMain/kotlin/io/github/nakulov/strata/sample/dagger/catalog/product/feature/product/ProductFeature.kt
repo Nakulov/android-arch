@@ -22,11 +22,15 @@ internal class ProductFeature
             is ProductEffect.Loaded -> state.copy(product = effect.product)
             is ProductEffect.Increased -> state.copy(quantity = state.quantity + 1)
             is ProductEffect.Decreased -> createDecreasedState(state)
+            is ProductEffect.CheckoutRequested -> state
             is ProductEffect.Ordered -> state
             is ProductEffect.Closed -> state
         }
     },
     preProcessor = createReactions {
+        on<ProductEffect.CheckoutRequested> { effect, _ ->
+            out(ProductNavigation.OpenCheckout(productId = effect.productId, quantity = effect.quantity))
+        }
         on<ProductEffect.Closed> { _, _ -> out(ProductNavigation.Closed) }
     },
     postProcessor = createReactions {

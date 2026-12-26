@@ -1,5 +1,11 @@
 package io.github.nakulov.strata.dagger.ksp.entry
 
+import io.github.nakulov.strata.dagger.ksp.COMPILATION_ERROR
+import io.github.nakulov.strata.dagger.ksp.CONTAINER_BASE
+import io.github.nakulov.strata.dagger.ksp.CONTAINER_CODE
+import io.github.nakulov.strata.dagger.ksp.CONTAINER_PARTS
+import io.github.nakulov.strata.dagger.ksp.HOME_VIEW_CODE
+import io.github.nakulov.strata.dagger.ksp.SEARCH_STACKS_CODE
 import io.github.nakulov.strata.dagger.ksp.VIEW_MODEL_CODE
 
 private const val SEARCH_MODULE = "SearchEntryModule::class"
@@ -16,6 +22,18 @@ private const val SEARCH_SCREEN_CODE = """
             SearchViewModel::class,
             parts,
         )
+"""
+
+// Первая строка кода случая в makeContainerCode.
+private const val CONTAINER_PLACE = "Source1.kt:18"
+private const val CONTAINER_ROUTE_CODE = "class HomeRoute : Route"
+private const val CONTAINER_ENTRY =
+    "@ScreenEntry internal val homeEntry = createCustomContainerEntry<HomeRoute, HomeStacks, HomeScreen>()"
+private const val CONTAINER_APP_CODE = """
+        @Component(modules = [HomeEntryModule::class])
+        interface AppComponent {
+            fun screens(): Set<ScreenFactory<*>>
+        }
 """
 
 const val CUSTOM_MODULE_CODE = """@file:OptIn(StrataDaggerGeneratedApi::class)
@@ -194,6 +212,116 @@ fun makeGenericScreen(): String {
         @ScreenEntry internal val searchEntry = createCustomScreenEntry<SearchRoute, SearchScreen<Analytics>>()
         $VIEW_MODEL_CODE""",
     )
+}
+
+fun makeCustomContainer(): String {
+    return makeContainerCode(
+        code = """$CONTAINER_ENTRY
+        $CONTAINER_ROUTE_CODE
+        $CONTAINER_CODE
+        $CONTAINER_APP_CODE""",
+    )
+}
+
+// Данные получает сам класс контейнера.
+fun makeParamsCustomContainer(): String {
+    return makeContainerCode(
+        code = """
+        class HomeRoute(val title: String) : Route
+        class HomeParams(val title: String)
+        class HomeScreen @Inject constructor($CONTAINER_PARTS, params: HomeParams) : $CONTAINER_BASE
+
+        @ScreenEntry
+        internal val homeEntry = createCustomContainerEntry<HomeRoute, HomeStacks, HomeParams, HomeScreen>(
+            stackBack = StackBack.Close,
+            paramsFunction = { route -> HomeParams(route.title) },
+        )
+        $CONTAINER_APP_CODE""",
+    )
+}
+
+fun makeResultCustomContainer(): String {
+    return makeContainerCode(
+        code = """$CONTAINER_ENTRY
+        class PickedItem : NavigationResult
+        class HomeRoute : ResultRoute<PickedItem>
+        $CONTAINER_CODE
+        $CONTAINER_APP_CODE""",
+    )
+}
+
+// Базовый класс свой, @Inject — только у последнего. Типы ViewModel и Router видны через параметры базы.
+fun makeBaseCustomContainer(): String {
+    return makeContainerCode(
+        code = """$CONTAINER_ENTRY
+        $CONTAINER_ROUTE_CODE
+
+        abstract class AppContainerScreen<
+            R : Router<*, NoActions>,
+            VM : StrataViewModel<SearchViewState, NoEvents, NoActions, R>,
+        >(
+            viewModelClass: KClass<VM>,
+            parts: ScreenParts<out StrataContainerView<SearchViewState, NoEvents, NoActions>, VM, R>,
+        ) : InjectedContainerScreen<SearchViewState, NoEvents, NoActions, R, VM>(viewModelClass, parts)
+
+        class HomeScreen @Inject constructor($CONTAINER_PARTS) :
+            AppContainerScreen<SearchRouter, SearchViewModel>(SearchViewModel::class, parts)
+        $CONTAINER_APP_CODE""",
+    )
+}
+
+// Без компонента приложения: иначе к ошибке объявления добавилась бы ошибка Dagger о ненайденном модуле экрана.
+fun makeManualContainer(): String {
+    return makeContainerCode(
+        code = """$CONTAINER_ENTRY
+        $CONTAINER_ROUTE_CODE
+        class HomeScreen($CONTAINER_PARTS) : $CONTAINER_BASE""",
+    )
+}
+
+fun makeManualContainerError(): List<String> {
+    return listOf(COMPILATION_ERROR, "$CONTAINER_PLACE: Добавь @Inject конструктору HomeScreen: экран создаёт Dagger")
+}
+
+fun makeScopedContainer(): String {
+    return makeContainerCode(
+        code = """$CONTAINER_ENTRY
+        $CONTAINER_ROUTE_CODE
+        @ScreenScope $CONTAINER_CODE""",
+    )
+}
+
+fun makeScopedContainerError(): List<String> {
+    return listOf(
+        COMPILATION_ERROR,
+        "$CONTAINER_PLACE: Убери @ScreenScope с HomeScreen: экран переживёт поворот вместе со старой View",
+    )
+}
+
+private fun makeContainerCode(code: String): String {
+    return """
+        package search
+
+        import androidx.compose.runtime.Composable
+        import dagger.Component
+        import io.github.nakulov.strata.dagger.container.*
+        import io.github.nakulov.strata.dagger.entry.*
+        import io.github.nakulov.strata.dagger.scope.ScreenScope
+        import io.github.nakulov.strata.dagger.screen.*
+        import io.github.nakulov.strata.navigation.*
+        import io.github.nakulov.strata.navigation.screen.*
+        import io.github.nakulov.strata.screen.news.*
+        import io.github.nakulov.strata.screen.view.*
+        import io.github.nakulov.strata.screen.viewmodel.StrataViewModel
+        import javax.inject.Inject
+        import kotlin.reflect.KClass
+        import kotlinx.coroutines.flow.MutableStateFlow
+        import kotlinx.coroutines.flow.StateFlow
+        $code
+        $VIEW_MODEL_CODE
+        $SEARCH_STACKS_CODE
+        $HOME_VIEW_CODE
+    """
 }
 
 private fun makeItemScreen(router: String): String {

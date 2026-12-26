@@ -18,11 +18,9 @@ internal class CatalogFeature
         when (effect) {
             is CatalogEffect.Loaded -> state.copy(products = effect.products)
             is CatalogEffect.ProductOpened -> state
-            is CatalogEffect.OrdersOpened -> state
         }
     },
     preProcessor = createReactions {
         on<CatalogEffect.ProductOpened> { opened, _ -> out(CatalogNavigation.OpenProduct(id = opened.id)) }
-        on<CatalogEffect.OrdersOpened> { _, _ -> out(CatalogNavigation.OpenOrders) }
     },
 )

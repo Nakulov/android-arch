@@ -4,10 +4,12 @@ import com.google.devtools.ksp.symbol.KSType
 import com.squareup.kotlinpoet.ksp.toTypeName
 import io.github.nakulov.strata.dagger.ksp.symbol.expandAlias
 
-// Экран со своим классом: объявление называет только класс.
-internal class CustomContentReader : ContentReader {
+// Экран со своим классом: объявление называет только класс. screenBase — базовый класс: у контейнера он свой.
+internal class CustomContentReader(
+    screenBase: String,
+) : ContentReader {
 
-    private val typesReader = CustomScreenTypesReader()
+    private val typesReader = CustomScreenTypesReader(screenBase)
     private val mistakes = CustomScreenMistakes()
 
     override fun read(types: List<KSType>): ContentReading? {

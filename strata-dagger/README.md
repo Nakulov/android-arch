@@ -107,6 +107,69 @@ internal val searchEntry = createCustomScreenEntry<SearchRoute, SearchScreen>()
   ViewModel. Код в `init` может сработать несколько раз.
 - Базовых классов может быть несколько. `@Inject` нужен только последнему, базовые — `abstract`.
 
+## Контейнер
+
+Контейнер — экран, внутри которого открываются другие экраны: вкладки с общей панелью, список разделов, мастер. Внутри
+один или несколько стеков, и с какого экрана начинается каждый, говорит класс стеков:
+
+```kotlin
+class HomeStacks
+@Inject constructor(
+    private val search: SearchContract,
+    private val favorites: FavoritesContract,
+) : ContainerStacks<HomeRoute> {
+
+    override fun createStartRoutes(route: HomeRoute): List<Route> {
+        return listOf(search.createRoute(), favorites.createRoute())
+    }
+}
+
+@ScreenEntry
+internal val homeEntry = createContainerEntry<HomeRoute, HomeStacks, HomeView, HomeViewModel>()
+```
+
+`HomeView` наследует `StrataContainerView`: рисует панель, а экран активного стека показывает там, где вызван
+`scope.Content()`. Экраны внутри контейнера объявляются как обычно, в своих модулях. Их маршруты контейнер узнаёт из
+[контрактов](#контракты).
+
+- `HomeStacks` создаётся раньше контейнера и видит только граф приложения: ни данных из `paramsFunction`, ни модулей из
+  `@ScreenEntry`. Маршрут контейнера приходит параметром.
+- Состояние в `HomeStacks` не храни: у навигации и у фичи, которая получила его через `@Inject`, объекты разные.
+- Данные из маршрута — третьим типом, после стеков, и `paramsFunction`.
+- Куда ведёт «назад» с первого экрана не первого стека, настраивается в объявлении — через `stackBack`.
+- После убийства процесса стеки восстанавливаются сами, `HomeStacks` не спрашивают. Поэтому после обновления приложения
+  восстановленный контейнер показывает прежний состав стеков, пока его не закроют.
+
+Контейнеру со своим кодом нужен свой класс — наследник `InjectedContainerScreen`. Объявляет его
+`createCustomContainerEntry`, а всё остальное — как у [своего класса экрана](#свой-класс-экрана):
+
+```kotlin
+@ScreenEntry
+internal val homeEntry = createCustomContainerEntry<HomeRoute, HomeStacks, HomeScreen>()
+```
+
+## Экран с данными контейнера
+
+Шаги мастера работают с одной фичей, и живёт она в контейнере. Экран берёт её у ViewModel контейнера:
+
+```kotlin
+class CategoryParams(val handle: FeatureHandle<FilterAction, FilterState>)
+
+@ScreenEntry
+internal val categoryEntry =
+    createNestedScreenEntry<CategoryRoute, FilterViewModel, CategoryParams, CategoryView, CategoryViewModel>(
+        paramsFunction = { _, filter -> CategoryParams(filter.handle) },
+    )
+```
+
+`FilterViewModel` — ViewModel контейнера. `CategoryParams` экран получает через `@Inject`, как обычные
+[данные из маршрута](#данные-из-маршрута). Экрану со своим классом — `createCustomNestedScreenEntry`.
+
+- Контейнер — ближайший, в котором открыт экран. Открыть экран в другом контейнере — ошибка при показе: «FilterViewModel
+  не найдена в ближайшем контейнере».
+- Экрану, которому от контейнера ничего не нужно, хватает `createScreenEntry`: внутри контейнера он работает так же, как
+  вне его.
+
 ## Модули экрана
 
 Зависимость, которую Dagger не создаст сам, отдаёт модуль. Если она нужна одному экрану, назови модуль в объявлении:
@@ -220,7 +283,7 @@ interface SearchTestComponent {
 
 | Ошибка                                              | Что исправить                                                         |
 |-----------------------------------------------------|-----------------------------------------------------------------------|
-| `@ScreenEntry ставится на свойство верхнего уровня` | вынеси объявление из класса; его значение — `createScreenEntry<…>(…)` или `createCustomScreenEntry<…>(…)` |
+| `@ScreenEntry ставится на свойство верхнего уровня` | вынеси объявление из класса; его значение создаёт функция, например `createScreenEntry<…>(…)` |
 | `Объявление экрана не может быть private`           | сделай его `internal`: его читает созданный код                       |
 | `SearchView не подходит к SearchViewModel`          | укажи View и ViewModel одни и те же состояние, события и действия     |
 | `Убери @ScreenScope с SearchView`                   | убери аннотацию: View создаётся заново при каждом повороте            |
@@ -229,6 +292,8 @@ interface SearchTestComponent {
 | `Экран SearchScreen не объявлен`                    | добавь объявление; базовый класс сделай `abstract`                    |
 | `Добавь @Inject конструктору SearchScreen`          | поставь `@Inject`: свой класс экрана создаёт Dagger                   |
 | `Убери @ScreenScope с SearchScreen`                 | убери аннотацию: экран создаётся заново при каждом повороте           |
+| `Добавь @Inject конструктору HomeStacks`            | поставь `@Inject`: стеки контейнера создаёт Dagger                    |
+| `Убери @ScreenScope с HomeStacks`                   | убери аннотацию: стеки создаются раньше контейнера                    |
 | `@ContractEntry ставится на функцию верхнего уровня`| вынеси функцию из класса, убери параметры, верни `ScreenContract`     |
 | `Контракт не может быть private`                    | сделай функцию `internal`: её вызывает созданный код                  |
 | `Контракт orders.OrdersContract объявлен дважды`    | оставь одну функцию: все они названы в тексте ошибки                  |
@@ -251,7 +316,8 @@ interface SearchTestComponent {
 - модуль экрана не подключён к приложению совсем;
 - маршрут экрана, собранного руками, повторяет объявленный;
 - у экрана нет объявления, а у его ViewModel нет `@Inject`;
-- экран открывается по двум маршрутам, а объявлен один.
+- экран открывается по двум маршрутам, а объявлен один;
+- экран с данными контейнера открыт в другом контейнере.
 
 ## Сколько живут части экрана
 

@@ -33,28 +33,19 @@ class CatalogFeatureSpec : BehaviorSpec({
     }
     val feature = CatalogFeature(CatalogActor(storage))
 
-    given(name = "товары загружены") {
-        `when` {
-            runTest {
-                feature.test(this) { news ->
-                    accept(CatalogAction.Load)
-                    advanceUntilIdle()
-                    newsConsumer(news)
-                }
-            }
-            then {
-                verifySequence { newsConsumer(emptyList()) }
-                feature.state
-                    .value shouldBe CatalogState(products = makeCatalogProducts())
-            }
-        }
-    }
-
     withGivens(
-        nameFn = { case -> "переход: ${case.arg1}" },
-        case(arg1 = CatalogAction.OpenProduct(id = 2), arg2 = CatalogNavigation.OpenProduct(id = 2)),
-        case(arg1 = CatalogAction.OpenOrders, arg2 = CatalogNavigation.OpenOrders),
-    ) { action, navigation ->
+        nameFn = { case -> "действие: ${case.arg1}" },
+        case(
+            arg1 = CatalogAction.Load,
+            arg2 = emptyList(),
+            arg3 = CatalogState(products = makeCatalogProducts()),
+        ),
+        case(
+            arg1 = CatalogAction.OpenProduct(id = 2),
+            arg2 = listOf(CatalogNavigation.OpenProduct(id = 2)),
+            arg3 = CatalogState(products = emptyList()),
+        ),
+    ) { action, expectedNews, expectedState ->
         `when` {
             runTest {
                 feature.test(this) { news ->
@@ -64,9 +55,9 @@ class CatalogFeatureSpec : BehaviorSpec({
                 }
             }
             then {
-                verifySequence { newsConsumer(listOf(navigation)) }
+                verifySequence { newsConsumer(expectedNews) }
                 feature.state
-                    .value shouldBe CatalogState(products = emptyList())
+                    .value shouldBe expectedState
             }
         }
     }

@@ -12,6 +12,7 @@ kotlin {
             // Спрятаны от приложений: собрать граф им даёт плагин .app.
             implementation(project(path = ":shared"))
             implementation(project(path = ":history"))
+            implementation(project(path = ":search-api"))
         }
         getByName(/* name = */ "desktopTest").dependencies {
             implementation(libs.kotestkit)

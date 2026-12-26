@@ -1,0 +1,136 @@
+package io.github.nakulov.strata.dagger.entry
+
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.runComposeUiTest
+import io.github.nakulov.kotestkit.TestOptions
+import io.github.nakulov.kotestkit.shouldReturnTest
+import io.github.nakulov.kotestkit.then
+import io.github.nakulov.kotestkit.`when`
+import io.github.nakulov.strata.dagger.container.ContainerStacks
+import io.github.nakulov.strata.dagger.container.InjectedContainerScreen
+import io.github.nakulov.strata.dagger.fixture.SearchParams
+import io.github.nakulov.strata.dagger.fixture.SearchRoute
+import io.github.nakulov.strata.dagger.graph.PartsProbe
+import io.github.nakulov.strata.dagger.graph.ROUTER_PART
+import io.github.nakulov.strata.dagger.graph.SCREEN_PART
+import io.github.nakulov.strata.dagger.graph.SESSION_PART
+import io.github.nakulov.strata.dagger.graph.VIEW_MODEL_PART
+import io.github.nakulov.strata.dagger.graph.VIEW_PART
+import io.github.nakulov.strata.dagger.graph.makeResultsHolder
+import io.github.nakulov.strata.navigation.command.NavigationCommand
+import io.github.nakulov.strata.navigation.host.StrataNavHost
+import io.github.nakulov.strata.navigation.screen.StackBack
+import io.github.nakulov.strata.navigation.screen.StrataTransitions
+import io.kotest.core.spec.IsolationMode
+import io.kotest.core.spec.style.BehaviorSpec
+import io.mockk.mockk
+import io.mockk.verifySequence
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.setMain
+
+// Значения объявления: стеки и класс контейнера — сами базовые типы, нужны только типы. Показ — sectionsEntry, как у
+// пользователя: объявление → созданный модуль → компонент приложения.
+@OptIn(ExperimentalTestApi::class, ExperimentalCoroutinesApi::class)
+class CreateCustomContainerEntrySpec : BehaviorSpec({
+    isolationMode = IsolationMode.InstancePerRoot
+    Dispatchers.setMain(UnconfinedTestDispatcher())
+    afterSpec { Dispatchers.resetMain() }
+
+    val probe = mockk<PartsProbe>(relaxUnitFun = true)
+    val holder = makeResultsHolder(probe, logger = mockk(relaxUnitFun = true))
+
+    given(name = "контейнер снова в композиции: переход на другой экран и возврат") {
+        `when` {
+            runComposeUiTest {
+                setContent { StrataNavHost(holder) }
+                holder.execute(NavigationCommand.Push(route = SearchRoute.Sections))
+                waitForIdle()
+                holder.execute(NavigationCommand.Push(route = SearchRoute.Home))
+                waitForIdle()
+                holder.back()
+                waitForIdle()
+            }
+            then {
+                // Класс контейнера новый вместе с View и Router, ViewModel прежняя.
+                verifySequence {
+                    probe.onCreated(SESSION_PART)
+                    probe.onCreated(VIEW_PART)
+                    probe.onCreated(SCREEN_PART)
+                    probe.onCreated(VIEW_MODEL_PART)
+                    probe.onCreated(ROUTER_PART)
+                    probe.onCreated(ROUTER_PART)
+                    probe.onCreated(VIEW_PART)
+                    probe.onCreated(SCREEN_PART)
+                    probe.onCreated(ROUTER_PART)
+                }
+            }
+        }
+    }
+    given(name = "контейнер без данных и настроек") {
+        val entry = createCustomContainerEntry<
+            SearchRoute.Home,
+            ContainerStacks<SearchRoute.Home>,
+            InjectedContainerScreen<*, *, *, *, *>,
+            >()
+        shouldReturnTest(expected = Unit, options = TestOptions(name = "данных нет")) {
+            entry.paramsFunction(SearchRoute.Home)
+        }
+        shouldReturnTest(expected = StackBack.ToStart, options = TestOptions(name = "«назад» — на первый стек")) {
+            entry.stackBack
+        }
+        shouldReturnTest(expected = null, options = TestOptions(name = "переход хоста")) {
+            entry.transitions
+        }
+    }
+    given(name = "контейнер без данных со своими «назад» и переходом") {
+        val entry = createCustomContainerEntry<
+            SearchRoute.Home,
+            ContainerStacks<SearchRoute.Home>,
+            InjectedContainerScreen<*, *, *, *, *>,
+            >(stackBack = StackBack.Close, transitions = StrataTransitions.default)
+        shouldReturnTest(expected = StackBack.Close, options = TestOptions(name = "«назад»")) {
+            entry.stackBack
+        }
+        shouldReturnTest(expected = StrataTransitions.default, options = TestOptions(name = "переход")) {
+            entry.transitions
+        }
+    }
+    given(name = "контейнер с данными без настроек") {
+        val entry = createCustomContainerEntry<
+            SearchRoute.Results,
+            ContainerStacks<SearchRoute.Results>,
+            SearchParams,
+            InjectedContainerScreen<*, *, *, *, *>,
+            >(paramsFunction = { route -> SearchParams(query = route.query) })
+        shouldReturnTest(expected = SearchParams(query = QUERY), options = TestOptions(name = "данные из маршрута")) {
+            entry.paramsFunction(SearchRoute.Results(query = QUERY))
+        }
+        shouldReturnTest(expected = StackBack.ToStart, options = TestOptions(name = "«назад» — на первый стек")) {
+            entry.stackBack
+        }
+        shouldReturnTest(expected = null, options = TestOptions(name = "переход хоста")) {
+            entry.transitions
+        }
+    }
+    given(name = "контейнер с данными со своими «назад» и переходом") {
+        val entry = createCustomContainerEntry<
+            SearchRoute.Results,
+            ContainerStacks<SearchRoute.Results>,
+            SearchParams,
+            InjectedContainerScreen<*, *, *, *, *>,
+            >(
+            stackBack = StackBack.Close,
+            transitions = StrataTransitions.default,
+            paramsFunction = { route -> SearchParams(query = route.query) },
+        )
+        shouldReturnTest(expected = StackBack.Close, options = TestOptions(name = "«назад»")) {
+            entry.stackBack
+        }
+        shouldReturnTest(expected = StrataTransitions.default, options = TestOptions(name = "переход")) {
+            entry.transitions
+        }
+    }
+})

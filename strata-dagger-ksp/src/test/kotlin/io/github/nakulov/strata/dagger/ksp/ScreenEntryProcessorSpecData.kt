@@ -56,6 +56,24 @@ class SearchViewModel @javax.inject.Inject constructor() : io.github.nakulov.str
 }
 """
 
+// Контейнер, общий для спек: маршрут HomeRoute и импорты добавляет код случая.
+const val CONTAINER_PARTS = "parts: ScreenParts<HomeView, SearchViewModel, SearchRouter>"
+const val CONTAINER_BASE =
+    "InjectedContainerScreen<SearchViewState, NoEvents, NoActions, SearchRouter, SearchViewModel>(" +
+        "SearchViewModel::class, parts)"
+const val CONTAINER_CODE = "class HomeScreen @Inject constructor($CONTAINER_PARTS) : $CONTAINER_BASE"
+const val SEARCH_STACKS_CODE = """
+        class HomeStacks @Inject constructor() : ContainerStacks<HomeRoute> {
+            override fun createStartRoutes(route: HomeRoute): List<Route> = listOf(SearchRoute)
+        }
+"""
+const val HOME_VIEW_CODE = """
+        class HomeView @Inject constructor() : StrataContainerView<SearchViewState, NoEvents, NoActions>() {
+            @Composable
+            override fun Content(scope: ContainerScope, state: SearchViewState, actions: NoActions) = Unit
+        }
+"""
+
 const val PLAIN_MODULE_CODE = """@file:OptIn(StrataDaggerGeneratedApi::class)
 
 package search
@@ -526,8 +544,8 @@ fun makeNestedEntry(): String {
 fun makeNotScreenEntry(): List<String> {
     return listOf(
         COMPILATION_ERROR,
-        "Source1.kt:5: @ScreenEntry ставится на свойство верхнего уровня со значением createScreenEntry<…>(…) или " +
-            "createCustomScreenEntry<…>(…)",
+        "Source1.kt:5: @ScreenEntry ставится на свойство верхнего уровня, значение которого создаёт функция " +
+            "объявления экрана, например createScreenEntry<…>(…)",
     )
 }
 

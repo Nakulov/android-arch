@@ -5,10 +5,12 @@ import com.squareup.kotlinpoet.ksp.toClassName
 import com.squareup.kotlinpoet.ksp.toTypeName
 import io.github.nakulov.strata.dagger.ksp.symbol.expandAlias
 
-// Экран без своего класса: объявление называет View и ViewModel.
-internal class PartsContentReader : ContentReader {
+// Экран без своего класса: объявление называет View и ViewModel. viewBase — базовый класс View: у контейнера он свой.
+internal class PartsContentReader(
+    viewBase: String,
+) : ContentReader {
 
-    private val typesReader = ScreenTypesReader()
+    private val typesReader = ScreenTypesReader(viewBase)
     private val mistakes = EntryMistakes()
 
     override fun read(types: List<KSType>): ContentReading? {
