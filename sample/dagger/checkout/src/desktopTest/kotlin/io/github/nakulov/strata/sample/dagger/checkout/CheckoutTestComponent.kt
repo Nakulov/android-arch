@@ -7,7 +7,13 @@ import io.github.nakulov.strata.sample.dagger.order.storage.api.OrderStorage
 import io.github.nakulov.strata.sample.dagger.products.api.ProductStorage
 
 // Маленький граф экранов модуля: вместо хранилищ приложения — то, что передаст тест.
-@Component(modules = [CheckoutEntryModule::class, DeliveryEntryModule::class])
+@Component(
+    modules = [
+        CheckoutEntryModule::class,
+        DeliveryEntryModule::class,
+        ReviewEntryModule::class,
+    ],
+)
 internal interface CheckoutTestComponent {
 
     fun screens(): Set<ScreenFactory<*>>

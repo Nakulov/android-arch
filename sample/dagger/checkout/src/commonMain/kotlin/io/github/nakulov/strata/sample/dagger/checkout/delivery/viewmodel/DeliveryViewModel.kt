@@ -36,6 +36,10 @@ internal class DeliveryViewModel
         checkout.accept(CheckoutAction.SelectDelivery(delivery = delivery))
     }
 
+    override fun goNext() {
+        checkout.accept(CheckoutAction.OpenReview)
+    }
+
     override fun close() {
         checkout.accept(CheckoutAction.Close)
     }

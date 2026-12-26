@@ -460,8 +460,8 @@ PR 19 — Заказ с карточки проходит через оформ�
   - [x] Задача 17: контейнер оформления и шаг «Доставка»
   - [x] Приёмка
 - PR 18: Заказ проверяется перед оформлением
-  - [ ] Задача 18: шаг «Проверка»
-  - [ ] Приёмка
+  - [x] Задача 18: шаг «Проверка»
+  - [x] Приёмка
 - PR 19: Заказ с карточки проходит через оформление
   - [ ] Задача 19: карточка открывает оформление и показывает его результат
   - [ ] Приёмка
@@ -8581,7 +8581,7 @@ internal class CheckoutViewModel
 - Создать: `sample/dagger/checkout/src/desktopTest/kotlin/io/github/nakulov/strata/sample/dagger/checkout/main/router/ReviewRouteSpecData.kt` — ресурс и `Json` теста
 - Создать: `sample/dagger/checkout/src/desktopTest/resources/checkout/review_route.json` — сохранённый маршрут
 
-- [ ] 1. Тест: «Назад» с проверки — выбор сохранён; оформление до конца; восстановление на втором шаге; имя маршрута шага
+- [x] 1. Тест: «Назад» с проверки — выбор сохранён; оформление до конца; восстановление на втором шаге; имя маршрута шага
 
 `sample/dagger/checkout/src/desktopTest/kotlin/io/github/nakulov/strata/sample/dagger/checkout/CheckoutScreensSpec.kt` — правка:
 
@@ -8825,7 +8825,7 @@ fun makeReviewRouteJson(): Json {
 }
 ```
 
-- [ ] 2. Минимальный код: экран проверки, кнопка «Дальше», `checkout` в сборках приложений
+- [x] 2. Минимальный код: экран проверки, кнопка «Дальше», `checkout` в сборках приложений
 
 `sample/dagger/app-android/build.gradle.kts` — правка:
 
@@ -9077,16 +9077,16 @@ internal class ReviewViewModel
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:dagger:checkout:desktopTest --tests '*CheckoutScreensSpec*' --tests '*ReviewRouteSpec*'` — `BUILD SUCCESSFUL`
+- [x] 3. Запустить `./gradlew :sample:dagger:checkout:desktopTest --tests '*CheckoutScreensSpec*' --tests '*ReviewRouteSpec*'` — `BUILD SUCCESSFUL`
 
-- [ ] 4. Проверки языка: запустить `./gradlew :sample:dagger:checkout:check :sample:dagger:app-desktop:check :sample:dagger:app-android:check` — `BUILD SUCCESSFUL`
+- [x] 4. Проверки языка: запустить `./gradlew :sample:dagger:checkout:check :sample:dagger:app-desktop:check :sample:dagger:app-android:check` — `BUILD SUCCESSFUL`
 
-- [ ] 5. Коммит «Проверять заказ перед оформлением» — тест и код вместе
+- [x] 5. Коммит «Проверять заказ перед оформлением» — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`, код выхода 0
-- [ ] «Назад» с проверки на доставку сохраняет выбор — `CheckoutScreensSpec`
-- [ ] После убийства процесса открыт второй шаг с тем же выбором — `CheckoutScreensSpec`
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`, код выхода 0
+- [x] «Назад» с проверки на доставку сохраняет выбор — `CheckoutScreensSpec`
+- [x] После убийства процесса открыт второй шаг с тем же выбором — `CheckoutScreensSpec`
 
 ## PR 19: Заказ с карточки проходит через оформление
 **Объём:** `catalog` — карточка; `app-desktop` — тест магазина; README; ≈ 19 файлов
