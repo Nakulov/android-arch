@@ -31,7 +31,7 @@ kotlin {
     }
 }
 
-// Порог — замер (KT-TEST-7): поднимается, не снижается. Поля CheckoutRoute прочитает экран оформления.
+// Порог — замер (KT-TEST-7): поднимается, не снижается.
 standards {
-    coverageMinBound = 97
+    coverageMinBound = 100
 }
