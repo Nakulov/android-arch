@@ -454,8 +454,8 @@ PR 19 — Заказ с карточки проходит через оформ�
   - [x] Задача 15: контракт оформления с его маршрутом
   - [x] Приёмка
 - PR 16: Оформление ведёт одна фича
-  - [ ] Задача 16: фича оформления: выбор доставки, шаги, заказ
-  - [ ] Приёмка
+  - [x] Задача 16: фича оформления: выбор доставки, шаги, заказ
+  - [x] Приёмка
 - PR 17: Оформление открывается на шаге доставки
   - [ ] Задача 17: контейнер оформления и шаг «Доставка»
   - [ ] Приёмка
@@ -7324,7 +7324,7 @@ internal data class CheckoutRoute(
 - Создать: `sample/dagger/checkout/src/desktopTest/resources/checkout/checkout_saved_courier.json` — сохранённое состояние с курьером
 - Создать: `sample/dagger/checkout/src/desktopTest/resources/checkout/checkout_saved_pickup.json` — сохранённое состояние с самовывозом
 
-- [ ] 1. Тест: каждое действие — новость и состояние; второе «Оформить» не создаёт второй заказ; сохранение обоих способов доставки; команда навигации на каждую новость
+- [x] 1. Тест: каждое действие — новость и состояние; второе «Оформить» не создаёт второй заказ; сохранение обоих способов доставки; команда навигации на каждую новость
 
 `sample/dagger/checkout/src/desktopTest/kotlin/io/github/nakulov/strata/sample/dagger/checkout/main/feature/checkout/CheckoutFeatureSpec.kt`:
 
@@ -7582,7 +7582,7 @@ class CheckoutRouterSpec : BehaviorSpec({
 }
 ```
 
-- [ ] 2. Минимальный код: `CheckoutActor`, `CheckoutFeature`, `CheckoutSaver`, `CheckoutRouter`; маршрут шага «Проверка»
+- [x] 2. Минимальный код: `CheckoutActor`, `CheckoutFeature`, `CheckoutSaver`, `CheckoutRouter`; маршрут шага «Проверка»
 
 `sample/dagger/checkout/build.gradle.kts` — правка:
 
@@ -7917,16 +7917,16 @@ import kotlinx.serialization.Serializable
 internal data object ReviewRoute : Route
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:dagger:checkout:desktopTest` — `BUILD SUCCESSFUL`
+- [x] 3. Запустить `./gradlew :sample:dagger:checkout:desktopTest` — `BUILD SUCCESSFUL`
 
-- [ ] 4. Проверки языка: запустить `./gradlew :sample:dagger:checkout:check` — `BUILD SUCCESSFUL`
+- [x] 4. Проверки языка: запустить `./gradlew :sample:dagger:checkout:check` — `BUILD SUCCESSFUL`
 
-- [ ] 5. Коммит «Вести оформление заказа одной фичей» — тест и код вместе
+- [x] 5. Коммит «Вести оформление заказа одной фичей» — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`, код выхода 0
-- [ ] Повторное «Оформить» до закрытия экрана второй заказ не сохраняет — `CheckoutFeatureSpec`
-- [ ] Выбранная доставка сохраняется и восстанавливается — `CheckoutSaverSpec`
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`, код выхода 0
+- [x] Повторное «Оформить» до закрытия экрана второй заказ не сохраняет — `CheckoutFeatureSpec`
+- [x] Выбранная доставка сохраняется и восстанавливается — `CheckoutSaverSpec`
 
 ## PR 17: Оформление открывается на шаге доставки
 **Объём:** `checkout` — контейнер с одним стеком, первый шаг; ≈ 20 файлов

@@ -10,16 +10,28 @@ kotlin {
         commonMain.dependencies {
             // CheckoutContract нужен графу приложения: его отдаёт созданный CreateCheckoutContractBindings.
             api(projects.sample.dagger.checkoutApi)
+            implementation(projects.strataCore)
             implementation(projects.strataNavigation)
+            implementation(projects.strataScreen)
+            implementation(projects.sample.dagger.orderStorageApi)
+            implementation(projects.sample.dagger.productsApi)
+            implementation(libs.compose.foundation)
+            implementation(libs.compose.material3)
         }
+        // UI-тесты Compose — только на десктопе: Android host-тестам нужен Robolectric.
         getByName(/* name = */ "desktopTest").dependencies {
+            implementation(projects.strataCoreTest)
+            implementation(projects.strataNavigationTest)
             implementation(libs.kotestkit.serialization)
+            implementation(libs.kotlinx.coroutines.test)
             implementation(libs.kotlinx.serialization.json)
+            implementation(libs.compose.ui.test)
+            implementation(compose.desktop.currentOs)
         }
     }
 }
 
 // Порог — замер (KT-TEST-7): поднимается, не снижается. Поля CheckoutRoute прочитает экран оформления.
 standards {
-    coverageMinBound = 71
+    coverageMinBound = 97
 }
