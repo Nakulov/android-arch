@@ -57,7 +57,9 @@ dependencyResolutionManagement {
 rootProject.name = "strata-dagger-user"
 
 include(":shared")
+include(":home")
 include(":search")
+include(":search-api")
 include(":history")
 include(":history-api")
 include(":profile")

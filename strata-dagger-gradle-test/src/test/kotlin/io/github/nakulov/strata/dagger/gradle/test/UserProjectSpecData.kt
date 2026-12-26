@@ -5,6 +5,7 @@ const val DESKTOP_PROJECT_DIR = "desktop-project"
 const val ANDROID_ASSEMBLE = ":app-android:assembleDebug"
 const val DESKTOP_RUN = ":app-desktop:run"
 const val HISTORY_ROUTE = "HistoryRoute"
+const val HOME_ROUTE = "HomeRoute"
 const val SEARCH_ROUTE = "SearchRoute"
 const val FILTER_ROUTE = "FilterRoute"
 const val RECENT_ROUTE = "RecentRoute"
@@ -46,6 +47,7 @@ private const val HISTORY_SCREEN_PATH = "$HISTORY_SOURCES/main/HistoryScreen.kt"
 
 // Свойство historyEntry в HISTORY_ENTRY_CODE.
 private const val HISTORY_ENTRY_PLACE = "user/history/HistoryEntry.kt:8"
+private const val HOME_ENTRY_PATH = "home/src/commonMain/kotlin/user/home/HomeEntry.kt"
 private const val APP_SOURCES = "app-desktop/src/main/kotlin/user/app"
 
 private const val HISTORY_ENTRY_CODE = """package user.history
@@ -56,6 +58,18 @@ import user.history.main.HistoryScreen
 
 @ScreenEntry
 internal val historyEntry = createCustomScreenEntry<HistoryRoute, HistoryScreen>()
+"""
+
+private const val HOME_ENTRY_CODE = """package user.home
+
+import io.github.nakulov.strata.dagger.entry.ScreenEntry
+import io.github.nakulov.strata.dagger.entry.createCustomContainerEntry
+import user.home.main.HomeScreen
+import user.home.main.router.HomeRoute
+import user.home.main.router.HomeStacks
+
+@ScreenEntry
+internal val homeEntry = createCustomContainerEntry<HomeRoute, HomeStacks, HomeScreen>()
 """
 
 private const val ARCHIVE_ROUTE_CODE = """package user.history
@@ -215,10 +229,16 @@ internal fun makeAppsBuild(): UserBuild {
         ),
         androidModules = listOf(
             "CreateHistoryContractModule::class,",
+            "CreateSearchContractModule::class,",
             "HistoryEntryModule::class,",
+            "HomeEntryModule::class,",
             "SearchEntryModule::class,",
         ),
-        desktopRoutes = listOf(HISTORY_ROUTE, SEARCH_ROUTE),
+        desktopRoutes = listOf(
+            HISTORY_ROUTE,
+            HOME_ROUTE,
+            SEARCH_ROUTE,
+        ),
         contractRoutes = listOf(HISTORY_ROUTE),
     )
 }
@@ -226,7 +246,16 @@ internal fun makeAppsBuild(): UserBuild {
 internal fun makeProfileBuild(): UserBuild {
     return makeDesktopBuild(
         HISTORY_ROUTE,
+        HOME_ROUTE,
         "ProfileRoute",
+        SEARCH_ROUTE,
+    )
+}
+
+internal fun makeHomeBuild(): UserBuild {
+    return makeDesktopBuild(
+        HISTORY_ROUTE,
+        HOME_ROUTE,
         SEARCH_ROUTE,
     )
 }
@@ -331,6 +360,21 @@ fun makeScopedScreenError(): List<String> {
     )
 }
 
+fun makeDeletedHomeEntry(): Map<String, String?> {
+    return mapOf(HOME_ENTRY_PATH to null)
+}
+
+fun makeReturnedHomeEntry(): Map<String, String?> {
+    return mapOf(HOME_ENTRY_PATH to HOME_ENTRY_CODE)
+}
+
+fun makeForgottenContainer(): List<String> {
+    return listOf(
+        "user/home/main/HomeScreen.kt:13: Экран HomeScreen не объявлен: добавь @ScreenEntry с " +
+            "createCustomContainerEntry<…, HomeScreen>(). Если это базовый класс, сделай его abstract",
+    )
+}
+
 fun makeReplacedContract(): Map<String, String?> {
     return mapOf(
         "$HISTORY_SOURCES/CreateHistoryContract.kt" to null,
@@ -344,7 +388,11 @@ internal fun makeReplacedContractBuild(): UserBuild {
     return UserBuild(
         outcomes = listOf(SUCCESS),
         androidModules = emptyList(),
-        desktopRoutes = listOf(HISTORY_ROUTE, SEARCH_ROUTE),
+        desktopRoutes = listOf(
+            HISTORY_ROUTE,
+            HOME_ROUTE,
+            SEARCH_ROUTE,
+        ),
         contractRoutes = listOf(element = "ArchiveRoute"),
     )
 }

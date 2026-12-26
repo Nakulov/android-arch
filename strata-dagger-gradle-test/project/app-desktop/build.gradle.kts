@@ -16,6 +16,7 @@ application {
 val withProfile: Provider<String> = providers.gradleProperty(/* propertyName = */ "withProfile")
 
 dependencies {
+    implementation(project(path = ":home"))
     implementation(project(path = ":search"))
     // Только контракт: сам модуль history приложение не подключает.
     implementation(project(path = ":history-api"))
