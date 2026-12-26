@@ -8,10 +8,13 @@ import io.github.nakulov.strata.dagger.fixture.SearchViewModel
 import io.github.nakulov.strata.navigation.screen.DialogPresentation
 import io.github.nakulov.strata.navigation.screen.FullScreenPresentation
 import io.github.nakulov.strata.navigation.screen.StrataTransitions
+import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.mockk.mockk
 
 class CreateCustomNestedScreenEntrySpec : BehaviorSpec({
+    isolationMode = IsolationMode.InstancePerRoot
+
     given(name = "экран без настроек") {
         val entry = createCustomNestedScreenEntry<SearchRoute.Results, SearchViewModel, SearchParams, SearchScreen>(
             paramsFunction = { route, _ -> SearchParams(query = route.query) },
