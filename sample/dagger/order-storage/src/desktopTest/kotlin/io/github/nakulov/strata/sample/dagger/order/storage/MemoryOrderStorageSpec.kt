@@ -7,6 +7,7 @@ import io.github.nakulov.kotestkit.`when`
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.kotest.matchers.shouldBe
+import kotlinx.coroutines.flow.first
 
 class MemoryOrderStorageSpec : BehaviorSpec({
     isolationMode = IsolationMode.InstancePerRoot
@@ -14,16 +15,19 @@ class MemoryOrderStorageSpec : BehaviorSpec({
     val storage = MemoryOrderStorage()
 
     shouldReturnTest(expected = emptyList(), options = TestOptions(name = "заказов ещё нет")) {
-        storage.getOrders()
+        storage.observeOrders()
+            .first()
     }
 
     given(name = "два одинаковых заказа и ещё один") {
+        // Поток взят до заказов: открытая история получает их без нового запроса.
+        val orders = storage.observeOrders()
         `when` {
             storage.addOrder(makeKettleOrder())
             storage.addOrder(makeKettleOrder())
             storage.addOrder(makeMugOrder())
             then {
-                storage.getOrders() shouldBe makeThreeOrders()
+                orders.first() shouldBe makeThreeOrders()
             }
         }
     }

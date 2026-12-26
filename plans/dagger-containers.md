@@ -433,8 +433,8 @@ PR 19 — Заказ с карточки проходит через оформ�
   - [x] Задача 8: модуль `home` в проекте пользователя
   - [x] Приёмка
 - PR 9: Открытая история заказов обновляется сама
-  - [ ] Задача 9: хранилище заказов отдаёт поток
-  - [ ] Приёмка
+  - [x] Задача 9: хранилище заказов отдаёт поток
+  - [x] Приёмка
 - PR 10: Каталог открывается из другого модуля контрактом
   - [ ] Задача 10: модуль `catalog-api` с контрактом каталога
   - [ ] Приёмка
@@ -4875,7 +4875,7 @@ internal fun createSearchContract(): SearchContract {
 - Изменить: `sample/dagger/orders/src/desktopTest/kotlin/io/github/nakulov/strata/sample/dagger/orders/OrdersScreensSpec.kt:12` — история с обновлением
 - Изменить: `sample/dagger/orders/src/desktopTest/kotlin/io/github/nakulov/strata/sample/dagger/orders/main/feature/orders/OrdersFeatureSpec.kt:17` — два списка подряд
 
-- [ ] 1. Тест: новый заказ приходит подписчику; открытая история показывает его без повторного открытия
+- [x] 1. Тест: новый заказ приходит подписчику; открытая история показывает его без повторного открытия
 
 `sample/dagger/order-storage/src/desktopTest/kotlin/io/github/nakulov/strata/sample/dagger/order/storage/MemoryOrderStorageSpec.kt` — правка:
 
@@ -5017,7 +5017,7 @@ internal fun createSearchContract(): SearchContract {
      }
 ```
 
-- [ ] 2. Минимальный код: `observeOrders()` вместо `getOrders()` и подписка в `OrdersActor`
+- [x] 2. Минимальный код: `observeOrders()` вместо `getOrders()` и подписка в `OrdersActor`
 
 `sample/dagger/order-storage-api/build.gradle.kts` — правка:
 
@@ -5155,15 +5155,15 @@ internal fun createSearchContract(): SearchContract {
  }
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:dagger:order-storage:desktopTest :sample:dagger:orders:desktopTest` — `BUILD SUCCESSFUL`
+- [x] 3. Запустить `./gradlew :sample:dagger:order-storage:desktopTest :sample:dagger:orders:desktopTest` — `BUILD SUCCESSFUL`
 
-- [ ] 4. Проверки языка: запустить `./gradlew :sample:dagger:order-storage-api:check :sample:dagger:order-storage:check :sample:dagger:orders:check` — `BUILD SUCCESSFUL`
+- [x] 4. Проверки языка: запустить `./gradlew :sample:dagger:order-storage-api:check :sample:dagger:order-storage:check :sample:dagger:orders:check` — `BUILD SUCCESSFUL`
 
-- [ ] 5. Коммит «Обновлять открытую историю заказов» — тест и код вместе
+- [x] 5. Коммит «Обновлять открытую историю заказов» — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`, код выхода 0
-- [ ] Заказ, добавленный при открытой истории, виден сразу — `OrdersScreensSpec`
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`, код выхода 0
+- [x] Заказ, добавленный при открытой истории, виден сразу — `OrdersScreensSpec`
 
 ## PR 10: Каталог открывается из другого модуля контрактом
 **Объём:** `catalog-api` и контракт в `catalog`; ≈ 6 файлов

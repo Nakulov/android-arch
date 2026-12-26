@@ -15,6 +15,7 @@ import io.kotest.matchers.shouldBe
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.asFlow
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 
@@ -26,21 +27,22 @@ class OrdersFeatureSpec : BehaviorSpec({
     val feature = OrdersFeature(OrdersActor(storage))
 
     withGivens(
-        nameFn = { case -> "загрузка: ${case.arg1}" },
-        case(arg1 = makeKettleOrders()),
-        case(arg1 = emptyList()),
-    ) { orders ->
-        every { storage.getOrders() } returns orders
+        nameFn = { case -> "хранилище отдало по очереди: ${case.arg1}" },
+        case(arg1 = listOf(emptyList()), arg2 = OrdersState(orders = emptyList())),
+        case(arg1 = listOf(makeKettleOrders()), arg2 = OrdersState(orders = makeKettleOrders())),
+        case(arg1 = listOf(emptyList(), makeKettleOrders()), arg2 = OrdersState(orders = makeKettleOrders())),
+    ) { orders, expected ->
+        every { storage.observeOrders() } returns orders.asFlow()
         `when` {
             runTest {
                 feature.test(this) { _ ->
-                    accept(OrdersAction.Load)
+                    accept(OrdersAction.Observe)
                     advanceUntilIdle()
                 }
             }
             then {
                 feature.state
-                    .value shouldBe OrdersState(orders = orders)
+                    .value shouldBe expected
             }
         }
     }
