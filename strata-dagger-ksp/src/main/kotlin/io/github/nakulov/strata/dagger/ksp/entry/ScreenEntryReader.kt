@@ -17,21 +17,25 @@ import io.github.nakulov.strata.dagger.ksp.symbol.toMemberName
 
 private const val SCREEN_DECLARATION = "io.github.nakulov.strata.dagger.entry.ScreenDeclaration"
 private const val CUSTOM_SCREEN_DECLARATION = "io.github.nakulov.strata.dagger.entry.CustomScreenDeclaration"
+private const val CONTAINER_DECLARATION = "io.github.nakulov.strata.dagger.entry.ContainerDeclaration"
+private const val VIEW = "io.github.nakulov.strata.screen.view.StrataView"
+private const val CONTAINER_VIEW = "io.github.nakulov.strata.screen.view.StrataContainerView"
 private const val RESULT_ROUTE = "io.github.nakulov.strata.navigation.ResultRoute"
-private const val NOT_SCREEN_ENTRY = "@ScreenEntry ставится на свойство верхнего уровня со значением " +
-    "createScreenEntry<…>(…) или createCustomScreenEntry<…>(…)"
+private const val NOT_SCREEN_ENTRY = "@ScreenEntry ставится на свойство верхнего уровня, значение которого создаёт " +
+    "функция объявления экрана, например createScreenEntry<…>(…)"
 private const val PRIVATE_ENTRY = "Объявление экрана не может быть private: сделай его internal"
 
-// Маршрут и данные: они есть у обеих форм объявления и стоят первыми.
+// Маршрут и данные: они есть у всех форм объявления и стоят первыми.
 private const val COMMON_ARGUMENTS = 2
 
-// Читает объявление экрана в модель: `createScreenEntry<…>(…)` или `createCustomScreenEntry<…>(…)`.
+// Читает объявление экрана в модель. Форму объявления называет класс его значения.
 internal class ScreenEntryReader {
 
     private val modulesReader = EntryModulesReader()
     private val contentReaders = mapOf(
-        SCREEN_DECLARATION to PartsContentReader(),
+        SCREEN_DECLARATION to PartsContentReader(VIEW),
         CUSTOM_SCREEN_DECLARATION to CustomContentReader(),
+        CONTAINER_DECLARATION to ContainerContentReader(PartsContentReader(CONTAINER_VIEW)),
     )
 
     fun read(property: KSPropertyDeclaration): EntryReading {
@@ -50,7 +54,7 @@ internal class ScreenEntryReader {
             val entry = createModel(
                 property = property,
                 arguments = arguments,
-                content = reading.content,
+                reading = reading,
                 modules = modules,
             )
             EntryReading.Ready(entry = entry)
@@ -68,7 +72,7 @@ internal class ScreenEntryReader {
     private fun createModel(
         property: KSPropertyDeclaration,
         arguments: List<KSType>,
-        content: ScreenContent,
+        reading: ContentReading,
         modules: List<ClassName>,
     ): ScreenEntryModel {
         val route = arguments.first()
@@ -79,7 +83,8 @@ internal class ScreenEntryReader {
             route = route.toTypeName(),
             isResultRoute = (route.declaration as KSClassDeclaration).findSuperClass(RESULT_ROUTE) != null,
             routeEntry = RouteEntry(route = route.toClassName(), entry = name.canonicalName),
-            content = content,
+            kind = reading.kind,
+            content = reading.content,
             modules = modules,
             params = arguments[1].toTypeName()
                 .takeIf { type -> type != UNIT },

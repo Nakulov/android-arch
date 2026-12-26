@@ -5,6 +5,7 @@ import com.squareup.kotlinpoet.MemberName
 import io.github.nakulov.strata.dagger.ksp.symbol.StrataTypes
 
 private const val DAGGER = "io.github.nakulov.strata.dagger"
+private const val DAGGER_CONTAINER = "$DAGGER.container"
 private const val DAGGER_SCOPE = "$DAGGER.scope"
 private const val DAGGER_SCREEN = "$DAGGER.screen"
 private const val DAGGER_STACK = "$DAGGER.stack"
@@ -35,8 +36,10 @@ internal object StrataNames {
     val routerFactory = ClassName(DAGGER_SCREEN, "RouterFactory")
     val noNavigationModule = ClassName(DAGGER_SCREEN, "NoNavigationModule")
     val plainScreen = MemberName(DAGGER_SCREEN, simpleName = "plainScreen")
+    val createPlainContainerScreen = MemberName(DAGGER_CONTAINER, simpleName = "createPlainContainerScreen")
     val screenFactory = ClassName(NAVIGATION_SCREEN, "ScreenFactory")
     val screen = MemberName(NAVIGATION_SCREEN, simpleName = "screen")
+    val container = MemberName(NAVIGATION_SCREEN, simpleName = "container")
     val navigator = ClassName(NAVIGATION_HOLDER, "Navigator")
     val logger = ClassName(SCREEN_LOG, "StrataScreenLogger")
     val noNavigationRouter = ClassName(SCREEN_NEWS, "NoNavigationRouter")

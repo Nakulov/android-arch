@@ -412,8 +412,8 @@ PR 19 — Заказ с карточки проходит через оформ�
   - [x] Задача 1: базовый класс контейнера и описание его стеков
   - [x] Приёмка
 - PR 2: Контейнер объявляется через `createContainerEntry`
-  - [ ] Задача 2: функция объявления контейнера и созданный для неё код
-  - [ ] Приёмка
+  - [x] Задача 2: функция объявления контейнера и созданный для неё код
+  - [x] Приёмка
 - PR 3: Контейнер берёт стеки из графа приложения
   - [ ] Задача 3: контейнер с двумя стеками на настоящем графе Dagger
   - [ ] Приёмка
@@ -787,7 +787,7 @@ public fun <
 - Изменить: `strata-dagger/src/commonMain/kotlin/io/github/nakulov/strata/dagger/entry/ScreenEntry.kt:9` — KDoc: какие функции создают объявление
 - Создать: `strata-dagger/src/desktopTest/kotlin/io/github/nakulov/strata/dagger/entry/CreateContainerEntrySpec.kt` — значения объявления контейнера
 
-- [ ] 1. Падающий тест: контейнер без данных, с `paramsFunction`, с результатом, без навигации, с `modules`; View не от той ViewModel; `@ScreenScope` на View; значения объявления; новый текст ошибки о месте `@ScreenEntry`
+- [x] 1. Падающий тест: контейнер без данных, с `paramsFunction`, с результатом, без навигации, с `modules`; View не от той ViewModel; `@ScreenScope` на View; значения объявления; новый текст ошибки о месте `@ScreenEntry`
 
 `strata-dagger-ksp/src/test/kotlin/io/github/nakulov/strata/dagger/ksp/ScreenEntryProcessorSpecData.kt` — правка:
 
@@ -1240,9 +1240,9 @@ class CreateContainerEntrySpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests '*ScreenEntryProcessorSpec*' --tests '*ContainerContentReaderSpec*'` — падает: 11 случаев на сравнении ошибок сборки, например `Element differ at index: [1] expected:<…"@ScreenEntry ставится на свойство верхнего уровня, значение которого создаёт функция объявления экрана, например createScreenEntry<…>(…)"> but was:<…"@ScreenEntry ставится на свойство верхнего уровня со значением createScreenEntry<…>(…) или createCustomScreenEntry<…>(…)">`. `CreateContainerEntrySpec` в этот прогон не входит: до появления функции она не компилируется
+- [x] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests '*ScreenEntryProcessorSpec*' --tests '*ContainerContentReaderSpec*'` — падает: 11 случаев на сравнении ошибок сборки, например `Element differ at index: [1] expected:<…"@ScreenEntry ставится на свойство верхнего уровня, значение которого создаёт функция объявления экрана, например createScreenEntry<…>(…)"> but was:<…"@ScreenEntry ставится на свойство верхнего уровня со значением createScreenEntry<…>(…) или createCustomScreenEntry<…>(…)">`. `CreateContainerEntrySpec` в этот прогон не входит: до появления функции она не компилируется
 
-- [ ] 3. Минимальный код: объявление, чтение в модель с видом экрана, фабрика `container<…>`
+- [x] 3. Минимальный код: объявление, чтение в модель с видом экрана, фабрика `container<…>`
 
 `strata-dagger-ksp/src/main/kotlin/io/github/nakulov/strata/dagger/ksp/code/EntryNames.kt` — правка:
 
@@ -1780,19 +1780,19 @@ public fun <
   * с `@ScreenScope` живёт, пока экран есть в стеке. Тот же модуль у другого экрана создаст свои объекты.
 ```
 
-- [ ] 4. Запустить `./gradlew :strata-dagger:desktopTest --tests '*CreateContainerEntrySpec*' :strata-dagger-ksp:test --tests '*ScreenEntryProcessorSpec*' --tests '*ContainerContentReaderSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-dagger:desktopTest --tests '*CreateContainerEntrySpec*' :strata-dagger-ksp:test --tests '*ScreenEntryProcessorSpec*' --tests '*ContainerContentReaderSpec*'` — `BUILD SUCCESSFUL`
 
-- [ ] 5. Обновить дамп API отдельной командой: в одной сборке с `check` она падает. Запустить `./gradlew :strata-dagger:updateLegacyAbi` — `BUILD SUCCESSFUL`, изменены оба файла `strata-dagger/api/*/strata-dagger.api`
+- [x] 5. Обновить дамп API отдельной командой: в одной сборке с `check` она падает. Запустить `./gradlew :strata-dagger:updateLegacyAbi` — `BUILD SUCCESSFUL`, изменены оба файла `strata-dagger/api/*/strata-dagger.api`
 
-- [ ] 6. Проверки языка: запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
+- [x] 6. Проверки языка: запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
 
-- [ ] 7. Коммит «Объявить контейнер через createContainerEntry» — тест и код вместе
+- [x] 7. Коммит «Объявить контейнер через createContainerEntry» — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`, код выхода 0
-- [ ] Объявление `createContainerEntry<R, S, V, VM>()` даёт рабочий модуль — `ContainerContentReaderSpec`
-- [ ] `stackBack` — параметр объявления рядом с `transitions`, по умолчанию `StackBack.ToStart`
-- [ ] Созданный код обычных экранов не изменился: прежние спеки процессора зелёные
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`, код выхода 0
+- [x] Объявление `createContainerEntry<R, S, V, VM>()` даёт рабочий модуль — `ContainerContentReaderSpec`
+- [x] `stackBack` — параметр объявления рядом с `transitions`, по умолчанию `StackBack.ToStart`
+- [x] Созданный код обычных экранов не изменился: прежние спеки процессора зелёные
 
 ## PR 3: Контейнер берёт стеки из графа приложения
 **Объём:** UI-тест `strata-dagger` и раздел README; ≈ 10 файлов
