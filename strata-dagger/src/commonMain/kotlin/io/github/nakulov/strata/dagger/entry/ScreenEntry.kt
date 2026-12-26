@@ -8,8 +8,10 @@ import kotlin.reflect.KClass
  * ### Как работает
  * Ставится на свойство верхнего уровня. Его значение создаёт функция объявления: [createScreenEntry] для экрана,
  * [createContainerEntry] для контейнера, [createCustomScreenEntry] и [createCustomContainerEntry] — для них же со своим
- * классом. Имя модуля — из имени свойства: `searchEntry` → `SearchEntryModule`. В компонент приложения с `@StrataApp`
- * модуль попадает сам.
+ * классом, [createNestedScreenEntry] и [createCustomNestedScreenEntry] — для экрана с данными своего контейнера.
+ *
+ * Имя модуля — из имени свойства: `searchEntry` → `SearchEntryModule`. В компонент приложения с `@StrataApp` модуль
+ * попадает сам.
  *
  * Объекты из [modules] видит только этот экран: его View, ViewModel, Router и свой класс. Созданный модулем объект
  * с `@ScreenScope` живёт, пока экран есть в стеке. Тот же модуль у другого экрана создаст свои объекты.

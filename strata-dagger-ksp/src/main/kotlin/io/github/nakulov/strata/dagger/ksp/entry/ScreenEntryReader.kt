@@ -20,6 +20,9 @@ private const val SCREEN_DECLARATION = "io.github.nakulov.strata.dagger.entry.Sc
 private const val CUSTOM_SCREEN_DECLARATION = "io.github.nakulov.strata.dagger.entry.CustomScreenDeclaration"
 private const val CONTAINER_DECLARATION = "io.github.nakulov.strata.dagger.entry.ContainerDeclaration"
 private const val CUSTOM_CONTAINER_DECLARATION = "io.github.nakulov.strata.dagger.entry.CustomContainerDeclaration"
+private const val NESTED_SCREEN_DECLARATION = "io.github.nakulov.strata.dagger.entry.NestedScreenDeclaration"
+private const val CUSTOM_NESTED_SCREEN_DECLARATION =
+    "io.github.nakulov.strata.dagger.entry.CustomNestedScreenDeclaration"
 private const val VIEW = "io.github.nakulov.strata.screen.view.StrataView"
 private const val CONTAINER_VIEW = "io.github.nakulov.strata.screen.view.StrataContainerView"
 private const val RESULT_ROUTE = "io.github.nakulov.strata.navigation.ResultRoute"
@@ -40,6 +43,8 @@ internal class ScreenEntryReader {
         CONTAINER_DECLARATION to ContainerContentReader(PartsContentReader(CONTAINER_VIEW)),
         CUSTOM_CONTAINER_DECLARATION to
             ContainerContentReader(CustomContentReader(StrataTypes.INJECTED_CONTAINER_SCREEN)),
+        NESTED_SCREEN_DECLARATION to NestedContentReader(PartsContentReader(VIEW)),
+        CUSTOM_NESTED_SCREEN_DECLARATION to NestedContentReader(CustomContentReader(StrataTypes.INJECTED_SCREEN)),
     )
 
     fun read(property: KSPropertyDeclaration): EntryReading {

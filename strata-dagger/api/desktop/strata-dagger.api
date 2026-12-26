@@ -44,11 +44,21 @@ public final class io/github/nakulov/strata/dagger/entry/CreateCustomContainerEn
 	public static synthetic fun createCustomContainerEntry$default (Lio/github/nakulov/strata/navigation/screen/StackBack;Lio/github/nakulov/strata/navigation/screen/StrataTransitions;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lio/github/nakulov/strata/dagger/entry/CustomContainerDeclaration;
 }
 
+public final class io/github/nakulov/strata/dagger/entry/CreateCustomNestedScreenEntryKt {
+	public static final fun createCustomNestedScreenEntry (Lio/github/nakulov/strata/navigation/screen/Presentation;Lio/github/nakulov/strata/navigation/screen/StrataTransitions;Lkotlin/jvm/functions/Function2;)Lio/github/nakulov/strata/dagger/entry/CustomNestedScreenDeclaration;
+	public static synthetic fun createCustomNestedScreenEntry$default (Lio/github/nakulov/strata/navigation/screen/Presentation;Lio/github/nakulov/strata/navigation/screen/StrataTransitions;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lio/github/nakulov/strata/dagger/entry/CustomNestedScreenDeclaration;
+}
+
 public final class io/github/nakulov/strata/dagger/entry/CreateCustomScreenEntryKt {
 	public static final fun createCustomScreenEntry (Lio/github/nakulov/strata/navigation/screen/Presentation;Lio/github/nakulov/strata/navigation/screen/StrataTransitions;)Lio/github/nakulov/strata/dagger/entry/CustomScreenDeclaration;
 	public static final fun createCustomScreenEntry (Lio/github/nakulov/strata/navigation/screen/Presentation;Lio/github/nakulov/strata/navigation/screen/StrataTransitions;Lkotlin/jvm/functions/Function1;)Lio/github/nakulov/strata/dagger/entry/CustomScreenDeclaration;
 	public static synthetic fun createCustomScreenEntry$default (Lio/github/nakulov/strata/navigation/screen/Presentation;Lio/github/nakulov/strata/navigation/screen/StrataTransitions;ILjava/lang/Object;)Lio/github/nakulov/strata/dagger/entry/CustomScreenDeclaration;
 	public static synthetic fun createCustomScreenEntry$default (Lio/github/nakulov/strata/navigation/screen/Presentation;Lio/github/nakulov/strata/navigation/screen/StrataTransitions;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lio/github/nakulov/strata/dagger/entry/CustomScreenDeclaration;
+}
+
+public final class io/github/nakulov/strata/dagger/entry/CreateNestedScreenEntryKt {
+	public static final fun createNestedScreenEntry (Lio/github/nakulov/strata/navigation/screen/Presentation;Lio/github/nakulov/strata/navigation/screen/StrataTransitions;Lkotlin/jvm/functions/Function2;)Lio/github/nakulov/strata/dagger/entry/NestedScreenDeclaration;
+	public static synthetic fun createNestedScreenEntry$default (Lio/github/nakulov/strata/navigation/screen/Presentation;Lio/github/nakulov/strata/navigation/screen/StrataTransitions;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lio/github/nakulov/strata/dagger/entry/NestedScreenDeclaration;
 }
 
 public final class io/github/nakulov/strata/dagger/entry/CustomContainerDeclaration {
@@ -58,9 +68,23 @@ public final class io/github/nakulov/strata/dagger/entry/CustomContainerDeclarat
 	public final fun getTransitions ()Lio/github/nakulov/strata/navigation/screen/StrataTransitions;
 }
 
+public final class io/github/nakulov/strata/dagger/entry/CustomNestedScreenDeclaration {
+	public static final field $stable I
+	public final fun getParamsFunction ()Lkotlin/jvm/functions/Function2;
+	public final fun getPresentation ()Lio/github/nakulov/strata/navigation/screen/Presentation;
+	public final fun getTransitions ()Lio/github/nakulov/strata/navigation/screen/StrataTransitions;
+}
+
 public final class io/github/nakulov/strata/dagger/entry/CustomScreenDeclaration {
 	public static final field $stable I
 	public final fun getParamsFunction ()Lkotlin/jvm/functions/Function1;
+	public final fun getPresentation ()Lio/github/nakulov/strata/navigation/screen/Presentation;
+	public final fun getTransitions ()Lio/github/nakulov/strata/navigation/screen/StrataTransitions;
+}
+
+public final class io/github/nakulov/strata/dagger/entry/NestedScreenDeclaration {
+	public static final field $stable I
+	public final fun getParamsFunction ()Lkotlin/jvm/functions/Function2;
 	public final fun getPresentation ()Lio/github/nakulov/strata/navigation/screen/Presentation;
 	public final fun getTransitions ()Lio/github/nakulov/strata/navigation/screen/StrataTransitions;
 }

@@ -13,6 +13,7 @@ private const val NAVIGATION_HOLDER = "io.github.nakulov.strata.navigation.holde
 private const val NAVIGATION_SCREEN = "io.github.nakulov.strata.navigation.screen"
 private const val SCREEN_LOG = "io.github.nakulov.strata.screen.log"
 private const val SCREEN_NEWS = "io.github.nakulov.strata.screen.news"
+private const val SCREEN_VIEW_MODEL = "io.github.nakulov.strata.screen.viewmodel"
 
 // Классы Strata — по полным именам: процессор не зависит от библиотеки, её подключает модуль экрана.
 internal object StrataNames {
@@ -43,4 +44,9 @@ internal object StrataNames {
     val navigator = ClassName(NAVIGATION_HOLDER, "Navigator")
     val logger = ClassName(SCREEN_LOG, "StrataScreenLogger")
     val noNavigationRouter = ClassName(SCREEN_NEWS, "NoNavigationRouter")
+    val requireViewModel = MemberName(
+        SCREEN_VIEW_MODEL,
+        simpleName = "requireViewModel",
+        isExtension = true,
+    )
 }

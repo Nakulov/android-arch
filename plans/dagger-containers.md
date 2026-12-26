@@ -421,8 +421,8 @@ PR 19 — Заказ с карточки проходит через оформ�
   - [x] Задача 4: функция `createCustomContainerEntry`
   - [x] Приёмка
 - PR 5: Экран объявляется с данными контейнера
-  - [ ] Задача 5: функции `createNestedScreenEntry` и `createCustomNestedScreenEntry`
-  - [ ] Приёмка
+  - [x] Задача 5: функции `createNestedScreenEntry` и `createCustomNestedScreenEntry`
+  - [x] Приёмка
 - PR 6: Экран в чужом контейнере получает понятную ошибку
   - [ ] Задача 6: текст ошибки ядра и экран с данными контейнера на настоящем графе
   - [ ] Приёмка
@@ -2931,7 +2931,7 @@ public class CustomContainerDeclaration<
 - Создать: `strata-dagger/src/desktopTest/kotlin/io/github/nakulov/strata/dagger/entry/CreateCustomNestedScreenEntrySpec.kt` — значения объявления со своим классом
 - Создать: `strata-dagger/src/desktopTest/kotlin/io/github/nakulov/strata/dagger/entry/CreateNestedScreenEntrySpec.kt` — значения объявления с View и ViewModel
 
-- [ ] 1. Тест: экран с данными контейнера: обычный, с результатом, со своим классом; значения объявлений
+- [x] 1. Тест: экран с данными контейнера: обычный, с результатом, со своим классом; значения объявлений
 
 `strata-dagger-ksp/src/test/kotlin/io/github/nakulov/strata/dagger/ksp/entry/NestedContentReaderSpec.kt`:
 
@@ -3163,7 +3163,7 @@ class CreateNestedScreenEntrySpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Минимальный код: `paramsFunction` получает маршрут и ViewModel ближайшего контейнера
+- [x] 2. Минимальный код: `paramsFunction` получает маршрут и ViewModel ближайшего контейнера
 
 `strata-dagger-ksp/src/main/kotlin/io/github/nakulov/strata/dagger/ksp/code/FactoryCode.kt` — правка:
 
@@ -3552,18 +3552,18 @@ public class NestedScreenDeclaration<
   * с `@ScreenScope` живёт, пока экран есть в стеке. Тот же модуль у другого экрана создаст свои объекты.
 ```
 
-- [ ] 3. Запустить `./gradlew :strata-dagger:desktopTest --tests '*NestedScreenEntrySpec*' :strata-dagger-ksp:test --tests '*NestedContentReaderSpec*'` — `BUILD SUCCESSFUL`
+- [x] 3. Запустить `./gradlew :strata-dagger:desktopTest --tests '*NestedScreenEntrySpec*' :strata-dagger-ksp:test --tests '*NestedContentReaderSpec*'` — `BUILD SUCCESSFUL`
 
-- [ ] 4. Обновить дамп API отдельной командой: в одной сборке с `check` она падает. Запустить `./gradlew :strata-dagger:updateLegacyAbi` — `BUILD SUCCESSFUL`, изменены оба файла `strata-dagger/api/*/strata-dagger.api`
+- [x] 4. Обновить дамп API отдельной командой: в одной сборке с `check` она падает. Запустить `./gradlew :strata-dagger:updateLegacyAbi` — `BUILD SUCCESSFUL`, изменены оба файла `strata-dagger/api/*/strata-dagger.api`
 
-- [ ] 5. Проверки языка: запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
+- [x] 5. Проверки языка: запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
 
-- [ ] 6. Коммит «Объявить экран с данными контейнера» — тест и код вместе
+- [x] 6. Коммит «Объявить экран с данными контейнера» — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`, код выхода 0
-- [ ] Созданный код сам находит ViewModel контейнера и отдаёт её в `paramsFunction` — `NestedContentReaderSpec`
-- [ ] Компонент экрана не вложен в компонент контейнера
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`, код выхода 0
+- [x] Созданный код сам находит ViewModel контейнера и отдаёт её в `paramsFunction` — `NestedContentReaderSpec`
+- [x] Компонент экрана не вложен в компонент контейнера
 
 ## PR 6: Экран в чужом контейнере получает понятную ошибку
 **Объём:** `strata-screen/RequireViewModel.kt`, UI-тест `strata-dagger`, README; ≈ 10 файлов

@@ -39,6 +39,7 @@ internal fun createBindings(entry: ScreenEntryModel, names: EntryNames): TypeSpe
 private fun createStacksParameters(kind: ScreenKind): List<ParameterSpec> {
     return when (kind) {
         is ScreenKind.Plain -> emptyList()
+        is ScreenKind.Nested -> emptyList()
         is ScreenKind.Container -> listOf(ParameterSpec(EntryNames.STACKS, kind.stacks))
     }
 }
