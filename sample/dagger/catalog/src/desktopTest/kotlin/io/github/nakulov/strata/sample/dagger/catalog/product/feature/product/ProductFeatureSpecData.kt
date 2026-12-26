@@ -1,5 +1,6 @@
 package io.github.nakulov.strata.sample.dagger.catalog.product.feature.product
 
+import io.github.nakulov.strata.sample.dagger.order.storage.api.model.DeliveryModel
 import io.github.nakulov.strata.sample.dagger.order.storage.api.model.OrderModel
 import io.github.nakulov.strata.sample.dagger.products.api.model.ProductModel
 
@@ -15,5 +16,9 @@ fun makeMug(): ProductModel {
 }
 
 fun makeMugOrder(): OrderModel {
-    return OrderModel(productName = MUG_NAME, quantity = 2)
+    return OrderModel(
+        productName = MUG_NAME,
+        quantity = 2,
+        delivery = DeliveryModel.PICKUP,
+    )
 }

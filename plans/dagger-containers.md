@@ -448,8 +448,8 @@ PR 19 — Заказ с карточки проходит через оформ�
   - [x] Задача 13: удалить из каталога кнопку «Заказы»
   - [x] Приёмка
 - PR 14: Заказ помнит способ доставки
-  - [ ] Задача 14: способ доставки в модели заказа и в истории
-  - [ ] Приёмка
+  - [x] Задача 14: способ доставки в модели заказа и в истории
+  - [x] Приёмка
 - PR 15: Оформление открывается контрактом
   - [ ] Задача 15: контракт оформления с его маршрутом
   - [ ] Приёмка
@@ -6669,7 +6669,7 @@ fun makeHomeRouteJson(): Json {
 - Изменить: `sample/dagger/orders/src/desktopTest/kotlin/io/github/nakulov/strata/sample/dagger/orders/main/view/OrderFormatterSpec.kt:3` — строка для каждого способа доставки
 - Создать: `sample/dagger/orders/src/desktopTest/kotlin/io/github/nakulov/strata/sample/dagger/orders/main/view/OrderFormatterSpecData.kt` — заказ для проверки строки
 
-- [ ] 1. Тест: строка заказа с самовывозом и с курьером
+- [x] 1. Тест: строка заказа с самовывозом и с курьером
 
 `sample/dagger/app-desktop/src/test/kotlin/io/github/nakulov/strata/sample/dagger/app/desktop/ShopAppSpecData.kt` — правка:
 
@@ -6858,7 +6858,7 @@ fun makeKettleOrder(delivery: DeliveryModel): OrderModel {
 }
 ```
 
-- [ ] 2. Минимальный код: `DeliveryModel`, поле `OrderModel.delivery`; карточка до появления оформления передаёт самовывоз
+- [x] 2. Минимальный код: `DeliveryModel`, поле `OrderModel.delivery`; карточка до появления оформления передаёт самовывоз
 
 `sample/dagger/catalog/src/commonMain/kotlin/io/github/nakulov/strata/sample/dagger/catalog/product/feature/product/ProductActor.kt` — правка:
 
@@ -6976,15 +6976,15 @@ enum class DeliveryModel {
  }
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:dagger:orders:desktopTest --tests '*OrderFormatterSpec*'` — `BUILD SUCCESSFUL`
+- [x] 3. Запустить `./gradlew :sample:dagger:orders:desktopTest --tests '*OrderFormatterSpec*'` — `BUILD SUCCESSFUL`
 
-- [ ] 4. Проверки языка: запустить `./gradlew :sample:dagger:order-storage-api:check :sample:dagger:order-storage:check :sample:dagger:orders:check :sample:dagger:catalog:check :sample:dagger:app-desktop:check` — `BUILD SUCCESSFUL`
+- [x] 4. Проверки языка: запустить `./gradlew :sample:dagger:order-storage-api:check :sample:dagger:order-storage:check :sample:dagger:orders:check :sample:dagger:catalog:check :sample:dagger:app-desktop:check` — `BUILD SUCCESSFUL`
 
-- [ ] 5. Коммит «Хранить в заказе способ доставки» — тест и код вместе
+- [x] 5. Коммит «Хранить в заказе способ доставки» — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`, код выхода 0
-- [ ] История показывает способ доставки: «Чайник × 3, курьер»
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`, код выхода 0
+- [x] История показывает способ доставки: «Чайник × 3, курьер»
 
 ## PR 15: Оформление открывается контрактом
 **Объём:** новые модули `sample/dagger/checkout-api` и `sample/dagger/checkout`, пока без экранов; ≈ 15 файлов

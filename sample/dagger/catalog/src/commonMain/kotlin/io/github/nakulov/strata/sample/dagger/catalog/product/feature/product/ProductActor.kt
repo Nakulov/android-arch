@@ -7,6 +7,7 @@ import io.github.nakulov.strata.sample.dagger.catalog.product.feature.product.mo
 import io.github.nakulov.strata.sample.dagger.catalog.product.feature.product.model.ProductParams
 import io.github.nakulov.strata.sample.dagger.catalog.product.feature.product.model.ProductState
 import io.github.nakulov.strata.sample.dagger.order.storage.api.OrderStorage
+import io.github.nakulov.strata.sample.dagger.order.storage.api.model.DeliveryModel
 import io.github.nakulov.strata.sample.dagger.order.storage.api.model.OrderModel
 import io.github.nakulov.strata.sample.dagger.products.api.ProductStorage
 import kotlinx.coroutines.flow.flowOf
@@ -42,6 +43,13 @@ internal class ProductActor
 
     private fun addOrder(quantity: Int) {
         val product = products.getProduct(params.id)
-        orders.addOrder(OrderModel(productName = product.name, quantity = quantity))
+        // Выбора доставки на карточке нет: заказ с неё забирают сами.
+        orders.addOrder(
+            OrderModel(
+                productName = product.name,
+                quantity = quantity,
+                delivery = DeliveryModel.PICKUP,
+            ),
+        )
     }
 }
