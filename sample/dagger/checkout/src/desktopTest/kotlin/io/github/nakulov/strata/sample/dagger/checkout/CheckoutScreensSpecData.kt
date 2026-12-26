@@ -14,10 +14,11 @@ const val REVIEW_COURIER_TEXT = "Доставка: Курьер"
 const val BACK_TEXT = "Назад"
 const val ORDER_TEXT = "Оформить"
 const val KETTLE_ID = 1L
+private const val KETTLE_NAME = "Чайник"
 
 fun makeKettleOrder(): OrderModel {
     return OrderModel(
-        productName = "Чайник",
+        productName = KETTLE_NAME,
         quantity = 3,
         delivery = DeliveryModel.COURIER,
     )
@@ -26,7 +27,7 @@ fun makeKettleOrder(): OrderModel {
 fun makeKettle(): ProductModel {
     return ProductModel(
         id = KETTLE_ID,
-        name = "Чайник",
+        name = KETTLE_NAME,
         description = "Кипятит литр воды",
     )
 }
