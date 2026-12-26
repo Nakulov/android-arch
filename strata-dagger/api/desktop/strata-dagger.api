@@ -4,6 +4,22 @@ public abstract interface annotation class io/github/nakulov/strata/dagger/Strat
 public abstract interface annotation class io/github/nakulov/strata/dagger/app/StrataApp : java/lang/annotation/Annotation {
 }
 
+public abstract interface class io/github/nakulov/strata/dagger/container/ContainerStacks {
+	public abstract fun createStartRoutes (Lio/github/nakulov/strata/navigation/Route;)Ljava/util/List;
+}
+
+public final class io/github/nakulov/strata/dagger/container/CreatePlainContainerScreenKt {
+	public static final fun createPlainContainerScreen (Lkotlin/reflect/KClass;Lio/github/nakulov/strata/dagger/screen/ScreenParts;)Lio/github/nakulov/strata/screen/host/StrataContainerScreen;
+}
+
+public abstract class io/github/nakulov/strata/dagger/container/InjectedContainerScreen : io/github/nakulov/strata/screen/host/StrataContainerScreen {
+	public static final field $stable I
+	public fun <init> (Lkotlin/reflect/KClass;Lio/github/nakulov/strata/dagger/screen/ScreenParts;)V
+	public final fun createRouter (Lio/github/nakulov/strata/navigation/holder/Navigator;Lio/github/nakulov/strata/screen/log/StrataScreenLogger;)Lio/github/nakulov/strata/screen/news/Router;
+	public final fun createViewModel ()Lio/github/nakulov/strata/screen/viewmodel/StrataViewModel;
+	public final fun getView ()Lio/github/nakulov/strata/screen/view/StrataContainerView;
+}
+
 public abstract interface annotation class io/github/nakulov/strata/dagger/contract/ContractEntry : java/lang/annotation/Annotation {
 }
 

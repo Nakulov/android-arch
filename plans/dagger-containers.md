@@ -63,8 +63,8 @@
 PR 1 — Контейнер собирается из частей Dagger:
 - Создать: `strata-dagger/src/commonMain/kotlin/io/github/nakulov/strata/dagger/container/ContainerStacks.kt` — первые экраны стеков по маршруту контейнера; вход: `createStartRoutes(route: R): List<Route>`
 - Создать: `strata-dagger/src/commonMain/kotlin/io/github/nakulov/strata/dagger/container/InjectedContainerScreen.kt` — базовый класс контейнера, который создаёт Dagger; вход: `ScreenParts`
-- Создать: `strata-dagger/src/commonMain/kotlin/io/github/nakulov/strata/dagger/container/PlainContainerScreen.kt` — контейнер без своего класса для созданного кода; вход: `plainContainerScreen(viewModelClass, parts)`
-- Создать: `strata-dagger/src/desktopTest/kotlin/io/github/nakulov/strata/dagger/container/PlainContainerScreenSpec.kt` — `view`, `createViewModel`, `createRouter` берутся из `ScreenParts`
+- Создать: `strata-dagger/src/commonMain/kotlin/io/github/nakulov/strata/dagger/container/CreatePlainContainerScreen.kt` — контейнер без своего класса для созданного кода; вход: `createPlainContainerScreen(viewModelClass, parts)`
+- Создать: `strata-dagger/src/desktopTest/kotlin/io/github/nakulov/strata/dagger/container/CreatePlainContainerScreenSpec.kt` — `view`, `createViewModel`, `createRouter` берутся из `ScreenParts`
 - Создать: `strata-dagger/src/desktopTest/kotlin/io/github/nakulov/strata/dagger/fixture/SearchContainerView.kt` — View контейнера для тестов модуля
 - Изменить: `strata-dagger/api/android/strata-dagger.api` — дамп публичного API для Android, порождает команда
 - Изменить: `strata-dagger/api/desktop/strata-dagger.api` — дамп публичного API для desktop, порождает команда
@@ -73,7 +73,7 @@ PR 2 — Контейнер объявляется через `createContainerEn
 - Изменить: `strata-dagger-ksp/src/main/kotlin/io/github/nakulov/strata/dagger/ksp/code/EntryNames.kt:18` — имя параметра `stacks` в созданном модуле
 - Создать: `strata-dagger-ksp/src/main/kotlin/io/github/nakulov/strata/dagger/ksp/code/FactoryCode.kt` — код фабрики экрана: регистрация в навигации
 - Изменить: `strata-dagger-ksp/src/main/kotlin/io/github/nakulov/strata/dagger/ksp/code/ModuleCode.kt:4` — модуль Dagger экрана: фабрика вынесена, стеки приходят параметром
-- Изменить: `strata-dagger-ksp/src/main/kotlin/io/github/nakulov/strata/dagger/ksp/code/StrataNames.kt:7` — имена `container` и `plainContainerScreen`
+- Изменить: `strata-dagger-ksp/src/main/kotlin/io/github/nakulov/strata/dagger/ksp/code/StrataNames.kt:7` — имена `container` и `createPlainContainerScreen`
 - Создать: `strata-dagger-ksp/src/main/kotlin/io/github/nakulov/strata/dagger/ksp/entry/ContainerContentReader.kt` — чтение класса стеков из объявления контейнера
 - Изменить: `strata-dagger-ksp/src/main/kotlin/io/github/nakulov/strata/dagger/ksp/entry/ContentReading.kt:6` — вид экрана в результате чтения
 - Изменить: `strata-dagger-ksp/src/main/kotlin/io/github/nakulov/strata/dagger/ksp/entry/PartsContentReader.kt:8` — базовый класс View параметром
@@ -409,8 +409,8 @@ PR 19 — Заказ с карточки проходит через оформ�
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе). Блок — один PR и одна задача: порог покрытия 100 не даёт влить код отдельно от его тестов, а тесты блока проверяют его целиком.
 - PR 1: Контейнер собирается из частей Dagger
-  - [ ] Задача 1: базовый класс контейнера и описание его стеков
-  - [ ] Приёмка
+  - [x] Задача 1: базовый класс контейнера и описание его стеков
+  - [x] Приёмка
 - PR 2: Контейнер объявляется через `createContainerEntry`
   - [ ] Задача 2: функция объявления контейнера и созданный для неё код
   - [ ] Приёмка
@@ -476,15 +476,15 @@ PR 19 — Заказ с карточки проходит через оформ�
 ### Задача 1: базовый класс контейнера и описание его стеков
 - Создать: `strata-dagger/src/commonMain/kotlin/io/github/nakulov/strata/dagger/container/ContainerStacks.kt` — первые экраны стеков по маршруту контейнера; вход: `createStartRoutes(route: R): List<Route>`
 - Создать: `strata-dagger/src/commonMain/kotlin/io/github/nakulov/strata/dagger/container/InjectedContainerScreen.kt` — базовый класс контейнера, который создаёт Dagger; вход: `ScreenParts`
-- Создать: `strata-dagger/src/commonMain/kotlin/io/github/nakulov/strata/dagger/container/PlainContainerScreen.kt` — контейнер без своего класса для созданного кода; вход: `plainContainerScreen(viewModelClass, parts)`
-- Создать: `strata-dagger/src/desktopTest/kotlin/io/github/nakulov/strata/dagger/container/PlainContainerScreenSpec.kt` — `view`, `createViewModel`, `createRouter` берутся из `ScreenParts`
+- Создать: `strata-dagger/src/commonMain/kotlin/io/github/nakulov/strata/dagger/container/CreatePlainContainerScreen.kt` — контейнер без своего класса для созданного кода; вход: `createPlainContainerScreen(viewModelClass, parts)`
+- Создать: `strata-dagger/src/desktopTest/kotlin/io/github/nakulov/strata/dagger/container/CreatePlainContainerScreenSpec.kt` — `view`, `createViewModel`, `createRouter` берутся из `ScreenParts`
 - Создать: `strata-dagger/src/desktopTest/kotlin/io/github/nakulov/strata/dagger/fixture/SearchContainerView.kt` — View контейнера для тестов модуля
 - Изменить: `strata-dagger/api/android/strata-dagger.api` — дамп публичного API для Android, порождает команда
 - Изменить: `strata-dagger/api/desktop/strata-dagger.api` — дамп публичного API для desktop, порождает команда
 
-- [ ] 1. Тест: View — из частей, ViewModel создаёт Dagger, Router получает навигацию и лог контейнера; показ и пересоздание проверяет PR 3 — на настоящем графе
+- [x] 1. Тест: View — из частей, ViewModel создаёт Dagger, Router получает навигацию и лог контейнера; показ и пересоздание проверяет PR 3 — на настоящем графе
 
-`strata-dagger/src/desktopTest/kotlin/io/github/nakulov/strata/dagger/container/PlainContainerScreenSpec.kt`:
+`strata-dagger/src/desktopTest/kotlin/io/github/nakulov/strata/dagger/container/CreatePlainContainerScreenSpec.kt`:
 
 ```kotlin
 package io.github.nakulov.strata.dagger.container
@@ -506,7 +506,7 @@ import io.mockk.mockk
 import javax.inject.Provider
 
 @OptIn(StrataDaggerGeneratedApi::class)
-class PlainContainerScreenSpec : BehaviorSpec({
+class CreatePlainContainerScreenSpec : BehaviorSpec({
     isolationMode = IsolationMode.InstancePerRoot
 
     val view = mockk<SearchContainerView>()
@@ -525,7 +525,7 @@ class PlainContainerScreenSpec : BehaviorSpec({
         viewModels,
         routers,
     )
-    val screen = plainContainerScreen(SearchViewModel::class, parts)
+    val screen = createPlainContainerScreen(SearchViewModel::class, parts)
 
     shouldReturnTest(expected = view, options = TestOptions(name = "View — из частей")) {
         screen.view
@@ -563,7 +563,7 @@ class SearchContainerView : StrataContainerView<SearchViewState, NoEvents, NoAct
 }
 ```
 
-- [ ] 2. Минимальный код: `ContainerStacks`, `InjectedContainerScreen`, `plainContainerScreen`
+- [x] 2. Минимальный код: `ContainerStacks`, `InjectedContainerScreen`, `createPlainContainerScreen`
 
 `strata-dagger/src/commonMain/kotlin/io/github/nakulov/strata/dagger/container/ContainerStacks.kt`:
 
@@ -671,7 +671,7 @@ import kotlin.reflect.KClass
  * @param parts части контейнера из Dagger
  */
 // Подавление согласовано в плане: класс абстрактный намеренно — это база для контейнеров со своим кодом, а готовый
-// контейнер даёт plainContainerScreen.
+// контейнер даёт createPlainContainerScreen.
 @Suppress("AbstractClassCanBeConcreteClass")
 @OptIn(StrataDaggerGeneratedApi::class)
 public abstract class InjectedContainerScreen<
@@ -699,7 +699,7 @@ public abstract class InjectedContainerScreen<
 }
 ````
 
-`strata-dagger/src/commonMain/kotlin/io/github/nakulov/strata/dagger/container/PlainContainerScreen.kt`:
+`strata-dagger/src/commonMain/kotlin/io/github/nakulov/strata/dagger/container/CreatePlainContainerScreen.kt`:
 
 ````kotlin
 package io.github.nakulov.strata.dagger.container
@@ -720,7 +720,7 @@ import kotlin.reflect.KClass
  *
  * ### Пример
  * ```
- * plainContainerScreen(HomeViewModel::class, component.parts()).Content(scope)
+ * createPlainContainerScreen(HomeViewModel::class, component.parts()).Content(scope)
  * ```
  *
  * @param STATE состояние View
@@ -739,7 +739,7 @@ public fun <
     ACTIONS : ViewActions,
     ROUTER : Router<*, ACTIONS>,
     VM : StrataViewModel<STATE, EVENT, ACTIONS, ROUTER>,
-    > plainContainerScreen(
+    > createPlainContainerScreen(
     viewModelClass: KClass<VM>,
     parts: ScreenParts<out StrataContainerView<STATE, EVENT, ACTIONS>, VM, ROUTER>,
 ): StrataContainerScreen<STATE, EVENT, ACTIONS, ROUTER, VM> {
@@ -749,18 +749,18 @@ public fun <
 }
 ````
 
-- [ ] 3. Запустить `./gradlew :strata-dagger:desktopTest --tests '*PlainContainerScreenSpec*'` — `BUILD SUCCESSFUL`
+- [x] 3. Запустить `./gradlew :strata-dagger:desktopTest --tests '*CreatePlainContainerScreenSpec*'` — `BUILD SUCCESSFUL`
 
-- [ ] 4. Обновить дамп API отдельной командой: в одной сборке с `check` она падает. Запустить `./gradlew :strata-dagger:updateLegacyAbi` — `BUILD SUCCESSFUL`, изменены оба файла `strata-dagger/api/*/strata-dagger.api`
+- [x] 4. Обновить дамп API отдельной командой: в одной сборке с `check` она падает. Запустить `./gradlew :strata-dagger:updateLegacyAbi` — `BUILD SUCCESSFUL`, изменены оба файла `strata-dagger/api/*/strata-dagger.api`
 
-- [ ] 5. Проверки языка: запустить `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`
+- [x] 5. Проверки языка: запустить `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`
 
-- [ ] 6. Коммит «Собрать контейнер из частей Dagger» — тест и код вместе
+- [x] 6. Коммит «Собрать контейнер из частей Dagger» — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`, код выхода 0
-- [ ] Контейнер без своего класса собирается из `ScreenParts` — `PlainContainerScreenSpec`
-- [ ] `@Suppress("AbstractClassCanBeConcreteClass")` стоит только на `InjectedContainerScreen` и с причиной
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`, код выхода 0
+- [x] Контейнер без своего класса собирается из `ScreenParts` — `CreatePlainContainerScreenSpec`
+- [x] `@Suppress("AbstractClassCanBeConcreteClass")` стоит только на `InjectedContainerScreen` и с причиной
 
 ## PR 2: Контейнер объявляется через `createContainerEntry`
 **Объём:** `strata-dagger/entry` — функция; `strata-dagger-ksp` — чтение объявления и фабрика; ≈ 20 файлов
@@ -769,7 +769,7 @@ public fun <
 - Изменить: `strata-dagger-ksp/src/main/kotlin/io/github/nakulov/strata/dagger/ksp/code/EntryNames.kt:18` — имя параметра `stacks` в созданном модуле
 - Создать: `strata-dagger-ksp/src/main/kotlin/io/github/nakulov/strata/dagger/ksp/code/FactoryCode.kt` — код фабрики экрана: регистрация в навигации
 - Изменить: `strata-dagger-ksp/src/main/kotlin/io/github/nakulov/strata/dagger/ksp/code/ModuleCode.kt:4` — модуль Dagger экрана: фабрика вынесена, стеки приходят параметром
-- Изменить: `strata-dagger-ksp/src/main/kotlin/io/github/nakulov/strata/dagger/ksp/code/StrataNames.kt:7` — имена `container` и `plainContainerScreen`
+- Изменить: `strata-dagger-ksp/src/main/kotlin/io/github/nakulov/strata/dagger/ksp/code/StrataNames.kt:7` — имена `container` и `createPlainContainerScreen`
 - Создать: `strata-dagger-ksp/src/main/kotlin/io/github/nakulov/strata/dagger/ksp/entry/ContainerContentReader.kt` — чтение класса стеков из объявления контейнера
 - Изменить: `strata-dagger-ksp/src/main/kotlin/io/github/nakulov/strata/dagger/ksp/entry/ContentReading.kt:6` — вид экрана в результате чтения
 - Изменить: `strata-dagger-ksp/src/main/kotlin/io/github/nakulov/strata/dagger/ksp/entry/PartsContentReader.kt:8` — базовый класс View параметром
@@ -896,7 +896,7 @@ import dagger.Provides
 import dagger.Subcomponent
 import dagger.multibindings.IntoSet
 import io.github.nakulov.strata.dagger.StrataDaggerGeneratedApi
-import io.github.nakulov.strata.dagger.container.plainContainerScreen
+import io.github.nakulov.strata.dagger.container.createPlainContainerScreen
 import io.github.nakulov.strata.dagger.scope.ScreenScope
 import io.github.nakulov.strata.dagger.scope.rememberInjectedScreen
 import io.github.nakulov.strata.dagger.screen.RouterFactory
@@ -922,7 +922,7 @@ internal object HomeEntryBindings {
     rememberInjectedScreen(
       key = "search.homeEntry",
       componentSupplier = { components.create() },
-      screenFunction = { component -> plainContainerScreen(SearchViewModel::class, component.parts()) },
+      screenFunction = { component -> createPlainContainerScreen(SearchViewModel::class, component.parts()) },
     ).Content(scope)
   }
 }
@@ -1316,7 +1316,7 @@ private fun createScreen(content: ScreenContent): String {
 private fun createArguments(entry: ScreenEntryModel): Map<String, Any> {
     val property = entry.property
     val plainScreen = if (entry.kind is ScreenKind.Container) {
-        StrataNames.plainContainerScreen
+        StrataNames.createPlainContainerScreen
     } else {
         StrataNames.plainScreen
     }
@@ -1422,7 +1422,7 @@ private fun createArguments(entry: ScreenEntryModel): Map<String, Any> {
      val routerFactory = ClassName(DAGGER_SCREEN, "RouterFactory")
      val noNavigationModule = ClassName(DAGGER_SCREEN, "NoNavigationModule")
      val plainScreen = MemberName(DAGGER_SCREEN, simpleName = "plainScreen")
-+    val plainContainerScreen = MemberName(DAGGER_CONTAINER, simpleName = "plainContainerScreen")
++    val createPlainContainerScreen = MemberName(DAGGER_CONTAINER, simpleName = "createPlainContainerScreen")
      val screenFactory = ClassName(NAVIGATION_SCREEN, "ScreenFactory")
      val screen = MemberName(NAVIGATION_SCREEN, simpleName = "screen")
 +    val container = MemberName(NAVIGATION_SCREEN, simpleName = "container")
@@ -3204,20 +3204,22 @@ class CreateNestedScreenEntrySpec : BehaviorSpec({
  
          is ScreenKind.Container -> """
              |%container:M$types(
-@@ -51,17 +64,20 @@ private fun createScreen(content: ScreenContent): String {
+@@ -51,17 +64,24 @@ private fun createScreen(content: ScreenContent): String {
  
  private fun createArguments(entry: ScreenEntryModel): Map<String, Any> {
      val property = entry.property
 -    val plainScreen = if (entry.kind is ScreenKind.Container) {
--        StrataNames.plainContainerScreen
 +    val kind = entry.kind
-+    val plainScreen = if (kind is ScreenKind.Container) StrataNames.plainContainerScreen else StrataNames.plainScreen
++    val plainScreen = if (kind is ScreenKind.Container) {
+         StrataNames.createPlainContainerScreen
+     } else {
+         StrataNames.plainScreen
+     }
 +    val nestedArguments = if (kind is ScreenKind.Nested) {
 +        mapOf("containerViewModel" to kind.containerViewModel)
-     } else {
--        StrataNames.plainScreen
++    } else {
 +        emptyMap()
-     }
++    }
 -    return mapOf(
 +    return nestedArguments + mapOf(
          "screen" to StrataNames.screen,
