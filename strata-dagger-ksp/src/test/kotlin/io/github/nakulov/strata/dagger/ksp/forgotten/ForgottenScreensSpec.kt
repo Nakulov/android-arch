@@ -54,7 +54,34 @@ class ForgottenScreensSpec : BehaviorSpec({
         shouldReturnTest(expected) { compileEntry(SCREEN_CODE, code).outcome }
     }
 
+    // Контейнеры — второй набор ForgottenClasses. Остальные случаи у них общие с экранами.
+    withGivens(
+        nameFn = { case -> "класс контейнера: ${case.arg1}" },
+        // Ошибка одна: о ViewModel этого контейнера второго сообщения нет.
+        case(
+            arg1 = "без объявления",
+            arg2 = makeForgottenContainer(),
+            arg3 = makeForgottenContainerError(),
+        ),
+        case(
+            arg1 = "abstract без объявления",
+            arg2 = makeBaseContainer(),
+            arg3 = makeCompiled(),
+        ),
+        case(
+            arg1 = "объявлен",
+            arg2 = makeDeclaredContainer(),
+            arg3 = makeCompiled(),
+        ),
+    ) { _, code, expected ->
+        shouldReturnTest(expected) { compileEntry(SCREEN_CODE, code).outcome }
+    }
+
     shouldReturnTest(expected = SCREENS_CODE, options = TestOptions(name = "сводный файл называет класс экрана")) {
         compileEntry(SCREEN_CODE, makeDeclaredScreen()).files["StrataScreens.kt"]
+    }
+
+    shouldReturnTest(expected = CONTAINERS_CODE, options = TestOptions(name = "сводный файл называет контейнер")) {
+        compileEntry(SCREEN_CODE, makeDeclaredContainer()).files["StrataContainers.kt"]
     }
 })

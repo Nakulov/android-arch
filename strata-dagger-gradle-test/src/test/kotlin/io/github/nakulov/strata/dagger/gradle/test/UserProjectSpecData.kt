@@ -285,7 +285,7 @@ fun makeDeletedScreen(): Map<String, String?> {
 fun makeForgottenViewModel(): List<String> {
     return listOf(
         "user/search/filter/viewmodel/FilterViewModel.kt:12: Экран с FilterViewModel не объявлен: добавь " +
-            "@ScreenEntry с createScreenEntry<…, FilterViewModel>()",
+            "@ScreenEntry с createScreenEntry<…, FilterViewModel>() или createContainerEntry<…, FilterViewModel>()",
     )
 }
 

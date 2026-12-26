@@ -427,8 +427,8 @@ PR 19 — Заказ с карточки проходит через оформ�
   - [x] Задача 6: текст ошибки ядра и экран с данными контейнера на настоящем графе
   - [x] Приёмка
 - PR 7: Ошибки в объявлении контейнера останавливают сборку
-  - [ ] Задача 7: проверки класса стеков и забытые классы контейнеров
-  - [ ] Приёмка
+  - [x] Задача 7: проверки класса стеков и забытые классы контейнеров
+  - [x] Приёмка
 - PR 8: Проект пользователя собирает контейнер из экранов других модулей
   - [ ] Задача 8: модуль `home` в проекте пользователя
   - [ ] Приёмка
@@ -3874,7 +3874,7 @@ internal val summaryEntry =
 - Изменить: `strata-dagger-ksp/src/test/kotlin/io/github/nakulov/strata/dagger/ksp/forgotten/ForgottenViewModelsSpecData.kt:7` — новый текст совета
 - Изменить: `strata-dagger/README.md:295` — строки таблицы ошибок
 
-- [ ] 1. Падающий тест: класс стеков без `@Inject` или с `@ScreenScope`; свой класс контейнера без объявления; совет для забытой ViewModel называет обе функции
+- [x] 1. Падающий тест: класс стеков без `@Inject` или с `@ScreenScope`; свой класс контейнера без объявления; совет для забытой ViewModel называет обе функции
 
 `strata-dagger-gradle-test/src/test/kotlin/io/github/nakulov/strata/dagger/gradle/test/UserProjectSpecData.kt` — правка:
 
@@ -4180,9 +4180,9 @@ private fun makeContainerCode(code: String): String {
  const val VIEW_MODELS_CODE = """// search.ItemViewModel
 ```
 
-- [ ] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests '*StacksMistakesSpec*' --tests '*Forgotten*'` — падает: 12 случаев на сравнении ошибок сборки, например «Element differ at index: [1]», ожидалось «Source1.kt:14: Экран HomeScreen не объявлен: добавь @ScreenEntry с createCustomContainerEntry<…, HomeScreen>()…»
+- [x] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests '*StacksMistakesSpec*' --tests '*Forgotten*'` — падает: 12 случаев на сравнении ошибок сборки, например «Element differ at index: [1]», ожидалось «Source1.kt:14: Экран HomeScreen не объявлен: добавь @ScreenEntry с createCustomContainerEntry<…, HomeScreen>()…»
 
-- [ ] 3. Минимальный код: `StacksMistakes` и поиск забытых классов отдельно для экранов и контейнеров
+- [x] 3. Минимальный код: `StacksMistakes` и поиск забытых классов отдельно для экранов и контейнеров
 
 `strata-dagger-ksp/src/main/kotlin/io/github/nakulov/strata/dagger/ksp/entry/ContainerContentReader.kt` — правка:
 
@@ -4376,16 +4376,16 @@ internal class StacksMistakes {
  | `Контракт orders.OrdersContract объявлен дважды`    | оставь одну функцию: все они названы в тексте ошибки                  |
 ```
 
-- [ ] 4. Запустить `./gradlew :strata-dagger-ksp:test --tests '*StacksMistakesSpec*' --tests '*Forgotten*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-dagger-ksp:test --tests '*StacksMistakesSpec*' --tests '*Forgotten*'` — `BUILD SUCCESSFUL`
 
-- [ ] 5. Проверки языка: запустить `./gradlew :strata-dagger-ksp:check :strata-dagger:check :strata-dagger-gradle-test:check` — `BUILD SUCCESSFUL`
+- [x] 5. Проверки языка: запустить `./gradlew :strata-dagger-ksp:check :strata-dagger:check :strata-dagger-gradle-test:check` — `BUILD SUCCESSFUL`
 
-- [ ] 6. Коммит «Останавливать сборку на ошибках в объявлении контейнера» — тест и код вместе
+- [x] 6. Коммит «Останавливать сборку на ошибках в объявлении контейнера» — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`, код выхода 0
-- [ ] Каждая ошибка сборки из решения 3 груминга есть в тестах с текстом и строкой
-- [ ] О забытом контейнере — одно сообщение: его ViewModel забытой не называется
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`, код выхода 0
+- [x] Каждая ошибка сборки из решения 3 груминга есть в тестах с текстом и строкой
+- [x] О забытом контейнере — одно сообщение: его ViewModel забытой не называется
 
 ## PR 8: Проект пользователя собирает контейнер из экранов других модулей
 **Объём:** `strata-dagger-gradle-test` — проект пользователя и его спека; ≈ 16 файлов

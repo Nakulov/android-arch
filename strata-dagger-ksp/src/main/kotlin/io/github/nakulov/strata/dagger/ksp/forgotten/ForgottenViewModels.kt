@@ -44,7 +44,8 @@ internal class ForgottenViewModels(
     private fun createMessage(viewModel: KSClassDeclaration): String {
         val name = viewModel.simpleName
             .asString()
-        val message = "Экран с $name не объявлен: добавь @ScreenEntry с createScreenEntry<…, $name>()"
+        val message = "Экран с $name не объявлен: добавь @ScreenEntry с createScreenEntry<…, $name>() или " +
+            "createContainerEntry<…, $name>()"
         return if (Modifier.OPEN in viewModel.modifiers) {
             "$message. Если это базовый класс, убери @Inject"
         } else {
