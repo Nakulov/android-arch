@@ -451,8 +451,8 @@ PR 19 — Заказ с карточки проходит через оформ�
   - [x] Задача 14: способ доставки в модели заказа и в истории
   - [x] Приёмка
 - PR 15: Оформление открывается контрактом
-  - [ ] Задача 15: контракт оформления с его маршрутом
-  - [ ] Приёмка
+  - [x] Задача 15: контракт оформления с его маршрутом
+  - [x] Приёмка
 - PR 16: Оформление ведёт одна фича
   - [ ] Задача 16: фича оформления: выбор доставки, шаги, заказ
   - [ ] Приёмка
@@ -7006,7 +7006,7 @@ enum class DeliveryModel {
 - Создать: `sample/dagger/checkout/src/desktopTest/resources/checkout/checkout_route.json` — сохранённый маршрут
 - Изменить: `settings.gradle.kts:86` — модули `checkout` и `checkout-api`
 
-- [ ] 1. Тест: контракт ведёт на оформление; имена маршрута и результата в сохранённом дереве
+- [x] 1. Тест: контракт ведёт на оформление; имена маршрута и результата в сохранённом дереве
 
 `sample/dagger/checkout-api/src/desktopTest/kotlin/io/github/nakulov/strata/sample/dagger/checkout/api/model/CheckoutResultSpec.kt`:
 
@@ -7137,7 +7137,7 @@ fun makeCheckoutRouteJson(): Json {
 }
 ```
 
-- [ ] 2. Минимальный код: `CheckoutContract`, `CheckoutInput`, `CheckoutResult` и `createCheckoutContract` с `CheckoutRoute`
+- [x] 2. Минимальный код: `CheckoutContract`, `CheckoutInput`, `CheckoutResult` и `createCheckoutContract` с `CheckoutRoute`
 
 `sample/dagger/checkout-api/build.gradle.kts`:
 
@@ -7289,16 +7289,16 @@ internal data class CheckoutRoute(
  include(":sample:dagger:order-storage")
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:dagger:checkout-api:desktopTest :sample:dagger:checkout:desktopTest` — `BUILD SUCCESSFUL`
+- [x] 3. Запустить `./gradlew :sample:dagger:checkout-api:desktopTest :sample:dagger:checkout:desktopTest` — `BUILD SUCCESSFUL`
 
-- [ ] 4. Проверки языка: запустить `./gradlew :sample:dagger:checkout-api:check :sample:dagger:checkout:check` — `BUILD SUCCESSFUL`
+- [x] 4. Проверки языка: запустить `./gradlew :sample:dagger:checkout-api:check :sample:dagger:checkout:check` — `BUILD SUCCESSFUL`
 
-- [ ] 5. Коммит «Описать открытие оформления контрактом» — тест и код вместе
+- [x] 5. Коммит «Описать открытие оформления контрактом» — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`, код выхода 0
-- [ ] Вход контракта — номер товара с количеством, результат — `CheckoutResult`
-- [ ] Контракт ведёт на `CheckoutRoute` — `CreateCheckoutContractSpec`
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`, код выхода 0
+- [x] Вход контракта — номер товара с количеством, результат — `CheckoutResult`
+- [x] Контракт ведёт на `CheckoutRoute` — `CreateCheckoutContractSpec`
 
 ## PR 16: Оформление ведёт одна фича
 **Объём:** `checkout` — фича с переходами, пока без экранов; ≈ 19 файлов
