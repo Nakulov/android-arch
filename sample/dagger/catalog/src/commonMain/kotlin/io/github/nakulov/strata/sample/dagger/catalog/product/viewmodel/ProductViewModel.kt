@@ -48,6 +48,10 @@ internal class ProductViewModel
         feature.accept(ProductAction.Order)
     }
 
+    override fun showOrdered() {
+        feature.accept(ProductAction.ShowOrdered)
+    }
+
     override fun close() {
         feature.accept(ProductAction.Close)
     }

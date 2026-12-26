@@ -51,7 +51,7 @@ class ShopAppSpec : BehaviorSpec({
         }
     }
 
-    given(name = "«Заказы» уже открывали, затем заказаны три чайника") {
+    given(name = "«Заказы» уже открывали, затем оформлены три чайника с курьером") {
         `when` {
             runComposeUiTest {
                 setContent { ShopApp(component) }
@@ -64,6 +64,13 @@ class ShopAppSpec : BehaviorSpec({
                 onNodeWithText(INCREASE_TEXT).performClick()
                 onNodeWithText(INCREASE_TEXT).performClick()
                 onNodeWithText(ORDER_TEXT).performClick()
+                waitForIdle()
+                onNodeWithText(COURIER_TEXT).performClick()
+                onNodeWithText(NEXT_TEXT).performClick()
+                waitForIdle()
+                onNodeWithText(FINISH_TEXT).performClick()
+                waitForIdle()
+                onNodeWithText(ORDERED_TEXT).assertExists()
                 onSection(ORDERS_TITLE).performClick()
                 waitForIdle()
                 then {

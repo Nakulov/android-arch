@@ -1,5 +1,7 @@
 package io.github.nakulov.strata.sample.dagger.catalog
 
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -8,21 +10,24 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.runComposeUiTest
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
+import io.github.nakulov.strata.navigation.command.NavigationCommand
+import io.github.nakulov.strata.navigation.host.LocalNavigator
 import io.github.nakulov.strata.navigation.host.StrataNavHost
 import io.github.nakulov.strata.navigation.host.rememberNavigationHolder
 import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
 import io.github.nakulov.strata.navigation.screen.Screens
+import io.github.nakulov.strata.navigation.screen.screen
 import io.github.nakulov.strata.navigation.test.process.TestProcess
 import io.github.nakulov.strata.navigation.test.testNavigationHolder
 import io.github.nakulov.strata.sample.dagger.catalog.main.router.CatalogRoute
-import io.github.nakulov.strata.sample.dagger.order.storage.api.OrderStorage
+import io.github.nakulov.strata.sample.dagger.checkout.api.CheckoutContract
+import io.github.nakulov.strata.sample.dagger.checkout.api.model.CheckoutInput
+import io.github.nakulov.strata.sample.dagger.checkout.api.model.CheckoutResult
 import io.github.nakulov.strata.sample.dagger.products.api.ProductStorage
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.mockk.every
-import io.mockk.justRun
 import io.mockk.mockk
-import io.mockk.verifySequence
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -41,15 +46,22 @@ class CatalogScreensSpec : BehaviorSpec({
         every { getProducts() } returns makeProducts()
         every { getProduct(MUG_ID) } returns makeMug()
     }
-    val orders = mockk<OrderStorage> {
-        justRun { addOrder(any()) }
+    val checkout = mockk<CheckoutContract> {
+        every { createRoute(CheckoutInput(productId = MUG_ID, quantity = 1)) } returns CheckoutTestRoute
     }
     val component = DaggerCatalogTestComponent.factory()
-        .create(products, orders)
+        .create(products, checkout)
+    // Вместо оформления — экран, который сразу отдаёт результат.
+    val checkoutScreen = screen<CheckoutTestRoute, CheckoutResult> { _ ->
+        val navigator = LocalNavigator.current
+        TextButton(onClick = { navigator.execute(NavigationCommand.Pop(result = CheckoutResult)) }) {
+            Text(text = FINISH_CHECKOUT_TEXT)
+        }
+    }
     // Мок без заглушек: предупреждение держателя роняет тест.
     val logger = mockk<StrataNavigationLogger>()
     val holder = testNavigationHolder(
-        Screens(component.screens()),
+        Screens(component.screens() + checkoutScreen),
         CatalogRoute,
         logger,
     )
@@ -137,10 +149,11 @@ class CatalogScreensSpec : BehaviorSpec({
                 waitForIdle()
                 onNodeWithText(ORDER_TEXT).performClick()
                 waitForIdle()
+                onNodeWithText(FINISH_CHECKOUT_TEXT).performClick()
+                waitForIdle()
                 then {
                     onNodeWithText(ORDERED_TEXT).assertExists()
                     onNodeWithText(MUG_DESCRIPTION).assertExists()
-                    verifySequence { orders.addOrder(makeMugOrder()) }
                 }
             }
         }
