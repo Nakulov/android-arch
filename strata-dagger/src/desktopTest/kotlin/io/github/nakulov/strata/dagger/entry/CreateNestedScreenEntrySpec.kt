@@ -51,15 +51,16 @@ class CreateNestedScreenEntrySpec : BehaviorSpec({
             }
         }
     }
-    given(name = "экран открыт в чужом контейнере") {
-        shouldThrowWithMessageTest<IllegalStateException>(message = LOST_MESSAGE) {
-            runComposeUiTest {
-                setContent { StrataNavHost(holder) }
-                holder.execute(NavigationCommand.Push(route = SearchRoute.Overview))
-                waitForIdle()
-                holder.execute(NavigationCommand.OnChild(NavigationCommand.Push(route = SearchRoute.Lost)))
-                waitForIdle()
-            }
+    shouldThrowWithMessageTest<IllegalStateException>(
+        message = LOST_MESSAGE,
+        options = TestOptions(name = "экран открыт в чужом контейнере"),
+    ) {
+        runComposeUiTest {
+            setContent { StrataNavHost(holder) }
+            holder.execute(NavigationCommand.Push(route = SearchRoute.Overview))
+            waitForIdle()
+            holder.execute(NavigationCommand.OnChild(NavigationCommand.Push(route = SearchRoute.Lost)))
+            waitForIdle()
         }
     }
     given(name = "экран без настроек") {
