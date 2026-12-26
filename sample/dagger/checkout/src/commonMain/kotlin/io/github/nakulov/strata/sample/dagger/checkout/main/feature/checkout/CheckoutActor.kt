@@ -9,7 +9,6 @@ import io.github.nakulov.strata.sample.dagger.checkout.main.feature.checkout.mod
 import io.github.nakulov.strata.sample.dagger.order.storage.api.OrderStorage
 import io.github.nakulov.strata.sample.dagger.order.storage.api.model.OrderModel
 import io.github.nakulov.strata.sample.dagger.products.api.ProductStorage
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.flowOf
 import javax.inject.Inject
@@ -35,14 +34,20 @@ internal class CheckoutActor
         on<CheckoutAction.ReturnToDelivery>(Strategy.Sequential, errorFunction = { _ -> null }) { _, _ ->
             flowOf(CheckoutEffect.DeliveryReturned)
         }
-        on<CheckoutAction.Order>(Strategy.Sequential, errorFunction = { _ -> null }) { _, state -> createOrder(state) }
+        on<CheckoutAction.Order>(Strategy.Sequential, errorFunction = { _ -> null }) { _, state ->
+            if (state.isOrdered) {
+                emptyFlow()
+            } else {
+                addOrder(state)
+                flowOf(CheckoutEffect.Ordered)
+            }
+        }
         on<CheckoutAction.Close>(Strategy.Sequential, errorFunction = { _ -> null }) { _, _ ->
             flowOf(CheckoutEffect.Closed)
         }
     }
 
-    private fun createOrder(state: CheckoutState): Flow<CheckoutEffect> {
-        if (state.isOrdered) return emptyFlow()
+    private fun addOrder(state: CheckoutState) {
         val product = products.getProduct(params.productId)
         orders.addOrder(
             OrderModel(
@@ -51,6 +56,5 @@ internal class CheckoutActor
                 delivery = state.delivery,
             ),
         )
-        return flowOf(CheckoutEffect.Ordered)
     }
 }
