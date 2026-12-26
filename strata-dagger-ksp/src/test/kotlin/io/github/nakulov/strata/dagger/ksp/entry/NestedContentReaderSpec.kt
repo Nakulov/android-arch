@@ -18,4 +18,21 @@ class NestedContentReaderSpec : BehaviorSpec({
     ) { _, code ->
         shouldReturnTest(expected = makeCompiled()) { compileEntry(SCREEN_CODE, code).outcome }
     }
+
+    // Проверки те же, что у экрана без контейнера: здесь — что экран с ViewModel контейнера через них проходит.
+    withGivens(
+        nameFn = { case -> "ошибка экрана с ViewModel контейнера: ${case.arg1}" },
+        case(
+            arg1 = "View не подходит к ViewModel",
+            arg2 = makeOtherViewNestedScreen(),
+            arg3 = makeOtherViewNestedScreenError(),
+        ),
+        case(
+            arg1 = "свой класс без @Inject",
+            arg2 = makeManualNestedScreen(),
+            arg3 = makeManualNestedScreenError(),
+        ),
+    ) { _, code, expected ->
+        shouldReturnTest(expected) { compileEntry(SCREEN_CODE, code).outcome }
+    }
 })

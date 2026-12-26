@@ -463,8 +463,8 @@ PR 19 — Заказ с карточки проходит через оформ�
   - [x] Задача 18: шаг «Проверка»
   - [x] Приёмка
 - PR 19: Заказ с карточки проходит через оформление
-  - [ ] Задача 19: карточка открывает оформление и показывает его результат
-  - [ ] Приёмка
+  - [x] Задача 19: карточка открывает оформление и показывает его результат
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - ручная проверка на Android — сценарии в конце плана
@@ -9112,7 +9112,7 @@ internal class ReviewViewModel
 - Изменить: `sample/dagger/catalog/src/desktopTest/kotlin/io/github/nakulov/strata/sample/dagger/catalog/product/feature/product/ProductFeatureSpecData.kt:3` — товар без заказа
 - Изменить: `sample/dagger/catalog/src/desktopTest/kotlin/io/github/nakulov/strata/sample/dagger/catalog/product/router/ProductRouterSpec.kt:2` — команды и результаты карточки
 
-- [ ] 1. Падающий тест: «Заказать» открывает оформление в корневом стеке; результат — «Заказ оформлен»; чужой результат — предупреждение; магазин: заказ с курьером виден в открытых раньше «Заказах»
+- [x] 1. Падающий тест: «Заказать» открывает оформление в корневом стеке; результат — «Заказ оформлен»; чужой результат — предупреждение; магазин: заказ с курьером виден в открытых раньше «Заказах»
 
 `sample/dagger/app-desktop/src/test/kotlin/io/github/nakulov/strata/sample/dagger/app/desktop/ShopAppSpec.kt` — правка:
 
@@ -9486,9 +9486,9 @@ internal data object CheckoutTestRoute : ResultRoute<CheckoutResult>
      }
 ```
 
-- [ ] 2. Запустить `./gradlew :sample:dagger:app-desktop:test --tests '*ShopAppSpec*'` — падает: `Failed to inject mouse input. Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Курьер' (ignoreCase: false))` — «Заказать» ещё не открывает оформление, падает 1 случай из 3. Спеки `catalog` в этот прогон не входят: без новых действий они не компилируются
+- [x] 2. Запустить `./gradlew :sample:dagger:app-desktop:test --tests '*ShopAppSpec*'` — падает: `Failed to inject mouse input. Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Курьер' (ignoreCase: false))` — «Заказать» ещё не открывает оформление, падает 1 случай из 3. Спеки `catalog` в этот прогон не входят: без новых действий они не компилируются
 
-- [ ] 3. Минимальный код: `CheckoutContract` вместо `OrderStorage`, `OnTop` в корневой стек, `onResult`
+- [x] 3. Минимальный код: `CheckoutContract` вместо `OrderStorage`, `OnTop` в корневой стек, `onResult`
 
 `README.md` — правка:
 
@@ -9737,20 +9737,20 @@ internal data object CheckoutTestRoute : ResultRoute<CheckoutResult>
      }
 ```
 
-- [ ] 4. Запустить `./gradlew :sample:dagger:catalog:desktopTest :sample:dagger:app-desktop:test` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:dagger:catalog:desktopTest :sample:dagger:app-desktop:test` — `BUILD SUCCESSFUL`
 
-- [ ] 5. Проверки языка: запустить `./gradlew :sample:dagger:catalog:check :sample:dagger:app-desktop:check` — `BUILD SUCCESSFUL`
+- [x] 5. Проверки языка: запустить `./gradlew :sample:dagger:catalog:check :sample:dagger:app-desktop:check` — `BUILD SUCCESSFUL`
 
-- [ ] 6. Коммит «Оформлять заказ с карточки товара» — тест и код вместе
+- [x] 6. Коммит «Оформлять заказ с карточки товара» — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`, код выхода 0
-- [ ] Запустить `./gradlew publishToMavenLocal` — `BUILD SUCCESSFUL`
-- [ ] Запустить `./gradlew :sample:dagger:app-desktop:check -Pstrata.useArtifacts` — `BUILD SUCCESSFUL`, магазин собран на опубликованных артефактах
-- [ ] Критерий цели: контейнер и экран с данными контейнера объявляются одним объявлением, без своего класса — `HomeScreens.kt`, `CheckoutScreens.kt`
-- [ ] Критерий цели: `./gradlew build` проходит
-- [ ] Критерий цели: на Android и desktop работают два стека и оформление — `ShopAppSpec`, ручная проверка из «После завершения»
-- [ ] Документация: README «Магазин на Dagger» рассказывает об оформлении, README `strata-dagger` — о контейнере
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`, код выхода 0
+- [x] Запустить `./gradlew publishToMavenLocal` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew :sample:dagger:app-desktop:check -Pstrata.useArtifacts` — `BUILD SUCCESSFUL`, магазин собран на опубликованных артефактах
+- [x] Критерий цели: контейнер и экран с данными контейнера объявляются одним объявлением, без своего класса — `HomeScreens.kt`, `CheckoutScreens.kt`
+- [x] Критерий цели: `./gradlew build` проходит
+- [x] Критерий цели: на Android и desktop работают два стека и оформление — `ShopAppSpec`, ручная проверка из «После завершения» — ✋ вручную: Android не автоматизируется, проверяет человек
+- [x] Документация: README «Магазин на Dagger» рассказывает об оформлении, README `strata-dagger` — о контейнере
 
 ## Открыто
 - Нет

@@ -4,6 +4,7 @@ import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
 import io.github.nakulov.kotestkit.withGivens
+import io.github.nakulov.strata.navigation.command.IfExists
 import io.github.nakulov.strata.navigation.command.NavigationCommand
 import io.github.nakulov.strata.navigation.test.RecordingNavigator
 import io.github.nakulov.strata.sample.dagger.checkout.api.model.CheckoutResult
@@ -23,7 +24,9 @@ class CheckoutRouterSpec : BehaviorSpec({
         nameFn = { case -> "новость: ${case.arg1}" },
         case(
             arg1 = CheckoutNavigation.OpenReview,
-            arg2 = NavigationCommand.OnChild(command = NavigationCommand.Push(route = ReviewRoute)),
+            arg2 = NavigationCommand.OnChild(
+                command = NavigationCommand.Push(route = ReviewRoute, ifExists = IfExists.PopTo),
+            ),
         ),
         case(
             arg1 = CheckoutNavigation.ReturnToDelivery,

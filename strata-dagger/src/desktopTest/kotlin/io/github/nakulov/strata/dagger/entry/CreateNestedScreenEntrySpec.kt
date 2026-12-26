@@ -63,6 +63,16 @@ class CreateNestedScreenEntrySpec : BehaviorSpec({
             waitForIdle()
         }
     }
+    shouldThrowWithMessageTest<IllegalStateException>(
+        message = NOT_IN_CONTAINER_MESSAGE,
+        options = TestOptions(name = "экран открыт вне контейнера"),
+    ) {
+        runComposeUiTest {
+            setContent { StrataNavHost(holder) }
+            holder.execute(NavigationCommand.Push(route = SearchRoute.Summary))
+            waitForIdle()
+        }
+    }
     given(name = "экран без настроек") {
         val entry =
             createNestedScreenEntry<SearchRoute.Results, SearchViewModel, SearchParams, SearchView, SearchViewModel>(

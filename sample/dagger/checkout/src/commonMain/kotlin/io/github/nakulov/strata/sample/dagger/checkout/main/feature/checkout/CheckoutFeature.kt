@@ -2,6 +2,7 @@ package io.github.nakulov.strata.sample.dagger.checkout.main.feature.checkout
 
 import io.github.nakulov.strata.core.Feature
 import io.github.nakulov.strata.core.processor.createReactions
+import io.github.nakulov.strata.core.processor.next
 import io.github.nakulov.strata.sample.dagger.checkout.main.feature.checkout.model.CheckoutAction
 import io.github.nakulov.strata.sample.dagger.checkout.main.feature.checkout.model.CheckoutEffect
 import io.github.nakulov.strata.sample.dagger.checkout.main.feature.checkout.model.CheckoutParams
@@ -24,13 +25,19 @@ internal class CheckoutFeature
             is CheckoutEffect.DeliverySelected -> state.copy(delivery = effect.delivery)
             is CheckoutEffect.ReviewOpened -> state
             is CheckoutEffect.DeliveryReturned -> state
-            is CheckoutEffect.Ordered -> state.copy(isOrdered = true)
+            is CheckoutEffect.OrderRequested -> state.copy(isOrdered = true)
+            is CheckoutEffect.Ordered -> state
             is CheckoutEffect.Closed -> state
         }
     },
     preProcessor = createReactions {
         on<CheckoutEffect.ReviewOpened> { _, _ -> out(CheckoutNavigation.OpenReview) }
         on<CheckoutEffect.DeliveryReturned> { _, _ -> out(CheckoutNavigation.ReturnToDelivery) }
+        on<CheckoutEffect.OrderRequested> { _, state ->
+            if (!state.isOrdered) {
+                next(CheckoutAction.SaveOrder)
+            }
+        }
         on<CheckoutEffect.Ordered> { _, _ -> out(CheckoutNavigation.Finished) }
         on<CheckoutEffect.Closed> { _, _ -> out(CheckoutNavigation.Closed) }
     },

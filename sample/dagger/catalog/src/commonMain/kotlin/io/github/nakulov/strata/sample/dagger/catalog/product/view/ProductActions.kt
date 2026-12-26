@@ -10,5 +10,7 @@ internal interface ProductActions : ViewActions {
 
     fun order()
 
+    fun showOrdered()
+
     fun close()
 }

@@ -224,6 +224,24 @@ fun makeScopedViewContainerError(): List<String> {
     )
 }
 
+fun makeContainerViewScreen(): String {
+    return makeSourceCode(
+        code = """@ScreenEntry internal val homeEntry = createScreenEntry<HomeRoute, HomeView, SearchViewModel>()
+        class HomeRoute : Route
+        $HOME_VIEW_CODE
+        $VIEW_MODEL_CODE""",
+    )
+}
+
+fun makeContainerViewScreenError(): List<String> {
+    return listOf(
+        COMPILATION_ERROR,
+        "$ENTRY_PLACE:76 Type argument is not within its bounds: type parameter 'V (of fun <R : Route, " +
+            "V : StrataView<*, *, *>, VM : StrataViewModel<*, *, *, *>> createScreenEntry)' must be subtype of " +
+            "'StrataView<*, *, *>', but actual: 'HomeView'.",
+    )
+}
+
 private fun makeContainerCode(code: String): String {
     return makeSourceCode(
         code = """

@@ -109,4 +109,24 @@ class CheckoutFeatureSpec : BehaviorSpec({
             }
         }
     }
+
+    // Второе нажатие приходит раньше, чем обработано первое.
+    given(name = "выбран курьер, два «Оформить» подряд") {
+        `when` {
+            runTest {
+                feature.test(this) { news ->
+                    accept(CheckoutAction.SelectDelivery(delivery = DeliveryModel.COURIER))
+                    advanceUntilIdle()
+                    accept(CheckoutAction.Order)
+                    accept(CheckoutAction.Order)
+                    advanceUntilIdle()
+                    newsConsumer(news)
+                }
+            }
+            then {
+                verifySequence { orders.addOrder(makeCourierOrder()) }
+                verifySequence { newsConsumer(listOf(CheckoutNavigation.Finished)) }
+            }
+        }
+    }
 })

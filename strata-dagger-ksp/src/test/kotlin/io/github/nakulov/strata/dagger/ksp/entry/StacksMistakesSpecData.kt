@@ -57,6 +57,50 @@ fun makeMistakenContainerErrors(): List<String> {
     )
 }
 
+fun makeOtherRouteStacks(): String {
+    return makeContainerCode(
+        code = """$PLAIN_ENTRY
+        class OtherRoute : Route
+        class HomeStacks @Inject constructor() : ContainerStacks<OtherRoute> {
+            override fun createStartRoutes(route: OtherRoute): List<Route> = listOf(SearchRoute)
+        }""",
+    )
+}
+
+// Первая ошибка — в созданном коде: Strata не нашла своих ошибок и создала его.
+fun makeOtherRouteStacksErrors(): List<String> {
+    return listOf(
+        COMPILATION_ERROR,
+        "kotlin/search/HomeEntryModule.kt:30:58 Argument type mismatch: actual type is 'HomeRoute', but " +
+            "'OtherRoute' was expected.",
+        "$ENTRY_PLACE:79 Type argument is not within its bounds: type parameter 'S (of fun <R : Route, " +
+            "S : ContainerStacks<R>, V : StrataContainerView<*, *, *>, VM : StrataViewModel<*, *, *, *>> " +
+            "createContainerEntry)' must be subtype of 'ContainerStacks<HomeRoute>', but actual: 'HomeStacks'.",
+    )
+}
+
+// Dagger проверяет граф целиком, поэтому здесь компонент приложения нужен.
+fun makeMissingSourceStacks(): String {
+    return makeContainerCode(
+        code = """$PLAIN_ENTRY
+        interface RouteSource
+        class HomeStacks @Inject constructor(private val source: RouteSource) : HomeStacksBase()
+
+        @dagger.Component(modules = [HomeEntryModule::class])
+        interface AppComponent {
+            fun screens(): Set<io.github.nakulov.strata.navigation.screen.ScreenFactory<*>>
+        }""",
+    )
+}
+
+fun makeMissingSourceStacksError(): List<String> {
+    return listOf(
+        COMPILATION_ERROR,
+        "Source1.kt:20: [Dagger/MissingBinding] search.RouteSource cannot be provided without an " +
+            "@Provides-annotated method.",
+    )
+}
+
 // Без компонента приложения: иначе к ошибке объявления добавилась бы ошибка Dagger о ненайденном модуле экрана.
 private fun makeContainerCode(code: String): String {
     return """

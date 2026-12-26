@@ -1,5 +1,6 @@
 package io.github.nakulov.strata.sample.dagger.checkout.main.router
 
+import io.github.nakulov.strata.navigation.command.IfExists
 import io.github.nakulov.strata.navigation.command.NavigationCommand
 import io.github.nakulov.strata.navigation.holder.Navigator
 import io.github.nakulov.strata.sample.dagger.checkout.api.model.CheckoutResult
@@ -17,8 +18,10 @@ internal class CheckoutRouter
 
     override fun onNavigation(news: CheckoutNavigation) {
         val command = when (news) {
-            is CheckoutNavigation.OpenReview ->
-                NavigationCommand.OnChild(command = NavigationCommand.Push(route = ReviewRoute))
+            // PopTo: контейнер после первого нажатия остаётся на вершине, и второе положило бы ещё один такой же шаг.
+            is CheckoutNavigation.OpenReview -> NavigationCommand.OnChild(
+                command = NavigationCommand.Push(route = ReviewRoute, ifExists = IfExists.PopTo),
+            )
 
             is CheckoutNavigation.ReturnToDelivery -> NavigationCommand.OnChild(command = NavigationCommand.Pop())
 

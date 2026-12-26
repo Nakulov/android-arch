@@ -4,11 +4,18 @@ import io.github.nakulov.kotestkit.TestOptions
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
+import io.github.nakulov.strata.sample.dagger.order.storage.api.model.OrderModel
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.kotest.matchers.shouldBe
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.toList
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.runTest
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class MemoryOrderStorageSpec : BehaviorSpec({
     isolationMode = IsolationMode.InstancePerRoot
 
@@ -20,14 +27,20 @@ class MemoryOrderStorageSpec : BehaviorSpec({
     }
 
     given(name = "два одинаковых заказа и ещё один") {
-        // Поток взят до заказов: открытая история получает их без нового запроса.
-        val orders = storage.observeOrders()
+        val received = mutableListOf<List<OrderModel>>()
         `when` {
-            storage.addOrder(makeKettleOrder())
-            storage.addOrder(makeKettleOrder())
-            storage.addOrder(makeMugOrder())
+            runTest {
+                // Подписка — до заказов: открытая история получает их без нового запроса.
+                backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
+                    storage.observeOrders()
+                        .toList(received)
+                }
+                storage.addOrder(makeKettleOrder())
+                storage.addOrder(makeKettleOrder())
+                storage.addOrder(makeMugOrder())
+            }
             then {
-                orders.first() shouldBe makeThreeOrders()
+                received shouldBe makeReceivedOrders()
             }
         }
     }

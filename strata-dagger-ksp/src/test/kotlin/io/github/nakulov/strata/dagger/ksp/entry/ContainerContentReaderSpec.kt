@@ -34,6 +34,12 @@ class ContainerContentReaderSpec : BehaviorSpec({
             arg2 = makeScopedViewContainer(),
             arg3 = makeScopedViewContainerError(),
         ),
+        // Эту ошибку находит компилятор: View контейнера — не StrataView.
+        case(
+            arg1 = "View контейнера в createScreenEntry",
+            arg2 = makeContainerViewScreen(),
+            arg3 = makeContainerViewScreenError(),
+        ),
     ) { _, code, expected ->
         shouldReturnTest(expected) { compileEntry(SCREEN_CODE, code).outcome }
     }

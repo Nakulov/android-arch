@@ -12,6 +12,11 @@ internal sealed interface ProductEffect {
 
     data object Decreased : ProductEffect
 
+    data class CheckoutRequested(
+        val productId: Long,
+        val quantity: Int,
+    ) : ProductEffect
+
     data object Ordered : ProductEffect
 
     data object Closed : ProductEffect
