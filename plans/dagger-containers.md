@@ -424,8 +424,8 @@ PR 19 — Заказ с карточки проходит через оформ�
   - [x] Задача 5: функции `createNestedScreenEntry` и `createCustomNestedScreenEntry`
   - [x] Приёмка
 - PR 6: Экран в чужом контейнере получает понятную ошибку
-  - [ ] Задача 6: текст ошибки ядра и экран с данными контейнера на настоящем графе
-  - [ ] Приёмка
+  - [x] Задача 6: текст ошибки ядра и экран с данными контейнера на настоящем графе
+  - [x] Приёмка
 - PR 7: Ошибки в объявлении контейнера останавливают сборку
   - [ ] Задача 7: проверки класса стеков и забытые классы контейнеров
   - [ ] Приёмка
@@ -3580,7 +3580,7 @@ public class NestedScreenDeclaration<
 - Изменить: `strata-screen/src/commonTest/kotlin/io/github/nakulov/strata/screen/viewmodel/RequireViewModelSpec.kt:32` — проверка нового текста
 - Изменить: `strata-screen/src/commonTest/kotlin/io/github/nakulov/strata/screen/viewmodel/RequireViewModelSpecData.kt:3` — новый текст
 
-- [ ] 1. Падающий тест: ViewModel нет в ближайшем контейнере — новый текст; экран показывает данные своего контейнера
+- [x] 1. Падающий тест: ViewModel нет в ближайшем контейнере — новый текст; экран показывает данные своего контейнера
 
 `strata-dagger/src/desktopTest/kotlin/io/github/nakulov/strata/dagger/entry/CreateNestedScreenEntrySpec.kt` — правка:
 
@@ -3774,9 +3774,9 @@ internal val summaryEntry =
 +    "ContainerTestViewModel не найдена в ближайшем контейнере: открой экран внутри контейнера с этой ViewModel"
 ```
 
-- [ ] 2. Запустить `./gradlew :strata-screen:desktopTest --tests '*RequireViewModelSpec*'` — падает: `Unexpected exception message: expected:<"ContainerTestViewModel не найдена в ближайшем контейнере: открой экран внутри контейнера с этой ViewModel"> but was:<"ViewModel контейнера не создана: оболочка мастера — StrataContainerScreen">`
+- [x] 2. Запустить `./gradlew :strata-screen:desktopTest --tests '*RequireViewModelSpec*'` — падает: `Unexpected exception message: expected:<"ContainerTestViewModel не найдена в ближайшем контейнере: открой экран внутри контейнера с этой ViewModel"> but was:<"ViewModel контейнера не создана: оболочка мастера — StrataContainerScreen">`
 
-- [ ] 3. Минимальный код: новый текст в `RequireViewModel.kt`; раздел README «Экран с данными контейнера»
+- [x] 3. Минимальный код: новый текст в `RequireViewModel.kt`; раздел README «Экран с данными контейнера»
 
 `strata-dagger/README.md` — правка:
 
@@ -3846,16 +3846,16 @@ internal val summaryEntry =
      return ViewModelProvider.create(viewModelStore, refusingFactory)
 ```
 
-- [ ] 4. Запустить `./gradlew :strata-screen:desktopTest --tests '*RequireViewModelSpec*' :strata-dagger:desktopTest --tests '*CreateNestedScreenEntrySpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-screen:desktopTest --tests '*RequireViewModelSpec*' :strata-dagger:desktopTest --tests '*CreateNestedScreenEntrySpec*'` — `BUILD SUCCESSFUL`
 
-- [ ] 5. Проверки языка: запустить `./gradlew :strata-screen:check :strata-dagger:check` — `BUILD SUCCESSFUL`
+- [x] 5. Проверки языка: запустить `./gradlew :strata-screen:check :strata-dagger:check` — `BUILD SUCCESSFUL`
 
-- [ ] 6. Коммит «Показать данные контейнера на экране и назвать чужой контейнер» — тест и код вместе
+- [x] 6. Коммит «Показать данные контейнера на экране и назвать чужой контейнер» — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`, код выхода 0
-- [ ] Экран берёт данные у ViewModel контейнера, в чужом контейнере — новый текст — `CreateNestedScreenEntrySpec`
-- [ ] В ядре изменены только `RequireViewModel.kt` и его тест
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`, код выхода 0
+- [x] Экран берёт данные у ViewModel контейнера, в чужом контейнере — новый текст — `CreateNestedScreenEntrySpec`
+- [x] В ядре изменены только `RequireViewModel.kt` и его тест
 
 ## PR 7: Ошибки в объявлении контейнера останавливают сборку
 **Объём:** `strata-dagger-ksp` — проверки; README — таблица ошибок; ≈ 12 файлов

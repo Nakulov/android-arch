@@ -21,6 +21,16 @@ sealed interface SearchRoute : Route {
     @SerialName("sections")
     data object Sections : SearchRoute
 
+    // Экран, которому нужны данные контейнера Overview.
+    @Serializable
+    @SerialName("summary")
+    data object Summary : SearchRoute
+
+    // Экран, которому нужны данные контейнера, а такого контейнера нет.
+    @Serializable
+    @SerialName("lost")
+    data object Lost : SearchRoute
+
     @Serializable
     @SerialName("results")
     data class Results(

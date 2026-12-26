@@ -148,6 +148,28 @@ internal val homeEntry = createContainerEntry<HomeRoute, HomeStacks, HomeView, H
 internal val homeEntry = createCustomContainerEntry<HomeRoute, HomeStacks, HomeScreen>()
 ```
 
+## Экран с данными контейнера
+
+Шаги мастера работают с одной фичей, и живёт она в контейнере. Экран берёт её у ViewModel контейнера:
+
+```kotlin
+class CategoryParams(val handle: FeatureHandle<FilterAction, FilterState>)
+
+@ScreenEntry
+internal val categoryEntry =
+    createNestedScreenEntry<CategoryRoute, FilterViewModel, CategoryParams, CategoryView, CategoryViewModel>(
+        paramsFunction = { _, filter -> CategoryParams(filter.handle) },
+    )
+```
+
+`FilterViewModel` — ViewModel контейнера. `CategoryParams` экран получает через `@Inject`, как обычные
+[данные из маршрута](#данные-из-маршрута). Экрану со своим классом — `createCustomNestedScreenEntry`.
+
+- Контейнер — ближайший, в котором открыт экран. Открыть экран в другом контейнере — ошибка при показе: «FilterViewModel
+  не найдена в ближайшем контейнере».
+- Экрану, которому от контейнера ничего не нужно, хватает `createScreenEntry`: внутри контейнера он работает так же, как
+  вне его.
+
 ## Модули экрана
 
 Зависимость, которую Dagger не создаст сам, отдаёт модуль. Если она нужна одному экрану, назови модуль в объявлении:
@@ -292,7 +314,8 @@ interface SearchTestComponent {
 - модуль экрана не подключён к приложению совсем;
 - маршрут экрана, собранного руками, повторяет объявленный;
 - у экрана нет объявления, а у его ViewModel нет `@Inject`;
-- экран открывается по двум маршрутам, а объявлен один.
+- экран открывается по двум маршрутам, а объявлен один;
+- экран с данными контейнера открыт в другом контейнере.
 
 ## Сколько живут части экрана
 
