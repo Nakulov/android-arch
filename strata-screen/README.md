@@ -49,8 +49,8 @@ class SearchViewModel(
 
 Видимость — View в композиции и lifecycle ≥ STARTED. При переходе вперёд `onVisible(B)` приходит раньше
 `onHidden(A)`: A скрывается после конца анимации; при возврате B скрывается сразу, в начале анимации, раньше
-`onVisible(A)`. Экран под диалогом виден — `onHidden` не получает. Контейнер виден, пока он на экране: смена вкладки
-и переходы внутри вкладки `onHidden` ему не присылают.
+`onVisible(A)`. Экран под диалогом виден — `onHidden` не получает. Контейнер виден, пока он на экране: смена стека
+и переходы внутри стека `onHidden` ему не присылают.
 
 Служебные вызовы ViewModel (`restore`, `connect`, `dispatchVisible`, `dispatchHidden`, `events`) помечены
 `@StrataScreenHostApi`: их вызывает хост экрана — `StrataScreen`, `StrataContainerScreen`, `StrataActivity`,
@@ -174,7 +174,8 @@ val screens = Screens(
 ### Контейнер с вкладками
 
 Экран контейнера — `StrataContainerScreen`, его View — `StrataContainerView`. Отличие от обычного экрана одно: и
-экран, и View получают `ContainerScope` — вкладки, активную вкладку и место вложенного экрана.
+экран, и View получают `ContainerScope` — стеки, активный стек и место вложенного экрана. Каждая вкладка — стек
+контейнера.
 
 ```kotlin
 class HomeView : StrataContainerView<HomeViewState, NoEvents, HomeActions>() {
@@ -184,8 +185,8 @@ class HomeView : StrataContainerView<HomeViewState, NoEvents, HomeActions>() {
         Column {
             Box(modifier = Modifier.weight(1f)) { scope.Content() }
             HomeTabs(
-                tabs = scope.tabs,
-                activeTab = scope.activeTab,
+                tabs = scope.stacks,
+                activeTab = scope.activeStack,
                 titles = state.titles,
                 tabConsumer = { tab -> actions.selectTab(tab) },
                 modifier = Modifier.containerPanel(scope),
@@ -201,7 +202,7 @@ class HomeRouter(
 
     override fun onNavigation(news: HomeNavigation) {
         when (news) {
-            is HomeNavigation.SelectTab -> navigator.execute(NavigationCommand.SelectTab(tab = news.tab))
+            is HomeNavigation.SelectTab -> navigator.execute(NavigationCommand.SelectStack(stack = news.tab))
         }
     }
 }
@@ -221,17 +222,46 @@ class HomeScreen(
     }
 }
 
-container<AppRoute.Home>(tabsFunction = { _ -> tabs.map { tab -> tab.route } }) { _, scope ->
+container<AppRoute.Home>(stacksFunction = { _ -> tabs.map { tab -> tab.route } }) { _, scope ->
     val homeScreen = remember { HomeScreen(tabs) }
     homeScreen.Content(scope)
 }
 ```
 
-- Тап по вкладке: `actions.selectTab(tab)` → Wish фичи → News `HomeNavigation.SelectTab` → Router → `SelectTab`.
+- Тап по вкладке: `actions.selectTab(tab)` → Wish фичи → News `HomeNavigation.SelectTab` → Router → `SelectStack`.
 - Активная вкладка — из `scope`, в состоянии фичи её нет: «назад», ссылка и восстановление меняют дерево мимо фичи.
 - `scope` — параметр, в поле и в `remember` не сохраняется: после смены вкладки приходит новый.
 - ViewModel контейнера создаётся раньше вложенного экрана, где бы во View ни стоял `scope.Content()`, и одна на все
   вкладки.
+
+### Контейнер со списком разделов
+
+Список разделов слева, справа — экран раздела. Экран контейнера тот же, что у вкладок; отличаются вёрстка и «назад».
+Разделы равны, поэтому «назад» с любого из них закрывает весь контейнер, а не возвращает к первому разделу:
+
+```kotlin
+container<AppRoute.Settings>(
+    stacksFunction = { _ -> listOf(AppRoute.Profile, AppRoute.Notifications) },
+    stackBack = StackBack.Close,
+) { _, scope ->
+    val settingsScreen = remember { SettingsScreen() }
+    settingsScreen.Content(scope)
+}
+```
+
+Вёрстка во View:
+
+```kotlin
+Row {
+    SectionList(
+        sections = scope.stacks,
+        activeSection = scope.activeStack,
+        sectionConsumer = { section -> actions.selectSection(section) },
+        modifier = Modifier.containerPanel(scope),
+    )
+    Box(modifier = Modifier.weight(1f)) { scope.Content() }
+}
+```
 
 ### Контейнер с общей фичей
 

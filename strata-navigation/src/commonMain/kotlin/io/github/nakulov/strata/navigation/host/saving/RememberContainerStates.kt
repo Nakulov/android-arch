@@ -9,7 +9,7 @@ import io.github.nakulov.strata.navigation.tree.NavigationState
 
 // Вызывается до NavDisplay: SaveableStateProvider по одному ключу дважды падает, а оболочка при переходе рисуется в
 // двух сценах, — поэтому хранилище контейнера создаётся один раз здесь, а сцены берут готовое. Контейнеры — все из
-// дерева, а не только видимые: фоновая вкладка сохраняется вместе со своими.
+// дерева, а не только видимые: фоновый стек сохраняется вместе со своими.
 @Composable
 internal fun rememberContainerStates(state: NavigationState): ContainerStates {
     val stateHolder = rememberSaveableStateHolder()

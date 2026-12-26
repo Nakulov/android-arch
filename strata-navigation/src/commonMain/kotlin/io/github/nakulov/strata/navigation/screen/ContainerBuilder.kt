@@ -138,7 +138,7 @@ public inline fun <reified R : Route> container(
  * ### Пример
  * ```
  * container<FilterWizardRoute, FilterResult>(
- *     startRouteFunction = { route -> CategoryStepRoute(route.category) },
+ *     startRouteFunction = { route -> CategoryStepRoute(category = route.category) },
  * ) { _, scope -> scope.Content() }
  * ```
  *

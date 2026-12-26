@@ -8,6 +8,7 @@ import io.github.nakulov.strata.navigation.TestRoute
 import io.github.nakulov.strata.navigation.makeHomeOnlyState
 import io.github.nakulov.strata.navigation.screen.Screens
 import io.github.nakulov.strata.navigation.screen.StackBack
+import io.github.nakulov.strata.navigation.screen.makeFlowRoute
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.mockk.every
@@ -98,7 +99,7 @@ class BackReducerSpec : BehaviorSpec({
         ),
     ) { name, innerBack, outerBack, expected ->
         shouldReturnTest(expected, options = TestOptions(name)) {
-            every { screens.getStackBack(makeBackInnerRoute()) } returns innerBack
+            every { screens.getStackBack(makeFlowRoute()) } returns innerBack
             every { screens.getStackBack(TestRoute.Tabs) } returns outerBack
             reducer.back(makeBackNestedState())
         }
