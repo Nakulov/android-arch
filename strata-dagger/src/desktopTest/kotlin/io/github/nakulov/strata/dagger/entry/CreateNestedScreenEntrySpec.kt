@@ -1,21 +1,67 @@
 package io.github.nakulov.strata.dagger.entry
 
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.runComposeUiTest
 import io.github.nakulov.kotestkit.TestOptions
 import io.github.nakulov.kotestkit.shouldReturnTest
+import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
+import io.github.nakulov.kotestkit.then
+import io.github.nakulov.kotestkit.`when`
 import io.github.nakulov.strata.dagger.fixture.SearchParams
 import io.github.nakulov.strata.dagger.fixture.SearchRoute
 import io.github.nakulov.strata.dagger.fixture.SearchView
 import io.github.nakulov.strata.dagger.fixture.SearchViewModel
+import io.github.nakulov.strata.dagger.graph.makeResultsHolder
+import io.github.nakulov.strata.navigation.command.NavigationCommand
+import io.github.nakulov.strata.navigation.host.StrataNavHost
 import io.github.nakulov.strata.navigation.screen.DialogPresentation
 import io.github.nakulov.strata.navigation.screen.FullScreenPresentation
 import io.github.nakulov.strata.navigation.screen.StrataTransitions
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.mockk.mockk
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.setMain
 
+// Показ — summaryEntry и lostEntry, как у пользователя: объявление → созданный модуль → компонент приложения.
+@OptIn(ExperimentalTestApi::class, ExperimentalCoroutinesApi::class)
 class CreateNestedScreenEntrySpec : BehaviorSpec({
     isolationMode = IsolationMode.InstancePerRoot
+    Dispatchers.setMain(UnconfinedTestDispatcher())
+    afterSpec { Dispatchers.resetMain() }
 
+    val holder = makeResultsHolder(probe = mockk(relaxUnitFun = true), logger = mockk(relaxUnitFun = true))
+
+    given(name = "экран открыт в своём контейнере") {
+        `when` {
+            runComposeUiTest {
+                setContent { StrataNavHost(holder) }
+                holder.execute(NavigationCommand.Push(route = SearchRoute.Overview))
+                waitForIdle()
+                holder.execute(NavigationCommand.OnChild(NavigationCommand.Push(route = SearchRoute.Summary)))
+                waitForIdle()
+                then(name = "показывает данные из ViewModel контейнера") {
+                    onNodeWithText(OVERVIEW_SUMMARY).assertIsDisplayed()
+                }
+            }
+        }
+    }
+    given(name = "экран открыт в чужом контейнере") {
+        shouldThrowWithMessageTest<IllegalStateException>(message = LOST_MESSAGE) {
+            runComposeUiTest {
+                setContent { StrataNavHost(holder) }
+                holder.execute(NavigationCommand.Push(route = SearchRoute.Overview))
+                waitForIdle()
+                holder.execute(NavigationCommand.OnChild(NavigationCommand.Push(route = SearchRoute.Lost)))
+                waitForIdle()
+            }
+        }
+    }
     given(name = "экран без настроек") {
         val entry =
             createNestedScreenEntry<SearchRoute.Results, SearchViewModel, SearchParams, SearchView, SearchViewModel>(

@@ -1,5 +1,6 @@
 package io.github.nakulov.strata.dagger.graph.overview
 
+import io.github.nakulov.strata.dagger.entry.OVERVIEW_SUMMARY
 import io.github.nakulov.strata.dagger.entry.OVERVIEW_TITLE
 import io.github.nakulov.strata.dagger.fixture.SearchViewState
 import io.github.nakulov.strata.dagger.graph.ResultsRouter
@@ -19,6 +20,8 @@ class OverviewViewModel
     features = emptyList(),
     eventClass = NoEvents::class,
 ) {
+
+    val summary = OVERVIEW_SUMMARY
 
     override val viewState: StateFlow<SearchViewState> = MutableStateFlow(SearchViewState(query = OVERVIEW_TITLE))
 
