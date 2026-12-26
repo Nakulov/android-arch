@@ -457,8 +457,8 @@ PR 19 — Заказ с карточки проходит через оформ�
   - [x] Задача 16: фича оформления: выбор доставки, шаги, заказ
   - [x] Приёмка
 - PR 17: Оформление открывается на шаге доставки
-  - [ ] Задача 17: контейнер оформления и шаг «Доставка»
-  - [ ] Приёмка
+  - [x] Задача 17: контейнер оформления и шаг «Доставка»
+  - [x] Приёмка
 - PR 18: Заказ проверяется перед оформлением
   - [ ] Задача 18: шаг «Проверка»
   - [ ] Приёмка
@@ -7953,7 +7953,7 @@ internal data object ReviewRoute : Route
 - Создать: `sample/dagger/checkout/src/desktopTest/kotlin/io/github/nakulov/strata/sample/dagger/checkout/main/router/DeliveryRouteSpecData.kt` — ресурс и `Json` теста
 - Создать: `sample/dagger/checkout/src/desktopTest/resources/checkout/delivery_route.json` — сохранённый маршрут
 
-- [ ] 1. Тест: заголовок и самовывоз при открытии; выбор курьера; «Отмена» закрывает оформление; имя маршрута шага
+- [x] 1. Тест: заголовок и самовывоз при открытии; выбор курьера; «Отмена» закрывает оформление; имя маршрута шага
 
 `sample/dagger/checkout/src/desktopTest/kotlin/io/github/nakulov/strata/sample/dagger/checkout/CheckoutScreensSpec.kt`:
 
@@ -8177,7 +8177,7 @@ fun makeDeliveryRouteJson(): Json {
 }
 ```
 
-- [ ] 2. Минимальный код: `createContainerEntry` с данными и `createNestedScreenEntry` для шага
+- [x] 2. Минимальный код: `createContainerEntry` с данными и `createNestedScreenEntry` для шага
 
 `sample/dagger/checkout/build.gradle.kts` — правка:
 
@@ -8549,15 +8549,15 @@ internal class CheckoutViewModel
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:dagger:checkout:desktopTest --tests '*CheckoutScreensSpec*' --tests '*DeliveryRouteSpec*'` — `BUILD SUCCESSFUL`
+- [x] 3. Запустить `./gradlew :sample:dagger:checkout:desktopTest --tests '*CheckoutScreensSpec*' --tests '*DeliveryRouteSpec*'` — `BUILD SUCCESSFUL`
 
-- [ ] 4. Проверки языка: запустить `./gradlew :sample:dagger:checkout:check` — `BUILD SUCCESSFUL`
+- [x] 4. Проверки языка: запустить `./gradlew :sample:dagger:checkout:check` — `BUILD SUCCESSFUL`
 
-- [ ] 5. Коммит «Открывать оформление на шаге доставки» — тест и код вместе
+- [x] 5. Коммит «Открывать оформление на шаге доставки» — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`, код выхода 0
-- [ ] Шаг берёт фичу у контейнера через `createNestedScreenEntry` и своей фичи не создаёт
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`, код выхода 0
+- [x] Шаг берёт фичу у контейнера через `createNestedScreenEntry` и своей фичи не создаёт
 
 ## PR 18: Заказ проверяется перед оформлением
 **Объём:** `checkout` — второй шаг; приложения подключают модуль; ≈ 17 файлов
