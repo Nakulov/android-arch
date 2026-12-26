@@ -7,6 +7,7 @@ plugins {
 dependencies {
     implementation(projects.strataNavigation)
     implementation(projects.sample.dagger.catalog)
+    implementation(projects.sample.dagger.home)
     implementation(projects.sample.dagger.orders)
     implementation(projects.sample.dagger.orderStorage)
     implementation(projects.sample.dagger.products)
