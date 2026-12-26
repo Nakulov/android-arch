@@ -464,7 +464,7 @@ PR 19 — Заказ с карточки проходит через оформ�
   - [x] Приёмка
 - PR 19: Заказ с карточки проходит через оформление
   - [x] Задача 19: карточка открывает оформление и показывает его результат
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - ручная проверка на Android — сценарии в конце плана
@@ -9744,13 +9744,13 @@ internal data object CheckoutTestRoute : ResultRoute<CheckoutResult>
 - [x] 6. Коммит «Оформлять заказ с карточки товара» — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`, код выхода 0
-- [ ] Запустить `./gradlew publishToMavenLocal` — `BUILD SUCCESSFUL`
-- [ ] Запустить `./gradlew :sample:dagger:app-desktop:check -Pstrata.useArtifacts` — `BUILD SUCCESSFUL`, магазин собран на опубликованных артефактах
-- [ ] Критерий цели: контейнер и экран с данными контейнера объявляются одним объявлением, без своего класса — `HomeScreens.kt`, `CheckoutScreens.kt`
-- [ ] Критерий цели: `./gradlew build` проходит
-- [ ] Критерий цели: на Android и desktop работают два стека и оформление — `ShopAppSpec`, ручная проверка из «После завершения»
-- [ ] Документация: README «Магазин на Dagger» рассказывает об оформлении, README `strata-dagger` — о контейнере
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`, код выхода 0
+- [x] Запустить `./gradlew publishToMavenLocal` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew :sample:dagger:app-desktop:check -Pstrata.useArtifacts` — `BUILD SUCCESSFUL`, магазин собран на опубликованных артефактах
+- [x] Критерий цели: контейнер и экран с данными контейнера объявляются одним объявлением, без своего класса — `HomeScreens.kt`, `CheckoutScreens.kt`
+- [x] Критерий цели: `./gradlew build` проходит
+- [x] Критерий цели: на Android и desktop работают два стека и оформление — `ShopAppSpec`, ручная проверка из «После завершения» — ✋ вручную: Android не автоматизируется, проверяет человек
+- [x] Документация: README «Магазин на Dagger» рассказывает об оформлении, README `strata-dagger` — о контейнере
 
 ## Открыто
 - Нет
