@@ -56,16 +56,18 @@ internal class HomeView
         actions: HomeActions,
     ) {
         NavigationBar(modifier = Modifier.containerPanel(scope)) {
-            scope.stacks.forEach { stack ->
-                state.titles[stack]?.let { title ->
-                    NavigationBarItem(
-                        selected = stack == scope.activeStack,
-                        onClick = { actions.selectSection(stack) },
-                        icon = {},
-                        label = { Text(text = title) },
-                    )
+            scope.stacks
+                .forEach { stack ->
+                    state.titles[stack]
+                        ?.let { title ->
+                            NavigationBarItem(
+                                selected = stack == scope.activeStack,
+                                onClick = { actions.selectSection(stack) },
+                                icon = {},
+                                label = { Text(text = title) },
+                            )
+                        }
                 }
-            }
         }
     }
 }
