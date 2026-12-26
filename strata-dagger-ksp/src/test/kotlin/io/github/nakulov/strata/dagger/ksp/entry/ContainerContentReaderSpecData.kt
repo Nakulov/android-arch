@@ -95,8 +95,7 @@ fun makePlainContainer(): String {
         code = """
         class HomeRoute : Route
 
-        @ScreenEntry
-        internal val homeEntry = createContainerEntry<HomeRoute, HomeStacks, HomeView, SearchViewModel>()
+        $PLAIN_ENTRY
         $HOME_STACKS_CODE
         $HOME_VIEW_CODE
         $VIEW_MODEL_CODE""",
@@ -133,8 +132,7 @@ fun makeResultContainer(): String {
         class PickedItem : NavigationResult
         class HomeRoute : ResultRoute<PickedItem>
 
-        @ScreenEntry
-        internal val homeEntry = createContainerEntry<HomeRoute, HomeStacks, HomeView, SearchViewModel>()
+        $PLAIN_ENTRY
         $HOME_STACKS_CODE
         $HOME_VIEW_CODE
         $VIEW_MODEL_CODE""",
