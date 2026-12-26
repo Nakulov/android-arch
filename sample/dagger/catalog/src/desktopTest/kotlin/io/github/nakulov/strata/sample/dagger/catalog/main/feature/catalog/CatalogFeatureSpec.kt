@@ -1,7 +1,9 @@
 package io.github.nakulov.strata.sample.dagger.catalog.main.feature.catalog
 
+import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
+import io.github.nakulov.kotestkit.withGivens
 import io.github.nakulov.strata.core.accept
 import io.github.nakulov.strata.core.test.test
 import io.github.nakulov.strata.sample.dagger.catalog.main.feature.catalog.model.CatalogAction
@@ -31,36 +33,31 @@ class CatalogFeatureSpec : BehaviorSpec({
     }
     val feature = CatalogFeature(CatalogActor(storage))
 
-    given(name = "товары загружены") {
+    withGivens(
+        nameFn = { case -> "действие: ${case.arg1}" },
+        case(
+            arg1 = CatalogAction.Load,
+            arg2 = emptyList(),
+            arg3 = CatalogState(products = makeCatalogProducts()),
+        ),
+        case(
+            arg1 = CatalogAction.OpenProduct(id = 2),
+            arg2 = listOf(CatalogNavigation.OpenProduct(id = 2)),
+            arg3 = CatalogState(products = emptyList()),
+        ),
+    ) { action, expectedNews, expectedState ->
         `when` {
             runTest {
                 feature.test(this) { news ->
-                    accept(CatalogAction.Load)
+                    accept(action)
                     advanceUntilIdle()
                     newsConsumer(news)
                 }
             }
             then {
-                verifySequence { newsConsumer(emptyList()) }
+                verifySequence { newsConsumer(expectedNews) }
                 feature.state
-                    .value shouldBe CatalogState(products = makeCatalogProducts())
-            }
-        }
-    }
-
-    given(name = "товар выбран") {
-        `when` {
-            runTest {
-                feature.test(this) { news ->
-                    accept(CatalogAction.OpenProduct(id = 2))
-                    advanceUntilIdle()
-                    newsConsumer(news)
-                }
-            }
-            then {
-                verifySequence { newsConsumer(listOf(CatalogNavigation.OpenProduct(id = 2))) }
-                feature.state
-                    .value shouldBe CatalogState(products = emptyList())
+                    .value shouldBe expectedState
             }
         }
     }
