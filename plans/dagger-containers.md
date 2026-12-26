@@ -439,7 +439,7 @@ PR 19 — Заказ с карточки проходит через оформ�
   - [x] Задача 10: модуль `catalog-api` с контрактом каталога
   - [x] Приёмка
 - PR 11: Разделы магазина живут в одном контейнере
-  - [ ] Задача 11: модуль `home` — контейнер с двумя стеками и панелью
+  - [x] Задача 11: модуль `home` — контейнер с двумя стеками и панелью
   - [ ] Приёмка
 - PR 12: Магазин начинает с разделов
   - [ ] Задача 12: оба приложения открывают `HomeRoute`
@@ -5309,7 +5309,7 @@ internal fun createCatalogContract(): CatalogContract {
 - Создать: `sample/dagger/home/src/desktopTest/kotlin/io/github/nakulov/strata/sample/dagger/home/SectionTestRoute.kt` — маршрут экрана раздела в тесте
 - Изменить: `settings.gradle.kts:86` — модуль `home`
 
-- [ ] 1. Тест: первый раздел открыт; переключение разделов; экран раздела остаётся открытым; повторный выбор раздела возвращает на его первый экран; раздел исчез после обновления приложения — на панели его нет
+- [x] 1. Тест: первый раздел открыт; переключение разделов; экран раздела остаётся открытым; повторный выбор раздела возвращает на его первый экран; раздел исчез после обновления приложения — на панели его нет
 
 `sample/dagger/home/src/desktopTest/kotlin/io/github/nakulov/strata/sample/dagger/home/HomeScreensSpec.kt`:
 
@@ -5536,7 +5536,7 @@ internal data class SectionTestRoute(
 ) : Route
 ```
 
-- [ ] 2. Минимальный код: контейнер, фича выбора раздела, панель внизу
+- [x] 2. Минимальный код: контейнер, фича выбора раздела, панель внизу
 
 `sample/dagger/home/build.gradle.kts`:
 
@@ -5938,11 +5938,11 @@ internal class HomeViewModel
  include(":sample:dagger:order-storage-api")
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:dagger:home:desktopTest --tests '*HomeScreensSpec*'` — `BUILD SUCCESSFUL`
+- [x] 3. Запустить `./gradlew :sample:dagger:home:desktopTest --tests '*HomeScreensSpec*'` — `BUILD SUCCESSFUL`
 
-- [ ] 4. Проверки языка: запустить `./gradlew :sample:dagger:home:check` — `BUILD SUCCESSFUL`
+- [x] 4. Проверки языка: запустить `./gradlew :sample:dagger:home:check` — `BUILD SUCCESSFUL`
 
-- [ ] 5. Коммит «Собрать разделы магазина в контейнер home» — тест и код вместе
+- [x] 5. Коммит «Собрать разделы магазина в контейнер home» — тест и код вместе
 
 ### Приёмка
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`, код выхода 0
