@@ -526,8 +526,8 @@ fun makeNestedEntry(): String {
 fun makeNotScreenEntry(): List<String> {
     return listOf(
         COMPILATION_ERROR,
-        "Source1.kt:5: @ScreenEntry ставится на свойство верхнего уровня со значением createScreenEntry<…>(…) или " +
-            "createCustomScreenEntry<…>(…)",
+        "Source1.kt:5: @ScreenEntry ставится на свойство верхнего уровня, значение которого создаёт функция " +
+            "объявления экрана, например createScreenEntry<…>(…)",
     )
 }
 
