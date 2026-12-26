@@ -4,7 +4,6 @@ import dagger.BindsInstance
 import dagger.Component
 import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import io.github.nakulov.strata.sample.dagger.order.storage.api.OrderStorage
-import io.github.nakulov.strata.sample.dagger.orders.api.OrdersContract
 import io.github.nakulov.strata.sample.dagger.products.api.ProductStorage
 
 // Маленький граф экранов модуля: вместо зависимостей приложения — то, что передаст тест.
@@ -21,8 +20,6 @@ internal interface CatalogTestComponent {
             products: ProductStorage,
             @BindsInstance
             orders: OrderStorage,
-            @BindsInstance
-            contract: OrdersContract,
         ): CatalogTestComponent
     }
 }

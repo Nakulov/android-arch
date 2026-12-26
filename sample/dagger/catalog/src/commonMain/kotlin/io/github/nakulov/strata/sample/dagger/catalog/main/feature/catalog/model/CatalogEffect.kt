@@ -11,6 +11,4 @@ internal sealed interface CatalogEffect {
     data class ProductOpened(
         val id: Long,
     ) : CatalogEffect
-
-    data object OrdersOpened : CatalogEffect
 }

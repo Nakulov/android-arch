@@ -35,8 +35,4 @@ internal class CatalogViewModel
     override fun openProduct(id: Long) {
         feature.accept(CatalogAction.OpenProduct(id = id))
     }
-
-    override fun openOrders() {
-        feature.accept(CatalogAction.OpenOrders)
-    }
 }
