@@ -19,5 +19,6 @@ kotlin {
 }
 
 dependencies {
+    implementation(project(path = ":home"))
     implementation(project(path = ":search"))
 }

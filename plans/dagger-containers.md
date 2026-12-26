@@ -430,8 +430,8 @@ PR 19 — Заказ с карточки проходит через оформ�
   - [x] Задача 7: проверки класса стеков и забытые классы контейнеров
   - [x] Приёмка
 - PR 8: Проект пользователя собирает контейнер из экранов других модулей
-  - [ ] Задача 8: модуль `home` в проекте пользователя
-  - [ ] Приёмка
+  - [x] Задача 8: модуль `home` в проекте пользователя
+  - [x] Приёмка
 - PR 9: Открытая история заказов обновляется сама
   - [ ] Задача 9: хранилище заказов отдаёт поток
   - [ ] Приёмка
@@ -4408,7 +4408,7 @@ internal class StacksMistakes {
 - Изменить: `strata-dagger-gradle-test/src/test/kotlin/io/github/nakulov/strata/dagger/gradle/test/UserProjectSpec.kt:67` — сборки с контейнером и пересборка его объявления
 - Изменить: `strata-dagger-gradle-test/src/test/kotlin/io/github/nakulov/strata/dagger/gradle/test/UserProjectSpecData.kt:7` — ожидаемые маршруты, исходник объявления, текст ошибки
 
-- [ ] 1. Тест: контейнер есть в сборках Android и desktop; объявление контейнера удалено — ошибка, возвращено — сборка без `clean`
+- [x] 1. Тест: контейнер есть в сборках Android и desktop; объявление контейнера удалено — ошибка, возвращено — сборка без `clean`
 
 `strata-dagger-gradle-test/src/test/kotlin/io/github/nakulov/strata/dagger/gradle/test/UserProjectSpec.kt` — правка:
 
@@ -4606,7 +4606,7 @@ internal class StacksMistakes {
  }
 ```
 
-- [ ] 2. Минимальный код: модули `home` и `search-api` проекта пользователя
+- [x] 2. Минимальный код: модули `home` и `search-api` проекта пользователя
 
 `strata-dagger-gradle-test/project/app-android/build.gradle.kts` — правка:
 
@@ -4850,16 +4850,16 @@ internal fun createSearchContract(): SearchContract {
  include(":profile")
 ```
 
-- [ ] 3. Запустить `./gradlew :strata-dagger-gradle-test:test --tests '*UserProjectSpec*'` — `BUILD SUCCESSFUL`
+- [x] 3. Запустить `./gradlew :strata-dagger-gradle-test:test --tests '*UserProjectSpec*'` — `BUILD SUCCESSFUL`
 
-- [ ] 4. Проверки языка: запустить `./gradlew :strata-dagger-gradle-test:check` — `BUILD SUCCESSFUL`
+- [x] 4. Проверки языка: запустить `./gradlew :strata-dagger-gradle-test:check` — `BUILD SUCCESSFUL`
 
-- [ ] 5. Коммит «Собрать у пользователя контейнер из экранов других модулей» — тест и код вместе
+- [x] 5. Коммит «Собрать у пользователя контейнер из экранов других модулей» — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`, код выхода 0
-- [ ] Стеки контейнера — из двух других модулей, их маршруты `home` не видит
-- [ ] Пересборка без `clean` замечает и удаление, и возврат объявления
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`, код выхода 0
+- [x] Стеки контейнера — из двух других модулей, их маршруты `home` не видит
+- [x] Пересборка без `clean` замечает и удаление, и возврат объявления
 
 ## PR 9: Открытая история заказов обновляется сама
 **Объём:** `order-storage-api`, `order-storage`, `orders`; ≈ 9 файлов
