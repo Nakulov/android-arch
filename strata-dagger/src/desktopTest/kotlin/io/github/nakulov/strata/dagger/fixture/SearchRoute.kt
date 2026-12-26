@@ -11,6 +11,11 @@ sealed interface SearchRoute : Route {
     @SerialName("home")
     data object Home : SearchRoute
 
+    // Контейнер.
+    @Serializable
+    @SerialName("overview")
+    data object Overview : SearchRoute
+
     @Serializable
     @SerialName("results")
     data class Results(
