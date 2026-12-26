@@ -17,6 +17,8 @@ internal sealed interface CheckoutEffect {
 
     data object DeliveryReturned : CheckoutEffect
 
+    data object OrderRequested : CheckoutEffect
+
     data object Ordered : CheckoutEffect
 
     data object Closed : CheckoutEffect

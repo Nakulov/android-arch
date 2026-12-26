@@ -40,6 +40,7 @@ internal class CheckoutView
 
     @Composable
     private fun Title(state: CheckoutViewState) {
-        state.productName?.let { name -> Text(text = name + QUANTITY_SEPARATOR + state.quantity) }
+        state.productName
+            ?.let { name -> Text(text = name + QUANTITY_SEPARATOR + state.quantity) }
     }
 }

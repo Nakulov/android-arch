@@ -19,7 +19,16 @@ fun makeMugOrder(): OrderModel {
     )
 }
 
-fun makeThreeOrders(): List<OrderModel> {
+fun makeReceivedOrders(): List<List<OrderModel>> {
+    return listOf(
+        emptyList(),
+        listOf(makeKettleOrder()),
+        listOf(makeKettleOrder(), makeKettleOrder()),
+        makeThreeOrders(),
+    )
+}
+
+private fun makeThreeOrders(): List<OrderModel> {
     return listOf(
         makeKettleOrder(),
         makeKettleOrder(),

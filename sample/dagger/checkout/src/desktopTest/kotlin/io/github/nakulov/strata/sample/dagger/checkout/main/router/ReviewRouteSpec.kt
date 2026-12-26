@@ -6,7 +6,7 @@ import io.kotest.core.spec.style.BehaviorSpec
 
 class ReviewRouteSpec : BehaviorSpec({
     // Маршрут лежит в сохранённом дереве: смена имени сбросила бы начатое оформление.
-    withJson(json = makeReviewRouteJson()) {
+    withJson(json = makeCheckoutRoutesJson()) {
         shouldDecodeTest<Route>(resource = REVIEW_ROUTE_RESOURCE, expected = ReviewRoute)
         shouldEncodeTest<Route>(value = ReviewRoute, resource = REVIEW_ROUTE_RESOURCE)
     }

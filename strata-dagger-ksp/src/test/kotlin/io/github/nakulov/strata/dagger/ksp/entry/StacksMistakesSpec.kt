@@ -26,6 +26,17 @@ class StacksMistakesSpec : BehaviorSpec({
             arg2 = makeMistakenContainer(),
             arg3 = makeMistakenContainerErrors(),
         ),
+        // Своей проверки у Strata здесь нет: ошибку находит компилятор, а в следующем случае — Dagger.
+        case(
+            arg1 = "от другого маршрута",
+            arg2 = makeOtherRouteStacks(),
+            arg3 = makeOtherRouteStacksErrors(),
+        ),
+        case(
+            arg1 = "просит то, чего нет в графе",
+            arg2 = makeMissingSourceStacks(),
+            arg3 = makeMissingSourceStacksError(),
+        ),
     ) { _, code, expected ->
         shouldReturnTest(expected) { compileEntry(SCREEN_CODE, code).outcome }
     }

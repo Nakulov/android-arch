@@ -33,7 +33,7 @@ import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 
 @OptIn(ExperimentalTestApi::class, ExperimentalCoroutinesApi::class)
-class CheckoutScreensSpec : BehaviorSpec({
+class CheckoutEntrySpec : BehaviorSpec({
     isolationMode = IsolationMode.InstancePerRoot
 
     // Main нужен StrataView и viewModelScope; на десктопе его нет — подмена до теста.
