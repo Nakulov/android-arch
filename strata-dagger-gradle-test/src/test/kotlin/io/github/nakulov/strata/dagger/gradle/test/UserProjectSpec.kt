@@ -64,11 +64,7 @@ class UserProjectSpec : BehaviorSpec({
         case(
             arg1 = "первая сборка",
             arg2 = emptyMap(),
-            arg3 = makeDesktopBuild(
-                HISTORY_ROUTE,
-                HOME_ROUTE,
-                SEARCH_ROUTE,
-            ),
+            arg3 = makeHomeBuild(),
         ),
         case(
             arg1 = "экран добавлен",
@@ -129,11 +125,7 @@ class UserProjectSpec : BehaviorSpec({
         case(
             arg1 = "экран удалён целиком",
             arg2 = makeDeletedScreen(),
-            arg3 = makeDesktopBuild(
-                HISTORY_ROUTE,
-                HOME_ROUTE,
-                SEARCH_ROUTE,
-            ),
+            arg3 = makeHomeBuild(),
         ),
     ) { _, sources, expected ->
         `when` {
@@ -198,6 +190,7 @@ class UserProjectSpec : BehaviorSpec({
             }
         }
     }
+
     given(name = "пересборка: объявление контейнера возвращено") {
         rebuiltProject.replaceSources(makeReturnedHomeEntry())
         `when` {
