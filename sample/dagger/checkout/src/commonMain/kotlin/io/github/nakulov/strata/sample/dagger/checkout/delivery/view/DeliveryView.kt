@@ -32,13 +32,14 @@ internal class DeliveryView
     override fun Content(state: DeliveryViewState, actions: DeliveryActions) {
         Surface(modifier = Modifier.fillMaxSize()) {
             Column(modifier = Modifier.padding(all = SCREEN_PADDING.dp)) {
-                DeliveryModel.entries.forEach { delivery ->
-                    DeliveryItem(
-                        delivery = delivery,
-                        isSelected = delivery == state.selected,
-                        onClickAction = { actions.select(delivery) },
-                    )
-                }
+                DeliveryModel.entries
+                    .forEach { delivery ->
+                        DeliveryItem(
+                            delivery,
+                            isSelected = delivery == state.selected,
+                            onClickAction = { actions.select(delivery) },
+                        )
+                    }
                 TextButton(onClick = { actions.close() }) { Text(text = CLOSE) }
             }
         }

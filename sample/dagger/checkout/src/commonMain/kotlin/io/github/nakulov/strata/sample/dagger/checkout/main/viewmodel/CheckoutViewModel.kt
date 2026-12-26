@@ -24,7 +24,11 @@ internal class CheckoutViewModel
 ) {
 
     override val viewState: StateFlow<CheckoutViewState> = viewStateOf(feature) { state ->
-        CheckoutViewState(quantity = state.quantity, productName = state.product?.name)
+        CheckoutViewState(
+            quantity = state.quantity,
+            productName = state.product
+                ?.name,
+        )
     }
 
     // Своих действий у контейнера нет: шаги работают с фичей через handle.
