@@ -410,7 +410,7 @@ PR 19 — Заказ с карточки проходит через оформ�
 **Шаги реализации** (в этой кодовой базе). Блок — один PR и одна задача: порог покрытия 100 не даёт влить код отдельно от его тестов, а тесты блока проверяют его целиком.
 - PR 1: Контейнер собирается из частей Dagger
   - [x] Задача 1: базовый класс контейнера и описание его стеков
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 2: Контейнер объявляется через `createContainerEntry`
   - [ ] Задача 2: функция объявления контейнера и созданный для неё код
   - [ ] Приёмка
@@ -758,9 +758,9 @@ public fun <
 - [x] 6. Коммит «Собрать контейнер из частей Dagger» — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`, код выхода 0
-- [ ] Контейнер без своего класса собирается из `ScreenParts` — `PlainContainerScreenSpec`
-- [ ] `@Suppress("AbstractClassCanBeConcreteClass")` стоит только на `InjectedContainerScreen` и с причиной
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`, код выхода 0
+- [x] Контейнер без своего класса собирается из `ScreenParts` — `PlainContainerScreenSpec`
+- [x] `@Suppress("AbstractClassCanBeConcreteClass")` стоит только на `InjectedContainerScreen` и с причиной
 
 ## PR 2: Контейнер объявляется через `createContainerEntry`
 **Объём:** `strata-dagger/entry` — функция; `strata-dagger-ksp` — чтение объявления и фабрика; ≈ 20 файлов
