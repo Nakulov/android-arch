@@ -1,6 +1,11 @@
 package io.github.nakulov.strata.dagger.ksp.forgotten
 
 import io.github.nakulov.strata.dagger.ksp.COMPILATION_ERROR
+import io.github.nakulov.strata.dagger.ksp.CONTAINER_BASE
+import io.github.nakulov.strata.dagger.ksp.CONTAINER_CODE
+import io.github.nakulov.strata.dagger.ksp.CONTAINER_PARTS
+import io.github.nakulov.strata.dagger.ksp.HOME_VIEW_CODE
+import io.github.nakulov.strata.dagger.ksp.SEARCH_STACKS_CODE
 import io.github.nakulov.strata.dagger.ksp.VIEW_MODEL_CODE
 
 private const val FORGOTTEN = "Экран SearchScreen не объявлен: добавь @ScreenEntry с " +
@@ -11,12 +16,6 @@ private const val PARAMETERS = "parts: ScreenParts<SearchView, SearchViewModel, 
 private const val BASE =
     "InjectedScreen<SearchViewState, NoEvents, NoActions, SearchRouter, SearchViewModel>(SearchViewModel::class, parts)"
 private const val SCREEN = "class SearchScreen @Inject constructor($PARAMETERS) : $BASE"
-
-private const val CONTAINER_PARAMETERS = "parts: ScreenParts<HomeView, SearchViewModel, SearchRouter>"
-private const val CONTAINER_BASE =
-    "InjectedContainerScreen<SearchViewState, NoEvents, NoActions, SearchRouter, SearchViewModel>(" +
-        "SearchViewModel::class, parts)"
-private const val CONTAINER = "class HomeScreen @Inject constructor($CONTAINER_PARAMETERS) : $CONTAINER_BASE"
 
 const val SCREENS_CODE = """// search.SearchScreen
 package io.github.nakulov.strata.dagger.index
@@ -116,7 +115,7 @@ fun makeDeclaredScreen(): String {
 }
 
 fun makeForgottenContainer(): String {
-    return makeContainerCode(code = CONTAINER)
+    return makeContainerCode(code = CONTAINER_CODE)
 }
 
 fun makeForgottenContainerError(): List<String> {
@@ -132,7 +131,7 @@ fun makeBaseContainer(): String {
         code = """
         @ScreenEntry
         internal val homeEntry = createContainerEntry<HomeRoute, HomeStacks, HomeView, SearchViewModel>()
-        abstract class HomeScreen($CONTAINER_PARAMETERS) : $CONTAINER_BASE""",
+        abstract class HomeScreen($CONTAINER_PARTS) : $CONTAINER_BASE""",
     )
 }
 
@@ -140,7 +139,7 @@ fun makeDeclaredContainer(): String {
     return makeContainerCode(
         code = """
         @ScreenEntry internal val homeEntry = createCustomContainerEntry<HomeRoute, HomeStacks, HomeScreen>()
-        $CONTAINER""",
+        $CONTAINER_CODE""",
     )
 }
 
@@ -163,15 +162,8 @@ private fun makeContainerCode(code: String): String {
         $VIEW_MODEL_CODE
 
         class HomeRoute : Route
-
-        class HomeStacks @Inject constructor() : ContainerStacks<HomeRoute> {
-            override fun createStartRoutes(route: HomeRoute): List<Route> = listOf(SearchRoute)
-        }
-
-        class HomeView @Inject constructor() : StrataContainerView<SearchViewState, NoEvents, NoActions>() {
-            @Composable
-            override fun Content(scope: ContainerScope, state: SearchViewState, actions: NoActions) = Unit
-        }
+        $SEARCH_STACKS_CODE
+        $HOME_VIEW_CODE
     """
 }
 

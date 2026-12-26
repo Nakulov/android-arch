@@ -19,14 +19,14 @@ internal class ForgottenClasses(
             logger = logger,
             screenBase = StrataTypes.INJECTED_SCREEN,
             fileName = "StrataScreens",
-            entryFunction = "createCustomScreenEntry",
+            entryFunctionName = "createCustomScreenEntry",
         ),
         ForgottenScreens(
             codeGenerator = codeGenerator,
             logger = logger,
             screenBase = StrataTypes.INJECTED_CONTAINER_SCREEN,
             fileName = "StrataContainers",
-            entryFunction = "createCustomContainerEntry",
+            entryFunctionName = "createCustomContainerEntry",
         ),
     )
 

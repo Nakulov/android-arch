@@ -1,6 +1,11 @@
 package io.github.nakulov.strata.dagger.ksp.entry
 
 import io.github.nakulov.strata.dagger.ksp.COMPILATION_ERROR
+import io.github.nakulov.strata.dagger.ksp.CONTAINER_BASE
+import io.github.nakulov.strata.dagger.ksp.CONTAINER_CODE
+import io.github.nakulov.strata.dagger.ksp.CONTAINER_PARTS
+import io.github.nakulov.strata.dagger.ksp.HOME_VIEW_CODE
+import io.github.nakulov.strata.dagger.ksp.SEARCH_STACKS_CODE
 import io.github.nakulov.strata.dagger.ksp.VIEW_MODEL_CODE
 
 private const val SEARCH_MODULE = "SearchEntryModule::class"
@@ -24,11 +29,6 @@ private const val CONTAINER_PLACE = "Source1.kt:18"
 private const val CONTAINER_ROUTE_CODE = "class HomeRoute : Route"
 private const val CONTAINER_ENTRY =
     "@ScreenEntry internal val homeEntry = createCustomContainerEntry<HomeRoute, HomeStacks, HomeScreen>()"
-private const val CONTAINER_PARTS = "parts: ScreenParts<HomeView, SearchViewModel, SearchRouter>"
-private const val CONTAINER_BASE =
-    "InjectedContainerScreen<SearchViewState, NoEvents, NoActions, SearchRouter, SearchViewModel>(" +
-        "SearchViewModel::class, parts)"
-private const val CONTAINER_CODE = "class HomeScreen @Inject constructor($CONTAINER_PARTS) : $CONTAINER_BASE"
 private const val CONTAINER_APP_CODE = """
         @Component(modules = [HomeEntryModule::class])
         interface AppComponent {
@@ -319,15 +319,8 @@ private fun makeContainerCode(code: String): String {
         import kotlinx.coroutines.flow.StateFlow
         $code
         $VIEW_MODEL_CODE
-
-        class HomeStacks @Inject constructor() : ContainerStacks<HomeRoute> {
-            override fun createStartRoutes(route: HomeRoute): List<Route> = listOf(SearchRoute)
-        }
-
-        class HomeView @Inject constructor() : StrataContainerView<SearchViewState, NoEvents, NoActions>() {
-            @Composable
-            override fun Content(scope: ContainerScope, state: SearchViewState, actions: NoActions) = Unit
-        }
+        $SEARCH_STACKS_CODE
+        $HOME_VIEW_CODE
     """
 }
 

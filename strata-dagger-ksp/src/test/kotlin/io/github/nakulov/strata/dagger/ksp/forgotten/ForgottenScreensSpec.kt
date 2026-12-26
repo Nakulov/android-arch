@@ -77,11 +77,21 @@ class ForgottenScreensSpec : BehaviorSpec({
         shouldReturnTest(expected) { compileEntry(SCREEN_CODE, code).outcome }
     }
 
-    shouldReturnTest(expected = SCREENS_CODE, options = TestOptions(name = "сводный файл называет класс экрана")) {
-        compileEntry(SCREEN_CODE, makeDeclaredScreen()).files["StrataScreens.kt"]
-    }
-
-    shouldReturnTest(expected = CONTAINERS_CODE, options = TestOptions(name = "сводный файл называет контейнер")) {
-        compileEntry(SCREEN_CODE, makeDeclaredContainer()).files["StrataContainers.kt"]
+    withGivens(
+        nameFn = { case -> "сводный файл: ${case.arg1}" },
+        case(
+            arg1 = "StrataScreens.kt",
+            arg2 = makeDeclaredScreen(),
+            arg3 = SCREENS_CODE,
+        ),
+        case(
+            arg1 = "StrataContainers.kt",
+            arg2 = makeDeclaredContainer(),
+            arg3 = CONTAINERS_CODE,
+        ),
+    ) { file, code, expected ->
+        shouldReturnTest(expected, options = TestOptions(name = "называет объявленный класс")) {
+            compileEntry(SCREEN_CODE, code).files[file]
+        }
     }
 })

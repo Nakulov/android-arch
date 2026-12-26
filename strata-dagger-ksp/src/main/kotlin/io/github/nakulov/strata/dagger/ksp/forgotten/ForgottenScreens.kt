@@ -13,13 +13,13 @@ import io.github.nakulov.strata.dagger.ksp.injected.InjectedClasses
 
 // Классы экранов с @Inject, которые не называет ни одно объявление модуля: такой класс молча не использовался бы, даже
 // если экран с теми же View и ViewModel объявлен без него. screenBase — базовый класс Strata: у экрана и у контейнера
-// он разный, а entryFunction — функция, которой такой класс объявляют.
+// он разный, а entryFunctionName — имя функции, которой такой класс объявляют.
 internal class ForgottenScreens(
     codeGenerator: CodeGenerator,
     private val logger: KSPLogger,
     screenBase: String,
     fileName: String,
-    private val entryFunction: String,
+    private val entryFunctionName: String,
 ) {
 
     private val typesReader = CustomScreenTypesReader(screenBase)
@@ -67,7 +67,7 @@ internal class ForgottenScreens(
     private fun createMessage(screen: KSClassDeclaration): String {
         val name = screen.simpleName
             .asString()
-        return "Экран $name не объявлен: добавь @ScreenEntry с $entryFunction<…, $name>(). " +
+        return "Экран $name не объявлен: добавь @ScreenEntry с $entryFunctionName<…, $name>(). " +
             "Если это базовый класс, сделай его abstract"
     }
 }

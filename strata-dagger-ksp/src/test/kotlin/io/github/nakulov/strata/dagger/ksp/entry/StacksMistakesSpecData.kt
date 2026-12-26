@@ -1,6 +1,9 @@
 package io.github.nakulov.strata.dagger.ksp.entry
 
 import io.github.nakulov.strata.dagger.ksp.COMPILATION_ERROR
+import io.github.nakulov.strata.dagger.ksp.CONTAINER_BASE
+import io.github.nakulov.strata.dagger.ksp.CONTAINER_PARTS
+import io.github.nakulov.strata.dagger.ksp.HOME_VIEW_CODE
 import io.github.nakulov.strata.dagger.ksp.VIEW_MODEL_CODE
 
 // Первая строка кода случая в makeContainerCode.
@@ -42,11 +45,7 @@ fun makeMistakenContainer(): String {
     return makeContainerCode(
         code = """$CUSTOM_ENTRY
         $MANUAL_STACKS
-        class HomeScreen(parts: ScreenParts<HomeView, SearchViewModel, SearchRouter>) :
-            InjectedContainerScreen<SearchViewState, NoEvents, NoActions, SearchRouter, SearchViewModel>(
-                SearchViewModel::class,
-                parts,
-            )""",
+        class HomeScreen($CONTAINER_PARTS) : $CONTAINER_BASE""",
     )
 }
 
@@ -83,10 +82,6 @@ private fun makeContainerCode(code: String): String {
         abstract class HomeStacksBase : ContainerStacks<HomeRoute> {
             override fun createStartRoutes(route: HomeRoute): List<Route> = listOf(SearchRoute)
         }
-
-        class HomeView @Inject constructor() : StrataContainerView<SearchViewState, NoEvents, NoActions>() {
-            @Composable
-            override fun Content(scope: ContainerScope, state: SearchViewState, actions: NoActions) = Unit
-        }
+        $HOME_VIEW_CODE
     """
 }

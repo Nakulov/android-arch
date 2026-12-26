@@ -1,6 +1,7 @@
 package io.github.nakulov.strata.dagger.ksp.entry
 
 import io.github.nakulov.strata.dagger.ksp.COMPILATION_ERROR
+import io.github.nakulov.strata.dagger.ksp.HOME_VIEW_CODE
 import io.github.nakulov.strata.dagger.ksp.VIEW_MODEL_CODE
 
 // Первая строка кода случая в makeSourceCode.
@@ -12,12 +13,6 @@ private const val PLAIN_ENTRY =
 private const val HOME_STACKS_CODE = """
         class HomeStacks @Inject constructor(private val search: SearchContract) : ContainerStacks<HomeRoute> {
             override fun createStartRoutes(route: HomeRoute): List<Route> = listOf(search.createRoute())
-        }
-"""
-private const val HOME_VIEW_CODE = """
-        class HomeView @Inject constructor() : StrataContainerView<SearchViewState, NoEvents, NoActions>() {
-            @Composable
-            override fun Content(scope: ContainerScope, state: SearchViewState, actions: NoActions) = Unit
         }
 """
 
