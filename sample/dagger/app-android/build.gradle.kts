@@ -8,6 +8,7 @@ dependencies {
     implementation(projects.strataNavigation)
     implementation(projects.strataScreen)
     implementation(projects.sample.dagger.catalog)
+    implementation(projects.sample.dagger.home)
     implementation(projects.sample.dagger.launch)
     implementation(projects.sample.dagger.orders)
     implementation(projects.sample.dagger.orderStorage)

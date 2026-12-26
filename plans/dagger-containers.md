@@ -442,8 +442,8 @@ PR 19 — Заказ с карточки проходит через оформ�
   - [x] Задача 11: модуль `home` — контейнер с двумя стеками и панелью
   - [x] Приёмка
 - PR 12: Магазин начинает с разделов
-  - [ ] Задача 12: оба приложения открывают `HomeRoute`
-  - [ ] Приёмка
+  - [x] Задача 12: оба приложения открывают `HomeRoute`
+  - [x] Приёмка
 - PR 13: Каталог не знает о заказах
   - [ ] Задача 13: удалить из каталога кнопку «Заказы»
   - [ ] Приёмка
@@ -5966,7 +5966,7 @@ internal class HomeViewModel
 - Создать: `sample/dagger/home/src/desktopTest/kotlin/io/github/nakulov/strata/sample/dagger/home/main/router/HomeRouteSpecData.kt` — ресурс и `Json` теста
 - Создать: `sample/dagger/home/src/desktopTest/resources/home/home_route.json` — сохранённый маршрут
 
-- [ ] 1. Падающий тест: карточка остаётся открытой при переходе в «Заказы» и обратно; заказ виден в открытых раньше «Заказах»
+- [x] 1. Падающий тест: карточка остаётся открытой при переходе в «Заказы» и обратно; заказ виден в открытых раньше «Заказах»
 
 `sample/dagger/app-desktop/src/test/kotlin/io/github/nakulov/strata/sample/dagger/app/desktop/OnSection.kt`:
 
@@ -6117,9 +6117,9 @@ fun makeHomeRouteJson(): Json {
 }
 ```
 
-- [ ] 2. Запустить `./gradlew :sample:dagger:app-desktop:test --tests '*ShopAppSpec*'` — падает: `Failed to inject mouse input. Reason: Expected exactly '1' node but could not find any node that satisfies: ((Text + InputText + EditableText contains 'Заказы' …) && (Selected is defined))` — панели разделов ещё нет, падают 2 случая из 3
+- [x] 2. Запустить `./gradlew :sample:dagger:app-desktop:test --tests '*ShopAppSpec*'` — падает: `Failed to inject mouse input. Reason: Expected exactly '1' node but could not find any node that satisfies: ((Text + InputText + EditableText contains 'Заказы' …) && (Selected is defined))` — панели разделов ещё нет, падают 2 случая из 3
 
-- [ ] 3. Минимальный код: первый экран приложений — `HomeRoute`
+- [x] 3. Минимальный код: первый экран приложений — `HomeRoute`
 
 `README.md` — правка:
 
@@ -6245,16 +6245,16 @@ fun makeHomeRouteJson(): Json {
 +internal data object CatalogRoute : Route
 ```
 
-- [ ] 4. Запустить `./gradlew :sample:dagger:app-desktop:test --tests '*ShopAppSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:dagger:app-desktop:test --tests '*ShopAppSpec*'` — `BUILD SUCCESSFUL`
 
-- [ ] 5. Проверки языка: запустить `./gradlew :sample:dagger:home:check :sample:dagger:catalog-api:check :sample:dagger:catalog:check :sample:dagger:app-desktop:check :sample:dagger:app-android:check` — `BUILD SUCCESSFUL`
+- [x] 5. Проверки языка: запустить `./gradlew :sample:dagger:home:check :sample:dagger:catalog-api:check :sample:dagger:catalog:check :sample:dagger:app-desktop:check :sample:dagger:app-android:check` — `BUILD SUCCESSFUL`
 
-- [ ] 6. Коммит «Начинать магазин с разделов» — тест и код вместе
+- [x] 6. Коммит «Начинать магазин с разделов» — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`, код выхода 0
-- [ ] На Android и desktop работают два стека — `ShopAppSpec`, `:sample:dagger:app-android:assembleDebug`
-- [ ] Документация: раздел README «Магазин на Dagger» рассказывает о `home`
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`, код выхода 0
+- [x] На Android и desktop работают два стека — `ShopAppSpec`, `:sample:dagger:app-android:assembleDebug`
+- [x] Документация: раздел README «Магазин на Dagger» рассказывает о `home`
 
 ## PR 13: Каталог не знает о заказах
 **Объём:** `catalog` — кнопка и всё, что её обслуживало; ≈ 15 файлов
