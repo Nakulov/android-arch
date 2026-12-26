@@ -445,8 +445,8 @@ PR 19 — Заказ с карточки проходит через оформ�
   - [x] Задача 12: оба приложения открывают `HomeRoute`
   - [x] Приёмка
 - PR 13: Каталог не знает о заказах
-  - [ ] Задача 13: удалить из каталога кнопку «Заказы»
-  - [ ] Приёмка
+  - [x] Задача 13: удалить из каталога кнопку «Заказы»
+  - [x] Приёмка
 - PR 14: Заказ помнит способ доставки
   - [ ] Задача 14: способ доставки в модели заказа и в истории
   - [ ] Приёмка
@@ -6276,7 +6276,7 @@ fun makeHomeRouteJson(): Json {
 - Изменить: `sample/dagger/catalog/src/desktopTest/kotlin/io/github/nakulov/strata/sample/dagger/catalog/main/feature/catalog/CatalogFeatureSpec.kt:3` — без случая «Заказы»
 - Изменить: `sample/dagger/catalog/src/desktopTest/kotlin/io/github/nakulov/strata/sample/dagger/catalog/main/router/CatalogRouterSpec.kt:3` — без случая «Заказы»
 
-- [ ] 1. Тест: прежние проверки каталога без перехода в заказы
+- [x] 1. Тест: прежние проверки каталога без перехода в заказы
 
 `sample/dagger/catalog/src/desktopTest/kotlin/io/github/nakulov/strata/sample/dagger/catalog/CatalogScreensSpec.kt` — правка:
 
@@ -6460,7 +6460,7 @@ fun makeHomeRouteJson(): Json {
      }
 ```
 
-- [ ] 2. Минимальный код: удаление кнопки, действия, новости и зависимости от `orders-api`
+- [x] 2. Минимальный код: удаление кнопки, действия, новости и зависимости от `orders-api`
 
 `sample/dagger/catalog/build.gradle.kts` — правка:
 
@@ -6641,15 +6641,15 @@ fun makeHomeRouteJson(): Json {
  }
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:dagger:catalog:desktopTest` — `BUILD SUCCESSFUL`
+- [x] 3. Запустить `./gradlew :sample:dagger:catalog:desktopTest` — `BUILD SUCCESSFUL`
 
-- [ ] 4. Проверки языка: запустить `./gradlew :sample:dagger:catalog:check :sample:dagger:app-desktop:check` — `BUILD SUCCESSFUL`
+- [x] 4. Проверки языка: запустить `./gradlew :sample:dagger:catalog:check :sample:dagger:app-desktop:check` — `BUILD SUCCESSFUL`
 
-- [ ] 5. Коммит «Убрать из каталога переход к заказам» — тест и код вместе
+- [x] 5. Коммит «Убрать из каталога переход к заказам» — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`, код выхода 0
-- [ ] `catalog` не зависит от `orders-api`, в «Заказы» ведёт только панель
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`, код выхода 0
+- [x] `catalog` не зависит от `orders-api`, в «Заказы» ведёт только панель
 
 ## PR 14: Заказ помнит способ доставки
 **Объём:** `order-storage-api` — модель; `orders` — показ; остальное — вызовы; ≈ 13 файлов
