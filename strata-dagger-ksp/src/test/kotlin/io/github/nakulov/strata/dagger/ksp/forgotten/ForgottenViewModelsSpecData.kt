@@ -4,11 +4,11 @@ import io.github.nakulov.strata.dagger.ksp.COMPILATION_ERROR
 
 // Первая строка кода случая в makeModuleCode.
 private const val CODE_PLACE = "Source1.kt:11"
-private const val ITEM_FORGOTTEN =
-    "Экран с ItemViewModel не объявлен: добавь @ScreenEntry с createScreenEntry<…, ItemViewModel>()"
+private const val ITEM_FORGOTTEN = "Экран с ItemViewModel не объявлен: добавь @ScreenEntry с " +
+    "createScreenEntry<…, ItemViewModel>() или createContainerEntry<…, ItemViewModel>()"
 private const val ITEM_ERROR = "$CODE_PLACE: $ITEM_FORGOTTEN"
-private const val PROMO_FORGOTTEN =
-    "Экран с PromoViewModel не объявлен: добавь @ScreenEntry с createScreenEntry<…, PromoViewModel>()"
+private const val PROMO_FORGOTTEN = "Экран с PromoViewModel не объявлен: добавь @ScreenEntry с " +
+    "createScreenEntry<…, PromoViewModel>() или createContainerEntry<…, PromoViewModel>()"
 private const val PRIVATE_ERROR = "$CODE_PLACE: Объявление экрана не может быть private: сделай его internal"
 
 const val VIEW_MODELS_CODE = """// search.ItemViewModel
