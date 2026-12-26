@@ -140,6 +140,14 @@ internal val homeEntry = createContainerEntry<HomeRoute, HomeStacks, HomeView, H
 - После убийства процесса стеки восстанавливаются сами, `HomeStacks` не спрашивают. Поэтому после обновления приложения
   восстановленный контейнер показывает прежний состав стеков, пока его не закроют.
 
+Контейнеру со своим кодом нужен свой класс — наследник `InjectedContainerScreen`. Объявляет его
+`createCustomContainerEntry`, а всё остальное — как у [своего класса экрана](#свой-класс-экрана):
+
+```kotlin
+@ScreenEntry
+internal val homeEntry = createCustomContainerEntry<HomeRoute, HomeStacks, HomeScreen>()
+```
+
 ## Модули экрана
 
 Зависимость, которую Dagger не создаст сам, отдаёт модуль. Если она нужна одному экрану, назови модуль в объявлении:

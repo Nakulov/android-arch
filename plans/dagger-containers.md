@@ -418,8 +418,8 @@ PR 19 — Заказ с карточки проходит через оформ�
   - [x] Задача 3: контейнер с двумя стеками на настоящем графе Dagger
   - [x] Приёмка
 - PR 4: Контейнер объявляется со своим классом
-  - [ ] Задача 4: функция `createCustomContainerEntry`
-  - [ ] Приёмка
+  - [x] Задача 4: функция `createCustomContainerEntry`
+  - [x] Приёмка
 - PR 5: Экран объявляется с данными контейнера
   - [ ] Задача 5: функции `createNestedScreenEntry` и `createCustomNestedScreenEntry`
   - [ ] Приёмка
@@ -2163,7 +2163,7 @@ fun interface ResultsContract : ScreenContract<String>
 - Создать: `strata-dagger/src/desktopTest/kotlin/io/github/nakulov/strata/dagger/graph/sections/SectionsScreen.kt` — свой класс контейнера
 - Создать: `strata-dagger/src/desktopTest/kotlin/io/github/nakulov/strata/dagger/graph/sections/SectionsStacks.kt` — стеки этого контейнера
 
-- [ ] 1. Тест: свой класс контейнера с данными, с результатом, с базовым классом пользователя; `@ScreenScope` и забытый `@Inject` на нём; после возврата на контейнер ViewModel прежняя; значения объявления
+- [x] 1. Тест: свой класс контейнера с данными, с результатом, с базовым классом пользователя; `@ScreenScope` и забытый `@Inject` на нём; после возврата на контейнер ViewModel прежняя; значения объявления
 
 `strata-dagger-ksp/src/test/kotlin/io/github/nakulov/strata/dagger/ksp/entry/CustomContentReaderSpec.kt` — правка:
 
@@ -2620,7 +2620,7 @@ class SectionsStacks
 }
 ```
 
-- [ ] 2. Минимальный код: объявление и базовый класс экрана параметром чтения
+- [x] 2. Минимальный код: объявление и базовый класс экрана параметром чтения
 
 `strata-dagger-ksp/src/main/kotlin/io/github/nakulov/strata/dagger/ksp/entry/CustomContentReader.kt` — правка:
 
@@ -2896,18 +2896,18 @@ public class CustomContainerDeclaration<
   * с `@ScreenScope` живёт, пока экран есть в стеке. Тот же модуль у другого экрана создаст свои объекты.
 ```
 
-- [ ] 3. Запустить `./gradlew :strata-dagger:desktopTest --tests '*CustomContainerEntrySpec*' :strata-dagger-ksp:test --tests '*CustomContentReaderSpec*'` — `BUILD SUCCESSFUL`
+- [x] 3. Запустить `./gradlew :strata-dagger:desktopTest --tests '*CustomContainerEntrySpec*' :strata-dagger-ksp:test --tests '*CustomContentReaderSpec*'` — `BUILD SUCCESSFUL`
 
-- [ ] 4. Обновить дамп API отдельной командой: в одной сборке с `check` она падает. Запустить `./gradlew :strata-dagger:updateLegacyAbi` — `BUILD SUCCESSFUL`, изменены оба файла `strata-dagger/api/*/strata-dagger.api`
+- [x] 4. Обновить дамп API отдельной командой: в одной сборке с `check` она падает. Запустить `./gradlew :strata-dagger:updateLegacyAbi` — `BUILD SUCCESSFUL`, изменены оба файла `strata-dagger/api/*/strata-dagger.api`
 
-- [ ] 5. Проверки языка: запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
+- [x] 5. Проверки языка: запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
 
-- [ ] 6. Коммит «Дать контейнеру свой класс» — тест и код вместе
+- [x] 6. Коммит «Дать контейнеру свой класс» — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`, код выхода 0
-- [ ] Свой класс с базовым классом пользователя работает в графе — `CreateCustomContainerEntrySpec`
-- [ ] Ошибки своего класса названы на строке объявления — `CustomContentReaderSpec`
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`, код выхода 0
+- [x] Свой класс с базовым классом пользователя работает в графе — `CreateCustomContainerEntrySpec`
+- [x] Ошибки своего класса названы на строке объявления — `CustomContentReaderSpec`
 
 ## PR 5: Экран объявляется с данными контейнера
 **Объём:** `strata-dagger/entry` — функции; `strata-dagger-ksp` — чтение и фабрика с ViewModel контейнера; ≈ 17 файлов

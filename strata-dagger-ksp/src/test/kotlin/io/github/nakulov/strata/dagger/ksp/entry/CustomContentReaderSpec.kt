@@ -23,6 +23,43 @@ class CustomContentReaderSpec : BehaviorSpec({
         shouldReturnTest(expected = makeCompiled()) { compileEntry(SCREEN_CODE, code).outcome }
     }
 
+    withGivens(
+        nameFn = { case -> "свой класс контейнера: ${case.arg1}" },
+        case(
+            arg1 = "без данных",
+            arg2 = makeCustomContainer(),
+            arg3 = makeCompiled(),
+        ),
+        case(
+            arg1 = "с данными из маршрута",
+            arg2 = makeParamsCustomContainer(),
+            arg3 = makeCompiled(),
+        ),
+        case(
+            arg1 = "с результатом",
+            arg2 = makeResultCustomContainer(),
+            arg3 = makeCompiled(),
+        ),
+        case(
+            arg1 = "через базовый класс",
+            arg2 = makeBaseCustomContainer(),
+            arg3 = makeCompiled(),
+        ),
+        // Проверка класса та же, что у экрана: здесь — что контейнер через неё проходит.
+        case(
+            arg1 = "без @Inject",
+            arg2 = makeManualContainer(),
+            arg3 = makeManualContainerError(),
+        ),
+        case(
+            arg1 = "с @ScreenScope",
+            arg2 = makeScopedContainer(),
+            arg3 = makeScopedContainerError(),
+        ),
+    ) { _, code, expected ->
+        shouldReturnTest(expected) { compileEntry(SCREEN_CODE, code).outcome }
+    }
+
     given(name = "экран без данных") {
         val compiled = compileEntry(SCREEN_CODE, makeCustomScreen())
         shouldReturnTest(expected = makeCompiled(), options = TestOptions(name = "собирается с Dagger")) {

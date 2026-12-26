@@ -4,19 +4,21 @@ import com.google.devtools.ksp.symbol.KSClassDeclaration
 import com.google.devtools.ksp.symbol.KSType
 import com.squareup.kotlinpoet.ksp.toClassName
 import com.squareup.kotlinpoet.ksp.toTypeName
-import io.github.nakulov.strata.dagger.ksp.symbol.StrataTypes
 import io.github.nakulov.strata.dagger.ksp.symbol.expandAlias
 import io.github.nakulov.strata.dagger.ksp.symbol.findSuperClass
 import io.github.nakulov.strata.dagger.ksp.symbol.getFunction
 import io.github.nakulov.strata.dagger.ksp.symbol.isUnresolved
 
-// Как и у ScreenTypesReader, параметры типа промежуточных базовых классов подставляет сам KSP.
-internal class CustomScreenTypesReader {
+// Как и у ScreenTypesReader, параметры типа промежуточных базовых классов подставляет сам KSP. screenBase — базовый
+// класс Strata: у экрана и у контейнера он разный, а функции частей называются одинаково.
+internal class CustomScreenTypesReader(
+    private val screenBase: String,
+) {
 
     // null — базовый класс или один из типов ещё не найден.
     fun read(screen: KSType): CustomScreenTypes? {
         val declaration = screen.declaration as KSClassDeclaration
-        val base = declaration.findSuperClass(StrataTypes.INJECTED_SCREEN) ?: return null
+        val base = declaration.findSuperClass(screenBase) ?: return null
         val viewModel = readResult(
             screen,
             base,

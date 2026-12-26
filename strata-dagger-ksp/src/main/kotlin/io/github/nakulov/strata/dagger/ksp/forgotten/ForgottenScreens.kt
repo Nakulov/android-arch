@@ -19,7 +19,7 @@ internal class ForgottenScreens(
     private val logger: KSPLogger,
 ) {
 
-    private val typesReader = CustomScreenTypesReader()
+    private val typesReader = CustomScreenTypesReader(StrataTypes.INJECTED_SCREEN)
     private val injected = InjectedClasses(
         codeGenerator,
         StrataTypes.INJECTED_SCREEN,
