@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.material3.Button
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -24,6 +25,7 @@ import javax.inject.Inject
 
 private const val SCREEN_PADDING = 16
 private const val CLOSE = "Отмена"
+private const val NEXT = "Дальше"
 
 internal class DeliveryView
 @Inject constructor() : StrataView<DeliveryViewState, NoEvents, DeliveryActions>() {
@@ -40,7 +42,10 @@ internal class DeliveryView
                             onClickAction = { actions.select(delivery) },
                         )
                     }
-                TextButton(onClick = { actions.close() }) { Text(text = CLOSE) }
+                Row {
+                    TextButton(onClick = { actions.close() }) { Text(text = CLOSE) }
+                    Button(onClick = { actions.goNext() }) { Text(text = NEXT) }
+                }
             }
         }
     }

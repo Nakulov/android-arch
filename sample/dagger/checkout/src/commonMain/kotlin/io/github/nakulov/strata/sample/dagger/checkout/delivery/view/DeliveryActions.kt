@@ -7,5 +7,7 @@ internal interface DeliveryActions : ViewActions {
 
     fun select(delivery: DeliveryModel)
 
+    fun goNext()
+
     fun close()
 }

@@ -10,8 +10,12 @@ import io.github.nakulov.strata.sample.dagger.checkout.main.feature.checkout.mod
 import io.github.nakulov.strata.sample.dagger.checkout.main.router.CheckoutRoute
 import io.github.nakulov.strata.sample.dagger.checkout.main.router.CheckoutStacks
 import io.github.nakulov.strata.sample.dagger.checkout.main.router.DeliveryRoute
+import io.github.nakulov.strata.sample.dagger.checkout.main.router.ReviewRoute
 import io.github.nakulov.strata.sample.dagger.checkout.main.view.CheckoutView
 import io.github.nakulov.strata.sample.dagger.checkout.main.viewmodel.CheckoutViewModel
+import io.github.nakulov.strata.sample.dagger.checkout.review.view.ReviewView
+import io.github.nakulov.strata.sample.dagger.checkout.review.viewmodel.ReviewParams
+import io.github.nakulov.strata.sample.dagger.checkout.review.viewmodel.ReviewViewModel
 
 @ScreenEntry
 internal val checkoutEntry =
@@ -23,4 +27,10 @@ internal val checkoutEntry =
 internal val deliveryEntry =
     createNestedScreenEntry<DeliveryRoute, CheckoutViewModel, DeliveryParams, DeliveryView, DeliveryViewModel>(
         paramsFunction = { _, checkout -> DeliveryParams(checkout = checkout.handle) },
+    )
+
+@ScreenEntry
+internal val reviewEntry =
+    createNestedScreenEntry<ReviewRoute, CheckoutViewModel, ReviewParams, ReviewView, ReviewViewModel>(
+        paramsFunction = { _, checkout -> ReviewParams(checkout = checkout.handle) },
     )
