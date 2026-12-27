@@ -92,17 +92,22 @@ internal class ScreenEntryReader {
         val route = arguments.first()
             .expandAlias()
         val name = property.toMemberName()
+        val kind = reading.kind
         val routeEntry = RouteEntry(
             route = route.toClassName(),
             entry = name.canonicalName,
             stack = stack,
+            ownContainer = reading.content
+                .viewModel
+                .takeIf { _ -> kind is ScreenKind.Container },
+            parentContainer = (kind as? ScreenKind.Nested)?.containerViewModel,
         )
         return ScreenEntryModel(
             property = name,
             route = route.toTypeName(),
             isResultRoute = (route.declaration as KSClassDeclaration).findSuperClass(RESULT_ROUTE) != null,
             routeEntry = routeEntry,
-            kind = reading.kind,
+            kind = kind,
             content = reading.content,
             modules = modules,
             params = arguments[1].toTypeName()

@@ -127,8 +127,8 @@
   - [x] Задача 8: `@StackModules`
   - [x] Приёмка
 - PR 7: экран и его контейнер — в одном стеке
-  - [ ] Задача 9: Ошибка про контейнер в другом стеке
-  - [ ] Приёмка
+  - [x] Задача 9: Ошибка про контейнер в другом стеке
+  - [x] Приёмка
 - PR 8: остальные ошибки стека видны при сборке
   - [ ] Задача 10: `private`-стек и `@StackScope` на частях экрана
   - [ ] Задача 11: Ошибки стека при сборке приложения
@@ -2823,7 +2823,7 @@ interface FilterStack : Stack
 - Создать: `strata-dagger-ksp/src/test/kotlin/io/github/nakulov/strata/dagger/ksp/container/FindStrayScreensSpec.kt`, `FindStrayScreensSpecData.kt` — модуль и приложение
 - Изменить: `strata-dagger-ksp/src/test/kotlin/io/github/nakulov/strata/dagger/ksp/ScreenEntryProcessorSpecData.kt` — текст указателя
 
-- [ ] 1. Падающий тест: модуль, где контейнер лежит в другом стеке, сам собирается, а приложение с ним — нет; если контейнер в стеке экрана объявил другой модуль, приложение собирается
+- [x] 1. Падающий тест: модуль, где контейнер лежит в другом стеке, сам собирается, а приложение с ним — нет; если контейнер в стеке экрана объявил другой модуль, приложение собирается
 
 `FindStrayScreensSpec.kt`:
 ```kotlin
@@ -2956,8 +2956,8 @@ fun makeStrayScreen(): List<String> {
  )
 ```
 
-- [ ] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests '*FindStrayScreensSpec*'` — падает: в случае «не объявлен» приложение собирается, ошибки про контейнер нет
-- [ ] 3. Контейнер в указателе
+- [x] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests '*FindStrayScreensSpec*'` — падает: в случае «не объявлен» приложение собирается, ошибки про контейнер нет
+- [x] 3. Контейнер в указателе
 
 `ModuleIndex.kt`:
 ```diff
@@ -3045,7 +3045,7 @@ fun makeStrayScreen(): List<String> {
  }
 ```
 
-- [ ] 4. Проверка
+- [x] 4. Проверка
 
 `StrayScreen.kt`:
 ```kotlin
@@ -3133,14 +3133,14 @@ internal fun findStrayScreens(screens: List<RouteEntry>): List<StrayScreen> {
      }
 ```
 
-- [ ] 5. Запустить `./gradlew :strata-dagger:updateKotlinAbi` — `BUILD SUCCESSFUL`; в `api/*/strata-dagger.api` у `ModuleIndex` появились `ownContainer` и `parentContainer`
-- [ ] 6. Запустить `./gradlew :strata-dagger-ksp:test --tests '*FindStrayScreensSpec*' --tests '*ScreenEntryProcessorSpec*' --tests '*AppGeneratorSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 7. Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
-- [ ] 8. Коммит — «Экран и его контейнер лежат в одном стеке»
+- [x] 5. Запустить `./gradlew :strata-dagger:updateKotlinAbi` — `BUILD SUCCESSFUL`; в `api/*/strata-dagger.api` у `ModuleIndex` появились `ownContainer` и `parentContainer`
+- [x] 6. Запустить `./gradlew :strata-dagger-ksp:test --tests '*FindStrayScreensSpec*' --tests '*ScreenEntryProcessorSpec*' --tests '*AppGeneratorSpec*'` — `BUILD SUCCESSFUL`
+- [x] 7. Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
+- [x] 8. Коммит — «Экран и его контейнер лежат в одном стеке»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check :sample:dagger:app-desktop:check` — `BUILD SUCCESSFUL`
-- [ ] Ложных ошибок нет: модуль сам собирается, а контейнер в стеке экрана может объявить другой модуль — `FindStrayScreensSpec`
+- [x] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check :sample:dagger:app-desktop:check` — `BUILD SUCCESSFUL`
+- [x] Ложных ошибок нет: модуль сам собирается, а контейнер в стеке экрана может объявить другой модуль — `FindStrayScreensSpec`
 
 ## PR 8: остальные ошибки стека видны при сборке
 **Объём:** `strata-dagger-ksp` и таблица ошибок в README; 20 файлов

@@ -10,7 +10,7 @@ import com.squareup.kotlinpoet.ksp.writeTo
 import io.github.nakulov.strata.dagger.ksp.code.AppStack
 import io.github.nakulov.strata.dagger.ksp.code.StrataNames
 import io.github.nakulov.strata.dagger.ksp.code.createAppFile
-import io.github.nakulov.strata.dagger.ksp.duplicate.Duplicate
+import io.github.nakulov.strata.dagger.ksp.container.findStrayScreens
 import io.github.nakulov.strata.dagger.ksp.duplicate.findDuplicates
 import io.github.nakulov.strata.dagger.ksp.index.IndexReader
 import io.github.nakulov.strata.dagger.ksp.index.IndexedModules
@@ -59,15 +59,17 @@ internal class AppGenerator(
             screens = indexed.screens - own.screens,
             contracts = indexed.contracts - own.contracts,
         )
-        val duplicates = findAppDuplicates(connected, own)
-        // Исходников подключённых модулей здесь нет, поэтому ошибка — на компоненте. Компонентов несколько — на первом:
-        // причина одна.
-        duplicates.forEach { duplicate -> logger.error(duplicate.message, apps.first()) }
         val all = IndexedModules(
             screens = connected.screens + own.screens,
             contracts = connected.contracts + own.contracts,
         )
         val stacks = createAppStacks(resolver, all.screens)
+        // Контейнер ищут среди экранов всего приложения: в стеке экрана его мог объявить другой модуль.
+        val strayMessages = findStrayScreens(all.routeEntries).map { stray -> stray.message }
+        val messages = findAppDuplicates(connected, own) + strayMessages
+        // Исходников подключённых модулей здесь нет, поэтому ошибка — на компоненте. Компонентов несколько — на первом:
+        // причина одна.
+        messages.forEach { message -> logger.error(message, apps.first()) }
         apps.groupBy { app -> getPackage(app) }
             .forEach { (packageName, samePackage) ->
                 val error = findError(
@@ -77,7 +79,7 @@ internal class AppGenerator(
                 )
                 if (error != null) {
                     logger.error(error, samePackage.last())
-                } else if (duplicates.isEmpty()) {
+                } else if (messages.isEmpty()) {
                     generateApp(
                         app = samePackage.first(),
                         packageName = packageName,
@@ -88,12 +90,13 @@ internal class AppGenerator(
             }
     }
 
-    private fun findAppDuplicates(connected: IndexedModules, own: IndexedModules): List<Duplicate> {
+    private fun findAppDuplicates(connected: IndexedModules, own: IndexedModules): List<String> {
         // Повтор внутри самого приложения уже показан на строке объявления.
         val ownDeclared = own.declared
             .distinctBy { declared -> declared.key }
         val allDeclared = connected.declared + ownDeclared
         return findDuplicates(allDeclared.sortedBy { declared -> declared.entry })
+            .map { duplicate -> duplicate.message }
     }
 
     private fun findError(

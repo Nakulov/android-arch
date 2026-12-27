@@ -267,6 +267,8 @@ import search.SearchRoute
   route = SearchRoute::class,
   entry = "search.searchEntry",
   stack = MainStack::class,
+  ownContainer = "",
+  parentContainer = "",
 )
 public object search_SearchEntryModule
 """
