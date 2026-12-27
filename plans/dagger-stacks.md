@@ -5294,7 +5294,7 @@ internal class ConfirmFeature
 - Создать: тесты `confirm/router/ConfirmRouteSpec.kt`, `main/router/UnpaidRouteSpec.kt`, `confirm/router/ConfirmRouterSpec.kt`; данные `confirm/router/ConfirmRouteSpecData.kt`, `main/router/UnpaidRouteSpecData.kt` — JSON сохранённого дерева
 - Создать: `sample/dagger/payment/src/desktopTest/resources/payment/confirm_route.json`, `sample/dagger/payment/src/desktopTest/resources/payment/unpaid_route.json` — сохранённые маршруты
 
-- [ ] 1. Тесты: маршрут читается из сохранённого дерева и пишется в него; закрытие — `Pop`
+- [x] 1. Тесты: маршрут читается из сохранённого дерева и пишется в него; закрытие — `Pop`
 
 `confirm_route.json`:
 ```json
@@ -5428,7 +5428,7 @@ class ConfirmRouterSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Код
+- [x] 2. Код
 
 `ConfirmRoute.kt`:
 ```kotlin
@@ -5499,7 +5499,7 @@ internal class ConfirmRouter
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:dagger:payment:desktopTest --tests '*ConfirmRouteSpec*' --tests '*UnpaidRouteSpec*' --tests '*ConfirmRouterSpec*'` — `BUILD SUCCESSFUL`
+- [x] 3. Запустить `./gradlew :sample:dagger:payment:desktopTest --tests '*ConfirmRouteSpec*' --tests '*UnpaidRouteSpec*' --tests '*ConfirmRouterSpec*'` — `BUILD SUCCESSFUL`
 - [ ] 4. Запустить `./gradlew :sample:dagger:payment:check` — `BUILD SUCCESSFUL`
 - [ ] 5. Коммит — «У экранов кассы есть маршруты»
 
