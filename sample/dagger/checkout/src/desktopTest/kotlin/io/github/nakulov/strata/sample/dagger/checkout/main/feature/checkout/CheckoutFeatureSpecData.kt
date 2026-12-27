@@ -1,7 +1,7 @@
 package io.github.nakulov.strata.sample.dagger.checkout.main.feature.checkout
 
 import io.github.nakulov.strata.sample.dagger.order.storage.api.model.DeliveryModel
-import io.github.nakulov.strata.sample.dagger.order.storage.api.model.OrderModel
+import io.github.nakulov.strata.sample.dagger.order.storage.api.model.NewOrderModel
 import io.github.nakulov.strata.sample.dagger.products.api.model.ProductModel
 
 const val KETTLE_ID = 1L
@@ -15,8 +15,8 @@ fun makeKettle(): ProductModel {
     )
 }
 
-fun makeCourierOrder(): OrderModel {
-    return OrderModel(
+fun makeCourierOrder(): NewOrderModel {
+    return NewOrderModel(
         productName = KETTLE_NAME,
         quantity = 3,
         delivery = DeliveryModel.COURIER,

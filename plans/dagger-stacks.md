@@ -141,8 +141,8 @@
   - [x] Задача 14: Два стека в проекте пользователя
   - [x] Приёмка
 - PR 11: у заказа есть номер и оплата
-  - [ ] Задача 15: Номер и оплата заказа
-  - [ ] Приёмка
+  - [x] Задача 15: Номер и оплата заказа
+  - [x] Приёмка
 - PR 12: заказ оплачивается в сеансе кассы
   - [ ] Задача 16: Модуль, стек и сеанс оплаты
   - [ ] Задача 17: Оплата заказа в сеансе
@@ -4383,7 +4383,7 @@ fun main() {
 
 Новый код: меняются типы, спеки на старом коде не компилируются, красного прогона нет.
 
-- [ ] 1. Тесты: номера 1, 2, 3; из двух одинаковых заказов оплачен один; «оплачен» в строке
+- [x] 1. Тесты: номера 1, 2, 3; из двух одинаковых заказов оплачен один; «оплачен» в строке
 
 `MemoryOrderStorageSpec.kt`:
 ```diff
@@ -4582,7 +4582,7 @@ private fun makeKettleOrder(id: Long, isPaid: Boolean = false): OrderModel {
 +    return NewOrderModel(
 ```
 
-- [ ] 2. Минимальный код
+- [x] 2. Минимальный код
 
 `NewOrderModel.kt`:
 ```kotlin
@@ -4695,14 +4695,14 @@ interface OrderStorage {
      }
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:dagger:order-storage:desktopTest --tests '*MemoryOrderStorageSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:dagger:orders:desktopTest --tests '*OrderFormatterSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :sample:dagger:order-storage-api:check :sample:dagger:order-storage:check :sample:dagger:checkout:check :sample:dagger:orders:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — «У заказа есть номер и признак оплаты»
+- [x] 3. Запустить `./gradlew :sample:dagger:order-storage:desktopTest --tests '*MemoryOrderStorageSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:dagger:orders:desktopTest --tests '*OrderFormatterSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :sample:dagger:order-storage-api:check :sample:dagger:order-storage:check :sample:dagger:checkout:check :sample:dagger:orders:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — «У заказа есть номер и признак оплаты»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :sample:dagger:order-storage:check :sample:dagger:checkout:check :sample:dagger:orders:check :sample:dagger:app-desktop:check :sample:dagger:app-android:check` — `BUILD SUCCESSFUL`
-- [ ] Одинаковые заказы различаются номером: `MemoryOrderStorageSpec`
+- [x] Запустить `./gradlew :sample:dagger:order-storage:check :sample:dagger:checkout:check :sample:dagger:orders:check :sample:dagger:app-desktop:check :sample:dagger:app-android:check` — `BUILD SUCCESSFUL`
+- [x] Одинаковые заказы различаются номером: `MemoryOrderStorageSpec`
 
 ## PR 12: заказ оплачивается в сеансе кассы
 **Объём:** новый модуль `sample/dagger/payment`: стек, сеанс, фича оплаты; 18 файлов
