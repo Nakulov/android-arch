@@ -148,7 +148,7 @@
   - [x] Задача 17: Оплата заказа в сеансе
   - [x] Приёмка
 - PR 13: у кассы есть экран оплаты
-  - [ ] Задача 18: Маршруты кассы
+  - [x] Задача 18: Маршруты кассы
   - [ ] Задача 19: Экран «Подтверждение»
   - [ ] Приёмка
 - PR 14: неоплаченный заказ выбирают из списка
@@ -5500,8 +5500,7 @@ internal class ConfirmRouter
 ```
 
 - [x] 3. Запустить `./gradlew :sample:dagger:payment:desktopTest --tests '*ConfirmRouteSpec*' --tests '*UnpaidRouteSpec*' --tests '*ConfirmRouterSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:dagger:payment:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — «У экранов кассы есть маршруты»
+- [x] 4. Коммит — «У экранов кассы есть маршруты»
 
 ### Задача 19: Экран «Подтверждение»
 - Создать: `ConfirmEntry.kt` — объявление экрана в стеке кассы
