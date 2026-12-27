@@ -138,8 +138,8 @@
   - [x] Задача 13: Текст со стеком экрана
   - [x] Приёмка
 - PR 10: стеки работают в проекте пользователя
-  - [ ] Задача 14: Два стека в проекте пользователя
-  - [ ] Приёмка
+  - [x] Задача 14: Два стека в проекте пользователя
+  - [x] Приёмка
 - PR 11: у заказа есть номер и оплата
   - [ ] Задача 15: Номер и оплата заказа
   - [ ] Приёмка
@@ -4125,7 +4125,7 @@ internal class MissingRoute(
 
 Код библиотеки не меняется: тест проверяет готовое на настоящей сборке, Android и desktop.
 
-- [ ] 1. Проект пользователя: второй стек с тем же маршрутом
+- [x] 1. Проект пользователя: второй стек с тем же маршрутом
 
 `SuggestStack.kt`:
 ```kotlin
@@ -4221,7 +4221,7 @@ fun main() {
 }
 ```
 
-- [ ] 2. Тест: маршруты каждого стека; экран, перенесённый в другой стек, переезжает без `clean`
+- [x] 2. Тест: маршруты каждого стека; экран, перенесённый в другой стек, переезжает без `clean`
 
 `UserBuild.kt`:
 ```diff
@@ -4362,13 +4362,13 @@ fun main() {
  internal val filterEntry = createScreenEntry<$route, PlainView, FilterViewModel>()
 ```
 
-- [ ] 3. Запустить `./gradlew :strata-dagger-gradle-test:test --tests '*UserProjectSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-dagger-gradle-test:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — «Проект пользователя собирает два стека»
+- [x] 3. Запустить `./gradlew :strata-dagger-gradle-test:test --tests '*UserProjectSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-dagger-gradle-test:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — «Проект пользователя собирает два стека»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-dagger-gradle-test:check` — `BUILD SUCCESSFUL`
-- [ ] Экран, перенесённый в другой стек, переезжает без `clean`: `UserProjectSpec`, «экран перенесён в другой стек»
+- [x] Запустить `./gradlew :strata-dagger-gradle-test:check` — `BUILD SUCCESSFUL`
+- [x] Экран, перенесённый в другой стек, переезжает без `clean`: `UserProjectSpec`, «экран перенесён в другой стек»
 
 ## PR 11: у заказа есть номер и оплата
 **Объём:** `sample/dagger`: `order-storage-api`, `order-storage`, `checkout`, `orders`; 14 файлов

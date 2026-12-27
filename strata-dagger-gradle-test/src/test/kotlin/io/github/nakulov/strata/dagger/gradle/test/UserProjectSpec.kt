@@ -86,6 +86,11 @@ class UserProjectSpec : BehaviorSpec({
                 SEARCH_ROUTE,
             ),
         ),
+        case(
+            arg1 = "экран перенесён в другой стек",
+            arg2 = makeMovedScreen(),
+            arg3 = makeMovedScreenBuild(),
+        ),
     ) { _, sources, expected ->
         `when` {
             rebuiltProject.replaceSources(sources)
