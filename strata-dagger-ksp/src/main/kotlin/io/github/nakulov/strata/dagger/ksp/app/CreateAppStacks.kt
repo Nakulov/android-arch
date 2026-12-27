@@ -1,15 +1,20 @@
 package io.github.nakulov.strata.dagger.ksp.app
 
+import com.google.devtools.ksp.getClassDeclarationByName
+import com.google.devtools.ksp.processing.Resolver
 import com.squareup.kotlinpoet.ClassName
 import io.github.nakulov.strata.dagger.ksp.code.AppStack
 import io.github.nakulov.strata.dagger.ksp.code.StrataNames
+import io.github.nakulov.strata.dagger.ksp.code.getStackModulesName
 import io.github.nakulov.strata.dagger.ksp.index.IndexedScreen
+import io.github.nakulov.strata.dagger.ksp.symbol.StrataTypes
+import io.github.nakulov.strata.dagger.ksp.symbol.hasAnnotation
 
 private const val STACK_SUFFIX = "Stack"
 
 // Стеки, у которых есть экраны, и основной — всегда. Порядок — по имени: созданный код не зависит от порядка модулей в
 // classpath.
-internal fun createAppStacks(screens: Set<IndexedScreen>): List<AppStack> {
+internal fun createAppStacks(resolver: Resolver, screens: Set<IndexedScreen>): List<AppStack> {
     val screensByStack = screens.groupBy { screen ->
         val entry = screen.routeEntry
         entry.stack
@@ -18,15 +23,21 @@ internal fun createAppStacks(screens: Set<IndexedScreen>): List<AppStack> {
     val shortNames = stacks.map { stack -> createShortName(stack) }
     return stacks.map { stack ->
         val shortName = createShortName(stack)
+        val screenModules = screensByStack[stack].orEmpty()
+            .map { screen -> screen.module }
+            .sorted()
         AppStack(
             stack = stack,
             name = shortName.takeIf { _ -> shortNames.count { name -> name == shortName } == 1 }
                 ?: createLongName(stack),
-            modules = screensByStack[stack].orEmpty()
-                .map { screen -> screen.module }
-                .sorted(),
+            modules = findStackModules(resolver, stack) + screenModules,
         )
     }
+}
+
+private fun findStackModules(resolver: Resolver, stack: ClassName): List<ClassName> {
+    val declaration = requireNotNull(resolver.getClassDeclarationByName(stack.canonicalName))
+    return listOf(getStackModulesName(stack)).filter { _ -> declaration.hasAnnotation(StrataTypes.STACK_MODULES) }
 }
 
 // Имя всегда кончается на Stack: по нему созданный код исключают из покрытия.

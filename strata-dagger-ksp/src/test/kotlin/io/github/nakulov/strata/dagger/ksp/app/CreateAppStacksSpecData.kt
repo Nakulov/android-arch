@@ -2,22 +2,39 @@ package io.github.nakulov.strata.dagger.ksp.app
 
 import io.github.nakulov.strata.dagger.ksp.VIEW_MODEL_CODE
 
-// Стек с общим объектом: экран SearchRoute объявлен в нём.
+// Стек с общим объектом и internal-модулем: экран SearchRoute объявлен в нём.
 const val STACK_LIBRARY_CODE = """
 package search
 
+import dagger.Module
+import dagger.Provides
 import io.github.nakulov.strata.dagger.entry.*
 import io.github.nakulov.strata.dagger.stack.*
 import javax.inject.Inject
 
+@StackModules(TitleModule::class)
 interface FilterStack : Stack
 
+@Module
+internal object TitleModule {
+    @Provides
+    fun provideTitle(): String = "title"
+}
+
 @StackScope
-class FilterSession @Inject constructor(lifecycle: StackLifecycle)
+class FilterSession @Inject constructor(lifecycle: StackLifecycle, val title: String)
 
 @ScreenEntry(stack = FilterStack::class)
 internal val searchEntry = createScreenEntry<SearchRoute, SearchView, SearchViewModel>()
 $VIEW_MODEL_CODE"""
+
+const val STACK_MODULES_CODE = """package search
+
+import dagger.Module
+
+@Module(includes = [TitleModule::class])
+public object FilterStackModules
+"""
 
 const val TWO_STACKS_MODULE_CODE = """@file:OptIn(StrataDaggerGeneratedApi::class)
 
@@ -37,6 +54,7 @@ import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import kotlin.OptIn
 import kotlin.collections.Set
 import search.FilterStack
+import search.FilterStackModules
 import search.SearchEntryModule
 
 @Module(subcomponents = [
@@ -67,6 +85,7 @@ internal interface MainStackComponent {
 
 @Subcomponent(modules = [
   NoScreensModule::class,
+  FilterStackModules::class,
   TitleEntryModule::class,
   SearchEntryModule::class,
 ])

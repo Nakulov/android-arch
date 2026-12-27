@@ -7,6 +7,7 @@ import com.google.devtools.ksp.processing.KSPLogger
 import com.google.devtools.ksp.processing.Resolver
 import com.google.devtools.ksp.symbol.KSClassDeclaration
 import com.squareup.kotlinpoet.ksp.writeTo
+import io.github.nakulov.strata.dagger.ksp.code.AppStack
 import io.github.nakulov.strata.dagger.ksp.code.StrataNames
 import io.github.nakulov.strata.dagger.ksp.code.createAppFile
 import io.github.nakulov.strata.dagger.ksp.duplicate.Duplicate
@@ -36,7 +37,23 @@ internal class AppGenerator(
         apps: List<KSClassDeclaration>,
         own: IndexedModules,
     ) {
-        if (apps.isEmpty()) return
+        if (options[APP_PLUGIN_OPTION] == MISSING) {
+            // До чтения стеков: без плагина модуль, где объявлен стек, может быть не виден.
+            apps.forEach { app -> logger.error(APP_PLUGIN_MISSING, app) }
+        } else if (apps.isNotEmpty()) {
+            generateApps(
+                resolver,
+                apps,
+                own,
+            )
+        }
+    }
+
+    private fun generateApps(
+        resolver: Resolver,
+        apps: List<KSClassDeclaration>,
+        own: IndexedModules,
+    ) {
         val indexed = indexReader.read(resolver)
         val connected = IndexedModules(
             screens = indexed.screens - own.screens,
@@ -50,6 +67,7 @@ internal class AppGenerator(
             screens = connected.screens + own.screens,
             contracts = connected.contracts + own.contracts,
         )
+        val stacks = createAppStacks(resolver, all.screens)
         apps.groupBy { app -> getPackage(app) }
             .forEach { (packageName, samePackage) ->
                 val error = findError(
@@ -61,9 +79,10 @@ internal class AppGenerator(
                     logger.error(error, samePackage.last())
                 } else if (duplicates.isEmpty()) {
                     generateApp(
-                        samePackage.first(),
-                        packageName,
-                        all,
+                        app = samePackage.first(),
+                        packageName = packageName,
+                        modules = all,
+                        stacks = stacks,
                     )
                 }
             }
@@ -83,22 +102,19 @@ internal class AppGenerator(
         apps: List<KSClassDeclaration>,
     ): String? {
         val existing = resolver.getClassDeclarationByName(name = "$packageName.${StrataNames.APP_MODULE}")
-        return when {
-            options[APP_PLUGIN_OPTION] == MISSING -> APP_PLUGIN_MISSING
-            existing != null || apps.size > 1 -> APP_MODULE_EXISTS
-            else -> null
-        }
+        return APP_MODULE_EXISTS.takeIf { _ -> existing != null || apps.size > 1 }
     }
 
     private fun generateApp(
         app: KSClassDeclaration,
         packageName: String,
         modules: IndexedModules,
+        stacks: List<AppStack>,
     ) {
         // Порядок — по имени: созданный код не зависит от порядка модулей в classpath.
         val file = createAppFile(
             packageName,
-            stacks = createAppStacks(modules.screens),
+            stacks = stacks,
             contractModules = modules.contracts
                 .map { contract -> contract.module }
                 .sorted(),

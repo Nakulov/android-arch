@@ -25,6 +25,10 @@ class CreateAppStacksSpec : BehaviorSpec({
         shouldReturnTest(expected = makeCompiled()) { compiled.outcome }
     }
 
+    shouldReturnTest(expected = STACK_MODULES_CODE, options = TestOptions(name = "модуль с модулями стека")) {
+        library.files["FilterStackModules.kt"]
+    }
+
     given(name = "приложение с двумя стеками и маршрутом в обоих") {
         val app = compileWithLibrary(library, makeTwoStacksApp())
         shouldReturnTest(expected = makeCompiled(), options = TestOptions(name = "собирается с Dagger")) {

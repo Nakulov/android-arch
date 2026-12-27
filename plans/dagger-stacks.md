@@ -124,8 +124,8 @@
   - [x] Задача 7: Два стека в работающем графе
   - [x] Приёмка
 - PR 6: у стека свои модули Dagger
-  - [ ] Задача 8: `@StackModules`
-  - [ ] Приёмка
+  - [x] Задача 8: `@StackModules`
+  - [x] Приёмка
 - PR 7: экран и его контейнер — в одном стеке
   - [ ] Задача 9: Ошибка про контейнер в другом стеке
   - [ ] Приёмка
@@ -2343,7 +2343,7 @@ fun getFilterStack(): StackFactory<FilterStack>
 - Изменить: `strata-dagger-ksp/src/test/kotlin/io/github/nakulov/strata/dagger/ksp/app/CreateAppStacksSpec.kt`, `CreateAppStacksSpecData.kt` — стек с `internal`-модулем
 - Изменить: `strata-dagger/README.md` — модули стека
 
-- [ ] 1. Падающий тест: `internal`-модуль стека доходит до приложения; `@StackModules` не на стеке — ошибка; без модулей собирается
+- [x] 1. Падающий тест: `internal`-модуль стека доходит до приложения; `@StackModules` не на стеке — ошибка; без модулей собирается
 
 `StackModulesEntriesSpec.kt`:
 ```kotlin
@@ -2466,8 +2466,8 @@ fun makeNotStack(): List<String> {
    TitleEntryModule::class,
 ```
 
-- [ ] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests '*CreateAppStacksSpec*' --tests '*StackModulesEntriesSpec*'` — падает на проверке «модуль со стеком собирается»: аннотации `StackModules` ещё нет, вместо собранного модуля — ошибка компиляции
-- [ ] 3. Аннотация `StackModules.kt`
+- [x] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests '*CreateAppStacksSpec*' --tests '*StackModulesEntriesSpec*'` — падает на проверке «модуль со стеком собирается»: аннотации `StackModules` ещё нет, вместо собранного модуля — ошибка компиляции
+- [x] 3. Аннотация `StackModules.kt`
 ```kotlin
 package io.github.nakulov.strata.dagger.stack
 
@@ -2495,7 +2495,7 @@ public annotation class StackModules(
 )
 ```
 
-- [ ] 4. Код процессора
+- [x] 4. Код процессора
 
 `StrataTypes.kt`:
 ```diff
@@ -2765,7 +2765,7 @@ internal class StackModulesEntries(
 +            unresolvedStacks.associateWith { _ -> UNRESOLVED_STACK }
 ```
 
-- [ ] 5. README `strata-dagger`
+- [x] 5. README `strata-dagger`
 ```diff
  | База, HTTP-клиент, всё общее для экранов          | `modules` компонента приложения                         |
 +| Нужна экранам одного стека                        | `@StackModules` на этом стеке                           |
@@ -2801,14 +2801,14 @@ interface FilterStack : Stack
 +  ошибки не будет. Объект, один на всё приложение, помечают `@Singleton`.
 ```
 
-- [ ] 6. Запустить `./gradlew :strata-dagger:updateKotlinAbi` — `BUILD SUCCESSFUL`; в `api/*/strata-dagger.api` появился `StackModules`
-- [ ] 7. Запустить `./gradlew :strata-dagger-ksp:test --tests '*CreateAppStacksSpec*' --tests '*StackModulesEntriesSpec*' --tests '*AppGeneratorSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 8. Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
-- [ ] 9. Коммит — «У стека свои модули Dagger»
+- [x] 6. Запустить `./gradlew :strata-dagger:updateKotlinAbi` — `BUILD SUCCESSFUL`; в `api/*/strata-dagger.api` появился `StackModules`
+- [x] 7. Запустить `./gradlew :strata-dagger-ksp:test --tests '*CreateAppStacksSpec*' --tests '*StackModulesEntriesSpec*' --tests '*AppGeneratorSpec*'` — `BUILD SUCCESSFUL`
+- [x] 8. Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
+- [x] 9. Коммит — «У стека свои модули Dagger»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
-- [ ] `internal`-модуль стека из подключённого модуля доходит до приложения: `CreateAppStacksSpec`
+- [x] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
+- [x] `internal`-модуль стека из подключённого модуля доходит до приложения: `CreateAppStacksSpec`
 
 ## PR 7: экран и его контейнер — в одном стеке
 **Объём:** указатель и проверка в `strata-dagger-ksp`; 14 файлов
