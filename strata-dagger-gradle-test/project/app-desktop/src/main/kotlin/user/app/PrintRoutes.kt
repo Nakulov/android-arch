@@ -20,7 +20,8 @@ internal fun printRoutes(routes: RoutesComponent) {
 }
 
 private fun printScreens(prefix: String, screens: Set<ScreenFactory<*>>) {
-    screens.mapNotNull { factory -> factory.routeClass.simpleName }
+    screens.map { factory -> factory.routeClass }
+        .mapNotNull { routeClass -> routeClass.simpleName }
         .sorted()
         .forEach { route -> println(message = "$prefix: $route") }
 }
