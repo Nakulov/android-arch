@@ -28,14 +28,6 @@ class FilterSession @Inject constructor(lifecycle: StackLifecycle, val title: St
 internal val searchEntry = createScreenEntry<SearchRoute, SearchView, SearchViewModel>()
 $VIEW_MODEL_CODE"""
 
-const val STACK_MODULES_CODE = """package search
-
-import dagger.Module
-
-@Module(includes = [TitleModule::class])
-public object FilterStackModules
-"""
-
 const val TWO_STACKS_MODULE_CODE = """@file:OptIn(StrataDaggerGeneratedApi::class)
 
 package app

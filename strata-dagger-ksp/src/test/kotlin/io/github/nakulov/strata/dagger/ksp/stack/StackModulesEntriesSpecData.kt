@@ -20,6 +20,14 @@ import io.github.nakulov.strata.dagger.stack.*
 interface FilterStack : Stack
 """
 
+const val STACK_MODULES_CODE = """package search
+
+import dagger.Module
+
+@Module(includes = [TitleModule::class])
+public object FilterStackModules
+"""
+
 fun makeNotStack(): List<String> {
     return listOf(
         COMPILATION_ERROR,
