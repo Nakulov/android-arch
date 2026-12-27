@@ -31,6 +31,11 @@ sealed interface SearchRoute : Route {
     @SerialName("lost")
     data object Lost : SearchRoute
 
+    // Экрана у маршрута нет ни в одном стеке.
+    @Serializable
+    @SerialName("undeclared")
+    data object Undeclared : SearchRoute
+
     @Serializable
     @SerialName("results")
     data class Results(

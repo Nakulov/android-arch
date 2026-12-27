@@ -68,6 +68,9 @@ import io.github.nakulov.strata.dagger.stack.StackLifecycle
 import io.github.nakulov.strata.dagger.stack.StackScope
 import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import kotlin.OptIn
+import kotlin.String
+import kotlin.collections.List
+import kotlin.collections.Map
 import kotlin.collections.Set
 import search.SearchEntryModule
 
@@ -75,8 +78,13 @@ import search.SearchEntryModule
   MainStackComponent::class,
 ])
 internal object StrataAppModule {
+  private val stacksByRoute: Map<String, List<String>> = mapOf(
+        "app.HistoryRoute" to listOf("MainStack"),
+        "search.SearchRoute" to listOf("MainStack"),
+      )
+
   @Provides
-  public fun provideMainStack(components: MainStackComponent.Factory): StackFactory<MainStack> = StackFactory(MainStack::class) { lifecycle -> components.create(lifecycle).screens() }
+  public fun provideMainStack(components: MainStackComponent.Factory): StackFactory<MainStack> = StackFactory(MainStack::class, stacksByRoute) { lifecycle -> components.create(lifecycle).screens() }
 }
 
 @Subcomponent(modules = [
@@ -111,6 +119,9 @@ import io.github.nakulov.strata.dagger.stack.StackLifecycle
 import io.github.nakulov.strata.dagger.stack.StackScope
 import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import kotlin.OptIn
+import kotlin.String
+import kotlin.collections.List
+import kotlin.collections.Map
 import kotlin.collections.Set
 import orders.CreateHiddenContractModule
 import orders.CreateOrdersContractModule
@@ -126,8 +137,10 @@ import orders.CreateOrdersContractModule
   ],
 )
 internal object StrataAppModule {
+  private val stacksByRoute: Map<String, List<String>> = emptyMap()
+
   @Provides
-  public fun provideMainStack(components: MainStackComponent.Factory): StackFactory<MainStack> = StackFactory(MainStack::class) { lifecycle -> components.create(lifecycle).screens() }
+  public fun provideMainStack(components: MainStackComponent.Factory): StackFactory<MainStack> = StackFactory(MainStack::class, stacksByRoute) { lifecycle -> components.create(lifecycle).screens() }
 }
 
 @Subcomponent(modules = [
