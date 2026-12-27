@@ -11,6 +11,8 @@ import io.mockk.mockk
 import io.mockk.slot
 import io.mockk.verifySequence
 
+private const val ORDER_ID = 5L
+
 class PaymentSessionSpec : BehaviorSpec({
     isolationMode = IsolationMode.InstancePerRoot
 
@@ -20,7 +22,7 @@ class PaymentSessionSpec : BehaviorSpec({
         justRun { onClose(capture(closeAction)) }
     }
     val gateway = mockk<PaymentGateway> {
-        every { openSession() } returns sessionId
+        every { createSession() } returns sessionId
         justRun { pay(any(), any()) }
         justRun { closeSession(any()) }
     }
@@ -28,11 +30,11 @@ class PaymentSessionSpec : BehaviorSpec({
 
     given(name = "заказ оплачен") {
         `when` {
-            session.pay(orderId = 5)
+            session.pay(ORDER_ID)
             then {
                 verifySequence {
-                    gateway.openSession()
-                    gateway.pay(sessionId, orderId = 5)
+                    gateway.createSession()
+                    gateway.pay(sessionId, ORDER_ID)
                 }
             }
         }
@@ -43,7 +45,7 @@ class PaymentSessionSpec : BehaviorSpec({
             closeAction.captured()
             then {
                 verifySequence {
-                    gateway.openSession()
+                    gateway.createSession()
                     gateway.closeSession(sessionId)
                 }
             }

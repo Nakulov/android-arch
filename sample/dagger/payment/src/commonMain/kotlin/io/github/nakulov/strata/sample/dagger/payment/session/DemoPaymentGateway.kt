@@ -15,7 +15,7 @@ internal class DemoPaymentGateway
     private val lastSessionId = MutableStateFlow(value = 0L)
     private val openSessionIds = MutableStateFlow<Set<Long>>(emptySet())
 
-    override fun openSession(): Long {
+    override fun createSession(): Long {
         val sessionId = lastSessionId.updateAndGet { last -> last + 1 }
         openSessionIds.update { opened -> opened + sessionId }
         return sessionId

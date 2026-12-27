@@ -12,7 +12,7 @@ internal class PaymentSession
     lifecycle: StackLifecycle,
 ) {
 
-    val id: Long = gateway.openSession()
+    val id: Long = gateway.createSession()
 
     init {
         lifecycle.onClose { gateway.closeSession(id) }
