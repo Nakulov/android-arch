@@ -70,7 +70,9 @@ import kotlin.OptIn
 import kotlin.collections.Set
 import search.SearchEntryModule
 
-@Module(subcomponents = [MainStackComponent::class])
+@Module(subcomponents = [
+  MainStackComponent::class,
+])
 internal object StrataAppModule {
   @Provides
   public fun provideMainStack(components: MainStackComponent.Factory): StackFactory<MainStack> = StackFactory(MainStack::class) { lifecycle -> components.create(lifecycle).screens() }
@@ -113,7 +115,9 @@ import orders.CreateHiddenContractModule
 import orders.CreateOrdersContractModule
 
 @Module(
-  subcomponents = [MainStackComponent::class],
+  subcomponents = [
+    MainStackComponent::class,
+  ],
   includes = [
     CreateItemContractModule::class,
     CreateHiddenContractModule::class,

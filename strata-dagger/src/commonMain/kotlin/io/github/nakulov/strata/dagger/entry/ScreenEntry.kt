@@ -1,5 +1,7 @@
 package io.github.nakulov.strata.dagger.entry
 
+import io.github.nakulov.strata.dagger.stack.MainStack
+import io.github.nakulov.strata.dagger.stack.Stack
 import kotlin.reflect.KClass
 
 /**
@@ -24,9 +26,12 @@ import kotlin.reflect.KClass
  *
  * @property modules модули Dagger, которые нужны только этому экрану; могут быть `internal`; по умолчанию своих модулей
  * у экрана нет
+ * @property stack стек, в котором открывается экран; по умолчанию основной. Один маршрут можно объявить в нескольких
+ * стеках, по одному объявлению на стек
  */
 @Target(AnnotationTarget.PROPERTY)
 @Retention(AnnotationRetention.BINARY)
 public annotation class ScreenEntry(
     val modules: Array<KClass<*>> = [],
+    val stack: KClass<out Stack> = MainStack::class,
 )
