@@ -47,10 +47,12 @@ private fun createShortName(stack: ClassName): String {
         .removeSuffix(STACK_SUFFIX) + STACK_SUFFIX
 }
 
-// Два стека с одним коротким именем в разных пакетах: имя — из полного.
+// Два стека с одним коротким именем: имя — из полного. Суффикс остаётся: в одном пакете Filter и FilterStack
+// отличаются только им.
 private fun createLongName(stack: ClassName): String {
     val packageName = stack.packageName
     val prefix = packageName.split(".")
         .joinToString(separator = "") { word -> word.replaceFirstChar { char -> char.uppercase() } }
-    return prefix + createShortName(stack)
+    val names = stack.simpleNames
+    return prefix + names.joinToString(separator = "") + STACK_SUFFIX
 }

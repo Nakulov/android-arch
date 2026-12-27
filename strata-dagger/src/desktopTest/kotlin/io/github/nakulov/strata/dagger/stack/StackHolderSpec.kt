@@ -10,17 +10,14 @@ import io.kotest.core.spec.style.BehaviorSpec
 import io.mockk.mockk
 import io.mockk.verifySequence
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.test.StandardTestDispatcher
-import kotlinx.coroutines.test.resetMain
-import kotlinx.coroutines.test.setMain
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.yield
 
-@OptIn(StrataDaggerGeneratedApi::class, ExperimentalCoroutinesApi::class)
+// Main настоящий, из kotlinx-coroutines-swing: у тестового Main.immediate тоже ставит задачу в очередь, и замену Main
+// на Main.immediate спека бы не заметила.
+@OptIn(StrataDaggerGeneratedApi::class)
 class StackHolderSpec : BehaviorSpec({
     isolationMode = IsolationMode.InstancePerRoot
-    val dispatcher = StandardTestDispatcher()
-    Dispatchers.setMain(dispatcher)
-    afterSpec { Dispatchers.resetMain() }
 
     val probe = mockk<PartsProbe>(relaxUnitFun = true)
     val lifecycle = StackLifecycle()
@@ -31,10 +28,12 @@ class StackHolderSpec : BehaviorSpec({
         lifecycle.onClose { probe.onReleased(SHARED_OBJECT_PART) }
         store.put(key = "stack", viewModel = StackHolder(stack = mockk(), lifecycle))
         `when` {
-            store.clear()
-            probe.onReleased(SCREENS_PART)
-            dispatcher.scheduler
-                .runCurrent()
+            withContext(Dispatchers.Main) {
+                store.clear()
+                probe.onReleased(SCREENS_PART)
+                // Пропускает вперёд задачи, которые уже ждут главного потока.
+                yield()
+            }
             then {
                 verifySequence {
                     probe.onReleased(SCREENS_PART)

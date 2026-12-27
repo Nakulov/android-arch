@@ -15,7 +15,7 @@ const val ROUTER_PART = "Router"
 
 fun makeResultsHolder(probe: PartsProbe, logger: StrataNavigationLogger): NavigationHolder {
     val stack = makeAppComponent(probe).getMainStack()
-        .getOrCreate(owner = createStackOwner())
+        .getOrCreate(createStackOwner())
     return testNavigationHolder(
         stack.screens,
         SearchRoute.Home,

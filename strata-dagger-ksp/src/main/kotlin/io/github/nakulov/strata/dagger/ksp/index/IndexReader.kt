@@ -11,6 +11,8 @@ import io.github.nakulov.strata.dagger.ksp.route.RouteEntry
 import io.github.nakulov.strata.dagger.ksp.symbol.findAnnotation
 import io.github.nakulov.strata.dagger.ksp.symbol.getArgument
 
+private const val PACKAGE_SEPARATOR = "."
+
 // Находит экраны и контракты по указателям подключённых модулей.
 internal class IndexReader {
 
@@ -55,8 +57,8 @@ internal class IndexReader {
 
     // Имя записал createIndexFile: вложенный класс отделён от внешнего знаком $.
     private fun parseContainer(name: String): ClassName {
-        val packageName = name.substringBeforeLast(delimiter = ".", missingDelimiterValue = "")
-        val simpleNames = name.substringAfterLast(delimiter = ".")
+        val packageName = name.substringBeforeLast(PACKAGE_SEPARATOR, missingDelimiterValue = "")
+        val simpleNames = name.substringAfterLast(PACKAGE_SEPARATOR)
             .split("$")
         return ClassName(packageName, simpleNames)
     }

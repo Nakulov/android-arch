@@ -58,8 +58,8 @@ import search.SearchEntryModule
 ])
 internal object StrataAppModule {
   private val stacksByRoute: Map<String, List<String>> = mapOf(
-        "app.TitleRoute" to listOf("FilterStack"),
-        "search.SearchRoute" to listOf("MainStack", "FilterStack"),
+        "app.TitleRoute" to listOf("search.FilterStack"),
+        "search.SearchRoute" to listOf("io.github.nakulov.strata.dagger.stack.MainStack", "search.FilterStack"),
       )
 
   @Provides
@@ -99,6 +99,120 @@ internal interface FilterStackComponent {
   }
 }
 """
+
+const val NESTED_STACK_MODULE_CODE = """@file:OptIn(StrataDaggerGeneratedApi::class)
+
+package app
+
+import dagger.BindsInstance
+import dagger.Module
+import dagger.Provides
+import dagger.Subcomponent
+import io.github.nakulov.strata.dagger.StrataDaggerGeneratedApi
+import io.github.nakulov.strata.dagger.stack.MainStack
+import io.github.nakulov.strata.dagger.stack.NoScreensModule
+import io.github.nakulov.strata.dagger.stack.StackFactory
+import io.github.nakulov.strata.dagger.stack.StackLifecycle
+import io.github.nakulov.strata.dagger.stack.StackScope
+import io.github.nakulov.strata.navigation.screen.ScreenFactory
+import kotlin.OptIn
+import kotlin.String
+import kotlin.collections.List
+import kotlin.collections.Map
+import kotlin.collections.Set
+
+@Module(subcomponents = [
+  SearchStacksFilterStackComponent::class,
+  MainStackComponent::class,
+])
+internal object StrataAppModule {
+  private val stacksByRoute: Map<String, List<String>> = mapOf(
+        "app.TitleRoute" to listOf("app.SearchStacks.Filter"),
+      )
+
+  @Provides
+  public fun provideSearchStacksFilterStack(components: SearchStacksFilterStackComponent.Factory): StackFactory<SearchStacks.Filter> = StackFactory(SearchStacks.Filter::class, stacksByRoute) { lifecycle -> components.create(lifecycle).screens() }
+
+  @Provides
+  public fun provideMainStack(components: MainStackComponent.Factory): StackFactory<MainStack> = StackFactory(MainStack::class, stacksByRoute) { lifecycle -> components.create(lifecycle).screens() }
+}
+
+@Subcomponent(modules = [
+  NoScreensModule::class,
+  SearchStacksFilterModules::class,
+  TitleEntryModule::class,
+])
+@StackScope
+internal interface SearchStacksFilterStackComponent {
+  public fun screens(): Set<ScreenFactory<*>>
+
+  @Subcomponent.Factory
+  public interface Factory {
+    public fun create(@BindsInstance lifecycle: StackLifecycle): SearchStacksFilterStackComponent
+  }
+}
+
+@Subcomponent(modules = [
+  NoScreensModule::class,
+])
+@StackScope
+internal interface MainStackComponent {
+  public fun screens(): Set<ScreenFactory<*>>
+
+  @Subcomponent.Factory
+  public interface Factory {
+    public fun create(@BindsInstance lifecycle: StackLifecycle): MainStackComponent
+  }
+}
+"""
+
+// Строку для TitleView отдаёт только модуль стека: без него приложение не собралось бы.
+fun makeNestedStackApp(): String {
+    return makeStacksApp(
+        functions = "fun getFilterStack(): StackFactory<SearchStacks.Filter>",
+        code = """
+        object SearchStacks {
+            @StackModules(TitleModule::class)
+            interface Filter : Stack
+        }
+
+        @dagger.Module
+        internal object TitleModule {
+            @dagger.Provides
+            fun provideTitle(): String = "title"
+        }
+
+        class TitleView @Inject constructor(val title: String) :
+            StrataView<SearchViewState, NoEvents, NoActions>() {
+            @Composable
+            override fun Content(state: SearchViewState, actions: NoActions) = Unit
+        }
+        object TitleRoute : Route
+
+        @ScreenEntry(stack = SearchStacks.Filter::class)
+        internal val titleEntry = createScreenEntry<TitleRoute, TitleView, SearchViewModel>()
+        $VIEW_MODEL_CODE""",
+    )
+}
+
+fun makeSuffixStacksApp(): String {
+    return makeStacksApp(
+        functions = """
+            fun getFilter(): StackFactory<Filter>
+            fun getFilterStack(): StackFactory<FilterStack>
+        """,
+        code = """
+        interface Filter : Stack
+        interface FilterStack : Stack
+
+        @ScreenEntry(stack = Filter::class)
+        internal val shortEntry = createScreenEntry<SearchRoute, SearchView, SearchViewModel>()
+
+        @ScreenEntry(stack = FilterStack::class)
+        internal val longEntry = createScreenEntry<SearchRoute, SearchView, SearchViewModel>()
+        $VIEW_MODEL_CODE""",
+    )
+}
 
 fun makeTwoStacksApp(): String {
     return makeStacksApp(

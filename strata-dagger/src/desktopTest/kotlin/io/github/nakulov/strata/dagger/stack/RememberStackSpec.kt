@@ -24,18 +24,13 @@ import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verifySequence
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.test.StandardTestDispatcher
-import kotlinx.coroutines.test.resetMain
-import kotlinx.coroutines.test.setMain
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.yield
 
-@OptIn(ExperimentalTestApi::class, ExperimentalCoroutinesApi::class)
+// Main настоящий, как в StackHolderSpec: подписчики onClose ждут следующей задачи главного потока, как в приложении.
+@OptIn(ExperimentalTestApi::class)
 class RememberStackSpec : BehaviorSpec({
     isolationMode = IsolationMode.InstancePerRoot
-    // Standard, а не Unconfined: подписчики onClose ждут следующей задачи главного потока, как в приложении.
-    val dispatcher = StandardTestDispatcher()
-    Dispatchers.setMain(dispatcher)
-    afterSpec { Dispatchers.resetMain() }
 
     val probe = mockk<PartsProbe>(relaxUnitFun = true)
     val component = makeAppComponent(probe)
@@ -63,21 +58,17 @@ class RememberStackSpec : BehaviorSpec({
 
     given(name = "окно с общим объектом закрыто") {
         `when` {
-            runComposeUiTest {
-                setContent {
-                    if (isOpen.value) {
-                        StackWindow(owner, component)
-                    }
-                }
-                waitForIdle()
-                isOpen.value = false
-                waitForIdle()
-                runOnIdle {
+            // Как у окна desktop: в одной задаче главного потока оно очищает хранилище, а затем убирает содержимое.
+            // Здесь содержимое убирает конец runComposeUiTest.
+            withContext(Dispatchers.Main) {
+                runComposeUiTest {
+                    setContent { StackWindow(owner, component) }
+                    waitForIdle()
                     owner.viewModelStore
                         .clear()
                 }
-                dispatcher.scheduler
-                    .runCurrent()
+                // Пропускает вперёд задачи, которые уже ждут главного потока.
+                yield()
             }
             then {
                 verifySequence {
@@ -103,11 +94,8 @@ class RememberStackSpec : BehaviorSpec({
                 waitForIdle()
                 isOpen.value = true
                 waitForIdle()
-                // Открытое содержимое не даёт runComposeUiTest закончиться: планировщик у него общий с Main.
                 isOpen.value = false
                 waitForIdle()
-                dispatcher.scheduler
-                    .runCurrent()
             }
             then {
                 // Общий объект один и не закрыт. ViewModel экрана навигация отпускает вместе с содержимым: это не

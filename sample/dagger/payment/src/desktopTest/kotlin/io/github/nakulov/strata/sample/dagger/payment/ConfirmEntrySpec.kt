@@ -79,6 +79,7 @@ class ConfirmEntrySpec : BehaviorSpec({
                 setContent { StrataNavHost(holder) }
                 runOnIdle { holder.execute(NavigationCommand.Push(route = ConfirmRoute(orderId = MUG_ORDER_ID))) }
                 waitForIdle()
+                onNodeWithText(MUG_TEXT).assertExists()
                 onNodeWithText(BACK_TEXT).performClick()
                 waitForIdle()
                 then {

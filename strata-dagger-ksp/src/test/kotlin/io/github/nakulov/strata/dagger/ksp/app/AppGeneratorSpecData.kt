@@ -79,8 +79,8 @@ import search.SearchEntryModule
 ])
 internal object StrataAppModule {
   private val stacksByRoute: Map<String, List<String>> = mapOf(
-        "app.HistoryRoute" to listOf("MainStack"),
-        "search.SearchRoute" to listOf("MainStack"),
+        "app.HistoryRoute" to listOf("io.github.nakulov.strata.dagger.stack.MainStack"),
+        "search.SearchRoute" to listOf("io.github.nakulov.strata.dagger.stack.MainStack"),
       )
 
   @Provides

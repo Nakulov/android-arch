@@ -20,9 +20,9 @@ class PaymentAppSpec : BehaviorSpec({
 
     val component = DaggerAppComponent.create()
     val firstPayment = createWindowOwner()
-    val shop: @Composable () -> Unit = { ShopApp(component) }
-    val payment: @Composable () -> Unit = { PaymentApp(component) }
-    val windows = mutableStateMapOf(createWindowOwner() to shop, firstPayment to payment)
+    val shopAction: @Composable () -> Unit = { ShopApp(component) }
+    val paymentAction: @Composable () -> Unit = { PaymentApp(component) }
+    val windows = mutableStateMapOf(createWindowOwner() to shopAction, firstPayment to paymentAction)
 
     given(name = "заказ из окна магазина оплачен в кассе") {
         `when` {
@@ -49,7 +49,7 @@ class PaymentAppSpec : BehaviorSpec({
                 setContent { TestWindows(windows) }
                 orderKettle()
                 onNodeWithText(FIRST_SESSION_TEXT).assertExists()
-                runOnIdle { windows[createWindowOwner()] = payment }
+                runOnIdle { windows[createWindowOwner()] = paymentAction }
                 onNodeWithText(SECOND_SESSION_TEXT).assertExists()
                 runOnIdle { windows -= firstPayment }
                 runOnIdle {
