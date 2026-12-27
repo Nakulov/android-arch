@@ -181,6 +181,10 @@ public final class io/github/nakulov/strata/dagger/stack/StackLifecycle {
 	public final fun onClose (Lkotlin/jvm/functions/Function0;)V
 }
 
+public abstract interface annotation class io/github/nakulov/strata/dagger/stack/StackModules : java/lang/annotation/Annotation {
+	public abstract fun modules ()[Ljava/lang/Class;
+}
+
 public abstract interface annotation class io/github/nakulov/strata/dagger/stack/StackScope : java/lang/annotation/Annotation {
 }
 

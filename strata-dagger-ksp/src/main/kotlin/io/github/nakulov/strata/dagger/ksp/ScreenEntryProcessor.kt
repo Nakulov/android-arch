@@ -21,11 +21,13 @@ import io.github.nakulov.strata.dagger.ksp.entry.ScreenEntryReader
 import io.github.nakulov.strata.dagger.ksp.forgotten.ForgottenClasses
 import io.github.nakulov.strata.dagger.ksp.index.IndexedModules
 import io.github.nakulov.strata.dagger.ksp.index.IndexedScreen
+import io.github.nakulov.strata.dagger.ksp.stack.StackModulesEntries
 import io.github.nakulov.strata.dagger.ksp.symbol.StrataTypes
 
 private const val STRATA_APP = "io.github.nakulov.strata.dagger.app.StrataApp"
 private const val UNRESOLVED_ENTRY = "Тип в объявлении экрана не найден, поэтому StrataAppModule не создан"
 private const val UNRESOLVED_CONTRACT = "Тип контракта не найден, поэтому StrataAppModule не создан"
+private const val UNRESOLVED_STACK = "Модуль из @StackModules не найден, поэтому StrataAppModule не создан"
 
 internal class ScreenEntryProcessor(
     private val codeGenerator: CodeGenerator,
@@ -46,6 +48,7 @@ internal class ScreenEntryProcessor(
         logger,
         ownDeclarations,
     )
+    private val stackModulesEntries = StackModulesEntries(codeGenerator, logger)
     private val ownScreens = mutableSetOf<IndexedScreen>()
     private var areEntriesRead = false
 
@@ -61,9 +64,12 @@ internal class ScreenEntryProcessor(
     override fun process(resolver: Resolver): List<KSAnnotated> {
         processEntries(resolver)
         contractEntries.processNew(resolver)
+        stackModulesEntries.processNew(resolver)
         val unresolvedContracts = contractEntries.unresolved
+        val unresolvedStacks = stackModulesEntries.unresolved
         val unresolved = unresolvedEntries.associateWith { _ -> UNRESOLVED_ENTRY } +
-            unresolvedContracts.associateWith { _ -> UNRESOLVED_CONTRACT }
+            unresolvedContracts.associateWith { _ -> UNRESOLVED_CONTRACT } +
+            unresolvedStacks.associateWith { _ -> UNRESOLVED_STACK }
         ownDeclarations.updateDuplicates(resolver)
         areEntriesRead = unresolvedEntries.isEmpty()
         if (areEntriesRead) {

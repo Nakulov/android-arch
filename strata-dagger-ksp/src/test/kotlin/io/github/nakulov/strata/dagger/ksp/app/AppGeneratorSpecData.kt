@@ -295,6 +295,14 @@ fun makeMissingContractApp(): String {
     )
 }
 
+fun makeMissingStackModuleApp(): String {
+    return makeAppCode(
+        code = """@StackModules(MissingModule::class)
+        interface FilterStack : Stack
+        """,
+    )
+}
+
 fun makeMissingPluginOptions(): Map<String, String> {
     return mapOf("strata.dagger.appPlugin" to "missing")
 }
@@ -318,6 +326,14 @@ fun makeMissingContractError(): List<String> {
     return listOf(
         COMPILATION_ERROR,
         "Source1.kt:18: Тип контракта не найден, поэтому StrataAppModule не создан",
+        APP_MODULE_UNRESOLVED_TEXT,
+    )
+}
+
+fun makeMissingStackModule(): List<String> {
+    return listOf(
+        COMPILATION_ERROR,
+        "Source1.kt:25: Модуль из @StackModules не найден, поэтому StrataAppModule не создан",
         APP_MODULE_UNRESOLVED_TEXT,
     )
 }

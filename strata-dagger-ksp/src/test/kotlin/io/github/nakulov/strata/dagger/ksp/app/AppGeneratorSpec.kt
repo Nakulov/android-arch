@@ -203,6 +203,11 @@ class AppGeneratorSpec : BehaviorSpec({
             arg2 = compileEntry(SCREEN_CODE, makeMissingContractApp()),
             arg3 = makeMissingContractError(),
         ),
+        case(
+            arg1 = "модуль из @StackModules не найден",
+            arg2 = compileEntry(SCREEN_CODE, makeMissingStackModuleApp()),
+            arg3 = makeMissingStackModule(),
+        ),
     ) { _, compiled, expected ->
         shouldReturnTest(expected) { compiled.outcome }
     }
