@@ -134,7 +134,7 @@
   - [x] Задача 11: Ошибки стека при сборке приложения
   - [x] Приёмка
 - PR 9: при запуске понятно, почему экрана нет в стеке
-  - [ ] Задача 12: Свой текст ошибки у `Screens`
+  - [x] Задача 12: Свой текст ошибки у `Screens`
   - [ ] Задача 13: Текст со стеком экрана
   - [ ] Приёмка
 - PR 10: стеки работают в проекте пользователя
@@ -3725,7 +3725,7 @@ internal fun findHiddenStacks(resolver: Resolver, stacks: List<AppStack>): List<
 
 Новый код: параметра ещё нет, спека на старом коде не компилируется, красного прогона нет. Прежний текст без пояснения проверяет готовый случай спеки.
 
-- [ ] 1. Тест: текст даёт тот, кто собрал экраны
+- [x] 1. Тест: текст даёт тот, кто собрал экраны
 
 `ScreensSpec.kt`:
 ```diff
@@ -3754,7 +3754,7 @@ internal fun findHiddenStacks(resolver: Resolver, stacks: List<AppStack>): List<
 +
 ```
 
-- [ ] 2. Минимальный код, `Screens.kt`:
+- [x] 2. Минимальный код, `Screens.kt`:
 ```diff
   * @param factories описания экранов, по одному на класс маршрута
 + * @param missingMessageFunction текст ошибки для маршрута, экрана которого здесь нет; по умолчанию текст называет
@@ -3774,10 +3774,10 @@ internal fun findHiddenStacks(resolver: Resolver, stacks: List<AppStack>): List<
      }
 ```
 
-- [ ] 3. Запустить `./gradlew :strata-navigation:updateKotlinAbi` — `BUILD SUCCESSFUL`; в `api/*/strata-navigation.api` у конструктора `Screens` появился второй параметр
-- [ ] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ScreensSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — «Screens принимает свой текст ошибки»
+- [x] 3. Запустить `./gradlew :strata-navigation:updateKotlinAbi` — `BUILD SUCCESSFUL`; в `api/*/strata-navigation.api` у конструктора `Screens` появился второй параметр
+- [x] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ScreensSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — «Screens принимает свой текст ошибки»
 
 ### Задача 13: Текст со стеком экрана
 - Создать: `strata-dagger/src/commonMain/kotlin/io/github/nakulov/strata/dagger/stack/MissingRoute.kt` — текст ошибки; вход: `createMessage(route: Route): String`

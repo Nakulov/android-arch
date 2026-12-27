@@ -32,10 +32,13 @@ private const val UNDECLARED_RESULT = "Результат не объявлен 
  * ```
  *
  * @param factories описания экранов, по одному на класс маршрута
+ * @param missingMessageFunction текст ошибки для маршрута, экрана которого здесь нет; по умолчанию текст называет
+ * только маршрут
  * @throws IllegalArgumentException если класс маршрута повторяется
  */
 public class Screens(
     factories: Set<ScreenFactory<*>>,
+    private val missingMessageFunction: ((Route) -> String)? = null,
 ) {
 
     internal val serializersModule: SerializersModule
@@ -58,7 +61,9 @@ public class Screens(
     }
 
     internal fun requireFactory(route: Route): ScreenFactory<*> {
-        return checkNotNull(factoryByRoute[route::class]) { UNREGISTERED_ROUTE + route::class.simpleName }
+        return checkNotNull(factoryByRoute[route::class]) {
+            missingMessageFunction?.invoke(route) ?: (UNREGISTERED_ROUTE + route::class.simpleName)
+        }
     }
 
     internal fun findStacks(route: Route): List<Route>? {
