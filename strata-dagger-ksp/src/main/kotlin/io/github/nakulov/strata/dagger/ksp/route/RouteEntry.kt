@@ -8,6 +8,10 @@ import io.github.nakulov.strata.dagger.ksp.duplicate.DeclaredKind
 internal data class RouteEntry(
     val route: ClassName,
     val entry: String,
+    val stack: ClassName,
+    // ViewModel контейнера: своя, если экран сам контейнер, и та, данные которой экрану нужны.
+    val ownContainer: ClassName? = null,
+    val parentContainer: ClassName? = null,
 ) {
 
     val declared: Declared
@@ -15,5 +19,6 @@ internal data class RouteEntry(
             kind = DeclaredKind.ROUTE,
             name = route.canonicalName,
             entry = entry,
+            stack = stack,
         )
 }

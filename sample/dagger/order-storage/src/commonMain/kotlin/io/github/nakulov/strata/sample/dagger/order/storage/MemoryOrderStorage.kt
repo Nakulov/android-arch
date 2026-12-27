@@ -1,6 +1,7 @@
 package io.github.nakulov.strata.sample.dagger.order.storage
 
 import io.github.nakulov.strata.sample.dagger.order.storage.api.OrderStorage
+import io.github.nakulov.strata.sample.dagger.order.storage.api.model.NewOrderModel
 import io.github.nakulov.strata.sample.dagger.order.storage.api.model.OrderModel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -23,7 +24,30 @@ class MemoryOrderStorage
         return orders.asStateFlow()
     }
 
-    override fun addOrder(order: OrderModel) {
-        orders.update { saved -> saved + order }
+    override fun addOrder(order: NewOrderModel) {
+        orders.update { saved -> saved + createOrder(order, id = saved.size + 1L) }
+    }
+
+    override fun markPaid(orderId: Long) {
+        orders.update { saved ->
+            saved.map { order ->
+                if (order.id == orderId) {
+                    order.copy(isPaid = true)
+                } else {
+                    order
+                }
+            }
+        }
+    }
+
+    // Заказы не удаляются, поэтому номер — место в списке.
+    private fun createOrder(order: NewOrderModel, id: Long): OrderModel {
+        return OrderModel(
+            id = id,
+            productName = order.productName,
+            quantity = order.quantity,
+            delivery = order.delivery,
+            isPaid = false,
+        )
     }
 }

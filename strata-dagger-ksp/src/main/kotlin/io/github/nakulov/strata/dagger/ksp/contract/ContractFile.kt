@@ -12,7 +12,7 @@ import io.github.nakulov.strata.dagger.ksp.code.createIncludingModule
 // Публичный модуль видит приложение, а контракт отдаёт внутренний: тип контракта может быть internal.
 internal fun createContractFile(entry: ContractEntryModel, names: ContractNames): FileSpec {
     return FileSpec.builder(names.module)
-        .addType(createIncludingModule(names.module, names.bindings))
+        .addType(createIncludingModule(names.module, listOf(names.bindings)))
         .addType(createContractBindings(entry, names))
         .build()
 }

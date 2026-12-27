@@ -32,7 +32,11 @@ internal class CustomScreenTypesReader(
         if (viewModel.isUnresolved() || router.isUnresolved()) return null
         val viewModelClass = viewModel.expandAlias()
             .declaration as KSClassDeclaration
-        return CustomScreenTypes(viewModel = viewModelClass.toClassName(), router = router.toTypeName())
+        return CustomScreenTypes(
+            viewModel = viewModelClass.toClassName(),
+            router = router.toTypeName(),
+            viewModelAndRouter = listOf(viewModel, router),
+        )
     }
 
     private fun readResult(

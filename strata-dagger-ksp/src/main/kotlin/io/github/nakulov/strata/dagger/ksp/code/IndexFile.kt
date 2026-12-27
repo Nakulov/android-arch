@@ -17,8 +17,18 @@ internal fun createIndexFile(module: ClassName, routeEntry: RouteEntry): FileSpe
         .addMember(MODULE_FORMAT, module)
         .addMember(format = "route = %T::class", routeEntry.route)
         .addMember(ENTRY_FORMAT, routeEntry.entry)
+        .addMember(format = "stack = %T::class", routeEntry.stack)
+        .addMember(format = "ownContainer = %S", getContainerName(routeEntry.ownContainer))
+        .addMember(format = "parentContainer = %S", getContainerName(routeEntry.parentContainer))
         .build()
     return createFile(module, annotation)
+}
+
+// Аннотация не хранит null: нет контейнера — пустая строка. Вложенный класс отделён знаком $: по точкам IndexReader не
+// отличил бы внешний класс от пакета.
+private fun getContainerName(container: ClassName?): String {
+    return container?.reflectionName()
+        .orEmpty()
 }
 
 // Указатель на модуль контракта: contract — полный тип, entry — полное имя функции.

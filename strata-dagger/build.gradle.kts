@@ -22,6 +22,8 @@ kotlin {
         getByName(/* name = */ "desktopTest").dependencies {
             implementation(projects.strataNavigationTest)
             implementation(libs.kotlinx.coroutines.test)
+            // Настоящий Main: у тестового Main.immediate не отличается от Main.
+            implementation(libs.kotlinx.coroutines.swing)
             implementation(libs.compose.foundation)
             implementation(libs.compose.ui.test)
             implementation(compose.desktop.currentOs)

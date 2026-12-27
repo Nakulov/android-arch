@@ -19,6 +19,11 @@ class EntryMistakesSpec : BehaviorSpec({
             arg3 = makePrivateError(),
         ),
         case(
+            arg1 = "стек private",
+            arg2 = makePrivateStackEntry(),
+            arg3 = makePrivateStackError(),
+        ),
+        case(
             arg1 = "у View другое состояние",
             arg2 = makeOtherStateEntry(),
             arg3 = makeOtherStateError(),
@@ -69,6 +74,11 @@ class EntryMistakesSpec : BehaviorSpec({
             arg1 = "private и @ScreenScope на View",
             arg2 = makePrivateScopedEntry(),
             arg3 = makePrivateScopedError(),
+        ),
+        case(
+            arg1 = "@StackScope на View, ViewModel и Router",
+            arg2 = makeStackScopedEntry(),
+            arg3 = makeStackScopedError(),
         ),
         case(
             arg1 = "состояние через typealias",

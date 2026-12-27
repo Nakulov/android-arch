@@ -8,8 +8,8 @@ private const val SEARCH_ENTRY =
 private const val PROMO_ENTRY =
     "@ScreenEntry internal val promoEntry = createScreenEntry<SearchRoute, SearchView, SearchViewModel>()"
 private const val TWICE_TEXT =
-    "Source1.kt:12: Маршрут search.SearchRoute объявлен дважды: search.searchEntry и search.promoEntry. " +
-        "Оставь одно объявление"
+    "Source1.kt:12: Маршрут search.SearchRoute объявлен в MainStack дважды: search.searchEntry и " +
+        "search.promoEntry. Оставь одно объявление"
 
 fun makeTwiceEntries(): String {
     return makeEntries(
@@ -35,8 +35,8 @@ fun makeThriceEntries(): String {
 fun makeThriceError(): List<String> {
     return listOf(
         COMPILATION_ERROR,
-        "Source1.kt:12: Маршрут search.SearchRoute объявлен несколько раз: search.searchEntry, search.promoEntry, " +
-            "search.saleEntry. Оставь одно объявление",
+        "Source1.kt:12: Маршрут search.SearchRoute объявлен в MainStack несколько раз: search.searchEntry, " +
+            "search.promoEntry, search.saleEntry. Оставь одно объявление",
     )
 }
 
@@ -56,7 +56,7 @@ fun makeTwoRepeatsError(): List<String> {
     return listOf(
         COMPILATION_ERROR,
         TWICE_TEXT,
-        "Source1.kt:14: Маршрут search.ItemRoute объявлен дважды: search.itemEntry и search.saleEntry. " +
+        "Source1.kt:14: Маршрут search.ItemRoute объявлен в MainStack дважды: search.itemEntry и search.saleEntry. " +
             "Оставь одно объявление",
     )
 }
@@ -82,8 +82,8 @@ fun makeLateEntries(): String {
 fun makeLateError(): List<String> {
     return listOf(
         COMPILATION_ERROR,
-        "Source1.kt:11: Маршрут search.SearchRoute объявлен дважды: search.searchEntry и search.lateEntry. " +
-            "Оставь одно объявление",
+        "Source1.kt:11: Маршрут search.SearchRoute объявлен в MainStack дважды: search.searchEntry и " +
+            "search.lateEntry. Оставь одно объявление",
     )
 }
 

@@ -4,10 +4,14 @@ import com.google.devtools.ksp.KspExperimental
 import com.google.devtools.ksp.processing.Resolver
 import com.google.devtools.ksp.symbol.KSAnnotation
 import com.google.devtools.ksp.symbol.KSType
+import com.squareup.kotlinpoet.ClassName
 import com.squareup.kotlinpoet.ksp.toClassName
 import io.github.nakulov.strata.dagger.ksp.code.StrataNames
 import io.github.nakulov.strata.dagger.ksp.route.RouteEntry
 import io.github.nakulov.strata.dagger.ksp.symbol.findAnnotation
+import io.github.nakulov.strata.dagger.ksp.symbol.getArgument
+
+private const val PACKAGE_SEPARATOR = "."
 
 // Находит экраны и контракты по указателям подключённых модулей.
 internal class IndexReader {
@@ -29,14 +33,34 @@ internal class IndexReader {
         )
     }
 
-    // Порядок — как в ModuleIndex: модуль, маршрут, имя объявления.
     private fun readScreen(annotation: KSAnnotation): IndexedScreen {
-        val (module, route, entry) = annotation.arguments
-            .map { argument -> argument.value }
-        return IndexedScreen(
-            module = (module as KSType).toClassName(),
-            routeEntry = RouteEntry(route = (route as KSType).toClassName(), entry = entry as String),
+        val routeEntry = RouteEntry(
+            route = readClass(annotation, name = "route"),
+            entry = annotation.getArgument(name = "entry") as String,
+            stack = readClass(annotation, name = "stack"),
+            ownContainer = findContainer(annotation, name = "ownContainer"),
+            parentContainer = findContainer(annotation, name = "parentContainer"),
         )
+        return IndexedScreen(module = readClass(annotation, name = "module"), routeEntry = routeEntry)
+    }
+
+    private fun readClass(annotation: KSAnnotation, name: String): ClassName {
+        return (annotation.getArgument(name) as KSType).toClassName()
+    }
+
+    // Пустая строка в указателе — контейнера нет.
+    private fun findContainer(annotation: KSAnnotation, name: String): ClassName? {
+        val container = annotation.getArgument(name) as String
+        return container.takeIf { value -> value.isNotEmpty() }
+            ?.let { value -> parseContainer(value) }
+    }
+
+    // Имя записал createIndexFile: вложенный класс отделён от внешнего знаком $.
+    private fun parseContainer(name: String): ClassName {
+        val packageName = name.substringBeforeLast(PACKAGE_SEPARATOR, missingDelimiterValue = "")
+        val simpleNames = name.substringAfterLast(PACKAGE_SEPARATOR)
+            .split("$")
+        return ClassName(packageName, simpleNames)
     }
 
     // Порядок — как в ContractIndex: модуль, контракт, имя объявления.

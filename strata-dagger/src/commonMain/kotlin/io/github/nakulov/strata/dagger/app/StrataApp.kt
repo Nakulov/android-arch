@@ -9,7 +9,8 @@ package io.github.nakulov.strata.dagger.app
  * из всех модулей, которые оно видит. Новый экран попадает в приложение без правки компонента. В одном пакете
  * такой компонент один.
  *
- * Экран, собранный руками, кладут в граф через `@Provides @IntoSet` с типом `ScreenFactory<*>`.
+ * Компонент отдаёт [io.github.nakulov.strata.dagger.stack.StackFactory] каждого стека, который приложение открывает
+ * само. Стеки `StrataAppModule` узнаёт из `@ScreenEntry`.
  *
  * ### Пример
  * ```

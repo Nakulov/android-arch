@@ -1,11 +1,15 @@
 package io.github.nakulov.strata.sample.dagger.app.desktop
 
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.runComposeUiTest
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
+import io.github.nakulov.strata.sample.dagger.app.desktop.fixture.TestWindows
+import io.github.nakulov.strata.sample.dagger.app.desktop.fixture.createWindowOwner
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 
@@ -75,6 +79,36 @@ class ShopAppSpec : BehaviorSpec({
                 waitForIdle()
                 then {
                     onNodeWithText(THREE_KETTLES_TEXT).assertExists()
+                }
+            }
+        }
+    }
+
+    given(name = "второе окно открыто, пока в первом оформляют заказ") {
+        val firstShop = createWindowOwner()
+        val shopAction: @Composable () -> Unit = { ShopApp(component) }
+        val windows = mutableStateMapOf(firstShop to shopAction)
+        `when` {
+            runComposeUiTest {
+                setContent { TestWindows(windows) }
+                onNodeWithText(KETTLE_TEXT).performClick()
+                waitForIdle()
+                runOnIdle { windows[createWindowOwner()] = shopAction }
+                onNodeWithText(ORDER_TEXT).performClick()
+                waitForIdle()
+                onNodeWithText(NEXT_TEXT).performClick()
+                waitForIdle()
+                onNodeWithText(FINISH_TEXT).performClick()
+                waitForIdle()
+                onNodeWithText(ORDERED_TEXT).assertExists()
+                // Тексты у окон одни и те же: без первого окна видно, что показывает второе.
+                runOnIdle { windows -= firstShop }
+                onNodeWithText(KETTLE_TEXT).assertExists()
+                onNodeWithText(ORDER_TEXT).assertDoesNotExist()
+                onSection(ORDERS_TITLE).performClick()
+                waitForIdle()
+                then {
+                    onNodeWithText(ONE_KETTLE_TEXT).assertExists()
                 }
             }
         }

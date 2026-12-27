@@ -4,7 +4,8 @@ import io.github.nakulov.strata.dagger.ksp.COMPILATION_ERROR
 import io.github.nakulov.strata.dagger.ksp.VIEW_MODEL_CODE
 
 private const val MODULES_REPEAT_TEXT =
-    "Маршрут search.SearchRoute объявлен дважды: promo.promoEntry и search.searchEntry. Оставь одно объявление"
+    "Маршрут search.SearchRoute объявлен в MainStack дважды: promo.promoEntry и search.searchEntry. " +
+        "Оставь одно объявление"
 
 // Только следствие ненайденного типа, поэтому в ожидаемых ошибках стоит после причины.
 private const val APP_MODULE_UNRESOLVED_TEXT =
@@ -55,6 +56,7 @@ const val APP_MODULE_CODE = """@file:OptIn(StrataDaggerGeneratedApi::class)
 
 package app
 
+import dagger.BindsInstance
 import dagger.Module
 import dagger.Provides
 import dagger.Subcomponent
@@ -62,16 +64,27 @@ import io.github.nakulov.strata.dagger.StrataDaggerGeneratedApi
 import io.github.nakulov.strata.dagger.stack.MainStack
 import io.github.nakulov.strata.dagger.stack.NoScreensModule
 import io.github.nakulov.strata.dagger.stack.StackFactory
-import io.github.nakulov.strata.dagger.stack.StrataStack
+import io.github.nakulov.strata.dagger.stack.StackLifecycle
+import io.github.nakulov.strata.dagger.stack.StackScope
 import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import kotlin.OptIn
+import kotlin.String
+import kotlin.collections.List
+import kotlin.collections.Map
 import kotlin.collections.Set
 import search.SearchEntryModule
 
-@Module(subcomponents = [MainStackComponent::class])
+@Module(subcomponents = [
+  MainStackComponent::class,
+])
 internal object StrataAppModule {
+  private val stacksByRoute: Map<String, List<String>> = mapOf(
+        "app.HistoryRoute" to listOf("io.github.nakulov.strata.dagger.stack.MainStack"),
+        "search.SearchRoute" to listOf("io.github.nakulov.strata.dagger.stack.MainStack"),
+      )
+
   @Provides
-  public fun provideMainStack(components: MainStackComponent.Factory): StackFactory<MainStack> = StackFactory { StrataStack(components.create().screens()) }
+  public fun provideMainStack(components: MainStackComponent.Factory): StackFactory<MainStack> = StackFactory(MainStack::class, stacksByRoute) { lifecycle -> components.create(lifecycle).screens() }
 }
 
 @Subcomponent(modules = [
@@ -79,12 +92,13 @@ internal object StrataAppModule {
   HistoryEntryModule::class,
   SearchEntryModule::class,
 ])
+@StackScope
 internal interface MainStackComponent {
   public fun screens(): Set<ScreenFactory<*>>
 
   @Subcomponent.Factory
   public interface Factory {
-    public fun create(): MainStackComponent
+    public fun create(@BindsInstance lifecycle: StackLifecycle): MainStackComponent
   }
 }
 """
@@ -93,6 +107,7 @@ const val CONTRACTS_APP_MODULE_CODE = """@file:OptIn(StrataDaggerGeneratedApi::c
 
 package app
 
+import dagger.BindsInstance
 import dagger.Module
 import dagger.Provides
 import dagger.Subcomponent
@@ -100,15 +115,21 @@ import io.github.nakulov.strata.dagger.StrataDaggerGeneratedApi
 import io.github.nakulov.strata.dagger.stack.MainStack
 import io.github.nakulov.strata.dagger.stack.NoScreensModule
 import io.github.nakulov.strata.dagger.stack.StackFactory
-import io.github.nakulov.strata.dagger.stack.StrataStack
+import io.github.nakulov.strata.dagger.stack.StackLifecycle
+import io.github.nakulov.strata.dagger.stack.StackScope
 import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import kotlin.OptIn
+import kotlin.String
+import kotlin.collections.List
+import kotlin.collections.Map
 import kotlin.collections.Set
 import orders.CreateHiddenContractModule
 import orders.CreateOrdersContractModule
 
 @Module(
-  subcomponents = [MainStackComponent::class],
+  subcomponents = [
+    MainStackComponent::class,
+  ],
   includes = [
     CreateItemContractModule::class,
     CreateHiddenContractModule::class,
@@ -116,19 +137,22 @@ import orders.CreateOrdersContractModule
   ],
 )
 internal object StrataAppModule {
+  private val stacksByRoute: Map<String, List<String>> = emptyMap()
+
   @Provides
-  public fun provideMainStack(components: MainStackComponent.Factory): StackFactory<MainStack> = StackFactory { StrataStack(components.create().screens()) }
+  public fun provideMainStack(components: MainStackComponent.Factory): StackFactory<MainStack> = StackFactory(MainStack::class, stacksByRoute) { lifecycle -> components.create(lifecycle).screens() }
 }
 
 @Subcomponent(modules = [
   NoScreensModule::class,
 ])
+@StackScope
 internal interface MainStackComponent {
   public fun screens(): Set<ScreenFactory<*>>
 
   @Subcomponent.Factory
   public interface Factory {
-    public fun create(): MainStackComponent
+    public fun create(@BindsInstance lifecycle: StackLifecycle): MainStackComponent
   }
 }
 """
@@ -284,6 +308,14 @@ fun makeMissingContractApp(): String {
     )
 }
 
+fun makeMissingStackModuleApp(): String {
+    return makeAppCode(
+        code = """@StackModules(MissingModule::class)
+        interface FilterStack : Stack
+        """,
+    )
+}
+
 fun makeMissingPluginOptions(): Map<String, String> {
     return mapOf("strata.dagger.appPlugin" to "missing")
 }
@@ -311,6 +343,14 @@ fun makeMissingContractError(): List<String> {
     )
 }
 
+fun makeMissingStackModule(): List<String> {
+    return listOf(
+        COMPILATION_ERROR,
+        "Source1.kt:25: Модуль из @StackModules не найден, поэтому StrataAppModule не создан",
+        APP_MODULE_UNRESOLVED_TEXT,
+    )
+}
+
 fun makeModulesRepeat(): List<String> {
     return listOf(COMPILATION_ERROR, "Source0.kt:8: $MODULES_REPEAT_TEXT")
 }
@@ -328,16 +368,32 @@ fun makeRepeatedRouteApp(): String {
 fun makeRepeatedRoute(): List<String> {
     return listOf(
         COMPILATION_ERROR,
-        "Source0.kt:11: Маршрут search.SearchRoute объявлен дважды: app.homeEntry и search.searchEntry. " +
+        "Source0.kt:11: Маршрут search.SearchRoute объявлен в MainStack дважды: app.homeEntry и search.searchEntry. " +
             "Оставь одно объявление",
+    )
+}
+
+fun makeRepeatedStackApp(): String {
+    return makeBareEntryApp(
+        code = """@ScreenEntry(stack = FilterStack::class)
+        internal val homeEntry = createScreenEntry<SearchRoute, SearchView, SearchViewModel>()
+        """,
+    )
+}
+
+fun makeRepeatedStack(): List<String> {
+    return listOf(
+        COMPILATION_ERROR,
+        "Source0.kt:11: Маршрут search.SearchRoute объявлен в FilterStack дважды: app.homeEntry и " +
+            "search.searchEntry. Оставь одно объявление",
     )
 }
 
 fun makeThreeRepeats(): List<String> {
     return listOf(
         COMPILATION_ERROR,
-        "Source0.kt:11: Маршрут search.SearchRoute объявлен несколько раз: app.homeEntry, promo.promoEntry, " +
-            "search.searchEntry. Оставь одно объявление",
+        "Source0.kt:11: Маршрут search.SearchRoute объявлен в MainStack несколько раз: app.homeEntry, " +
+            "promo.promoEntry, search.searchEntry. Оставь одно объявление",
     )
 }
 
@@ -353,7 +409,7 @@ fun makeOwnRepeatApp(): String {
 fun makeOwnRepeat(): List<String> {
     return listOf(
         COMPILATION_ERROR,
-        "Source0.kt:15: Маршрут app.HistoryRoute объявлен дважды: app.historyEntry и app.recentEntry. " +
+        "Source0.kt:15: Маршрут app.HistoryRoute объявлен в MainStack дважды: app.historyEntry и app.recentEntry. " +
             "Оставь одно объявление",
     )
 }

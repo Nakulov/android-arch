@@ -101,6 +101,13 @@ class AppGeneratorSpec : BehaviorSpec({
             arg5 = makeRepeatedRoute(),
         ),
         case(
+            arg1 = "маршрут объявлен в одном стеке, не основном, в модуле и в приложении",
+            arg2 = compileEntry(SCREEN_CODE, STACK_LIBRARY_CODE),
+            arg3 = makeRepeatedStackApp(),
+            arg4 = emptyMap(),
+            arg5 = makeRepeatedStack(),
+        ),
+        case(
             arg1 = "маршрут объявлен в двух подключённых модулях и в приложении",
             arg2 = promo,
             arg3 = makeRepeatedRouteApp(),
@@ -195,6 +202,11 @@ class AppGeneratorSpec : BehaviorSpec({
             arg1 = "тип контракта не найден",
             arg2 = compileEntry(SCREEN_CODE, makeMissingContractApp()),
             arg3 = makeMissingContractError(),
+        ),
+        case(
+            arg1 = "модуль из @StackModules не найден",
+            arg2 = compileEntry(SCREEN_CODE, makeMissingStackModuleApp()),
+            arg3 = makeMissingStackModule(),
         ),
     ) { _, compiled, expected ->
         shouldReturnTest(expected) { compiled.outcome }

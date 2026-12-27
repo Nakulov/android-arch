@@ -37,6 +37,7 @@ private const val COMMON_ARGUMENTS = 2
 internal class ScreenEntryReader {
 
     private val modulesReader = EntryModulesReader()
+    private val stackReader = EntryStackReader()
     private val contentReaders = mapOf(
         SCREEN_DECLARATION to PartsContentReader(VIEW),
         CUSTOM_SCREEN_DECLARATION to CustomContentReader(StrataTypes.INJECTED_SCREEN),
@@ -57,14 +58,21 @@ internal class ScreenEntryReader {
         val arguments = declaration.arguments
             .map { argument -> requireNotNull(argument.type).resolve() }
         val reading = contentReader.read(arguments.drop(COMMON_ARGUMENTS)) ?: return EntryReading.Unresolved
-        val modules = modulesReader.read(property) ?: return EntryReading.Unresolved
-        val messages = findMessages(property, reading)
+        val modules = modulesReader.read(property)
+        val stack = stackReader.read(property)
+        if (modules == null || stack == null) return EntryReading.Unresolved
+        val messages = findMessages(
+            property,
+            stack,
+            reading,
+        )
         return if (messages.isEmpty()) {
             val entry = createModel(
                 property = property,
                 arguments = arguments,
                 reading = reading,
                 modules = modules,
+                stack = stack.toClassName(),
             )
             EntryReading.Ready(entry = entry)
         } else {
@@ -72,10 +80,19 @@ internal class ScreenEntryReader {
         }
     }
 
-    private fun findMessages(property: KSPropertyDeclaration, reading: ContentReading): List<String> {
+    private fun findMessages(
+        property: KSPropertyDeclaration,
+        stack: KSClassDeclaration,
+        reading: ContentReading,
+    ): List<String> {
         if (property.parentDeclaration != null) return listOf(NOT_SCREEN_ENTRY)
-        val privateMessage = PRIVATE_ENTRY.takeIf { _ -> property.isPrivate() }
-        return listOfNotNull(privateMessage) + reading.messages
+        val stackName = stack.simpleName
+        val ownMessages = listOfNotNull(
+            PRIVATE_ENTRY.takeIf { _ -> property.isPrivate() },
+            "Стек ${stackName.asString()} не может быть private: приложение его не увидит, убери private"
+                .takeIf { _ -> stack.isPrivate() },
+        )
+        return ownMessages + reading.messages
     }
 
     private fun createModel(
@@ -83,16 +100,27 @@ internal class ScreenEntryReader {
         arguments: List<KSType>,
         reading: ContentReading,
         modules: List<ClassName>,
+        stack: ClassName,
     ): ScreenEntryModel {
         val route = arguments.first()
             .expandAlias()
         val name = property.toMemberName()
+        val kind = reading.kind
+        val routeEntry = RouteEntry(
+            route = route.toClassName(),
+            entry = name.canonicalName,
+            stack = stack,
+            ownContainer = reading.content
+                .viewModel
+                .takeIf { _ -> kind is ScreenKind.Container },
+            parentContainer = (kind as? ScreenKind.Nested)?.containerViewModel,
+        )
         return ScreenEntryModel(
             property = name,
             route = route.toTypeName(),
             isResultRoute = (route.declaration as KSClassDeclaration).findSuperClass(RESULT_ROUTE) != null,
-            routeEntry = RouteEntry(route = route.toClassName(), entry = name.canonicalName),
-            kind = reading.kind,
+            routeEntry = routeEntry,
+            kind = kind,
             content = reading.content,
             modules = modules,
             params = arguments[1].toTypeName()

@@ -380,7 +380,8 @@ public abstract class io/github/nakulov/strata/navigation/screen/ScreenFactory {
 
 public final class io/github/nakulov/strata/navigation/screen/Screens {
 	public static final field $stable I
-	public fun <init> (Ljava/util/Set;)V
+	public fun <init> (Ljava/util/Set;Lkotlin/jvm/functions/Function1;)V
+	public synthetic fun <init> (Ljava/util/Set;Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 }
 
 public final class io/github/nakulov/strata/navigation/screen/StackBack : java/lang/Enum {

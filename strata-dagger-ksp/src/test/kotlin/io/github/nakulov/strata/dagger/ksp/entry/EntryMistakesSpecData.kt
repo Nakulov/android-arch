@@ -8,7 +8,8 @@ private const val SCOPED_VIEW_TEXT =
     "Убери @ScreenScope с ScopedView: View переживёт поворот и останется со старыми данными"
 private const val MISMATCH_TEXT = "OtherView не подходит к SearchViewModel"
 private const val STATES_MISMATCH_TEXT = "ItemView не подходит к ItemViewModel: разные состояния"
-private const val ENTRY_PLACE = "Source1.kt:12"
+private const val STACK_SCOPE_REASON = "один объект достался бы всем экранам стека"
+private const val ENTRY_PLACE = "Source1.kt:14"
 private const val GENERATED_STATE = "GeneratedState"
 private const val BASE_STATE = "BaseState"
 private const val CHILD_STATE = "ChildState"
@@ -87,6 +88,20 @@ fun makePrivateEntry(): String {
 
 fun makePrivateError(): List<String> {
     return makeError(PRIVATE_TEXT)
+}
+
+fun makePrivateStackEntry(): String {
+    return makeMistakenEntry(
+        code = """@ScreenEntry(stack = FilterStack::class) internal val searchEntry =
+            createScreenEntry<SearchRoute, SearchView, SearchViewModel>()
+
+        private interface FilterStack : Stack
+        """,
+    )
+}
+
+fun makePrivateStackError(): List<String> {
+    return makeError(text = "Стек FilterStack не может быть private: приложение его не увидит, убери private")
 }
 
 fun makeOtherStateEntry(): String {
@@ -205,6 +220,44 @@ fun makePrivateScopedError(): List<String> {
     )
 }
 
+fun makeStackScopedEntry(): String {
+    return makeEntryCode(
+        code = """@ScreenEntry internal val itemEntry = createScreenEntry<SearchRoute, ItemView, ItemViewModel>()
+
+        @StackScope
+        class ItemView @Inject constructor() : StrataView<SearchViewState, NoEvents, NoActions>() {
+            @Composable
+            override fun Content(state: SearchViewState, actions: NoActions) = Unit
+        }
+
+        @StackScope
+        class ItemRouter @Inject constructor(logger: StrataScreenLogger) :
+            Router<NoNavigation, NoActions>(NoNavigation::class, logger) {
+            override fun onNavigation(news: NoNavigation) = Unit
+        }
+
+        @StackScope
+        class ItemViewModel @Inject constructor() :
+            StrataViewModel<SearchViewState, NoEvents, NoActions, ItemRouter>(
+                features = emptyList(),
+                eventClass = NoEvents::class,
+            ) {
+            override val viewState: StateFlow<SearchViewState> = MutableStateFlow(SearchViewState())
+            override val actions: NoActions = NoActions
+        }
+        """,
+    )
+}
+
+fun makeStackScopedError(): List<String> {
+    return listOf(
+        COMPILATION_ERROR,
+        "$ENTRY_PLACE: Убери @StackScope с ItemView: $STACK_SCOPE_REASON",
+        "$ENTRY_PLACE: Убери @StackScope с ItemViewModel: $STACK_SCOPE_REASON",
+        "$ENTRY_PLACE: Убери @StackScope с ItemRouter: $STACK_SCOPE_REASON",
+    )
+}
+
 fun makeAliasStateEntry(): String {
     return makeOtherPartEntry(
         state = "AliasState",
@@ -281,6 +334,8 @@ private fun makeEntryCode(code: String): String {
         import androidx.compose.runtime.Composable
         import io.github.nakulov.strata.dagger.entry.*
         import io.github.nakulov.strata.dagger.scope.ScreenScope
+        import io.github.nakulov.strata.dagger.stack.*
+        import io.github.nakulov.strata.screen.log.StrataScreenLogger
         import io.github.nakulov.strata.screen.news.*
         import io.github.nakulov.strata.screen.view.*
         import io.github.nakulov.strata.screen.viewmodel.StrataViewModel

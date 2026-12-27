@@ -152,12 +152,15 @@ import dagger.Component
 import io.github.nakulov.strata.dagger.app.StrataApp
 import io.github.nakulov.strata.dagger.stack.MainStack
 import io.github.nakulov.strata.dagger.stack.StackFactory
+import user.shared.SuggestStack
 
 @StrataApp
 @Component(modules = [StrataAppModule::class], dependencies = [SessionComponent::class])
 interface AppComponent {
 
     fun getMainStack(): StackFactory<MainStack>
+
+    fun getSuggestStack(): StackFactory<SuggestStack>
 }
 """
 
@@ -169,7 +172,9 @@ import user.history.api.HistoryContract
 @Component(modules = [StrataAppModule::class], dependencies = [SessionComponent::class])
 internal interface RoutesComponent {
 
-    fun getStackComponents(): MainStackComponent.Factory
+    fun getMainComponents(): MainStackComponent.Factory
+
+    fun getSuggestComponents(): SuggestStackComponent.Factory
 
     fun getHistoryContract(): HistoryContract
 }
@@ -177,29 +182,17 @@ internal interface RoutesComponent {
 
 private const val SESSION_MAIN_CODE = """package user.app
 
-import io.github.nakulov.strata.navigation.contract.createRoute
-
 fun main() {
     val session = DaggerSessionComponent.create()
-    DaggerAppComponent.builder()
+    val component = DaggerAppComponent.builder()
         .sessionComponent(session)
         .build()
-        .getMainStack()
-        .create()
-        .screens
+    component.getMainStack()
+        .getOrCreate(AppOwner())
     val routes = DaggerRoutesComponent.builder()
         .sessionComponent(session)
         .build()
-    routes.getStackComponents()
-        .create()
-        .screens()
-        .map { factory -> factory.routeClass }
-        .mapNotNull { routeClass -> routeClass.simpleName }
-        .sorted()
-        .forEach { route -> println("route: " + route) }
-    val contractRoute = routes.getHistoryContract()
-        .createRoute()
-    println("contract: " + contractRoute)
+    printRoutes(routes)
 }
 """
 
@@ -233,12 +226,14 @@ internal fun makeAppsBuild(): UserBuild {
             "HistoryEntryModule::class,",
             "HomeEntryModule::class,",
             "SearchEntryModule::class,",
+            "SuggestEntryModule::class,",
         ),
         desktopRoutes = listOf(
             HISTORY_ROUTE,
             HOME_ROUTE,
             SEARCH_ROUTE,
         ),
+        suggestRoutes = listOf(SEARCH_ROUTE),
         contractRoutes = listOf(HISTORY_ROUTE),
     )
 }
@@ -265,8 +260,14 @@ internal fun makeDesktopBuild(vararg routes: String): UserBuild {
         outcomes = listOf(SUCCESS),
         androidModules = emptyList(),
         desktopRoutes = routes.toList(),
+        suggestRoutes = listOf(SEARCH_ROUTE),
         contractRoutes = listOf(HISTORY_ROUTE),
     )
+}
+
+// Экран ушёл из основного стека в SuggestStack: чистой сборки для этого не нужно.
+internal fun makeMovedScreenBuild(): UserBuild {
+    return makeHomeBuild().copy(suggestRoutes = listOf(RECENT_ROUTE, SEARCH_ROUTE))
 }
 
 internal fun makeNoAndroidBuild(): UserBuild {
@@ -274,13 +275,14 @@ internal fun makeNoAndroidBuild(): UserBuild {
         outcomes = listOf(SUCCESS),
         androidModules = emptyList(),
         desktopRoutes = emptyList(),
+        suggestRoutes = emptyList(),
         contractRoutes = emptyList(),
     )
 }
 
 fun makeAppPluginMissing(): List<String> {
     return listOf(
-        "user/app/AppComponent.kt:10: @StrataApp — только в модуле приложения: подключи к нему плагин " +
+        "user/app/AppComponent.kt:11: @StrataApp — только в модуле приложения: подключи к нему плагин " +
             "io.github.nakulov.strata.dagger.app",
     )
 }
@@ -296,6 +298,11 @@ fun makeAddedScreen(): Map<String, String?> {
 
 fun makeChangedRoute(): Map<String, String?> {
     return mapOf(FILTER_ENTRY_PATH to makeFilterEntry(RECENT_ROUTE))
+}
+
+fun makeMovedScreen(): Map<String, String?> {
+    val entry = makeFilterEntry(RECENT_ROUTE, annotation = "@ScreenEntry(stack = user.shared.SuggestStack::class)")
+    return mapOf(FILTER_ENTRY_PATH to entry)
 }
 
 fun makeDeletedEntry(): Map<String, String?> {
@@ -393,6 +400,7 @@ internal fun makeReplacedContractBuild(): UserBuild {
             HOME_ROUTE,
             SEARCH_ROUTE,
         ),
+        suggestRoutes = listOf(SEARCH_ROUTE),
         contractRoutes = listOf(element = "ArchiveRoute"),
     )
 }
@@ -444,7 +452,7 @@ data object $route : Route
 """
 }
 
-private fun makeFilterEntry(route: String): String {
+private fun makeFilterEntry(route: String, annotation: String = "@ScreenEntry"): String {
     return """package user.search
 
 import io.github.nakulov.strata.dagger.entry.ScreenEntry
@@ -453,7 +461,7 @@ import user.search.filter.router.$route
 import user.search.filter.viewmodel.FilterViewModel
 import user.shared.PlainView
 
-@ScreenEntry
+$annotation
 internal val filterEntry = createScreenEntry<$route, PlainView, FilterViewModel>()
 """
 }
