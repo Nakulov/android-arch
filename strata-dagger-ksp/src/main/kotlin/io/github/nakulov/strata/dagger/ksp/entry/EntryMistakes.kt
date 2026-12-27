@@ -13,11 +13,16 @@ internal class EntryMistakes {
         types: ScreenTypes,
     ): List<String> {
         val differences = findDifferences(types.view, types.viewModel)
+        val parts = listOf(
+            view,
+            viewModel,
+            types.router,
+        )
         return listOfNotNull(
             "${view.getShortName()} не подходит к ${viewModel.getShortName()}: ${differences.joinToString()}"
                 .takeIf { _ -> differences.isNotEmpty() },
             findScopedViewMessage(view),
-        )
+        ) + findStackScopeMessages(parts)
     }
 
     private fun findDifferences(view: PartTypes, viewModel: PartTypes): List<String> {

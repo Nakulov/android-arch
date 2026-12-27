@@ -1,5 +1,6 @@
 package io.github.nakulov.strata.dagger.ksp.entry
 
+import com.google.devtools.ksp.symbol.KSType
 import com.squareup.kotlinpoet.ClassName
 import com.squareup.kotlinpoet.TypeName
 
@@ -7,4 +8,5 @@ import com.squareup.kotlinpoet.TypeName
 internal data class CustomScreenTypes(
     val viewModel: ClassName,
     val router: TypeName,
+    val viewModelAndRouter: List<KSType>,
 )

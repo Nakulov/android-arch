@@ -13,16 +13,17 @@ import io.github.nakulov.strata.dagger.ksp.symbol.isInjected
 // Находит ошибки в своём классе экрана. Типы частей сверяет компилятор: их связывает InjectedScreen.
 internal class CustomScreenMistakes {
 
-    fun find(screen: KSType): List<String> {
+    fun find(screen: KSType, viewModelAndRouter: List<KSType>): List<String> {
         val name = screen.getShortName()
         val screenClass = screen.declaration as KSClassDeclaration
+        val view = findView(screenClass)
         return listOfNotNull(
             "Добавь @Inject конструктору $name: экран создаёт Dagger"
                 .takeIf { _ -> !screenClass.isInjected() },
             "Убери @ScreenScope с $name: экран переживёт поворот вместе со старой View"
                 .takeIf { _ -> screenClass.hasAnnotation(StrataTypes.SCREEN_SCOPE) },
-            findView(screenClass)?.let { view -> findScopedViewMessage(view) },
-        )
+            view?.let { type -> findScopedViewMessage(type) },
+        ) + findStackScopeMessages(parts = listOfNotNull(screen, view) + viewModelAndRouter)
     }
 
     // InjectedScreen знает только StrataView<…>. Сам класс View виден в частях, которые экран просит у Dagger.

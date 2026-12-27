@@ -64,22 +64,25 @@ internal class AppGenerator(
             contracts = connected.contracts + own.contracts,
         )
         val stacks = createAppStacks(resolver, all.screens)
-        // Контейнер ищут среди экранов всего приложения: в стеке экрана его мог объявить другой модуль.
-        val strayMessages = findStrayScreens(all.routeEntries).map { stray -> stray.message }
-        val messages = findAppDuplicates(connected, own) + strayMessages
+        val stackMessages = findStackMessages(
+            resolver,
+            all,
+            stacks,
+        )
+        val messages = findAppDuplicates(connected, own) + stackMessages
         // Исходников подключённых модулей здесь нет, поэтому ошибка — на компоненте. Компонентов несколько — на первом:
         // причина одна.
         messages.forEach { message -> logger.error(message, apps.first()) }
         apps.groupBy { app -> getPackage(app) }
             .forEach { (packageName, samePackage) ->
-                val error = findError(
-                    resolver,
-                    packageName,
-                    samePackage,
+                val errors = findErrors(
+                    resolver = resolver,
+                    packageName = packageName,
+                    apps = samePackage,
+                    stacks = stacks,
                 )
-                if (error != null) {
-                    logger.error(error, samePackage.last())
-                } else if (messages.isEmpty()) {
+                errors.forEach { error -> logger.error(error, samePackage.last()) }
+                if (errors.isEmpty() && messages.isEmpty()) {
                     generateApp(
                         app = samePackage.first(),
                         packageName = packageName,
@@ -99,13 +102,40 @@ internal class AppGenerator(
             .map { duplicate -> duplicate.message }
     }
 
-    private fun findError(
+    private fun findStackMessages(
+        resolver: Resolver,
+        all: IndexedModules,
+        stacks: List<AppStack>,
+    ): List<String> {
+        val hiddenMessages = findHiddenStacks(resolver, stacks).map { stack ->
+            "Стек ${stack.simpleName} — internal в подключённом модуле: приложение его не увидит, убери internal"
+        }
+        // Контейнер ищут среди экранов всего приложения: в стеке экрана его мог объявить другой модуль.
+        val strayMessages = findStrayScreens(all.routeEntries).map { stray -> stray.message }
+        return hiddenMessages + strayMessages
+    }
+
+    private fun findErrors(
         resolver: Resolver,
         packageName: String,
         apps: List<KSClassDeclaration>,
-    ): String? {
+        stacks: List<AppStack>,
+    ): List<String> {
         val existing = resolver.getClassDeclarationByName(name = "$packageName.${StrataNames.APP_MODULE}")
-        return APP_MODULE_EXISTS.takeIf { _ -> existing != null || apps.size > 1 }
+        return if (existing != null || apps.size > 1) {
+            listOf(APP_MODULE_EXISTS)
+        } else {
+            findEmptyStackMessages(apps.first(), stacks)
+        }
+    }
+
+    private fun findEmptyStackMessages(app: KSClassDeclaration, stacks: List<AppStack>): List<String> {
+        val known = stacks.map { stack -> stack.stack }
+            .toSet()
+        return findEmptyStacks(app, known).map { stack ->
+            val name = stack.simpleName
+            "В $name нет экранов: добавь @ScreenEntry(stack = $name::class) или подключи модуль с ними"
+        }
     }
 
     private fun generateApp(

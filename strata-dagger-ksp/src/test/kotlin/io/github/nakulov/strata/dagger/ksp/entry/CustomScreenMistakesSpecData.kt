@@ -4,7 +4,7 @@ import io.github.nakulov.strata.dagger.ksp.COMPILATION_ERROR
 import io.github.nakulov.strata.dagger.ksp.VIEW_MODEL_CODE
 
 // Первая строка кода случая в makeScreenCode.
-private const val ENTRY_PLACE = "Source1.kt:12"
+private const val ENTRY_PLACE = "Source1.kt:13"
 private const val NO_INJECT_ERROR = "$ENTRY_PLACE: Добавь @Inject конструктору SearchScreen: экран создаёт Dagger"
 private const val SCOPED_SCREEN_ERROR =
     "$ENTRY_PLACE: Убери @ScreenScope с SearchScreen: экран переживёт поворот вместе со старой View"
@@ -58,6 +58,20 @@ fun makeScopedViewScreenError(): List<String> {
     )
 }
 
+fun makeStackScopedScreen(): String {
+    return makeScreenCode(
+        code = """$ENTRY
+        @StackScope class SearchScreen @Inject constructor($PARTS) : $BASE""",
+    )
+}
+
+fun makeStackScopedScreenError(): List<String> {
+    return listOf(
+        COMPILATION_ERROR,
+        "$ENTRY_PLACE: Убери @StackScope с SearchScreen: один объект достался бы всем экранам стека",
+    )
+}
+
 fun makeMistakenScreen(): String {
     return makeScreenCode(
         code = """@ScreenEntry private val searchEntry = createCustomScreenEntry<SearchRoute, SearchScreen>()
@@ -93,7 +107,7 @@ fun makeNoPartsScreen(): String {
 fun makeNoPartsScreenError(): List<String> {
     return listOf(
         COMPILATION_ERROR,
-        "Source1.kt:20: [Dagger/MissingBinding] search.PartsHolder cannot be provided without an @Inject constructor " +
+        "Source1.kt:21: [Dagger/MissingBinding] search.PartsHolder cannot be provided without an @Inject constructor " +
             "or an @Provides-annotated method.",
     )
 }
@@ -107,6 +121,7 @@ private fun makeScreenCode(code: String): String {
         import io.github.nakulov.strata.dagger.entry.*
         import io.github.nakulov.strata.dagger.scope.ScreenScope
         import io.github.nakulov.strata.dagger.screen.*
+        import io.github.nakulov.strata.dagger.stack.*
         import io.github.nakulov.strata.screen.news.*
         import io.github.nakulov.strata.screen.view.*
         import io.github.nakulov.strata.screen.viewmodel.StrataViewModel

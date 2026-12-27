@@ -61,7 +61,11 @@ internal class ScreenEntryReader {
         val modules = modulesReader.read(property)
         val stack = stackReader.read(property)
         if (modules == null || stack == null) return EntryReading.Unresolved
-        val messages = findMessages(property, reading)
+        val messages = findMessages(
+            property,
+            stack,
+            reading,
+        )
         return if (messages.isEmpty()) {
             val entry = createModel(
                 property = property,
@@ -76,10 +80,19 @@ internal class ScreenEntryReader {
         }
     }
 
-    private fun findMessages(property: KSPropertyDeclaration, reading: ContentReading): List<String> {
+    private fun findMessages(
+        property: KSPropertyDeclaration,
+        stack: KSClassDeclaration,
+        reading: ContentReading,
+    ): List<String> {
         if (property.parentDeclaration != null) return listOf(NOT_SCREEN_ENTRY)
-        val privateMessage = PRIVATE_ENTRY.takeIf { _ -> property.isPrivate() }
-        return listOfNotNull(privateMessage) + reading.messages
+        val stackName = stack.simpleName
+        val ownMessages = listOfNotNull(
+            PRIVATE_ENTRY.takeIf { _ -> property.isPrivate() },
+            "Стек ${stackName.asString()} не может быть private: приложение его не увидит, убери private"
+                .takeIf { _ -> stack.isPrivate() },
+        )
+        return ownMessages + reading.messages
     }
 
     private fun createModel(
