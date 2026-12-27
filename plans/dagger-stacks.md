@@ -144,7 +144,7 @@
   - [x] Задача 15: Номер и оплата заказа
   - [x] Приёмка
 - PR 12: заказ оплачивается в сеансе кассы
-  - [ ] Задача 16: Модуль, стек и сеанс оплаты
+  - [x] Задача 16: Модуль, стек и сеанс оплаты
   - [ ] Задача 17: Оплата заказа в сеансе
   - [ ] Приёмка
 - PR 13: у кассы есть экран оплаты
@@ -4718,7 +4718,7 @@ interface OrderStorage {
 - Создать: `session/PaymentSession.kt` — сеанс, один на стек; вход: `id`, `pay(orderId)`
 - Создать: тесты `session/DemoPaymentGatewaySpec.kt`, `session/PaymentSessionSpec.kt` — номера сеансов, закрытие вместе со стеком
 
-- [ ] 1. Модуль
+- [x] 1. Модуль
 
 `settings.gradle.kts`:
 ```diff
@@ -4765,7 +4765,7 @@ standards {
 }
 ```
 
-- [ ] 2. Тесты: у сеансов разные номера, в закрытом сеансе оплаты нет; сеанс закрывается вместе со стеком
+- [x] 2. Тесты: у сеансов разные номера, в закрытом сеансе оплаты нет; сеанс закрывается вместе со стеком
 
 `DemoPaymentGatewaySpec.kt`:
 ```kotlin
@@ -4864,7 +4864,7 @@ class PaymentSessionSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 3. Код
+- [x] 3. Код
 
 `PaymentGateway.kt`:
 ```kotlin
@@ -4974,9 +4974,9 @@ import io.github.nakulov.strata.sample.dagger.payment.session.PaymentGatewayModu
 interface PaymentStack : Stack
 ```
 
-- [ ] 4. Запустить `./gradlew :sample:dagger:payment:desktopTest --tests '*DemoPaymentGatewaySpec*' --tests '*PaymentSessionSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :sample:dagger:payment:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — «У кассы свой стек и сеанс оплаты»
+- [x] 4. Запустить `./gradlew :sample:dagger:payment:desktopTest --tests '*DemoPaymentGatewaySpec*' --tests '*PaymentSessionSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :sample:dagger:payment:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — «У кассы свой стек и сеанс оплаты»
 
 ### Задача 17: Оплата заказа в сеансе
 - Создать: `confirm/feature/confirm/ConfirmActor.kt`, `confirm/feature/confirm/ConfirmFeature.kt` — оплата одного заказа; вход: `ConfirmAction.Observe`, `Pay`, `Close`
