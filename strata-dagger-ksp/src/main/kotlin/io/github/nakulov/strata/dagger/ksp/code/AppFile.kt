@@ -45,9 +45,9 @@ private fun createAppModule(component: ClassName, contractModules: List<ClassNam
         .addParameter(EntryNames.COMPONENTS, component.nestedClass(EntryNames.FACTORY))
         .returns(stackFactory)
         .addStatement(
-            format = "return·%T·{·%T(${EntryNames.COMPONENTS}.${EntryNames.CREATE}().$SCREENS())·}",
+            format = "return·%T(%T::class)·{·${EntryNames.COMPONENTS}.${EntryNames.CREATE}().$SCREENS()·}",
             StrataNames.stackFactory,
-            StrataNames.strataStack,
+            StrataNames.mainStack,
         )
         .build()
     return TypeSpec.objectBuilder(StrataNames.APP_MODULE)

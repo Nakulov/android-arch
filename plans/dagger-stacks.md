@@ -110,8 +110,8 @@
   - [x] Задача 1: Экран только через `@ScreenEntry`
   - [x] Приёмка
 - PR 2: стек хранит Activity или окно
-  - [ ] Задача 2: `getOrCreate` и `rememberStack`
-  - [ ] Приёмка
+  - [x] Задача 2: `getOrCreate` и `rememberStack`
+  - [x] Приёмка
 - PR 3: общий объект живёт вместе со стеком
   - [ ] Задача 3: `StackLifecycle`
   - [ ] Задача 4: `@StackScope` и закрытие после экранов
@@ -338,7 +338,7 @@ class HomeViewModel
 
 Новый код: `getOrCreate` на старом коде не компилируется, красного прогона нет.
 
-- [ ] 1. Тесты: тот же владелец — тот же стек, другой владелец — новый; `rememberStack` отдаёт стек своего окна, а вне окна — ошибка с подсказкой; текст созданного кода
+- [x] 1. Тесты: тот же владелец — тот же стек, другой владелец — новый; `rememberStack` отдаёт стек своего окна, а вне окна — ошибка с подсказкой; текст созданного кода
 
 `CreateStackOwner.kt`:
 ```kotlin
@@ -492,7 +492,7 @@ class RememberStackSpec : BehaviorSpec({
 +  public fun provideMainStack(components: MainStackComponent.Factory): StackFactory<MainStack> = StackFactory(MainStack::class) { components.create().screens() }
 ```
 
-- [ ] 2. Код библиотеки
+- [x] 2. Код библиотеки
 
 `Stack.kt`:
 ```kotlin
@@ -674,7 +674,7 @@ public fun rememberStack(factory: StackFactory<*>): StrataStack {
          )
 ```
 
-- [ ] 3. Перевести на новый способ магазин и проект пользователя
+- [x] 3. Перевести на новый способ магазин и проект пользователя
 
 `LaunchActivity.kt`:
 ```diff
@@ -730,7 +730,7 @@ class AppOwner : ViewModelStoreOwner {
 +        .getOrCreate(AppOwner())
 ```
 
-- [ ] 4. README `strata-dagger`
+- [x] 4. README `strata-dagger`
 ````diff
 -Каждый `create()` даёт новый стек, поэтому его экраны хранят. В Activity:
 +Стек хранит его владелец — Activity или окно: повторный вызов отдаёт тот же стек, поворот его не меняет. В Activity:
@@ -761,16 +761,16 @@ class AppOwner : ViewModelStoreOwner {
 +- `getOrCreate` вызывают в главном потоке.
 ````
 
-- [ ] 5. Запустить `./gradlew :strata-dagger:updateKotlinAbi` — `BUILD SUCCESSFUL`; в `api/*/strata-dagger.api` появились `Stack`, `RememberStackKt` и `StackFactory.getOrCreate`, пропал `StackFactory.create`
-- [ ] 6. Запустить `./gradlew :strata-dagger:desktopTest --tests '*StackFactorySpec*' --tests '*RememberStackSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 7. Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check :sample:dagger:app-desktop:check :sample:dagger:app-android:check` — `BUILD SUCCESSFUL`
-- [ ] 8. Коммит — «Стек хранит Activity или окно»
+- [x] 5. Запустить `./gradlew :strata-dagger:updateKotlinAbi` — `BUILD SUCCESSFUL`; в `api/*/strata-dagger.api` появились `Stack`, `RememberStackKt` и `StackFactory.getOrCreate`, пропал `StackFactory.create`
+- [x] 6. Запустить `./gradlew :strata-dagger:desktopTest --tests '*StackFactorySpec*' --tests '*RememberStackSpec*'` — `BUILD SUCCESSFUL`
+- [x] 7. Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check :sample:dagger:app-desktop:check :sample:dagger:app-android:check` — `BUILD SUCCESSFUL`
+- [x] 8. Коммит — «Стек хранит Activity или окно»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check :strata-dagger-gradle-test:check :sample:dagger:app-desktop:check :sample:dagger:app-android:check` — `BUILD SUCCESSFUL`
-- [ ] Два вызова `getOrCreate` у одного владельца дают один стек, у разных — разные: `StackFactorySpec`
-- [ ] `rememberStack` вне окна называет причину: `RememberStackSpec`
-- [ ] Публичного `create()` и конструктора `StrataStack` в `api/*/strata-dagger.api` нет
+- [x] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check :strata-dagger-gradle-test:check :sample:dagger:app-desktop:check :sample:dagger:app-android:check` — `BUILD SUCCESSFUL`
+- [x] Два вызова `getOrCreate` у одного владельца дают один стек, у разных — разные: `StackFactorySpec`
+- [x] `rememberStack` вне окна называет причину: `RememberStackSpec`
+- [x] Публичного `create()` и конструктора `StrataStack` в `api/*/strata-dagger.api` нет
 
 ## PR 3: общий объект живёт вместе со стеком
 **Объём:** `strata-dagger`, компонент стека в `strata-dagger-ksp`, проект пользователя; 18 файлов

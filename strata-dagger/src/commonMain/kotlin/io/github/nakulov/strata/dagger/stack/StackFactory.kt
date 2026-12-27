@@ -1,11 +1,21 @@
 package io.github.nakulov.strata.dagger.stack
 
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.ViewModelStoreOwner
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import io.github.nakulov.strata.dagger.StrataDaggerGeneratedApi
+import io.github.nakulov.strata.navigation.screen.ScreenFactory
+import kotlin.reflect.KClass
+
+private const val STACK_KEY_PREFIX = "strata.dagger.stack."
+
 /**
- * Создаёт стек [STACK]. Фабрику даёт компонент приложения с `@StrataApp`.
+ * Даёт стек [STACK]. Фабрику даёт компонент приложения с `@StrataApp`.
  *
  * ### Как работает
- * Каждый вызов [create] даёт новый стек, поэтому результат хранят: в Activity — через `by lazy`, в `@Composable` —
- * через `remember`.
+ * У Activity или окна стек один. Поворот его не пересоздаёт, а закрытие Activity или окна отпускает. Другое окно
+ * получает свой стек.
  *
  * ### Пример
  * ```
@@ -13,20 +23,41 @@ package io.github.nakulov.strata.dagger.stack
  *
  *     private val screens: Screens by lazy {
  *         appComponent.getMainStack()
- *             .create()
+ *             .getOrCreate(owner = this)
  *             .screens
  *     }
  * }
  * ```
  *
  * @param STACK какой стек создаётся, например [MainStack]
+ * @param stackClass класс стека: по его имени стек находят в хранилище владельца
+ * @param factoriesSupplier создаёт экраны стека; вызывается один раз на стек
  */
-public fun interface StackFactory<STACK> {
+public class StackFactory<STACK : Stack>
+@StrataDaggerGeneratedApi
+public constructor(
+    private val stackClass: KClass<STACK>,
+    private val factoriesSupplier: () -> Set<ScreenFactory<*>>,
+) {
 
     /**
-     * Создаёт новый стек.
+     * Даёт стек владельца [owner]. Первый вызов создаёт стек, следующие возвращают его же.
+     * Вызывается на главном потоке.
      *
+     * @param owner Activity или окно, вместе с которым живёт стек
      * @return стек с готовым набором экранов
      */
-    public fun create(): StrataStack
+    public fun getOrCreate(owner: ViewModelStoreOwner): StrataStack {
+        val factory = viewModelFactory {
+            initializer { createHolder() }
+        }
+        val provider = ViewModelProvider.create(owner, factory)
+        val holder = provider[STACK_KEY_PREFIX + stackClass.qualifiedName, StackHolder::class]
+        return holder.stack
+    }
+
+    private fun createHolder(): StackHolder {
+        val stack = StrataStack(factories = factoriesSupplier())
+        return StackHolder(stack)
+    }
 }
