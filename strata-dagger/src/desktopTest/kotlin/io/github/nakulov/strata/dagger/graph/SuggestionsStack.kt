@@ -1,4 +1,4 @@
-package io.github.nakulov.strata.dagger.graph.suggestions
+package io.github.nakulov.strata.dagger.graph
 
 import io.github.nakulov.strata.dagger.stack.Stack
 

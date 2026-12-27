@@ -3,7 +3,6 @@ package io.github.nakulov.strata.dagger.graph
 import dagger.BindsInstance
 import dagger.Component
 import io.github.nakulov.strata.dagger.app.StrataApp
-import io.github.nakulov.strata.dagger.graph.suggestions.SuggestionsStack
 import io.github.nakulov.strata.dagger.stack.MainStack
 import io.github.nakulov.strata.dagger.stack.StackFactory
 

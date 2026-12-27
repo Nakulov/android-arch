@@ -13,5 +13,9 @@ internal data class Declared(
 
     // Одинаковый ключ у двух объявлений — повтор: один маршрут в разных стеках не повтор.
     val key: Triple<DeclaredKind, String, ClassName?>
-        get() = Triple(kind, name, stack)
+        get() = Triple(
+            kind,
+            name,
+            stack,
+        )
 }
