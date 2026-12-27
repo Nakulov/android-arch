@@ -28,17 +28,17 @@ class StackHolderSpec : BehaviorSpec({
 
     // Подписчик ждёт следующей задачи главного потока: к ней хранилище отпустило и экраны.
     given(name = "хранилище отпустило стек") {
-        lifecycle.onClose { probe.onReleased(FIRST_PART) }
-        store.put(key = "stack", viewModel = StackHolder(stack = mockk(), lifecycle = lifecycle))
+        lifecycle.onClose { probe.onReleased(SHARED_OBJECT_PART) }
+        store.put(key = "stack", viewModel = StackHolder(stack = mockk(), lifecycle))
         `when` {
             store.clear()
-            probe.onReleased(SECOND_PART)
+            probe.onReleased(SCREENS_PART)
             dispatcher.scheduler
                 .runCurrent()
             then {
                 verifySequence {
-                    probe.onReleased(SECOND_PART)
-                    probe.onReleased(FIRST_PART)
+                    probe.onReleased(SCREENS_PART)
+                    probe.onReleased(SHARED_OBJECT_PART)
                 }
             }
         }
