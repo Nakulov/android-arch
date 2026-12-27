@@ -122,7 +122,7 @@
 - PR 5: один маршрут открывается в двух стеках
   - [x] Задача 6: Повтор маршрута ищется внутри стека
   - [x] Задача 7: Два стека в работающем графе
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 6: у стека свои модули Dagger
   - [ ] Задача 8: `@StackModules`
   - [ ] Приёмка
@@ -2326,8 +2326,8 @@ fun getFilterStack(): StackFactory<FilterStack>
 - [x] 6. Коммит — «Один маршрут открывается в двух стеках»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
-- [ ] Два стека собираются со своими экранами, общий объект закрывается после экрана: `CreateAppStacksSpec`, `RememberStackSpec`
+- [x] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
+- [x] Два стека собираются со своими экранами, общий объект закрывается после экрана: `CreateAppStacksSpec`, `RememberStackSpec`
 
 ## PR 6: у стека свои модули Dagger
 **Объём:** `StackModules` в `strata-dagger`, созданный модуль стека в `strata-dagger-ksp`; 16 файлов
