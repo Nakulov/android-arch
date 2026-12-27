@@ -113,9 +113,9 @@
   - [x] Задача 2: `getOrCreate` и `rememberStack`
   - [x] Приёмка
 - PR 3: общий объект живёт вместе со стеком
-  - [ ] Задача 3: `StackLifecycle`
-  - [ ] Задача 4: `@StackScope` и закрытие после экранов
-  - [ ] Приёмка
+  - [x] Задача 3: `StackLifecycle`
+  - [x] Задача 4: `@StackScope` и закрытие после экранов
+  - [x] Приёмка
 - PR 4: экран объявляют в своём стеке
   - [ ] Задача 5: `@ScreenEntry(stack = …)` и компонент на стек
   - [ ] Приёмка
@@ -781,7 +781,7 @@ class AppOwner : ViewModelStoreOwner {
 - Изменить: `strata-dagger/src/desktopTest/kotlin/io/github/nakulov/strata/dagger/graph/PartsProbe.kt` — `onReleased`
 - Изменить: `strata-dagger/api/android/strata-dagger.api`, `strata-dagger/api/desktop/strata-dagger.api` — создаёт команда
 
-- [ ] 1. Тест: два подписчика вызваны по порядку и один раз; подписка на закрытый стек срабатывает сразу; ошибка подписчика не прячется
+- [x] 1. Тест: два подписчика вызваны по порядку и один раз; подписка на закрытый стек срабатывает сразу; ошибка подписчика не прячется
 
 `PartsProbe.kt`:
 ```diff
@@ -858,7 +858,7 @@ class StackLifecycleSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Минимальный код
+- [x] 2. Минимальный код
 
 `StackLifecycle.kt`:
 ```kotlin
@@ -922,10 +922,10 @@ public constructor() {
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :strata-dagger:updateKotlinAbi` — `BUILD SUCCESSFUL`; в `api/*/strata-dagger.api` появился `StackLifecycle`
-- [ ] 4. Запустить `./gradlew :strata-dagger:desktopTest --tests '*StackLifecycleSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — «StackLifecycle сообщает о закрытии стека»
+- [x] 3. Запустить `./gradlew :strata-dagger:updateKotlinAbi` — `BUILD SUCCESSFUL`; в `api/*/strata-dagger.api` появился `StackLifecycle`
+- [x] 4. Запустить `./gradlew :strata-dagger:desktopTest --tests '*StackLifecycleSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — «StackLifecycle сообщает о закрытии стека»
 
 ### Задача 4: `@StackScope` и закрытие после экранов
 - Создать: `strata-dagger/src/commonMain/kotlin/io/github/nakulov/strata/dagger/stack/StackScope.kt` — один объект на стек
@@ -941,7 +941,7 @@ public constructor() {
 
 Новый код: спека передаёт в `StackHolder` второй параметр и на старом коде не компилируется, красного прогона нет.
 
-- [ ] 1. Тесты: подписчик вызван после экранов; текст созданного кода
+- [x] 1. Тесты: подписчик вызван после экранов; текст созданного кода
 
 `StackHolderSpec.kt`:
 ```kotlin
@@ -1014,7 +1014,7 @@ class StackHolderSpec : BehaviorSpec({
 +    public fun create(@BindsInstance lifecycle: StackLifecycle): MainStackComponent
 ```
 
-- [ ] 2. Код библиотеки
+- [x] 2. Код библиотеки
 
 `StackScope.kt`:
 ```kotlin
@@ -1102,7 +1102,7 @@ internal class StackHolder(
 + * объекты разные.
 ```
 
-- [ ] 3. Код процессора
+- [x] 3. Код процессора
 
 `StrataTypes.kt`:
 ```diff
@@ -1143,7 +1143,7 @@ internal class StackHolder(
  }
 ```
 
-- [ ] 4. Проект пользователя: фабрика компонента стека принимает `StackLifecycle`
+- [x] 4. Проект пользователя: фабрика компонента стека принимает `StackLifecycle`
 
 `Main.kt`:
 ```diff
@@ -1179,7 +1179,7 @@ internal class StackHolder(
          .screens()
 ```
 
-- [ ] 5. README `strata-dagger`
+- [x] 5. README `strata-dagger`
 
 В разделе про контейнер:
 ```diff
@@ -1229,14 +1229,14 @@ class SearchSession
 или окна.
 ```
 
-- [ ] 6. Запустить `./gradlew :strata-dagger:updateKotlinAbi` — `BUILD SUCCESSFUL`; в `api/*/strata-dagger.api` появился `StackScope`
-- [ ] 7. Запустить `./gradlew :strata-dagger:desktopTest --tests '*StackHolderSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 8. Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
-- [ ] 9. Коммит — «Общий объект живёт вместе со стеком»
+- [x] 6. Запустить `./gradlew :strata-dagger:updateKotlinAbi` — `BUILD SUCCESSFUL`; в `api/*/strata-dagger.api` появился `StackScope`
+- [x] 7. Запустить `./gradlew :strata-dagger:desktopTest --tests '*StackHolderSpec*'` — `BUILD SUCCESSFUL`
+- [x] 8. Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
+- [x] 9. Коммит — «Общий объект живёт вместе со стеком»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check :strata-dagger-gradle-test:check :sample:dagger:app-desktop:check` — `BUILD SUCCESSFUL`
-- [ ] Подписчик `onClose` вызывается после экранов и один раз: `StackHolderSpec`, `StackLifecycleSpec`
+- [x] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check :strata-dagger-gradle-test:check :sample:dagger:app-desktop:check` — `BUILD SUCCESSFUL`
+- [x] Подписчик `onClose` вызывается после экранов и один раз: `StackHolderSpec`, `StackLifecycleSpec`
 
 ## PR 4: экран объявляют в своём стеке
 **Объём:** `strata-dagger` (аннотации), `strata-dagger-ksp`, исключения покрытия; 20 файлов

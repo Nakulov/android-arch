@@ -16,6 +16,7 @@ import dagger.Provides
 import dagger.Subcomponent
 
 private const val SCREENS = "screens"
+private const val LIFECYCLE = "lifecycle"
 
 // Граф приложения: модуль, который подключает пользователь, и компонент основного стека.
 internal fun createAppFile(
@@ -45,7 +46,8 @@ private fun createAppModule(component: ClassName, contractModules: List<ClassNam
         .addParameter(EntryNames.COMPONENTS, component.nestedClass(EntryNames.FACTORY))
         .returns(stackFactory)
         .addStatement(
-            format = "return·%T(%T::class)·{·${EntryNames.COMPONENTS}.${EntryNames.CREATE}().$SCREENS()·}",
+            format = "return·%T(%T::class)·{·$LIFECYCLE·->·" +
+                "${EntryNames.COMPONENTS}.${EntryNames.CREATE}($LIFECYCLE).$SCREENS()·}",
             StrataNames.stackFactory,
             StrataNames.mainStack,
         )
@@ -69,7 +71,9 @@ private fun createStackComponent(component: ClassName, screenModules: List<Class
         subcomponent,
         result = SCREENS to SET.parameterizedBy(screenFactory),
     )
-    return stackComponent.addType(createFactory(component, instances = emptyList()))
+    val instances = listOf(LIFECYCLE to StrataNames.stackLifecycle)
+    return stackComponent.addAnnotation(StrataNames.stackScope)
+        .addType(createFactory(component, instances))
         .build()
 }
 

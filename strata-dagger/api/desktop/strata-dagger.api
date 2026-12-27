@@ -184,8 +184,17 @@ public abstract interface class io/github/nakulov/strata/dagger/stack/Stack {
 
 public final class io/github/nakulov/strata/dagger/stack/StackFactory {
 	public static final field $stable I
-	public fun <init> (Lkotlin/reflect/KClass;Lkotlin/jvm/functions/Function0;)V
+	public fun <init> (Lkotlin/reflect/KClass;Lkotlin/jvm/functions/Function1;)V
 	public final fun getOrCreate (Landroidx/lifecycle/ViewModelStoreOwner;)Lio/github/nakulov/strata/dagger/stack/StrataStack;
+}
+
+public final class io/github/nakulov/strata/dagger/stack/StackLifecycle {
+	public static final field $stable I
+	public fun <init> ()V
+	public final fun onClose (Lkotlin/jvm/functions/Function0;)V
+}
+
+public abstract interface annotation class io/github/nakulov/strata/dagger/stack/StackScope : java/lang/annotation/Annotation {
 }
 
 public final class io/github/nakulov/strata/dagger/stack/StrataStack {

@@ -31,13 +31,13 @@ private const val STACK_KEY_PREFIX = "strata.dagger.stack."
  *
  * @param STACK какой стек создаётся, например [MainStack]
  * @param stackClass класс стека: по его имени стек находят в хранилище владельца
- * @param factoriesSupplier создаёт экраны стека; вызывается один раз на стек
+ * @param factoriesFunction создаёт экраны стека; вызывается один раз на стек
  */
 public class StackFactory<STACK : Stack>
 @StrataDaggerGeneratedApi
 public constructor(
     private val stackClass: KClass<STACK>,
-    private val factoriesSupplier: () -> Set<ScreenFactory<*>>,
+    private val factoriesFunction: (StackLifecycle) -> Set<ScreenFactory<*>>,
 ) {
 
     /**
@@ -56,8 +56,10 @@ public constructor(
         return holder.stack
     }
 
+    @OptIn(StrataDaggerGeneratedApi::class)
     private fun createHolder(): StackHolder {
-        val stack = StrataStack(factories = factoriesSupplier())
-        return StackHolder(stack)
+        val lifecycle = StackLifecycle()
+        val stack = StrataStack(factories = factoriesFunction(lifecycle))
+        return StackHolder(stack, lifecycle)
     }
 }
