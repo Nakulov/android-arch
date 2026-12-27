@@ -10,4 +10,5 @@ internal object StrataTypes {
     const val INJECTED_CONTAINER_SCREEN = "io.github.nakulov.strata.dagger.container.InjectedContainerScreen"
     const val SCREEN_PARTS = "io.github.nakulov.strata.dagger.screen.ScreenParts"
     const val SCREEN_SCOPE = "io.github.nakulov.strata.dagger.scope.ScreenScope"
+    const val STACK_SCOPE = "io.github.nakulov.strata.dagger.stack.StackScope"
 }

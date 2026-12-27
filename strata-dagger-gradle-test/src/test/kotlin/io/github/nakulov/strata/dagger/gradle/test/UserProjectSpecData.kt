@@ -177,8 +177,11 @@ internal interface RoutesComponent {
 
 private const val SESSION_MAIN_CODE = """package user.app
 
+import io.github.nakulov.strata.dagger.StrataDaggerGeneratedApi
+import io.github.nakulov.strata.dagger.stack.StackLifecycle
 import io.github.nakulov.strata.navigation.contract.createRoute
 
+@OptIn(StrataDaggerGeneratedApi::class)
 fun main() {
     val session = DaggerSessionComponent.create()
     DaggerAppComponent.builder()
@@ -190,7 +193,7 @@ fun main() {
         .sessionComponent(session)
         .build()
     routes.getStackComponents()
-        .create()
+        .create(StackLifecycle())
         .screens()
         .map { factory -> factory.routeClass }
         .mapNotNull { routeClass -> routeClass.simpleName }
