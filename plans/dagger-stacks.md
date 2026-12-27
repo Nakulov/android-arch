@@ -118,7 +118,7 @@
   - [x] Приёмка
 - PR 4: экран объявляют в своём стеке
   - [x] Задача 5: `@ScreenEntry(stack = …)` и компонент на стек
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 5: один маршрут открывается в двух стеках
   - [ ] Задача 6: Повтор маршрута ищется внутри стека
   - [ ] Задача 7: Два стека в работающем графе
@@ -1817,8 +1817,8 @@ private fun createLongName(stack: ClassName): String {
 - [x] 9. Коммит — «Экран объявляют в своём стеке»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check :strata-dagger-gradle-test:check :sample:dagger:app-desktop:check` — `BUILD SUCCESSFUL`
-- [ ] Экран без `stack` остаётся в `MainStack`, приложение без своих стеков получает один `MainStackComponent`: `AppGeneratorSpec`
+- [x] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check :strata-dagger-gradle-test:check :sample:dagger:app-desktop:check` — `BUILD SUCCESSFUL`
+- [x] Экран без `stack` остаётся в `MainStack`, приложение без своих стеков получает один `MainStackComponent`: `AppGeneratorSpec`
 
 ## PR 5: один маршрут открывается в двух стеках
 **Объём:** поиск повторов в `strata-dagger-ksp`, тестовое приложение `strata-dagger`; 19 файлов
