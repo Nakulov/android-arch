@@ -224,30 +224,28 @@ interface AppComponent {
 }
 ```
 
-Каждый `create()` даёт новый стек, поэтому его экраны хранят. В Activity:
+Стек хранит его владелец — Activity или окно: повторный вызов отдаёт тот же стек, поворот его не меняет. В Activity:
 
 ```kotlin
 private val screens: Screens by lazy {
     appComponent.getMainStack()
-        .create()
+        .getOrCreate(owner = this)
         .screens
 }
 ```
 
-В окне desktop:
+В Compose, например в окне desktop:
 
 ```kotlin
-val screens = remember {
-    appComponent.getMainStack()
-        .create()
-        .screens
-}
+val stack = rememberStack(appComponent.getMainStack())
+StrataNavHost(rememberNavigationHolder(stack.screens, SearchRoute))
 ```
 
 - Компонент приложения создаётся один раз: в `Application` или в `main`, не в Activity.
 - Новый модуль экранов — строка в `dependencies` приложения. Не подключён совсем — приложение соберётся, а переход на его
   экран закончится ошибкой «Экран не зарегистрирован в Screens».
 - В одном пакете — один компонент с `@StrataApp`: `StrataAppModule` создаётся в пакете компонента.
+- `getOrCreate` вызывают в главном потоке.
 
 ## Граф в тесте
 

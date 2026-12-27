@@ -185,8 +185,7 @@ fun main() {
         .sessionComponent(session)
         .build()
         .getMainStack()
-        .create()
-        .screens
+        .getOrCreate(AppOwner())
     val routes = DaggerRoutesComponent.builder()
         .sessionComponent(session)
         .build()

@@ -1,8 +1,7 @@
 package io.github.nakulov.strata.dagger.graph
 
 import io.github.nakulov.strata.dagger.fixture.SearchRoute
-import io.github.nakulov.strata.dagger.stack.MainStack
-import io.github.nakulov.strata.dagger.stack.StackFactory
+import io.github.nakulov.strata.dagger.fixture.createStackOwner
 import io.github.nakulov.strata.navigation.holder.NavigationHolder
 import io.github.nakulov.strata.navigation.log.StrataNavigationLogger
 import io.github.nakulov.strata.navigation.test.testNavigationHolder
@@ -15,7 +14,8 @@ const val VIEW_MODEL_PART = "ViewModel"
 const val ROUTER_PART = "Router"
 
 fun makeResultsHolder(probe: PartsProbe, logger: StrataNavigationLogger): NavigationHolder {
-    val stack = makeMainStack(probe).create()
+    val stack = makeAppComponent(probe).getMainStack()
+        .getOrCreate(owner = createStackOwner())
     return testNavigationHolder(
         stack.screens,
         SearchRoute.Home,
@@ -23,10 +23,9 @@ fun makeResultsHolder(probe: PartsProbe, logger: StrataNavigationLogger): Naviga
     )
 }
 
-fun makeMainStack(probe: PartsProbe): StackFactory<MainStack> {
+fun makeAppComponent(probe: PartsProbe): ResultsAppComponent {
     return DaggerResultsAppComponent.factory()
         .create(probe)
-        .getMainStack()
 }
 
 fun makeResultsRoute(): SearchRoute.Results {

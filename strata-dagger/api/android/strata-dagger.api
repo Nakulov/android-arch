@@ -153,20 +153,28 @@ public final class io/github/nakulov/strata/dagger/screen/ScreenParts {
 	public fun <init> (Ljava/lang/Object;Ljavax/inject/Provider;Lio/github/nakulov/strata/dagger/screen/RouterFactory;)V
 }
 
-public abstract interface class io/github/nakulov/strata/dagger/stack/MainStack {
+public abstract interface class io/github/nakulov/strata/dagger/stack/MainStack : io/github/nakulov/strata/dagger/stack/Stack {
 }
 
 public abstract interface class io/github/nakulov/strata/dagger/stack/NoScreensModule {
 	public abstract fun screens ()Ljava/util/Set;
 }
 
-public abstract interface class io/github/nakulov/strata/dagger/stack/StackFactory {
-	public abstract fun create ()Lio/github/nakulov/strata/dagger/stack/StrataStack;
+public final class io/github/nakulov/strata/dagger/stack/RememberStackKt {
+	public static final fun rememberStack (Lio/github/nakulov/strata/dagger/stack/StackFactory;Landroidx/compose/runtime/Composer;I)Lio/github/nakulov/strata/dagger/stack/StrataStack;
+}
+
+public abstract interface class io/github/nakulov/strata/dagger/stack/Stack {
+}
+
+public final class io/github/nakulov/strata/dagger/stack/StackFactory {
+	public static final field $stable I
+	public fun <init> (Lkotlin/reflect/KClass;Lkotlin/jvm/functions/Function0;)V
+	public final fun getOrCreate (Landroidx/lifecycle/ViewModelStoreOwner;)Lio/github/nakulov/strata/dagger/stack/StrataStack;
 }
 
 public final class io/github/nakulov/strata/dagger/stack/StrataStack {
 	public static final field $stable I
-	public fun <init> (Ljava/util/Set;)V
 	public final fun getScreens ()Lio/github/nakulov/strata/navigation/screen/Screens;
 }
 

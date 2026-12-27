@@ -62,7 +62,6 @@ import io.github.nakulov.strata.dagger.StrataDaggerGeneratedApi
 import io.github.nakulov.strata.dagger.stack.MainStack
 import io.github.nakulov.strata.dagger.stack.NoScreensModule
 import io.github.nakulov.strata.dagger.stack.StackFactory
-import io.github.nakulov.strata.dagger.stack.StrataStack
 import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import kotlin.OptIn
 import kotlin.collections.Set
@@ -71,7 +70,7 @@ import search.SearchEntryModule
 @Module(subcomponents = [MainStackComponent::class])
 internal object StrataAppModule {
   @Provides
-  public fun provideMainStack(components: MainStackComponent.Factory): StackFactory<MainStack> = StackFactory { StrataStack(components.create().screens()) }
+  public fun provideMainStack(components: MainStackComponent.Factory): StackFactory<MainStack> = StackFactory(MainStack::class) { components.create().screens() }
 }
 
 @Subcomponent(modules = [
@@ -100,7 +99,6 @@ import io.github.nakulov.strata.dagger.StrataDaggerGeneratedApi
 import io.github.nakulov.strata.dagger.stack.MainStack
 import io.github.nakulov.strata.dagger.stack.NoScreensModule
 import io.github.nakulov.strata.dagger.stack.StackFactory
-import io.github.nakulov.strata.dagger.stack.StrataStack
 import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import kotlin.OptIn
 import kotlin.collections.Set
@@ -117,7 +115,7 @@ import orders.CreateOrdersContractModule
 )
 internal object StrataAppModule {
   @Provides
-  public fun provideMainStack(components: MainStackComponent.Factory): StackFactory<MainStack> = StackFactory { StrataStack(components.create().screens()) }
+  public fun provideMainStack(components: MainStackComponent.Factory): StackFactory<MainStack> = StackFactory(MainStack::class) { components.create().screens() }
 }
 
 @Subcomponent(modules = [

@@ -7,8 +7,7 @@ import io.github.nakulov.strata.navigation.contract.createRoute
 fun main() {
     DaggerAppComponent.create()
         .getMainStack()
-        .create()
-        .screens
+        .getOrCreate(AppOwner())
     val routes = DaggerRoutesComponent.create()
     routes.stackComponents()
         .create()

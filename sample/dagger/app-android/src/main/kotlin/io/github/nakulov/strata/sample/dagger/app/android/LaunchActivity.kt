@@ -27,7 +27,7 @@ class LaunchActivity :
     override val screens: Screens by lazy {
         (application as ShopApplication).component
             .getMainStack()
-            .create()
+            .getOrCreate(owner = this)
             .screens
     }
 
