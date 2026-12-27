@@ -9,6 +9,9 @@ internal data class RouteEntry(
     val route: ClassName,
     val entry: String,
     val stack: ClassName,
+    // Полное имя ViewModel контейнера: своей, если экран сам контейнер, и той, данные которой экрану нужны.
+    val ownContainer: String? = null,
+    val parentContainer: String? = null,
 ) {
 
     val declared: Declared

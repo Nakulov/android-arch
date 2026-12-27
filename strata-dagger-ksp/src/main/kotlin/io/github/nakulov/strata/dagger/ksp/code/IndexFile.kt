@@ -18,6 +18,9 @@ internal fun createIndexFile(module: ClassName, routeEntry: RouteEntry): FileSpe
         .addMember(format = "route = %T::class", routeEntry.route)
         .addMember(ENTRY_FORMAT, routeEntry.entry)
         .addMember(format = "stack = %T::class", routeEntry.stack)
+        // Аннотация не хранит null: нет контейнера — пустая строка.
+        .addMember(format = "ownContainer = %S", routeEntry.ownContainer.orEmpty())
+        .addMember(format = "parentContainer = %S", routeEntry.parentContainer.orEmpty())
         .build()
     return createFile(module, annotation)
 }

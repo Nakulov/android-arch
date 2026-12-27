@@ -36,12 +36,20 @@ internal class IndexReader {
             route = readClass(annotation, name = "route"),
             entry = annotation.getArgument(name = "entry") as String,
             stack = readClass(annotation, name = "stack"),
+            ownContainer = findContainer(annotation, name = "ownContainer"),
+            parentContainer = findContainer(annotation, name = "parentContainer"),
         )
         return IndexedScreen(module = readClass(annotation, name = "module"), routeEntry = routeEntry)
     }
 
     private fun readClass(annotation: KSAnnotation, name: String): ClassName {
         return (annotation.getArgument(name) as KSType).toClassName()
+    }
+
+    // Пустая строка в указателе — контейнера нет.
+    private fun findContainer(annotation: KSAnnotation, name: String): String? {
+        val container = annotation.getArgument(name) as String
+        return container.takeIf { value -> value.isNotEmpty() }
     }
 
     // Порядок — как в ContractIndex: модуль, контракт, имя объявления.

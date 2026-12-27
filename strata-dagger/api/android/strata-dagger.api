@@ -117,6 +117,8 @@ public abstract interface annotation class io/github/nakulov/strata/dagger/index
 public abstract interface annotation class io/github/nakulov/strata/dagger/index/ModuleIndex : java/lang/annotation/Annotation {
 	public abstract fun entry ()Ljava/lang/String;
 	public abstract fun module ()Ljava/lang/Class;
+	public abstract fun ownContainer ()Ljava/lang/String;
+	public abstract fun parentContainer ()Ljava/lang/String;
 	public abstract fun route ()Ljava/lang/Class;
 	public abstract fun stack ()Ljava/lang/Class;
 }
