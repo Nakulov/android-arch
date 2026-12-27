@@ -1,7 +1,9 @@
 package io.github.nakulov.strata.dagger.stack
 
 import io.github.nakulov.kotestkit.TestOptions
+import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
+import io.github.nakulov.kotestkit.withGivens
 import io.github.nakulov.strata.dagger.fixture.createStackOwner
 import io.github.nakulov.strata.dagger.graph.makeAppComponent
 import io.kotest.core.spec.IsolationMode
@@ -17,19 +19,22 @@ class StackFactorySpec : BehaviorSpec({
     val stack = component.getMainStack()
         .getOrCreate(owner)
 
-    shouldReturnTest(
-        expected = beTheSameInstanceAs(stack),
-        options = TestOptions(name = "тот же владелец, новая фабрика — тот же стек"),
-    ) {
-        component.getMainStack()
-            .getOrCreate(owner)
-    }
-
-    shouldReturnTest(
-        expected = beTheSameInstanceAs(stack).invert(),
-        options = TestOptions(name = "другой владелец — новый стек"),
-    ) {
-        component.getMainStack()
-            .getOrCreate(owner = createStackOwner())
+    withGivens(
+        nameFn = { case -> "стек от новой фабрики: ${case.arg1}" },
+        case(
+            arg1 = "тот же владелец — тот же стек",
+            arg2 = owner,
+            arg3 = beTheSameInstanceAs(stack),
+        ),
+        case(
+            arg1 = "другой владелец — новый стек",
+            arg2 = createStackOwner(),
+            arg3 = beTheSameInstanceAs(stack).invert(),
+        ),
+    ) { name, stackOwner, expected ->
+        shouldReturnTest(expected, options = TestOptions(name)) {
+            component.getMainStack()
+                .getOrCreate(stackOwner)
+        }
     }
 })

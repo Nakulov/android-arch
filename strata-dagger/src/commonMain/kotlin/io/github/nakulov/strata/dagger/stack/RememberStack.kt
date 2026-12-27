@@ -16,7 +16,7 @@ private const val NO_OWNER =
  * ### Пример
  * ```
  * val stack = rememberStack(appComponent.getMainStack())
- * val holder = rememberNavigationHolder(stack.screens, start = SearchRoute, logger = logger)
+ * val holder = rememberNavigationHolder(stack.screens, start = SearchRoute)
  * StrataNavHost(holder)
  * ```
  *
