@@ -44,6 +44,9 @@ import io.github.nakulov.strata.dagger.stack.StackLifecycle
 import io.github.nakulov.strata.dagger.stack.StackScope
 import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import kotlin.OptIn
+import kotlin.String
+import kotlin.collections.List
+import kotlin.collections.Map
 import kotlin.collections.Set
 import search.FilterStack
 import search.FilterStackModules
@@ -54,11 +57,16 @@ import search.SearchEntryModule
   FilterStackComponent::class,
 ])
 internal object StrataAppModule {
-  @Provides
-  public fun provideMainStack(components: MainStackComponent.Factory): StackFactory<MainStack> = StackFactory(MainStack::class) { lifecycle -> components.create(lifecycle).screens() }
+  private val stacksByRoute: Map<String, List<String>> = mapOf(
+        "app.TitleRoute" to listOf("FilterStack"),
+        "search.SearchRoute" to listOf("MainStack", "FilterStack"),
+      )
 
   @Provides
-  public fun provideFilterStack(components: FilterStackComponent.Factory): StackFactory<FilterStack> = StackFactory(FilterStack::class) { lifecycle -> components.create(lifecycle).screens() }
+  public fun provideMainStack(components: MainStackComponent.Factory): StackFactory<MainStack> = StackFactory(MainStack::class, stacksByRoute) { lifecycle -> components.create(lifecycle).screens() }
+
+  @Provides
+  public fun provideFilterStack(components: FilterStackComponent.Factory): StackFactory<FilterStack> = StackFactory(FilterStack::class, stacksByRoute) { lifecycle -> components.create(lifecycle).screens() }
 }
 
 @Subcomponent(modules = [

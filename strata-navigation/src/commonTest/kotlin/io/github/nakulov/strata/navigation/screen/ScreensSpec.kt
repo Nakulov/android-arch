@@ -22,6 +22,10 @@ class ScreensSpec : BehaviorSpec({
     shouldThrowWithMessageTest<IllegalStateException>(message = UNREGISTERED_ITEM_MESSAGE) {
         screens.requireFactory(makeScreensItemRoute())
     }
+    // Пояснение даёт тот, кто собрал экраны: ядро не знает, почему экрана нет.
+    shouldThrowWithMessageTest<IllegalStateException>(message = EXPLAINED_ITEM_MESSAGE) {
+        makeExplainedScreens().requireFactory(makeScreensItemRoute())
+    }
     shouldReturnTest(expected = null) {
         screens.findStacks(TestRoute.Home)
     }

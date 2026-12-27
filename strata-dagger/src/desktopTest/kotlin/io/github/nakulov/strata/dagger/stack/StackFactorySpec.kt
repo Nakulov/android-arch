@@ -3,9 +3,13 @@ package io.github.nakulov.strata.dagger.stack
 import io.github.nakulov.kotestkit.TestOptions
 import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
+import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
 import io.github.nakulov.kotestkit.withGivens
+import io.github.nakulov.strata.dagger.fixture.SearchRoute
 import io.github.nakulov.strata.dagger.fixture.createStackOwner
 import io.github.nakulov.strata.dagger.graph.makeAppComponent
+import io.github.nakulov.strata.dagger.graph.makeResultsRoute
+import io.github.nakulov.strata.navigation.test.testNavigationHolder
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.kotest.matchers.types.beTheSameInstanceAs
@@ -44,5 +48,29 @@ class StackFactorySpec : BehaviorSpec({
     ) {
         component.getSuggestionsStack()
             .getOrCreate(owner)
+    }
+
+    withGivens(
+        nameFn = { case -> "маршрут, которого нет в стеке: ${case.arg1}" },
+        case(
+            arg1 = "объявлен в другом стеке",
+            arg2 = makeResultsRoute(),
+            arg3 = RESULTS_IN_MAIN_MESSAGE,
+        ),
+        case(
+            arg1 = "не объявлен",
+            arg2 = SearchRoute.Undeclared,
+            arg3 = UNDECLARED_MESSAGE,
+        ),
+    ) { _, route, message ->
+        shouldThrowWithMessageTest<IllegalStateException>(message) {
+            val suggestions = component.getSuggestionsStack()
+                .getOrCreate(owner)
+            testNavigationHolder(
+                suggestions.screens,
+                route,
+                logger = mockk(),
+            )
+        }
     }
 })

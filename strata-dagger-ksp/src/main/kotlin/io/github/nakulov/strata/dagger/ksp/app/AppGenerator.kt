@@ -14,6 +14,7 @@ import io.github.nakulov.strata.dagger.ksp.container.findStrayScreens
 import io.github.nakulov.strata.dagger.ksp.duplicate.findDuplicates
 import io.github.nakulov.strata.dagger.ksp.index.IndexReader
 import io.github.nakulov.strata.dagger.ksp.index.IndexedModules
+import io.github.nakulov.strata.dagger.ksp.route.RouteEntry
 
 private const val APP_PLUGIN_OPTION = "strata.dagger.appPlugin"
 private const val MISSING = "missing"
@@ -146,15 +147,30 @@ internal class AppGenerator(
     ) {
         // Порядок — по имени: созданный код не зависит от порядка модулей в classpath.
         val file = createAppFile(
-            packageName,
-            stacks,
+            packageName = packageName,
+            stacks = stacks,
             contractModules = modules.contracts
                 .map { contract -> contract.module }
                 .sorted(),
+            stacksByRoute = createStacksByRoute(modules.routeEntries),
         )
         // aggregating: новый экран или контракт меняет StrataAppModule, хотя сам компонент не правили.
         val source = requireNotNull(app.containingFile)
         file.writeTo(codeGenerator, Dependencies(aggregating = true, source))
+    }
+
+    private fun createStacksByRoute(screens: List<RouteEntry>): Map<String, List<String>> {
+        return screens.sortedWith(compareBy({ screen -> screen.route }, { screen -> screen.stack }))
+            .groupBy(
+                keySelector = { screen ->
+                    screen.route
+                        .canonicalName
+                },
+                valueTransform = { screen ->
+                    screen.stack
+                        .simpleName
+                },
+            )
     }
 
     private fun getPackage(app: KSClassDeclaration): String {

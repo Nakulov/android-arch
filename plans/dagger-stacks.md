@@ -134,9 +134,9 @@
   - [x] Задача 11: Ошибки стека при сборке приложения
   - [x] Приёмка
 - PR 9: при запуске понятно, почему экрана нет в стеке
-  - [ ] Задача 12: Свой текст ошибки у `Screens`
-  - [ ] Задача 13: Текст со стеком экрана
-  - [ ] Приёмка
+  - [x] Задача 12: Свой текст ошибки у `Screens`
+  - [x] Задача 13: Текст со стеком экрана
+  - [x] Приёмка
 - PR 10: стеки работают в проекте пользователя
   - [ ] Задача 14: Два стека в проекте пользователя
   - [ ] Приёмка
@@ -3725,7 +3725,7 @@ internal fun findHiddenStacks(resolver: Resolver, stacks: List<AppStack>): List<
 
 Новый код: параметра ещё нет, спека на старом коде не компилируется, красного прогона нет. Прежний текст без пояснения проверяет готовый случай спеки.
 
-- [ ] 1. Тест: текст даёт тот, кто собрал экраны
+- [x] 1. Тест: текст даёт тот, кто собрал экраны
 
 `ScreensSpec.kt`:
 ```diff
@@ -3754,7 +3754,7 @@ internal fun findHiddenStacks(resolver: Resolver, stacks: List<AppStack>): List<
 +
 ```
 
-- [ ] 2. Минимальный код, `Screens.kt`:
+- [x] 2. Минимальный код, `Screens.kt`:
 ```diff
   * @param factories описания экранов, по одному на класс маршрута
 + * @param missingMessageFunction текст ошибки для маршрута, экрана которого здесь нет; по умолчанию текст называет
@@ -3774,10 +3774,10 @@ internal fun findHiddenStacks(resolver: Resolver, stacks: List<AppStack>): List<
      }
 ```
 
-- [ ] 3. Запустить `./gradlew :strata-navigation:updateKotlinAbi` — `BUILD SUCCESSFUL`; в `api/*/strata-navigation.api` у конструктора `Screens` появился второй параметр
-- [ ] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ScreensSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — «Screens принимает свой текст ошибки»
+- [x] 3. Запустить `./gradlew :strata-navigation:updateKotlinAbi` — `BUILD SUCCESSFUL`; в `api/*/strata-navigation.api` у конструктора `Screens` появился второй параметр
+- [x] 4. Запустить `./gradlew :strata-navigation:desktopTest --tests '*ScreensSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — «Screens принимает свой текст ошибки»
 
 ### Задача 13: Текст со стеком экрана
 - Создать: `strata-dagger/src/commonMain/kotlin/io/github/nakulov/strata/dagger/stack/MissingRoute.kt` — текст ошибки; вход: `createMessage(route: Route): String`
@@ -3790,7 +3790,7 @@ internal fun findHiddenStacks(resolver: Resolver, stacks: List<AppStack>): List<
 - Изменить: `strata-dagger-ksp/src/test/kotlin/io/github/nakulov/strata/dagger/ksp/app/AppGeneratorSpecData.kt`, `CreateAppStacksSpecData.kt` — текст созданного кода
 - Изменить: `strata-dagger/README.md` — тексты ошибок
 
-- [ ] 1. Падающий тест: маршрут объявлен в другом стеке; маршрут не объявлен нигде
+- [x] 1. Падающий тест: маршрут объявлен в другом стеке; маршрут не объявлен нигде
 
 `SearchRoute.kt`:
 ```diff
@@ -3908,8 +3908,8 @@ const val UNDECLARED_MESSAGE =
  }
 ```
 
-- [ ] 2. Запустить `./gradlew :strata-dagger:desktopTest --tests '*StackFactorySpec*'` — падает на тексте: вместо «Экран Results объявлен в MainStack…» приходит «Экран не зарегистрирован в Screens: Results»
-- [ ] 3. Минимальный код
+- [x] 2. Запустить `./gradlew :strata-dagger:desktopTest --tests '*StackFactorySpec*'` — падает на тексте: вместо «Экран Results объявлен в MainStack…» приходит «Экран не зарегистрирован в Screens: Results»
+- [x] 3. Минимальный код
 
 `MissingRoute.kt`:
 ```kotlin
@@ -4083,7 +4083,7 @@ internal class MissingRoute(
 +
 ```
 
-- [ ] 4. README `strata-dagger`
+- [x] 4. README `strata-dagger`
 ```diff
 -- Контракт без объявленного экрана соберётся, а переход закончится ошибкой «Экран не зарегистрирован в Screens».
 +- Контракт без объявленного экрана соберётся, а переход закончится ошибкой «Экран SearchRoute не объявлен ни в одном
@@ -4101,15 +4101,15 @@ internal class MissingRoute(
 +- экран открыт не в своём стеке;
 ```
 
-- [ ] 5. Запустить `./gradlew :strata-dagger:updateKotlinAbi` — `BUILD SUCCESSFUL`; в `api/*/strata-dagger.api` у конструктора `StackFactory` появился параметр `Map`
-- [ ] 6. Запустить `./gradlew :strata-dagger:desktopTest --tests '*StackFactorySpec*'` — `BUILD SUCCESSFUL`
-- [ ] 7. Запустить `./gradlew :strata-dagger-ksp:test --tests '*AppGeneratorSpec*' --tests '*CreateAppStacksSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 8. Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
-- [ ] 9. Коммит — «Ошибка при запуске называет стек экрана»
+- [x] 5. Запустить `./gradlew :strata-dagger:updateKotlinAbi` — `BUILD SUCCESSFUL`; в `api/*/strata-dagger.api` у конструктора `StackFactory` появился параметр `Map`
+- [x] 6. Запустить `./gradlew :strata-dagger:desktopTest --tests '*StackFactorySpec*'` — `BUILD SUCCESSFUL`
+- [x] 7. Запустить `./gradlew :strata-dagger-ksp:test --tests '*AppGeneratorSpec*' --tests '*CreateAppStacksSpec*'` — `BUILD SUCCESSFUL`
+- [x] 8. Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
+- [x] 9. Коммит — «Ошибка при запуске называет стек экрана»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-navigation:check :strata-dagger:check :strata-dagger-ksp:check :strata-dagger-gradle-test:check :sample:dagger:app-desktop:check` — `BUILD SUCCESSFUL`
-- [ ] Без Dagger текст прежний: `ScreensSpec`, случай без пояснения
+- [x] Запустить `./gradlew :strata-navigation:check :strata-dagger:check :strata-dagger-ksp:check :strata-dagger-gradle-test:check :sample:dagger:app-desktop:check` — `BUILD SUCCESSFUL`
+- [x] Без Dagger текст прежний: `ScreensSpec`, случай без пояснения
 
 ## PR 10: стеки работают в проекте пользователя
 **Объём:** `strata-dagger-gradle-test`; 11 файлов
