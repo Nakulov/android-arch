@@ -145,8 +145,8 @@
   - [x] Приёмка
 - PR 12: заказ оплачивается в сеансе кассы
   - [x] Задача 16: Модуль, стек и сеанс оплаты
-  - [ ] Задача 17: Оплата заказа в сеансе
-  - [ ] Приёмка
+  - [x] Задача 17: Оплата заказа в сеансе
+  - [x] Приёмка
 - PR 13: у кассы есть экран оплаты
   - [ ] Задача 18: Маршруты кассы
   - [ ] Задача 19: Экран «Подтверждение»
@@ -4984,7 +4984,7 @@ interface PaymentStack : Stack
 - Создать: `confirm/router/ConfirmNavigation.kt` — переход, который просит фича
 - Создать: тест `confirm/feature/confirm/ConfirmFeatureSpec.kt`, данные `ConfirmFeatureSpecData.kt` — загрузка, переход и двойное нажатие
 
-- [ ] 1. Тест: заказ загружен по номеру; «Закрыть» отдаёт переход; двойное нажатие «Оплатить» платит один раз
+- [x] 1. Тест: заказ загружен по номеру; «Закрыть» отдаёт переход; двойное нажатие «Оплатить» платит один раз
 
 `ConfirmFeatureSpecData.kt`:
 ```kotlin
@@ -5115,7 +5115,7 @@ class ConfirmFeatureSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Код
+- [x] 2. Код
 
 `ConfirmNavigation.kt`:
 ```kotlin
@@ -5277,13 +5277,13 @@ internal class ConfirmFeature
 )
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:dagger:payment:desktopTest --tests '*ConfirmFeatureSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:dagger:payment:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — «Заказ оплачивается в сеансе кассы»
+- [x] 3. Запустить `./gradlew :sample:dagger:payment:desktopTest --tests '*ConfirmFeatureSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:dagger:payment:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — «Заказ оплачивается в сеансе кассы»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :sample:dagger:payment:check` — `BUILD SUCCESSFUL`
-- [ ] Двойное нажатие платит один раз, закрытый сеанс не принимает оплату: `ConfirmFeatureSpec`, `DemoPaymentGatewaySpec`
+- [x] Запустить `./gradlew :sample:dagger:payment:check` — `BUILD SUCCESSFUL`
+- [x] Двойное нажатие платит один раз, закрытый сеанс не принимает оплату: `ConfirmFeatureSpec`, `DemoPaymentGatewaySpec`
 
 ## PR 13: у кассы есть экран оплаты
 **Объём:** `sample/dagger/payment`: маршруты и экран «Подтверждение»; 20 файлов
