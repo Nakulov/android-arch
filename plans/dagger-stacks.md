@@ -155,7 +155,7 @@
   - [x] Задача 20: Экран «Неоплаченные заказы»
   - [x] Приёмка
 - PR 15: магазин на desktop открывает несколько окон
-  - [ ] Задача 21: Список открытых окон
+  - [x] Задача 21: Список открытых окон
   - [ ] Задача 22: «Новое окно» и «Касса» в меню
   - [ ] Приёмка
 
@@ -6424,7 +6424,7 @@ internal val unpaidEntry = createScreenEntry<UnpaidRoute, UnpaidView, UnpaidView
 - Создать: `window/OpenWindows.kt` — открытые окна; вход: `windows: Map<Int, WindowKind>`, `open(kind)`, `close(id)`
 - Создать: тест `window/OpenWindowsSpec.kt`, данные `window/OpenWindowsSpecData.kt`
 
-- [ ] 1. Тест: сначала один магазин; два окна магазина — разные; номер закрытого окна не повторяется
+- [x] 1. Тест: сначала один магазин; два окна магазина — разные; номер закрытого окна не повторяется
 
 `OpenWindowsSpecData.kt`:
 ```kotlin
@@ -6492,7 +6492,7 @@ class OpenWindowsSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Код
+- [x] 2. Код
 
 `WindowKind.kt`:
 ```kotlin
@@ -6533,9 +6533,9 @@ internal class OpenWindows {
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:dagger:app-desktop:test --tests '*OpenWindowsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:dagger:app-desktop:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — «Магазин помнит открытые окна»
+- [x] 3. Запустить `./gradlew :sample:dagger:app-desktop:test --tests '*OpenWindowsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:dagger:app-desktop:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — «Магазин помнит открытые окна»
 
 ### Задача 22: «Новое окно» и «Касса» в меню
 - Изменить: `sample/dagger/app-desktop/build.gradle.kts:14` — модуль кассы
