@@ -10,10 +10,23 @@ class OrderFormatterSpec : BehaviorSpec({
     val formatter = OrderFormatter(separator = " — ")
 
     withGivens(
-        nameFn = { case -> "доставка: ${case.arg1}" },
-        case(arg1 = DeliveryModel.PICKUP, arg2 = "Чайник — 2, самовывоз"),
-        case(arg1 = DeliveryModel.COURIER, arg2 = "Чайник — 2, курьер"),
-    ) { delivery, expected ->
-        shouldReturnTest(expected) { formatter.createLine(makeKettleOrder(delivery)) }
+        nameFn = { case -> "доставка: ${case.arg1}, оплачен: ${case.arg2}" },
+        case(
+            arg1 = DeliveryModel.PICKUP,
+            arg2 = false,
+            arg3 = "Чайник — 2, самовывоз",
+        ),
+        case(
+            arg1 = DeliveryModel.COURIER,
+            arg2 = false,
+            arg3 = "Чайник — 2, курьер",
+        ),
+        case(
+            arg1 = DeliveryModel.COURIER,
+            arg2 = true,
+            arg3 = "Чайник — 2, курьер, оплачен",
+        ),
+    ) { delivery, isPaid, expected ->
+        shouldReturnTest(expected) { formatter.createLine(makeKettleOrder(delivery, isPaid)) }
     }
 })

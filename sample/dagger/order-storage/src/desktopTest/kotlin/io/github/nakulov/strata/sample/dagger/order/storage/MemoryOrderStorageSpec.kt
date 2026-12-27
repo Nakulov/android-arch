@@ -1,9 +1,11 @@
 package io.github.nakulov.strata.sample.dagger.order.storage
 
 import io.github.nakulov.kotestkit.TestOptions
+import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
+import io.github.nakulov.kotestkit.withGivens
 import io.github.nakulov.strata.sample.dagger.order.storage.api.model.OrderModel
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
@@ -35,12 +37,29 @@ class MemoryOrderStorageSpec : BehaviorSpec({
                     storage.observeOrders()
                         .toList(received)
                 }
-                storage.addOrder(makeKettleOrder())
-                storage.addOrder(makeKettleOrder())
-                storage.addOrder(makeMugOrder())
+                storage.addOrder(makeNewKettle())
+                storage.addOrder(makeNewKettle())
+                storage.addOrder(makeNewMug())
             }
             then {
                 received shouldBe makeReceivedOrders()
+            }
+        }
+    }
+
+    withGivens(
+        nameFn = { case -> "из двух одинаковых заказов оплачен номер ${case.arg1}" },
+        case(arg1 = 2L, arg2 = makeSecondPaid()),
+        case(arg1 = 3L, arg2 = makeNonePaid()),
+    ) { orderId, expected ->
+        storage.addOrder(makeNewKettle())
+        storage.addOrder(makeNewKettle())
+        `when` {
+            storage.markPaid(orderId)
+            val orders = storage.observeOrders()
+                .first()
+            then {
+                orders shouldBe expected
             }
         }
     }

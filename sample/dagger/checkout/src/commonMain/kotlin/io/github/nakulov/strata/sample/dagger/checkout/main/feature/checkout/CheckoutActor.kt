@@ -7,7 +7,7 @@ import io.github.nakulov.strata.sample.dagger.checkout.main.feature.checkout.mod
 import io.github.nakulov.strata.sample.dagger.checkout.main.feature.checkout.model.CheckoutParams
 import io.github.nakulov.strata.sample.dagger.checkout.main.feature.checkout.model.CheckoutState
 import io.github.nakulov.strata.sample.dagger.order.storage.api.OrderStorage
-import io.github.nakulov.strata.sample.dagger.order.storage.api.model.OrderModel
+import io.github.nakulov.strata.sample.dagger.order.storage.api.model.NewOrderModel
 import io.github.nakulov.strata.sample.dagger.products.api.ProductStorage
 import kotlinx.coroutines.flow.flowOf
 import javax.inject.Inject
@@ -49,7 +49,7 @@ internal class CheckoutActor
     private fun addOrder(state: CheckoutState) {
         val product = products.getProduct(params.productId)
         orders.addOrder(
-            OrderModel(
+            NewOrderModel(
                 productName = product.name,
                 quantity = state.quantity,
                 delivery = state.delivery,
