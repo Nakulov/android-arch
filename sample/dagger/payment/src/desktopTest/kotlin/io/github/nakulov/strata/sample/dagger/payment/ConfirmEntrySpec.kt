@@ -19,6 +19,7 @@ import io.kotest.core.spec.style.BehaviorSpec
 import io.mockk.every
 import io.mockk.justRun
 import io.mockk.mockk
+import io.mockk.verify
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -37,9 +38,7 @@ class ConfirmEntrySpec : BehaviorSpec({
     val orders = MutableStateFlow(listOf(makePaidMugOrder(), makeKettleOrder()))
     val storage = mockk<OrderStorage> {
         every { observeOrders() } returns orders
-        every { markPaid(KETTLE_ORDER_ID) } answers {
-            orders.value = listOf(makePaidMugOrder(), makeKettleOrder(isPaid = true))
-        }
+        justRun { markPaid(KETTLE_ORDER_ID) }
     }
     val session = mockk<PaymentSession> {
         every { id } returns 7
@@ -60,7 +59,11 @@ class ConfirmEntrySpec : BehaviorSpec({
                 setContent { StrataNavHost(holder) }
                 onNodeWithText(PAY_TEXT).performClick()
                 waitForIdle()
+                orders.value = listOf(makePaidMugOrder(), makeKettleOrder(isPaid = true))
+                waitForIdle()
                 then {
+                    // Порядок вызовов оплаты проверяет ConfirmFeatureSpec, здесь — что кнопка до неё доходит.
+                    verify(exactly = 1) { storage.markPaid(KETTLE_ORDER_ID) }
                     onNodeWithText(SESSION_TEXT).assertExists()
                     onNodeWithText(KETTLE_TEXT).assertExists()
                     onNodeWithText(PAID_TEXT).assertExists()
@@ -74,7 +77,7 @@ class ConfirmEntrySpec : BehaviorSpec({
         `when` {
             runComposeUiTest {
                 setContent { StrataNavHost(holder) }
-                runOnIdle { holder.execute(NavigationCommand.Push(route = ConfirmRoute(orderId = 1))) }
+                runOnIdle { holder.execute(NavigationCommand.Push(route = ConfirmRoute(orderId = MUG_ORDER_ID))) }
                 waitForIdle()
                 onNodeWithText(BACK_TEXT).performClick()
                 waitForIdle()

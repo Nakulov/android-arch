@@ -10,6 +10,7 @@ const val PAY_TEXT = "Оплатить"
 const val PAID_TEXT = "Оплачено"
 const val BACK_TEXT = "Назад"
 const val KETTLE_ORDER_ID = 2L
+const val MUG_ORDER_ID = 1L
 
 fun makeKettleOrder(isPaid: Boolean = false): OrderModel {
     return OrderModel(
@@ -23,7 +24,7 @@ fun makeKettleOrder(isPaid: Boolean = false): OrderModel {
 
 fun makePaidMugOrder(): OrderModel {
     return OrderModel(
-        id = 1,
+        id = MUG_ORDER_ID,
         productName = "Кружка",
         quantity = 1,
         delivery = DeliveryModel.PICKUP,
