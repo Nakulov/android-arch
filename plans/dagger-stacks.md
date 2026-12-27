@@ -113,7 +113,7 @@
   - [x] Задача 2: `getOrCreate` и `rememberStack`
   - [x] Приёмка
 - PR 3: общий объект живёт вместе со стеком
-  - [ ] Задача 3: `StackLifecycle`
+  - [x] Задача 3: `StackLifecycle`
   - [ ] Задача 4: `@StackScope` и закрытие после экранов
   - [ ] Приёмка
 - PR 4: экран объявляют в своём стеке
@@ -781,7 +781,7 @@ class AppOwner : ViewModelStoreOwner {
 - Изменить: `strata-dagger/src/desktopTest/kotlin/io/github/nakulov/strata/dagger/graph/PartsProbe.kt` — `onReleased`
 - Изменить: `strata-dagger/api/android/strata-dagger.api`, `strata-dagger/api/desktop/strata-dagger.api` — создаёт команда
 
-- [ ] 1. Тест: два подписчика вызваны по порядку и один раз; подписка на закрытый стек срабатывает сразу; ошибка подписчика не прячется
+- [x] 1. Тест: два подписчика вызваны по порядку и один раз; подписка на закрытый стек срабатывает сразу; ошибка подписчика не прячется
 
 `PartsProbe.kt`:
 ```diff
@@ -858,7 +858,7 @@ class StackLifecycleSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Минимальный код
+- [x] 2. Минимальный код
 
 `StackLifecycle.kt`:
 ```kotlin
@@ -922,10 +922,10 @@ public constructor() {
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :strata-dagger:updateKotlinAbi` — `BUILD SUCCESSFUL`; в `api/*/strata-dagger.api` появился `StackLifecycle`
-- [ ] 4. Запустить `./gradlew :strata-dagger:desktopTest --tests '*StackLifecycleSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — «StackLifecycle сообщает о закрытии стека»
+- [x] 3. Запустить `./gradlew :strata-dagger:updateKotlinAbi` — `BUILD SUCCESSFUL`; в `api/*/strata-dagger.api` появился `StackLifecycle`
+- [x] 4. Запустить `./gradlew :strata-dagger:desktopTest --tests '*StackLifecycleSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — «StackLifecycle сообщает о закрытии стека»
 
 ### Задача 4: `@StackScope` и закрытие после экранов
 - Создать: `strata-dagger/src/commonMain/kotlin/io/github/nakulov/strata/dagger/stack/StackScope.kt` — один объект на стек
