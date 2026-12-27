@@ -16,5 +16,6 @@ internal data class RouteEntry(
             kind = DeclaredKind.ROUTE,
             name = route.canonicalName,
             entry = entry,
+            stack = stack,
         )
 }

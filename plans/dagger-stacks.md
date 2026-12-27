@@ -120,7 +120,7 @@
   - [x] Задача 5: `@ScreenEntry(stack = …)` и компонент на стек
   - [x] Приёмка
 - PR 5: один маршрут открывается в двух стеках
-  - [ ] Задача 6: Повтор маршрута ищется внутри стека
+  - [x] Задача 6: Повтор маршрута ищется внутри стека
   - [ ] Задача 7: Два стека в работающем графе
   - [ ] Приёмка
 - PR 6: у стека свои модули Dagger
@@ -1829,7 +1829,7 @@ private fun createLongName(stack: ClassName): String {
 - Изменить: `strata-dagger-ksp/src/main/kotlin/io/github/nakulov/strata/dagger/ksp/route/RouteEntry.kt:14`, `strata-dagger-ksp/src/main/kotlin/io/github/nakulov/strata/dagger/ksp/app/AppGenerator.kt:75` — передают стек
 - Изменить: `strata-dagger-ksp/src/test/kotlin/io/github/nakulov/strata/dagger/ksp/app/CreateAppStacksSpec.kt`, `CreateAppStacksSpecData.kt`, `AppGeneratorSpec.kt`, `AppGeneratorSpecData.kt`, `strata-dagger-ksp/src/test/kotlin/io/github/nakulov/strata/dagger/ksp/duplicate/OwnDeclarationsSpecData.kt` — случаи и тексты
 
-- [ ] 1. Падающий тест: `SearchRoute` в двух стеках собирается, дважды в одном — ошибка с именем стека
+- [x] 1. Падающий тест: `SearchRoute` в двух стеках собирается, дважды в одном — ошибка с именем стека
 
 `CreateAppStacksSpec.kt`:
 ```diff
@@ -1934,8 +1934,8 @@ private fun createLongName(stack: ClassName): String {
 +            "search.lateEntry. Оставь одно объявление",
 ```
 
-- [ ] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests '*CreateAppStacksSpec*' --tests '*AppGeneratorSpec*' --tests '*OwnDeclarationsSpec*'` — падает: приложение с маршрутом в двух стеках не собирается, в текстах повтора нет «в MainStack»
-- [ ] 3. Минимальный код
+- [x] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests '*CreateAppStacksSpec*' --tests '*AppGeneratorSpec*' --tests '*OwnDeclarationsSpec*'` — падает: приложение с маршрутом в двух стеках не собирается, в текстах повтора нет «в MainStack»
+- [x] 3. Минимальный код
 
 `Declared.kt` — новое содержимое файла:
 ```kotlin
@@ -2016,9 +2016,9 @@ internal fun findDuplicates(declared: List<Declared>): List<Duplicate> {
 +            .distinctBy { declared -> declared.key }
 ```
 
-- [ ] 4. Запустить `./gradlew :strata-dagger-ksp:test --tests '*CreateAppStacksSpec*' --tests '*OwnDeclarationsSpec*' --tests '*AppGeneratorSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — «Повтор маршрута ищется внутри стека»
+- [x] 4. Запустить `./gradlew :strata-dagger-ksp:test --tests '*CreateAppStacksSpec*' --tests '*OwnDeclarationsSpec*' --tests '*AppGeneratorSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — «Повтор маршрута ищется внутри стека»
 
 ### Задача 7: Два стека в работающем графе
 - Создать: `strata-dagger/src/desktopTest/kotlin/io/github/nakulov/strata/dagger/graph/suggestions/SuggestionsStack.kt` — второй стек тестового приложения

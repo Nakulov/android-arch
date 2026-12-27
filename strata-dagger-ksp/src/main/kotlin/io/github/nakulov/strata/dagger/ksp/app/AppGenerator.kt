@@ -72,7 +72,7 @@ internal class AppGenerator(
     private fun findAppDuplicates(connected: IndexedModules, own: IndexedModules): List<Duplicate> {
         // Повтор внутри самого приложения уже показан на строке объявления.
         val ownDeclared = own.declared
-            .distinctBy { declared -> declared.kind to declared.name }
+            .distinctBy { declared -> declared.key }
         val allDeclared = connected.declared + ownDeclared
         return findDuplicates(allDeclared.sortedBy { declared -> declared.entry })
     }

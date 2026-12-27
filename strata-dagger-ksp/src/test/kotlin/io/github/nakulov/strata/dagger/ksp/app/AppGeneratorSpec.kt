@@ -101,6 +101,13 @@ class AppGeneratorSpec : BehaviorSpec({
             arg5 = makeRepeatedRoute(),
         ),
         case(
+            arg1 = "маршрут объявлен в одном стеке, не основном, в модуле и в приложении",
+            arg2 = compileEntry(SCREEN_CODE, STACK_LIBRARY_CODE),
+            arg3 = makeRepeatedStackApp(),
+            arg4 = emptyMap(),
+            arg5 = makeRepeatedStack(),
+        ),
+        case(
             arg1 = "маршрут объявлен в двух подключённых модулях и в приложении",
             arg2 = promo,
             arg3 = makeRepeatedRouteApp(),

@@ -25,7 +25,7 @@ class CreateAppStacksSpec : BehaviorSpec({
         shouldReturnTest(expected = makeCompiled()) { compiled.outcome }
     }
 
-    given(name = "приложение с двумя стеками") {
+    given(name = "приложение с двумя стеками и маршрутом в обоих") {
         val app = compileWithLibrary(library, makeTwoStacksApp())
         shouldReturnTest(expected = makeCompiled(), options = TestOptions(name = "собирается с Dagger")) {
             app.outcome

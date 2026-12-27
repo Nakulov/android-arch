@@ -4,7 +4,8 @@ import io.github.nakulov.strata.dagger.ksp.COMPILATION_ERROR
 import io.github.nakulov.strata.dagger.ksp.VIEW_MODEL_CODE
 
 private const val MODULES_REPEAT_TEXT =
-    "Маршрут search.SearchRoute объявлен дважды: promo.promoEntry и search.searchEntry. Оставь одно объявление"
+    "Маршрут search.SearchRoute объявлен в MainStack дважды: promo.promoEntry и search.searchEntry. " +
+        "Оставь одно объявление"
 
 // Только следствие ненайденного типа, поэтому в ожидаемых ошибках стоит после причины.
 private const val APP_MODULE_UNRESOLVED_TEXT =
@@ -338,16 +339,32 @@ fun makeRepeatedRouteApp(): String {
 fun makeRepeatedRoute(): List<String> {
     return listOf(
         COMPILATION_ERROR,
-        "Source0.kt:11: Маршрут search.SearchRoute объявлен дважды: app.homeEntry и search.searchEntry. " +
+        "Source0.kt:11: Маршрут search.SearchRoute объявлен в MainStack дважды: app.homeEntry и search.searchEntry. " +
             "Оставь одно объявление",
+    )
+}
+
+fun makeRepeatedStackApp(): String {
+    return makeBareEntryApp(
+        code = """@ScreenEntry(stack = FilterStack::class)
+        internal val homeEntry = createScreenEntry<SearchRoute, SearchView, SearchViewModel>()
+        """,
+    )
+}
+
+fun makeRepeatedStack(): List<String> {
+    return listOf(
+        COMPILATION_ERROR,
+        "Source0.kt:11: Маршрут search.SearchRoute объявлен в FilterStack дважды: app.homeEntry и " +
+            "search.searchEntry. Оставь одно объявление",
     )
 }
 
 fun makeThreeRepeats(): List<String> {
     return listOf(
         COMPILATION_ERROR,
-        "Source0.kt:11: Маршрут search.SearchRoute объявлен несколько раз: app.homeEntry, promo.promoEntry, " +
-            "search.searchEntry. Оставь одно объявление",
+        "Source0.kt:11: Маршрут search.SearchRoute объявлен в MainStack несколько раз: app.homeEntry, " +
+            "promo.promoEntry, search.searchEntry. Оставь одно объявление",
     )
 }
 
@@ -363,7 +380,7 @@ fun makeOwnRepeatApp(): String {
 fun makeOwnRepeat(): List<String> {
     return listOf(
         COMPILATION_ERROR,
-        "Source0.kt:15: Маршрут app.HistoryRoute объявлен дважды: app.historyEntry и app.recentEntry. " +
+        "Source0.kt:15: Маршрут app.HistoryRoute объявлен в MainStack дважды: app.historyEntry и app.recentEntry. " +
             "Оставь одно объявление",
     )
 }
