@@ -131,7 +131,7 @@
   - [x] Приёмка
 - PR 8: остальные ошибки стека видны при сборке
   - [x] Задача 10: `private`-стек и `@StackScope` на частях экрана
-  - [ ] Задача 11: Ошибки стека при сборке приложения
+  - [x] Задача 11: Ошибки стека при сборке приложения
   - [ ] Приёмка
 - PR 9: при запуске понятно, почему экрана нет в стеке
   - [ ] Задача 12: Свой текст ошибки у `Screens`
@@ -3430,7 +3430,7 @@ internal data class CustomScreenTypes(
 - Создать: `strata-dagger-ksp/src/test/kotlin/io/github/nakulov/strata/dagger/ksp/app/FindHiddenStacksSpec.kt`, `FindHiddenStacksSpecData.kt` — `internal`-стек
 - Изменить: `strata-dagger/README.md` — таблица ошибок и ограничения стека
 
-- [ ] 1. Падающий тест: компонент просит `StackFactory<EmptyStack>`, экранов в нём нет; `internal`-стек подключённого модуля — ошибка, а самого приложения — нет
+- [x] 1. Падающий тест: компонент просит `StackFactory<EmptyStack>`, экранов в нём нет; `internal`-стек подключённого модуля — ошибка, а самого приложения — нет
 
 `FindEmptyStacksSpec.kt`:
 ```kotlin
@@ -3545,8 +3545,8 @@ fun makeHiddenStack(): List<String> {
 }
 ```
 
-- [ ] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests '*FindEmptyStacksSpec*' --tests '*FindHiddenStacksSpec*'` — падает: у стека без экранов есть только ошибка Dagger, у `internal`-стека подключённого модуля нет текста про `internal`
-- [ ] 3. Минимальный код
+- [x] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests '*FindEmptyStacksSpec*' --tests '*FindHiddenStacksSpec*'` — падает: у стека без экранов есть только ошибка Dagger, у `internal`-стека подключённого модуля нет текста про `internal`
+- [x] 3. Минимальный код
 
 `StrataTypes.kt`:
 ```diff
@@ -3684,7 +3684,7 @@ internal fun findHiddenStacks(resolver: Resolver, stacks: List<AppStack>): List<
      }
 ```
 
-- [ ] 4. README `strata-dagger`
+- [x] 4. README `strata-dagger`
 ```diff
    сборки.
 +- Контейнер и экраны с его данными — в одном стеке. Иначе сборка упадёт.
@@ -3707,9 +3707,9 @@ internal fun findHiddenStacks(resolver: Resolver, stacks: List<AppStack>): List<
 +компоненте с `@StrataApp`. Так же проверяется, что контейнер есть в стеке экрана: его мог объявить другой модуль.
 ```
 
-- [ ] 5. Запустить `./gradlew :strata-dagger-ksp:test --tests '*FindEmptyStacksSpec*' --tests '*FindHiddenStacksSpec*' --tests '*AppGeneratorSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 6. Запустить `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит — «Ошибки стека видны при сборке приложения»
+- [x] 5. Запустить `./gradlew :strata-dagger-ksp:test --tests '*FindEmptyStacksSpec*' --tests '*FindHiddenStacksSpec*' --tests '*AppGeneratorSpec*'` — `BUILD SUCCESSFUL`
+- [x] 6. Запустить `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит — «Ошибки стека видны при сборке приложения»
 
 ### Приёмка
 - [ ] Запустить `./gradlew :strata-dagger-ksp:check :strata-dagger-gradle-test:check :sample:dagger:app-desktop:check` — `BUILD SUCCESSFUL`
