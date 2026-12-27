@@ -121,7 +121,7 @@
   - [x] Приёмка
 - PR 5: один маршрут открывается в двух стеках
   - [x] Задача 6: Повтор маршрута ищется внутри стека
-  - [ ] Задача 7: Два стека в работающем графе
+  - [x] Задача 7: Два стека в работающем графе
   - [ ] Приёмка
 - PR 6: у стека свои модули Dagger
   - [ ] Задача 8: `@StackModules`
@@ -2030,7 +2030,7 @@ internal fun findDuplicates(declared: List<Declared>): List<Duplicate> {
 
 Кода библиотеки в задаче нет: спеки проверяют на настоящем графе то, что сделали задачи 2–6.
 
-- [ ] 1. Тестовый стек
+- [x] 1. Тестовый стек
 
 `SuggestionsStack.kt`:
 ```kotlin
@@ -2156,7 +2156,7 @@ fun StackWindow(owner: ViewModelStoreOwner, component: ResultsAppComponent) {
 +
 ```
 
-- [ ] 2. Тесты: закрытое окно отпускает сначала экран, потом общий объект; содержимое, созданное заново, получает тот же объект; два стека у одного владельца — разные
+- [x] 2. Тесты: закрытое окно отпускает сначала экран, потом общий объект; содержимое, созданное заново, получает тот же объект; два стека у одного владельца — разные
 
 `RememberStackSpec.kt`:
 ```diff
@@ -2283,7 +2283,7 @@ fun StackWindow(owner: ViewModelStoreOwner, component: ResultsAppComponent) {
  })
 ```
 
-- [ ] 3. README `strata-dagger`
+- [x] 3. README `strata-dagger`
 
 Новый раздел — перед «Общие объекты стека»:
 ````markdown
@@ -2321,9 +2321,9 @@ fun getFilterStack(): StackFactory<FilterStack>
 +| `Маршрут search.SearchRoute объявлен в MainStack дважды` | оставь одно объявление: все они названы в тексте ошибки          |
 ```
 
-- [ ] 4. Запустить `./gradlew :strata-dagger:desktopTest --tests '*RememberStackSpec*' --tests '*StackFactorySpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — «Один маршрут открывается в двух стеках»
+- [x] 4. Запустить `./gradlew :strata-dagger:desktopTest --tests '*RememberStackSpec*' --tests '*StackFactorySpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — «Один маршрут открывается в двух стеках»
 
 ### Приёмка
 - [ ] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
