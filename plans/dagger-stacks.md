@@ -156,7 +156,7 @@
   - [x] Приёмка
 - PR 15: магазин на desktop открывает несколько окон
   - [x] Задача 21: Список открытых окон
-  - [ ] Задача 22: «Новое окно» и «Касса» в меню
+  - [x] Задача 22: «Новое окно» и «Касса» в меню
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -6546,7 +6546,7 @@ internal class OpenWindows {
 - Создать: тестовые `fixture/CreateWindowOwner.kt`, `fixture/TestWindows.kt` — окна без экрана
 - Изменить: `README.md` (корневой) — что показывает магазин
 
-- [ ] 1. Тест: заказ из магазина оплачен в кассе и отмечен в «Заказах»; у двух касс разные сеансы, закрытие одной не мешает другой
+- [x] 1. Тест: заказ из магазина оплачен в кассе и отмечен в «Заказах»; у двух касс разные сеансы, закрытие одной не мешает другой
 
 `CreateWindowOwner.kt`:
 ```kotlin
@@ -6706,7 +6706,7 @@ class PaymentAppSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Код
+- [x] 2. Код
 
 `sample/dagger/app-desktop/build.gradle.kts`:
 ```diff
@@ -6808,7 +6808,7 @@ private fun AppWindow(
 }
 ```
 
-- [ ] 3. Корневой `README.md`
+- [x] 3. Корневой `README.md`
 ```diff
    им даёт Dagger;
 +- desktop: в меню «Окно» — «Новое окно» и «Касса». У каждого окна свой стек, а заказы общие: оформленный в одном окне
@@ -6818,9 +6818,9 @@ private fun AppWindow(
  - карточка получает номер товара через `ProductParams`;
 ```
 
-- [ ] 4. Запустить `./gradlew :sample:dagger:app-desktop:test --tests '*PaymentAppSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :sample:dagger:app-desktop:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — «Магазин на desktop открывает новое окно и кассу»
+- [x] 4. Запустить `./gradlew :sample:dagger:app-desktop:test --tests '*PaymentAppSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :sample:dagger:app-desktop:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — «Магазин на desktop открывает новое окно и кассу»
 
 ### Приёмка
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
