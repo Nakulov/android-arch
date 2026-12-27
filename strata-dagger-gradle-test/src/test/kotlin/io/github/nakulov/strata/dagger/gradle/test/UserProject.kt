@@ -8,6 +8,7 @@ private const val LOCAL_PROPERTIES = "local.properties"
 private const val APP_SCRIPT_PATH = "app-desktop/build.gradle.kts"
 private const val ANDROID_MODULE_PATH = "app-android/build/generated/ksp/debug/kotlin/user/app/StrataAppModule.kt"
 private const val ROUTE_PREFIX = "route: "
+private const val SUGGEST_PREFIX = "suggest: "
 private const val CONTRACT_PREFIX = "contract: "
 private const val APP_PLUGIN = "io.github.nakulov.strata.dagger.app"
 private const val MODULE_PLUGIN = "io.github.nakulov.strata.dagger"
@@ -63,6 +64,7 @@ internal class UserProject(
             outcomes = outcomes,
             androidModules = findAndroidModules(arguments),
             desktopRoutes = findPrinted(result, ROUTE_PREFIX),
+            suggestRoutes = findPrinted(result, SUGGEST_PREFIX),
             contractRoutes = findPrinted(result, CONTRACT_PREFIX),
         )
     }
