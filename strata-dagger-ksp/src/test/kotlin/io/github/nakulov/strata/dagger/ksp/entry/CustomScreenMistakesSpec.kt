@@ -25,6 +25,11 @@ class CustomScreenMistakesSpec : BehaviorSpec({
             arg2 = makeScopedViewScreen(),
             arg3 = makeScopedViewScreenError(),
         ),
+        case(
+            arg1 = "с @StackScope",
+            arg2 = makeStackScopedScreen(),
+            arg3 = makeStackScopedScreenError(),
+        ),
         // Все ошибки сразу: иначе их пришлось бы исправлять по одной за сборку.
         case(
             arg1 = "private-объявление, без @Inject и с @ScreenScope",

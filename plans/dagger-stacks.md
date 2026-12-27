@@ -130,7 +130,7 @@
   - [x] Задача 9: Ошибка про контейнер в другом стеке
   - [x] Приёмка
 - PR 8: остальные ошибки стека видны при сборке
-  - [ ] Задача 10: `private`-стек и `@StackScope` на частях экрана
+  - [x] Задача 10: `private`-стек и `@StackScope` на частях экрана
   - [ ] Задача 11: Ошибки стека при сборке приложения
   - [ ] Приёмка
 - PR 9: при запуске понятно, почему экрана нет в стеке
@@ -3151,7 +3151,7 @@ internal fun findStrayScreens(screens: List<RouteEntry>): List<StrayScreen> {
 - Изменить: `strata-dagger-ksp/src/main/kotlin/io/github/nakulov/strata/dagger/ksp/entry/ScreenEntryReader.kt:61` — стек `private`
 - Изменить: `strata-dagger-ksp/src/test/kotlin/io/github/nakulov/strata/dagger/ksp/entry/EntryMistakesSpec.kt`, `EntryMistakesSpecData.kt`, `CustomScreenMistakesSpec.kt`, `CustomScreenMistakesSpecData.kt` — случаи; новые импорты сдвигают строки в ожидаемых ошибках
 
-- [ ] 1. Падающий тест: `private`-стек; `@StackScope` на View, ViewModel, Router и на своём классе экрана
+- [x] 1. Падающий тест: `private`-стек; `@StackScope` на View, ViewModel, Router и на своём классе экрана
 
 `EntryMistakesSpec.kt`:
 ```diff
@@ -3301,8 +3301,8 @@ internal fun findStrayScreens(screens: List<RouteEntry>): List<StrayScreen> {
          import io.github.nakulov.strata.screen.news.*
 ```
 
-- [ ] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests '*EntryMistakesSpec*' --tests '*CustomScreenMistakesSpec*'` — падает: в трёх новых случаях нет ожидаемых текстов про `private` и `@StackScope`
-- [ ] 3. Минимальный код
+- [x] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests '*EntryMistakesSpec*' --tests '*CustomScreenMistakesSpec*'` — падает: в трёх новых случаях нет ожидаемых текстов про `private` и `@StackScope`
+- [x] 3. Минимальный код
 
 `FindStackScopeMessages.kt`:
 ```kotlin
@@ -3417,9 +3417,9 @@ internal data class CustomScreenTypes(
      }
 ```
 
-- [ ] 4. Запустить `./gradlew :strata-dagger-ksp:test --tests '*EntryMistakesSpec*' --tests '*CustomScreenMistakesSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — «Стек private и @StackScope на частях экрана — ошибки сборки»
+- [x] 4. Запустить `./gradlew :strata-dagger-ksp:test --tests '*EntryMistakesSpec*' --tests '*CustomScreenMistakesSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — «Стек private и @StackScope на частях экрана — ошибки сборки»
 
 ### Задача 11: Ошибки стека при сборке приложения
 - Создать: `strata-dagger-ksp/src/main/kotlin/io/github/nakulov/strata/dagger/ksp/app/FindHiddenStacks.kt` — `internal`-стеки подключённых модулей; вход: `findHiddenStacks(resolver: Resolver, stacks: List<AppStack>): List<ClassName>`
