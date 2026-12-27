@@ -61,9 +61,11 @@ public constructor(
     @OptIn(StrataDaggerGeneratedApi::class)
     private fun createHolder(): StackHolder {
         val lifecycle = StackLifecycle()
+        val stackName = stackClass.simpleName
+            .orEmpty()
         val stack = StrataStack(
             factories = factoriesFunction(lifecycle),
-            missingRoute = MissingRoute(stackName = stackClass.simpleName.orEmpty(), stacksByRoute = stacksByRoute),
+            missingRoute = MissingRoute(stackName, stacksByRoute),
         )
         return StackHolder(stack, lifecycle)
     }

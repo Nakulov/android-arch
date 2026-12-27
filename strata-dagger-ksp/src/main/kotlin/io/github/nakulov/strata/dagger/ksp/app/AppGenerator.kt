@@ -162,8 +162,14 @@ internal class AppGenerator(
     private fun createStacksByRoute(screens: List<RouteEntry>): Map<String, List<String>> {
         return screens.sortedWith(compareBy({ screen -> screen.route }, { screen -> screen.stack }))
             .groupBy(
-                keySelector = { screen -> screen.route.canonicalName },
-                valueTransform = { screen -> screen.stack.simpleName },
+                keySelector = { screen ->
+                    screen.route
+                        .canonicalName
+                },
+                valueTransform = { screen ->
+                    screen.stack
+                        .simpleName
+                },
             )
     }
 

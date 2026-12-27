@@ -22,7 +22,7 @@ internal constructor(
      * Все экраны стека. Набор передают держателю навигации.
      */
     public val screens: Screens = Screens(
-        factories = factories,
+        factories,
         missingMessageFunction = { route -> missingRoute.createMessage(route) },
     )
 }
