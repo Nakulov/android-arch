@@ -157,7 +157,7 @@
 - PR 15: магазин на desktop открывает несколько окон
   - [x] Задача 21: Список открытых окон
   - [x] Задача 22: «Новое окно» и «Касса» в меню
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - до слияния long-ветки: ручная проверка поворота и порядка закрытия на Android, окон и меню магазина на desktop — сценарии в конце плана
@@ -6823,12 +6823,12 @@ private fun AppWindow(
 - [x] 6. Коммит — «Магазин на desktop открывает новое окно и кассу»
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Два стека собираются, у каждого свои экраны: `CreateAppStacksSpec`, `UserProjectSpec`
-- [ ] Общий объект один на окно и переживает повторный запрос стека: `StackFactorySpec`, `RememberStackSpec`
-- [ ] Общий объект закрывается после экранов: `RememberStackSpec`
-- [ ] «Новое окно» и «Касса»: `PaymentAppSpec`, `OpenWindowsSpec`
-- [ ] Документация: README `strata-dagger` и корневой описывают стеки, `create()` в них нет
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Два стека собираются, у каждого свои экраны: `CreateAppStacksSpec`, `UserProjectSpec`
+- [x] Общий объект один на окно и переживает повторный запрос стека: `StackFactorySpec`, `RememberStackSpec`
+- [x] Общий объект закрывается после экранов: `RememberStackSpec`
+- [x] «Новое окно» и «Касса»: `PaymentAppSpec`, `OpenWindowsSpec`
+- [x] Документация: README `strata-dagger` и корневой описывают стеки, `create()` в них нет
 
 ## Открыто
 - Нет.
