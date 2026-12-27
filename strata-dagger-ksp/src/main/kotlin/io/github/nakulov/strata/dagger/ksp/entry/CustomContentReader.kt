@@ -21,6 +21,6 @@ internal class CustomContentReader(
             viewModel = screenTypes.viewModel,
             router = screenTypes.router,
         )
-        return ContentReading(content = content, messages = mistakes.find(screen, screenTypes.parts))
+        return ContentReading(content = content, messages = mistakes.find(screen, screenTypes.viewModelAndRouter))
     }
 }

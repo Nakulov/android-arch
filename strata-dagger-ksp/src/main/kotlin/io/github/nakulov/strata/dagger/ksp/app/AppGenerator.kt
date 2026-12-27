@@ -125,11 +125,11 @@ internal class AppGenerator(
         return if (existing != null || apps.size > 1) {
             listOf(APP_MODULE_EXISTS)
         } else {
-            createEmptyMessages(apps.first(), stacks)
+            findEmptyStackMessages(apps.first(), stacks)
         }
     }
 
-    private fun createEmptyMessages(app: KSClassDeclaration, stacks: List<AppStack>): List<String> {
+    private fun findEmptyStackMessages(app: KSClassDeclaration, stacks: List<AppStack>): List<String> {
         val known = stacks.map { stack -> stack.stack }
             .toSet()
         return findEmptyStacks(app, known).map { stack ->

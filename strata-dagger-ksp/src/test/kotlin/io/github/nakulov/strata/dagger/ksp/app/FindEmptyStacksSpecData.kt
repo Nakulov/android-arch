@@ -2,6 +2,8 @@ package io.github.nakulov.strata.dagger.ksp.app
 
 import io.github.nakulov.strata.dagger.ksp.COMPILATION_ERROR
 
+private const val COMPONENT_PLACE = "Source1.kt:11"
+
 // Без StrataAppModule в modules, как BARE_APP_CODE: иначе добавилась бы ошибка Dagger о ненайденном модуле.
 const val EMPTY_STACK_APP_CODE = """
 package app
@@ -22,9 +24,9 @@ interface AppComponent {
 fun makeEmptyStack(): List<String> {
     return listOf(
         COMPILATION_ERROR,
-        "Source1.kt:11: В EmptyStack нет экранов: добавь @ScreenEntry(stack = EmptyStack::class) или подключи " +
+        "$COMPONENT_PLACE: В EmptyStack нет экранов: добавь @ScreenEntry(stack = EmptyStack::class) или подключи " +
             "модуль с ними",
-        "Source1.kt:11: [Dagger/MissingBinding] io.github.nakulov.strata.dagger.stack.StackFactory<app.EmptyStack> " +
-            "cannot be provided without an @Inject constructor or an @Provides-annotated method.",
+        "$COMPONENT_PLACE: [Dagger/MissingBinding] io.github.nakulov.strata.dagger.stack.StackFactory" +
+            "<app.EmptyStack> cannot be provided without an @Inject constructor or an @Provides-annotated method.",
     )
 }

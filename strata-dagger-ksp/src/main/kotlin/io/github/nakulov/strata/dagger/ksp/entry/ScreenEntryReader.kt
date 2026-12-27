@@ -86,9 +86,10 @@ internal class ScreenEntryReader {
         reading: ContentReading,
     ): List<String> {
         if (property.parentDeclaration != null) return listOf(NOT_SCREEN_ENTRY)
+        val stackName = stack.simpleName
         val ownMessages = listOfNotNull(
             PRIVATE_ENTRY.takeIf { _ -> property.isPrivate() },
-            "Стек ${stack.simpleName.asString()} не может быть private: приложение его не увидит, убери private"
+            "Стек ${stackName.asString()} не может быть private: приложение его не увидит, убери private"
                 .takeIf { _ -> stack.isPrivate() },
         )
         return ownMessages + reading.messages

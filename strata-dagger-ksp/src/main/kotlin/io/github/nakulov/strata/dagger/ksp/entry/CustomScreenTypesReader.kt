@@ -35,7 +35,7 @@ internal class CustomScreenTypesReader(
         return CustomScreenTypes(
             viewModel = viewModelClass.toClassName(),
             router = router.toTypeName(),
-            parts = listOf(viewModel, router),
+            viewModelAndRouter = listOf(viewModel, router),
         )
     }
 
