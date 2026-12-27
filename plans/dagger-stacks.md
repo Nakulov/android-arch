@@ -107,8 +107,8 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: экран попадает в приложение только через объявление
-  - [ ] Задача 1: Экран только через `@ScreenEntry`
-  - [ ] Приёмка
+  - [x] Задача 1: Экран только через `@ScreenEntry`
+  - [x] Приёмка
 - PR 2: стек хранит Activity или окно
   - [ ] Задача 2: `getOrCreate` и `rememberStack`
   - [ ] Приёмка
@@ -179,7 +179,7 @@
 
 Поведение библиотеки не меняется: тестовое приложение переходит с экрана, собранного руками, на объявление. Проверяют это готовые спеки `ResultsEntrySpec` и `StackFactorySpec`.
 
-- [ ] 1. Тестовое приложение: первый экран — объявлением
+- [x] 1. Тестовое приложение: первый экран — объявлением
 
 `PlainTextView.kt`:
 ```kotlin
@@ -252,7 +252,7 @@ class HomeViewModel
 
 Файл `HomeScreenModule.kt` удалить.
 
-- [ ] 2. Убрать рецепт из документации и комментария
+- [x] 2. Убрать рецепт из документации и комментария
 
 `StrataApp.kt`:
 ```diff
@@ -308,13 +308,13 @@ class HomeViewModel
  - у экрана нет объявления, а у его ViewModel нет `@Inject`;
 ```
 
-- [ ] 3. Запустить `./gradlew :strata-dagger:desktopTest --tests '*ResultsEntrySpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — «Экран попадает в приложение только через объявление»
+- [x] 3. Запустить `./gradlew :strata-dagger:desktopTest --tests '*ResultsEntrySpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — «Экран попадает в приложение только через объявление»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
-- [ ] В README и KDoc нет способа собрать экран руками: `grep -rn "IntoSet\|собранн" strata-dagger/README.md strata-dagger/src/commonMain` ничего не находит про экраны приложения
+- [x] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
+- [x] В README и KDoc нет способа собрать экран руками: `grep -rn "IntoSet\|собранн" strata-dagger/README.md strata-dagger/src/commonMain` ничего не находит про экраны приложения
 
 ## PR 2: стек хранит Activity или окно
 **Объём:** `strata-dagger`, `AppFile.kt`, магазин и проект пользователя; 20 файлов

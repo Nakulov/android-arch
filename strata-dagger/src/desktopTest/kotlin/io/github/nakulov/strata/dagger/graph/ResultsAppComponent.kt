@@ -7,7 +7,7 @@ import io.github.nakulov.strata.dagger.stack.MainStack
 import io.github.nakulov.strata.dagger.stack.StackFactory
 
 @StrataApp
-@Component(modules = [StrataAppModule::class, HomeScreenModule::class])
+@Component(modules = [StrataAppModule::class])
 interface ResultsAppComponent {
 
     fun getMainStack(): StackFactory<MainStack>

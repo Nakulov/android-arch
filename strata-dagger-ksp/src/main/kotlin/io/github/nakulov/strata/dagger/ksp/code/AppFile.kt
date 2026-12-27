@@ -57,7 +57,6 @@ private fun createAppModule(component: ClassName, contractModules: List<ClassNam
         .build()
 }
 
-// Экраны, собранные руками, лежат в компоненте приложения: Dagger сам складывает их с экранами этого компонента.
 private fun createStackComponent(component: ClassName, screenModules: List<ClassName>): TypeSpec {
     val modules = createModuleList(name = "modules", modules = listOf(StrataNames.noScreensModule) + screenModules)
     val subcomponent = AnnotationSpec.builder(Subcomponent::class)
