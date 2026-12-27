@@ -34,8 +34,9 @@ internal fun createAppFile(
 
 // Контракты — на уровне приложения, а не в компоненте стека: их видят экраны всех стеков.
 private fun createAppModule(componentByStack: Map<AppStack, ClassName>, contractModules: List<ClassName>): TypeSpec {
+    val components = componentByStack.values
     val module = AnnotationSpec.builder(Module::class)
-        .addMember(createModuleList(name = "subcomponents", modules = componentByStack.values.toList()))
+        .addMember(createModuleList(name = "subcomponents", modules = components.toList()))
     if (contractModules.isNotEmpty()) {
         module.addMember(createModuleList(name = "includes", contractModules))
     }

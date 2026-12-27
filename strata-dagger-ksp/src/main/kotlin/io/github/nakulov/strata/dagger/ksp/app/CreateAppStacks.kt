@@ -10,7 +10,10 @@ private const val STACK_SUFFIX = "Stack"
 // Стеки, у которых есть экраны, и основной — всегда. Порядок — по имени: созданный код не зависит от порядка модулей в
 // classpath.
 internal fun createAppStacks(screens: Set<IndexedScreen>): List<AppStack> {
-    val screensByStack = screens.groupBy { screen -> screen.routeEntry.stack }
+    val screensByStack = screens.groupBy { screen ->
+        val entry = screen.routeEntry
+        entry.stack
+    }
     val stacks = (screensByStack.keys + StrataNames.mainStack).sorted()
     val shortNames = stacks.map { stack -> createShortName(stack) }
     return stacks.map { stack ->
