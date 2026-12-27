@@ -90,11 +90,10 @@ fun makeTwoStacksApp(): String {
             @Composable
             override fun Content(state: SearchViewState, actions: NoActions) = Unit
         }
-        object MainRoute : Route
         object TitleRoute : Route
 
         @ScreenEntry
-        internal val mainEntry = createScreenEntry<MainRoute, SearchView, SearchViewModel>()
+        internal val mainEntry = createScreenEntry<SearchRoute, SearchView, SearchViewModel>()
 
         @ScreenEntry(stack = FilterStack::class)
         internal val titleEntry = createScreenEntry<TitleRoute, TitleView, SearchViewModel>()
@@ -110,10 +109,9 @@ fun makeSameNameStacksApp(): String {
         """,
         code = """
         interface FilterStack : Stack
-        object MainRoute : Route
 
         @ScreenEntry(stack = app.FilterStack::class)
-        internal val mainEntry = createScreenEntry<MainRoute, SearchView, SearchViewModel>()
+        internal val mainEntry = createScreenEntry<SearchRoute, SearchView, SearchViewModel>()
         """,
     )
 }

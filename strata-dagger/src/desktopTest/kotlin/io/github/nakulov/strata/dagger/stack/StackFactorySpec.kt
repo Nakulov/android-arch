@@ -37,4 +37,12 @@ class StackFactorySpec : BehaviorSpec({
                 .getOrCreate(stackOwner)
         }
     }
+
+    shouldReturnTest(
+        expected = beTheSameInstanceAs(stack).invert(),
+        options = TestOptions(name = "другой стек у того же владельца"),
+    ) {
+        component.getSuggestionsStack()
+            .getOrCreate(owner)
+    }
 })
