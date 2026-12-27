@@ -38,18 +38,6 @@ $HOME_VIEW_CODE
 $CONTAINER_CODE
 $VIEW_MODEL_CODE"""
 
-// Без StrataAppModule в modules: к ошибке стека не добавляются ошибки Dagger.
-const val STRAY_APP_CODE = """
-package app
-
-import dagger.Component
-import io.github.nakulov.strata.dagger.app.StrataApp
-
-@StrataApp
-@Component
-interface AppComponent
-"""
-
 const val CONTAINER_APP_CODE = """
 package app
 

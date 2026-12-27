@@ -99,10 +99,8 @@ internal class ScreenEntryReader {
             stack = stack,
             ownContainer = reading.content
                 .viewModel
-                .canonicalName
                 .takeIf { _ -> kind is ScreenKind.Container },
-            parentContainer = (kind as? ScreenKind.Nested)?.containerViewModel
-                ?.canonicalName,
+            parentContainer = (kind as? ScreenKind.Nested)?.containerViewModel,
         )
         return ScreenEntryModel(
             property = name,

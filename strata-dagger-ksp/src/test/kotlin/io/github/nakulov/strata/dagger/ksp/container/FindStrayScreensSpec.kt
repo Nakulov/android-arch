@@ -5,6 +5,7 @@ import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.withGivens
 import io.github.nakulov.strata.dagger.ksp.SCREEN_CODE
+import io.github.nakulov.strata.dagger.ksp.app.BARE_APP_CODE
 import io.github.nakulov.strata.dagger.ksp.fixture.compileEntry
 import io.github.nakulov.strata.dagger.ksp.fixture.compileWithLibrary
 import io.github.nakulov.strata.dagger.ksp.makeCompiled
@@ -23,7 +24,7 @@ class FindStrayScreensSpec : BehaviorSpec({
         nameFn = { case -> "контейнер в стеке экрана: ${case.arg1}" },
         case(
             arg1 = "не объявлен",
-            arg2 = STRAY_APP_CODE,
+            arg2 = BARE_APP_CODE,
             arg3 = makeStrayScreen(),
         ),
         case(

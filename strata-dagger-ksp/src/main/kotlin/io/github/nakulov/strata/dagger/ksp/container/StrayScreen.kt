@@ -4,18 +4,19 @@ import com.squareup.kotlinpoet.ClassName
 import io.github.nakulov.strata.dagger.ksp.route.RouteEntry
 
 // Экран, которому нужны данные контейнера, а контейнер есть только в других стеках: containerStacks. container —
-// полное имя ViewModel контейнера.
+// ViewModel контейнера.
 internal data class StrayScreen(
     val screen: RouteEntry,
-    val container: String,
+    val container: ClassName,
     val containerStacks: List<ClassName>,
 ) {
 
     val message: String
         get() {
-            val containerName = container.substringAfterLast(delimiter = ".")
+            val route = screen.route
+            val screenStack = screen.stack
             val stacks = containerStacks.joinToString { stack -> stack.simpleName }
-            return "Экран ${screen.route.simpleName} объявлен в ${screen.stack.simpleName}, а его контейнер с " +
-                "$containerName — в $stacks: укажи один стек"
+            return "Экран ${route.simpleName} объявлен в ${screenStack.simpleName}, а его контейнер с " +
+                "${container.simpleName} — в $stacks: укажи один стек"
         }
 }

@@ -47,9 +47,18 @@ internal class IndexReader {
     }
 
     // Пустая строка в указателе — контейнера нет.
-    private fun findContainer(annotation: KSAnnotation, name: String): String? {
+    private fun findContainer(annotation: KSAnnotation, name: String): ClassName? {
         val container = annotation.getArgument(name) as String
         return container.takeIf { value -> value.isNotEmpty() }
+            ?.let { value -> parseContainer(value) }
+    }
+
+    // Имя записал createIndexFile: вложенный класс отделён от внешнего знаком $.
+    private fun parseContainer(name: String): ClassName {
+        val packageName = name.substringBeforeLast(delimiter = ".", missingDelimiterValue = "")
+        val simpleNames = name.substringAfterLast(delimiter = ".")
+            .split("$")
+        return ClassName(packageName, simpleNames)
     }
 
     // Порядок — как в ContractIndex: модуль, контракт, имя объявления.
