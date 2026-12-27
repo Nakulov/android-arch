@@ -152,8 +152,8 @@
   - [x] Задача 19: Экран «Подтверждение»
   - [x] Приёмка
 - PR 14: неоплаченный заказ выбирают из списка
-  - [ ] Задача 20: Экран «Неоплаченные заказы»
-  - [ ] Приёмка
+  - [x] Задача 20: Экран «Неоплаченные заказы»
+  - [x] Приёмка
 - PR 15: магазин на desktop открывает несколько окон
   - [ ] Задача 21: Список открытых окон
   - [ ] Задача 22: «Новое окно» и «Касса» в меню
@@ -5862,7 +5862,7 @@ internal val confirmEntry = createScreenEntry<ConfirmRoute, ConfirmParams, Confi
 - Создать: тест `UnpaidEntrySpec.kt`, данные `UnpaidEntrySpecData.kt` — список в навигации
 - Изменить: `PaymentTestComponent.kt` — второй экран в графе
 
-- [ ] 1. Тесты: в списке нет оплаченных; выбор открывает подтверждение с тем же сеансом; оплаченный заказ уходит из списка
+- [x] 1. Тесты: в списке нет оплаченных; выбор открывает подтверждение с тем же сеансом; оплаченный заказ уходит из списка
 
 `UnpaidFeatureSpecData.kt`:
 ```kotlin
@@ -6104,7 +6104,7 @@ class UnpaidEntrySpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Код
+- [x] 2. Код
 
 `UnpaidAction.kt`:
 ```kotlin
@@ -6406,13 +6406,13 @@ import io.github.nakulov.strata.sample.dagger.payment.main.viewmodel.UnpaidViewM
 internal val unpaidEntry = createScreenEntry<UnpaidRoute, UnpaidView, UnpaidViewModel>()
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:dagger:payment:desktopTest --tests '*UnpaidFeatureSpec*' --tests '*UnpaidRouterSpec*' --tests '*UnpaidEntrySpec*' --tests '*ConfirmEntrySpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:dagger:payment:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — «Касса показывает неоплаченные заказы»
+- [x] 3. Запустить `./gradlew :sample:dagger:payment:desktopTest --tests '*UnpaidFeatureSpec*' --tests '*UnpaidRouterSpec*' --tests '*UnpaidEntrySpec*' --tests '*ConfirmEntrySpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:dagger:payment:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — «Касса показывает неоплаченные заказы»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :sample:dagger:payment:check` — `BUILD SUCCESSFUL`
-- [ ] Номер сеанса одинаков на обоих экранах, оплаченный заказ уходит из списка: `UnpaidEntrySpec`
+- [x] Запустить `./gradlew :sample:dagger:payment:check` — `BUILD SUCCESSFUL`
+- [x] Номер сеанса одинаков на обоих экранах, оплаченный заказ уходит из списка: `UnpaidEntrySpec`
 
 ## PR 15: магазин на desktop открывает несколько окон
 **Объём:** `sample/dagger/app-desktop` и корневой `README.md`; 14 файлов
