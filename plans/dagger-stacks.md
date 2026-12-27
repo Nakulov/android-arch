@@ -149,8 +149,8 @@
   - [x] Приёмка
 - PR 13: у кассы есть экран оплаты
   - [x] Задача 18: Маршруты кассы
-  - [ ] Задача 19: Экран «Подтверждение»
-  - [ ] Приёмка
+  - [x] Задача 19: Экран «Подтверждение»
+  - [x] Приёмка
 - PR 14: неоплаченный заказ выбирают из списка
   - [ ] Задача 20: Экран «Неоплаченные заказы»
   - [ ] Приёмка
@@ -5508,7 +5508,7 @@ internal class ConfirmRouter
 - Создать: `title/CreateOrderTitle.kt`, `title/CreateSessionTitle.kt` — подписи, общие с экраном задачи 20
 - Создать: тест `ConfirmEntrySpec.kt`, данные `ConfirmEntrySpecData.kt`, граф `PaymentTestComponent.kt` — экран в навигации
 
-- [ ] 1. Тест: оплата, «Назад», заказа больше нет
+- [x] 1. Тест: оплата, «Назад», заказа больше нет
 
 `ConfirmEntrySpecData.kt`:
 ```kotlin
@@ -5682,7 +5682,7 @@ class ConfirmEntrySpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Код
+- [x] 2. Код
 
 `CreateOrderTitle.kt`:
 ```kotlin
@@ -5842,13 +5842,13 @@ internal val confirmEntry = createScreenEntry<ConfirmRoute, ConfirmParams, Confi
 )
 ```
 
-- [ ] 3. Запустить `./gradlew :sample:dagger:payment:desktopTest --tests '*ConfirmEntrySpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:dagger:payment:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — «Экран подтверждения оплачивает заказ»
+- [x] 3. Запустить `./gradlew :sample:dagger:payment:desktopTest --tests '*ConfirmEntrySpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:dagger:payment:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — «Экран подтверждения оплачивает заказ»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :sample:dagger:payment:check` — `BUILD SUCCESSFUL`
-- [ ] Заказа уже нет — экран открыт, кнопки «Оплатить» нет: `ConfirmEntrySpec`
+- [x] Запустить `./gradlew :sample:dagger:payment:check` — `BUILD SUCCESSFUL`
+- [x] Заказа уже нет — экран открыт, кнопки «Оплатить» нет: `ConfirmEntrySpec`
 
 ## PR 14: неоплаченный заказ выбирают из списка
 **Объём:** `sample/dagger/payment`: экран «Неоплаченные заказы»; 18 файлов
