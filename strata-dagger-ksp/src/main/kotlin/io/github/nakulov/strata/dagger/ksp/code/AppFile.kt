@@ -18,30 +18,39 @@ import dagger.Subcomponent
 private const val SCREENS = "screens"
 private const val LIFECYCLE = "lifecycle"
 
-// Граф приложения: модуль, который подключает пользователь, и компонент основного стека.
+// Граф приложения: модуль, который подключает пользователь, и по компоненту на стек.
 internal fun createAppFile(
     packageName: String,
-    screenModules: List<ClassName>,
+    stacks: List<AppStack>,
     contractModules: List<ClassName>,
 ): FileSpec {
-    val component = ClassName(packageName, "MainStackComponent")
+    val componentByStack = stacks.associateWith { stack -> ClassName(packageName, stack.name + "Component") }
     return FileSpec.builder(ClassName(packageName, StrataNames.APP_MODULE))
         .addAnnotation(createGeneratedApiOptIn())
-        .addType(createAppModule(component, contractModules))
-        .addType(createStackComponent(component, screenModules))
+        .addType(createAppModule(componentByStack, contractModules))
+        .addTypes(componentByStack.map { (stack, component) -> createStackComponent(component, stack.modules) })
         .build()
 }
 
 // Контракты — на уровне приложения, а не в компоненте стека: их видят экраны всех стеков.
-private fun createAppModule(component: ClassName, contractModules: List<ClassName>): TypeSpec {
+private fun createAppModule(componentByStack: Map<AppStack, ClassName>, contractModules: List<ClassName>): TypeSpec {
+    val components = componentByStack.values
     val module = AnnotationSpec.builder(Module::class)
-        .addMember(format = EntryNames.SUBCOMPONENTS_FORMAT, component)
+        .addMember(createModuleList(name = "subcomponents", modules = components.toList()))
     if (contractModules.isNotEmpty()) {
         module.addMember(createModuleList(name = "includes", contractModules))
     }
+    return TypeSpec.objectBuilder(StrataNames.APP_MODULE)
+        .addModifiers(KModifier.INTERNAL)
+        .addAnnotation(module.build())
+        .addFunctions(componentByStack.map { (stack, component) -> createStackProvider(stack, component) })
+        .build()
+}
+
+private fun createStackProvider(stack: AppStack, component: ClassName): FunSpec {
     val stackFactory = StrataNames.stackFactory
-        .parameterizedBy(StrataNames.mainStack)
-    val provideMainStack = FunSpec.builder(name = "provideMainStack")
+        .parameterizedBy(stack.stack)
+    return FunSpec.builder(name = "provide${stack.name}")
         .addAnnotation(Provides::class)
         .addParameter(EntryNames.COMPONENTS, component.nestedClass(EntryNames.FACTORY))
         .returns(stackFactory)
@@ -49,18 +58,13 @@ private fun createAppModule(component: ClassName, contractModules: List<ClassNam
             format = "return·%T(%T::class)·{·$LIFECYCLE·->·" +
                 "${EntryNames.COMPONENTS}.${EntryNames.CREATE}($LIFECYCLE).$SCREENS()·}",
             StrataNames.stackFactory,
-            StrataNames.mainStack,
+            stack.stack,
         )
-        .build()
-    return TypeSpec.objectBuilder(StrataNames.APP_MODULE)
-        .addModifiers(KModifier.INTERNAL)
-        .addAnnotation(module.build())
-        .addFunction(provideMainStack)
         .build()
 }
 
-private fun createStackComponent(component: ClassName, screenModules: List<ClassName>): TypeSpec {
-    val modules = createModuleList(name = "modules", modules = listOf(StrataNames.noScreensModule) + screenModules)
+private fun createStackComponent(component: ClassName, stackModules: List<ClassName>): TypeSpec {
+    val modules = createModuleList(name = "modules", modules = listOf(StrataNames.noScreensModule) + stackModules)
     val subcomponent = AnnotationSpec.builder(Subcomponent::class)
         .addMember(modules)
         .build()

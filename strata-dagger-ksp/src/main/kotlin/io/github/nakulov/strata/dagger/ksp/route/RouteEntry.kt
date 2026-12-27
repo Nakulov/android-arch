@@ -8,6 +8,7 @@ import io.github.nakulov.strata.dagger.ksp.duplicate.DeclaredKind
 internal data class RouteEntry(
     val route: ClassName,
     val entry: String,
+    val stack: ClassName,
 ) {
 
     val declared: Declared

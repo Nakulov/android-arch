@@ -17,6 +17,7 @@ internal fun createIndexFile(module: ClassName, routeEntry: RouteEntry): FileSpe
         .addMember(MODULE_FORMAT, module)
         .addMember(format = "route = %T::class", routeEntry.route)
         .addMember(ENTRY_FORMAT, routeEntry.entry)
+        .addMember(format = "stack = %T::class", routeEntry.stack)
         .build()
     return createFile(module, annotation)
 }

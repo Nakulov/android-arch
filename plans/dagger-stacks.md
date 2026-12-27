@@ -117,8 +117,8 @@
   - [x] Задача 4: `@StackScope` и закрытие после экранов
   - [x] Приёмка
 - PR 4: экран объявляют в своём стеке
-  - [ ] Задача 5: `@ScreenEntry(stack = …)` и компонент на стек
-  - [ ] Приёмка
+  - [x] Задача 5: `@ScreenEntry(stack = …)` и компонент на стек
+  - [x] Приёмка
 - PR 5: один маршрут открывается в двух стеках
   - [ ] Задача 6: Повтор маршрута ищется внутри стека
   - [ ] Задача 7: Два стека в работающем графе
@@ -1257,7 +1257,7 @@ class SearchSession
 - Создать: `strata-dagger-ksp/src/test/kotlin/io/github/nakulov/strata/dagger/ksp/app/CreateAppStacksSpec.kt`, `CreateAppStacksSpecData.kt` — приложение с двумя стеками
 - Изменить: `strata-dagger-ksp/src/test/kotlin/io/github/nakulov/strata/dagger/ksp/ScreenEntryProcessorSpecData.kt:257`, `strata-dagger-ksp/src/test/kotlin/io/github/nakulov/strata/dagger/ksp/app/AppGeneratorSpecData.kt:70` — текст созданного кода
 
-- [ ] 1. Падающий тест: модуль и приложение с двумя стеками собираются; два стека с одним именем не мешают друг другу
+- [x] 1. Падающий тест: модуль и приложение с двумя стеками собираются; два стека с одним именем не мешают друг другу
 
 `CreateAppStacksSpec.kt`:
 ```kotlin
@@ -1476,8 +1476,8 @@ private fun makeStacksApp(code: String, functions: String): String {
    includes = [
 ```
 
-- [ ] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests '*CreateAppStacksSpec*'` — падает на проверке «модуль со стеком собирается»: у `@ScreenEntry` ещё нет параметра `stack`, вместо собранного модуля — ошибка компиляции
-- [ ] 3. Аннотации в `strata-dagger`
+- [x] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests '*CreateAppStacksSpec*'` — падает на проверке «модуль со стеком собирается»: у `@ScreenEntry` ещё нет параметра `stack`, вместо собранного модуля — ошибка компиляции
+- [x] 3. Аннотации в `strata-dagger`
 
 `ScreenEntry.kt`:
 ```diff
@@ -1515,7 +1515,7 @@ private fun makeStacksApp(code: String, functions: String): String {
  )
 ```
 
-- [ ] 4. Процессор: прочитать стек объявления и записать его в указатель
+- [x] 4. Процессор: прочитать стек объявления и записать его в указатель
 
 `GetArgument.kt`:
 ```kotlin
@@ -1656,7 +1656,7 @@ internal class EntryStackReader {
      }
 ```
 
-- [ ] 5. Процессор: компонент на каждый стек
+- [x] 5. Процессор: компонент на каждый стек
 
 `AppStack.kt`:
 ```kotlin
@@ -1811,14 +1811,14 @@ private fun createLongName(stack: ClassName): String {
                      )
 ```
 
-- [ ] 6. Запустить `./gradlew :strata-dagger:updateKotlinAbi` — `BUILD SUCCESSFUL`; в `api/*/strata-dagger.api` у `ScreenEntry` и `ModuleIndex` появился `stack`
-- [ ] 7. Запустить `./gradlew :strata-dagger-ksp:test --tests '*CreateAppStacksSpec*' --tests '*AppGeneratorSpec*' --tests '*ScreenEntryProcessorSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 8. Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
-- [ ] 9. Коммит — «Экран объявляют в своём стеке»
+- [x] 6. Запустить `./gradlew :strata-dagger:updateKotlinAbi` — `BUILD SUCCESSFUL`; в `api/*/strata-dagger.api` у `ScreenEntry` и `ModuleIndex` появился `stack`
+- [x] 7. Запустить `./gradlew :strata-dagger-ksp:test --tests '*CreateAppStacksSpec*' --tests '*AppGeneratorSpec*' --tests '*ScreenEntryProcessorSpec*'` — `BUILD SUCCESSFUL`
+- [x] 8. Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
+- [x] 9. Коммит — «Экран объявляют в своём стеке»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check :strata-dagger-gradle-test:check :sample:dagger:app-desktop:check` — `BUILD SUCCESSFUL`
-- [ ] Экран без `stack` остаётся в `MainStack`, приложение без своих стеков получает один `MainStackComponent`: `AppGeneratorSpec`
+- [x] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check :strata-dagger-gradle-test:check :sample:dagger:app-desktop:check` — `BUILD SUCCESSFUL`
+- [x] Экран без `stack` остаётся в `MainStack`, приложение без своих стеков получает один `MainStackComponent`: `AppGeneratorSpec`
 
 ## PR 5: один маршрут открывается в двух стеках
 **Объём:** поиск повторов в `strata-dagger-ksp`, тестовое приложение `strata-dagger`; 19 файлов

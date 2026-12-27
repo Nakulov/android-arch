@@ -257,6 +257,7 @@ const val INDEX_CODE = """@file:OptIn(StrataDaggerGeneratedApi::class)
 package io.github.nakulov.strata.dagger.index
 
 import io.github.nakulov.strata.dagger.StrataDaggerGeneratedApi
+import io.github.nakulov.strata.dagger.stack.MainStack
 import kotlin.OptIn
 import search.SearchEntryModule
 import search.SearchRoute
@@ -265,6 +266,7 @@ import search.SearchRoute
   module = SearchEntryModule::class,
   route = SearchRoute::class,
   entry = "search.searchEntry",
+  stack = MainStack::class,
 )
 public object search_SearchEntryModule
 """
