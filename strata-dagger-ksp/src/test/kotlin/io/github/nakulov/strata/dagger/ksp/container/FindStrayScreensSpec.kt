@@ -24,15 +24,29 @@ class FindStrayScreensSpec : BehaviorSpec({
         nameFn = { case -> "контейнер в стеке экрана: ${case.arg1}" },
         case(
             arg1 = "не объявлен",
-            arg2 = BARE_APP_CODE,
-            arg3 = makeStrayScreen(),
+            arg2 = library,
+            arg3 = BARE_APP_CODE,
+            arg4 = makeStrayScreen(),
+        ),
+        case(
+            arg1 = "не объявлен, есть в двух чужих стеках",
+            arg2 = library,
+            arg3 = SORT_STACK_APP_CODE,
+            arg4 = makeTwoStacksStrayScreen(),
+        ),
+        case(
+            arg1 = "не объявлен, ViewModel контейнера вложена в другой класс",
+            arg2 = compileEntry(SCREEN_CODE, NESTED_LIBRARY_CODE),
+            arg3 = NESTED_CONTAINER_APP_CODE,
+            arg4 = makeNestedStrayScreen(),
         ),
         case(
             arg1 = "объявлен в другом модуле",
-            arg2 = CONTAINER_APP_CODE,
-            arg3 = makeCompiled(),
+            arg2 = library,
+            arg3 = CONTAINER_APP_CODE,
+            arg4 = makeCompiled(),
         ),
-    ) { _, app, expected ->
-        shouldReturnTest(expected) { compileWithLibrary(library, app).outcome }
+    ) { _, module, app, expected ->
+        shouldReturnTest(expected) { compileWithLibrary(module, app).outcome }
     }
 })

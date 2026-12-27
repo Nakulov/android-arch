@@ -168,7 +168,7 @@ internal class AppGenerator(
                 },
                 valueTransform = { screen ->
                     screen.stack
-                        .simpleName
+                        .canonicalName
                 },
             )
     }

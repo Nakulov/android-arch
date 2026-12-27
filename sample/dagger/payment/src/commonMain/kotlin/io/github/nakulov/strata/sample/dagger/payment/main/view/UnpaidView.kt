@@ -31,13 +31,14 @@ internal class UnpaidView
     @OptIn(ExperimentalMaterial3Api::class)
     @Composable
     override fun Content(state: UnpaidViewState, actions: UnpaidActions) {
+        val orders = state.orders
         Scaffold(topBar = { TopAppBar(title = { Text(text = TITLE) }) }) { padding ->
             Column(modifier = Modifier.padding(padding)) {
                 PaddedText(text = createSessionTitle(state.sessionId))
-                if (state.orders.isEmpty()) {
+                if (orders.isEmpty()) {
                     PaddedText(text = NO_ORDERS)
                 } else {
-                    OrderList(state.orders, actions)
+                    OrderList(orders, actions)
                 }
             }
         }

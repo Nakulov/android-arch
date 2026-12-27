@@ -5,21 +5,25 @@ import io.github.nakulov.strata.dagger.ksp.COMPILATION_ERROR
 private const val COMPONENT_PLACE = "Source1.kt:11"
 
 // Без StrataAppModule в modules, как BARE_APP_CODE: иначе добавилась бы ошибка Dagger о ненайденном модуле.
-const val EMPTY_STACK_APP_CODE = """
-package app
+fun makeEmptyStackApp(request: String): String {
+    return """
+        package app
 
-import dagger.Component
-import io.github.nakulov.strata.dagger.app.StrataApp
-import io.github.nakulov.strata.dagger.stack.*
+        import dagger.Component
+        import io.github.nakulov.strata.dagger.app.StrataApp
+        import io.github.nakulov.strata.dagger.stack.*
 
-interface EmptyStack : Stack
+        interface EmptyStack : Stack
 
-@StrataApp
-@Component
-interface AppComponent {
-    fun getEmptyStack(): StackFactory<EmptyStack>
+        @StrataApp
+        @Component
+        interface AppComponent {
+            $request
+        }
+
+        typealias EmptyStackFactory = StackFactory<EmptyStack>
+    """
 }
-"""
 
 fun makeEmptyStack(): List<String> {
     return listOf(

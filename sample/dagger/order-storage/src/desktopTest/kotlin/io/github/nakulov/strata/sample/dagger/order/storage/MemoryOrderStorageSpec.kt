@@ -48,10 +48,18 @@ class MemoryOrderStorageSpec : BehaviorSpec({
     }
 
     withGivens(
-        nameFn = { case -> "из двух одинаковых заказов оплачен номер ${case.arg1}" },
-        case(arg1 = 2L, arg2 = makeSecondPaid()),
-        case(arg1 = 3L, arg2 = makeNonePaid()),
-    ) { orderId, expected ->
+        nameFn = { case -> "оплата, когда есть два одинаковых заказа: ${case.arg1}" },
+        case(
+            arg1 = "оплачен второй",
+            arg2 = 2L,
+            arg3 = makeSecondPaid(),
+        ),
+        case(
+            arg1 = "заказа с таким номером нет — ничего не меняется",
+            arg2 = 3L,
+            arg3 = makeNonePaid(),
+        ),
+    ) { _, orderId, expected ->
         storage.addOrder(makeNewKettle())
         storage.addOrder(makeNewKettle())
         `when` {

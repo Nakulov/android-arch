@@ -54,18 +54,31 @@ class StackFactorySpec : BehaviorSpec({
         nameFn = { case -> "маршрут, которого нет в стеке: ${case.arg1}" },
         case(
             arg1 = "объявлен в другом стеке",
-            arg2 = makeResultsRoute(),
-            arg3 = RESULTS_IN_MAIN_MESSAGE,
+            arg2 = component.getSuggestionsStack(),
+            arg3 = makeResultsRoute(),
+            arg4 = RESULTS_IN_MAIN_MESSAGE,
+        ),
+        case(
+            arg1 = "объявлен в двух других стеках",
+            arg2 = makeTwoStacksFactory(),
+            arg3 = makeResultsRoute(),
+            arg4 = RESULTS_IN_TWO_STACKS_MESSAGE,
+        ),
+        case(
+            arg1 = "объявлен в стеке с тем же именем из другого пакета",
+            arg2 = makeSameNameFactory(),
+            arg3 = makeResultsRoute(),
+            arg4 = RESULTS_IN_SAME_NAME_MESSAGE,
         ),
         case(
             arg1 = "не объявлен",
-            arg2 = SearchRoute.Undeclared,
-            arg3 = UNDECLARED_MESSAGE,
+            arg2 = component.getSuggestionsStack(),
+            arg3 = SearchRoute.Undeclared,
+            arg4 = UNDECLARED_MESSAGE,
         ),
-    ) { _, route, message ->
+    ) { _, factory, route, message ->
         shouldThrowWithMessageTest<IllegalStateException>(message) {
-            val suggestions = component.getSuggestionsStack()
-                .getOrCreate(owner)
+            val suggestions = factory.getOrCreate(owner)
             testNavigationHolder(
                 suggestions.screens,
                 route,

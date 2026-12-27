@@ -23,7 +23,7 @@ private const val SCREENS = "screens"
 private const val LIFECYCLE = "lifecycle"
 private const val STACKS_BY_ROUTE = "stacksByRoute"
 
-// Граф приложения: модуль, который подключает пользователь, и по компоненту на стек. stacksByRoute — короткие имена
+// Граф приложения: модуль, который подключает пользователь, и по компоненту на стек. stacksByRoute — полные имена
 // стеков по полному имени маршрута.
 internal fun createAppFile(
     packageName: String,
@@ -69,7 +69,11 @@ private fun createStacksProperty(stacksByRoute: Map<String, List<String>>): Prop
     val type = MAP.parameterizedBy(STRING, LIST.parameterizedBy(STRING))
     val entries = stacksByRoute.map { (route, stacks) ->
         val names = stacks.map { stack -> CodeBlock.of(format = "%S", stack) }
-        CodeBlock.of(format = "%S to listOf(%L)", route, names.joinToCode())
+        CodeBlock.of(
+            format = "%S to listOf(%L)",
+            route,
+            names.joinToCode(),
+        )
     }
     val value = if (entries.isEmpty()) {
         CodeBlock.of(format = "emptyMap()")

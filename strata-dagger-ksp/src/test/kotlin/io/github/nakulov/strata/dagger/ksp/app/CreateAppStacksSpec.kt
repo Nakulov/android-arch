@@ -21,16 +21,31 @@ class CreateAppStacksSpec : BehaviorSpec({
             arg1 = "два стека с одним именем в разных пакетах",
             arg2 = compileWithLibrary(library, makeSameNameStacksApp()),
         ),
+        case(
+            arg1 = "стеки одного пакета, имена которых отличаются только суффиксом Stack",
+            arg2 = compileEntry(SCREEN_CODE, makeSuffixStacksApp()),
+        ),
     ) { _, compiled ->
         shouldReturnTest(expected = makeCompiled()) { compiled.outcome }
     }
 
-    given(name = "приложение с двумя стеками и маршрутом в обоих") {
-        val app = compileWithLibrary(library, makeTwoStacksApp())
+    withGivens(
+        nameFn = { case -> "приложение: ${case.arg1}" },
+        case(
+            arg1 = "два стека и маршрут в обоих",
+            arg2 = compileWithLibrary(library, makeTwoStacksApp()),
+            arg3 = TWO_STACKS_MODULE_CODE,
+        ),
+        case(
+            arg1 = "вложенный стек со своим модулем, имя не кончается на Stack",
+            arg2 = compileEntry(SCREEN_CODE, makeNestedStackApp()),
+            arg3 = NESTED_STACK_MODULE_CODE,
+        ),
+    ) { _, app, expected ->
         shouldReturnTest(expected = makeCompiled(), options = TestOptions(name = "собирается с Dagger")) {
             app.outcome
         }
-        shouldReturnTest(expected = TWO_STACKS_MODULE_CODE, options = TestOptions(name = "текст StrataAppModule")) {
+        shouldReturnTest(expected, options = TestOptions(name = "текст StrataAppModule")) {
             app.files["StrataAppModule.kt"]
         }
     }
