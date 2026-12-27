@@ -132,7 +132,7 @@
 - PR 8: остальные ошибки стека видны при сборке
   - [x] Задача 10: `private`-стек и `@StackScope` на частях экрана
   - [x] Задача 11: Ошибки стека при сборке приложения
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 9: при запуске понятно, почему экрана нет в стеке
   - [ ] Задача 12: Свой текст ошибки у `Screens`
   - [ ] Задача 13: Текст со стеком экрана
@@ -3712,8 +3712,8 @@ internal fun findHiddenStacks(resolver: Resolver, stacks: List<AppStack>): List<
 - [x] 7. Коммит — «Ошибки стека видны при сборке приложения»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-dagger-ksp:check :strata-dagger-gradle-test:check :sample:dagger:app-desktop:check` — `BUILD SUCCESSFUL`
-- [ ] Каждая ошибка из таблицы README про стек проверена текстом и строкой: `StackModulesEntriesSpec`, `FindStrayScreensSpec`, `EntryMistakesSpec`, `CustomScreenMistakesSpec`, `FindEmptyStacksSpec`, `FindHiddenStacksSpec`
+- [x] Запустить `./gradlew :strata-dagger-ksp:check :strata-dagger-gradle-test:check :sample:dagger:app-desktop:check` — `BUILD SUCCESSFUL`
+- [x] Каждая ошибка из таблицы README про стек проверена текстом и строкой: `StackModulesEntriesSpec`, `FindStrayScreensSpec`, `EntryMistakesSpec`, `CustomScreenMistakesSpec`, `FindEmptyStacksSpec`, `FindHiddenStacksSpec`
 
 ## PR 9: при запуске понятно, почему экрана нет в стеке
 **Объём:** `Screens` в `strata-navigation`, `strata-dagger`, карта маршрутов в `strata-dagger-ksp`; 19 файлов
