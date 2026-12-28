@@ -351,6 +351,12 @@ public final class io/github/nakulov/strata/navigation/screen/LambdaScreenFactor
 	public fun Content (Lio/github/nakulov/strata/navigation/Route;Landroidx/compose/runtime/Composer;I)V
 }
 
+public final class io/github/nakulov/strata/navigation/screen/PlainActivityScreenFactory : io/github/nakulov/strata/navigation/screen/ScreenFactory {
+	public static final field $stable I
+	public fun <init> (Lkotlin/reflect/KClass;Lkotlinx/serialization/KSerializer;Lkotlin/jvm/functions/Function2;)V
+	public fun Content (Lio/github/nakulov/strata/navigation/Route;Landroidx/compose/runtime/Composer;I)V
+}
+
 public abstract interface class io/github/nakulov/strata/navigation/screen/Presentation {
 	public abstract fun getMetadata ()Ljava/util/Map;
 }
