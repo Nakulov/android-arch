@@ -8,6 +8,7 @@ import com.google.devtools.ksp.processing.SymbolProcessor
 import com.google.devtools.ksp.symbol.KSAnnotated
 import com.google.devtools.ksp.symbol.KSClassDeclaration
 import com.google.devtools.ksp.symbol.KSPropertyDeclaration
+import com.squareup.kotlinpoet.ClassName
 import com.squareup.kotlinpoet.FileSpec
 import com.squareup.kotlinpoet.ksp.writeTo
 import io.github.nakulov.strata.dagger.ksp.app.AppGenerator
@@ -24,6 +25,7 @@ import io.github.nakulov.strata.dagger.ksp.entry.ScreenEntryReader
 import io.github.nakulov.strata.dagger.ksp.forgotten.ForgottenClasses
 import io.github.nakulov.strata.dagger.ksp.index.IndexedModules
 import io.github.nakulov.strata.dagger.ksp.index.IndexedScreen
+import io.github.nakulov.strata.dagger.ksp.injected.OwnInjectedClasses
 import io.github.nakulov.strata.dagger.ksp.route.RouteEntry
 import io.github.nakulov.strata.dagger.ksp.stack.StackModulesEntries
 import io.github.nakulov.strata.dagger.ksp.symbol.StrataTypes
@@ -47,6 +49,7 @@ internal class ScreenEntryProcessor(
     )
     private val ownDeclarations = OwnDeclarations(logger)
     private val forgottenClasses = ForgottenClasses(codeGenerator, logger)
+    private val ownInjectedClasses = OwnInjectedClasses(codeGenerator)
     private val contractEntries = ContractEntries(
         codeGenerator,
         logger,
@@ -75,6 +78,7 @@ internal class ScreenEntryProcessor(
             unresolvedContracts.associateWith { _ -> UNRESOLVED_CONTRACT } +
             unresolvedStacks.associateWith { _ -> UNRESOLVED_STACK }
         ownDeclarations.updateDuplicates(resolver)
+        ownInjectedClasses.update(resolver)
         areEntriesRead = unresolvedEntries.isEmpty()
         if (areEntriesRead) {
             forgottenClasses.generateFiles()
@@ -143,13 +147,15 @@ internal class ScreenEntryProcessor(
 
     private fun generate(property: KSPropertyDeclaration, entry: ScreenEntryModel) {
         val names = EntryNames(entry.property)
+        val content = entry.content
         writeEntry(
             property = property,
             file = createEntryFile(entry, names),
             names = names,
             routeEntry = entry.routeEntry,
+            uses = content.uses,
         )
-        forgottenClasses.addDeclared(entry.content)
+        forgottenClasses.addDeclared(content)
     }
 
     private fun generateActivityRoute(property: KSPropertyDeclaration, entry: ActivityRouteModel) {
@@ -159,6 +165,7 @@ internal class ScreenEntryProcessor(
             file = createActivityRouteFile(entry, names),
             names = names,
             routeEntry = entry.routeEntry,
+            uses = emptyList(),
         )
     }
 
@@ -167,13 +174,19 @@ internal class ScreenEntryProcessor(
         file: FileSpec,
         names: EntryNames,
         routeEntry: RouteEntry,
+        uses: List<ClassName>,
     ) {
         // aggregating: объявление читается при каждой правке модуля. Иначе после правки одного @Component KSP не
         // покажет Dagger созданный раньше модуль экрана, и сборка упадёт.
         val source = requireNotNull(property.containingFile)
         val dependencies = Dependencies(aggregating = true, source)
         file.writeTo(codeGenerator, dependencies)
-        createIndexFile(names.module, routeEntry).writeTo(codeGenerator, dependencies)
+        val indexFile = createIndexFile(
+            names.module,
+            routeEntry,
+            uses,
+        )
+        indexFile.writeTo(codeGenerator, dependencies)
         ownScreens += IndexedScreen(module = names.module, routeEntry = routeEntry)
         ownDeclarations.add(routeEntry.declared)
     }

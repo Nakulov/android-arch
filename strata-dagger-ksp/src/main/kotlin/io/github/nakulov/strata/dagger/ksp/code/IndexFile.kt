@@ -2,8 +2,10 @@ package io.github.nakulov.strata.dagger.ksp.code
 
 import com.squareup.kotlinpoet.AnnotationSpec
 import com.squareup.kotlinpoet.ClassName
+import com.squareup.kotlinpoet.CodeBlock
 import com.squareup.kotlinpoet.FileSpec
 import com.squareup.kotlinpoet.TypeSpec
+import com.squareup.kotlinpoet.joinToCode
 import io.github.nakulov.strata.dagger.ksp.route.RouteEntry
 
 private const val PACKAGE_SEPARATOR = "."
@@ -11,8 +13,13 @@ private const val WORD_SEPARATOR = "_"
 private const val MODULE_FORMAT = "module = %T::class"
 private const val ENTRY_FORMAT = "entry = %S"
 
-// Указатель на модуль экрана: по нему модуль находит приложение.
-internal fun createIndexFile(module: ClassName, routeEntry: RouteEntry): FileSpec {
+// Указатель на модуль экрана: по нему модуль находит приложение. uses — классы, из которых собран экран.
+internal fun createIndexFile(
+    module: ClassName,
+    routeEntry: RouteEntry,
+    uses: List<ClassName>,
+): FileSpec {
+    val usedNames = uses.map { used -> CodeBlock.of(format = "%S", used.canonicalName) }
     val annotation = AnnotationSpec.builder(StrataNames.moduleIndex)
         .addMember(MODULE_FORMAT, module)
         .addMember(format = "route = %T::class", routeEntry.route)
@@ -20,6 +27,7 @@ internal fun createIndexFile(module: ClassName, routeEntry: RouteEntry): FileSpe
         .addMember(format = "stack = %T::class", routeEntry.stack)
         .addMember(format = "ownContainer = %S", getContainerName(routeEntry.ownContainer))
         .addMember(format = "parentContainer = %S", getContainerName(routeEntry.parentContainer))
+        .addMember(usedNames.joinToCode(prefix = "uses = [", suffix = "]"))
         .build()
     return createFile(module, annotation)
 }
@@ -45,10 +53,21 @@ internal fun createContractIndexFile(
     return createFile(module, annotation)
 }
 
-// Пакет у всех указателей один, поэтому имя — из полного имени модуля. Подчёркивание удваивается, чтобы a.b_c и a_b.c
-// не дали одно имя.
-private fun createFile(module: ClassName, annotation: AnnotationSpec): FileSpec {
-    val name = module.canonicalName
+// Указатель на класс с @Inject: viewModel — ViewModel своего класса экрана, у самой ViewModel пусто.
+internal fun createInjectedIndexFile(injected: ClassName, viewModel: ClassName?): FileSpec {
+    val viewModelName = viewModel?.canonicalName
+        .orEmpty()
+    val annotation = AnnotationSpec.builder(StrataNames.injectedIndex)
+        .addMember(format = "name = %S", injected.canonicalName)
+        .addMember(format = "viewModel = %S", viewModelName)
+        .build()
+    return createFile(injected, annotation)
+}
+
+// Пакет у всех указателей один, поэтому имя — из полного имени класса, на который он указывает. Подчёркивание
+// удваивается, чтобы a.b_c и a_b.c не дали одно имя.
+private fun createFile(target: ClassName, annotation: AnnotationSpec): FileSpec {
+    val name = target.canonicalName
         .replace(WORD_SEPARATOR, WORD_SEPARATOR + WORD_SEPARATOR)
         .replace(PACKAGE_SEPARATOR, WORD_SEPARATOR)
     val index = TypeSpec.objectBuilder(name)

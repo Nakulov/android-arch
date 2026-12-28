@@ -269,6 +269,7 @@ import search.SearchRoute
   stack = MainStack::class,
   ownContainer = "",
   parentContainer = "",
+  uses = ["search.SearchViewModel"],
 )
 public object search_SearchEntryModule
 """

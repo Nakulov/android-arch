@@ -48,6 +48,8 @@ pluginManager.withPlugin(/* id = */ "org.jetbrains.kotlinx.kover") {
                         "*StackComponent",
                         "*StackComponent\$*",
                         "*StackModules",
+                        // Указатели на модули и классы: имя — из имени класса, пакет у всех один.
+                        "io.github.nakulov.strata.dagger.index.*",
                     )
                 }
             }
