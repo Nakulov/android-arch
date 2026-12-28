@@ -10,6 +10,7 @@ import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
 import io.github.nakulov.strata.sample.dagger.app.desktop.fixture.TestWindows
 import io.github.nakulov.strata.sample.dagger.app.desktop.fixture.createWindowOwner
+import io.github.nakulov.strata.sample.dagger.payment.main.router.UnpaidRoute
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 
@@ -21,7 +22,7 @@ class PaymentAppSpec : BehaviorSpec({
     val component = DaggerAppComponent.create()
     val firstPayment = createWindowOwner()
     val shopAction: @Composable () -> Unit = { ShopApp(component) }
-    val paymentAction: @Composable () -> Unit = { PaymentApp(component) }
+    val paymentAction: @Composable () -> Unit = { PaymentApp(component, UnpaidRoute) }
     val windows = mutableStateMapOf(createWindowOwner() to shopAction, firstPayment to paymentAction)
 
     given(name = "заказ из окна магазина оплачен в кассе") {
