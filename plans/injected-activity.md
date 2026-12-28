@@ -267,7 +267,7 @@ PR 16, кнопка «Оплатить»:
   - [x] Задача 11: Ошибки объявления Activity
   - [x] Приёмка
 - PR 10: `LaunchActivity` магазина собирает Dagger
-  - [ ] Задача 12: `LaunchActivity` без ручной сборки
+  - [x] Задача 12: `LaunchActivity` без ручной сборки
   - [ ] Задача 13: Activity в проверочном проекте пользователя
   - [ ] Приёмка
 - PR 11: Касса начинается с выбранного заказа
@@ -6142,8 +6142,8 @@ private fun findClasses(container: KSDeclarationContainer): Sequence<KSClassDecl
 
 Рефакторинг без новой логики: связи проверяет Dagger при сборке, поведение частей — прежние спеки `launch`.
 
-- [ ] 1. Тест: прежние спеки `sample/dagger/launch` без правок
-- [ ] 2. Минимальный код: части создаёт Dagger
+- [x] 1. Тест: прежние спеки `sample/dagger/launch` без правок
+- [x] 2. Минимальный код: части создаёт Dagger
 
 `sample/dagger/launch/build.gradle.kts`:
 ```diff
@@ -6303,9 +6303,9 @@ private fun findClasses(container: KSDeclarationContainer): Sequence<KSClassDecl
 -    }
  }
 ```
-- [ ] 3. Запустить `./gradlew :sample:dagger:launch:check :sample:dagger:app-android:assembleDebug` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:dagger:app-android:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит
+- [x] 3. Запустить `./gradlew :sample:dagger:launch:check :sample:dagger:app-android:assembleDebug` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:dagger:app-android:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит
 
 ### Задача 13: Activity в проверочном проекте пользователя
 - Создать: `strata-dagger-gradle-test/project/app-android/src/main/kotlin/user/app/LaunchActivity.kt` — Activity приложения

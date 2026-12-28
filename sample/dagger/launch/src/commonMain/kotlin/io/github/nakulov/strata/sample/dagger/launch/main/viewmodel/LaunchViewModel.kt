@@ -8,8 +8,10 @@ import io.github.nakulov.strata.screen.view.NoActions
 import io.github.nakulov.strata.screen.viewmodel.StrataViewModel
 import io.github.nakulov.strata.screen.viewmodel.viewStateOf
 import kotlinx.coroutines.flow.StateFlow
+import javax.inject.Inject
 
-class LaunchViewModel(
+class LaunchViewModel
+@Inject constructor(
     feature: LaunchFeature,
 ) : StrataViewModel<LaunchViewState, NoEvents, NoActions, NoNavigationRouter>(
     features = listOf(feature),
