@@ -61,7 +61,8 @@ private const val FORGOTTEN_ACTIVITY_CODE = """package user.app
 
 import io.github.nakulov.strata.dagger.activity.InjectedActivity
 import io.github.nakulov.strata.navigation.Route
-import io.github.nakulov.strata.screen.news.*
+import io.github.nakulov.strata.screen.news.NoEvents
+import io.github.nakulov.strata.screen.news.NoNavigationRouter
 import io.github.nakulov.strata.screen.view.NoActions
 import user.home.launch.viewmodel.LaunchViewModel
 import user.home.main.router.HomeRoute
@@ -389,7 +390,7 @@ fun makeForgottenActivity(): Map<String, String?> {
 
 fun makeForgottenActivityError(): List<String> {
     val message = "Добавь @ActivityEntry классу LaunchActivity: части Activity создаёт Dagger"
-    return listOf(element = "user/app/LaunchActivity.kt:12: $message")
+    return listOf(element = "user/app/LaunchActivity.kt:13: $message")
 }
 
 fun makeDeletedActivity(): Map<String, String?> {
@@ -399,7 +400,7 @@ fun makeDeletedActivity(): Map<String, String?> {
 fun makeUnusedActivityViewModel(): List<String> {
     return listOf(
         "$APP_COMPONENT_PLACE: LaunchViewModel никто не использует: добавь @ScreenEntry или @ActivityEntry. " +
-            "Если это базовый класс, убери @Inject",
+            BASE_CLASS,
     )
 }
 
