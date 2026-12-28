@@ -14,7 +14,9 @@ import io.github.nakulov.strata.dagger.ksp.container.findStrayScreens
 import io.github.nakulov.strata.dagger.ksp.duplicate.findDuplicates
 import io.github.nakulov.strata.dagger.ksp.index.IndexReader
 import io.github.nakulov.strata.dagger.ksp.index.IndexedModules
+import io.github.nakulov.strata.dagger.ksp.injected.UnusedClasses
 import io.github.nakulov.strata.dagger.ksp.route.RouteEntry
+import io.github.nakulov.strata.dagger.ksp.symbol.StrataTypes
 
 private const val APP_PLUGIN_OPTION = "strata.dagger.appPlugin"
 private const val MISSING = "missing"
@@ -28,11 +30,13 @@ internal class AppGenerator(
     private val codeGenerator: CodeGenerator,
     private val logger: KSPLogger,
     private val options: Map<String, String>,
+    private val unusedClasses: UnusedClasses,
 ) {
 
     private val indexReader = IndexReader()
 
-    // own — экраны и контракты самого приложения: их указатели созданы в этой же сборке, и KSP показал бы их не сразу.
+    // own — экраны, контракты и Activity самого приложения: их указатели созданы в этой же сборке, и KSP показал бы их
+    // не сразу.
     fun generate(
         resolver: Resolver,
         apps: List<KSClassDeclaration>,
@@ -56,31 +60,33 @@ internal class AppGenerator(
         own: IndexedModules,
     ) {
         val indexed = indexReader.read(resolver)
-        val connected = IndexedModules(
+        val connected = indexed.copy(
             screens = indexed.screens - own.screens,
             contracts = indexed.contracts - own.contracts,
+            activities = indexed.activities - own.activities,
         )
-        val all = IndexedModules(
-            screens = connected.screens + own.screens,
-            contracts = connected.contracts + own.contracts,
-        )
-        val stacks = createAppStacks(resolver, all.screens)
-        val stackMessages = findStackMessages(
+        val all = connected + own
+        val stacks = createAppStacks(resolver, all)
+        val messages = findAppDuplicates(connected, own) + findStackMessages(
             resolver,
             all,
             stacks,
         )
-        val messages = findAppDuplicates(connected, own) + stackMessages
         // Исходников подключённых модулей здесь нет, поэтому ошибка — на компоненте. Компонентов несколько — на первом:
         // причина одна.
         messages.forEach { message -> logger.error(message, apps.first()) }
+        unusedClasses.setConnected(
+            apps.first(),
+            connected.injected,
+            connected.used,
+        )
         apps.groupBy { app -> getPackage(app) }
             .forEach { (packageName, samePackage) ->
                 val errors = findErrors(
                     resolver = resolver,
                     packageName = packageName,
                     apps = samePackage,
-                    stacks = stacks,
+                    modules = all,
                 )
                 errors.forEach { error -> logger.error(error, samePackage.last()) }
                 if (errors.isEmpty() && messages.isEmpty()) {
@@ -89,6 +95,7 @@ internal class AppGenerator(
                         packageName = packageName,
                         modules = all,
                         stacks = stacks,
+                        isAndroid = resolver.getClassDeclarationByName(StrataTypes.ACTIVITY_FACTORIES) != null,
                     )
                 }
             }
@@ -120,20 +127,27 @@ internal class AppGenerator(
         resolver: Resolver,
         packageName: String,
         apps: List<KSClassDeclaration>,
-        stacks: List<AppStack>,
+        modules: IndexedModules,
     ): List<String> {
         val existing = resolver.getClassDeclarationByName(name = "$packageName.${StrataNames.APP_MODULE}")
         return if (existing != null || apps.size > 1) {
             listOf(APP_MODULE_EXISTS)
         } else {
-            findEmptyStackMessages(apps.first(), stacks)
+            findEmptyStackMessages(apps.first(), modules)
         }
     }
 
-    private fun findEmptyStackMessages(app: KSClassDeclaration, stacks: List<AppStack>): List<String> {
-        val known = stacks.map { stack -> stack.stack }
-            .toSet()
-        return findEmptyStacks(app, known).map { stack ->
+    // Стек просит сам компонент или Activity: ей нужен экран для startRoute.
+    private fun findEmptyStackMessages(app: KSClassDeclaration, modules: IndexedModules): List<String> {
+        val known = modules.routeEntries
+            .map { routeEntry -> routeEntry.stack }
+            .toSet() + StrataNames.mainStack
+        val activityStacks = modules.activities
+            .map { activity -> activity.stack }
+            .filterNot { stack -> stack in known }
+            .sorted()
+        val emptyStacks = (findEmptyStacks(app, known) + activityStacks).distinct()
+        return emptyStacks.map { stack ->
             val name = stack.simpleName
             "В $name нет экранов: добавь @ScreenEntry(stack = $name::class) или подключи модуль с ними"
         }
@@ -144,6 +158,7 @@ internal class AppGenerator(
         packageName: String,
         modules: IndexedModules,
         stacks: List<AppStack>,
+        isAndroid: Boolean,
     ) {
         // Порядок — по имени: созданный код не зависит от порядка модулей в classpath.
         val file = createAppFile(
@@ -153,8 +168,9 @@ internal class AppGenerator(
                 .map { contract -> contract.module }
                 .sorted(),
             stacksByRoute = createStacksByRoute(modules.routeEntries),
+            isAndroid = isAndroid,
         )
-        // aggregating: новый экран или контракт меняет StrataAppModule, хотя сам компонент не правили.
+        // aggregating: новый экран, контракт или Activity меняет StrataAppModule, хотя сам компонент не правили.
         val source = requireNotNull(app.containingFile)
         file.writeTo(codeGenerator, Dependencies(aggregating = true, source))
     }

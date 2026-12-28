@@ -1,6 +1,7 @@
 package io.github.nakulov.strata.dagger.ksp.code
 
 import com.squareup.kotlinpoet.AnnotationSpec
+import com.squareup.kotlinpoet.ClassName
 import com.squareup.kotlinpoet.FunSpec
 import com.squareup.kotlinpoet.KModifier
 import com.squareup.kotlinpoet.ParameterSpec
@@ -18,20 +19,37 @@ internal fun createBindings(entry: ScreenEntryModel, names: EntryNames): TypeSpe
     val module = AnnotationSpec.builder(Module::class)
         .addMember(format = EntryNames.SUBCOMPONENTS_FORMAT, names.component)
         .build()
-    val screenFactory = StrataNames.screenFactory
-        .parameterizedBy(STAR)
-    val provideFactory = FunSpec.builder(name = "provideFactory")
-        .addAnnotation(Provides::class)
-        .addAnnotation(IntoSet::class)
+    val provideFactory = createFactoryProvider()
         .addParameter(EntryNames.COMPONENTS, names.componentFactory)
         .addParameters(createStacksParameters(entry.kind))
-        .returns(screenFactory)
         .addCode(createFactoryBody(entry))
         .build()
-    return TypeSpec.objectBuilder(names.bindings)
+    return createBindingsObject(
+        names.bindings,
+        module,
+        functions = listOf(provideFactory),
+    )
+}
+
+// Общее начало функции модуля, которая отдаёт фабрику: одно для экрана и для маршрута в другую Activity.
+internal fun createFactoryProvider(): FunSpec.Builder {
+    val screenFactory = StrataNames.screenFactory
+        .parameterizedBy(STAR)
+    return FunSpec.builder(name = "provideFactory")
+        .addAnnotation(Provides::class)
+        .addAnnotation(IntoSet::class)
+        .returns(screenFactory)
+}
+
+internal fun createBindingsObject(
+    name: ClassName,
+    module: AnnotationSpec,
+    functions: List<FunSpec>,
+): TypeSpec {
+    return TypeSpec.objectBuilder(name)
         .addModifiers(KModifier.INTERNAL)
         .addAnnotation(module)
-        .addFunction(provideFactory)
+        .addFunctions(functions)
         .build()
 }
 

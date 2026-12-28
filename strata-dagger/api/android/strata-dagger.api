@@ -1,6 +1,52 @@
 public abstract interface annotation class io/github/nakulov/strata/dagger/StrataDaggerGeneratedApi : java/lang/annotation/Annotation {
 }
 
+public abstract interface class io/github/nakulov/strata/dagger/activity/ActivityComponent {
+	public abstract fun createViewModel ()Ljava/lang/Object;
+	public abstract fun getRouterFactory ()Lio/github/nakulov/strata/dagger/activity/ActivityRouterFactory;
+	public abstract fun getViewFactory ()Lio/github/nakulov/strata/dagger/activity/ActivityViewFactory;
+}
+
+public abstract interface class io/github/nakulov/strata/dagger/activity/ActivityComponentFactory {
+	public abstract fun create (Ljava/lang/Object;)Lio/github/nakulov/strata/dagger/activity/ActivityComponent;
+}
+
+public abstract interface annotation class io/github/nakulov/strata/dagger/activity/ActivityEntry : java/lang/annotation/Annotation {
+	public abstract fun modules ()[Ljava/lang/Class;
+	public abstract fun stack ()Ljava/lang/Class;
+}
+
+public final class io/github/nakulov/strata/dagger/activity/ActivityFactories {
+	public static final field $stable I
+	public fun <init> (Ljava/util/Map;)V
+}
+
+public abstract interface class io/github/nakulov/strata/dagger/activity/ActivityRouterFactory {
+	public abstract fun create (Lio/github/nakulov/strata/navigation/holder/NavigationHolder;Lio/github/nakulov/strata/screen/host/ActivityCloser;Lio/github/nakulov/strata/screen/log/StrataScreenLogger;)Ljava/lang/Object;
+}
+
+public abstract interface class io/github/nakulov/strata/dagger/activity/ActivityStackComponent : io/github/nakulov/strata/dagger/stack/StackComponent {
+	public abstract fun getActivityFactories ()Ljava/util/Map;
+}
+
+public abstract interface class io/github/nakulov/strata/dagger/activity/ActivityViewFactory {
+	public abstract fun create (Lio/github/nakulov/strata/screen/view/StackSlot;)Ljava/lang/Object;
+}
+
+public abstract class io/github/nakulov/strata/dagger/activity/InjectedActivity : io/github/nakulov/strata/screen/host/StrataActivity {
+	public static final field $stable I
+	public fun <init> (Lkotlin/reflect/KClass;)V
+	protected fun createParams (Landroid/content/Intent;)Ljava/lang/Object;
+	protected final fun createRouter (Lio/github/nakulov/strata/navigation/holder/NavigationHolder;Lio/github/nakulov/strata/screen/host/ActivityCloser;Lio/github/nakulov/strata/screen/log/StrataScreenLogger;)Lio/github/nakulov/strata/screen/news/Router;
+	protected final fun createView (Lio/github/nakulov/strata/screen/view/StackSlot;)Lio/github/nakulov/strata/screen/view/StrataView;
+	protected final fun createViewModel ()Lio/github/nakulov/strata/screen/viewmodel/StrataViewModel;
+	protected final fun getScreens ()Lio/github/nakulov/strata/navigation/screen/Screens;
+}
+
+public abstract interface class io/github/nakulov/strata/dagger/activity/InjectedApplication {
+	public abstract fun getActivityFactories ()Lio/github/nakulov/strata/dagger/activity/ActivityFactories;
+}
+
 public abstract interface annotation class io/github/nakulov/strata/dagger/app/StrataApp : java/lang/annotation/Annotation {
 }
 
@@ -23,11 +69,21 @@ public abstract class io/github/nakulov/strata/dagger/container/InjectedContaine
 public abstract interface annotation class io/github/nakulov/strata/dagger/contract/ContractEntry : java/lang/annotation/Annotation {
 }
 
+public final class io/github/nakulov/strata/dagger/entry/ActivityRouteDeclaration {
+	public static final field $stable I
+	public final fun getIntentFunction ()Lkotlin/jvm/functions/Function2;
+}
+
 public final class io/github/nakulov/strata/dagger/entry/ContainerDeclaration {
 	public static final field $stable I
 	public final fun getParamsFunction ()Lkotlin/jvm/functions/Function1;
 	public final fun getStackBack ()Lio/github/nakulov/strata/navigation/screen/StackBack;
 	public final fun getTransitions ()Lio/github/nakulov/strata/navigation/screen/StrataTransitions;
+}
+
+public final class io/github/nakulov/strata/dagger/entry/CreateActivityRouteEntryKt {
+	public static final fun createActivityRouteEntry ()Lio/github/nakulov/strata/dagger/entry/ResultActivityRouteDeclaration;
+	public static final fun createActivityRouteEntry (Lkotlin/jvm/functions/Function2;)Lio/github/nakulov/strata/dagger/entry/ActivityRouteDeclaration;
 }
 
 public final class io/github/nakulov/strata/dagger/entry/CreateContainerEntryKt {
@@ -89,6 +145,10 @@ public final class io/github/nakulov/strata/dagger/entry/NestedScreenDeclaration
 	public final fun getTransitions ()Lio/github/nakulov/strata/navigation/screen/StrataTransitions;
 }
 
+public final class io/github/nakulov/strata/dagger/entry/ResultActivityRouteDeclaration {
+	public static final field $stable I
+}
+
 public final class io/github/nakulov/strata/dagger/entry/ScreenDeclaration {
 	public static final field $stable I
 	public final fun getParamsFunction ()Lkotlin/jvm/functions/Function1;
@@ -108,10 +168,22 @@ public final class io/github/nakulov/strata/dagger/entry/ScreenEntryBuilderKt {
 	public static synthetic fun createScreenEntry$default (Lio/github/nakulov/strata/navigation/screen/Presentation;Lio/github/nakulov/strata/navigation/screen/StrataTransitions;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lio/github/nakulov/strata/dagger/entry/ScreenDeclaration;
 }
 
+public abstract interface annotation class io/github/nakulov/strata/dagger/index/ActivityIndex : java/lang/annotation/Annotation {
+	public abstract fun activity ()Ljava/lang/String;
+	public abstract fun module ()Ljava/lang/Class;
+	public abstract fun stack ()Ljava/lang/Class;
+	public abstract fun uses ()[Ljava/lang/String;
+}
+
 public abstract interface annotation class io/github/nakulov/strata/dagger/index/ContractIndex : java/lang/annotation/Annotation {
 	public abstract fun contract ()Ljava/lang/String;
 	public abstract fun entry ()Ljava/lang/String;
 	public abstract fun module ()Ljava/lang/Class;
+}
+
+public abstract interface annotation class io/github/nakulov/strata/dagger/index/InjectedIndex : java/lang/annotation/Annotation {
+	public abstract fun name ()Ljava/lang/String;
+	public abstract fun viewModel ()Ljava/lang/String;
 }
 
 public abstract interface annotation class io/github/nakulov/strata/dagger/index/ModuleIndex : java/lang/annotation/Annotation {
@@ -121,6 +193,7 @@ public abstract interface annotation class io/github/nakulov/strata/dagger/index
 	public abstract fun parentContainer ()Ljava/lang/String;
 	public abstract fun route ()Ljava/lang/Class;
 	public abstract fun stack ()Ljava/lang/Class;
+	public abstract fun uses ()[Ljava/lang/String;
 }
 
 public final class io/github/nakulov/strata/dagger/scope/RememberInjectedScreenKt {
@@ -169,6 +242,10 @@ public final class io/github/nakulov/strata/dagger/stack/RememberStackKt {
 }
 
 public abstract interface class io/github/nakulov/strata/dagger/stack/Stack {
+}
+
+public abstract interface class io/github/nakulov/strata/dagger/stack/StackComponent {
+	public abstract fun getScreens ()Ljava/util/Set;
 }
 
 public final class io/github/nakulov/strata/dagger/stack/StackFactory {

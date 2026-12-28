@@ -21,6 +21,9 @@ internal interface KotlinModule {
         const val IMPLEMENTATION = "implementation"
         const val KSP = "ksp"
         const val KSP_TEST = "kspTest"
+
+        // С него начинается имя задачи компилятора; у задачи KSP на его месте — KSP.
+        const val COMPILE = "compile"
     }
 
     // Куда модуль подключает strata-dagger.

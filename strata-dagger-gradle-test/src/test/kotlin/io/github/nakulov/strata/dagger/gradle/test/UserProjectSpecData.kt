@@ -10,6 +10,8 @@ const val SEARCH_ROUTE = "SearchRoute"
 const val FILTER_ROUTE = "FilterRoute"
 const val RECENT_ROUTE = "RecentRoute"
 private const val SUCCESS = "SUCCESS"
+private const val BASE_CLASS = "Если это базовый класс, убери @Inject"
+private const val VIEW_MODEL_ADVICE = "никто не использует: добавь @ScreenEntry или @ActivityEntry. $BASE_CLASS"
 private const val SEARCH_SOURCES = "search/src/commonMain/kotlin/user/search"
 private const val FILTER_ENTRY_PATH = "$SEARCH_SOURCES/FilterEntry.kt"
 private const val FILTER_ROUTE_PATH = "$SEARCH_SOURCES/filter/router/FilterRoute.kt"
@@ -47,8 +49,13 @@ private const val HISTORY_SCREEN_PATH = "$HISTORY_SOURCES/main/HistoryScreen.kt"
 
 // Свойство historyEntry в HISTORY_ENTRY_CODE.
 private const val HISTORY_ENTRY_PLACE = "user/history/HistoryEntry.kt:8"
+
+// Компонент с @StrataApp: на нём стоят сообщения о подключённых модулях.
+private const val APP_COMPONENT_PLACE = "user/app/AppComponent.kt:11"
 private const val HOME_ENTRY_PATH = "home/src/commonMain/kotlin/user/home/HomeEntry.kt"
 private const val APP_SOURCES = "app-desktop/src/main/kotlin/user/app"
+
+private const val ACTIVITY_PATH = "app-android/src/main/kotlin/user/app/LaunchActivity.kt"
 
 private const val HISTORY_ENTRY_CODE = """package user.history
 
@@ -201,6 +208,8 @@ fun makeAppTasks(): List<String> {
         ANDROID_ASSEMBLE,
         DESKTOP_RUN,
         ":search:desktopTest",
+        ":home:testAndroidHostTest",
+        ":app-android:testDebugUnitTest",
     )
 }
 
@@ -215,17 +224,14 @@ fun makeNoAndroidTasks(): List<String> {
 // history к приложениям не подключён: он приходит через search.
 internal fun makeAppsBuild(): UserBuild {
     return UserBuild(
-        outcomes = listOf(
-            SUCCESS,
-            SUCCESS,
-            SUCCESS,
-        ),
+        outcomes = List(size = 5) { SUCCESS },
         androidModules = listOf(
             "CreateHistoryContractModule::class,",
             "CreateSearchContractModule::class,",
             "HistoryEntryModule::class,",
             "HomeEntryModule::class,",
             "SearchEntryModule::class,",
+            "LaunchActivityEntryModule::class,",
             "SuggestEntryModule::class,",
         ),
         desktopRoutes = listOf(
@@ -282,7 +288,7 @@ internal fun makeNoAndroidBuild(): UserBuild {
 
 fun makeAppPluginMissing(): List<String> {
     return listOf(
-        "user/app/AppComponent.kt:11: @StrataApp — только в модуле приложения: подключи к нему плагин " +
+        "$APP_COMPONENT_PLACE: @StrataApp — только в модуле приложения: подключи к нему плагин " +
             "io.github.nakulov.strata.dagger.app",
     )
 }
@@ -318,23 +324,8 @@ fun makeDeletedScreen(): Map<String, String?> {
     )
 }
 
-fun makeForgottenViewModel(): List<String> {
-    return listOf(
-        "user/search/filter/viewmodel/FilterViewModel.kt:12: Экран с FilterViewModel не объявлен: добавь " +
-            "@ScreenEntry с createScreenEntry<…, FilterViewModel>() или createContainerEntry<…, FilterViewModel>()",
-    )
-}
-
-fun makeDeletedHistoryEntry(): Map<String, String?> {
-    return mapOf(HISTORY_ENTRY_PATH to null)
-}
-
-// ViewModel забытого экрана отдельной ошибкой не показана: причина у них одна.
-fun makeForgottenScreen(): List<String> {
-    return listOf(
-        "user/history/main/HistoryScreen.kt:13: Экран HistoryScreen не объявлен: добавь @ScreenEntry с " +
-            "createCustomScreenEntry<…, HistoryScreen>(). Если это базовый класс, сделай его abstract",
-    )
+fun makeUnusedViewModel(): List<String> {
+    return listOf(element = "$APP_COMPONENT_PLACE: FilterViewModel $VIEW_MODEL_ADVICE")
 }
 
 // Объявление и класс экрана — как в самом проекте, без ошибок.
@@ -367,6 +358,30 @@ fun makeScopedScreenError(): List<String> {
     )
 }
 
+// Activity — как в самом проекте, без ошибок.
+fun makeCorrectActivity(): Map<String, String?> {
+    val declaration = """@io.github.nakulov.strata.dagger.activity.ActivityEntry
+class LaunchActivity"""
+    return mapOf(ACTIVITY_PATH to makeLaunchActivity(declaration))
+}
+
+fun makeForgottenActivity(): Map<String, String?> {
+    return mapOf(ACTIVITY_PATH to makeLaunchActivity(declaration = "class LaunchActivity"))
+}
+
+fun makeForgottenActivityError(): List<String> {
+    val message = "Добавь @ActivityEntry классу LaunchActivity: части Activity создаёт Dagger"
+    return listOf(element = "user/app/LaunchActivity.kt:13: $message")
+}
+
+fun makeDeletedActivity(): Map<String, String?> {
+    return mapOf(ACTIVITY_PATH to null)
+}
+
+fun makeUnusedActivityViewModel(): List<String> {
+    return listOf(element = "$APP_COMPONENT_PLACE: LaunchViewModel $VIEW_MODEL_ADVICE")
+}
+
 fun makeDeletedHomeEntry(): Map<String, String?> {
     return mapOf(HOME_ENTRY_PATH to null)
 }
@@ -375,11 +390,9 @@ fun makeReturnedHomeEntry(): Map<String, String?> {
     return mapOf(HOME_ENTRY_PATH to HOME_ENTRY_CODE)
 }
 
-fun makeForgottenContainer(): List<String> {
-    return listOf(
-        "user/home/main/HomeScreen.kt:13: Экран HomeScreen не объявлен: добавь @ScreenEntry с " +
-            "createCustomContainerEntry<…, HomeScreen>(). Если это базовый класс, сделай его abstract",
-    )
+// О ViewModel забытого контейнера второго предупреждения нет: причина у них одна.
+fun makeUnusedContainer(): List<String> {
+    return listOf(element = "$APP_COMPONENT_PLACE: HomeScreen никто не использует: добавь @ScreenEntry. $BASE_CLASS")
 }
 
 fun makeReplacedContract(): Map<String, String?> {
@@ -416,6 +429,30 @@ fun makeComponentDependency(): Map<String, String?> {
         "$APP_SOURCES/RoutesComponent.kt" to SESSION_ROUTES_CODE,
         "$APP_SOURCES/Main.kt" to SESSION_MAIN_CODE,
     )
+}
+
+// declaration — объявление класса Activity до двоеточия.
+private fun makeLaunchActivity(declaration: String): String {
+    return """package user.app
+
+import io.github.nakulov.strata.dagger.activity.InjectedActivity
+import io.github.nakulov.strata.navigation.Route
+import io.github.nakulov.strata.screen.news.NoEvents
+import io.github.nakulov.strata.screen.news.NoNavigationRouter
+import io.github.nakulov.strata.screen.view.NoActions
+import user.home.launch.viewmodel.LaunchViewModel
+import user.home.main.router.HomeRoute
+import user.shared.PlainView
+import user.shared.PlainViewState
+
+$declaration :
+    InjectedActivity<PlainViewState, NoEvents, NoActions, NoNavigationRouter, PlainView, LaunchViewModel>(
+        LaunchViewModel::class,
+    ) {
+
+    override val startRoute: Route = HomeRoute
+}
+"""
 }
 
 // declaration — объявление класса экрана до параметров конструктора.

@@ -20,9 +20,9 @@ private const val ON_TOP_STACK_COVERED =
 private const val ON_TOP_ALREADY_OPEN =
     "OnTop от записи, открытый ею экран ещё не закрыт (двойной тап, другая кнопка, запоздалая команда)"
 private const val ON_TOP_PARENT_AT_ROOT = "OnTop(stack = Parent) в корневом стеке: у корня нет уровня выше"
-private const val CLOSED_ENTRY_GONE = "Запись чужой Activity уже снята: результат не доставлен"
+private const val CLOSED_ENTRY_GONE = "Запись чужой Activity уже снята: её ответ не учтён"
 private const val CLOSED_ENTRY_FIRST =
-    "Запись чужой Activity — первая в стеке: снять её нельзя, результат не доставлен"
+    "Запись чужой Activity — первая в стеке: снять её нельзя, её ответ не учтён"
 
 // Адрес определяется от источника один раз: шаги Sequence идут к нему, даже если PopTo снял сам источник.
 // Отказ шага — отказ всей Sequence, дерево не меняется.
@@ -69,11 +69,11 @@ internal class CommandReducer(
     }
 
     // Ответ чужой Activity закрывает только её запись: экраны, открытые над ней (ссылка из onNewIntent), остаются.
-    // Запись уже снята (PopTo, «назад») — ответ опоздал.
+    // Запись уже снята (PopTo, «назад») — ответ опоздал. result = null — Activity закрыта, а результата у неё нет.
     fun closeEntry(
         state: NavigationState,
         entryId: String,
-        result: NavigationResult,
+        result: NavigationResult?,
     ): Reduction {
         val location = state.findLocation(entryId) ?: return Reduction.Rejected(warning = CLOSED_ENTRY_GONE)
         val target = StackTarget(state = state, address = location.address)

@@ -19,8 +19,8 @@ class OpenWindowsSpec : BehaviorSpec({
 
     given(name = "открыты второе окно магазина и касса") {
         `when` {
-            openWindows.open(WindowKind.SHOP)
-            openWindows.open(WindowKind.PAYMENT)
+            openWindows.open(WindowContent.Shop)
+            openWindows.open(makePayment())
             then {
                 openWindows.windows shouldBe makeThreeWindows()
             }
@@ -30,9 +30,9 @@ class OpenWindowsSpec : BehaviorSpec({
     // Номер закрытого окна не повторяется: новое окно не получит чужой стек.
     given(name = "касса закрыта и открыта снова") {
         `when` {
-            openWindows.open(WindowKind.PAYMENT)
+            openWindows.open(makePayment())
             openWindows.close(id = 1)
-            openWindows.open(WindowKind.PAYMENT)
+            openWindows.open(makePayment())
             then {
                 openWindows.windows shouldBe makeReopenedPayment()
             }

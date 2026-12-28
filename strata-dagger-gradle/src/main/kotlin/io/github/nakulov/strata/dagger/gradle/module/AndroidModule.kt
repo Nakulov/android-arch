@@ -5,6 +5,8 @@ import com.android.build.api.variant.Component
 import com.android.build.api.variant.Variant
 import org.gradle.api.Project
 
+private const val TASK_SUBJECT = "Kotlin"
+
 // Приложение или библиотека Android: Kotlin встроен в Android-плагин.
 internal class AndroidModule(
     private val project: Project,
@@ -40,8 +42,9 @@ internal class AndroidModule(
         val configuration = component.compileConfiguration
         return ModuleCompilation(
             classpathName = configuration.name,
-            // kspDebugKotlin, kspDebugUnitTestKotlin.
-            processorTaskName = component.computeTaskName(KotlinModule.KSP, subject = "Kotlin"),
+            // compileDebugKotlin, compileDebugUnitTestKotlin; у KSP — kspDebugKotlin, kspDebugUnitTestKotlin.
+            compileTaskName = component.computeTaskName(KotlinModule.COMPILE, TASK_SUBJECT),
+            processorTaskName = component.computeTaskName(KotlinModule.KSP, TASK_SUBJECT),
             isTest = isTest,
         )
     }

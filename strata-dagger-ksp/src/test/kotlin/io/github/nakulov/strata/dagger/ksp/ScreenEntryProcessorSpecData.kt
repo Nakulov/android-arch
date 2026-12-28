@@ -74,6 +74,26 @@ const val HOME_VIEW_CODE = """
         }
 """
 
+// Activity, общая для спек. ACTIVITY_PLACE — строка кода случая в makeActivityPartsCode.
+const val ACTIVITY_PLACE = "Source1.kt:18"
+const val ACTIVITY_BASE =
+    "InjectedActivity<SearchViewState, NoEvents, NoActions, MainRouter, MainView, MainViewModel>(MainViewModel::class)"
+const val START_ROUTE = "override val startRoute: Route = SearchRoute"
+private const val ACTIVITY_IMPORTS = """
+        import androidx.compose.runtime.Composable
+        import dagger.Component
+        import io.github.nakulov.strata.dagger.activity.*
+        import io.github.nakulov.strata.dagger.app.StrataApp
+        import io.github.nakulov.strata.dagger.scope.ScreenScope
+        import io.github.nakulov.strata.dagger.stack.*
+        import io.github.nakulov.strata.navigation.Route
+        import io.github.nakulov.strata.screen.log.StrataScreenLogger
+        import io.github.nakulov.strata.screen.news.*
+        import io.github.nakulov.strata.screen.view.*
+        import io.github.nakulov.strata.screen.viewmodel.StrataViewModel
+        import javax.inject.Inject
+        import kotlinx.coroutines.flow.MutableStateFlow"""
+
 const val PLAIN_MODULE_CODE = """@file:OptIn(StrataDaggerGeneratedApi::class)
 
 package search
@@ -269,6 +289,7 @@ import search.SearchRoute
   stack = MainStack::class,
   ownContainer = "",
   parentContainer = "",
+  uses = ["search.SearchViewModel"],
 )
 public object search_SearchEntryModule
 """
@@ -551,6 +572,62 @@ fun makeNotScreenEntry(): List<String> {
         "Source1.kt:5: @ScreenEntry ставится на свойство верхнего уровня, значение которого создаёт функция " +
             "объявления экрана, например createScreenEntry<…>(…)",
     )
+}
+
+fun makeMissingStackActivity(): String {
+    return makeActivityPartsCode(
+        code = """@ActivityEntry(stack = MissingStack::class) class MainActivity : $ACTIVITY_BASE { $START_ROUTE }
+
+        @StrataApp
+        @Component(modules = [StrataAppModule::class])
+        interface AppComponent""",
+    )
+}
+
+fun makeMissingStackActivityErrors(): List<String> {
+    return listOf(
+        COMPILATION_ERROR,
+        "$ACTIVITY_PLACE: Тип в объявлении Activity не найден, поэтому StrataAppModule не создан",
+        "e: [ksp] ComponentProcessingStep was unable to process 'search.AppComponent' because 'StrataAppModule' " +
+            "could not be resolved.",
+    )
+}
+
+// Части Activity, общие для спек. Проверяемый код — первым после импортов: место ошибки у всех случаев одно.
+fun makeActivityPartsCode(
+    code: String,
+    viewScope: String = "",
+    partScope: String = "",
+): String {
+    return """
+        package search
+
+        $ACTIVITY_IMPORTS
+
+        $code
+
+        $viewScope
+        class MainView @Inject constructor() : StrataView<SearchViewState, NoEvents, NoActions>() {
+            @Composable
+            override fun Content(state: SearchViewState, actions: NoActions) = Unit
+        }
+
+        $partScope
+        class MainRouter @Inject constructor(
+            logger: StrataScreenLogger,
+        ) : Router<NoNavigation, NoActions>(NoNavigation::class, logger) {
+            override fun onNavigation(news: NoNavigation) = Unit
+        }
+
+        $partScope
+        class MainViewModel @Inject constructor() : StrataViewModel<SearchViewState, NoEvents, NoActions, MainRouter>(
+            features = emptyList(),
+            eventClass = NoEvents::class,
+        ) {
+            override val viewState = MutableStateFlow(SearchViewState())
+            override val actions: NoActions = NoActions
+        }
+    """
 }
 
 // Без компонента приложения: иначе к ошибке объявления добавилась бы ошибка Dagger о пустом наборе экранов.

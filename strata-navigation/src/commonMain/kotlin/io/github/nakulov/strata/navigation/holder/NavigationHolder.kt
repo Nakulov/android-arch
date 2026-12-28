@@ -156,9 +156,9 @@ public class NavigationHolder internal constructor(
         }
     }
 
-    // Закрывает запись с результатом, где бы она ни была в стеке: так отвечает чужая Activity. Отказ пишется в лог,
-    // как у команды.
-    internal fun createEntryCloseConsumer(entryId: String): (NavigationResult) -> Unit {
+    // Закрывает запись, где бы она ни была в стеке: так отвечает чужая Activity; null — результата у неё нет. Отказ
+    // пишется в лог, как у команды.
+    internal fun createEntryCloseConsumer(entryId: String): (NavigationResult?) -> Unit {
         return { result ->
             update { current ->
                 commandReducer.closeEntry(

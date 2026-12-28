@@ -17,6 +17,8 @@ import kotlin.reflect.KClass
  * @property stack стек экрана
  * @property ownContainer полное имя ViewModel контейнера, если экран сам контейнер; иначе пусто
  * @property parentContainer полное имя ViewModel контейнера, данные которого нужны экрану; иначе пусто
+ * @property uses полные имена классов, из которых собран экран: ViewModel и свой класс экрана. У маршрута в другую
+ * Activity пусто
  */
 @StrataDaggerGeneratedApi
 @Target(AnnotationTarget.CLASS)
@@ -28,4 +30,5 @@ public annotation class ModuleIndex(
     val stack: KClass<out Stack>,
     val ownContainer: String,
     val parentContainer: String,
+    val uses: Array<String>,
 )

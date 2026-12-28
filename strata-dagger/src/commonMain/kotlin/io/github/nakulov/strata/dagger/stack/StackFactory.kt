@@ -5,7 +5,6 @@ import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import io.github.nakulov.strata.dagger.StrataDaggerGeneratedApi
-import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import kotlin.reflect.KClass
 
 private const val STACK_KEY_PREFIX = "strata.dagger.stack."
@@ -32,14 +31,15 @@ private const val STACK_KEY_PREFIX = "strata.dagger.stack."
  * @param STACK какой стек создаётся, например [MainStack]
  * @param stackClass класс стека: по его имени стек находят в хранилище владельца
  * @param stacksByRoute полные имена стеков, в которых объявлен маршрут, по его полному имени
- * @param factoriesFunction создаёт экраны стека; вызывается один раз на стек
+ * @param componentFunction создаёт компонент Dagger стека; вызывается один раз на стек
  */
+@OptIn(StrataDaggerGeneratedApi::class)
 public class StackFactory<STACK : Stack>
 @StrataDaggerGeneratedApi
 public constructor(
     private val stackClass: KClass<STACK>,
     private val stacksByRoute: Map<String, List<String>>,
-    private val factoriesFunction: (StackLifecycle) -> Set<ScreenFactory<*>>,
+    private val componentFunction: (StackLifecycle) -> StackComponent,
 ) {
 
     /**
@@ -58,13 +58,12 @@ public constructor(
         return holder.stack
     }
 
-    @OptIn(StrataDaggerGeneratedApi::class)
     private fun createHolder(): StackHolder {
         val lifecycle = StackLifecycle()
         val stackName = stackClass.qualifiedName
             .orEmpty()
         val stack = StrataStack(
-            factories = factoriesFunction(lifecycle),
+            component = componentFunction(lifecycle),
             missingRoute = MissingRoute(stackName, stacksByRoute),
         )
         return StackHolder(stack, lifecycle)

@@ -14,7 +14,9 @@ import org.jetbrains.kotlin.compiler.plugin.ExperimentalCompilerApi
 import java.io.File
 
 private const val ERROR_PREFIX = "e: "
+private const val KSP_WARNING_PREFIX = "w: [ksp] "
 private const val SOURCES_DIR = "/sources/"
+private const val ANDROID_CLASSPATH = "strata.androidClasspath"
 private const val KSP_FAILED = "e: Error occurred in KSP, check log for detail"
 
 // Исключение KT-TEST-6: результат компиляции не сравнить с ожидаемым целиком — в нём папки и классы запуска, поэтому
@@ -37,15 +39,37 @@ internal fun compileWithLibrary(
     )
 }
 
+// Как compileEntry, но на классах Android вместо десктопных: объявления Activity есть только там.
+internal fun compileAndroid(vararg sources: String): CompiledEntry {
+    val classpath = System.getProperty(ANDROID_CLASSPATH)
+        .split(File.pathSeparator)
+        .map { path -> File(path) }
+    return compile(
+        sources.toList(),
+        classpath,
+        isDesktop = false,
+    )
+}
+
+// Как compileAndroid, но с собранным раньше модулем в classpath; классы Android в нём уже есть.
+internal fun compileAndroidWithLibrary(library: CompiledEntry, vararg sources: String): CompiledEntry {
+    return compile(
+        sources.toList(),
+        library.classpath,
+        isDesktop = false,
+    )
+}
+
 @OptIn(ExperimentalCompilerApi::class)
 private fun compile(
     sources: List<String>,
     classpath: List<File> = emptyList(),
     options: Map<String, String> = emptyMap(),
+    isDesktop: Boolean = true,
 ): CompiledEntry {
     val compilation = KotlinCompilation()
     compilation.sources = sources.mapIndexed { index, code -> SourceFile.kotlin(name = "Source$index.kt", code) }
-    compilation.inheritClassPath = true
+    compilation.inheritClassPath = isDesktop
     compilation.classpaths = classpath
     compilation.jvmTarget = "17"
     compilation.compilerPluginRegistrars = listOf(ComposePluginRegistrar())
@@ -64,15 +88,21 @@ private fun compile(
         .associate { file -> file.name to file.readText() }
     val exitCode = result.exitCode
     return CompiledEntry(
-        outcome = listOf(exitCode.name) + result.findErrors(),
+        outcome = listOf(exitCode.name) + result.findProblems(),
         files,
         classpath = classpath + result.outputDirectory,
     )
 }
 
 @OptIn(ExperimentalCompilerApi::class)
-private fun JvmCompilationResult.findErrors(): List<String> {
+private fun JvmCompilationResult.findProblems(): List<String> {
     return messages.lines()
-        .filter { line -> line.startsWith(ERROR_PREFIX) && line != KSP_FAILED }
+        .filter { line -> isProblem(line) }
         .map { line -> line.substringAfterLast(SOURCES_DIR) }
+}
+
+// Предупреждения — только процессоров: предупреждения компилятора о коде случая спекам не нужны.
+private fun isProblem(line: String): Boolean {
+    val isError = line.startsWith(ERROR_PREFIX) && line != KSP_FAILED
+    return isError || line.startsWith(KSP_WARNING_PREFIX)
 }

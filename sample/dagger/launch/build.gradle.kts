@@ -1,11 +1,13 @@
 plugins {
     alias(libs.plugins.strata.sample.library)
+    alias(libs.plugins.strata.generated)
+    alias(libs.plugins.strata.dagger)
 }
 
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            // Базовые классы частей — в API модуля: приложение собирает их в своей Activity.
+            // Базовые классы частей — в API модуля: приложение называет их в своей Activity.
             api(projects.strataCore)
             api(projects.strataScreen)
             implementation(libs.compose.foundation)

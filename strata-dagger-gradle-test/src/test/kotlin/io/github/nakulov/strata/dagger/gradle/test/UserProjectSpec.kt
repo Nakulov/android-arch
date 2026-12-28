@@ -19,6 +19,8 @@ class UserProjectSpec : BehaviorSpec({
         nameFn = { case -> case.arg1 },
         // Одна сборка на все приложения: модули собираются один раз. Android-приложение падает с Duplicate class,
         // если модули создали один и тот же класс, а тест search — если граф в тесте не видит зависимостей history.
+        // Android-тесты home и приложения не скомпилируются, если не видят internal-классы своего модуля, а само
+        // приложение и тест home — если не видят функции верхнего уровня из библиотек Android.
         case(
             arg1 = "приложения и тест модуля экранов",
             arg2 = project,
@@ -43,6 +45,33 @@ class UserProjectSpec : BehaviorSpec({
             val build = userProject.createBuild(arguments)
             then {
                 build shouldBe expected
+            }
+        }
+    }
+
+    // Перед каждым случаем с Activity проект собирается без ошибки: только после удачной сборки KSP покажет один
+    // изменённый файл. Пересборка идёт без clean.
+    given(name = "пересборка: у Activity убран @ActivityEntry") {
+        project.replaceSources(makeCorrectActivity())
+        project.createBuild(listOf(ANDROID_ASSEMBLE))
+        `when` {
+            project.replaceSources(makeForgottenActivity())
+            val errors = project.findStrataErrors(listOf(ANDROID_ASSEMBLE), text = "Activity")
+            then {
+                errors shouldBe makeForgottenActivityError()
+            }
+        }
+    }
+
+    // ViewModel лежит в home, а предупреждает приложение.
+    given(name = "пересборка: Activity удалена, её ViewModel осталась") {
+        project.replaceSources(makeCorrectActivity())
+        project.createBuild(listOf(ANDROID_ASSEMBLE))
+        `when` {
+            project.replaceSources(makeDeletedActivity())
+            val warnings = project.findUnusedWarnings(listOf(ANDROID_ASSEMBLE))
+            then {
+                warnings shouldBe makeUnusedActivityViewModel()
             }
         }
     }
@@ -101,22 +130,19 @@ class UserProjectSpec : BehaviorSpec({
         }
     }
 
-    withGivens(
-        nameFn = { case -> "пересборка: ${case.arg1}" },
-        case(arg1 = "объявление удалено, ViewModel осталась", arg2 = makeDeletedEntry()),
-        case(arg1 = "повтор без правок", arg2 = emptyMap()),
-    ) { _, sources ->
+    // Экран лежит в search, а предупреждает приложение: его код не меняется.
+    given(name = "пересборка: объявление удалено, ViewModel осталась") {
+        rebuiltProject.replaceSources(makeDeletedEntry())
         `when` {
-            rebuiltProject.replaceSources(sources)
-            val errors = rebuiltProject.findStrataErrors(listOf(DESKTOP_RUN), text = "@ScreenEntry")
+            val warnings = rebuiltProject.findUnusedWarnings(listOf(DESKTOP_RUN))
             then {
-                errors shouldBe makeForgottenViewModel()
+                warnings shouldBe makeUnusedViewModel()
             }
         }
     }
 
     withGivens(
-        nameFn = { case -> "пересборка после ошибки: ${case.arg1}" },
+        nameFn = { case -> "пересборка после предупреждения: ${case.arg1}" },
         case(
             arg1 = "объявление возвращено",
             arg2 = makeAddedScreen(),
@@ -145,11 +171,6 @@ class UserProjectSpec : BehaviorSpec({
     // Перед каждой ошибкой проект собирается без неё: только после удачной сборки KSP покажет один изменённый файл.
     withGivens(
         nameFn = { case -> "пересборка: ${case.arg1}" },
-        case(
-            arg1 = "объявление удалено, класс экрана остался",
-            arg2 = makeDeletedHistoryEntry(),
-            arg3 = makeForgottenScreen(),
-        ),
         case(
             arg1 = "у класса экрана убран @Inject",
             arg2 = makeManualHistoryScreen(),
@@ -189,9 +210,9 @@ class UserProjectSpec : BehaviorSpec({
     given(name = "пересборка: объявление контейнера удалено, его класс остался") {
         rebuiltProject.replaceSources(makeDeletedHomeEntry())
         `when` {
-            val errors = rebuiltProject.findStrataErrors(listOf(DESKTOP_RUN), text = "@ScreenEntry")
+            val warnings = rebuiltProject.findUnusedWarnings(listOf(DESKTOP_RUN))
             then {
-                errors shouldBe makeForgottenContainer()
+                warnings shouldBe makeUnusedContainer()
             }
         }
     }

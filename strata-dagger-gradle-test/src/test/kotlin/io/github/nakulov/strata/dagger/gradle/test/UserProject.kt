@@ -13,6 +13,8 @@ private const val CONTRACT_PREFIX = "contract: "
 private const val APP_PLUGIN = "io.github.nakulov.strata.dagger.app"
 private const val MODULE_PLUGIN = "io.github.nakulov.strata.dagger"
 private const val ERROR_PREFIX = "e: "
+private const val WARNING_PREFIX = "w: "
+private const val UNUSED_TEXT = "никто не использует"
 private const val SOURCES_DIR = "/kotlin/"
 
 // Модули экранов и контрактов в списках созданного StrataAppModule.
@@ -70,12 +72,35 @@ internal class UserProject(
     }
 
     // Собирает проект, который не должен собраться. Возвращает только ошибки процессора Strata, их отличает text: рядом
-    // Dagger пишет свои — о том, что StrataAppModule не создан. Путь папки убран: она у каждого запуска своя.
+    // Dagger пишет свои — о том, что StrataAppModule не создан.
     fun findStrataErrors(arguments: List<String>, text: String): List<String> {
         val result = createRunner(arguments).buildAndFail()
+        return findMessages(
+            result,
+            ERROR_PREFIX,
+            text,
+        )
+    }
+
+    // Собирает проект и возвращает предупреждения о классах, которые никто не использует.
+    fun findUnusedWarnings(arguments: List<String>): List<String> {
+        val result = createRunner(arguments).build()
+        return findMessages(
+            result,
+            WARNING_PREFIX,
+            UNUSED_TEXT,
+        )
+    }
+
+    // Путь папки убран: она у каждого запуска своя.
+    private fun findMessages(
+        result: BuildResult,
+        prefix: String,
+        text: String,
+    ): List<String> {
         return result.output
             .lines()
-            .filter { line -> line.startsWith(ERROR_PREFIX) && text in line }
+            .filter { line -> line.startsWith(prefix) && text in line }
             .map { line -> line.substringAfterLast(SOURCES_DIR) }
     }
 

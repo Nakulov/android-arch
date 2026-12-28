@@ -39,8 +39,8 @@ const val ON_TOP_ALREADY_OPEN_MESSAGE =
 const val ON_TOP_PARENT_AT_ROOT_MESSAGE = "OnTop(stack = Parent) в корневом стеке: у корня нет уровня выше"
 const val ON_TOP_FEED_BOUNDARY = 0
 const val ON_TOP_TABS_BOUNDARY = 1
-const val CLOSED_ENTRY_GONE_MESSAGE = "Запись чужой Activity уже снята: результат не доставлен"
-const val CLOSED_ENTRY_FIRST_MESSAGE = "Запись чужой Activity — первая в стеке: снять её нельзя, результат не доставлен"
+const val CLOSED_ENTRY_GONE_MESSAGE = "Запись чужой Activity уже снята: её ответ не учтён"
+const val CLOSED_ENTRY_FIRST_MESSAGE = "Запись чужой Activity — первая в стеке: снять её нельзя, её ответ не учтён"
 const val CLOSED_ITEM_INDEX = 1
 
 // Лента открыла выбор поверх элемента командой OnTop, выбор ещё не закрыт.

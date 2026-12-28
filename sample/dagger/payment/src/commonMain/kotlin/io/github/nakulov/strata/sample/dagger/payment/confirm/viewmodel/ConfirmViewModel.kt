@@ -3,6 +3,7 @@ package io.github.nakulov.strata.sample.dagger.payment.confirm.viewmodel
 import io.github.nakulov.strata.core.accept
 import io.github.nakulov.strata.sample.dagger.payment.confirm.feature.confirm.ConfirmFeature
 import io.github.nakulov.strata.sample.dagger.payment.confirm.feature.confirm.model.ConfirmAction
+import io.github.nakulov.strata.sample.dagger.payment.confirm.feature.confirm.model.ConfirmParams
 import io.github.nakulov.strata.sample.dagger.payment.confirm.router.ConfirmRouter
 import io.github.nakulov.strata.sample.dagger.payment.confirm.view.ConfirmActions
 import io.github.nakulov.strata.sample.dagger.payment.confirm.view.model.ConfirmViewState
@@ -16,6 +17,7 @@ import javax.inject.Inject
 internal class ConfirmViewModel
 @Inject constructor(
     private val feature: ConfirmFeature,
+    params: ConfirmParams,
     session: PaymentSession,
 ) : StrataViewModel<ConfirmViewState, NoEvents, ConfirmActions, ConfirmRouter>(
     features = listOf(feature),
@@ -24,7 +26,11 @@ internal class ConfirmViewModel
     ConfirmActions {
 
     override val viewState: StateFlow<ConfirmViewState> = viewStateOf(feature) { state ->
-        ConfirmViewState(sessionId = session.id, order = state.order)
+        ConfirmViewState(
+            sessionId = session.id,
+            isBackShown = params.isOpenedFromList,
+            order = state.order,
+        )
     }
 
     override val actions: ConfirmActions

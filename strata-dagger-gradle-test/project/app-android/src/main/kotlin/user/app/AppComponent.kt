@@ -8,7 +8,7 @@ import user.shared.SuggestStack
 
 @StrataApp
 @Component(modules = [StrataAppModule::class])
-interface AppComponent {
+internal interface AppComponent {
 
     fun getMainStack(): StackFactory<MainStack>
 

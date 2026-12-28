@@ -9,11 +9,14 @@ import io.github.nakulov.strata.core.test.test
 import io.github.nakulov.strata.sample.dagger.order.storage.api.OrderStorage
 import io.github.nakulov.strata.sample.dagger.orders.main.feature.orders.model.OrdersAction
 import io.github.nakulov.strata.sample.dagger.orders.main.feature.orders.model.OrdersState
+import io.github.nakulov.strata.sample.dagger.orders.main.router.OrdersNavigation
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.kotest.matchers.shouldBe
 import io.mockk.every
+import io.mockk.justRun
 import io.mockk.mockk
+import io.mockk.verifySequence
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.asFlow
 import kotlinx.coroutines.test.advanceUntilIdle
@@ -43,6 +46,26 @@ class OrdersFeatureSpec : BehaviorSpec({
             then {
                 feature.state
                     .value shouldBe expected
+            }
+        }
+    }
+
+    given(name = "нажата оплата заказа 5") {
+        val newsConsumer = mockk<(List<OrdersNavigation>) -> Unit> {
+            justRun { this@mockk(any()) }
+        }
+        `when` {
+            runTest {
+                feature.test(this) { news ->
+                    accept(OrdersAction.OpenPayment(orderId = 5))
+                    advanceUntilIdle()
+                    newsConsumer(news)
+                }
+            }
+            then {
+                verifySequence { newsConsumer(listOf(OrdersNavigation.OpenPayment(orderId = 5))) }
+                feature.state
+                    .value shouldBe OrdersState(orders = emptyList())
             }
         }
     }
