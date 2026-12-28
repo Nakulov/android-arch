@@ -261,8 +261,8 @@ PR 16, кнопка «Оплатить»:
   - [x] Задача 9: Чтение Activity и созданный граф
   - [x] Приёмка
 - PR 8: Приложение отдаёт `ActivityFactories`
-  - [ ] Задача 10: Activity в `StrataAppModule`
-  - [ ] Приёмка
+  - [x] Задача 10: Activity в `StrataAppModule`
+  - [x] Приёмка
 - PR 9: Ошибка в объявлении Activity видна на её строке
   - [ ] Задача 11: Ошибки объявления Activity
   - [ ] Приёмка
@@ -4675,7 +4675,7 @@ internal class ActivityEntries(
 - Изменить: `strata-dagger-ksp/src/test/kotlin/io/github/nakulov/strata/dagger/ksp/fixture/CompileEntry.kt:52` — Android с подключённым модулем
 - Создать: `strata-dagger-ksp/src/test/kotlin/io/github/nakulov/strata/dagger/ksp/code/ActivityFactoriesCodeSpec.kt`, `strata-dagger-ksp/src/test/kotlin/io/github/nakulov/strata/dagger/ksp/code/ActivityFactoriesCodeSpecData.kt`
 
-- [ ] 1. Тест: Activity из модуля и из приложения, приложение без Activity
+- [x] 1. Тест: Activity из модуля и из приложения, приложение без Activity
 
 `CompileEntry.kt`:
 ```diff
@@ -4956,7 +4956,7 @@ private fun makeActivityClass(name: String, annotation: String): String {
         }"""
 }
 ```
-- [ ] 2. Минимальный код: указатели Activity попадают в стеки и в `ActivityFactories`
+- [x] 2. Минимальный код: указатели Activity попадают в стеки и в `ActivityFactories`
 
 `IndexedActivity.kt`:
 ```kotlin
@@ -5291,17 +5291,22 @@ private fun getParameterName(stack: AppStack): String {
 +import io.github.nakulov.strata.dagger.ksp.symbol.StrataTypes
  
  private const val APP_PLUGIN_OPTION = "strata.dagger.appPlugin"
-@@ -81,7 +82,8 @@ internal class AppGenerator(
+@@ -81,11 +82,11 @@ internal class AppGenerator(
              screens = indexed.screens - own.screens,
              contracts = indexed.contracts - own.contracts,
 +            activities = indexed.activities - own.activities,
          )
          val all = connected + own
 -        val stacks = createAppStacks(resolver, all.screens)
+-        val stackMessages = findStackMessages(
 +        val stacks = createAppStacks(resolver, all)
-         val stackMessages = findStackMessages(
++        val messages = findAppDuplicates(connected, own) + findStackMessages(
              resolver,
-@@ -112,4 +114,5 @@ internal class AppGenerator(
+             all,
+             stacks,
+         )
+-        val messages = findAppDuplicates(connected, own) + stackMessages
+@@ -112,4 +113,5 @@ internal class AppGenerator(
                          modules = all,
                          stacks = stacks,
 +                        isAndroid = resolver.getClassDeclarationByName(StrataTypes.ACTIVITY_FACTORIES) != null,
@@ -5320,14 +5325,14 @@ private fun getParameterName(stack: AppStack): String {
          )
          // aggregating: новый экран или контракт меняет StrataAppModule, хотя сам компонент не правили.
 ```
-- [ ] 3. Запустить `./gradlew :strata-dagger-ksp:test --tests '*ActivityFactoriesCodeSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`: на desktop созданный код прежний (`AppGeneratorSpec`)
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-dagger-ksp:test --tests '*ActivityFactoriesCodeSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`: на desktop созданный код прежний (`AppGeneratorSpec`)
+- [x] 5. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: приложение находит `internal` Activity подключённого модуля и свою
-- [ ] Крайние случаи обработаны: приложение без Activity; ViewModel Activity лежит в другом модуле и не считается забытой
+- [x] Запустить `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: приложение находит `internal` Activity подключённого модуля и свою
+- [x] Крайние случаи обработаны: приложение без Activity; ViewModel Activity лежит в другом модуле и не считается забытой
 
 ## PR 9: Ошибка в объявлении Activity видна на её строке
 **Объём:** `strata-dagger-ksp` — сообщения; `strata-dagger` — README; 15 файлов

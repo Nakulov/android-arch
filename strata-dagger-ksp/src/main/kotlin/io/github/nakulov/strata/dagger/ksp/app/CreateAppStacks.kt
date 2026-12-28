@@ -6,31 +6,38 @@ import com.squareup.kotlinpoet.ClassName
 import io.github.nakulov.strata.dagger.ksp.code.AppStack
 import io.github.nakulov.strata.dagger.ksp.code.StrataNames
 import io.github.nakulov.strata.dagger.ksp.code.getStackModulesName
-import io.github.nakulov.strata.dagger.ksp.index.IndexedScreen
+import io.github.nakulov.strata.dagger.ksp.index.IndexedModules
 import io.github.nakulov.strata.dagger.ksp.symbol.StrataTypes
 import io.github.nakulov.strata.dagger.ksp.symbol.hasAnnotation
 
 private const val STACK_SUFFIX = "Stack"
 
-// Стеки, у которых есть экраны, и основной — всегда. Порядок — по имени: созданный код не зависит от порядка модулей в
-// classpath.
-internal fun createAppStacks(resolver: Resolver, screens: Set<IndexedScreen>): List<AppStack> {
-    val screensByStack = screens.groupBy { screen ->
-        val entry = screen.routeEntry
-        entry.stack
-    }
-    val stacks = (screensByStack.keys + StrataNames.mainStack).sorted()
+// Стеки, у которых есть экраны или Activity, и основной — всегда. Порядок — по имени: созданный код не зависит от
+// порядка модулей в classpath.
+internal fun createAppStacks(resolver: Resolver, indexed: IndexedModules): List<AppStack> {
+    val screensByStack = indexed.screens
+        .groupBy { screen ->
+            val entry = screen.routeEntry
+            entry.stack
+        }
+    val activitiesByStack = indexed.activities
+        .sortedBy { activity -> activity.activity }
+        .groupBy { activity -> activity.stack }
+    val stacks = (screensByStack.keys + activitiesByStack.keys + StrataNames.mainStack).sorted()
     val shortNames = stacks.map { stack -> createShortName(stack) }
     return stacks.map { stack ->
         val shortName = createShortName(stack)
         val screenModules = screensByStack[stack].orEmpty()
             .map { screen -> screen.module }
             .sorted()
+        val activities = activitiesByStack[stack].orEmpty()
         AppStack(
             stack = stack,
             name = shortName.takeIf { _ -> shortNames.count { name -> name == shortName } == 1 }
                 ?: createLongName(stack),
-            modules = findStackModules(resolver, stack) + screenModules,
+            modules = findStackModules(resolver, stack) + screenModules +
+                activities.map { activity -> activity.module },
+            activities = activities.map { activity -> activity.activity },
         )
     }
 }

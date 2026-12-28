@@ -6,6 +6,7 @@ internal object StrataTypes {
     const val SCREEN_ENTRY = "io.github.nakulov.strata.dagger.entry.ScreenEntry"
     const val ACTIVITY_ENTRY = "io.github.nakulov.strata.dagger.activity.ActivityEntry"
     const val INJECTED_ACTIVITY = "io.github.nakulov.strata.dagger.activity.InjectedActivity"
+    const val ACTIVITY_FACTORIES = "io.github.nakulov.strata.dagger.activity.ActivityFactories"
     const val CONTRACT_ENTRY = "io.github.nakulov.strata.dagger.contract.ContractEntry"
     const val VIEW_MODEL = "io.github.nakulov.strata.screen.viewmodel.StrataViewModel"
     const val INJECTED_SCREEN = "io.github.nakulov.strata.dagger.screen.InjectedScreen"

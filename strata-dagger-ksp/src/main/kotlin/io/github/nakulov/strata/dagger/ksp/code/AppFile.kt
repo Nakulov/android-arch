@@ -21,12 +21,13 @@ private const val LIFECYCLE = "lifecycle"
 private const val STACKS_BY_ROUTE = "stacksByRoute"
 
 // Граф приложения: модуль, который подключает пользователь, и по компоненту на стек. stacksByRoute — полные имена
-// стеков по полному имени маршрута.
+// стеков по полному имени маршрута. isAndroid — на desktop классов Activity нет, и их фабрик граф не отдаёт.
 internal fun createAppFile(
     packageName: String,
     stacks: List<AppStack>,
     contractModules: List<ClassName>,
     stacksByRoute: Map<String, List<String>>,
+    isAndroid: Boolean,
 ): FileSpec {
     val componentByStack = stacks.associateWith { stack -> ClassName(packageName, stack.name + "Component") }
     val appModule = createAppModule(
@@ -34,10 +35,13 @@ internal fun createAppFile(
         contractModules,
         stacksByRoute,
     )
+    if (isAndroid) {
+        appModule.addFunction(createActivityFactoriesProvider(stacks))
+    }
     return FileSpec.builder(ClassName(packageName, StrataNames.APP_MODULE))
         .addAnnotation(createGeneratedApiOptIn())
-        .addType(appModule)
-        .addTypes(componentByStack.map { (stack, component) -> createStackComponent(component, stack.modules) })
+        .addType(appModule.build())
+        .addTypes(componentByStack.map { (stack, component) -> createStackComponent(component, stack) })
         .build()
 }
 
@@ -46,7 +50,7 @@ private fun createAppModule(
     componentByStack: Map<AppStack, ClassName>,
     contractModules: List<ClassName>,
     stacksByRoute: Map<String, List<String>>,
-): TypeSpec {
+): TypeSpec.Builder {
     val components = componentByStack.values
     val module = AnnotationSpec.builder(Module::class)
         .addMember(createModuleList(name = "subcomponents", modules = components.toList()))
@@ -58,7 +62,6 @@ private fun createAppModule(
         .addAnnotation(module.build())
         .addProperty(createStacksProperty(stacksByRoute))
         .addFunctions(componentByStack.map { (stack, component) -> createStackProvider(stack, component) })
-        .build()
 }
 
 // Имена, а не классы: маршрут чужого модуля может быть internal.
@@ -103,15 +106,16 @@ private fun createStackProvider(stack: AppStack, component: ClassName): FunSpec 
         .build()
 }
 
-private fun createStackComponent(component: ClassName, stackModules: List<ClassName>): TypeSpec {
-    val modules = createModuleList(name = "modules", modules = listOf(StrataNames.noScreensModule) + stackModules)
+private fun createStackComponent(component: ClassName, stack: AppStack): TypeSpec {
+    val base = if (stack.activities.isEmpty()) StrataNames.stackComponent else StrataNames.activityStackComponent
+    val modules = createModuleList(name = "modules", modules = listOf(StrataNames.noScreensModule) + stack.modules)
     val subcomponent = AnnotationSpec.builder(Subcomponent::class)
         .addMember(modules)
         .build()
     val instances = listOf(LIFECYCLE to StrataNames.stackLifecycle)
     return TypeSpec.interfaceBuilder(component)
         .addModifiers(KModifier.INTERNAL)
-        .addSuperinterface(StrataNames.stackComponent)
+        .addSuperinterface(base)
         .addAnnotation(subcomponent)
         .addAnnotation(StrataNames.stackScope)
         .addType(createFactory(component, instances))

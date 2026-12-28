@@ -51,6 +51,15 @@ internal fun compileAndroid(vararg sources: String): CompiledEntry {
     )
 }
 
+// Как compileAndroid, но с собранным раньше модулем в classpath; классы Android в нём уже есть.
+internal fun compileAndroidWithLibrary(library: CompiledEntry, vararg sources: String): CompiledEntry {
+    return compile(
+        sources.toList(),
+        library.classpath,
+        isDesktop = false,
+    )
+}
+
 @OptIn(ExperimentalCompilerApi::class)
 private fun compile(
     sources: List<String>,
