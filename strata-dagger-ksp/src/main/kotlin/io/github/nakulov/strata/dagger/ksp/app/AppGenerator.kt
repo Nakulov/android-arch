@@ -14,6 +14,7 @@ import io.github.nakulov.strata.dagger.ksp.container.findStrayScreens
 import io.github.nakulov.strata.dagger.ksp.duplicate.findDuplicates
 import io.github.nakulov.strata.dagger.ksp.index.IndexReader
 import io.github.nakulov.strata.dagger.ksp.index.IndexedModules
+import io.github.nakulov.strata.dagger.ksp.injected.UnusedClasses
 import io.github.nakulov.strata.dagger.ksp.route.RouteEntry
 
 private const val APP_PLUGIN_OPTION = "strata.dagger.appPlugin"
@@ -28,6 +29,7 @@ internal class AppGenerator(
     private val codeGenerator: CodeGenerator,
     private val logger: KSPLogger,
     private val options: Map<String, String>,
+    private val unusedClasses: UnusedClasses,
 ) {
 
     private val indexReader = IndexReader()
@@ -56,14 +58,11 @@ internal class AppGenerator(
         own: IndexedModules,
     ) {
         val indexed = indexReader.read(resolver)
-        val connected = IndexedModules(
+        val connected = indexed.copy(
             screens = indexed.screens - own.screens,
             contracts = indexed.contracts - own.contracts,
         )
-        val all = IndexedModules(
-            screens = connected.screens + own.screens,
-            contracts = connected.contracts + own.contracts,
-        )
+        val all = connected + own
         val stacks = createAppStacks(resolver, all.screens)
         val stackMessages = findStackMessages(
             resolver,
@@ -74,6 +73,11 @@ internal class AppGenerator(
         // Исходников подключённых модулей здесь нет, поэтому ошибка — на компоненте. Компонентов несколько — на первом:
         // причина одна.
         messages.forEach { message -> logger.error(message, apps.first()) }
+        unusedClasses.setConnected(
+            apps.first(),
+            connected.injected,
+            connected.used,
+        )
         apps.groupBy { app -> getPackage(app) }
             .forEach { (packageName, samePackage) ->
                 val errors = findErrors(
