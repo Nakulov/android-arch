@@ -22,7 +22,6 @@ import io.github.nakulov.strata.dagger.ksp.entry.ActivityRouteModel
 import io.github.nakulov.strata.dagger.ksp.entry.EntryReading
 import io.github.nakulov.strata.dagger.ksp.entry.ScreenEntryModel
 import io.github.nakulov.strata.dagger.ksp.entry.ScreenEntryReader
-import io.github.nakulov.strata.dagger.ksp.forgotten.ForgottenClasses
 import io.github.nakulov.strata.dagger.ksp.index.IndexedModules
 import io.github.nakulov.strata.dagger.ksp.index.IndexedScreen
 import io.github.nakulov.strata.dagger.ksp.injected.OwnInjectedClasses
@@ -48,7 +47,6 @@ internal class ScreenEntryProcessor(
         options,
     )
     private val ownDeclarations = OwnDeclarations(logger)
-    private val forgottenClasses = ForgottenClasses(codeGenerator, logger)
     private val ownInjectedClasses = OwnInjectedClasses(codeGenerator)
     private val contractEntries = ContractEntries(
         codeGenerator,
@@ -57,7 +55,9 @@ internal class ScreenEntryProcessor(
     )
     private val stackModulesEntries = StackModulesEntries(codeGenerator, logger)
     private val ownScreens = mutableSetOf<IndexedScreen>()
-    private var areEntriesRead = false
+
+    // Полные имена классов из объявлений модуля.
+    private val usedClasses = mutableSetOf<String>()
 
     // Объявления экранов последнего прохода, у которых тип ещё не найден.
     private var unresolvedEntries = emptyList<KSPropertyDeclaration>()
@@ -79,10 +79,7 @@ internal class ScreenEntryProcessor(
             unresolvedStacks.associateWith { _ -> UNRESOLVED_STACK }
         ownDeclarations.updateDuplicates(resolver)
         ownInjectedClasses.update(resolver)
-        areEntriesRead = unresolvedEntries.isEmpty()
-        if (areEntriesRead) {
-            forgottenClasses.generateFiles()
-        }
+        appGenerator.updateChecked(resolver)
         val apps = resolver.getSymbolsWithAnnotation(STRATA_APP)
             .filterIsInstance<KSClassDeclaration>()
             .toList()
@@ -91,7 +88,7 @@ internal class ScreenEntryProcessor(
             appGenerator.generate(
                 resolver,
                 apps,
-                own = IndexedModules(screens = ownScreens, contracts = contractEntries.contracts),
+                own = getOwnModules(),
             )
             emptyList()
         } else {
@@ -101,22 +98,23 @@ internal class ScreenEntryProcessor(
 
     // Без этой ошибки пользователь увидел бы только сообщение Dagger, что StrataAppModule не найден.
     override fun finish() {
-        reportModule()
+        ownDeclarations.reportDuplicates()
         blockingEntries.forEach { (entry, message) -> logger.error(message, entry) }
+        appGenerator.reportUnused(getOwnModules())
+    }
+
+    private fun getOwnModules(): IndexedModules {
+        return IndexedModules(
+            screens = ownScreens,
+            contracts = contractEntries.contracts,
+            injected = ownInjectedClasses.classes,
+            used = usedClasses,
+        )
     }
 
     // Вместо finish, когда ошибка уже есть: остальные ошибки модуля показываем за ту же сборку.
     override fun onError() {
-        reportModule()
-    }
-
-    // Проверки всего модуля — в конце: раньше прочитаны ещё не все объявления.
-    private fun reportModule() {
         ownDeclarations.reportDuplicates()
-        // Объявление, тип которого не нашёлся, могло назвать любой класс: пока его не исправят, о забытых молчим.
-        if (areEntriesRead) {
-            forgottenClasses.report()
-        }
     }
 
     // Создаёт код экранов этого прохода.
@@ -125,7 +123,6 @@ internal class ScreenEntryProcessor(
             .filterIsInstance<KSPropertyDeclaration>()
             .associateWith { property -> reader.read(property) }
         readings.forEach { (property, reading) -> applyReading(property, reading) }
-        forgottenClasses.updateInjected(resolver)
         unresolvedEntries = readings.filterValues { reading -> reading == EntryReading.Unresolved }
             .keys
             .toList()
@@ -141,7 +138,6 @@ internal class ScreenEntryProcessor(
     }
 
     private fun reject(property: KSPropertyDeclaration, reading: EntryReading.Rejected) {
-        reading.content?.let { content -> forgottenClasses.addDeclared(content) }
         reading.messages.forEach { message -> logger.error(message, property) }
     }
 
@@ -155,7 +151,6 @@ internal class ScreenEntryProcessor(
             routeEntry = entry.routeEntry,
             uses = content.uses,
         )
-        forgottenClasses.addDeclared(content)
     }
 
     private fun generateActivityRoute(property: KSPropertyDeclaration, entry: ActivityRouteModel) {
@@ -189,5 +184,6 @@ internal class ScreenEntryProcessor(
         indexFile.writeTo(codeGenerator, dependencies)
         ownScreens += IndexedScreen(module = names.module, routeEntry = routeEntry)
         ownDeclarations.add(routeEntry.declared)
+        usedClasses += uses.map { used -> used.canonicalName }
     }
 }

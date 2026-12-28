@@ -249,8 +249,8 @@ PR 16, кнопка «Оплатить»:
   - [x] Задача 5: Указатели на ViewModel и свои классы экрана
   - [x] Приёмка
 - PR 4: О неиспользуемой ViewModel предупреждает приложение
-  - [ ] Задача 6: Сверка классов с `@Inject` в приложении
-  - [ ] Приёмка
+  - [x] Задача 6: Сверка классов с `@Inject` в приложении
+  - [x] Приёмка
 - PR 5: Стек помнит свой компонент Dagger
   - [ ] Задача 7: `StackComponent` вместо набора экранов
   - [ ] Приёмка
@@ -1952,7 +1952,7 @@ internal class OwnInjectedClasses(
 - Создать: `strata-dagger-ksp/src/test/kotlin/io/github/nakulov/strata/dagger/ksp/injected/FindUnusedMessagesSpec.kt`, `strata-dagger-ksp/src/test/kotlin/io/github/nakulov/strata/dagger/ksp/injected/FindUnusedMessagesSpecData.kt`
 - Изменить: `strata-dagger-gradle-test/src/test/kotlin/io/github/nakulov/strata/dagger/gradle/test/UserProject.kt:14,80`, `UserProjectSpec.kt:102`, `UserProjectSpecData.kt:48,283,319,376` в той же папке — пересборка без `clean`
 
-- [ ] 1. Падающий тест: модуль без объявления собирается молча, предупреждает приложение
+- [x] 1. Падающий тест: модуль без объявления собирается молча, предупреждает приложение
 
 `FindUnusedMessagesSpec.kt`:
 ```kotlin
@@ -2305,8 +2305,8 @@ private fun makeModuleCode(code: String): String {
      )
  }
 ```
-- [ ] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests '*FindUnusedMessagesSpec*'` — падает на проверке: «модуль без объявлений» ждёт `[OK]`, получает `COMPILATION_ERROR` и «Экран SearchScreen не объявлен…»
-- [ ] 3. Минимальный код: удалить девять файлов из списка выше, сверку перенести в приложение
+- [x] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests '*FindUnusedMessagesSpec*'` — падает на проверке: «модуль без объявлений» ждёт `[OK]`, получает `COMPILATION_ERROR` и «Экран SearchScreen не объявлен…»
+- [x] 3. Минимальный код: удалить девять файлов из списка выше, сверку перенести в приложение
 
 `FindUnusedMessages.kt`:
 ```kotlin
@@ -2623,15 +2623,15 @@ private fun createMessage(injectedClass: InjectedClass): String {
      }
  }
 ```
-- [ ] 4. Запустить `./gradlew :strata-dagger-ksp:test --tests '*FindUnusedMessagesSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-dagger-ksp:check :strata-dagger-gradle-test:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :strata-dagger-ksp:test --tests '*FindUnusedMessagesSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-dagger-ksp:check :strata-dagger-gradle-test:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-dagger-ksp:check :strata-dagger-gradle-test:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: ViewModel можно объявить в другом модуле, забытую называет приложение
-- [ ] Крайние случаи обработаны: базовый класс создаёт другой процессор; о забытом экране и его ViewModel сообщение одно
-- [ ] Документация: README `strata-dagger` — в PR 9
+- [x] Запустить `./gradlew :strata-dagger-ksp:check :strata-dagger-gradle-test:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: ViewModel можно объявить в другом модуле, забытую называет приложение
+- [x] Крайние случаи обработаны: базовый класс создаёт другой процессор; о забытом экране и его ViewModel сообщение одно
+- [x] Документация: README `strata-dagger` — в PR 9
 
 ## PR 5: Стек помнит свой компонент Dagger
 **Объём:** `strata-dagger` — `StackComponent`; `strata-dagger-ksp` — компонент стека наследует его; 10 файлов

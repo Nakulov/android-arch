@@ -3,33 +3,53 @@ package io.github.nakulov.strata.dagger.ksp.index
 import com.google.devtools.ksp.KspExperimental
 import com.google.devtools.ksp.processing.Resolver
 import com.google.devtools.ksp.symbol.KSAnnotation
+import com.google.devtools.ksp.symbol.KSDeclaration
 import com.google.devtools.ksp.symbol.KSType
 import com.squareup.kotlinpoet.ClassName
 import com.squareup.kotlinpoet.ksp.toClassName
 import io.github.nakulov.strata.dagger.ksp.code.StrataNames
+import io.github.nakulov.strata.dagger.ksp.injected.InjectedClass
 import io.github.nakulov.strata.dagger.ksp.route.RouteEntry
 import io.github.nakulov.strata.dagger.ksp.symbol.findAnnotation
 import io.github.nakulov.strata.dagger.ksp.symbol.getArgument
 
 private const val PACKAGE_SEPARATOR = "."
 
-// Находит экраны и контракты по указателям подключённых модулей.
+// Находит экраны, контракты и классы с @Inject по указателям подключённых модулей.
 internal class IndexReader {
 
     // Чтение пакета в KSP помечено экспериментальным: другого способа найти классы подключённых модулей у него нет.
     @OptIn(KspExperimental::class)
     fun read(resolver: Resolver): IndexedModules {
-        val moduleIndex = StrataNames.moduleIndex
-        val contractIndex = StrataNames.contractIndex
         val indexes = resolver.getDeclarationsFromPackage(StrataNames.INDEX_PACKAGE)
             .toList()
+        val screens = findAnnotations(indexes, StrataNames.moduleIndex)
         return IndexedModules(
-            screens = indexes.mapNotNull { index -> index.findAnnotation(moduleIndex.canonicalName) }
-                .map { annotation -> readScreen(annotation) }
+            screens = screens.map { annotation -> readScreen(annotation) }
                 .toSet(),
-            contracts = indexes.mapNotNull { index -> index.findAnnotation(contractIndex.canonicalName) }
+            contracts = findAnnotations(indexes, StrataNames.contractIndex)
                 .map { annotation -> readContract(annotation) }
                 .toSet(),
+            injected = findAnnotations(indexes, StrataNames.injectedIndex)
+                .map { annotation -> readInjected(annotation) }
+                .toSet(),
+            used = screens.flatMap { annotation -> readUses(annotation) }
+                .toSet(),
+        )
+    }
+
+    private fun findAnnotations(indexes: List<KSDeclaration>, name: ClassName): List<KSAnnotation> {
+        return indexes.mapNotNull { index -> index.findAnnotation(name.canonicalName) }
+    }
+
+    private fun readUses(annotation: KSAnnotation): List<String> {
+        return (annotation.getArgument(name = "uses") as List<*>).filterIsInstance<String>()
+    }
+
+    private fun readInjected(annotation: KSAnnotation): InjectedClass {
+        return InjectedClass(
+            name = annotation.getArgument(name = "name") as String,
+            viewModel = annotation.getArgument(name = "viewModel") as String,
         )
     }
 

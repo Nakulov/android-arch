@@ -13,6 +13,8 @@ private const val CONTRACT_PREFIX = "contract: "
 private const val APP_PLUGIN = "io.github.nakulov.strata.dagger.app"
 private const val MODULE_PLUGIN = "io.github.nakulov.strata.dagger"
 private const val ERROR_PREFIX = "e: "
+private const val WARNING_PREFIX = "w: "
+private const val UNUSED_TEXT = "никто не использует"
 private const val SOURCES_DIR = "/kotlin/"
 
 // Модули экранов и контрактов в списках созданного StrataAppModule.
@@ -76,6 +78,16 @@ internal class UserProject(
         return result.output
             .lines()
             .filter { line -> line.startsWith(ERROR_PREFIX) && text in line }
+            .map { line -> line.substringAfterLast(SOURCES_DIR) }
+    }
+
+    // Собирает проект и возвращает предупреждения о классах, которые никто не использует. Путь папки убран: она у
+    // каждого запуска своя.
+    fun findUnusedWarnings(arguments: List<String>): List<String> {
+        val result = createRunner(arguments).build()
+        return result.output
+            .lines()
+            .filter { line -> line.startsWith(WARNING_PREFIX) && UNUSED_TEXT in line }
             .map { line -> line.substringAfterLast(SOURCES_DIR) }
     }
 

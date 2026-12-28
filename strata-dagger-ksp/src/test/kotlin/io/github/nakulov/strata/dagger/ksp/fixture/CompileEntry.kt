@@ -14,6 +14,7 @@ import org.jetbrains.kotlin.compiler.plugin.ExperimentalCompilerApi
 import java.io.File
 
 private const val ERROR_PREFIX = "e: "
+private const val KSP_WARNING_PREFIX = "w: [ksp] "
 private const val SOURCES_DIR = "/sources/"
 private const val ANDROID_CLASSPATH = "strata.androidClasspath"
 private const val KSP_FAILED = "e: Error occurred in KSP, check log for detail"
@@ -78,15 +79,21 @@ private fun compile(
         .associate { file -> file.name to file.readText() }
     val exitCode = result.exitCode
     return CompiledEntry(
-        outcome = listOf(exitCode.name) + result.findErrors(),
+        outcome = listOf(exitCode.name) + result.findProblems(),
         files,
         classpath = classpath + result.outputDirectory,
     )
 }
 
 @OptIn(ExperimentalCompilerApi::class)
-private fun JvmCompilationResult.findErrors(): List<String> {
+private fun JvmCompilationResult.findProblems(): List<String> {
     return messages.lines()
-        .filter { line -> line.startsWith(ERROR_PREFIX) && line != KSP_FAILED }
+        .filter { line -> isProblem(line) }
         .map { line -> line.substringAfterLast(SOURCES_DIR) }
+}
+
+// Предупреждения — только процессоров: предупреждения компилятора о коде случая спекам не нужны.
+private fun isProblem(line: String): Boolean {
+    val isError = line.startsWith(ERROR_PREFIX) && line != KSP_FAILED
+    return isError || line.startsWith(KSP_WARNING_PREFIX)
 }

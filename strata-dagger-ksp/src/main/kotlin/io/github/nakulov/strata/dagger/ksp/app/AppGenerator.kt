@@ -6,6 +6,7 @@ import com.google.devtools.ksp.processing.Dependencies
 import com.google.devtools.ksp.processing.KSPLogger
 import com.google.devtools.ksp.processing.Resolver
 import com.google.devtools.ksp.symbol.KSClassDeclaration
+import com.google.devtools.ksp.symbol.KSName
 import com.squareup.kotlinpoet.ksp.writeTo
 import io.github.nakulov.strata.dagger.ksp.code.AppStack
 import io.github.nakulov.strata.dagger.ksp.code.StrataNames
@@ -14,6 +15,7 @@ import io.github.nakulov.strata.dagger.ksp.container.findStrayScreens
 import io.github.nakulov.strata.dagger.ksp.duplicate.findDuplicates
 import io.github.nakulov.strata.dagger.ksp.index.IndexReader
 import io.github.nakulov.strata.dagger.ksp.index.IndexedModules
+import io.github.nakulov.strata.dagger.ksp.injected.findUnusedMessages
 import io.github.nakulov.strata.dagger.ksp.route.RouteEntry
 
 private const val APP_PLUGIN_OPTION = "strata.dagger.appPlugin"
@@ -31,6 +33,11 @@ internal class AppGenerator(
 ) {
 
     private val indexReader = IndexReader()
+
+    // Компонент, на котором стоят сообщения о подключённых модулях, и сами эти модули.
+    private var checkedApp: KSClassDeclaration? = null
+    private var checkedAppName: KSName? = null
+    private var connectedModules: IndexedModules? = null
 
     // own — экраны и контракты самого приложения: их указатели созданы в этой же сборке, и KSP показал бы их не сразу.
     fun generate(
@@ -50,20 +57,31 @@ internal class AppGenerator(
         }
     }
 
+    // Вызывается в каждом проходе: компонент из прошлого прохода KSP показать уже не может и падает, даже если спросить
+    // только его имя. Поэтому имя запомнено заранее.
+    fun updateChecked(resolver: Resolver) {
+        checkedApp = checkedAppName?.let { name -> resolver.getClassDeclarationByName(name) }
+    }
+
+    // Вызывается в конце: класс приложения, чью базу создаёт другой процессор, виден только после сборки графа.
+    // Предупреждение, а не ошибка: ViewModel из commonMain может использовать приложение только одной платформы.
+    fun reportUnused(own: IndexedModules) {
+        val app = checkedApp ?: return
+        val all = connectedModules?.plus(own) ?: return
+        findUnusedMessages(all.injected, all.used).forEach { message -> logger.warn(message, app) }
+    }
+
     private fun generateApps(
         resolver: Resolver,
         apps: List<KSClassDeclaration>,
         own: IndexedModules,
     ) {
         val indexed = indexReader.read(resolver)
-        val connected = IndexedModules(
+        val connected = indexed.copy(
             screens = indexed.screens - own.screens,
             contracts = indexed.contracts - own.contracts,
         )
-        val all = IndexedModules(
-            screens = connected.screens + own.screens,
-            contracts = connected.contracts + own.contracts,
-        )
+        val all = connected + own
         val stacks = createAppStacks(resolver, all.screens)
         val stackMessages = findStackMessages(
             resolver,
@@ -74,6 +92,10 @@ internal class AppGenerator(
         // Исходников подключённых модулей здесь нет, поэтому ошибка — на компоненте. Компонентов несколько — на первом:
         // причина одна.
         messages.forEach { message -> logger.error(message, apps.first()) }
+        val firstApp = apps.first()
+        checkedApp = firstApp
+        checkedAppName = firstApp.qualifiedName
+        connectedModules = connected
         apps.groupBy { app -> getPackage(app) }
             .forEach { (packageName, samePackage) ->
                 val errors = findErrors(

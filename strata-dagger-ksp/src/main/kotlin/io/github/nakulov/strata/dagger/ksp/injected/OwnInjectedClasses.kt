@@ -17,6 +17,9 @@ internal class OwnInjectedClasses(
     private val codeGenerator: CodeGenerator,
 ) {
 
+    val classes: Set<InjectedClass>
+        get() = found.toSet()
+
     private val viewModelFinder = InjectedClassFinder(StrataTypes.VIEW_MODEL)
     private val screenBases = listOf(StrataTypes.INJECTED_SCREEN, StrataTypes.INJECTED_CONTAINER_SCREEN)
     private val found = mutableSetOf<InjectedClass>()
