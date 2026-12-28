@@ -42,10 +42,7 @@ class ActivityEntriesSpec : BehaviorSpec({
         compileAndroid(SCREEN_CODE, makeFullActivity()).files["search_MainActivityEntryModule.kt"]
     }
 
-    shouldReturnTest(
-        expected = makeCompiled(),
-        options = TestOptions(name = "тип данных создаёт другой процессор"),
-    ) {
+    shouldReturnTest(expected = makeCompiled(), options = TestOptions(name = "тип данных создаёт другой процессор")) {
         compileAndroid(SCREEN_CODE, makeGeneratedParams()).outcome
     }
 })

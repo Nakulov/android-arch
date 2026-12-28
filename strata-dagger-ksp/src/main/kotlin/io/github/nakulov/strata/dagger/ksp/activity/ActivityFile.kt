@@ -22,6 +22,7 @@ import io.github.nakulov.strata.dagger.ksp.code.createGeneratedApiOptIn
 import io.github.nakulov.strata.dagger.ksp.code.createIncludingModule
 import io.github.nakulov.strata.dagger.ksp.code.createModuleReferences
 import io.github.nakulov.strata.dagger.ksp.code.createSubcomponent
+import io.github.nakulov.strata.dagger.ksp.code.createSubcomponentAnnotation
 
 private const val VIEW = "view"
 
@@ -53,7 +54,7 @@ private fun createBindings(entry: ActivityEntryModel, names: ActivityNames): Typ
         .addAnnotation(Provides::class)
         .addAnnotation(IntoMap::class)
         .addAnnotation(key)
-        .addParameter(EntryNames.COMPONENTS, names.component.nestedClass(EntryNames.FACTORY))
+        .addParameter(EntryNames.COMPONENTS, names.componentFactory)
         .returns(StrataNames.activityComponentFactory)
         .addCode(createFactoryBody(entry.params))
         .build()
@@ -79,11 +80,7 @@ private fun createFactoryBody(params: TypeName?): CodeBlock {
 
 // Компонент Activity: живёт вместе с её ViewModel, данные из Intent получает при создании.
 private fun createComponent(entry: ActivityEntryModel, names: ActivityNames): TypeSpec {
-    val modules = createModuleReferences(listOf(names.partsBindings) + entry.modules)
-        .joinToCode(prefix = "modules = [", suffix = "]")
-    val subcomponent = AnnotationSpec.builder(Subcomponent::class)
-        .addMember(modules)
-        .build()
+    val subcomponent = createSubcomponentAnnotation(listOf(names.partsBindings) + entry.modules)
     val activityComponent = StrataNames.activityComponent
         .parameterizedBy(
             entry.view,
@@ -112,11 +109,13 @@ private fun createPartsBindings(entry: ActivityEntryModel, names: ActivityNames)
 }
 
 private fun createRoutersFunction(entry: ActivityEntryModel, names: ActivityNames): FunSpec {
+    val routerFactory = StrataNames.activityRouterFactory
+        .parameterizedBy(entry.router)
     val function = FunSpec.builder(name = "provideRouters")
         .addAnnotation(Provides::class)
-        .returns(StrataNames.activityRouterFactory.parameterizedBy(entry.router))
+        .returns(routerFactory)
     if (entry.hasRouterComponent) {
-        function.addParameter(EntryNames.COMPONENTS, names.routerComponent.nestedClass(EntryNames.FACTORY))
+        function.addParameter(EntryNames.COMPONENTS, names.routerComponentFactory)
             .addStatement(
                 format = "return·%T·{·holder,·closer,·logger·->·${EntryNames.COMPONENTS}.${EntryNames.CREATE}" +
                     "(holder,·closer,·logger).${EntryNames.ROUTER}()·}",
@@ -133,10 +132,12 @@ private fun createRoutersFunction(entry: ActivityEntryModel, names: ActivityName
 }
 
 private fun createViewsFunction(entry: ActivityEntryModel, names: ActivityNames): FunSpec {
+    val viewFactory = StrataNames.activityViewFactory
+        .parameterizedBy(entry.view)
     return FunSpec.builder(name = "provideViews")
         .addAnnotation(Provides::class)
-        .addParameter(EntryNames.COMPONENTS, names.viewComponent.nestedClass(EntryNames.FACTORY))
-        .returns(StrataNames.activityViewFactory.parameterizedBy(entry.view))
+        .addParameter(EntryNames.COMPONENTS, names.viewComponentFactory)
+        .returns(viewFactory)
         .addStatement(
             format = "return·%T·{·stack·->·${EntryNames.COMPONENTS}.${EntryNames.CREATE}(stack).$VIEW()·}",
             StrataNames.activityViewFactory,

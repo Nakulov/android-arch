@@ -12,9 +12,9 @@ import io.github.nakulov.strata.dagger.ksp.symbol.expandAlias
 import io.github.nakulov.strata.dagger.ksp.symbol.findAnnotation
 import io.github.nakulov.strata.dagger.ksp.symbol.findSuperClass
 import io.github.nakulov.strata.dagger.ksp.symbol.getArgument
-import io.github.nakulov.strata.dagger.ksp.symbol.getFunction
 import io.github.nakulov.strata.dagger.ksp.symbol.isUnresolved
 import io.github.nakulov.strata.dagger.ksp.symbol.readClasses
+import io.github.nakulov.strata.dagger.ksp.symbol.readResult
 
 private const val CREATE_PARAMS = "createParams"
 
@@ -30,16 +30,26 @@ internal class ActivityEntryReader {
         val base = activity.findSuperClass(StrataTypes.INJECTED_ACTIVITY)
         if (modules == null || stack == null || base == null) return null
         val activityType = activity.asStarProjectedType()
-        val (view, viewModel, router) = listOf("createView", "createViewModel", "createRouter")
-            .map { name ->
-                readResult(
-                    base,
-                    name,
-                    activityType,
-                )
-            }
+        val (view, viewModel, router) = listOf(
+            "createView",
+            "createViewModel",
+            "createRouter",
+        ).map { name ->
+            readResult(
+                base,
+                name,
+                activityType,
+            )
+        }
         val params = readParams(activity, activityType)
-        if (listOf(stack, view, viewModel, router, params).any { type -> type.isUnresolved() }) return null
+        val types = listOf(
+            stack,
+            view,
+            viewModel,
+            router,
+            params,
+        )
+        if (types.any { type -> type.isUnresolved() }) return null
         return ActivityEntryModel(
             activity = activity.toClassName(),
             stack = stack.expandAlias()
@@ -54,15 +64,6 @@ internal class ActivityEntryReader {
         )
     }
 
-    private fun readResult(
-        base: KSClassDeclaration,
-        name: String,
-        activity: KSType,
-    ): KSType {
-        val function = base.getFunction(name, activity)
-        return requireNotNull(function.returnType)
-    }
-
     // Тип данных называет сам наследник или его базовый класс: у InjectedActivity он ещё Any.
     private fun readParams(activity: KSClassDeclaration, activityType: KSType): KSType {
         val function = activity.getAllFunctions()
@@ -70,7 +71,8 @@ internal class ActivityEntryReader {
                 val simpleName = function.simpleName
                 simpleName.asString() == CREATE_PARAMS
             }
-        return requireNotNull(function.asMemberOf(activityType).returnType)
+        val createParams = function.asMemberOf(activityType)
+        return requireNotNull(createParams.returnType)
     }
 
     private fun findParamsName(params: KSType): TypeName? {
