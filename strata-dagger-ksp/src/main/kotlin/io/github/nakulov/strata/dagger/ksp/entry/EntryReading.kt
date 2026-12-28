@@ -7,6 +7,10 @@ internal sealed interface EntryReading {
         val entry: ScreenEntryModel,
     ) : EntryReading
 
+    data class ReadyActivityRoute(
+        val entry: ActivityRouteModel,
+    ) : EntryReading
+
     // Тип ещё не найден: его может создать другой процессор.
     data object Unresolved : EntryReading
 
