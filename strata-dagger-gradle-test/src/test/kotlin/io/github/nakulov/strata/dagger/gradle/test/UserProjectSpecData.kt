@@ -54,6 +54,30 @@ private const val APP_COMPONENT_PLACE = "user/app/AppComponent.kt:11"
 private const val HOME_ENTRY_PATH = "home/src/commonMain/kotlin/user/home/HomeEntry.kt"
 private const val APP_SOURCES = "app-desktop/src/main/kotlin/user/app"
 
+private const val ACTIVITY_PATH = "app-android/src/main/kotlin/user/app/LaunchActivity.kt"
+
+// Как в самом проекте, но без @ActivityEntry.
+private const val FORGOTTEN_ACTIVITY_CODE = """package user.app
+
+import io.github.nakulov.strata.dagger.activity.InjectedActivity
+import io.github.nakulov.strata.navigation.Route
+import io.github.nakulov.strata.screen.news.NoEvents
+import io.github.nakulov.strata.screen.news.NoNavigationRouter
+import io.github.nakulov.strata.screen.view.NoActions
+import user.home.launch.viewmodel.LaunchViewModel
+import user.home.main.router.HomeRoute
+import user.shared.PlainView
+import user.shared.PlainViewState
+
+class LaunchActivity :
+    InjectedActivity<PlainViewState, NoEvents, NoActions, NoNavigationRouter, PlainView, LaunchViewModel>(
+        LaunchViewModel::class,
+    ) {
+
+    override val startRoute: Route = HomeRoute
+}
+"""
+
 private const val HISTORY_ENTRY_CODE = """package user.history
 
 import io.github.nakulov.strata.dagger.entry.ScreenEntry
@@ -230,6 +254,7 @@ internal fun makeAppsBuild(): UserBuild {
             "HistoryEntryModule::class,",
             "HomeEntryModule::class,",
             "SearchEntryModule::class,",
+            "LaunchActivityEntryModule::class,",
             "SuggestEntryModule::class,",
         ),
         desktopRoutes = listOf(
@@ -356,6 +381,26 @@ fun makeScopedScreenError(): List<String> {
     return listOf(
         "$HISTORY_ENTRY_PLACE: Убери @ScreenScope с HistoryScreen: экран переживёт поворот вместе со старой " +
             "View",
+    )
+}
+
+fun makeForgottenActivity(): Map<String, String?> {
+    return mapOf(ACTIVITY_PATH to FORGOTTEN_ACTIVITY_CODE)
+}
+
+fun makeForgottenActivityError(): List<String> {
+    val message = "Добавь @ActivityEntry классу LaunchActivity: части Activity создаёт Dagger"
+    return listOf(element = "user/app/LaunchActivity.kt:13: $message")
+}
+
+fun makeDeletedActivity(): Map<String, String?> {
+    return mapOf(ACTIVITY_PATH to null)
+}
+
+fun makeUnusedActivityViewModel(): List<String> {
+    return listOf(
+        "$APP_COMPONENT_PLACE: LaunchViewModel никто не использует: добавь @ScreenEntry или @ActivityEntry. " +
+            BASE_CLASS,
     )
 }
 
