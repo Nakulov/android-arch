@@ -268,8 +268,8 @@ PR 16, кнопка «Оплатить»:
   - [x] Приёмка
 - PR 10: `LaunchActivity` магазина собирает Dagger
   - [x] Задача 12: `LaunchActivity` без ручной сборки
-  - [ ] Задача 13: Activity в проверочном проекте пользователя
-  - [ ] Приёмка
+  - [x] Задача 13: Activity в проверочном проекте пользователя
+  - [x] Приёмка
 - PR 11: Касса начинается с выбранного заказа
   - [ ] Задача 14: `createPaymentStartRoute`
   - [ ] Приёмка
@@ -6316,7 +6316,7 @@ private fun findClasses(container: KSDeclarationContainer): Sequence<KSClassDecl
 
 Новый код: проверяется пересборка без `clean`, сам процессор уже готов.
 
-- [ ] 1. Тест: `@ActivityEntry` убран; Activity удалена, а ViewModel осталась
+- [x] 1. Тест: `@ActivityEntry` убран; Activity удалена, а ViewModel осталась
 
 `UserProjectSpec.kt`:
 ```diff
@@ -6410,7 +6410,7 @@ private fun findClasses(container: KSDeclarationContainer): Sequence<KSClassDecl
  fun makeDeletedHomeEntry(): Map<String, String?> {
      return mapOf(HOME_ENTRY_PATH to null)
 ```
-- [ ] 2. Минимальный код: Activity и её ViewModel в проекте пользователя
+- [x] 2. Минимальный код: Activity и её ViewModel в проекте пользователя
 
 `LaunchActivity.kt`:
 ```kotlin
@@ -6481,14 +6481,14 @@ class LaunchViewModel
      <application />
  </manifest>
 ```
-- [ ] 3. Запустить `./gradlew :strata-dagger-gradle-test:test --tests '*UserProjectSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-dagger-gradle-test:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-dagger-gradle-test:test --tests '*UserProjectSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-dagger-gradle-test:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :sample:dagger:launch:check :sample:dagger:app-android:check :sample:dagger:app-android:assembleDebug :strata-dagger-gradle-test:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: в `LaunchActivity` остался только `startRoute`
-- [ ] Крайние случаи обработаны: пересборка без `clean` видит убранную аннотацию и удалённую Activity
+- [x] Запустить `./gradlew :sample:dagger:launch:check :sample:dagger:app-android:check :sample:dagger:app-android:assembleDebug :strata-dagger-gradle-test:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: в `LaunchActivity` остался только `startRoute`
+- [x] Крайние случаи обработаны: пересборка без `clean` видит убранную аннотацию и удалённую Activity
 
 ## PR 11: Касса начинается с выбранного заказа
 **Объём:** `sample/dagger/payment` — первый маршрут кассы; 14 файлов

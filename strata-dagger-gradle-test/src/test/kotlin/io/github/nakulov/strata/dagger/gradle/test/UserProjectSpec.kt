@@ -47,6 +47,28 @@ class UserProjectSpec : BehaviorSpec({
         }
     }
 
+    // Папка та же, что у первых сборок: Android-приложение в ней уже собрано, пересборка идёт без clean.
+    given(name = "пересборка: у Activity убран @ActivityEntry") {
+        project.replaceSources(makeForgottenActivity())
+        `when` {
+            val errors = project.findStrataErrors(listOf(ANDROID_ASSEMBLE), text = "Activity")
+            then {
+                errors shouldBe makeForgottenActivityError()
+            }
+        }
+    }
+
+    // ViewModel лежит в home, а предупреждает приложение.
+    given(name = "пересборка: Activity удалена, её ViewModel осталась") {
+        project.replaceSources(makeDeletedActivity())
+        `when` {
+            val warnings = project.findUnusedWarnings(listOf(ANDROID_ASSEMBLE))
+            then {
+                warnings shouldBe makeUnusedActivityViewModel()
+            }
+        }
+    }
+
     given(name = "приложение с плагином модуля экранов") {
         wrongProject.replaceAppPlugin()
         `when` {
