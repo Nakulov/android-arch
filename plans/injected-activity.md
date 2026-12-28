@@ -284,8 +284,8 @@ PR 16, кнопка «Оплатить»:
   - [x] Задача 18: Маршрут в `PaymentActivity` и `PaymentOpener`
   - [x] Приёмка
 - PR 15: Оплата на desktop открывает окно кассы с заказом
-  - [ ] Задача 19: `OpenWindows` в графе и `WindowPaymentOpener`
-  - [ ] Приёмка
+  - [x] Задача 19: `OpenWindows` в графе и `WindowPaymentOpener`
+  - [x] Приёмка
 - PR 16: «Оплатить» в «Заказах»
   - [ ] Задача 20: Кнопка «Оплатить» открывает кассу с заказом
   - [ ] Приёмка
@@ -7898,7 +7898,7 @@ internal val paymentRouteEntry = createActivityRouteEntry<PaymentRoute>(
 - Создать: `sample/dagger/app-desktop/src/test/kotlin/io/github/nakulov/strata/sample/dagger/app/desktop/window/WindowPaymentOpenerSpec.kt`
 - Изменить в `sample/dagger/app-desktop/src/test/kotlin/io/github/nakulov/strata/sample/dagger/app/desktop/`: `PaymentAppSpec.kt:11,22`, `window/OpenWindowsSpec.kt:20,31`, `window/OpenWindowsSpecData.kt:1`
 
-- [ ] 1. Тест: оплата открывает окно с заказом, окна помнят содержимое
+- [x] 1. Тест: оплата открывает окно с заказом, окна помнят содержимое
 
 `WindowPaymentOpenerSpec.kt`:
 ```kotlin
@@ -8008,7 +8008,7 @@ class WindowPaymentOpenerSpec : BehaviorSpec({
 +    return mapOf(0 to WindowContent.Shop, 2 to makePayment())
  }
 ```
-- [ ] 2. Минимальный код: окно хранит первый маршрут кассы, `WindowKind.kt` удалён
+- [x] 2. Минимальный код: окно хранит первый маршрут кассы, `WindowKind.kt` удалён
 
 `sample/dagger/app-desktop/build.gradle.kts`:
 ```diff
@@ -8219,14 +8219,14 @@ internal interface WindowPaymentModule {
 +    StrataNavHost(rememberNavigationHolder(stack.screens, startRoute))
  }
 ```
-- [ ] 3. Запустить `./gradlew :sample:dagger:app-desktop:test` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:dagger:app-desktop:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :sample:dagger:app-desktop:test` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:dagger:app-desktop:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :sample:dagger:app-desktop:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `PaymentOpener` на desktop открывает окно кассы с заказом
-- [ ] Крайние случаи обработаны: касса закрыта и открыта снова — окно новое
+- [x] Запустить `./gradlew :sample:dagger:app-desktop:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `PaymentOpener` на desktop открывает окно кассы с заказом
+- [x] Крайние случаи обработаны: касса закрыта и открыта снова — окно новое
 
 ## PR 16: «Оплатить» в «Заказах»
 **Объём:** `sample/dagger/orders` — кнопка и Router; `README.md`; 18 файлов
