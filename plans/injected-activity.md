@@ -247,7 +247,7 @@ PR 16, кнопка «Оплатить»:
   - [x] Приёмка
 - PR 3: Модуль записывает свои классы с `@Inject` в указатели
   - [x] Задача 5: Указатели на ViewModel и свои классы экрана
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 4: О неиспользуемой ViewModel предупреждает приложение
   - [ ] Задача 6: Сверка классов с `@Inject` в приложении
   - [ ] Приёмка
@@ -1933,9 +1933,9 @@ internal class OwnInjectedClasses(
 - [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check :sample:dagger:orders:check :sample:dagger:payment:check :sample:dagger:app-desktop:check` — `BUILD SUCCESSFUL`: указатели не снизили покрытие модулей магазина
-- [ ] Что даёт этот PR — проверено: указатель есть у каждой ViewModel и своего класса экрана с `@Inject`
-- [ ] Крайние случаи обработаны: базовый класс создаёт другой процессор — указатель появляется на следующем проходе
+- [x] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check :sample:dagger:orders:check :sample:dagger:payment:check :sample:dagger:app-desktop:check` — `BUILD SUCCESSFUL`: указатели не снизили покрытие модулей магазина
+- [x] Что даёт этот PR — проверено: указатель есть у каждой ViewModel и своего класса экрана с `@Inject`
+- [x] Крайние случаи обработаны: базовый класс создаёт другой процессор — указатель появляется на следующем проходе
 
 ## PR 4: О неиспользуемой ViewModel предупреждает приложение
 **Объём:** `strata-dagger-ksp` — сверка в приложении вместо ошибки в модуле; `strata-dagger-gradle-test` — пересборка; 14 файлов, ещё 9 удалены
