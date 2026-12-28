@@ -2,6 +2,8 @@ package io.github.nakulov.strata.dagger.stack
 
 import io.github.nakulov.strata.dagger.StrataDaggerGeneratedApi
 import io.github.nakulov.strata.dagger.graph.SuggestionsStack
+import io.mockk.every
+import io.mockk.mockk
 
 const val RESULTS_IN_MAIN_MESSAGE =
     "Экран Results объявлен в MainStack, а открыт в SuggestionsStack: открой его в MainStack или объяви и в " +
@@ -31,5 +33,8 @@ fun makeSameNameFactory(): StackFactory<SuggestionsStack> {
 // Стек без экранов: маршрут Results объявлен только в resultsStacks.
 @OptIn(StrataDaggerGeneratedApi::class)
 private fun makeSuggestionsFactory(resultsStacks: List<String>): StackFactory<SuggestionsStack> {
-    return StackFactory(SuggestionsStack::class, mapOf(RESULTS_ROUTE to resultsStacks)) { _ -> emptySet() }
+    val component = mockk<StackComponent> {
+        every { screens() } returns emptySet()
+    }
+    return StackFactory(SuggestionsStack::class, mapOf(RESULTS_ROUTE to resultsStacks)) { _ -> component }
 }

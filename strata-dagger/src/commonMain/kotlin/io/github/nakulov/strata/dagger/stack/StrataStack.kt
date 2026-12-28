@@ -1,6 +1,6 @@
 package io.github.nakulov.strata.dagger.stack
 
-import io.github.nakulov.strata.navigation.screen.ScreenFactory
+import io.github.nakulov.strata.dagger.StrataDaggerGeneratedApi
 import io.github.nakulov.strata.navigation.screen.Screens
 
 /**
@@ -12,9 +12,10 @@ import io.github.nakulov.strata.navigation.screen.Screens
  * val screens = stack.screens
  * ```
  */
+@OptIn(StrataDaggerGeneratedApi::class)
 public class StrataStack
 internal constructor(
-    factories: Set<ScreenFactory<*>>,
+    internal val component: StackComponent,
     missingRoute: MissingRoute,
 ) {
 
@@ -22,7 +23,7 @@ internal constructor(
      * Все экраны стека. Набор передают держателю навигации.
      */
     public val screens: Screens = Screens(
-        factories,
+        component.screens(),
         missingMessageFunction = { route -> missingRoute.createMessage(route) },
     )
 }

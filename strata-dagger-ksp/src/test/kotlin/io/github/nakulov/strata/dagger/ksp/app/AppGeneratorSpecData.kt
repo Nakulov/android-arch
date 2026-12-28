@@ -63,15 +63,14 @@ import dagger.Subcomponent
 import io.github.nakulov.strata.dagger.StrataDaggerGeneratedApi
 import io.github.nakulov.strata.dagger.stack.MainStack
 import io.github.nakulov.strata.dagger.stack.NoScreensModule
+import io.github.nakulov.strata.dagger.stack.StackComponent
 import io.github.nakulov.strata.dagger.stack.StackFactory
 import io.github.nakulov.strata.dagger.stack.StackLifecycle
 import io.github.nakulov.strata.dagger.stack.StackScope
-import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import kotlin.OptIn
 import kotlin.String
 import kotlin.collections.List
 import kotlin.collections.Map
-import kotlin.collections.Set
 import search.SearchEntryModule
 
 @Module(subcomponents = [
@@ -84,7 +83,7 @@ internal object StrataAppModule {
       )
 
   @Provides
-  public fun provideMainStack(components: MainStackComponent.Factory): StackFactory<MainStack> = StackFactory(MainStack::class, stacksByRoute) { lifecycle -> components.create(lifecycle).screens() }
+  public fun provideMainStack(components: MainStackComponent.Factory): StackFactory<MainStack> = StackFactory(MainStack::class, stacksByRoute) { lifecycle -> components.create(lifecycle) }
 }
 
 @Subcomponent(modules = [
@@ -93,9 +92,7 @@ internal object StrataAppModule {
   SearchEntryModule::class,
 ])
 @StackScope
-internal interface MainStackComponent {
-  public fun screens(): Set<ScreenFactory<*>>
-
+internal interface MainStackComponent : StackComponent {
   @Subcomponent.Factory
   public interface Factory {
     public fun create(@BindsInstance lifecycle: StackLifecycle): MainStackComponent
@@ -114,15 +111,14 @@ import dagger.Subcomponent
 import io.github.nakulov.strata.dagger.StrataDaggerGeneratedApi
 import io.github.nakulov.strata.dagger.stack.MainStack
 import io.github.nakulov.strata.dagger.stack.NoScreensModule
+import io.github.nakulov.strata.dagger.stack.StackComponent
 import io.github.nakulov.strata.dagger.stack.StackFactory
 import io.github.nakulov.strata.dagger.stack.StackLifecycle
 import io.github.nakulov.strata.dagger.stack.StackScope
-import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import kotlin.OptIn
 import kotlin.String
 import kotlin.collections.List
 import kotlin.collections.Map
-import kotlin.collections.Set
 import orders.CreateHiddenContractModule
 import orders.CreateOrdersContractModule
 
@@ -140,16 +136,14 @@ internal object StrataAppModule {
   private val stacksByRoute: Map<String, List<String>> = emptyMap()
 
   @Provides
-  public fun provideMainStack(components: MainStackComponent.Factory): StackFactory<MainStack> = StackFactory(MainStack::class, stacksByRoute) { lifecycle -> components.create(lifecycle).screens() }
+  public fun provideMainStack(components: MainStackComponent.Factory): StackFactory<MainStack> = StackFactory(MainStack::class, stacksByRoute) { lifecycle -> components.create(lifecycle) }
 }
 
 @Subcomponent(modules = [
   NoScreensModule::class,
 ])
 @StackScope
-internal interface MainStackComponent {
-  public fun screens(): Set<ScreenFactory<*>>
-
+internal interface MainStackComponent : StackComponent {
   @Subcomponent.Factory
   public interface Factory {
     public fun create(@BindsInstance lifecycle: StackLifecycle): MainStackComponent

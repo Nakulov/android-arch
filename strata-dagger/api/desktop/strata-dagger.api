@@ -192,6 +192,10 @@ public final class io/github/nakulov/strata/dagger/stack/RememberStackKt {
 public abstract interface class io/github/nakulov/strata/dagger/stack/Stack {
 }
 
+public abstract interface class io/github/nakulov/strata/dagger/stack/StackComponent {
+	public abstract fun screens ()Ljava/util/Set;
+}
+
 public final class io/github/nakulov/strata/dagger/stack/StackFactory {
 	public static final field $stable I
 	public fun <init> (Lkotlin/reflect/KClass;Ljava/util/Map;Lkotlin/jvm/functions/Function1;)V
