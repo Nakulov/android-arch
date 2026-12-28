@@ -6,8 +6,8 @@ import com.squareup.kotlinpoet.ksp.toClassName
 import com.squareup.kotlinpoet.ksp.toTypeName
 import io.github.nakulov.strata.dagger.ksp.symbol.expandAlias
 import io.github.nakulov.strata.dagger.ksp.symbol.findSuperClass
-import io.github.nakulov.strata.dagger.ksp.symbol.getFunction
 import io.github.nakulov.strata.dagger.ksp.symbol.isUnresolved
+import io.github.nakulov.strata.dagger.ksp.symbol.readResult
 
 // Как и у ScreenTypesReader, параметры типа промежуточных базовых классов подставляет сам KSP. screenBase — базовый
 // класс Strata: у экрана и у контейнера он разный, а функции частей называются одинаково.
@@ -20,14 +20,14 @@ internal class CustomScreenTypesReader(
         val declaration = screen.declaration as KSClassDeclaration
         val base = declaration.findSuperClass(screenBase) ?: return null
         val viewModel = readResult(
-            screen,
             base,
             name = "createViewModel",
+            screen,
         )
         val router = readResult(
-            screen,
             base,
             name = "createRouter",
+            screen,
         )
         if (viewModel.isUnresolved() || router.isUnresolved()) return null
         val viewModelClass = viewModel.expandAlias()
@@ -37,14 +37,5 @@ internal class CustomScreenTypesReader(
             router = router.toTypeName(),
             viewModelAndRouter = listOf(viewModel, router),
         )
-    }
-
-    private fun readResult(
-        screen: KSType,
-        base: KSClassDeclaration,
-        name: String,
-    ): KSType {
-        val function = base.getFunction(name, screen)
-        return requireNotNull(function.returnType)
     }
 }

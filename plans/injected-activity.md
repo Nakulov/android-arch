@@ -258,8 +258,8 @@ PR 16, кнопка «Оплатить»:
   - [x] Задача 8: Пакет `activity`
   - [x] Приёмка
 - PR 7: `@ActivityEntry` создаёт граф Activity
-  - [ ] Задача 9: Чтение Activity и созданный граф
-  - [ ] Приёмка
+  - [x] Задача 9: Чтение Activity и созданный граф
+  - [x] Приёмка
 - PR 8: Приложение отдаёт `ActivityFactories`
   - [ ] Задача 10: Activity в `StrataAppModule`
   - [ ] Приёмка
@@ -3741,7 +3741,7 @@ internal class RetainedActivity<V, VM, ROUTER>(
 - Изменить: `strata-dagger-ksp/src/main/kotlin/io/github/nakulov/strata/dagger/ksp/ScreenEntryProcessor.kt:12,33,55,73` — вызов
 - Создать: `strata-dagger-ksp/src/test/kotlin/io/github/nakulov/strata/dagger/ksp/activity/ActivityEntriesSpec.kt`, `strata-dagger-ksp/src/test/kotlin/io/github/nakulov/strata/dagger/ksp/activity/ActivityEntriesSpecData.kt`
 
-- [ ] 1. Тест: граф трёх видов Activity, указатель, тип из другого процессора
+- [x] 1. Тест: граф трёх видов Activity, указатель, тип из другого процессора
 
 `ActivityEntriesSpec.kt`:
 ```kotlin
@@ -4105,7 +4105,7 @@ private fun makeActivityCode(router: String, code: String): String {
     """
 }
 ```
-- [ ] 2. Минимальный код: указатель, чтение, созданный файл, вызов в процессоре
+- [x] 2. Минимальный код: указатель, чтение, созданный файл, вызов в процессоре
 
 `ActivityIndex.kt`:
 ```kotlin
@@ -4651,15 +4651,15 @@ internal class ActivityEntries(
          ownDeclarations.updateDuplicates(resolver)
          ownInjectedClasses.update(resolver)
 ```
-- [ ] 3. Запустить `./gradlew :strata-dagger:updateLegacyAbi` — `BUILD SUCCESSFUL`; в `strata-dagger/api/android/strata-dagger.api` добавился `ActivityIndex`, ничего не удалено
-- [ ] 4. Запустить `./gradlew :strata-dagger-ksp:test --tests '*ActivityEntriesSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-dagger:updateLegacyAbi` — `BUILD SUCCESSFUL`; в `strata-dagger/api/android/strata-dagger.api` добавился `ActivityIndex`, ничего не удалено
+- [x] 4. Запустить `./gradlew :strata-dagger-ksp:test --tests '*ActivityEntriesSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: граф собирается с Dagger, `ActivityCloser` видит только Router, `StackSlot` — только View
-- [ ] Крайние случаи обработаны: свои базовые классы и `typealias`; тип данных создаёт другой процессор; Activity без данных и переходов
+- [x] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: граф собирается с Dagger, `ActivityCloser` видит только Router, `StackSlot` — только View
+- [x] Крайние случаи обработаны: свои базовые классы и `typealias`; тип данных создаёт другой процессор; Activity без данных и переходов
 
 ## PR 8: Приложение отдаёт `ActivityFactories`
 **Объём:** `strata-dagger-ksp` — сборка Activity в граф приложения; 15 файлов

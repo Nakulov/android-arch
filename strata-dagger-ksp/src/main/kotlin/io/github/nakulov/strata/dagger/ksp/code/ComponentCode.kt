@@ -8,7 +8,6 @@ import com.squareup.kotlinpoet.ParameterSpec
 import com.squareup.kotlinpoet.ParameterizedTypeName.Companion.parameterizedBy
 import com.squareup.kotlinpoet.TypeName
 import com.squareup.kotlinpoet.TypeSpec
-import com.squareup.kotlinpoet.joinToCode
 import dagger.BindsInstance
 import dagger.Subcomponent
 import io.github.nakulov.strata.dagger.ksp.entry.ScreenContent
@@ -21,11 +20,7 @@ internal fun createComponent(entry: ScreenEntryModel, names: EntryNames): TypeSp
     } else {
         names.routerBindings
     }
-    val modules = createModuleReferences(listOf(routerModule) + entry.modules)
-        .joinToCode(prefix = "modules = [", suffix = "]")
-    val subcomponent = AnnotationSpec.builder(Subcomponent::class)
-        .addMember(modules)
-        .build()
+    val subcomponent = createSubcomponentAnnotation(listOf(routerModule) + entry.modules)
     val params = entry.params
     val instances = listOfNotNull(params?.let { type -> "params" to type })
     val component = createSubcomponent(

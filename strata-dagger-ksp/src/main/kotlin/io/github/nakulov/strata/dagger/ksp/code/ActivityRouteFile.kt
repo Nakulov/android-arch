@@ -3,9 +3,7 @@ package io.github.nakulov.strata.dagger.ksp.code
 import com.squareup.kotlinpoet.AnnotationSpec
 import com.squareup.kotlinpoet.FileSpec
 import com.squareup.kotlinpoet.TypeSpec
-import com.squareup.kotlinpoet.joinToCode
 import dagger.Module
-import dagger.Subcomponent
 import io.github.nakulov.strata.dagger.ksp.entry.ActivityAnswer
 import io.github.nakulov.strata.dagger.ksp.entry.ActivityRouteModel
 
@@ -86,14 +84,9 @@ private fun createContractComponent(
     answer: ActivityAnswer,
     names: EntryNames,
 ): TypeSpec {
-    val modules = createModuleReferences(entry.modules)
-        .joinToCode(prefix = "modules = [", suffix = "]")
-    val subcomponent = AnnotationSpec.builder(Subcomponent::class)
-        .addMember(modules)
-        .build()
     val component = createSubcomponent(
         names.component,
-        subcomponent,
+        createSubcomponentAnnotation(entry.modules),
         result = CONTRACT to answer.contract,
     )
     return component.addType(createFactory(names.component, instances = emptyList()))
