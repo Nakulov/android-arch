@@ -10,8 +10,6 @@ import com.squareup.kotlinpoet.LIST
 import com.squareup.kotlinpoet.MAP
 import com.squareup.kotlinpoet.ParameterizedTypeName.Companion.parameterizedBy
 import com.squareup.kotlinpoet.PropertySpec
-import com.squareup.kotlinpoet.SET
-import com.squareup.kotlinpoet.STAR
 import com.squareup.kotlinpoet.STRING
 import com.squareup.kotlinpoet.TypeSpec
 import com.squareup.kotlinpoet.joinToCode
@@ -19,7 +17,6 @@ import dagger.Module
 import dagger.Provides
 import dagger.Subcomponent
 
-private const val SCREENS = "screens"
 private const val LIFECYCLE = "lifecycle"
 private const val STACKS_BY_ROUTE = "stacksByRoute"
 
@@ -99,7 +96,7 @@ private fun createStackProvider(stack: AppStack, component: ClassName): FunSpec 
         .returns(stackFactory)
         .addStatement(
             format = "return·%T(%T::class,·$STACKS_BY_ROUTE)·{·$LIFECYCLE·->·" +
-                "${EntryNames.COMPONENTS}.${EntryNames.CREATE}($LIFECYCLE).$SCREENS()·}",
+                "${EntryNames.COMPONENTS}.${EntryNames.CREATE}($LIFECYCLE)·}",
             StrataNames.stackFactory,
             stack.stack,
         )
@@ -111,15 +108,12 @@ private fun createStackComponent(component: ClassName, stackModules: List<ClassN
     val subcomponent = AnnotationSpec.builder(Subcomponent::class)
         .addMember(modules)
         .build()
-    val screenFactory = StrataNames.screenFactory
-        .parameterizedBy(STAR)
-    val stackComponent = createSubcomponent(
-        component,
-        subcomponent,
-        result = SCREENS to SET.parameterizedBy(screenFactory),
-    )
     val instances = listOf(LIFECYCLE to StrataNames.stackLifecycle)
-    return stackComponent.addAnnotation(StrataNames.stackScope)
+    return TypeSpec.interfaceBuilder(component)
+        .addModifiers(KModifier.INTERNAL)
+        .addSuperinterface(StrataNames.stackComponent)
+        .addAnnotation(subcomponent)
+        .addAnnotation(StrataNames.stackScope)
         .addType(createFactory(component, instances))
         .build()
 }

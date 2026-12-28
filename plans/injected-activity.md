@@ -252,8 +252,8 @@ PR 16, кнопка «Оплатить»:
   - [x] Задача 6: Сверка классов с `@Inject` в приложении
   - [x] Приёмка
 - PR 5: Стек помнит свой компонент Dagger
-  - [ ] Задача 7: `StackComponent` вместо набора экранов
-  - [ ] Приёмка
+  - [x] Задача 7: `StackComponent` вместо набора экранов
+  - [x] Приёмка
 - PR 6: `InjectedActivity` берёт свои части из `Application`
   - [ ] Задача 8: Пакет `activity`
   - [ ] Приёмка
@@ -2647,7 +2647,7 @@ private fun createMessage(injectedClass: InjectedClass): String {
 
 Рефакторинг: поведение стека прежнее, меняется сигнатура — порядок как у нового кода.
 
-- [ ] 1. Тест: прежние проверки под новую сигнатуру
+- [x] 1. Тест: прежние проверки под новую сигнатуру
 
 `StackFactorySpecData.kt`:
 ```diff
@@ -2823,7 +2823,7 @@ private fun createMessage(injectedClass: InjectedClass): String {
    @Subcomponent.Factory
    public interface Factory {
 ```
-- [ ] 2. Минимальный код: компонент стека — отдельный тип, стек его хранит
+- [x] 2. Минимальный код: компонент стека — отдельный тип, стек его хранит
 
 `StackComponent.kt`:
 ```kotlin
@@ -2965,15 +2965,15 @@ public interface StackComponent {
          .addType(createFactory(component, instances))
          .build()
 ```
-- [ ] 3. Запустить `./gradlew :strata-dagger:updateLegacyAbi` — `BUILD SUCCESSFUL`; в обоих `strata-dagger.api` добавился `StackComponent`, ничего не удалено
-- [ ] 4. Запустить `./gradlew :strata-dagger:desktopTest --tests '*StackFactorySpec*' :strata-dagger-ksp:test --tests '*AppGeneratorSpec*' --tests '*CreateAppStacksSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-dagger:updateLegacyAbi` — `BUILD SUCCESSFUL`; в обоих `strata-dagger.api` добавился `StackComponent`, ничего не удалено
+- [x] 4. Запустить `./gradlew :strata-dagger:desktopTest --tests '*StackFactorySpec*' :strata-dagger-ksp:test --tests '*AppGeneratorSpec*' --tests '*CreateAppStacksSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check :sample:dagger:app-desktop:check :sample:dagger:app-android:assembleDebug` — `BUILD SUCCESSFUL`: магазин собирается с новым созданным кодом
-- [ ] Что даёт этот PR — проверено: `StrataStack` хранит компонент, экраны стека прежние
-- [ ] Крайние случаи обработаны: стек без экранов (`StackFactorySpec`)
+- [x] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check :sample:dagger:app-desktop:check :sample:dagger:app-android:assembleDebug` — `BUILD SUCCESSFUL`: магазин собирается с новым созданным кодом
+- [x] Что даёт этот PR — проверено: `StrataStack` хранит компонент, экраны стека прежние
+- [x] Крайние случаи обработаны: стек без экранов (`StackFactorySpec`)
 
 ## PR 6: `InjectedActivity` берёт свои части из `Application`
 **Объём:** `strata-dagger` — пакет `activity`; 17 файлов

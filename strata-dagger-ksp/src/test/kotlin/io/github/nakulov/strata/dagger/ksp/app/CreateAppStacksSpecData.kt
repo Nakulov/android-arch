@@ -39,15 +39,14 @@ import dagger.Subcomponent
 import io.github.nakulov.strata.dagger.StrataDaggerGeneratedApi
 import io.github.nakulov.strata.dagger.stack.MainStack
 import io.github.nakulov.strata.dagger.stack.NoScreensModule
+import io.github.nakulov.strata.dagger.stack.StackComponent
 import io.github.nakulov.strata.dagger.stack.StackFactory
 import io.github.nakulov.strata.dagger.stack.StackLifecycle
 import io.github.nakulov.strata.dagger.stack.StackScope
-import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import kotlin.OptIn
 import kotlin.String
 import kotlin.collections.List
 import kotlin.collections.Map
-import kotlin.collections.Set
 import search.FilterStack
 import search.FilterStackModules
 import search.SearchEntryModule
@@ -63,10 +62,10 @@ internal object StrataAppModule {
       )
 
   @Provides
-  public fun provideMainStack(components: MainStackComponent.Factory): StackFactory<MainStack> = StackFactory(MainStack::class, stacksByRoute) { lifecycle -> components.create(lifecycle).screens() }
+  public fun provideMainStack(components: MainStackComponent.Factory): StackFactory<MainStack> = StackFactory(MainStack::class, stacksByRoute) { lifecycle -> components.create(lifecycle) }
 
   @Provides
-  public fun provideFilterStack(components: FilterStackComponent.Factory): StackFactory<FilterStack> = StackFactory(FilterStack::class, stacksByRoute) { lifecycle -> components.create(lifecycle).screens() }
+  public fun provideFilterStack(components: FilterStackComponent.Factory): StackFactory<FilterStack> = StackFactory(FilterStack::class, stacksByRoute) { lifecycle -> components.create(lifecycle) }
 }
 
 @Subcomponent(modules = [
@@ -74,9 +73,7 @@ internal object StrataAppModule {
   MainEntryModule::class,
 ])
 @StackScope
-internal interface MainStackComponent {
-  public fun screens(): Set<ScreenFactory<*>>
-
+internal interface MainStackComponent : StackComponent {
   @Subcomponent.Factory
   public interface Factory {
     public fun create(@BindsInstance lifecycle: StackLifecycle): MainStackComponent
@@ -90,9 +87,7 @@ internal interface MainStackComponent {
   SearchEntryModule::class,
 ])
 @StackScope
-internal interface FilterStackComponent {
-  public fun screens(): Set<ScreenFactory<*>>
-
+internal interface FilterStackComponent : StackComponent {
   @Subcomponent.Factory
   public interface Factory {
     public fun create(@BindsInstance lifecycle: StackLifecycle): FilterStackComponent
@@ -111,15 +106,14 @@ import dagger.Subcomponent
 import io.github.nakulov.strata.dagger.StrataDaggerGeneratedApi
 import io.github.nakulov.strata.dagger.stack.MainStack
 import io.github.nakulov.strata.dagger.stack.NoScreensModule
+import io.github.nakulov.strata.dagger.stack.StackComponent
 import io.github.nakulov.strata.dagger.stack.StackFactory
 import io.github.nakulov.strata.dagger.stack.StackLifecycle
 import io.github.nakulov.strata.dagger.stack.StackScope
-import io.github.nakulov.strata.navigation.screen.ScreenFactory
 import kotlin.OptIn
 import kotlin.String
 import kotlin.collections.List
 import kotlin.collections.Map
-import kotlin.collections.Set
 
 @Module(subcomponents = [
   SearchStacksFilterStackComponent::class,
@@ -131,10 +125,10 @@ internal object StrataAppModule {
       )
 
   @Provides
-  public fun provideSearchStacksFilterStack(components: SearchStacksFilterStackComponent.Factory): StackFactory<SearchStacks.Filter> = StackFactory(SearchStacks.Filter::class, stacksByRoute) { lifecycle -> components.create(lifecycle).screens() }
+  public fun provideSearchStacksFilterStack(components: SearchStacksFilterStackComponent.Factory): StackFactory<SearchStacks.Filter> = StackFactory(SearchStacks.Filter::class, stacksByRoute) { lifecycle -> components.create(lifecycle) }
 
   @Provides
-  public fun provideMainStack(components: MainStackComponent.Factory): StackFactory<MainStack> = StackFactory(MainStack::class, stacksByRoute) { lifecycle -> components.create(lifecycle).screens() }
+  public fun provideMainStack(components: MainStackComponent.Factory): StackFactory<MainStack> = StackFactory(MainStack::class, stacksByRoute) { lifecycle -> components.create(lifecycle) }
 }
 
 @Subcomponent(modules = [
@@ -143,9 +137,7 @@ internal object StrataAppModule {
   TitleEntryModule::class,
 ])
 @StackScope
-internal interface SearchStacksFilterStackComponent {
-  public fun screens(): Set<ScreenFactory<*>>
-
+internal interface SearchStacksFilterStackComponent : StackComponent {
   @Subcomponent.Factory
   public interface Factory {
     public fun create(@BindsInstance lifecycle: StackLifecycle): SearchStacksFilterStackComponent
@@ -156,9 +148,7 @@ internal interface SearchStacksFilterStackComponent {
   NoScreensModule::class,
 ])
 @StackScope
-internal interface MainStackComponent {
-  public fun screens(): Set<ScreenFactory<*>>
-
+internal interface MainStackComponent : StackComponent {
   @Subcomponent.Factory
   public interface Factory {
     public fun create(@BindsInstance lifecycle: StackLifecycle): MainStackComponent

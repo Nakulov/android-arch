@@ -29,6 +29,7 @@ internal object StrataNames {
     val contractIndex = ClassName(INDEX_PACKAGE, "ContractIndex")
     val injectedIndex = ClassName(INDEX_PACKAGE, "InjectedIndex")
     val mainStack = ClassName(DAGGER_STACK, "MainStack")
+    val stackComponent = ClassName(DAGGER_STACK, "StackComponent")
     val stackFactory = ClassName(DAGGER_STACK, "StackFactory")
     val stackLifecycle = ClassName(DAGGER_STACK, "StackLifecycle")
     val stackScope = ClassName.bestGuess(StrataTypes.STACK_SCOPE)
