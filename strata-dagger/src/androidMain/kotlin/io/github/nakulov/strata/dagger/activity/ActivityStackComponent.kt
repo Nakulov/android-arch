@@ -15,5 +15,5 @@ public interface ActivityStackComponent : StackComponent {
      *
      * @return фабрика компонента по классу Activity
      */
-    public fun activities(): Map<Class<*>, ActivityComponentFactory>
+    public fun getActivityFactories(): Map<Class<*>, ActivityComponentFactory>
 }

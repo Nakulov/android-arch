@@ -222,7 +222,7 @@ PR 16, кнопка «Оплатить»:
 ## Технические детали
 - Структуры данных и изменения:
   - `ActivityFactories` хранит `Map<String, StackFactory<*>>` — стек по полному имени класса Activity;
-  - `ActivityStackComponent.activities(): Map<Class<*>, ActivityComponentFactory>` — фабрики Activity одного стека, их собирает Dagger через `@IntoMap`;
+  - `ActivityStackComponent.getActivityFactories(): Map<Class<*>, ActivityComponentFactory>` — фабрики Activity одного стека, их собирает Dagger через `@IntoMap`;
   - `RetainedActivity(screens, component)` — ViewModel в хранилище Activity; Router и View создаёт заново на каждый вызов;
   - указатели `ActivityIndex`, `InjectedIndex` и `ModuleIndex.uses` — классы-аннотации в пакете `io.github.nakulov.strata.dagger.index`.
 - Параметры и форматы:

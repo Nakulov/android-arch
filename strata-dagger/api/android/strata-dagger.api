@@ -2,9 +2,9 @@ public abstract interface annotation class io/github/nakulov/strata/dagger/Strat
 }
 
 public abstract interface class io/github/nakulov/strata/dagger/activity/ActivityComponent {
-	public abstract fun routers ()Lio/github/nakulov/strata/dagger/activity/ActivityRouterFactory;
-	public abstract fun viewModel ()Ljava/lang/Object;
-	public abstract fun views ()Lio/github/nakulov/strata/dagger/activity/ActivityViewFactory;
+	public abstract fun createViewModel ()Ljava/lang/Object;
+	public abstract fun getRouterFactory ()Lio/github/nakulov/strata/dagger/activity/ActivityRouterFactory;
+	public abstract fun getViewFactory ()Lio/github/nakulov/strata/dagger/activity/ActivityViewFactory;
 }
 
 public abstract interface class io/github/nakulov/strata/dagger/activity/ActivityComponentFactory {
@@ -26,7 +26,7 @@ public abstract interface class io/github/nakulov/strata/dagger/activity/Activit
 }
 
 public abstract interface class io/github/nakulov/strata/dagger/activity/ActivityStackComponent : io/github/nakulov/strata/dagger/stack/StackComponent {
-	public abstract fun activities ()Ljava/util/Map;
+	public abstract fun getActivityFactories ()Ljava/util/Map;
 }
 
 public abstract interface class io/github/nakulov/strata/dagger/activity/ActivityViewFactory {

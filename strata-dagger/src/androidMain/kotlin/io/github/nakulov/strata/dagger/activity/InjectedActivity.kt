@@ -78,23 +78,6 @@ public abstract class InjectedActivity<
         parts as RetainedActivity<V, VM, ROUTER>
     }
 
-    /**
-     * Читает данные Activity из [intent]. Их получают через `@Inject` ViewModel, фичи, Router и View.
-     *
-     * ### Как работает
-     * Вызывается один раз, до создания ViewModel. Поворот вызов не повторяет, а после убийства процесса он приходит
-     * снова с тем же `Intent`. Новый `Intent` из `onNewIntent` сюда не попадает: его передают через `actions`.
-     *
-     * Наследник называет точный тип результата: по нему Dagger находит данные. Саму Activity в данные не кладут: после
-     * поворота она осталась бы в памяти.
-     *
-     * @param intent с чем открыта Activity
-     * @return данные Activity; по умолчанию их нет
-     */
-    protected open fun createParams(intent: Intent): Any {
-        return Unit
-    }
-
     final override fun createViewModel(): VM {
         return retained.createViewModel()
     }
@@ -113,5 +96,22 @@ public abstract class InjectedActivity<
 
     final override fun createView(stack: StackSlot): V {
         return retained.createView(stack)
+    }
+
+    /**
+     * Читает данные Activity из [intent]. Их получают через `@Inject` ViewModel, фичи, Router и View.
+     *
+     * ### Как работает
+     * Вызывается один раз, до создания ViewModel. Поворот вызов не повторяет, а после убийства процесса он приходит
+     * снова с тем же `Intent`. Новый `Intent` из `onNewIntent` сюда не попадает: его передают через `actions`.
+     *
+     * Наследник называет точный тип результата: по нему Dagger находит данные. Саму Activity в данные не кладут: после
+     * поворота она осталась бы в памяти.
+     *
+     * @param intent с чем открыта Activity
+     * @return данные Activity; по умолчанию их нет
+     */
+    protected open fun createParams(intent: Intent): Any {
+        return Unit
     }
 }

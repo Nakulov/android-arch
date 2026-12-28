@@ -17,7 +17,7 @@ internal class RetainedActivity<V, VM, ROUTER>(
 ) : ViewModel() {
 
     fun createViewModel(): VM {
-        return component.viewModel()
+        return component.createViewModel()
     }
 
     fun createRouter(
@@ -25,7 +25,7 @@ internal class RetainedActivity<V, VM, ROUTER>(
         closer: ActivityCloser,
         logger: StrataScreenLogger,
     ): ROUTER {
-        return component.routers()
+        return component.getRouterFactory()
             .create(
                 holder,
                 closer,
@@ -34,7 +34,7 @@ internal class RetainedActivity<V, VM, ROUTER>(
     }
 
     fun createView(stack: StackSlot): V {
-        return component.views()
+        return component.getViewFactory()
             .create(stack)
     }
 }

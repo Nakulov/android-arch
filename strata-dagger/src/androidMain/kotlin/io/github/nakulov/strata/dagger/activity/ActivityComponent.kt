@@ -21,19 +21,19 @@ public interface ActivityComponent<V, VM, ROUTER> {
      *
      * @return новая ViewModel
      */
-    public fun viewModel(): VM
+    public fun createViewModel(): VM
 
     /**
      * Отдаёт фабрику Router.
      *
      * @return фабрика Router
      */
-    public fun routers(): ActivityRouterFactory<ROUTER>
+    public fun getRouterFactory(): ActivityRouterFactory<ROUTER>
 
     /**
      * Отдаёт фабрику View.
      *
      * @return фабрика View
      */
-    public fun views(): ActivityViewFactory<V>
+    public fun getViewFactory(): ActivityViewFactory<V>
 }

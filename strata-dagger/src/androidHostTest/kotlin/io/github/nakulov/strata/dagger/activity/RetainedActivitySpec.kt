@@ -1,7 +1,7 @@
 package io.github.nakulov.strata.dagger.activity
 
-import io.github.nakulov.kotestkit.then
-import io.github.nakulov.kotestkit.`when`
+import io.github.nakulov.kotestkit.TestOptions
+import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.strata.dagger.StrataDaggerGeneratedApi
 import io.github.nakulov.strata.navigation.holder.NavigationHolder
 import io.github.nakulov.strata.navigation.screen.Screens
@@ -10,7 +10,6 @@ import io.github.nakulov.strata.screen.log.StrataScreenLogger
 import io.github.nakulov.strata.screen.view.StackSlot
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
-import io.kotest.matchers.shouldBe
 import io.mockk.every
 import io.mockk.mockk
 
@@ -40,10 +39,10 @@ class RetainedActivitySpec : BehaviorSpec({
         every { create(stack) } returnsMany listOf(FIRST_VIEW, SECOND_VIEW)
     }
     val component = mockk<ActivityComponent<String, String, String>> {
-        every { routers() } returns routerFactory
-        every { views() } returns viewFactory
+        every { getRouterFactory() } returns routerFactory
+        every { getViewFactory() } returns viewFactory
     }
-    val retained = RetainedActivity(screens = Screens(emptySet()), component = component)
+    val retained = RetainedActivity(Screens(emptySet()), component)
 
     // Сохранённые Router и View удержали бы старую Activity.
     given(name = "Router и View созданы до поворота") {
@@ -53,17 +52,15 @@ class RetainedActivitySpec : BehaviorSpec({
             logger,
         )
         retained.createView(stack)
-        `when` {
-            val router = retained.createRouter(
+        shouldReturnTest(expected = SECOND_ROUTER, options = TestOptions(name = "Router новый")) {
+            retained.createRouter(
                 holder,
                 closer,
                 logger,
             )
-            val view = retained.createView(stack)
-            then {
-                router shouldBe SECOND_ROUTER
-                view shouldBe SECOND_VIEW
-            }
+        }
+        shouldReturnTest(expected = SECOND_VIEW, options = TestOptions(name = "View новая")) {
+            retained.createView(stack)
         }
     }
 })

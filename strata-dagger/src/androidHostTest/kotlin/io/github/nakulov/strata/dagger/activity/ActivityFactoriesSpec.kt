@@ -36,20 +36,24 @@ class ActivityFactoriesSpec : BehaviorSpec({
 
     val activityClass = ComponentActivity::class.java
     val activityComponent = mockk<ActivityComponent<*, *, *>> {
-        every { viewModel() } returns ACTIVITY_VIEW_MODEL
+        every { createViewModel() } returns ACTIVITY_VIEW_MODEL
     }
     val componentFactory = mockk<ActivityComponentFactory> {
         every { create(ACTIVITY_PARAMS) } returns activityComponent
     }
     val stackComponent = mockk<ActivityStackComponent> {
         every { screens() } returns emptySet()
-        every { activities() } returns mapOf(activityClass to componentFactory)
+        every { getActivityFactories() } returns mapOf(activityClass to componentFactory)
     }
     val lifecycle = slot<StackLifecycle>()
     val componentFunction = mockk<(StackLifecycle) -> ActivityStackComponent> {
         every { this@mockk(capture(lifecycle)) } returns stackComponent
     }
-    val stackFactory = StackFactory(MainStack::class, stacksByRoute = emptyMap(), componentFunction)
+    val stackFactory = StackFactory(
+        MainStack::class,
+        stacksByRoute = emptyMap(),
+        componentFunction,
+    )
     val factories = ActivityFactories(mapOf(activityClass.name to stackFactory))
     val paramsSupplier = mockk<() -> Any> {
         every { this@mockk() } returns ACTIVITY_PARAMS

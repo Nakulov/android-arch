@@ -44,9 +44,9 @@ public constructor(
         val factory = viewModelFactory {
             initializer {
                 val stackComponent = stack.component as ActivityStackComponent
-                val componentFactory = stackComponent.activities()
+                val componentFactory = stackComponent.getActivityFactories()
                     .getValue(activityClass)
-                RetainedActivity(screens = stack.screens, component = componentFactory.create(paramsSupplier()))
+                RetainedActivity(stack.screens, componentFactory.create(paramsSupplier()))
             }
         }
         return ViewModelProvider.create(owner, factory)
