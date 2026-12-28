@@ -6,6 +6,7 @@ import io.github.nakulov.strata.sample.dagger.order.storage.api.OrderStorage
 import io.github.nakulov.strata.sample.dagger.orders.main.feature.orders.model.OrdersAction
 import io.github.nakulov.strata.sample.dagger.orders.main.feature.orders.model.OrdersEffect
 import io.github.nakulov.strata.sample.dagger.orders.main.feature.orders.model.OrdersState
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 
@@ -20,6 +21,9 @@ internal class OrdersActor
         on<OrdersAction.Observe>(Strategy.Latest, errorFunction = { _ -> null }) { _, _ ->
             storage.observeOrders()
                 .map { orders -> OrdersEffect.Loaded(orders = orders) }
+        }
+        on<OrdersAction.OpenPayment>(Strategy.Sequential, errorFunction = { _ -> null }) { open, _ ->
+            flowOf(OrdersEffect.PaymentOpened(orderId = open.orderId))
         }
     }
 }

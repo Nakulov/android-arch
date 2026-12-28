@@ -7,4 +7,8 @@ internal sealed interface OrdersEffect {
     data class Loaded(
         val orders: List<OrderModel>,
     ) : OrdersEffect
+
+    data class PaymentOpened(
+        val orderId: Long,
+    ) : OrdersEffect
 }

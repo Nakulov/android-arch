@@ -10,9 +10,11 @@ import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
 import io.github.nakulov.strata.sample.dagger.app.desktop.fixture.TestWindows
 import io.github.nakulov.strata.sample.dagger.app.desktop.fixture.createWindowOwner
+import io.github.nakulov.strata.sample.dagger.payment.createPaymentStartRoute
 import io.github.nakulov.strata.sample.dagger.payment.main.router.UnpaidRoute
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
+import io.kotest.matchers.shouldBe
 
 // Граф настоящий: два стека приложения, общее хранилище заказов и сеанс у каждой кассы.
 @OptIn(ExperimentalTestApi::class)
@@ -39,6 +41,32 @@ class PaymentAppSpec : BehaviorSpec({
                 then {
                     onNodeWithText(PAID_TEXT).assertExists()
                     onNodeWithText(PAID_KETTLE_TEXT).assertExists()
+                }
+            }
+        }
+    }
+
+    // Окно рисует Main, здесь — тест: с тем же маршрутом, что и в списке окон.
+    given(name = "«Оплатить» нажато в «Заказах»") {
+        windows -= firstPayment
+        `when` {
+            runComposeUiTest {
+                setContent { TestWindows(windows) }
+                orderKettle()
+                onSection(ORDERS_TITLE).performClick()
+                waitForIdle()
+                onNodeWithText(PAY_TEXT).performClick()
+                waitForIdle()
+                runOnIdle {
+                    windows[createWindowOwner()] = { PaymentApp(component, createPaymentStartRoute(KETTLE_ORDER_ID)) }
+                }
+                waitForIdle()
+                then {
+                    component.getOpenWindows()
+                        .windows shouldBe makeOpenedPayment()
+                    onNodeWithText(FIRST_SESSION_TEXT).assertExists()
+                    onNodeWithText(UNPAID_KETTLE_TEXT).assertExists()
+                    onNodeWithText(BACK_TEXT).assertDoesNotExist()
                 }
             }
         }
