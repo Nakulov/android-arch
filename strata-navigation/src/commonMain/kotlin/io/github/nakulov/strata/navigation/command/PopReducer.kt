@@ -63,19 +63,21 @@ internal class PopReducer(
     }
 
     // Снимает одну запись, где бы она ни была в стеке: экраны над ней остаются. Получатель — как у Pop: открывший,
-    // хост или запись под ней. Индекс 0 сюда не приходит: его отклоняет CommandReducer.closeEntry.
+    // хост или запись под ней. result = null — запись закрыта без результата, получать нечего. Индекс 0 сюда не
+    // приходит: его отклоняет CommandReducer.closeEntry.
     fun dropEntry(
         target: StackTarget,
         index: Int,
-        result: NavigationResult,
+        result: NavigationResult?,
     ): Reduction {
         val entries = target.entries
+        val state = target.withEntries(entries.filterIndexed { position, _ -> position != index })
+        if (result == null) return Reduction.Applied(state = state)
         val entry = entries[index]
         screens.requireDeclaredResult(entry.route, result)
         val receiverId = entry.openerId ?: entries[index - 1].id
-        val keptEntries = entries.filterIndexed { position, _ -> position != index }
         return deliverTo(
-            target.withEntries(keptEntries),
+            state,
             receiverId,
             result,
         )

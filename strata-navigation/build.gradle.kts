@@ -59,6 +59,8 @@ kover {
                     "io.github.nakulov.strata.navigation.screen.ActivityScreenFactory",
                     "io.github.nakulov.strata.navigation.screen.ActivityScreenFactory\$*",
                     "io.github.nakulov.strata.navigation.screen.ActivityBuilderKt",
+                    "io.github.nakulov.strata.navigation.screen.PlainActivityScreenFactory",
+                    "io.github.nakulov.strata.navigation.screen.PlainActivityScreenFactory\$*",
                 )
             }
         }

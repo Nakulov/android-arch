@@ -292,6 +292,16 @@ ItemListView(
 (`PopTo`, «назад»), ответ отбрасывается с предупреждением. `Replace` и `NewStack` на такой маршрут —
 `IllegalStateException`.
 
+Ответ не нужен (настройки поиска в своей Activity) — ни контракта, ни `ResultRoute`, только `Intent`:
+
+```kotlin
+activity<SearchSettingsRoute> { context, route ->
+    Intent(context, SearchSettingsActivity::class.java).putExtra(EXTRA_SECTION, route.section)
+}
+```
+
+Закрытая Activity возвращает к открывшему экрану, `onResult` не вызывается. Остальное — как у Activity с ответом.
+
 ## Контракт экрана
 
 Экран другого модуля открывается через контракт: вызывающий не видит маршрут экрана и типы его аргументов. Контракт,

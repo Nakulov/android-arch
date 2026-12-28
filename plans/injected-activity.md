@@ -238,9 +238,9 @@ PR 16, кнопка «Оплатить»:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: Activity без результата закрывает свою запись в стеке
-  - [ ] Задача 1: Запись чужой Activity снимается и без результата
-  - [ ] Задача 2: Построитель `activity<R>(intentFunction)`
-  - [ ] Приёмка
+  - [x] Задача 1: Запись чужой Activity снимается и без результата
+  - [x] Задача 2: Построитель `activity<R>(intentFunction)`
+  - [x] Приёмка
 - PR 2: Маршрут в другую Activity объявляется через Dagger
   - [ ] Задача 3: Функции `createActivityRouteEntry`
   - [ ] Задача 4: Процессор читает маршрут в другую Activity
@@ -304,7 +304,7 @@ PR 16, кнопка «Оплатить»:
 
 Сигнатура меняется (`result = null`), на старом коде тест не компилируется — порядок как у нового кода.
 
-- [ ] 1. Тест: запись закрыта без результата — снята только она, получателя нет
+- [x] 1. Тест: запись закрыта без результата — снята только она, получателя нет
 
 `PopReducerSpec.kt`:
 ```diff
@@ -348,7 +348,7 @@ PR 16, кнопка «Оплатить»:
      val holder = mockk<NavigationHolder> {
          every { screens } returns makeEntryFactoryScreens()
 ```
-- [ ] 2. Минимальный код: `null` — Activity закрыта, результата нет
+- [x] 2. Минимальный код: `null` — Activity закрыта, результата нет
 
 `PopReducer.kt`:
 ```diff
@@ -427,9 +427,9 @@ PR 16, кнопка «Оплатить»:
 +internal val LocalEntryCloseConsumer: ProvidableCompositionLocal<(NavigationResult?) -> Unit> =
      staticCompositionLocalOf { error(NO_CLOSE_CONSUMER) }
 ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*PopReducerSpec*' --tests '*CommandReducerSpec*' --tests '*HostEntryFactorySpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*PopReducerSpec*' --tests '*CommandReducerSpec*' --tests '*HostEntryFactorySpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 2: Построитель `activity<R>(intentFunction)`
 - Создать: `strata-navigation/src/androidMain/kotlin/io/github/nakulov/strata/navigation/screen/PlainActivityScreenFactory.kt` — запуск Activity без результата
@@ -438,8 +438,8 @@ PR 16, кнопка «Оплатить»:
 - Изменить: `strata-navigation/api/android/strata-navigation.api` — порождённый файл
 - Изменить: `strata-navigation/README.md:293` — форма без ответа
 
-- [ ] 1. Тест: не применим — в фабрике только склейка с Activity Result API, а `rememberLauncherForActivityResult` в host-тестах без Robolectric не вызвать. Запуск один раз проверяет `OutsideLaunchEffectSpec`, закрытие записи без результата — тесты задачи 1. Вызов `intentFunction` тестом не закрыт: его проверяет ручной сценарий оплаты на Android из «После завершения»
-- [ ] 2. Минимальный код: фабрика, построитель
+- [x] 1. Тест: не применим — в фабрике только склейка с Activity Result API, а `rememberLauncherForActivityResult` в host-тестах без Robolectric не вызвать. Запуск один раз проверяет `OutsideLaunchEffectSpec`, закрытие записи без результата — тесты задачи 1. Вызов `intentFunction` тестом не закрыт: его проверяет ручной сценарий оплаты на Android из «После завершения»
+- [x] 2. Минимальный код: фабрика, построитель
 
 `PlainActivityScreenFactory.kt`:
 ```kotlin
@@ -555,15 +555,15 @@ internal class PlainActivityScreenFactory<R : Route>(
 +
  ## Контракт экрана
 ````
-- [ ] 3. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`; в `strata-navigation/api/android/strata-navigation.api` добавился `PlainActivityScreenFactory`, ничего не удалено
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит
+- [x] 3. Запустить `./gradlew :strata-navigation:updateLegacyAbi` — `BUILD SUCCESSFUL`; в `strata-navigation/api/android/strata-navigation.api` добавился `PlainActivityScreenFactory`, ничего не удалено
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: запись закрывается без результата, прежние случаи с результатом зелёные
-- [ ] Крайние случаи обработаны: запись уже снята; запись — первая в стеке
-- [ ] Документация: `strata-navigation/README.md`, KDoc
+- [x] Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: запись закрывается без результата, прежние случаи с результатом зелёные
+- [x] Крайние случаи обработаны: запись уже снята; запись — первая в стеке
+- [x] Документация: `strata-navigation/README.md`, KDoc
 
 ## PR 2: Маршрут в другую Activity объявляется через Dagger
 **Объём:** `strata-dagger` — `createActivityRouteEntry` в двух формах; `strata-dagger-ksp` — их код и тесты на классах Android; 20 файлов
