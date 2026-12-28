@@ -55,9 +55,11 @@ internal fun createContractIndexFile(
 
 // Указатель на класс с @Inject: viewModel — ViewModel своего класса экрана, у самой ViewModel пусто.
 internal fun createInjectedIndexFile(injected: ClassName, viewModel: ClassName?): FileSpec {
+    val viewModelName = viewModel?.canonicalName
+        .orEmpty()
     val annotation = AnnotationSpec.builder(StrataNames.injectedIndex)
         .addMember(format = "name = %S", injected.canonicalName)
-        .addMember(format = "viewModel = %S", viewModel?.canonicalName.orEmpty())
+        .addMember(format = "viewModel = %S", viewModelName)
         .build()
     return createFile(injected, annotation)
 }

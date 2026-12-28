@@ -40,7 +40,9 @@ internal class OwnInjectedClasses(
 
     private fun add(declaration: KSClassDeclaration, viewModel: ClassName?) {
         val className = declaration.toClassName()
-        val injected = InjectedClass(name = className.canonicalName, viewModel = viewModel?.canonicalName.orEmpty())
+        val viewModelName = viewModel?.canonicalName
+            .orEmpty()
+        val injected = InjectedClass(name = className.canonicalName, viewModel = viewModelName)
         if (found.add(injected)) {
             // aggregating: приложение сверяет классы при каждой правке, а KSP при пересборке показывает только
             // изменённые файлы и те, от которых зависят такие указатели.
