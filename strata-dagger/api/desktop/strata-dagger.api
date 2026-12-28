@@ -114,6 +114,11 @@ public abstract interface annotation class io/github/nakulov/strata/dagger/index
 	public abstract fun module ()Ljava/lang/Class;
 }
 
+public abstract interface annotation class io/github/nakulov/strata/dagger/index/InjectedIndex : java/lang/annotation/Annotation {
+	public abstract fun name ()Ljava/lang/String;
+	public abstract fun viewModel ()Ljava/lang/String;
+}
+
 public abstract interface annotation class io/github/nakulov/strata/dagger/index/ModuleIndex : java/lang/annotation/Annotation {
 	public abstract fun entry ()Ljava/lang/String;
 	public abstract fun module ()Ljava/lang/Class;
@@ -121,6 +126,7 @@ public abstract interface annotation class io/github/nakulov/strata/dagger/index
 	public abstract fun parentContainer ()Ljava/lang/String;
 	public abstract fun route ()Ljava/lang/Class;
 	public abstract fun stack ()Ljava/lang/Class;
+	public abstract fun uses ()[Ljava/lang/String;
 }
 
 public final class io/github/nakulov/strata/dagger/scope/RememberInjectedScreenKt {

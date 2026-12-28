@@ -246,7 +246,7 @@ PR 16, кнопка «Оплатить»:
   - [x] Задача 4: Процессор читает маршрут в другую Activity
   - [x] Приёмка
 - PR 3: Модуль записывает свои классы с `@Inject` в указатели
-  - [ ] Задача 5: Указатели на ViewModel и свои классы экрана
+  - [x] Задача 5: Указатели на ViewModel и свои классы экрана
   - [ ] Приёмка
 - PR 4: О неиспользуемой ViewModel предупреждает приложение
   - [ ] Задача 6: Сверка классов с `@Inject` в приложении
@@ -1544,7 +1544,7 @@ private fun createContractComponent(
 - Создать: `strata-dagger-ksp/src/test/kotlin/io/github/nakulov/strata/dagger/ksp/injected/OwnInjectedClassesSpec.kt`, `strata-dagger-ksp/src/test/kotlin/io/github/nakulov/strata/dagger/ksp/injected/OwnInjectedClassesSpecData.kt` — текст указателей
 - Изменить: `strata-dagger-ksp/src/test/kotlin/io/github/nakulov/strata/dagger/ksp/ScreenEntryProcessorSpecData.kt:270` — `uses` в указателе экрана
 
-- [ ] 1. Тест: у ViewModel и своего класса экрана — свои указатели, указатель экрана называет использованные классы
+- [x] 1. Тест: у ViewModel и своего класса экрана — свои указатели, указатель экрана называет использованные классы
 
 `OwnInjectedClassesSpec.kt`:
 ```kotlin
@@ -1642,7 +1642,7 @@ fun makeDeclaredScreen(): String {
  )
  public object search_SearchEntryModule
 ```
-- [ ] 2. Минимальный код: указатель и его запись
+- [x] 2. Минимальный код: указатель и его запись
 
 `InjectedIndex.kt`:
 ```kotlin
@@ -1927,10 +1927,10 @@ internal class OwnInjectedClasses(
                      )
                  }
 ```
-- [ ] 3. Запустить `./gradlew :strata-dagger:updateLegacyAbi` — `BUILD SUCCESSFUL`; в обоих `strata-dagger.api` добавились `InjectedIndex` и `ModuleIndex.uses ()`, ничего не удалено
-- [ ] 4. Запустить `./gradlew :strata-dagger-ksp:test --tests '*OwnInjectedClassesSpec*' --tests '*ScreenEntryProcessorSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-dagger:updateLegacyAbi` — `BUILD SUCCESSFUL`; в обоих `strata-dagger.api` добавились `InjectedIndex` и `ModuleIndex.uses ()`, ничего не удалено
+- [x] 4. Запустить `./gradlew :strata-dagger-ksp:test --tests '*OwnInjectedClassesSpec*' --tests '*ScreenEntryProcessorSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
 - [ ] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check :sample:dagger:orders:check :sample:dagger:payment:check :sample:dagger:app-desktop:check` — `BUILD SUCCESSFUL`: указатели не снизили покрытие модулей магазина

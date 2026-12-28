@@ -27,6 +27,7 @@ internal object StrataNames {
     val generatedApi = ClassName(DAGGER, "StrataDaggerGeneratedApi")
     val moduleIndex = ClassName(INDEX_PACKAGE, "ModuleIndex")
     val contractIndex = ClassName(INDEX_PACKAGE, "ContractIndex")
+    val injectedIndex = ClassName(INDEX_PACKAGE, "InjectedIndex")
     val mainStack = ClassName(DAGGER_STACK, "MainStack")
     val stackFactory = ClassName(DAGGER_STACK, "StackFactory")
     val stackLifecycle = ClassName(DAGGER_STACK, "StackLifecycle")
