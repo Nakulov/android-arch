@@ -288,7 +288,7 @@ PR 16, кнопка «Оплатить»:
   - [x] Приёмка
 - PR 16: «Оплатить» в «Заказах»
   - [x] Задача 20: Кнопка «Оплатить» открывает кассу с заказом
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - ручная проверка оплаты, поворота и убийства процесса на Android — раздел «После завершения»
@@ -8743,16 +8743,16 @@ internal interface OrdersActions : ViewActions {
 - [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Запустить `./gradlew publishToMavenLocal` — `BUILD SUCCESSFUL`: артефакты для следующей строки
-- [ ] Запустить `./gradlew -Pstrata.useArtifacts :sample:dagger:app-android:assembleDebug :sample:dagger:app-android:testDebugUnitTest :sample:dagger:app-desktop:test :sample:dagger:payment:allTests :sample:dagger:orders:allTests` — `BUILD SUCCESSFUL`: магазин собирается из артефактов
-- [ ] Что даёт этот PR — проверено: «Оплатить» на desktop открывает окно кассы с заказом
-- [ ] Крайние случаи обработаны: у оплаченного заказа кнопки нет
-- [ ] Критерий цели: в `LaunchActivity` нет ручной сборки частей
-- [ ] Критерий цели: общий объект стека прежний после поворота — `ActivityFactoriesSpec`; на устройстве — «После завершения»
-- [ ] Критерий цели: оплата видна в «Заказах» — подписка на хранилище; на устройстве — «После завершения»
-- [ ] Критерий цели: `./gradlew build` и магазин с `-Pstrata.useArtifacts` собираются — строки выше
-- [ ] Документация: `README.md`
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew publishToMavenLocal` — `BUILD SUCCESSFUL`: артефакты для следующей строки
+- [x] Запустить `./gradlew -Pstrata.useArtifacts :sample:dagger:app-android:assembleDebug :sample:dagger:app-android:testDebugUnitTest :sample:dagger:app-desktop:test :sample:dagger:payment:allTests :sample:dagger:orders:allTests` — `BUILD SUCCESSFUL`: магазин собирается из артефактов
+- [x] Что даёт этот PR — проверено: «Оплатить» на desktop открывает окно кассы с заказом
+- [x] Крайние случаи обработаны: у оплаченного заказа кнопки нет
+- [x] Критерий цели: в `LaunchActivity` нет ручной сборки частей
+- [x] Критерий цели: общий объект стека прежний после поворота — `ActivityFactoriesSpec`; на устройстве — «После завершения»
+- [x] Критерий цели: оплата видна в «Заказах» — подписка на хранилище; на устройстве — «После завершения»
+- [x] Критерий цели: `./gradlew build` и магазин с `-Pstrata.useArtifacts` собираются — строки выше
+- [x] Документация: `README.md`
 
 ## Открыто
 - Нет.
