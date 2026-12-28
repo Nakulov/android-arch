@@ -14,8 +14,10 @@ import io.github.nakulov.strata.dagger.ksp.symbol.findAnnotation
 import io.github.nakulov.strata.dagger.ksp.symbol.getArgument
 
 private const val PACKAGE_SEPARATOR = "."
+private const val MODULE = "module"
+private const val STACK = "stack"
 
-// Находит экраны, контракты и классы с @Inject по указателям подключённых модулей.
+// Находит экраны, контракты, Activity и классы с @Inject по указателям подключённых модулей.
 internal class IndexReader {
 
     // Чтение пакета в KSP помечено экспериментальным: другого способа найти классы подключённых модулей у него нет.
@@ -24,16 +26,19 @@ internal class IndexReader {
         val indexes = resolver.getDeclarationsFromPackage(StrataNames.INDEX_PACKAGE)
             .toList()
         val screens = findAnnotations(indexes, StrataNames.moduleIndex)
+        val activities = findAnnotations(indexes, StrataNames.activityIndex)
         return IndexedModules(
             screens = screens.map { annotation -> readScreen(annotation) }
                 .toSet(),
             contracts = findAnnotations(indexes, StrataNames.contractIndex)
                 .map { annotation -> readContract(annotation) }
                 .toSet(),
+            activities = activities.map { annotation -> readActivity(annotation) }
+                .toSet(),
             injected = findAnnotations(indexes, StrataNames.injectedIndex)
                 .map { annotation -> readInjected(annotation) }
                 .toSet(),
-            used = screens.flatMap { annotation -> readUses(annotation) }
+            used = (screens + activities).flatMap { annotation -> readUses(annotation) }
                 .toSet(),
         )
     }
@@ -44,6 +49,14 @@ internal class IndexReader {
 
     private fun readUses(annotation: KSAnnotation): List<String> {
         return (annotation.getArgument(name = "uses") as List<*>).filterIsInstance<String>()
+    }
+
+    private fun readActivity(annotation: KSAnnotation): IndexedActivity {
+        return IndexedActivity(
+            module = readClass(annotation, MODULE),
+            activity = annotation.getArgument(name = "activity") as String,
+            stack = readClass(annotation, STACK),
+        )
     }
 
     private fun readInjected(annotation: KSAnnotation): InjectedClass {
@@ -57,11 +70,11 @@ internal class IndexReader {
         val routeEntry = RouteEntry(
             route = readClass(annotation, name = "route"),
             entry = annotation.getArgument(name = "entry") as String,
-            stack = readClass(annotation, name = "stack"),
+            stack = readClass(annotation, STACK),
             ownContainer = findContainer(annotation, name = "ownContainer"),
             parentContainer = findContainer(annotation, name = "parentContainer"),
         )
-        return IndexedScreen(module = readClass(annotation, name = "module"), routeEntry = routeEntry)
+        return IndexedScreen(module = readClass(annotation, MODULE), routeEntry = routeEntry)
     }
 
     private fun readClass(annotation: KSAnnotation, name: String): ClassName {

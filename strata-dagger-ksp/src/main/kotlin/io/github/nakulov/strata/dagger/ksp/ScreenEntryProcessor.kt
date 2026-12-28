@@ -122,8 +122,9 @@ internal class ScreenEntryProcessor(
         return IndexedModules(
             screens = ownScreens,
             contracts = contractEntries.contracts,
+            activities = activityEntries.activities,
             injected = ownInjectedClasses.classes,
-            used = usedClasses,
+            used = usedClasses + activityEntries.usedClasses,
         )
     }
 

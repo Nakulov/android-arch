@@ -34,6 +34,8 @@ internal object StrataNames {
     val activityIndex = ClassName(INDEX_PACKAGE, "ActivityIndex")
     val activityComponent = ClassName(DAGGER_ACTIVITY, "ActivityComponent")
     val activityComponentFactory = ClassName(DAGGER_ACTIVITY, "ActivityComponentFactory")
+    val activityFactories = ClassName.bestGuess(StrataTypes.ACTIVITY_FACTORIES)
+    val activityStackComponent = ClassName(DAGGER_ACTIVITY, "ActivityStackComponent")
     val activityRouterFactory = ClassName(DAGGER_ACTIVITY, "ActivityRouterFactory")
     val activityViewFactory = ClassName(DAGGER_ACTIVITY, "ActivityViewFactory")
     val mainStack = ClassName(DAGGER_STACK, "MainStack")

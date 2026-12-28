@@ -16,6 +16,7 @@ import io.github.nakulov.strata.dagger.ksp.index.IndexReader
 import io.github.nakulov.strata.dagger.ksp.index.IndexedModules
 import io.github.nakulov.strata.dagger.ksp.injected.UnusedClasses
 import io.github.nakulov.strata.dagger.ksp.route.RouteEntry
+import io.github.nakulov.strata.dagger.ksp.symbol.StrataTypes
 
 private const val APP_PLUGIN_OPTION = "strata.dagger.appPlugin"
 private const val MISSING = "missing"
@@ -34,7 +35,8 @@ internal class AppGenerator(
 
     private val indexReader = IndexReader()
 
-    // own — экраны и контракты самого приложения: их указатели созданы в этой же сборке, и KSP показал бы их не сразу.
+    // own — экраны, контракты и Activity самого приложения: их указатели созданы в этой же сборке, и KSP показал бы их
+    // не сразу.
     fun generate(
         resolver: Resolver,
         apps: List<KSClassDeclaration>,
@@ -61,15 +63,15 @@ internal class AppGenerator(
         val connected = indexed.copy(
             screens = indexed.screens - own.screens,
             contracts = indexed.contracts - own.contracts,
+            activities = indexed.activities - own.activities,
         )
         val all = connected + own
-        val stacks = createAppStacks(resolver, all.screens)
-        val stackMessages = findStackMessages(
+        val stacks = createAppStacks(resolver, all)
+        val messages = findAppDuplicates(connected, own) + findStackMessages(
             resolver,
             all,
             stacks,
         )
-        val messages = findAppDuplicates(connected, own) + stackMessages
         // Исходников подключённых модулей здесь нет, поэтому ошибка — на компоненте. Компонентов несколько — на первом:
         // причина одна.
         messages.forEach { message -> logger.error(message, apps.first()) }
@@ -93,6 +95,7 @@ internal class AppGenerator(
                         packageName = packageName,
                         modules = all,
                         stacks = stacks,
+                        isAndroid = resolver.getClassDeclarationByName(StrataTypes.ACTIVITY_FACTORIES) != null,
                     )
                 }
             }
@@ -148,6 +151,7 @@ internal class AppGenerator(
         packageName: String,
         modules: IndexedModules,
         stacks: List<AppStack>,
+        isAndroid: Boolean,
     ) {
         // Порядок — по имени: созданный код не зависит от порядка модулей в classpath.
         val file = createAppFile(
@@ -157,8 +161,9 @@ internal class AppGenerator(
                 .map { contract -> contract.module }
                 .sorted(),
             stacksByRoute = createStacksByRoute(modules.routeEntries),
+            isAndroid = isAndroid,
         )
-        // aggregating: новый экран или контракт меняет StrataAppModule, хотя сам компонент не правили.
+        // aggregating: новый экран, контракт или Activity меняет StrataAppModule, хотя сам компонент не правили.
         val source = requireNotNull(app.containingFile)
         file.writeTo(codeGenerator, Dependencies(aggregating = true, source))
     }
