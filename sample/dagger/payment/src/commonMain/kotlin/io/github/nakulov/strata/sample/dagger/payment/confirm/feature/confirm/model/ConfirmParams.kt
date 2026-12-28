@@ -1,6 +1,7 @@
 package io.github.nakulov.strata.sample.dagger.payment.confirm.feature.confirm.model
 
-// Что фиче нужно из маршрута: сам маршрут она не видит.
+// Что экрану нужно из маршрута: сам маршрут ни фича, ни ViewModel не видят.
 internal data class ConfirmParams(
     val orderId: Long,
+    val isOpenedFromList: Boolean,
 )

@@ -21,7 +21,8 @@ class UnpaidRouterSpec : BehaviorSpec({
         `when` {
             router.onNavigation(UnpaidNavigation.OpenConfirm(orderId = 5))
             then {
-                navigator.commands shouldBe listOf(NavigationCommand.Push(route = ConfirmRoute(orderId = 5)))
+                val route = ConfirmRoute(orderId = 5, isOpenedFromList = true)
+                navigator.commands shouldBe listOf(NavigationCommand.Push(route = route))
             }
         }
     }

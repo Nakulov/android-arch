@@ -9,5 +9,7 @@ import io.github.nakulov.strata.sample.dagger.payment.confirm.viewmodel.ConfirmV
 
 @ScreenEntry(stack = PaymentStack::class)
 internal val confirmEntry = createScreenEntry<ConfirmRoute, ConfirmParams, ConfirmView, ConfirmViewModel>(
-    paramsFunction = { route -> ConfirmParams(orderId = route.orderId) },
+    paramsFunction = { route ->
+        ConfirmParams(orderId = route.orderId, isOpenedFromList = route.isOpenedFromList)
+    },
 )

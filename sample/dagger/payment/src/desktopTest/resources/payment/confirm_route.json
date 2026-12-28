@@ -1,4 +1,5 @@
 {
   "type": "confirm",
-  "orderId": 2
+  "orderId": 2,
+  "isOpenedFromList": true
 }

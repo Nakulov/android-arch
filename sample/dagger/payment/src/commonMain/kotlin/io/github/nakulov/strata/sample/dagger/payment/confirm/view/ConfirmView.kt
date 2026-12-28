@@ -33,7 +33,9 @@ internal class ConfirmView
                 Text(text = createSessionTitle(state.sessionId))
                 state.order
                     ?.let { order -> Order(order, actions) }
-                TextButton(onClick = { actions.close() }) { Text(text = BACK) }
+                if (state.isBackShown) {
+                    TextButton(onClick = { actions.close() }) { Text(text = BACK) }
+                }
             }
         }
     }

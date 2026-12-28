@@ -16,8 +16,12 @@ internal class UnpaidRouter
 
     override fun onNavigation(news: UnpaidNavigation) {
         when (news) {
-            is UnpaidNavigation.OpenConfirm ->
-                navigator.execute(NavigationCommand.Push(route = ConfirmRoute(orderId = news.orderId)))
+            is UnpaidNavigation.OpenConfirm -> openConfirm(news.orderId)
         }
+    }
+
+    private fun openConfirm(orderId: Long) {
+        val route = ConfirmRoute(orderId = orderId, isOpenedFromList = true)
+        navigator.execute(NavigationCommand.Push(route = route))
     }
 }
