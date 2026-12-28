@@ -25,20 +25,20 @@ internal class IndexReader {
     fun read(resolver: Resolver): IndexedModules {
         val indexes = resolver.getDeclarationsFromPackage(StrataNames.INDEX_PACKAGE)
             .toList()
-        val screens = findAnnotations(indexes, StrataNames.moduleIndex)
-        val activities = findAnnotations(indexes, StrataNames.activityIndex)
+        val screenAnnotations = findAnnotations(indexes, StrataNames.moduleIndex)
+        val activityAnnotations = findAnnotations(indexes, StrataNames.activityIndex)
         return IndexedModules(
-            screens = screens.map { annotation -> readScreen(annotation) }
+            screens = screenAnnotations.map { annotation -> readScreen(annotation) }
                 .toSet(),
             contracts = findAnnotations(indexes, StrataNames.contractIndex)
                 .map { annotation -> readContract(annotation) }
                 .toSet(),
-            activities = activities.map { annotation -> readActivity(annotation) }
+            activities = activityAnnotations.map { annotation -> readActivity(annotation) }
                 .toSet(),
             injected = findAnnotations(indexes, StrataNames.injectedIndex)
                 .map { annotation -> readInjected(annotation) }
                 .toSet(),
-            used = (screens + activities).flatMap { annotation -> readUses(annotation) }
+            used = (screenAnnotations + activityAnnotations).flatMap { annotation -> readUses(annotation) }
                 .toSet(),
         )
     }

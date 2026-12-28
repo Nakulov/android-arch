@@ -1,6 +1,7 @@
 package io.github.nakulov.strata.dagger.ksp.code
 
 import com.squareup.kotlinpoet.AnnotationSpec
+import com.squareup.kotlinpoet.ClassName
 import com.squareup.kotlinpoet.FunSpec
 import com.squareup.kotlinpoet.KModifier
 import com.squareup.kotlinpoet.ParameterSpec
@@ -24,9 +25,9 @@ internal fun createBindings(entry: ScreenEntryModel, names: EntryNames): TypeSpe
         .addCode(createFactoryBody(entry))
         .build()
     return createBindingsObject(
-        names,
+        names.bindings,
         module,
-        provideFactory,
+        functions = listOf(provideFactory),
     )
 }
 
@@ -41,14 +42,14 @@ internal fun createFactoryProvider(): FunSpec.Builder {
 }
 
 internal fun createBindingsObject(
-    names: EntryNames,
+    name: ClassName,
     module: AnnotationSpec,
-    provideFactory: FunSpec,
+    functions: List<FunSpec>,
 ): TypeSpec {
-    return TypeSpec.objectBuilder(names.bindings)
+    return TypeSpec.objectBuilder(name)
         .addModifiers(KModifier.INTERNAL)
         .addAnnotation(module)
-        .addFunction(provideFactory)
+        .addFunctions(functions)
         .build()
 }
 

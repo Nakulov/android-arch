@@ -28,6 +28,11 @@ class ActivityEntriesSpec : BehaviorSpec({
             arg2 = makeInheritedActivity(),
             arg3 = FULL_ACTIVITY_CODE,
         ),
+        case(
+            arg1 = "со своей перегрузкой createParams",
+            arg2 = makeOverloadedActivity(),
+            arg3 = FULL_ACTIVITY_CODE,
+        ),
     ) { _, code, expected ->
         val compiled = compileAndroid(SCREEN_CODE, code)
         shouldReturnTest(expected = makeCompiled(), options = TestOptions(name = "собирается с Dagger")) {
@@ -38,8 +43,23 @@ class ActivityEntriesSpec : BehaviorSpec({
         }
     }
 
-    shouldReturnTest(expected = ACTIVITY_INDEX_CODE, options = TestOptions(name = "указатель")) {
-        compileAndroid(SCREEN_CODE, makeFullActivity()).files["search_MainActivityEntryModule.kt"]
+    withGivens(
+        nameFn = { case -> "указатель: ${case.arg1}" },
+        case(
+            arg1 = "Activity верхнего уровня",
+            arg2 = makeFullActivity(),
+            arg3 = ACTIVITY_INDEX_CODE,
+        ),
+        // При запуске Activity ищет себя по имени для JVM: вложенный класс отделён знаком $.
+        case(
+            arg1 = "Activity внутри объекта",
+            arg2 = makeNestedActivity(),
+            arg3 = NESTED_ACTIVITY_INDEX_CODE,
+        ),
+    ) { _, code, expected ->
+        shouldReturnTest(expected) {
+            compileAndroid(SCREEN_CODE, code).files["search_MainActivityEntryModule.kt"]
+        }
     }
 
     shouldReturnTest(expected = makeCompiled(), options = TestOptions(name = "тип данных создаёт другой процессор")) {

@@ -4,7 +4,7 @@ import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
 import io.github.nakulov.strata.navigation.command.NavigationCommand
 import io.github.nakulov.strata.navigation.test.RecordingNavigator
-import io.github.nakulov.strata.sample.dagger.payment.activity.router.PaymentRoute
+import io.github.nakulov.strata.sample.dagger.payment.shell.router.PaymentRoute
 import io.kotest.core.spec.style.BehaviorSpec
 import io.kotest.matchers.shouldBe
 

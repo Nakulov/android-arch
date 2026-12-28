@@ -17,5 +17,5 @@ public interface StackComponent {
      *
      * @return фабрики экранов; пусто, если экранов в стеке нет
      */
-    public fun screens(): Set<ScreenFactory<*>>
+    public fun getScreens(): Set<ScreenFactory<*>>
 }

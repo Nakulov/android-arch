@@ -193,7 +193,7 @@ public abstract interface class io/github/nakulov/strata/dagger/stack/Stack {
 }
 
 public abstract interface class io/github/nakulov/strata/dagger/stack/StackComponent {
-	public abstract fun screens ()Ljava/util/Set;
+	public abstract fun getScreens ()Ljava/util/Set;
 }
 
 public final class io/github/nakulov/strata/dagger/stack/StackFactory {

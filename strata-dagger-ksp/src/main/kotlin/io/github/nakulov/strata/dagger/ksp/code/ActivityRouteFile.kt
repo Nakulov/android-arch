@@ -49,9 +49,9 @@ private fun createPlainBindings(entry: ActivityRouteModel, names: EntryNames): T
     val module = AnnotationSpec.builder(Module::class)
         .build()
     return createBindingsObject(
-        names,
+        names.bindings,
         module,
-        provideFactory,
+        functions = listOf(provideFactory),
     )
 }
 
@@ -73,9 +73,9 @@ private fun createAnswerBindings(
         )
         .build()
     return createBindingsObject(
-        names,
+        names.bindings,
         module,
-        provideFactory,
+        functions = listOf(provideFactory),
     )
 }
 

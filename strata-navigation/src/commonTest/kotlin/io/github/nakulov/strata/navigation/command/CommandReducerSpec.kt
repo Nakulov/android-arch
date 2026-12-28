@@ -442,15 +442,33 @@ class CommandReducerSpec : BehaviorSpec({
         )
     }
     withGivens(
-        nameFn = { case -> "закрытие записи: ${case.arg1}" },
-        case(arg1 = COMMAND_MISSING_ID, arg2 = makeRejected(CLOSED_ENTRY_GONE_MESSAGE)),
-        case(arg1 = HOME_ID, arg2 = makeRejected(CLOSED_ENTRY_FIRST_MESSAGE)),
-    ) { entryId, expected ->
+        nameFn = { case -> "закрытие записи: ${case.arg1}, результат: ${case.arg2}" },
+        case(
+            arg1 = COMMAND_MISSING_ID,
+            arg2 = makeCommandPickedResult(),
+            arg3 = makeRejected(CLOSED_ENTRY_GONE_MESSAGE),
+        ),
+        case(
+            arg1 = COMMAND_MISSING_ID,
+            arg2 = null,
+            arg3 = makeRejected(CLOSED_ENTRY_GONE_MESSAGE),
+        ),
+        case(
+            arg1 = HOME_ID,
+            arg2 = makeCommandPickedResult(),
+            arg3 = makeRejected(CLOSED_ENTRY_FIRST_MESSAGE),
+        ),
+        case(
+            arg1 = HOME_ID,
+            arg2 = null,
+            arg3 = makeRejected(CLOSED_ENTRY_FIRST_MESSAGE),
+        ),
+    ) { entryId, result, expected ->
         shouldReturnTest(expected) {
             reducer.closeEntry(
                 state,
                 entryId,
-                makeCommandPickedResult(),
+                result,
             )
         }
     }

@@ -48,7 +48,7 @@ kover {
         filters {
             excludes {
                 // Точка входа Android: Activity создаёт система, в host-тестах без Robolectric её не вызвать.
-                classes("io.github.nakulov.strata.sample.dagger.payment.activity.PaymentActivity")
+                classes("io.github.nakulov.strata.sample.dagger.payment.shell.PaymentActivity")
             }
         }
     }

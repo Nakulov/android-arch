@@ -74,6 +74,55 @@ internal interface FilterStackComponent : ActivityStackComponent {
 }
 """
 
+const val NESTED_ACTIVITY_MODULE_CODE = """@file:OptIn(StrataDaggerGeneratedApi::class)
+
+package app
+
+import dagger.BindsInstance
+import dagger.Module
+import dagger.Provides
+import dagger.Subcomponent
+import io.github.nakulov.strata.dagger.StrataDaggerGeneratedApi
+import io.github.nakulov.strata.dagger.activity.ActivityFactories
+import io.github.nakulov.strata.dagger.activity.ActivityStackComponent
+import io.github.nakulov.strata.dagger.stack.MainStack
+import io.github.nakulov.strata.dagger.stack.NoScreensModule
+import io.github.nakulov.strata.dagger.stack.StackFactory
+import io.github.nakulov.strata.dagger.stack.StackLifecycle
+import io.github.nakulov.strata.dagger.stack.StackScope
+import kotlin.OptIn
+import kotlin.String
+import kotlin.collections.List
+import kotlin.collections.Map
+
+@Module(subcomponents = [
+  MainStackComponent::class,
+])
+internal object StrataAppModule {
+  private val stacksByRoute: Map<String, List<String>> = emptyMap()
+
+  @Provides
+  public fun provideMainStack(components: MainStackComponent.Factory): StackFactory<MainStack> = StackFactory(MainStack::class, stacksByRoute) { lifecycle -> components.create(lifecycle) }
+
+  @Provides
+  public fun provideActivityFactories(mainStack: StackFactory<MainStack>): ActivityFactories = ActivityFactories(mapOf(
+    "app.Launch${'$'}{'${'$'}'}MainActivity" to mainStack,
+  ))
+}
+
+@Subcomponent(modules = [
+  NoScreensModule::class,
+  LaunchMainActivityEntryModule::class,
+])
+@StackScope
+internal interface MainStackComponent : ActivityStackComponent {
+  @Subcomponent.Factory
+  public interface Factory {
+    public fun create(@BindsInstance lifecycle: StackLifecycle): MainStackComponent
+  }
+}
+"""
+
 const val NO_ACTIVITIES_MODULE_CODE = """@file:OptIn(StrataDaggerGeneratedApi::class)
 
 package app
@@ -142,6 +191,14 @@ private const val ACTIVITY_IMPORTS = """
         import javax.inject.Inject
         import kotlinx.coroutines.flow.MutableStateFlow"""
 
+private const val ACTIVITY_VIEW_CODE = """
+        class ActivityView @Inject constructor(
+            private val stack: StackSlot,
+        ) : StrataView<SearchViewState, NoEvents, NoActions>() {
+            @Composable
+            override fun Content(state: SearchViewState, actions: NoActions) = stack.Content(Modifier)
+        }"""
+
 fun makeActivityLibrary(): String {
     return """
         package search
@@ -153,13 +210,7 @@ fun makeActivityLibrary(): String {
         @ScreenEntry(stack = FilterStack::class)
         internal val searchEntry = createScreenEntry<SearchRoute, SearchView, SearchViewModel>()
         $VIEW_MODEL_CODE
-
-        class ActivityView @Inject constructor(
-            private val stack: StackSlot,
-        ) : StrataView<SearchViewState, NoEvents, NoActions>() {
-            @Composable
-            override fun Content(state: SearchViewState, actions: NoActions) = stack.Content(Modifier)
-        }
+        $ACTIVITY_VIEW_CODE
         ${makeViewModelCode(name = "FilterViewModel")}
         ${makeViewModelCode(name = "MainViewModel")}
         ${makeActivityClass(name = "Filter", annotation = "@ActivityEntry(stack = FilterStack::class)")}
@@ -175,6 +226,23 @@ fun makeActivitiesApp(): String {
 
         $APP_COMPONENT_CODE
         ${makeActivityClass(name = "Main", annotation = "@ActivityEntry")}
+    """
+}
+
+fun makeNestedActivityApp(): String {
+    return """
+        package app
+
+        $ACTIVITY_IMPORTS
+        import search.*
+
+        $APP_COMPONENT_CODE
+        $ACTIVITY_VIEW_CODE
+        ${makeViewModelCode(name = "MainViewModel")}
+
+        object Launch {
+            ${makeActivityClass(name = "Main", annotation = "@ActivityEntry")}
+        }
     """
 }
 
