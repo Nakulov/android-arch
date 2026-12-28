@@ -157,6 +157,19 @@ class PopReducerSpec : BehaviorSpec({
             )
         }
     }
+    withGivens(
+        nameFn = { case -> "закрытие записи без результата: ${case.arg1}" },
+        case(arg1 = makePopHomePickerItemStack(), arg2 = makeApplied(makePopHomeItemStack())),
+        case(arg1 = makePopHostPickerStack(), arg2 = makeApplied(makePopHomeStack())),
+    ) { entries, expected ->
+        shouldReturnTest(expected) {
+            reducer.dropEntry(
+                target = makeRootTarget(entries),
+                index = POP_CLOSED_INDEX,
+                result = null,
+            )
+        }
+    }
     shouldThrowWithMessageTest<IllegalStateException>(
         message = POP_UNDECLARED_MESSAGE,
         options = TestOptions(name = "закрытие записи с необъявленным результатом"),

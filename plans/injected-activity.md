@@ -238,7 +238,7 @@ PR 16, кнопка «Оплатить»:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: Activity без результата закрывает свою запись в стеке
-  - [ ] Задача 1: Запись чужой Activity снимается и без результата
+  - [x] Задача 1: Запись чужой Activity снимается и без результата
   - [ ] Задача 2: Построитель `activity<R>(intentFunction)`
   - [ ] Приёмка
 - PR 2: Маршрут в другую Activity объявляется через Dagger
@@ -304,7 +304,7 @@ PR 16, кнопка «Оплатить»:
 
 Сигнатура меняется (`result = null`), на старом коде тест не компилируется — порядок как у нового кода.
 
-- [ ] 1. Тест: запись закрыта без результата — снята только она, получателя нет
+- [x] 1. Тест: запись закрыта без результата — снята только она, получателя нет
 
 `PopReducerSpec.kt`:
 ```diff
@@ -348,7 +348,7 @@ PR 16, кнопка «Оплатить»:
      val holder = mockk<NavigationHolder> {
          every { screens } returns makeEntryFactoryScreens()
 ```
-- [ ] 2. Минимальный код: `null` — Activity закрыта, результата нет
+- [x] 2. Минимальный код: `null` — Activity закрыта, результата нет
 
 `PopReducer.kt`:
 ```diff
@@ -427,9 +427,9 @@ PR 16, кнопка «Оплатить»:
 +internal val LocalEntryCloseConsumer: ProvidableCompositionLocal<(NavigationResult?) -> Unit> =
      staticCompositionLocalOf { error(NO_CLOSE_CONSUMER) }
 ```
-- [ ] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*PopReducerSpec*' --tests '*CommandReducerSpec*' --tests '*HostEntryFactorySpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-navigation:desktopTest --tests '*PopReducerSpec*' --tests '*CommandReducerSpec*' --tests '*HostEntryFactorySpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-navigation:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 2: Построитель `activity<R>(intentFunction)`
 - Создать: `strata-navigation/src/androidMain/kotlin/io/github/nakulov/strata/navigation/screen/PlainActivityScreenFactory.kt` — запуск Activity без результата

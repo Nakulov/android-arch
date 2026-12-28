@@ -29,7 +29,7 @@ class HostEntryFactorySpec : BehaviorSpec({
 
     val navigator = mockk<Navigator>()
     val receiver = mockk<NavigationResultReceiver>()
-    val closeConsumer = mockk<(NavigationResult) -> Unit>()
+    val closeConsumer = mockk<(NavigationResult?) -> Unit>()
     val holder = mockk<NavigationHolder> {
         every { screens } returns makeEntryFactoryScreens()
         every { createNavigator(ENTRY_FACTORY_ID) } returns navigator
