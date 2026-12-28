@@ -29,19 +29,23 @@ internal class ActivityEntryReader {
         val simpleName = activity.simpleName
         val name = simpleName.asString()
         val base = activity.findSuperClass(StrataTypes.INJECTED_ACTIVITY)
+        val hasUnresolvedSuperType = activity.getAllSuperTypes()
+            .any { type -> type.isUnresolved() }
         return when {
-            activity.getAllSuperTypes().any { type -> type.isUnresolved() } -> ActivityReading.Unresolved
+            hasUnresolvedSuperType -> ActivityReading.Unresolved
 
-            base == null -> reject(message = "@ActivityEntry ставится на Activity: унаследуй $name от InjectedActivity")
+            base == null ->
+                createRejected(message = "@ActivityEntry ставится на Activity: унаследуй $name от InjectedActivity")
 
-            activity.isAbstract() ->
-                reject(message = "@ActivityEntry ставится на саму Activity, а не на базовый класс: убери её с $name")
+            activity.isAbstract() -> createRejected(
+                message = "@ActivityEntry ставится на саму Activity, а не на базовый класс: убери её с $name",
+            )
 
             else -> readParts(activity, base)
         }
     }
 
-    private fun reject(message: String): ActivityReading {
+    private fun createRejected(message: String): ActivityReading {
         return ActivityReading.Rejected(messages = listOf(message))
     }
 
@@ -54,12 +58,7 @@ internal class ActivityEntryReader {
         if (modules == null || stack == null || isUnresolved) return ActivityReading.Unresolved
         val stackClass = stack.expandAlias()
             .declaration as KSClassDeclaration
-        val activityType = activity.asStarProjectedType()
-        val parts = ActivityParts(
-            view = readResult(base, name = "createView", activityType).expandAlias(),
-            viewModel = readResult(base, name = "createViewModel", activityType).expandAlias(),
-            router = readResult(base, name = "createRouter", activityType).expandAlias(),
-        )
+        val parts = createParts(base, activity.asStarProjectedType())
         val messages = findActivityMessages(
             activity,
             stackClass,
@@ -74,6 +73,29 @@ internal class ActivityEntryReader {
             params = findParamsName(params),
         )
         return ActivityReading.Ready(entry = entry)
+    }
+
+    private fun createParts(base: KSClassDeclaration, activityType: KSType): ActivityParts {
+        val view = readResult(
+            base,
+            name = "createView",
+            activityType,
+        )
+        val viewModel = readResult(
+            base,
+            name = "createViewModel",
+            activityType,
+        )
+        val router = readResult(
+            base,
+            name = "createRouter",
+            activityType,
+        )
+        return ActivityParts(
+            view = view.expandAlias(),
+            viewModel = viewModel.expandAlias(),
+            router = router.expandAlias(),
+        )
     }
 
     // Тип данных называет сам наследник или его базовый класс: у InjectedActivity он ещё Any.

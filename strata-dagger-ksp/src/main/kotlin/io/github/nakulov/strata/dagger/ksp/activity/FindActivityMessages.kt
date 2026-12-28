@@ -13,10 +13,15 @@ internal fun findActivityMessages(
     parts: ActivityParts,
 ): List<String> {
     val name = activity.simpleName
+    val partTypes = listOf(
+        parts.view,
+        parts.viewModel,
+        parts.router,
+    )
     return listOfNotNull(
         "${name.asString()} не может быть private: сделай её internal"
             .takeIf { _ -> activity.isPrivate() },
         findPrivateStackMessage(stack),
         findScopedViewMessage(parts.view),
-    ) + findStackScopeMessages(parts = listOf(parts.view, parts.viewModel, parts.router))
+    ) + findStackScopeMessages(partTypes)
 }

@@ -1,7 +1,10 @@
 package io.github.nakulov.strata.dagger.ksp.app
 
+import io.github.nakulov.strata.dagger.ksp.ACTIVITY_BASE
 import io.github.nakulov.strata.dagger.ksp.COMPILATION_ERROR
+import io.github.nakulov.strata.dagger.ksp.START_ROUTE
 import io.github.nakulov.strata.dagger.ksp.VIEW_MODEL_CODE
+import io.github.nakulov.strata.dagger.ksp.makeActivityPartsCode
 
 private const val MODULES_REPEAT_TEXT =
     "Маршрут search.SearchRoute объявлен в MainStack дважды: promo.promoEntry и search.searchEntry. " +
@@ -342,6 +345,27 @@ fun makeMissingStackModule(): List<String> {
         COMPILATION_ERROR,
         "Source1.kt:25: Модуль из @StackModules не найден, поэтому StrataAppModule не создан",
         APP_MODULE_UNRESOLVED_TEXT,
+    )
+}
+
+// Без StrataAppModule в modules: иначе добавилась бы ошибка Dagger о ненайденном модуле.
+fun makeEmptyStackActivityApp(): String {
+    return makeActivityPartsCode(
+        code = """@StrataApp
+        @Component
+        interface AppComponent
+
+        @ActivityEntry(stack = FilterStack::class)
+        class MainActivity : $ACTIVITY_BASE { $START_ROUTE }
+        interface FilterStack : Stack""",
+    )
+}
+
+fun makeEmptyStackActivityErrors(): List<String> {
+    return listOf(
+        COMPILATION_ERROR,
+        "Source1.kt:20: В FilterStack нет экранов: добавь @ScreenEntry(stack = FilterStack::class) или подключи " +
+            "модуль с ними",
     )
 }
 
