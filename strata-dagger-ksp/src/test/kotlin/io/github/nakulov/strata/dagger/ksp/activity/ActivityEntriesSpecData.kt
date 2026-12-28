@@ -1,5 +1,11 @@
 package io.github.nakulov.strata.dagger.ksp.activity
 
+import io.github.nakulov.strata.dagger.ksp.ACTIVITY_BASE
+import io.github.nakulov.strata.dagger.ksp.ACTIVITY_PLACE
+import io.github.nakulov.strata.dagger.ksp.COMPILATION_ERROR
+import io.github.nakulov.strata.dagger.ksp.START_ROUTE
+import io.github.nakulov.strata.dagger.ksp.makeActivityPartsCode
+
 const val FULL_ACTIVITY_CODE = """@file:OptIn(StrataDaggerGeneratedApi::class)
 
 package search
@@ -154,9 +160,6 @@ import search.MainActivityEntryModule
 public object search_MainActivityEntryModule
 """
 
-private const val ACTIVITY_BASE =
-    "InjectedActivity<SearchViewState, NoEvents, NoActions, MainRouter, MainView, MainViewModel>(MainViewModel::class)"
-private const val START_ROUTE = "override val startRoute: Route = SearchRoute"
 private const val CREATE_PARAMS =
     "override fun createParams(intent: Intent): MainParams = MainParams(intent.dataString.orEmpty())"
 
@@ -262,6 +265,25 @@ fun makeGeneratedParams(): String {
             fun provideParams(state: GeneratedState): MainParams = MainParams(state.toString())
         }""",
     )
+}
+
+fun makeForgottenActivity(): String {
+    return makeActivityPartsCode(code = "class MainActivity : $ACTIVITY_BASE { $START_ROUTE }")
+}
+
+fun makeForgottenActivityError(): List<String> {
+    return listOf(
+        COMPILATION_ERROR,
+        "$ACTIVITY_PLACE: Добавь @ActivityEntry классу MainActivity: части Activity создаёт Dagger",
+    )
+}
+
+fun makeBaseActivity(): String {
+    return makeActivityPartsCode(code = "abstract class BaseActivity : $ACTIVITY_BASE")
+}
+
+fun makePlainAndroidActivity(): String {
+    return makeActivityPartsCode(code = "class AboutActivity : android.app.Activity()")
 }
 
 // Компонент стека здесь — сам корень: приложение с @StrataApp этой спеке не нужно.

@@ -6,6 +6,7 @@ import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.withGivens
 import io.github.nakulov.strata.dagger.ksp.SCREEN_CODE
 import io.github.nakulov.strata.dagger.ksp.contract.CONTRACT_LIBRARY_CODE
+import io.github.nakulov.strata.dagger.ksp.fixture.compileAndroid
 import io.github.nakulov.strata.dagger.ksp.fixture.compileEntry
 import io.github.nakulov.strata.dagger.ksp.fixture.compileWithLibrary
 import io.github.nakulov.strata.dagger.ksp.makeCompiled
@@ -207,6 +208,11 @@ class AppGeneratorSpec : BehaviorSpec({
             arg1 = "модуль из @StackModules не найден",
             arg2 = compileEntry(SCREEN_CODE, makeMissingStackModuleApp()),
             arg3 = makeMissingStackModule(),
+        ),
+        case(
+            arg1 = "в стеке Activity нет экранов",
+            arg2 = compileAndroid(SCREEN_CODE, makeEmptyStackActivityApp()),
+            arg3 = makeEmptyStackActivityErrors(),
         ),
     ) { _, compiled, expected ->
         shouldReturnTest(expected) { compiled.outcome }

@@ -45,4 +45,25 @@ class ActivityEntriesSpec : BehaviorSpec({
     shouldReturnTest(expected = makeCompiled(), options = TestOptions(name = "тип данных создаёт другой процессор")) {
         compileAndroid(SCREEN_CODE, makeGeneratedParams()).outcome
     }
+
+    withGivens(
+        nameFn = { case -> "класс без @ActivityEntry: ${case.arg1}" },
+        case(
+            arg1 = "наследник InjectedActivity",
+            arg2 = makeForgottenActivity(),
+            arg3 = makeForgottenActivityError(),
+        ),
+        case(
+            arg1 = "абстрактная база",
+            arg2 = makeBaseActivity(),
+            arg3 = makeCompiled(),
+        ),
+        case(
+            arg1 = "обычная Activity без InjectedActivity",
+            arg2 = makePlainAndroidActivity(),
+            arg3 = makeCompiled(),
+        ),
+    ) { _, code, expected ->
+        shouldReturnTest(expected) { compileAndroid(SCREEN_CODE, code).outcome }
+    }
 })

@@ -264,8 +264,8 @@ PR 16, кнопка «Оплатить»:
   - [x] Задача 10: Activity в `StrataAppModule`
   - [x] Приёмка
 - PR 9: Ошибка в объявлении Activity видна на её строке
-  - [ ] Задача 11: Ошибки объявления Activity
-  - [ ] Приёмка
+  - [x] Задача 11: Ошибки объявления Activity
+  - [x] Приёмка
 - PR 10: `LaunchActivity` магазина собирает Dagger
   - [ ] Задача 12: `LaunchActivity` без ручной сборки
   - [ ] Задача 13: Activity в проверочном проекте пользователя
@@ -5349,7 +5349,7 @@ private fun getParameterName(stack: AppStack): String {
 - Изменить: `strata-dagger/README.md:228,249,349,368` — Activity, маршрут в другую Activity, ошибки
 - Изменить: `strata-dagger/src/commonMain/kotlin/io/github/nakulov/strata/dagger/entry/ScreenEntry.kt:11` — KDoc
 
-- [ ] 1. Падающий тест: шесть ошибок и два случая без ошибки
+- [x] 1. Падающий тест: шесть ошибок и два случая без ошибки
 
 `FindActivityMessagesSpec.kt`:
 ```kotlin
@@ -5575,8 +5575,8 @@ private fun makeCode(
     """
 }
 ```
-- [ ] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests '*FindActivityMessagesSpec*'` — падает на проверке: «нет @ActivityEntry» ждёт `COMPILATION_ERROR` и «Добавь @ActivityEntry классу MainActivity…», получает `[OK]`
-- [ ] 3. Минимальный код: чтение возвращает исход, сообщения — на строке класса
+- [x] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests '*FindActivityMessagesSpec*'` — падает на проверке: «нет @ActivityEntry» ждёт `COMPILATION_ERROR` и «Добавь @ActivityEntry классу MainActivity…», получает `[OK]`
+- [x] 3. Минимальный код: чтение возвращает исход, сообщения — на строке класса
 
 `ActivityReading.kt`:
 ```kotlin
@@ -5795,9 +5795,9 @@ private fun findClasses(container: KSDeclarationContainer): Sequence<KSClassDecl
 -            router = router.expandAlias()
 -                .toTypeName(),
 +        val parts = ActivityParts(
-+            view = readResult(base, name = "createView", activityType),
-+            viewModel = readResult(base, name = "createViewModel", activityType),
-+            router = readResult(base, name = "createRouter", activityType),
++            view = readResult(base, name = "createView", activityType).expandAlias(),
++            viewModel = readResult(base, name = "createViewModel", activityType).expandAlias(),
++            router = readResult(base, name = "createRouter", activityType).expandAlias(),
 +        )
 +        val messages = findActivityMessages(
 +            activity,
@@ -5815,13 +5815,7 @@ private fun findClasses(container: KSDeclarationContainer): Sequence<KSClassDecl
 +        return ActivityReading.Ready(entry = entry)
      }
  
-@@ -61,9 +83,9 @@ internal class ActivityEntryReader {
-     ): KSType {
-         val function = base.getFunction(name, activity)
--        return requireNotNull(function.returnType)
-+        return requireNotNull(function.returnType).expandAlias()
-     }
- 
+@@ -67,8 +98,8 @@ internal class ActivityEntryReader {
      // Тип данных называет сам наследник или его базовый класс: у InjectedActivity он ещё Any.
 -    private fun readParams(activity: KSClassDeclaration, activityType: KSType): KSType {
 +    private fun readParams(activity: KSClassDeclaration): KSType {
@@ -5830,8 +5824,9 @@ private fun findClasses(container: KSDeclarationContainer): Sequence<KSClassDecl
 @@ -71,5 +93,5 @@ internal class ActivityEntryReader {
                  simpleName.asString() == CREATE_PARAMS
              }
--        return requireNotNull(function.asMemberOf(activityType).returnType)
-+        return requireNotNull(function.asMemberOf(activity.asStarProjectedType()).returnType)
+-        val createParams = function.asMemberOf(activityType)
++        val createParams = function.asMemberOf(activity.asStarProjectedType())
+         return requireNotNull(createParams.returnType)
      }
  
 @@ -79,3 +101,24 @@ internal class ActivityEntryReader {
@@ -5977,7 +5972,7 @@ private fun findClasses(container: KSDeclarationContainer): Sequence<KSClassDecl
              val name = stack.simpleName
              "В $name нет экранов: добавь @ScreenEntry(stack = $name::class) или подключи модуль с ними"
 ```
-- [ ] 4. Документация: README и KDoc
+- [x] 4. Документация: README и KDoc
 
 `strata-dagger/README.md`:
 ````diff
@@ -6125,15 +6120,15 @@ private fun findClasses(container: KSDeclarationContainer): Sequence<KSClassDecl
   *
   * Имя модуля — из имени свойства: `searchEntry` → `SearchEntryModule`. В компонент приложения с `@StrataApp` модуль
 ```
-- [ ] 5. Запустить `./gradlew :strata-dagger-ksp:test --tests '*FindActivityMessagesSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 6. Запустить `./gradlew :strata-dagger-ksp:check :strata-dagger:check` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит — тест и код вместе
+- [x] 5. Запустить `./gradlew :strata-dagger-ksp:test --tests '*FindActivityMessagesSpec*'` — `BUILD SUCCESSFUL`
+- [x] 6. Запустить `./gradlew :strata-dagger-ksp:check :strata-dagger:check` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-dagger-ksp:check :strata-dagger:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: каждая ошибка стоит на строке класса или компонента приложения
-- [ ] Крайние случаи обработаны: несколько ошибок показаны сразу; абстрактная база и обычная Activity — без ошибок
-- [ ] Документация: `strata-dagger/README.md`, KDoc `ScreenEntry`
+- [x] Запустить `./gradlew :strata-dagger-ksp:check :strata-dagger:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: каждая ошибка стоит на строке класса или компонента приложения
+- [x] Крайние случаи обработаны: несколько ошибок показаны сразу; абстрактная база и обычная Activity — без ошибок
+- [x] Документация: `strata-dagger/README.md`, KDoc `ScreenEntry`
 
 ## PR 10: `LaunchActivity` магазина собирает Dagger
 **Объём:** `sample/dagger/launch`, `sample/dagger/app-android` — магазин; `strata-dagger-gradle-test` — проект пользователя; 13 файлов

@@ -59,7 +59,7 @@ internal class ScreenEntryProcessor(
         ownDeclarations,
     )
     private val stackModulesEntries = StackModulesEntries(codeGenerator, logger)
-    private val activityEntries = ActivityEntries(codeGenerator)
+    private val activityEntries = ActivityEntries(codeGenerator, logger)
     private val ownScreens = mutableSetOf<IndexedScreen>()
 
     // Полные имена классов из объявлений модуля.

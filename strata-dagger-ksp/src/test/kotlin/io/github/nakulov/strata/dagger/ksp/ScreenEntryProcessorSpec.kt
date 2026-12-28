@@ -4,6 +4,7 @@ import io.github.nakulov.kotestkit.TestOptions
 import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.withGivens
+import io.github.nakulov.strata.dagger.ksp.fixture.compileAndroid
 import io.github.nakulov.strata.dagger.ksp.fixture.compileEntry
 import io.kotest.core.spec.style.BehaviorSpec
 
@@ -113,5 +114,12 @@ class ScreenEntryProcessorSpec : BehaviorSpec({
         ),
     ) { _, entry, expected ->
         shouldReturnTest(expected) { compileEntry(SCREEN_CODE, entry).outcome }
+    }
+
+    shouldReturnTest(
+        expected = makeMissingStackActivityErrors(),
+        options = TestOptions(name = "приложению: стек Activity не найден"),
+    ) {
+        compileAndroid(SCREEN_CODE, makeMissingStackActivity()).outcome
     }
 })
