@@ -1,9 +1,8 @@
-package io.github.nakulov.strata.sample.dagger.payment
+package io.github.nakulov.strata.sample.dagger.payment.activity
 
 import android.content.Intent
 import io.github.nakulov.strata.dagger.entry.ScreenEntry
 import io.github.nakulov.strata.dagger.entry.createActivityRouteEntry
-import io.github.nakulov.strata.sample.dagger.payment.activity.PaymentActivity
 import io.github.nakulov.strata.sample.dagger.payment.activity.router.PaymentIntentFormat
 import io.github.nakulov.strata.sample.dagger.payment.activity.router.PaymentRoute
 

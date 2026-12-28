@@ -1,4 +1,4 @@
-package io.github.nakulov.strata.sample.dagger.payment
+package io.github.nakulov.strata.sample.dagger.payment.activity
 
 import android.content.Context
 import android.content.Intent
