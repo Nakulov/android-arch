@@ -28,6 +28,9 @@ kotlin {
             implementation(libs.compose.ui.test)
             implementation(compose.desktop.currentOs)
         }
+        getByName(/* name = */ "androidHostTest").dependencies {
+            implementation(libs.kotlinx.coroutines.test)
+        }
     }
 }
 
@@ -60,6 +63,12 @@ kover {
                 classes(
                     "io.github.nakulov.strata.dagger.*_*Factory",
                     "io.github.nakulov.strata.dagger.*_*Factory\$*",
+                )
+                // Точка входа Android: Activity создаёт система, а Robolectric в проекте нет. Поиск графа и хранение
+                // частей проверяют GetActivityFactoriesSpec и ActivityFactoriesSpec.
+                classes(
+                    "io.github.nakulov.strata.dagger.activity.InjectedActivity",
+                    "io.github.nakulov.strata.dagger.activity.InjectedActivity\$*",
                 )
             }
         }

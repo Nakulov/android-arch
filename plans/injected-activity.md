@@ -222,7 +222,7 @@ PR 16, кнопка «Оплатить»:
 ## Технические детали
 - Структуры данных и изменения:
   - `ActivityFactories` хранит `Map<String, StackFactory<*>>` — стек по полному имени класса Activity;
-  - `ActivityStackComponent.activities(): Map<Class<*>, ActivityComponentFactory>` — фабрики Activity одного стека, их собирает Dagger через `@IntoMap`;
+  - `ActivityStackComponent.getActivityFactories(): Map<Class<*>, ActivityComponentFactory>` — фабрики Activity одного стека, их собирает Dagger через `@IntoMap`;
   - `RetainedActivity(screens, component)` — ViewModel в хранилище Activity; Router и View создаёт заново на каждый вызов;
   - указатели `ActivityIndex`, `InjectedIndex` и `ModuleIndex.uses` — классы-аннотации в пакете `io.github.nakulov.strata.dagger.index`.
 - Параметры и форматы:
@@ -255,8 +255,8 @@ PR 16, кнопка «Оплатить»:
   - [x] Задача 7: `StackComponent` вместо набора экранов
   - [x] Приёмка
 - PR 6: `InjectedActivity` берёт свои части из `Application`
-  - [ ] Задача 8: Пакет `activity`
-  - [ ] Приёмка
+  - [x] Задача 8: Пакет `activity`
+  - [x] Приёмка
 - PR 7: `@ActivityEntry` создаёт граф Activity
   - [ ] Задача 9: Чтение Activity и созданный граф
   - [ ] Приёмка
@@ -2984,7 +2984,7 @@ public interface StackComponent {
 - Изменить: `strata-dagger/api/android/strata-dagger.api` — порождённый файл
 - Создать в `strata-dagger/src/androidHostTest/kotlin/io/github/nakulov/strata/dagger/activity/`: `ActivityFactoriesSpec.kt`, `ActivityFactoriesSpecData.kt`, `GetActivityFactoriesSpec.kt`, `RetainedActivitySpec.kt`
 
-- [ ] 1. Тест: части прежние у того же владельца, Router и View после поворота новые, порядок закрытия, тексты ошибок
+- [x] 1. Тест: части прежние у того же владельца, Router и View после поворота новые, порядок закрытия, тексты ошибок
 
 `ActivityFactoriesSpec.kt`:
 ```kotlin
@@ -3247,7 +3247,7 @@ class RetainedActivitySpec : BehaviorSpec({
     }
 })
 ```
-- [ ] 2. Минимальный код: пакет `activity` и настройки сборки
+- [x] 2. Минимальный код: пакет `activity` и настройки сборки
 
 `strata-dagger/build.gradle.kts`:
 ```diff
@@ -3718,16 +3718,16 @@ internal class RetainedActivity<V, VM, ROUTER>(
     }
 }
 ```
-- [ ] 3. Запустить `./gradlew :strata-dagger:updateLegacyAbi` — `BUILD SUCCESSFUL`; в `strata-dagger/api/android/strata-dagger.api` добавились девять типов пакета `activity` (все, кроме `GetActivityFactories` и `RetainedActivity`), ничего не удалено
-- [ ] 4. Запустить `./gradlew :strata-dagger:testAndroidHostTest --tests '*ActivityFactoriesSpec*' --tests '*RetainedActivitySpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-dagger:updateLegacyAbi` — `BUILD SUCCESSFUL`; в `strata-dagger/api/android/strata-dagger.api` добавились девять типов пакета `activity` (все, кроме `GetActivityFactories` и `RetainedActivity`), ничего не удалено
+- [x] 4. Запустить `./gradlew :strata-dagger:testAndroidHostTest --tests '*ActivityFactoriesSpec*' --tests '*RetainedActivitySpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: повторный вызов у того же владельца отдаёт прежние части, а Router и View — новые
-- [ ] Крайние случаи обработаны: `Application` без `InjectedApplication`; Activity нет в графе; стек закрывается после частей Activity
-- [ ] Документация: KDoc пакета; README — в PR 9
+- [x] Запустить `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: повторный вызов у того же владельца отдаёт прежние части, а Router и View — новые
+- [x] Крайние случаи обработаны: `Application` без `InjectedApplication`; Activity нет в графе; стек закрывается после частей Activity
+- [x] Документация: KDoc пакета; README — в PR 9
 
 ## PR 7: `@ActivityEntry` создаёт граф Activity
 **Объём:** `strata-dagger-ksp` — пакет `activity`; `strata-dagger` — `ActivityIndex`; 13 файлов
