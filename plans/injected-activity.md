@@ -242,7 +242,7 @@ PR 16, кнопка «Оплатить»:
   - [x] Задача 2: Построитель `activity<R>(intentFunction)`
   - [x] Приёмка
 - PR 2: Маршрут в другую Activity объявляется через Dagger
-  - [ ] Задача 3: Функции `createActivityRouteEntry`
+  - [x] Задача 3: Функции `createActivityRouteEntry`
   - [ ] Задача 4: Процессор читает маршрут в другую Activity
   - [ ] Приёмка
 - PR 3: Модуль записывает свои классы с `@Inject` в указатели
@@ -575,7 +575,7 @@ internal class PlainActivityScreenFactory<R : Route>(
 - Изменить: `strata-dagger/api/android/strata-dagger.api` — порождённый файл
 - Создать: `strata-dagger/src/androidHostTest/kotlin/io/github/nakulov/strata/dagger/entry/CreateActivityRouteEntrySpec.kt` — обе формы
 
-- [ ] 1. Тест: обе формы создают своё объявление
+- [x] 1. Тест: обе формы создают своё объявление
 
 `CreateActivityRouteEntrySpec.kt`:
 ```kotlin
@@ -621,7 +621,7 @@ class CreateActivityRouteEntrySpec : BehaviorSpec({
     }
 })
 ```
-- [ ] 2. Минимальный код: объявления и функции
+- [x] 2. Минимальный код: объявления и функции
 
 `ActivityRouteDeclaration.kt`:
 ```kotlin
@@ -729,10 +729,10 @@ public fun <
     return ResultActivityRouteDeclaration()
 }
 ```
-- [ ] 3. Запустить `./gradlew :strata-dagger:updateLegacyAbi` — `BUILD SUCCESSFUL`; в `strata-dagger/api/android/strata-dagger.api` добавились `ActivityRouteDeclaration`, `CreateActivityRouteEntryKt`, `ResultActivityRouteDeclaration`, ничего не удалено
-- [ ] 4. Запустить `./gradlew :strata-dagger:testAndroidHostTest --tests '*CreateActivityRouteEntrySpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-dagger:updateLegacyAbi` — `BUILD SUCCESSFUL`; в `strata-dagger/api/android/strata-dagger.api` добавились `ActivityRouteDeclaration`, `CreateActivityRouteEntryKt`, `ResultActivityRouteDeclaration`, ничего не удалено
+- [x] 4. Запустить `./gradlew :strata-dagger:testAndroidHostTest --tests '*CreateActivityRouteEntrySpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 4: Процессор читает маршрут в другую Activity
 - Создать: `strata-dagger-ksp/src/main/kotlin/io/github/nakulov/strata/dagger/ksp/entry/ActivityAnswer.kt` — ответ другой Activity

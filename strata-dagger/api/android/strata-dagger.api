@@ -23,11 +23,21 @@ public abstract class io/github/nakulov/strata/dagger/container/InjectedContaine
 public abstract interface annotation class io/github/nakulov/strata/dagger/contract/ContractEntry : java/lang/annotation/Annotation {
 }
 
+public final class io/github/nakulov/strata/dagger/entry/ActivityRouteDeclaration {
+	public static final field $stable I
+	public final fun getIntentFunction ()Lkotlin/jvm/functions/Function2;
+}
+
 public final class io/github/nakulov/strata/dagger/entry/ContainerDeclaration {
 	public static final field $stable I
 	public final fun getParamsFunction ()Lkotlin/jvm/functions/Function1;
 	public final fun getStackBack ()Lio/github/nakulov/strata/navigation/screen/StackBack;
 	public final fun getTransitions ()Lio/github/nakulov/strata/navigation/screen/StrataTransitions;
+}
+
+public final class io/github/nakulov/strata/dagger/entry/CreateActivityRouteEntryKt {
+	public static final fun createActivityRouteEntry ()Lio/github/nakulov/strata/dagger/entry/ResultActivityRouteDeclaration;
+	public static final fun createActivityRouteEntry (Lkotlin/jvm/functions/Function2;)Lio/github/nakulov/strata/dagger/entry/ActivityRouteDeclaration;
 }
 
 public final class io/github/nakulov/strata/dagger/entry/CreateContainerEntryKt {
@@ -87,6 +97,10 @@ public final class io/github/nakulov/strata/dagger/entry/NestedScreenDeclaration
 	public final fun getParamsFunction ()Lkotlin/jvm/functions/Function2;
 	public final fun getPresentation ()Lio/github/nakulov/strata/navigation/screen/Presentation;
 	public final fun getTransitions ()Lio/github/nakulov/strata/navigation/screen/StrataTransitions;
+}
+
+public final class io/github/nakulov/strata/dagger/entry/ResultActivityRouteDeclaration {
+	public static final field $stable I
 }
 
 public final class io/github/nakulov/strata/dagger/entry/ScreenDeclaration {
