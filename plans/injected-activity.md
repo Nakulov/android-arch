@@ -281,8 +281,8 @@ PR 16, кнопка «Оплатить»:
   - [x] Задача 17: `PaymentActivity` и её части
   - [x] Приёмка
 - PR 14: Приложение Android открывает оплату в `PaymentActivity`
-  - [ ] Задача 18: Маршрут в `PaymentActivity` и `PaymentOpener`
-  - [ ] Приёмка
+  - [x] Задача 18: Маршрут в `PaymentActivity` и `PaymentOpener`
+  - [x] Приёмка
 - PR 15: Оплата на desktop открывает окно кассы с заказом
   - [ ] Задача 19: `OpenWindows` в графе и `WindowPaymentOpener`
   - [ ] Приёмка
@@ -7606,7 +7606,7 @@ internal data class PaymentViewState(
 - Изменить: `sample/dagger/app-android/build.gradle.kts:14`, `sample/dagger/app-android/src/main/kotlin/io/github/nakulov/strata/sample/dagger/app/android/AppComponent.kt:5,13` — касса в приложении
 - Создать в `sample/dagger/payment/src/androidHostTest/`: `kotlin/io/github/nakulov/strata/sample/dagger/payment/ActivityPaymentModuleSpec.kt`, `kotlin/io/github/nakulov/strata/sample/dagger/payment/PaymentRouteEntrySpec.kt`, `kotlin/io/github/nakulov/strata/sample/dagger/payment/activity/router/PaymentRouteSpec.kt`, `kotlin/io/github/nakulov/strata/sample/dagger/payment/activity/router/PaymentRouteSpecData.kt`, `resources/payment/payment_route.json`
 
-- [ ] 1. Тест: команда открытия, номер заказа в `Intent`, маршрут в JSON
+- [x] 1. Тест: команда открытия, номер заказа в `Intent`, маршрут в JSON
 
 `ActivityPaymentModuleSpec.kt`:
 ```kotlin
@@ -7714,7 +7714,7 @@ fun makePaymentRouteJson(): Json {
   "orderId": 5
 }
 ```
-- [ ] 2. Минимальный код: модуль API, маршрут, модуль Dagger
+- [x] 2. Минимальный код: модуль API, маршрут, модуль Dagger
 
 `settings.gradle.kts`:
 ```diff
@@ -7878,14 +7878,14 @@ internal val paymentRouteEntry = createActivityRouteEntry<PaymentRoute>(
          OrderStorageModule::class,
          ProductsModule::class,
 ```
-- [ ] 3. Запустить `./gradlew :sample:dagger:payment:testAndroidHostTest` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:dagger:payment:check :sample:dagger:payment-api:check :sample:dagger:app-android:check :sample:dagger:app-android:assembleDebug` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :sample:dagger:payment:testAndroidHostTest` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:dagger:payment:check :sample:dagger:payment-api:check :sample:dagger:app-android:check :sample:dagger:app-android:assembleDebug` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :sample:dagger:payment:check :sample:dagger:payment-api:check :sample:dagger:app-android:check :sample:dagger:app-android:assembleDebug :sample:dagger:app-desktop:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `PaymentOpener` кладёт `PaymentRoute` в стек открывшего экрана
-- [ ] Крайние случаи обработаны: имя маршрута в сохранённом дереве закреплено тестом
+- [x] Запустить `./gradlew :sample:dagger:payment:check :sample:dagger:payment-api:check :sample:dagger:app-android:check :sample:dagger:app-android:assembleDebug :sample:dagger:app-desktop:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `PaymentOpener` кладёт `PaymentRoute` в стек открывшего экрана
+- [x] Крайние случаи обработаны: имя маршрута в сохранённом дереве закреплено тестом
 
 ## PR 15: Оплата на desktop открывает окно кассы с заказом
 **Объём:** `sample/dagger/app-desktop` — окна в графе; 12 файлов, ещё 1 удалён

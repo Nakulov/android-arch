@@ -15,6 +15,10 @@ kotlin {
             implementation(libs.compose.foundation)
             implementation(libs.compose.material3)
         }
+        androidMain.dependencies {
+            // PaymentOpener нужен графу приложения: его отдаёт ActivityPaymentModule.
+            api(projects.sample.dagger.paymentApi)
+        }
         // UI-тесты Compose — только на десктопе: Android host-тестам нужен Robolectric.
         getByName(/* name = */ "desktopTest").dependencies {
             implementation(projects.strataCoreTest)
@@ -26,7 +30,10 @@ kotlin {
             implementation(compose.desktop.currentOs)
         }
         getByName(/* name = */ "androidHostTest").dependencies {
+            implementation(projects.strataNavigationTest)
             implementation(projects.strataScreenTest)
+            implementation(libs.kotestkit.serialization)
+            implementation(libs.kotlinx.serialization.json)
         }
     }
 }
