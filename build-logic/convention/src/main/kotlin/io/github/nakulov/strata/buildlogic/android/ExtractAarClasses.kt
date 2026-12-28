@@ -25,15 +25,17 @@ abstract class ExtractAarClasses : TransformAction<TransformParameters.None> {
     abstract val aar: Provider<FileSystemLocation>
 
     override fun transform(outputs: TransformOutputs) {
-        val aarFile = aar.get().asFile
+        val aarFile = aar.get()
+            .asFile
         val classesFile = outputs.file("${aarFile.nameWithoutExtension}.jar")
         ZipFile(aarFile).use { archive -> extractClasses(archive, classesFile) }
     }
 
     private fun extractClasses(archive: ZipFile, classesFile: File) {
-        archive.getInputStream(archive.getEntry(CLASSES_JAR)).use { input ->
-            classesFile.outputStream()
-                .use { output -> input.copyTo(output) }
-        }
+        archive.getInputStream(archive.getEntry(CLASSES_JAR))
+            .use { input ->
+                classesFile.outputStream()
+                    .use { output -> input.copyTo(output) }
+            }
     }
 }

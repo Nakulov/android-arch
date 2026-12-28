@@ -48,7 +48,7 @@ dependencies {
     androidClasses(projects.strataDagger)
     androidSdkClasses(project(path = ":strata-dagger", configuration = "androidSdkClasses"))
     registerTransform(ExtractAarClasses::class) {
-        from.attribute(ARTIFACT_TYPE_ATTRIBUTE, "aar")
+        from.attribute(ARTIFACT_TYPE_ATTRIBUTE, /* value = */ "aar")
         to.attribute(ARTIFACT_TYPE_ATTRIBUTE, JAR_TYPE)
     }
 }

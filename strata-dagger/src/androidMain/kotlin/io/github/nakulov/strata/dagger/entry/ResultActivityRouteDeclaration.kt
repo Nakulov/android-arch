@@ -6,7 +6,7 @@ import io.github.nakulov.strata.navigation.ResultRoute
 
 /**
  * Объявление маршрута, который открывает другую Activity и ждёт от неё результат. Создаётся функцией
- * [createActivityRouteEntry]. Своих данных у объявления нет: всё нужное называют его типы.
+ * [createActivityRouteEntry]. Своих данных у объявления нет. Всё нужное называют его типы.
  *
  * @param R маршрут
  * @param O тип результата

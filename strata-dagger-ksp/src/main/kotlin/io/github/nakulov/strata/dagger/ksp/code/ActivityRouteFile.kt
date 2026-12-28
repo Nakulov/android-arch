@@ -2,16 +2,10 @@ package io.github.nakulov.strata.dagger.ksp.code
 
 import com.squareup.kotlinpoet.AnnotationSpec
 import com.squareup.kotlinpoet.FileSpec
-import com.squareup.kotlinpoet.FunSpec
-import com.squareup.kotlinpoet.KModifier
-import com.squareup.kotlinpoet.ParameterizedTypeName.Companion.parameterizedBy
-import com.squareup.kotlinpoet.STAR
 import com.squareup.kotlinpoet.TypeSpec
 import com.squareup.kotlinpoet.joinToCode
 import dagger.Module
-import dagger.Provides
 import dagger.Subcomponent
-import dagger.multibindings.IntoSet
 import io.github.nakulov.strata.dagger.ksp.entry.ActivityAnswer
 import io.github.nakulov.strata.dagger.ksp.entry.ActivityRouteModel
 
@@ -46,7 +40,7 @@ internal fun createActivityRouteFile(entry: ActivityRouteModel, names: EntryName
 }
 
 private fun createPlainBindings(entry: ActivityRouteModel, names: EntryNames): TypeSpec {
-    val provideFactory = createProvider()
+    val provideFactory = createFactoryProvider()
         .addStatement(
             format = "return·%M<%T>(%M.intentFunction)",
             StrataNames.activity,
@@ -71,7 +65,7 @@ private fun createAnswerBindings(
     val module = AnnotationSpec.builder(Module::class)
         .addMember(format = EntryNames.SUBCOMPONENTS_FORMAT, names.component)
         .build()
-    val provideFactory = createProvider()
+    val provideFactory = createFactoryProvider()
         .addParameter(EntryNames.COMPONENTS, names.componentFactory)
         .addStatement(
             format = "return·%M<%T,·%T>(${EntryNames.COMPONENTS}.${EntryNames.CREATE}().$CONTRACT())",
@@ -85,27 +79,6 @@ private fun createAnswerBindings(
         module,
         provideFactory,
     )
-}
-
-private fun createProvider(): FunSpec.Builder {
-    val screenFactory = StrataNames.screenFactory
-        .parameterizedBy(STAR)
-    return FunSpec.builder(name = "provideFactory")
-        .addAnnotation(Provides::class)
-        .addAnnotation(IntoSet::class)
-        .returns(screenFactory)
-}
-
-private fun createBindingsObject(
-    names: EntryNames,
-    module: AnnotationSpec,
-    provideFactory: FunSpec,
-): TypeSpec {
-    return TypeSpec.objectBuilder(names.bindings)
-        .addModifiers(KModifier.INTERNAL)
-        .addAnnotation(module)
-        .addFunction(provideFactory)
-        .build()
 }
 
 private fun createContractComponent(

@@ -35,7 +35,7 @@ internal class ActivityRouteReader {
             .map { argument -> requireNotNull(argument.type).resolve() }
         val answer = findAnswer(types.drop(n = 1))
         val messages = findPlaceMessages(property, stack) +
-            listOf(UNUSED_MODULES).filter { _ -> answer == null && modules.isNotEmpty() }
+            listOfNotNull(UNUSED_MODULES.takeIf { _ -> answer == null && modules.isNotEmpty() })
         if (messages.isNotEmpty()) return EntryReading.Rejected(messages = messages)
         val route = types.first()
             .expandAlias()
