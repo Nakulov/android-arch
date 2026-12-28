@@ -25,6 +25,7 @@ import io.github.nakulov.strata.dagger.ksp.entry.ScreenEntryReader
 import io.github.nakulov.strata.dagger.ksp.index.IndexedModules
 import io.github.nakulov.strata.dagger.ksp.index.IndexedScreen
 import io.github.nakulov.strata.dagger.ksp.injected.OwnInjectedClasses
+import io.github.nakulov.strata.dagger.ksp.injected.UnusedClasses
 import io.github.nakulov.strata.dagger.ksp.route.RouteEntry
 import io.github.nakulov.strata.dagger.ksp.stack.StackModulesEntries
 import io.github.nakulov.strata.dagger.ksp.symbol.StrataTypes
@@ -41,10 +42,12 @@ internal class ScreenEntryProcessor(
 ) : SymbolProcessor {
 
     private val reader = ScreenEntryReader()
+    private val unusedClasses = UnusedClasses(logger)
     private val appGenerator = AppGenerator(
-        codeGenerator,
-        logger,
-        options,
+        codeGenerator = codeGenerator,
+        logger = logger,
+        options = options,
+        unusedClasses = unusedClasses,
     )
     private val ownDeclarations = OwnDeclarations(logger)
     private val ownInjectedClasses = OwnInjectedClasses(codeGenerator)
@@ -79,7 +82,7 @@ internal class ScreenEntryProcessor(
             unresolvedStacks.associateWith { _ -> UNRESOLVED_STACK }
         ownDeclarations.updateDuplicates(resolver)
         ownInjectedClasses.update(resolver)
-        appGenerator.updateChecked(resolver)
+        unusedClasses.updateApp(resolver)
         val apps = resolver.getSymbolsWithAnnotation(STRATA_APP)
             .filterIsInstance<KSClassDeclaration>()
             .toList()
@@ -100,7 +103,13 @@ internal class ScreenEntryProcessor(
     override fun finish() {
         ownDeclarations.reportDuplicates()
         blockingEntries.forEach { (entry, message) -> logger.error(message, entry) }
-        appGenerator.reportUnused(getOwnModules())
+        val own = getOwnModules()
+        unusedClasses.report(own.injected, own.used)
+    }
+
+    // Вместо finish, когда ошибка уже есть: остальные ошибки модуля показываем за ту же сборку.
+    override fun onError() {
+        ownDeclarations.reportDuplicates()
     }
 
     private fun getOwnModules(): IndexedModules {
@@ -110,11 +119,6 @@ internal class ScreenEntryProcessor(
             injected = ownInjectedClasses.classes,
             used = usedClasses,
         )
-    }
-
-    // Вместо finish, когда ошибка уже есть: остальные ошибки модуля показываем за ту же сборку.
-    override fun onError() {
-        ownDeclarations.reportDuplicates()
     }
 
     // Создаёт код экранов этого прохода.

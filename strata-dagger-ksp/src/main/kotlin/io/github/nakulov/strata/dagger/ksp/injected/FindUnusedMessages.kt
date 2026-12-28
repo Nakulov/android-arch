@@ -15,6 +15,7 @@ internal fun findUnusedMessages(injected: Set<InjectedClass>, used: Set<String>)
 private fun createMessage(injectedClass: InjectedClass): String {
     val name = injectedClass.name
         .substringAfterLast(delimiter = ".")
-    val advice = if (injectedClass.viewModel.isEmpty()) "@ScreenEntry или @ActivityEntry" else "@ScreenEntry"
+    val viewModel = injectedClass.viewModel
+    val advice = if (viewModel.isEmpty()) "@ScreenEntry или @ActivityEntry" else "@ScreenEntry"
     return "$name никто не использует: добавь $advice. Если это базовый класс, убери @Inject"
 }

@@ -72,22 +72,35 @@ internal class UserProject(
     }
 
     // Собирает проект, который не должен собраться. Возвращает только ошибки процессора Strata, их отличает text: рядом
-    // Dagger пишет свои — о том, что StrataAppModule не создан. Путь папки убран: она у каждого запуска своя.
+    // Dagger пишет свои — о том, что StrataAppModule не создан.
     fun findStrataErrors(arguments: List<String>, text: String): List<String> {
         val result = createRunner(arguments).buildAndFail()
-        return result.output
-            .lines()
-            .filter { line -> line.startsWith(ERROR_PREFIX) && text in line }
-            .map { line -> line.substringAfterLast(SOURCES_DIR) }
+        return findMessages(
+            result,
+            ERROR_PREFIX,
+            text,
+        )
     }
 
-    // Собирает проект и возвращает предупреждения о классах, которые никто не использует. Путь папки убран: она у
-    // каждого запуска своя.
+    // Собирает проект и возвращает предупреждения о классах, которые никто не использует.
     fun findUnusedWarnings(arguments: List<String>): List<String> {
         val result = createRunner(arguments).build()
+        return findMessages(
+            result,
+            WARNING_PREFIX,
+            UNUSED_TEXT,
+        )
+    }
+
+    // Путь папки убран: она у каждого запуска своя.
+    private fun findMessages(
+        result: BuildResult,
+        prefix: String,
+        text: String,
+    ): List<String> {
         return result.output
             .lines()
-            .filter { line -> line.startsWith(WARNING_PREFIX) && UNUSED_TEXT in line }
+            .filter { line -> line.startsWith(prefix) && text in line }
             .map { line -> line.substringAfterLast(SOURCES_DIR) }
     }
 

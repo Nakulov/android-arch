@@ -10,6 +10,7 @@ const val SEARCH_ROUTE = "SearchRoute"
 const val FILTER_ROUTE = "FilterRoute"
 const val RECENT_ROUTE = "RecentRoute"
 private const val SUCCESS = "SUCCESS"
+private const val BASE_CLASS = "Если это базовый класс, убери @Inject"
 private const val SEARCH_SOURCES = "search/src/commonMain/kotlin/user/search"
 private const val FILTER_ENTRY_PATH = "$SEARCH_SOURCES/FilterEntry.kt"
 private const val FILTER_ROUTE_PATH = "$SEARCH_SOURCES/filter/router/FilterRoute.kt"
@@ -324,7 +325,7 @@ fun makeDeletedScreen(): Map<String, String?> {
 fun makeUnusedViewModel(): List<String> {
     return listOf(
         "$APP_COMPONENT_PLACE: FilterViewModel никто не использует: добавь @ScreenEntry или @ActivityEntry. " +
-            "Если это базовый класс, убери @Inject",
+            BASE_CLASS,
     )
 }
 
@@ -368,10 +369,7 @@ fun makeReturnedHomeEntry(): Map<String, String?> {
 
 // О ViewModel забытого контейнера второго предупреждения нет: причина у них одна.
 fun makeUnusedContainer(): List<String> {
-    return listOf(
-        "$APP_COMPONENT_PLACE: HomeScreen никто не использует: добавь @ScreenEntry. Если это базовый класс, " +
-            "убери @Inject",
-    )
+    return listOf(element = "$APP_COMPONENT_PLACE: HomeScreen никто не использует: добавь @ScreenEntry. $BASE_CLASS")
 }
 
 fun makeReplacedContract(): Map<String, String?> {
