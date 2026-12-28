@@ -21,4 +21,10 @@ kotlin {
 dependencies {
     implementation(project(path = ":home"))
     implementation(project(path = ":search"))
+    testImplementation(libs.kotestkit)
 }
+
+tasks.withType<Test>()
+    .configureEach {
+        useJUnitPlatform()
+    }

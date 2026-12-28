@@ -274,7 +274,7 @@ PR 16, кнопка «Оплатить»:
   - [x] Задача 14: `createPaymentStartRoute`
   - [x] Приёмка
 - PR 12: Код Android с плагином видит всё, что видел без него
-  - [ ] Задача 15: Android-тест видит `internal`-классы своего модуля
+  - [x] Задача 15: Android-тест видит `internal`-классы своего модуля
   - [ ] Задача 16: Код Android видит функции верхнего уровня из библиотек
   - [ ] Приёмка
 - PR 13: `PaymentActivity` — касса одного заказа
@@ -6745,7 +6745,7 @@ fun createPaymentStartRoute(orderId: Long): Route {
 - Изменить: `strata-dagger-gradle-test/project/app-android/src/main/kotlin/user/app/AppComponent.kt:9` — `internal`
 - Изменить: `strata-dagger-gradle-test/src/test/kotlin/io/github/nakulov/strata/dagger/gradle/test/UserProjectSpec.kt:20`, `strata-dagger-gradle-test/src/test/kotlin/io/github/nakulov/strata/dagger/gradle/test/UserProjectSpecData.kt:228,242` — запускает эти тесты
 
-- [ ] 1. Падающий тест: Android-тесты проекта пользователя обращаются к `internal`-классам своих модулей
+- [x] 1. Падающий тест: Android-тесты проекта пользователя обращаются к `internal`-классам своих модулей
 
 `AppInternalsSpec.kt`:
 ```kotlin
@@ -6859,8 +6859,8 @@ class HomeInternalsSpec : BehaviorSpec({
          androidModules = listOf(
              "CreateHistoryContractModule::class,",
 ```
-- [ ] 2. Запустить `./gradlew :strata-dagger-gradle-test:test --tests '*UserProjectSpec*'` — падает: сборка проекта пользователя остановлена на `Execution failed for task ':home:compileAndroidHostTest'`, `Cannot access 'class HomeView : …': it is internal in file`. Сам `UserProjectSpec` компилируется: не проходит его проверка сборки
-- [ ] 3. Минимальный код: классы своего модуля — в `friendPaths`, со своим тестом
+- [x] 2. Запустить `./gradlew :strata-dagger-gradle-test:test --tests '*UserProjectSpec*'` — падает: сборка проекта пользователя остановлена на `Execution failed for task ':home:compileAndroidHostTest'`, `Cannot access 'class HomeView : …': it is internal in file`. Сам `UserProjectSpec` компилируется: не проходит его проверка сборки
+- [x] 3. Минимальный код: классы своего модуля — в `friendPaths`, со своим тестом
 
 `OwnClassesSpec.kt`:
 ```kotlin
@@ -6986,9 +6986,9 @@ internal fun Project.showOwnInternals(compileTaskName: String) {
              } else {
                  addAppPluginMissingArgument(project, compilation.processorTaskName)
 ```
-- [ ] 4. Запустить `./gradlew :strata-dagger-gradle:test --tests '*OwnClassesSpec*' :strata-dagger-gradle-test:test --tests '*UserProjectSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-dagger-gradle:check :strata-dagger-gradle-test:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :strata-dagger-gradle:test --tests '*OwnClassesSpec*' :strata-dagger-gradle-test:test --tests '*UserProjectSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-dagger-gradle:check :strata-dagger-gradle-test:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 16: Код Android видит функции верхнего уровня из библиотек
 - Создать: `strata-dagger-gradle/src/main/kotlin/io/github/nakulov/strata/dagger/gradle/classpath/ShowTopLevelFunctions.kt` — вход: `Project.showTopLevelFunctions(configurationName, compileTaskName)`

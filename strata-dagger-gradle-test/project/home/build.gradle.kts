@@ -1,3 +1,5 @@
+import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget
+
 plugins {
     id(/* id = */ "org.jetbrains.kotlin.multiplatform")
     id(/* id = */ "com.android.kotlin.multiplatform.library")
@@ -7,6 +9,8 @@ plugins {
 }
 
 kotlin {
+    targets.withType<KotlinMultiplatformAndroidLibraryTarget>()
+        .configureEach { withHostTest {} }
     sourceSets {
         commonMain.dependencies {
             implementation(project(path = ":shared"))
@@ -14,5 +18,13 @@ kotlin {
             implementation(project(path = ":search-api"))
             implementation(project(path = ":history-api"))
         }
+        getByName(/* name = */ "androidHostTest").dependencies {
+            implementation(libs.kotestkit)
+        }
     }
 }
+
+tasks.withType<Test>()
+    .configureEach {
+        useJUnitPlatform()
+    }

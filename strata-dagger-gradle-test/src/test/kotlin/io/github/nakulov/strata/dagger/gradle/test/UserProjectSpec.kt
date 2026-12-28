@@ -19,6 +19,7 @@ class UserProjectSpec : BehaviorSpec({
         nameFn = { case -> case.arg1 },
         // Одна сборка на все приложения: модули собираются один раз. Android-приложение падает с Duplicate class,
         // если модули создали один и тот же класс, а тест search — если граф в тесте не видит зависимостей history.
+        // Android-тесты home и приложения не скомпилируются, если не видят internal-классы своего модуля.
         case(
             arg1 = "приложения и тест модуля экранов",
             arg2 = project,
