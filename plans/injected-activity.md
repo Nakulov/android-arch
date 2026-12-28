@@ -275,8 +275,8 @@ PR 16, кнопка «Оплатить»:
   - [x] Приёмка
 - PR 12: Код Android с плагином видит всё, что видел без него
   - [x] Задача 15: Android-тест видит `internal`-классы своего модуля
-  - [ ] Задача 16: Код Android видит функции верхнего уровня из библиотек
-  - [ ] Приёмка
+  - [x] Задача 16: Код Android видит функции верхнего уровня из библиотек
+  - [x] Приёмка
 - PR 13: `PaymentActivity` — касса одного заказа
   - [ ] Задача 17: `PaymentActivity` и её части
   - [ ] Приёмка
@@ -6998,7 +6998,7 @@ internal fun Project.showOwnInternals(compileTaskName: String) {
 - Создать: `strata-dagger-gradle-test/project/home/src/androidHostTest/kotlin/user/home/HomeLibrariesSpec.kt` — то же в тесте модуля
 - Изменить: `strata-dagger-gradle-test/src/test/kotlin/io/github/nakulov/strata/dagger/gradle/test/UserProjectSpec.kt:20` — пояснение
 
-- [ ] 1. Падающий тест: приложение и Android-тест вызывают `createRoute()` из `strata-navigation`
+- [x] 1. Падающий тест: приложение и Android-тест вызывают `createRoute()` из `strata-navigation`
 
 `CreateStartRoute.kt`:
 ```kotlin
@@ -7061,8 +7061,8 @@ class HomeLibrariesSpec : BehaviorSpec({
          case(
              arg1 = "приложения и тест модуля экранов",
 ```
-- [ ] 2. Запустить `./gradlew :strata-dagger-gradle-test:test --tests '*UserProjectSpec*'` — падает: сборка проекта пользователя остановлена на `Unresolved reference 'createRoute'` в `:home:compileAndroidHostTest` и `:app-android:compileDebugKotlin`
-- [ ] 3. Минимальный код: рядом с вариантом для запуска — вариант для сборки
+- [x] 2. Запустить `./gradlew :strata-dagger-gradle-test:test --tests '*UserProjectSpec*'` — падает: сборка проекта пользователя остановлена на `Unresolved reference 'createRoute'` в `:home:compileAndroidHostTest` и `:app-android:compileDebugKotlin`
+- [x] 3. Минимальный код: рядом с вариантом для запуска — вариант для сборки
 
 `ShowTopLevelFunctions.kt`:
 ```kotlin
@@ -7132,14 +7132,14 @@ private fun Project.findApiClasses(configurationName: String): FileCollection {
                  project.showOwnInternals(compilation.compileTaskName)
              } else {
 ```
-- [ ] 4. Запустить `./gradlew :strata-dagger-gradle-test:test --tests '*UserProjectSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-dagger-gradle:check :strata-dagger-gradle-test:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :strata-dagger-gradle-test:test --tests '*UserProjectSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-dagger-gradle:check :strata-dagger-gradle-test:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-dagger-gradle:check :strata-dagger-gradle-test:check :sample:dagger:app-android:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: проект пользователя с плагином собирает Android-тесты с `internal`-классами
-- [ ] Крайние случаи обработаны: папка `build-cache` и соседний модуль `search-api` — не свои классы
+- [x] Запустить `./gradlew :strata-dagger-gradle:check :strata-dagger-gradle-test:check :sample:dagger:app-android:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: проект пользователя с плагином собирает Android-тесты с `internal`-классами
+- [x] Крайние случаи обработаны: папка `build-cache` и соседний модуль `search-api` — не свои классы
 
 ## PR 13: `PaymentActivity` — касса одного заказа
 **Объём:** `sample/dagger/payment` — пакет `activity`; 18 файлов

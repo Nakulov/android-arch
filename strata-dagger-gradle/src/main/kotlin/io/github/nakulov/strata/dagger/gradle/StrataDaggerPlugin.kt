@@ -4,6 +4,7 @@ import com.google.devtools.ksp.gradle.KspAATask
 import io.github.nakulov.strata.dagger.gradle.artifact.StrataArtifacts
 import io.github.nakulov.strata.dagger.gradle.classpath.showOwnInternals
 import io.github.nakulov.strata.dagger.gradle.classpath.showRuntimeDependencies
+import io.github.nakulov.strata.dagger.gradle.classpath.showTopLevelFunctions
 import io.github.nakulov.strata.dagger.gradle.module.KotlinModule
 import io.github.nakulov.strata.dagger.gradle.module.onKotlinModule
 import io.github.nakulov.strata.dagger.gradle.processor.AppPluginMissingArgument
@@ -57,6 +58,7 @@ public class StrataDaggerPlugin : Plugin<Project> {
         module.onCompilation { compilation ->
             if (compilation.isTest) {
                 project.showRuntimeDependencies(compilation.classpathName)
+                project.showTopLevelFunctions(compilation.classpathName, compilation.compileTaskName)
                 project.showOwnInternals(compilation.compileTaskName)
             } else {
                 addAppPluginMissingArgument(project, compilation.processorTaskName)
