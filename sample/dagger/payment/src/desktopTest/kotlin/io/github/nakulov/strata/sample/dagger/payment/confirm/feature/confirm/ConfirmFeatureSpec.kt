@@ -39,7 +39,7 @@ class ConfirmFeatureSpec : BehaviorSpec({
         justRun { pay(any()) }
     }
     val actor = ConfirmActor(
-        ConfirmParams(orderId = KETTLE_ORDER_ID),
+        ConfirmParams(orderId = KETTLE_ORDER_ID, isOpenedFromList = true),
         storage,
         session,
     )

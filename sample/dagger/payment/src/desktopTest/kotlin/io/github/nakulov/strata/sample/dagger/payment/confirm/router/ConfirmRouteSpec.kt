@@ -5,7 +5,7 @@ import io.github.nakulov.strata.navigation.Route
 import io.kotest.core.spec.style.BehaviorSpec
 
 class ConfirmRouteSpec : BehaviorSpec({
-    val route = ConfirmRoute(orderId = 2)
+    val route = ConfirmRoute(orderId = 2, isOpenedFromList = true)
 
     // Маршрут лежит в сохранённом дереве: смена имени сбросила бы начатую оплату.
     withJson(json = makeConfirmRouteJson()) {

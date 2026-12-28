@@ -271,8 +271,8 @@ PR 16, кнопка «Оплатить»:
   - [x] Задача 13: Activity в проверочном проекте пользователя
   - [x] Приёмка
 - PR 11: Касса начинается с выбранного заказа
-  - [ ] Задача 14: `createPaymentStartRoute`
-  - [ ] Приёмка
+  - [x] Задача 14: `createPaymentStartRoute`
+  - [x] Приёмка
 - PR 12: Код Android с плагином видит всё, что видел без него
   - [ ] Задача 15: Android-тест видит `internal`-классы своего модуля
   - [ ] Задача 16: Код Android видит функции верхнего уровня из библиотек
@@ -6501,7 +6501,7 @@ class LaunchViewModel
 
 Меняется конструктор маршрута, старый тест не компилируется — порядок как у нового кода.
 
-- [ ] 1. Тест: касса с заказа — без «Назад», из списка — с ним
+- [x] 1. Тест: касса с заказа — без «Назад», из списка — с ним
 
 `CreatePaymentStartRouteSpec.kt`:
 ```kotlin
@@ -6605,7 +6605,7 @@ class CreatePaymentStartRouteSpec : BehaviorSpec({
 +  "isOpenedFromList": true
  }
 ```
-- [ ] 2. Минимальный код: признак в маршруте, кнопка по признаку
+- [x] 2. Минимальный код: признак в маршруте, кнопка по признаку
 
 `CreatePaymentStartRoute.kt`:
 ```kotlin
@@ -6721,14 +6721,14 @@ fun createPaymentStartRoute(orderId: Long): Route {
 +    }
  }
 ```
-- [ ] 3. Запустить `./gradlew :sample:dagger:payment:desktopTest` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:dagger:payment:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :sample:dagger:payment:desktopTest` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:dagger:payment:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :sample:dagger:payment:check :sample:dagger:app-desktop:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: первый экран кассы — подтверждение выбранного заказа
-- [ ] Крайние случаи обработаны: на первом экране нет «Назад», после списка — есть
+- [x] Запустить `./gradlew :sample:dagger:payment:check :sample:dagger:app-desktop:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: первый экран кассы — подтверждение выбранного заказа
+- [x] Крайние случаи обработаны: на первом экране нет «Назад», после списка — есть
 
 ## PR 12: Код Android с плагином видит всё, что видел без него
 **Объём:** `strata-dagger-gradle` — путь компиляции Android; `strata-dagger-gradle-test` — проект пользователя; 19 файлов

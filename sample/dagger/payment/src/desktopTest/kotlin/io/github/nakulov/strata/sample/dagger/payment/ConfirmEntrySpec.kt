@@ -49,7 +49,7 @@ class ConfirmEntrySpec : BehaviorSpec({
     // Мок без заглушек: предупреждение держателя роняет тест.
     val holder = testNavigationHolder(
         Screens(component.screens()),
-        ConfirmRoute(orderId = KETTLE_ORDER_ID),
+        createPaymentStartRoute(KETTLE_ORDER_ID),
         mockk<StrataNavigationLogger>(),
     )
 
@@ -73,11 +73,25 @@ class ConfirmEntrySpec : BehaviorSpec({
         }
     }
 
-    given(name = "поверх открыт другой заказ, затем — «Назад»") {
+    given(name = "касса начата с заказа") {
         `when` {
             runComposeUiTest {
                 setContent { StrataNavHost(holder) }
-                runOnIdle { holder.execute(NavigationCommand.Push(route = ConfirmRoute(orderId = MUG_ORDER_ID))) }
+                waitForIdle()
+                then {
+                    onNodeWithText(KETTLE_TEXT).assertExists()
+                    onNodeWithText(BACK_TEXT).assertDoesNotExist()
+                }
+            }
+        }
+    }
+
+    given(name = "поверх открыт другой заказ, затем — «Назад»") {
+        val route = ConfirmRoute(orderId = MUG_ORDER_ID, isOpenedFromList = true)
+        `when` {
+            runComposeUiTest {
+                setContent { StrataNavHost(holder) }
+                runOnIdle { holder.execute(NavigationCommand.Push(route = route)) }
                 waitForIdle()
                 onNodeWithText(MUG_TEXT).assertExists()
                 onNodeWithText(BACK_TEXT).performClick()
@@ -98,8 +112,8 @@ class ConfirmEntrySpec : BehaviorSpec({
                 orders.value = emptyList()
                 waitForIdle()
                 then {
+                    onNodeWithText(SESSION_TEXT).assertExists()
                     onNodeWithText(PAY_TEXT).assertDoesNotExist()
-                    onNodeWithText(BACK_TEXT).assertExists()
                 }
             }
         }

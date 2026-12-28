@@ -5,5 +5,6 @@ import io.github.nakulov.strata.screen.view.ViewState
 
 internal data class ConfirmViewState(
     val sessionId: Long,
+    val isBackShown: Boolean,
     val order: OrderModel? = null,
 ) : ViewState
