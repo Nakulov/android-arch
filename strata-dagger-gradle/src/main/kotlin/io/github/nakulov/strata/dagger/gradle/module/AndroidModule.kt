@@ -43,7 +43,7 @@ internal class AndroidModule(
         return ModuleCompilation(
             classpathName = configuration.name,
             // compileDebugKotlin, compileDebugUnitTestKotlin; у KSP — kspDebugKotlin, kspDebugUnitTestKotlin.
-            compileTaskName = component.computeTaskName(action = "compile", TASK_SUBJECT),
+            compileTaskName = component.computeTaskName(KotlinModule.COMPILE, TASK_SUBJECT),
             processorTaskName = component.computeTaskName(KotlinModule.KSP, TASK_SUBJECT),
             isTest = isTest,
         )
