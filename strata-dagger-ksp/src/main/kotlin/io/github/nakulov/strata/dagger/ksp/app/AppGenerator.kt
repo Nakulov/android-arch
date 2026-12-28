@@ -86,7 +86,7 @@ internal class AppGenerator(
                     resolver = resolver,
                     packageName = packageName,
                     apps = samePackage,
-                    stacks = stacks,
+                    modules = all,
                 )
                 errors.forEach { error -> logger.error(error, samePackage.last()) }
                 if (errors.isEmpty() && messages.isEmpty()) {
@@ -127,20 +127,27 @@ internal class AppGenerator(
         resolver: Resolver,
         packageName: String,
         apps: List<KSClassDeclaration>,
-        stacks: List<AppStack>,
+        modules: IndexedModules,
     ): List<String> {
         val existing = resolver.getClassDeclarationByName(name = "$packageName.${StrataNames.APP_MODULE}")
         return if (existing != null || apps.size > 1) {
             listOf(APP_MODULE_EXISTS)
         } else {
-            findEmptyStackMessages(apps.first(), stacks)
+            findEmptyStackMessages(apps.first(), modules)
         }
     }
 
-    private fun findEmptyStackMessages(app: KSClassDeclaration, stacks: List<AppStack>): List<String> {
-        val known = stacks.map { stack -> stack.stack }
-            .toSet()
-        return findEmptyStacks(app, known).map { stack ->
+    // Стек просит сам компонент или Activity: ей нужен экран для startRoute.
+    private fun findEmptyStackMessages(app: KSClassDeclaration, modules: IndexedModules): List<String> {
+        val known = modules.routeEntries
+            .map { routeEntry -> routeEntry.stack }
+            .toSet() + StrataNames.mainStack
+        val activityStacks = modules.activities
+            .map { activity -> activity.stack }
+            .filterNot { stack -> stack in known }
+            .sorted()
+        val emptyStacks = (findEmptyStacks(app, known) + activityStacks).distinct()
+        return emptyStacks.map { stack ->
             val name = stack.simpleName
             "В $name нет экранов: добавь @ScreenEntry(stack = $name::class) или подключи модуль с ними"
         }

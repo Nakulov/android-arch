@@ -1,8 +1,11 @@
 package io.github.nakulov.strata.dagger.ksp.activity
 
+import com.google.devtools.ksp.getAllSuperTypes
+import com.google.devtools.ksp.isAbstract
 import com.google.devtools.ksp.symbol.KSClassDeclaration
 import com.google.devtools.ksp.symbol.KSType
 import com.squareup.kotlinpoet.ANY
+import com.squareup.kotlinpoet.ClassName
 import com.squareup.kotlinpoet.TypeName
 import com.squareup.kotlinpoet.UNIT
 import com.squareup.kotlinpoet.ksp.toClassName
@@ -22,56 +25,65 @@ private const val CREATE_PARAMS = "createParams"
 // параметры типа промежуточных базовых классов подставляет сам KSP.
 internal class ActivityEntryReader {
 
-    // null — один из типов ещё не найден.
-    fun read(activity: KSClassDeclaration): ActivityEntryModel? {
+    fun read(activity: KSClassDeclaration): ActivityReading {
+        val simpleName = activity.simpleName
+        val name = simpleName.asString()
+        val base = activity.findSuperClass(StrataTypes.INJECTED_ACTIVITY)
+        return when {
+            activity.getAllSuperTypes().any { type -> type.isUnresolved() } -> ActivityReading.Unresolved
+
+            base == null -> reject(message = "@ActivityEntry ставится на Activity: унаследуй $name от InjectedActivity")
+
+            activity.isAbstract() ->
+                reject(message = "@ActivityEntry ставится на саму Activity, а не на базовый класс: убери её с $name")
+
+            else -> readParts(activity, base)
+        }
+    }
+
+    private fun reject(message: String): ActivityReading {
+        return ActivityReading.Rejected(messages = listOf(message))
+    }
+
+    private fun readParts(activity: KSClassDeclaration, base: KSClassDeclaration): ActivityReading {
         val annotation = requireNotNull(activity.findAnnotation(StrataTypes.ACTIVITY_ENTRY))
         val modules = annotation.readClasses(name = "modules")
         val stack = annotation.getArgument(name = "stack") as? KSType
-        val base = activity.findSuperClass(StrataTypes.INJECTED_ACTIVITY)
-        if (modules == null || stack == null || base == null) return null
+        val params = readParams(activity)
+        val isUnresolved = listOfNotNull(stack, params).any { type -> type.isUnresolved() }
+        if (modules == null || stack == null || isUnresolved) return ActivityReading.Unresolved
+        val stackClass = stack.expandAlias()
+            .declaration as KSClassDeclaration
         val activityType = activity.asStarProjectedType()
-        val (view, viewModel, router) = listOf(
-            "createView",
-            "createViewModel",
-            "createRouter",
-        ).map { name ->
-            readResult(
-                base,
-                name,
-                activityType,
-            )
-        }
-        val params = readParams(activity, activityType)
-        val types = listOf(
-            stack,
-            view,
-            viewModel,
-            router,
-            params,
+        val parts = ActivityParts(
+            view = readResult(base, name = "createView", activityType).expandAlias(),
+            viewModel = readResult(base, name = "createViewModel", activityType).expandAlias(),
+            router = readResult(base, name = "createRouter", activityType).expandAlias(),
         )
-        if (types.any { type -> type.isUnresolved() }) return null
-        return ActivityEntryModel(
-            activity = activity.toClassName(),
-            stack = stack.expandAlias()
-                .toClassName(),
-            view = view.toTypeName(),
-            viewModel = viewModel.expandAlias()
-                .toClassName(),
-            router = router.expandAlias()
-                .toTypeName(),
+        val messages = findActivityMessages(
+            activity,
+            stackClass,
+            parts,
+        )
+        if (messages.isNotEmpty()) return ActivityReading.Rejected(messages = messages)
+        val entry = createModel(
+            activity = activity,
+            stack = stackClass.toClassName(),
+            parts = parts,
             modules = modules,
             params = findParamsName(params),
         )
+        return ActivityReading.Ready(entry = entry)
     }
 
     // Тип данных называет сам наследник или его базовый класс: у InjectedActivity он ещё Any.
-    private fun readParams(activity: KSClassDeclaration, activityType: KSType): KSType {
+    private fun readParams(activity: KSClassDeclaration): KSType {
         val function = activity.getAllFunctions()
             .first { function ->
                 val simpleName = function.simpleName
                 simpleName.asString() == CREATE_PARAMS
             }
-        val createParams = function.asMemberOf(activityType)
+        val createParams = function.asMemberOf(activity.asStarProjectedType())
         return requireNotNull(createParams.returnType)
     }
 
@@ -79,5 +91,26 @@ internal class ActivityEntryReader {
         return params.expandAlias()
             .toTypeName()
             .takeIf { type -> type != UNIT && type != ANY }
+    }
+
+    private fun createModel(
+        activity: KSClassDeclaration,
+        stack: ClassName,
+        parts: ActivityParts,
+        modules: List<ClassName>,
+        params: TypeName?,
+    ): ActivityEntryModel {
+        return ActivityEntryModel(
+            activity = activity.toClassName(),
+            stack = stack,
+            view = parts.view
+                .toTypeName(),
+            viewModel = parts.viewModel
+                .toClassName(),
+            router = parts.router
+                .toTypeName(),
+            modules = modules,
+            params = params,
+        )
     }
 }

@@ -227,17 +227,8 @@ interface AppComponent {
 }
 ```
 
-Стек хранит его владелец — Activity или окно: повторный вызов отдаёт тот же стек, поворот его не меняет. В Activity:
-
-```kotlin
-private val screens: Screens by lazy {
-    appComponent.getMainStack()
-        .getOrCreate(owner = this)
-        .screens
-}
-```
-
-В Compose, например в окне desktop:
+Стек хранит его владелец — Activity или окно: повторный вызов отдаёт тот же стек, поворот его не меняет.
+[Activity на Dagger](#activity) находит свой стек сама. В Compose, например в окне desktop:
 
 ```kotlin
 val stack = rememberStack(appComponent.getMainStack())
@@ -248,7 +239,85 @@ StrataNavHost(rememberNavigationHolder(stack.screens, SearchRoute))
 - Новый модуль экранов — строка в `dependencies` приложения. Не подключён совсем — приложение соберётся, а переход на его
   экран закончится ошибкой «Экран не объявлен ни в одном стеке».
 - В одном пакете — один компонент с `@StrataApp`: `StrataAppModule` создаётся в пакете компонента.
-- `getOrCreate` вызывают в главном потоке.
+- Activity без `InjectedActivity` берёт экраны через `getMainStack().getOrCreate(owner = this).screens` — в главном
+  потоке и не раньше `onCreate`.
+
+## Activity
+
+ViewModel, Router и View самой Activity тоже создаёт Dagger:
+
+```kotlin
+@ActivityEntry
+class SearchActivity :
+    InjectedActivity<SearchViewState, NoEvents, SearchActions, SearchRouter, SearchView, SearchViewModel>(
+        SearchViewModel::class,
+    ) {
+
+    override val startRoute: Route = SearchRoute
+}
+```
+
+Граф Activity получает из `Application`. Компонент отдаёт `ActivityFactories`, а `Application` реализует
+`InjectedApplication`:
+
+```kotlin
+@StrataApp
+@Component(modules = [StrataAppModule::class])
+interface AppComponent {
+
+    fun getActivityFactories(): ActivityFactories
+}
+
+class SearchApplication : Application(), InjectedApplication {
+
+    override val activityFactories: ActivityFactories by lazy {
+        DaggerAppComponent.create()
+            .getActivityFactories()
+    }
+}
+```
+
+- Activity может лежать в любом модуле, а её ViewModel — в другом. Модуль подключается к приложению как модуль экранов.
+- Экраны Activity — из стека, названного в `@ActivityEntry(stack = FilterStack::class)`, по умолчанию из `MainStack`.
+- Навигацию и `ActivityCloser` получает через `@Inject` только Router, `StackSlot` — только View.
+- Модуль Dagger, нужный одной Activity, называют в `@ActivityEntry(modules = […])`.
+- Свои базовые классы — `abstract`. `@ActivityEntry` ставят только на последнего наследника.
+
+Данные из `Intent` достаёт `createParams`. Их получает через `@Inject` любая часть Activity:
+
+```kotlin
+override fun createParams(intent: Intent): SearchParams {
+    return SearchParams(query = intent.dataString.orEmpty())
+}
+```
+
+- Первый маршрут зависит от `Intent` — пиши `startRoute` через `by lazy` или `get()`: в обычном `val` `intent` ещё пуст.
+- `onNewIntent` не вызывает `createParams` снова. Новое из `Intent` передай через `actions`.
+- Саму Activity в данные не клади: после поворота она осталась бы в памяти.
+
+## Маршрут в другую Activity
+
+Маршрут может открывать не экран, а Activity — свою или чужую:
+
+```kotlin
+@ScreenEntry
+internal val settingsEntry = createActivityRouteEntry<SettingsRoute>(
+    intentFunction = { context, _ -> Intent(context, SettingsActivity::class.java) },
+)
+```
+
+Когда Activity закроют, стек вернётся на прежний экран. Результата здесь нет, и `onResult` не вызывается. Activity
+с результатом объявляют через `ActivityResultContract`, его создаёт Dagger:
+
+```kotlin
+class ScanContract
+@Inject constructor() : ActivityResultContract<ScanRoute, ScanResult>()
+
+@ScreenEntry
+internal val scanEntry = createActivityRouteEntry<ScanRoute, ScanResult, ScanContract>()
+```
+
+Объявление лежит в `androidMain`.
 
 ## Несколько стеков
 
@@ -348,8 +417,11 @@ interface SearchTestComponent {
 | `Экран ItemRoute объявлен в MainStack, а его контейнер с FilterViewModel — в FilterStack` | укажи экрану и контейнеру один стек |
 | `В FilterStack нет экранов`                         | добавь `@ScreenEntry(stack = FilterStack::class)` или подключи модуль с такими экранами |
 | `Модуль из @StackModules не найден`                 | исправь ошибку компилятора в этом стеке                               |
-| `Экран с SearchViewModel не объявлен`               | добавь объявление; у базового класса убери `@Inject`                  |
-| `Экран SearchScreen не объявлен`                    | добавь объявление; базовый класс сделай `abstract`                    |
+| `Добавь @ActivityEntry классу SearchActivity`       | поставь аннотацию; базовый класс сделай `abstract`                    |
+| `@ActivityEntry ставится на Activity`               | унаследуй класс от `InjectedActivity`                                 |
+| `@ActivityEntry ставится на саму Activity`          | перенеси аннотацию с базового класса на наследника                    |
+| `SearchActivity не может быть private`              | сделай её `internal`: её читает созданный код                         |
+| `Тип в объявлении Activity не найден`               | исправь ошибку компилятора в этом классе                              |
 | `Добавь @Inject конструктору SearchScreen`          | поставь `@Inject`: свой класс экрана создаёт Dagger                   |
 | `Убери @ScreenScope с SearchScreen`                 | убери аннотацию: экран создаётся заново при каждом повороте           |
 | `Добавь @Inject конструктору HomeStacks`            | поставь `@Inject`: стеки контейнера создаёт Dagger                    |
@@ -367,12 +439,15 @@ interface SearchTestComponent {
 
 Рядом может быть сообщение Dagger о том, что `StrataAppModule` не найден. Это следствие: сначала исправь ошибку Strata.
 
-Объявляют ViewModel в её же модуле. Если одна ViewModel нужна нескольким модулям, убери у неё `@Inject` и создавай её в
-`@Provides`. ViewModel из `commonMain` объявляй тоже в `commonMain`: с объявлением только в
-`androidMain` сборка desktop упадёт.
+О ViewModel и своём классе экрана с `@Inject`, которые нигде не объявлены, приложение предупреждает:
+«SearchViewModel никто не использует». Сборка при этом проходит: ViewModel из `commonMain` может быть нужна приложению
+только одной платформы. Добавь `@ScreenEntry` или `@ActivityEntry` в любом модуле приложения. Базовому классу `@Inject`
+не нужен.
 
 При сборке не видно, и ошибка появится только при запуске, если:
 
+- `Application` не реализует `InjectedApplication`;
+- модуль с Activity не подключён к приложению;
 - модуль экрана не подключён к приложению совсем;
 - экран открыт не в своём стеке;
 - у экрана нет объявления, а у его ViewModel нет `@Inject`;
