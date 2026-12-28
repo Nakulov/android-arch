@@ -229,6 +229,8 @@ fun makeAppTasks(): List<String> {
         ANDROID_ASSEMBLE,
         DESKTOP_RUN,
         ":search:desktopTest",
+        ":home:testAndroidHostTest",
+        ":app-android:testDebugUnitTest",
     )
 }
 
@@ -243,11 +245,7 @@ fun makeNoAndroidTasks(): List<String> {
 // history к приложениям не подключён: он приходит через search.
 internal fun makeAppsBuild(): UserBuild {
     return UserBuild(
-        outcomes = listOf(
-            SUCCESS,
-            SUCCESS,
-            SUCCESS,
-        ),
+        outcomes = List(size = 5) { SUCCESS },
         androidModules = listOf(
             "CreateHistoryContractModule::class,",
             "CreateSearchContractModule::class,",

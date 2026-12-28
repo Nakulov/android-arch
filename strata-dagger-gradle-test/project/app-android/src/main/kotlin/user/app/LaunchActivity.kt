@@ -7,7 +7,6 @@ import io.github.nakulov.strata.screen.news.NoEvents
 import io.github.nakulov.strata.screen.news.NoNavigationRouter
 import io.github.nakulov.strata.screen.view.NoActions
 import user.home.launch.viewmodel.LaunchViewModel
-import user.home.main.router.HomeRoute
 import user.shared.PlainView
 import user.shared.PlainViewState
 
@@ -17,5 +16,5 @@ class LaunchActivity :
         LaunchViewModel::class,
     ) {
 
-    override val startRoute: Route = HomeRoute
+    override val startRoute: Route = createStartRoute()
 }

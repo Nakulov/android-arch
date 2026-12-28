@@ -7,7 +7,8 @@ internal fun createModuleCompilation(compilation: KotlinCompilation<*>): ModuleC
     val compileTaskName = compilation.compileKotlinTaskName
     return ModuleCompilation(
         classpathName = compilation.compileDependencyConfigurationName,
-        processorTaskName = compileTaskName.replaceFirst(oldValue = "compile", KotlinModule.KSP),
+        compileTaskName = compileTaskName,
+        processorTaskName = compileTaskName.replaceFirst(KotlinModule.COMPILE, KotlinModule.KSP),
         isTest = isTest(compilation),
     )
 }
