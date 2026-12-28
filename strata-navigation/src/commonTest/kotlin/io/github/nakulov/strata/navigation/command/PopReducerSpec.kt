@@ -164,8 +164,8 @@ class PopReducerSpec : BehaviorSpec({
     ) { entries, expected ->
         shouldReturnTest(expected) {
             reducer.dropEntry(
-                target = makeRootTarget(entries),
-                index = POP_CLOSED_INDEX,
+                makeRootTarget(entries),
+                POP_CLOSED_INDEX,
                 result = null,
             )
         }

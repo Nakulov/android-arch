@@ -19,8 +19,8 @@ internal class PlainActivityScreenFactory<R : Route>(
     routeSerializer: KSerializer<R>,
     private val intentFunction: (Context, R) -> Intent,
 ) : ScreenFactory<R>(
-    routeClass = routeClass,
-    routeSerializer = routeSerializer,
+    routeClass,
+    routeSerializer,
     presentation = OutsidePresentation(),
 ) {
 

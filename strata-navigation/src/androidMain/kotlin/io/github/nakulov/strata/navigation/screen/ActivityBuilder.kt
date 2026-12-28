@@ -67,8 +67,8 @@ public inline fun <reified R : ResultRoute<O>, reified O : NavigationResult> act
  */
 public inline fun <reified R : Route> activity(noinline intentFunction: (Context, R) -> Intent): ScreenFactory<R> {
     return PlainActivityScreenFactory(
-        routeClass = R::class,
-        routeSerializer = serializer<R>(),
-        intentFunction = intentFunction,
+        R::class,
+        serializer<R>(),
+        intentFunction,
     )
 }
