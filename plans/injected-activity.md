@@ -242,9 +242,9 @@ PR 16, кнопка «Оплатить»:
   - [x] Задача 2: Построитель `activity<R>(intentFunction)`
   - [x] Приёмка
 - PR 2: Маршрут в другую Activity объявляется через Dagger
-  - [ ] Задача 3: Функции `createActivityRouteEntry`
-  - [ ] Задача 4: Процессор читает маршрут в другую Activity
-  - [ ] Приёмка
+  - [x] Задача 3: Функции `createActivityRouteEntry`
+  - [x] Задача 4: Процессор читает маршрут в другую Activity
+  - [x] Приёмка
 - PR 3: Модуль записывает свои классы с `@Inject` в указатели
   - [ ] Задача 5: Указатели на ViewModel и свои классы экрана
   - [ ] Приёмка
@@ -575,7 +575,7 @@ internal class PlainActivityScreenFactory<R : Route>(
 - Изменить: `strata-dagger/api/android/strata-dagger.api` — порождённый файл
 - Создать: `strata-dagger/src/androidHostTest/kotlin/io/github/nakulov/strata/dagger/entry/CreateActivityRouteEntrySpec.kt` — обе формы
 
-- [ ] 1. Тест: обе формы создают своё объявление
+- [x] 1. Тест: обе формы создают своё объявление
 
 `CreateActivityRouteEntrySpec.kt`:
 ```kotlin
@@ -621,7 +621,7 @@ class CreateActivityRouteEntrySpec : BehaviorSpec({
     }
 })
 ```
-- [ ] 2. Минимальный код: объявления и функции
+- [x] 2. Минимальный код: объявления и функции
 
 `ActivityRouteDeclaration.kt`:
 ```kotlin
@@ -729,10 +729,10 @@ public fun <
     return ResultActivityRouteDeclaration()
 }
 ```
-- [ ] 3. Запустить `./gradlew :strata-dagger:updateLegacyAbi` — `BUILD SUCCESSFUL`; в `strata-dagger/api/android/strata-dagger.api` добавились `ActivityRouteDeclaration`, `CreateActivityRouteEntryKt`, `ResultActivityRouteDeclaration`, ничего не удалено
-- [ ] 4. Запустить `./gradlew :strata-dagger:testAndroidHostTest --tests '*CreateActivityRouteEntrySpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-dagger:updateLegacyAbi` — `BUILD SUCCESSFUL`; в `strata-dagger/api/android/strata-dagger.api` добавились `ActivityRouteDeclaration`, `CreateActivityRouteEntryKt`, `ResultActivityRouteDeclaration`, ничего не удалено
+- [x] 4. Запустить `./gradlew :strata-dagger:testAndroidHostTest --tests '*CreateActivityRouteEntrySpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 4: Процессор читает маршрут в другую Activity
 - Создать: `strata-dagger-ksp/src/main/kotlin/io/github/nakulov/strata/dagger/ksp/entry/ActivityAnswer.kt` — ответ другой Activity
@@ -749,7 +749,7 @@ public fun <
 - Изменить: `strata-dagger-ksp/src/test/kotlin/io/github/nakulov/strata/dagger/ksp/fixture/CompileEntry.kt:16,38,43` — `compileAndroid`
 - Создать: `strata-dagger-ksp/src/test/kotlin/io/github/nakulov/strata/dagger/ksp/entry/ActivityRouteReaderSpec.kt`, `strata-dagger-ksp/src/test/kotlin/io/github/nakulov/strata/dagger/ksp/entry/ActivityRouteReaderSpecData.kt` — созданный код и ошибки
 
-- [ ] 1. Тест: код для обеих форм и три ошибки; к нему — компиляция на классах Android
+- [x] 1. Тест: код для обеих форм и три ошибки; к нему — компиляция на классах Android
 
 `ActivityRouteReaderSpec.kt`:
 ```kotlin
@@ -1125,7 +1125,7 @@ abstract class ExtractAarClasses : TransformAction<TransformParameters.None> {
 +    )
  }
 ```
-- [ ] 2. Минимальный код: чтение объявления и созданный модуль
+- [x] 2. Минимальный код: чтение объявления и созданный модуль
 
 `ActivityAnswer.kt`:
 ```kotlin
@@ -1517,15 +1517,15 @@ private fun createContractComponent(
      }
  }
 ```
-- [ ] 3. Запустить `./gradlew :strata-dagger-ksp:test --tests '*ActivityRouteReaderSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-dagger-ksp:test --tests '*ActivityRouteReaderSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: обе формы собираются с Dagger, текст модуля совпадает
-- [ ] Крайние случаи обработаны: `private`, `modules` без контракта, объявление внутри объекта
-- [ ] Документация: KDoc обеих форм; README `strata-dagger` — в PR 9, вместе с остальным про Activity
+- [x] Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: обе формы собираются с Dagger, текст модуля совпадает
+- [x] Крайние случаи обработаны: `private`, `modules` без контракта, объявление внутри объекта
+- [x] Документация: KDoc обеих форм; README `strata-dagger` — в PR 9, вместе с остальным про Activity
 
 ## PR 3: Модуль записывает свои классы с `@Inject` в указатели
 **Объём:** `strata-dagger` — `InjectedIndex`, `ModuleIndex.uses`; `strata-dagger-ksp` — запись указателей; 14 файлов

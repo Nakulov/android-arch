@@ -1,6 +1,5 @@
 package io.github.nakulov.strata.dagger.ksp.entry
 
-import com.google.devtools.ksp.isPrivate
 import com.google.devtools.ksp.symbol.KSClassDeclaration
 import com.google.devtools.ksp.symbol.KSPropertyDeclaration
 import com.google.devtools.ksp.symbol.KSType
@@ -28,7 +27,6 @@ private const val CONTAINER_VIEW = "io.github.nakulov.strata.screen.view.StrataC
 private const val RESULT_ROUTE = "io.github.nakulov.strata.navigation.ResultRoute"
 private const val NOT_SCREEN_ENTRY = "@ScreenEntry ставится на свойство верхнего уровня, значение которого создаёт " +
     "функция объявления экрана, например createScreenEntry<…>(…)"
-private const val PRIVATE_ENTRY = "Объявление экрана не может быть private: сделай его internal"
 
 // Маршрут и данные: они есть у всех форм объявления и стоят первыми.
 private const val COMMON_ARGUMENTS = 2
@@ -38,6 +36,7 @@ internal class ScreenEntryReader {
 
     private val modulesReader = EntryModulesReader()
     private val stackReader = EntryStackReader()
+    private val activityRouteReader = ActivityRouteReader()
     private val contentReaders = mapOf(
         SCREEN_DECLARATION to PartsContentReader(VIEW),
         CUSTOM_SCREEN_DECLARATION to CustomContentReader(StrataTypes.INJECTED_SCREEN),
@@ -52,6 +51,7 @@ internal class ScreenEntryReader {
         val declaration = property.type
             .resolve()
         if (declaration.isUnresolved()) return EntryReading.Unresolved
+        if (activityRouteReader.isActivityRoute(declaration)) return readActivityRoute(property, declaration)
         val contentReader = contentReaders[declaration.getQualifiedName()]
             ?: return EntryReading.Rejected(messages = listOf(NOT_SCREEN_ENTRY))
         // Порядок — как в классах объявлений: маршрут, данные, содержимое экрана.
@@ -86,13 +86,15 @@ internal class ScreenEntryReader {
         reading: ContentReading,
     ): List<String> {
         if (property.parentDeclaration != null) return listOf(NOT_SCREEN_ENTRY)
-        val stackName = stack.simpleName
-        val ownMessages = listOfNotNull(
-            PRIVATE_ENTRY.takeIf { _ -> property.isPrivate() },
-            "Стек ${stackName.asString()} не может быть private: приложение его не увидит, убери private"
-                .takeIf { _ -> stack.isPrivate() },
-        )
-        return ownMessages + reading.messages
+        return findPlaceMessages(property, stack) + reading.messages
+    }
+
+    private fun readActivityRoute(property: KSPropertyDeclaration, declaration: KSType): EntryReading {
+        return if (property.parentDeclaration == null) {
+            activityRouteReader.read(property, declaration)
+        } else {
+            EntryReading.Rejected(messages = listOf(NOT_SCREEN_ENTRY))
+        }
     }
 
     private fun createModel(

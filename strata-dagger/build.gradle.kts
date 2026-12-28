@@ -40,6 +40,13 @@ dependencies {
     add(/* configurationName = */ "kspDesktopTest", projects.strataDaggerKsp)
 }
 
+// Классы самого Android. Берут тесты strata-dagger-ksp: без плагина Android им негде взять android.jar.
+val androidSdkClasses = configurations.consumable(/* name = */ "androidSdkClasses")
+val androidJar = androidComponents.sdkComponents
+    .bootClasspath
+    .map { files -> files.first() }
+artifacts.add(androidSdkClasses.name, androidJar)
+
 // Порог — замер (KT-TEST-7): поднимается, не снижается.
 standards {
     coverageMinBound = 100

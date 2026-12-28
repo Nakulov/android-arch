@@ -42,6 +42,7 @@ internal object StrataNames {
     val screenFactory = ClassName(NAVIGATION_SCREEN, "ScreenFactory")
     val screen = MemberName(NAVIGATION_SCREEN, simpleName = "screen")
     val container = MemberName(NAVIGATION_SCREEN, simpleName = "container")
+    val activity = MemberName(NAVIGATION_SCREEN, simpleName = "activity")
     val navigator = ClassName(NAVIGATION_HOLDER, "Navigator")
     val logger = ClassName(SCREEN_LOG, "StrataScreenLogger")
     val noNavigationRouter = ClassName(SCREEN_NEWS, "NoNavigationRouter")

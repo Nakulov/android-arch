@@ -18,16 +18,33 @@ internal fun createBindings(entry: ScreenEntryModel, names: EntryNames): TypeSpe
     val module = AnnotationSpec.builder(Module::class)
         .addMember(format = EntryNames.SUBCOMPONENTS_FORMAT, names.component)
         .build()
-    val screenFactory = StrataNames.screenFactory
-        .parameterizedBy(STAR)
-    val provideFactory = FunSpec.builder(name = "provideFactory")
-        .addAnnotation(Provides::class)
-        .addAnnotation(IntoSet::class)
+    val provideFactory = createFactoryProvider()
         .addParameter(EntryNames.COMPONENTS, names.componentFactory)
         .addParameters(createStacksParameters(entry.kind))
-        .returns(screenFactory)
         .addCode(createFactoryBody(entry))
         .build()
+    return createBindingsObject(
+        names,
+        module,
+        provideFactory,
+    )
+}
+
+// Общее начало функции модуля, которая отдаёт фабрику: одно для экрана и для маршрута в другую Activity.
+internal fun createFactoryProvider(): FunSpec.Builder {
+    val screenFactory = StrataNames.screenFactory
+        .parameterizedBy(STAR)
+    return FunSpec.builder(name = "provideFactory")
+        .addAnnotation(Provides::class)
+        .addAnnotation(IntoSet::class)
+        .returns(screenFactory)
+}
+
+internal fun createBindingsObject(
+    names: EntryNames,
+    module: AnnotationSpec,
+    provideFactory: FunSpec,
+): TypeSpec {
     return TypeSpec.objectBuilder(names.bindings)
         .addModifiers(KModifier.INTERNAL)
         .addAnnotation(module)
