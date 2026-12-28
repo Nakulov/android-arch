@@ -11,6 +11,7 @@ import com.google.devtools.ksp.symbol.KSPropertyDeclaration
 import com.squareup.kotlinpoet.ClassName
 import com.squareup.kotlinpoet.FileSpec
 import com.squareup.kotlinpoet.ksp.writeTo
+import io.github.nakulov.strata.dagger.ksp.activity.ActivityEntries
 import io.github.nakulov.strata.dagger.ksp.app.AppGenerator
 import io.github.nakulov.strata.dagger.ksp.code.EntryNames
 import io.github.nakulov.strata.dagger.ksp.code.createActivityRouteFile
@@ -33,6 +34,7 @@ import io.github.nakulov.strata.dagger.ksp.symbol.StrataTypes
 private const val STRATA_APP = "io.github.nakulov.strata.dagger.app.StrataApp"
 private const val UNRESOLVED_ENTRY = "Тип в объявлении экрана не найден, поэтому StrataAppModule не создан"
 private const val UNRESOLVED_CONTRACT = "Тип контракта не найден, поэтому StrataAppModule не создан"
+private const val UNRESOLVED_ACTIVITY = "Тип в объявлении Activity не найден, поэтому StrataAppModule не создан"
 private const val UNRESOLVED_STACK = "Модуль из @StackModules не найден, поэтому StrataAppModule не создан"
 
 internal class ScreenEntryProcessor(
@@ -57,6 +59,7 @@ internal class ScreenEntryProcessor(
         ownDeclarations,
     )
     private val stackModulesEntries = StackModulesEntries(codeGenerator, logger)
+    private val activityEntries = ActivityEntries(codeGenerator)
     private val ownScreens = mutableSetOf<IndexedScreen>()
 
     // Полные имена классов из объявлений модуля.
@@ -75,11 +78,14 @@ internal class ScreenEntryProcessor(
         processEntries(resolver)
         contractEntries.processNew(resolver)
         stackModulesEntries.processNew(resolver)
+        activityEntries.processNew(resolver)
         val unresolvedContracts = contractEntries.unresolved
         val unresolvedStacks = stackModulesEntries.unresolved
         val unresolved = unresolvedEntries.associateWith { _ -> UNRESOLVED_ENTRY } +
             unresolvedContracts.associateWith { _ -> UNRESOLVED_CONTRACT } +
-            unresolvedStacks.associateWith { _ -> UNRESOLVED_STACK }
+            unresolvedStacks.associateWith { _ -> UNRESOLVED_STACK } +
+            activityEntries.unresolved
+                .associateWith { _ -> UNRESOLVED_ACTIVITY }
         ownDeclarations.updateDuplicates(resolver)
         ownInjectedClasses.update(resolver)
         unusedClasses.updateApp(resolver)

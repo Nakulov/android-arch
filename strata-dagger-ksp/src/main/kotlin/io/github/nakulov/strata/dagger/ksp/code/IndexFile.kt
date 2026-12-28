@@ -12,6 +12,7 @@ private const val PACKAGE_SEPARATOR = "."
 private const val WORD_SEPARATOR = "_"
 private const val MODULE_FORMAT = "module = %T::class"
 private const val ENTRY_FORMAT = "entry = %S"
+private const val STACK_FORMAT = "stack = %T::class"
 
 // Указатель на модуль экрана: по нему модуль находит приложение. uses — классы, из которых собран экран.
 internal fun createIndexFile(
@@ -19,17 +20,38 @@ internal fun createIndexFile(
     routeEntry: RouteEntry,
     uses: List<ClassName>,
 ): FileSpec {
-    val usedNames = uses.map { used -> CodeBlock.of(format = "%S", used.canonicalName) }
     val annotation = AnnotationSpec.builder(StrataNames.moduleIndex)
         .addMember(MODULE_FORMAT, module)
         .addMember(format = "route = %T::class", routeEntry.route)
         .addMember(ENTRY_FORMAT, routeEntry.entry)
-        .addMember(format = "stack = %T::class", routeEntry.stack)
+        .addMember(STACK_FORMAT, routeEntry.stack)
         .addMember(format = "ownContainer = %S", getContainerName(routeEntry.ownContainer))
         .addMember(format = "parentContainer = %S", getContainerName(routeEntry.parentContainer))
-        .addMember(usedNames.joinToCode(prefix = "uses = [", suffix = "]"))
+        .addMember(createUses(uses))
         .build()
     return createFile(module, annotation)
+}
+
+// Указатель на модуль Activity: activity — сам класс, uses — классы, из которых она собрана.
+internal fun createActivityIndexFile(
+    module: ClassName,
+    activity: ClassName,
+    stack: ClassName,
+    uses: List<ClassName>,
+): FileSpec {
+    val annotation = AnnotationSpec.builder(StrataNames.activityIndex)
+        .addMember(MODULE_FORMAT, module)
+        // Имя для JVM: по нему Activity ищет себя при запуске.
+        .addMember(format = "activity = %S", activity.reflectionName())
+        .addMember(STACK_FORMAT, stack)
+        .addMember(createUses(uses))
+        .build()
+    return createFile(module, annotation)
+}
+
+private fun createUses(uses: List<ClassName>): CodeBlock {
+    return uses.map { used -> CodeBlock.of(format = "%S", used.canonicalName) }
+        .joinToCode(prefix = "uses = [", suffix = "]")
 }
 
 // Аннотация не хранит null: нет контейнера — пустая строка. Вложенный класс отделён знаком $: по точкам IndexReader не
