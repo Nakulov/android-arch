@@ -278,8 +278,8 @@ PR 16, кнопка «Оплатить»:
   - [x] Задача 16: Код Android видит функции верхнего уровня из библиотек
   - [x] Приёмка
 - PR 13: `PaymentActivity` — касса одного заказа
-  - [ ] Задача 17: `PaymentActivity` и её части
-  - [ ] Приёмка
+  - [x] Задача 17: `PaymentActivity` и её части
+  - [x] Приёмка
 - PR 14: Приложение Android открывает оплату в `PaymentActivity`
   - [ ] Задача 18: Маршрут в `PaymentActivity` и `PaymentOpener`
   - [ ] Приёмка
@@ -7152,7 +7152,7 @@ private fun Project.findApiClasses(configurationName: String): FileCollection {
 - Создать: `sample/dagger/payment/src/desktopTest/kotlin/io/github/nakulov/strata/sample/dagger/payment/activity/view/PaymentViewSpec.kt`, `sample/dagger/payment/src/desktopTest/kotlin/io/github/nakulov/strata/sample/dagger/payment/activity/view/PaymentViewSpecData.kt` — панель
 - Создать в `sample/dagger/payment/src/androidHostTest/kotlin/io/github/nakulov/strata/sample/dagger/payment/activity/`: `viewmodel/PaymentViewModelSpec.kt` — путь «Закрыть», `router/PaymentIntentFormatSpec.kt` — `Intent`
 
-- [ ] 1. Тест: «Закрыть» закрывает Activity, номер заказа читается из `Intent`, под панелью — стек
+- [x] 1. Тест: «Закрыть» закрывает Activity, номер заказа читается из `Intent`, под панелью — стек
 
 `PaymentViewModelSpec.kt`:
 ```kotlin
@@ -7294,7 +7294,7 @@ fun makeStackSlot(): StackSlot {
     return StackSlot { modifier -> BasicText(text = STACK_TEXT, modifier = modifier) }
 }
 ```
-- [ ] 2. Минимальный код: Activity и её части
+- [x] 2. Минимальный код: Activity и её части
 
 `sample/dagger/payment/build.gradle.kts`:
 ```diff
@@ -7586,14 +7586,14 @@ internal data class PaymentViewState(
     val orderId: Long,
 ) : ViewState
 ```
-- [ ] 3. Запустить `./gradlew :sample:dagger:payment:desktopTest --tests '*PaymentViewSpec*' :sample:dagger:payment:testAndroidHostTest` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :sample:dagger:payment:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :sample:dagger:payment:desktopTest --tests '*PaymentViewSpec*' :sample:dagger:payment:testAndroidHostTest` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :sample:dagger:payment:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :sample:dagger:payment:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: «Закрыть» проходит путь от панели до `ActivityCloser`
-- [ ] Крайние случаи обработаны: `startRoute` читает `Intent` не в конструкторе
+- [x] Запустить `./gradlew :sample:dagger:payment:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: «Закрыть» проходит путь от панели до `ActivityCloser`
+- [x] Крайние случаи обработаны: `startRoute` читает `Intent` не в конструкторе
 
 ## PR 14: Приложение Android открывает оплату в `PaymentActivity`
 **Объём:** `sample/dagger/payment-api`, `sample/dagger/payment`, `sample/dagger/app-android` — `PaymentOpener` и маршрут; 15 файлов
