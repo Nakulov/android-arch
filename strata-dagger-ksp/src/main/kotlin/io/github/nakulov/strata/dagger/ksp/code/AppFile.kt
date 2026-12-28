@@ -75,18 +75,9 @@ private fun createStacksProperty(stacksByRoute: Map<String, List<String>>): Prop
             names.joinToCode(),
         )
     }
-    val value = if (entries.isEmpty()) {
-        CodeBlock.of(format = "emptyMap()")
-    } else {
-        entries.joinToCode(
-            separator = ",\n",
-            prefix = "mapOf(\n⇥",
-            suffix = ",\n⇤)",
-        )
-    }
     return PropertySpec.builder(STACKS_BY_ROUTE, type)
         .addModifiers(KModifier.PRIVATE)
-        .initializer(value)
+        .initializer(createMapCode(entries))
         .build()
 }
 
@@ -107,7 +98,8 @@ private fun createStackProvider(stack: AppStack, component: ClassName): FunSpec 
 }
 
 private fun createStackComponent(component: ClassName, stack: AppStack): TypeSpec {
-    val base = if (stack.activities.isEmpty()) StrataNames.stackComponent else StrataNames.activityStackComponent
+    val activities = stack.activities
+    val base = if (activities.isEmpty()) StrataNames.stackComponent else StrataNames.activityStackComponent
     val modules = createModuleList(name = "modules", modules = listOf(StrataNames.noScreensModule) + stack.modules)
     val subcomponent = AnnotationSpec.builder(Subcomponent::class)
         .addMember(modules)

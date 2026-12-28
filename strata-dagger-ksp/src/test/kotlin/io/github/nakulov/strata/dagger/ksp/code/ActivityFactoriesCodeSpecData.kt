@@ -120,6 +120,28 @@ internal interface MainStackComponent : StackComponent {
 }
 """
 
+private const val APP_COMPONENT_CODE = """
+        @StrataApp
+        @Component(modules = [StrataAppModule::class])
+        interface AppComponent {
+            fun getActivityFactories(): ActivityFactories
+        }"""
+
+private const val ACTIVITY_IMPORTS = """
+        import androidx.compose.runtime.Composable
+        import androidx.compose.ui.Modifier
+        import dagger.Component
+        import io.github.nakulov.strata.dagger.activity.*
+        import io.github.nakulov.strata.dagger.app.StrataApp
+        import io.github.nakulov.strata.dagger.entry.*
+        import io.github.nakulov.strata.dagger.stack.*
+        import io.github.nakulov.strata.navigation.Route
+        import io.github.nakulov.strata.screen.news.*
+        import io.github.nakulov.strata.screen.view.*
+        import io.github.nakulov.strata.screen.viewmodel.StrataViewModel
+        import javax.inject.Inject
+        import kotlinx.coroutines.flow.MutableStateFlow"""
+
 fun makeActivityLibrary(): String {
     return """
         package search
@@ -167,28 +189,6 @@ fun makeNoActivitiesApp(): String {
         $APP_COMPONENT_CODE
     """
 }
-
-private const val APP_COMPONENT_CODE = """
-        @StrataApp
-        @Component(modules = [StrataAppModule::class])
-        interface AppComponent {
-            fun getActivityFactories(): ActivityFactories
-        }"""
-
-private const val ACTIVITY_IMPORTS = """
-        import androidx.compose.runtime.Composable
-        import androidx.compose.ui.Modifier
-        import dagger.Component
-        import io.github.nakulov.strata.dagger.activity.*
-        import io.github.nakulov.strata.dagger.app.StrataApp
-        import io.github.nakulov.strata.dagger.entry.*
-        import io.github.nakulov.strata.dagger.stack.*
-        import io.github.nakulov.strata.navigation.Route
-        import io.github.nakulov.strata.screen.news.*
-        import io.github.nakulov.strata.screen.view.*
-        import io.github.nakulov.strata.screen.viewmodel.StrataViewModel
-        import javax.inject.Inject
-        import kotlinx.coroutines.flow.MutableStateFlow"""
 
 private fun makeViewModelCode(name: String): String {
     return """

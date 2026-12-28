@@ -14,6 +14,8 @@ import io.github.nakulov.strata.dagger.ksp.symbol.findAnnotation
 import io.github.nakulov.strata.dagger.ksp.symbol.getArgument
 
 private const val PACKAGE_SEPARATOR = "."
+private const val MODULE = "module"
+private const val STACK = "stack"
 
 // Находит экраны, контракты, Activity и классы с @Inject по указателям подключённых модулей.
 internal class IndexReader {
@@ -51,9 +53,9 @@ internal class IndexReader {
 
     private fun readActivity(annotation: KSAnnotation): IndexedActivity {
         return IndexedActivity(
-            module = readClass(annotation, name = "module"),
+            module = readClass(annotation, MODULE),
             activity = annotation.getArgument(name = "activity") as String,
-            stack = readClass(annotation, name = "stack"),
+            stack = readClass(annotation, STACK),
         )
     }
 
@@ -68,11 +70,11 @@ internal class IndexReader {
         val routeEntry = RouteEntry(
             route = readClass(annotation, name = "route"),
             entry = annotation.getArgument(name = "entry") as String,
-            stack = readClass(annotation, name = "stack"),
+            stack = readClass(annotation, STACK),
             ownContainer = findContainer(annotation, name = "ownContainer"),
             parentContainer = findContainer(annotation, name = "parentContainer"),
         )
-        return IndexedScreen(module = readClass(annotation, name = "module"), routeEntry = routeEntry)
+        return IndexedScreen(module = readClass(annotation, MODULE), routeEntry = routeEntry)
     }
 
     private fun readClass(annotation: KSAnnotation, name: String): ClassName {

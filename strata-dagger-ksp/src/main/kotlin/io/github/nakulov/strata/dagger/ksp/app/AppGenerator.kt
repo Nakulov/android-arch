@@ -35,7 +35,8 @@ internal class AppGenerator(
 
     private val indexReader = IndexReader()
 
-    // own — экраны и контракты самого приложения: их указатели созданы в этой же сборке, и KSP показал бы их не сразу.
+    // own — экраны, контракты и Activity самого приложения: их указатели созданы в этой же сборке, и KSP показал бы их
+    // не сразу.
     fun generate(
         resolver: Resolver,
         apps: List<KSClassDeclaration>,
@@ -162,7 +163,7 @@ internal class AppGenerator(
             stacksByRoute = createStacksByRoute(modules.routeEntries),
             isAndroid = isAndroid,
         )
-        // aggregating: новый экран или контракт меняет StrataAppModule, хотя сам компонент не правили.
+        // aggregating: новый экран, контракт или Activity меняет StrataAppModule, хотя сам компонент не правили.
         val source = requireNotNull(app.containingFile)
         file.writeTo(codeGenerator, Dependencies(aggregating = true, source))
     }
