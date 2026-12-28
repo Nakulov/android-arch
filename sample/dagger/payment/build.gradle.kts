@@ -25,10 +25,24 @@ kotlin {
             implementation(libs.compose.ui.test)
             implementation(compose.desktop.currentOs)
         }
+        getByName(/* name = */ "androidHostTest").dependencies {
+            implementation(projects.strataScreenTest)
+        }
     }
 }
 
 // Порог — замер (KT-TEST-7): поднимается, не снижается.
 standards {
     coverageMinBound = 100
+}
+
+kover {
+    reports {
+        filters {
+            excludes {
+                // Точка входа Android: Activity создаёт система, в host-тестах без Robolectric её не вызвать.
+                classes("io.github.nakulov.strata.sample.dagger.payment.activity.PaymentActivity")
+            }
+        }
+    }
 }
