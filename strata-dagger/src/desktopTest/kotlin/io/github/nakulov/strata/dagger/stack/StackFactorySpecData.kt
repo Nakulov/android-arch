@@ -34,7 +34,7 @@ fun makeSameNameFactory(): StackFactory<SuggestionsStack> {
 @OptIn(StrataDaggerGeneratedApi::class)
 private fun makeSuggestionsFactory(resultsStacks: List<String>): StackFactory<SuggestionsStack> {
     val component = mockk<StackComponent> {
-        every { screens() } returns emptySet()
+        every { getScreens() } returns emptySet()
     }
     return StackFactory(SuggestionsStack::class, mapOf(RESULTS_ROUTE to resultsStacks)) { _ -> component }
 }

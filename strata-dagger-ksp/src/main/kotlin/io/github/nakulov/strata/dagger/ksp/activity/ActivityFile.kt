@@ -17,6 +17,7 @@ import dagger.multibindings.ClassKey
 import dagger.multibindings.IntoMap
 import io.github.nakulov.strata.dagger.ksp.code.EntryNames
 import io.github.nakulov.strata.dagger.ksp.code.StrataNames
+import io.github.nakulov.strata.dagger.ksp.code.createBindingsObject
 import io.github.nakulov.strata.dagger.ksp.code.createFactory
 import io.github.nakulov.strata.dagger.ksp.code.createGeneratedApiOptIn
 import io.github.nakulov.strata.dagger.ksp.code.createIncludingModule
@@ -25,6 +26,11 @@ import io.github.nakulov.strata.dagger.ksp.code.createSubcomponent
 import io.github.nakulov.strata.dagger.ksp.code.createSubcomponentAnnotation
 
 private const val VIEW = "view"
+
+// Параметры фабрики Router: объявлены в его компоненте, переданы из лямбды provideRouters.
+private const val HOLDER = "holder"
+private const val CLOSER = "closer"
+private const val LOGGER = "logger"
 
 // Весь созданный код одной Activity — один файл с именем модуля.
 internal fun createActivityFile(entry: ActivityEntryModel, names: ActivityNames): FileSpec {
@@ -60,7 +66,7 @@ private fun createBindings(entry: ActivityEntryModel, names: ActivityNames): Typ
         .build()
     return createBindingsObject(
         names.bindings,
-        subcomponents = listOf(names.component),
+        createModuleAnnotation(subcomponents = listOf(names.component)),
         functions = listOf(provideFactory),
     )
 }
@@ -103,7 +109,7 @@ private fun createPartsBindings(entry: ActivityEntryModel, names: ActivityNames)
     val routerComponents = listOf(names.routerComponent).filter { _ -> entry.hasRouterComponent }
     return createBindingsObject(
         names.partsBindings,
-        subcomponents = routerComponents + names.viewComponent,
+        createModuleAnnotation(subcomponents = routerComponents + names.viewComponent),
         functions = listOf(createRoutersFunction(entry, names), createViewsFunction(entry, names)),
     )
 }
@@ -117,13 +123,13 @@ private fun createRoutersFunction(entry: ActivityEntryModel, names: ActivityName
     if (entry.hasRouterComponent) {
         function.addParameter(EntryNames.COMPONENTS, names.routerComponentFactory)
             .addStatement(
-                format = "return·%T·{·holder,·closer,·logger·->·${EntryNames.COMPONENTS}.${EntryNames.CREATE}" +
-                    "(holder,·closer,·logger).${EntryNames.ROUTER}()·}",
+                format = "return·%T·{·$HOLDER,·$CLOSER,·$LOGGER·->·${EntryNames.COMPONENTS}.${EntryNames.CREATE}" +
+                    "($HOLDER,·$CLOSER,·$LOGGER).${EntryNames.ROUTER}()·}",
                 StrataNames.activityRouterFactory,
             )
     } else {
         function.addStatement(
-            format = "return·%T·{·_,·_,·logger·->·%T(logger)·}",
+            format = "return·%T·{·_,·_,·$LOGGER·->·%T($LOGGER)·}",
             StrataNames.activityRouterFactory,
             StrataNames.noNavigationRouter,
         )
@@ -151,9 +157,9 @@ private fun createRouterComponent(entry: ActivityEntryModel, names: ActivityName
         names.routerComponent,
         result = EntryNames.ROUTER to entry.router,
         instances = listOf(
-            "holder" to StrataNames.navigationHolder,
-            "closer" to StrataNames.activityCloser,
-            "logger" to StrataNames.logger,
+            HOLDER to StrataNames.navigationHolder,
+            CLOSER to StrataNames.activityCloser,
+            LOGGER to StrataNames.logger,
         ),
     )
 }
@@ -183,19 +189,10 @@ private fun createPartComponent(
         .build()
 }
 
-private fun createBindingsObject(
-    name: ClassName,
-    subcomponents: List<ClassName>,
-    functions: List<FunSpec>,
-): TypeSpec {
+private fun createModuleAnnotation(subcomponents: List<ClassName>): AnnotationSpec {
     val references = createModuleReferences(subcomponents)
         .joinToCode(prefix = "subcomponents = [", suffix = "]")
-    val module = AnnotationSpec.builder(Module::class)
+    return AnnotationSpec.builder(Module::class)
         .addMember(references)
-        .build()
-    return TypeSpec.objectBuilder(name)
-        .addModifiers(KModifier.INTERNAL)
-        .addAnnotation(module)
-        .addFunctions(functions)
         .build()
 }

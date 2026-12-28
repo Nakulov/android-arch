@@ -30,6 +30,20 @@ import kotlin.OptIn
 public object search_SearchScreen
 """
 
+const val LATE_VIEW_MODEL_INDEX_CODE = """@file:OptIn(StrataDaggerGeneratedApi::class)
+
+package io.github.nakulov.strata.dagger.index
+
+import io.github.nakulov.strata.dagger.StrataDaggerGeneratedApi
+import kotlin.OptIn
+
+@InjectedIndex(
+  name = "search.ItemViewModel",
+  viewModel = "",
+)
+public object search_ItemViewModel
+"""
+
 fun makeDeclaredScreen(): String {
     return """
         package search
@@ -39,6 +53,7 @@ fun makeDeclaredScreen(): String {
         import io.github.nakulov.strata.screen.news.NoEvents
         import io.github.nakulov.strata.screen.view.NoActions
         import javax.inject.Inject
+        import kotlinx.coroutines.flow.MutableStateFlow
 
         @ScreenEntry internal val searchEntry = createCustomScreenEntry<SearchRoute, SearchScreen>()
 
@@ -49,5 +64,10 @@ fun makeDeclaredScreen(): String {
             parts,
         )
         $VIEW_MODEL_CODE
+
+        class ItemViewModel @Inject constructor() : GeneratedViewModel() {
+            override val viewState = MutableStateFlow(SearchViewState())
+            override val actions: NoActions = NoActions
+        }
     """
 }

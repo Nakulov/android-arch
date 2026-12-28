@@ -42,7 +42,7 @@ class ActivityFactoriesSpec : BehaviorSpec({
         every { create(ACTIVITY_PARAMS) } returns activityComponent
     }
     val stackComponent = mockk<ActivityStackComponent> {
-        every { screens() } returns emptySet()
+        every { getScreens() } returns emptySet()
         every { getActivityFactories() } returns mapOf(activityClass to componentFactory)
     }
     val lifecycle = slot<StackLifecycle>()
@@ -67,6 +67,16 @@ class ActivityFactoriesSpec : BehaviorSpec({
 
     shouldReturnTest(expected = ACTIVITY_VIEW_MODEL, options = TestOptions(name = "ViewModel из компонента Activity")) {
         retained.createViewModel()
+    }
+
+    given(name = "стек того же владельца") {
+        val stack = stackFactory.getOrCreate(owner)
+        shouldReturnTest(
+            expected = beTheSameInstanceAs(stack.screens),
+            options = TestOptions(name = "экраны — из этого стека"),
+        ) {
+            retained.screens
+        }
     }
 
     withGivens(
@@ -108,10 +118,10 @@ class ActivityFactoriesSpec : BehaviorSpec({
     }
 
     given(name = "Activity закрыта") {
-        val releaseAction = mockk<(String) -> Unit>(relaxed = true)
+        val releaseConsumer = mockk<(String) -> Unit>(relaxed = true)
         lifecycle.captured
-            .onClose { releaseAction(STACK_PART) }
-        retained.addCloseable { releaseAction(ACTIVITY_PART) }
+            .onClose { releaseConsumer(STACK_PART) }
+        retained.addCloseable { releaseConsumer(ACTIVITY_PART) }
         `when` {
             owner.viewModelStore
                 .clear()
@@ -119,8 +129,8 @@ class ActivityFactoriesSpec : BehaviorSpec({
                 .advanceUntilIdle()
             then {
                 verifySequence {
-                    releaseAction(ACTIVITY_PART)
-                    releaseAction(STACK_PART)
+                    releaseConsumer(ACTIVITY_PART)
+                    releaseConsumer(STACK_PART)
                 }
             }
         }

@@ -27,6 +27,11 @@ class ActivityFactoriesCodeSpec : BehaviorSpec({
             arg3 = ACTIVITIES_MODULE_CODE,
         ),
         case(
+            arg1 = "Activity внутри объекта",
+            arg2 = compileAndroid(SCREEN_CODE, makeNestedActivityApp()),
+            arg3 = NESTED_ACTIVITY_MODULE_CODE,
+        ),
+        case(
             arg1 = "без Activity",
             arg2 = compileAndroid(SCREEN_CODE, makeNoActivitiesApp()),
             arg3 = NO_ACTIVITIES_MODULE_CODE,

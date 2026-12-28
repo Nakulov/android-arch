@@ -27,7 +27,8 @@ class CreateActivityRouteEntrySpec : BehaviorSpec({
     shouldReturnTest(expected = intent, options = TestOptions(name = "Intent из функции объявления")) {
         createActivityRouteEntry(intentFunction).intentFunction(context, route)
     }
-    // Своих данных у объявления нет: типы сверяет компилятор, а читает процессор.
+    // Случай — только ради порога покрытия: тип результата уже гарантирует компилятор, а своих данных у объявления нет.
+    // Форму с контрактом проверяет ActivityRouteReaderSpec в strata-dagger-ksp.
     shouldReturnTest(
         expected = beInstanceOf<ResultActivityRouteDeclaration<*, *, *>>(),
         options = TestOptions(name = "объявление с контрактом"),

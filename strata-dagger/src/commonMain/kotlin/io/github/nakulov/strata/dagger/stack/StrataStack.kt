@@ -23,7 +23,7 @@ internal constructor(
      * Все экраны стека. Набор передают держателю навигации.
      */
     public val screens: Screens = Screens(
-        component.screens(),
+        component.getScreens(),
         missingMessageFunction = { route -> missingRoute.createMessage(route) },
     )
 }

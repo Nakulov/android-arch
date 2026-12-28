@@ -3,7 +3,7 @@
 
     <application>
         <activity
-            android:name=".activity.PaymentActivity"
+            android:name=".shell.PaymentActivity"
             android:exported="false" />
     </application>
 </manifest>

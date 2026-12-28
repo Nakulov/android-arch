@@ -49,10 +49,13 @@ class UserProjectSpec : BehaviorSpec({
         }
     }
 
-    // Папка та же, что у первых сборок: Android-приложение в ней уже собрано, пересборка идёт без clean.
+    // Перед каждым случаем с Activity проект собирается без ошибки: только после удачной сборки KSP покажет один
+    // изменённый файл. Пересборка идёт без clean.
     given(name = "пересборка: у Activity убран @ActivityEntry") {
-        project.replaceSources(makeForgottenActivity())
+        project.replaceSources(makeCorrectActivity())
+        project.createBuild(listOf(ANDROID_ASSEMBLE))
         `when` {
+            project.replaceSources(makeForgottenActivity())
             val errors = project.findStrataErrors(listOf(ANDROID_ASSEMBLE), text = "Activity")
             then {
                 errors shouldBe makeForgottenActivityError()
@@ -62,8 +65,10 @@ class UserProjectSpec : BehaviorSpec({
 
     // ViewModel лежит в home, а предупреждает приложение.
     given(name = "пересборка: Activity удалена, её ViewModel осталась") {
-        project.replaceSources(makeDeletedActivity())
+        project.replaceSources(makeCorrectActivity())
+        project.createBuild(listOf(ANDROID_ASSEMBLE))
         `when` {
+            project.replaceSources(makeDeletedActivity())
             val warnings = project.findUnusedWarnings(listOf(ANDROID_ASSEMBLE))
             then {
                 warnings shouldBe makeUnusedActivityViewModel()

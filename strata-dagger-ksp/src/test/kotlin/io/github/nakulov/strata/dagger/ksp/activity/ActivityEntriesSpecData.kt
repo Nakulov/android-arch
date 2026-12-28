@@ -160,6 +160,24 @@ import search.MainActivityEntryModule
 public object search_MainActivityEntryModule
 """
 
+const val NESTED_ACTIVITY_INDEX_CODE = """@file:OptIn(StrataDaggerGeneratedApi::class)
+
+package io.github.nakulov.strata.dagger.index
+
+import io.github.nakulov.strata.dagger.StrataDaggerGeneratedApi
+import io.github.nakulov.strata.dagger.stack.MainStack
+import kotlin.OptIn
+import search.MainActivityEntryModule
+
+@ActivityIndex(
+  module = MainActivityEntryModule::class,
+  activity = "search.Main${'$'}{'${'$'}'}Activity",
+  stack = MainStack::class,
+  uses = ["search.MainViewModel"],
+)
+public object search_MainActivityEntryModule
+"""
+
 private const val CREATE_PARAMS =
     "override fun createParams(intent: Intent): MainParams = MainParams(intent.dataString.orEmpty())"
 
@@ -244,6 +262,37 @@ fun makeInheritedActivity(): String {
 
         @ActivityEntry(modules = [TitleModule::class])
         class MainActivity : QueryActivity()""",
+    )
+}
+
+// Своя createParams стоит раньше переопределённой: по одному имени процессор взял бы её.
+fun makeOverloadedActivity(): String {
+    return makeActivityCode(
+        router = "MainRouter",
+        code = """$FULL_PARTS
+
+        @ActivityEntry(modules = [TitleModule::class])
+        class MainActivity : $ACTIVITY_BASE {
+            $START_ROUTE
+            private fun createParams(query: String): String = query
+            $CREATE_PARAMS
+        }""",
+    )
+}
+
+// Созданный модуль называется так же, как у Activity верхнего уровня: имя — из всех вложенных классов.
+fun makeNestedActivity(): String {
+    return makeActivityCode(
+        router = "MainRouter",
+        code = """$FULL_PARTS
+
+        object Main {
+            @ActivityEntry(modules = [TitleModule::class])
+            class Activity : $ACTIVITY_BASE {
+                $START_ROUTE
+                $CREATE_PARAMS
+            }
+        }""",
     )
 }
 

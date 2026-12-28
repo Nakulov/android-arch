@@ -3,6 +3,7 @@ package io.github.nakulov.strata.dagger.ksp.activity
 import com.google.devtools.ksp.getAllSuperTypes
 import com.google.devtools.ksp.isAbstract
 import com.google.devtools.ksp.symbol.KSClassDeclaration
+import com.google.devtools.ksp.symbol.KSFunctionDeclaration
 import com.google.devtools.ksp.symbol.KSType
 import com.squareup.kotlinpoet.ANY
 import com.squareup.kotlinpoet.ClassName
@@ -20,6 +21,7 @@ import io.github.nakulov.strata.dagger.ksp.symbol.readClasses
 import io.github.nakulov.strata.dagger.ksp.symbol.readResult
 
 private const val CREATE_PARAMS = "createParams"
+private const val INTENT = "android.content.Intent"
 
 // Читает класс с @ActivityEntry в модель. Типы частей — результаты функций InjectedActivity, увиденных из наследника:
 // параметры типа промежуточных базовых классов подставляет сам KSP.
@@ -101,12 +103,23 @@ internal class ActivityEntryReader {
     // Тип данных называет сам наследник или его базовый класс: у InjectedActivity он ещё Any.
     private fun readParams(activity: KSClassDeclaration): KSType {
         val function = activity.getAllFunctions()
-            .first { function ->
-                val simpleName = function.simpleName
-                simpleName.asString() == CREATE_PARAMS
-            }
+            .first { function -> isCreateParams(function) }
         val createParams = function.asMemberOf(activity.asStarProjectedType())
         return requireNotNull(createParams.returnType)
+    }
+
+    // Одного имени мало: у Activity может быть своя перегрузка с другими параметрами.
+    private fun isCreateParams(function: KSFunctionDeclaration): Boolean {
+        val simpleName = function.simpleName
+        if (simpleName.asString() != CREATE_PARAMS) return false
+        val intent = function.parameters
+            .singleOrNull()
+            ?.type
+            ?.resolve()
+            ?.expandAlias()
+            ?.declaration
+            ?.qualifiedName
+        return intent?.asString() == INTENT
     }
 
     private fun findParamsName(params: KSType): TypeName? {
