@@ -30,6 +30,10 @@ import kotlin.reflect.KClass
  * числе после поворота. Только Router может получить через `@Inject` навигацию и [ActivityCloser], только View —
  * [StackSlot]: у ViewModel они удержали бы старую Activity после поворота.
  *
+ * Сама Activity получает объекты из графа полями с `@Inject`: её создаёт Android, а не Dagger. Поля, в том числе
+ * базовых классов, заполняются в каждом `onCreate` до [startRoute]. Поэтому [startRoute], которому нужно поле, пишут
+ * через `get()` или `by lazy`: обычный `val` вычисляется раньше, и приложение упадёт.
+ *
  * Наследовать можно через свои базовые классы. [ActivityEntry] нужен только последнему наследнику.
  *
  * ### Пример
@@ -40,7 +44,11 @@ import kotlin.reflect.KClass
  *         SearchViewModel::class,
  *     ) {
  *
- *     override val startRoute: Route = SearchRoute
+ *     override val startRoute: Route
+ *         get() = search.createRoute()
+ *
+ *     @Inject
+ *     lateinit var search: SearchContract
  *
  *     override fun createParams(intent: Intent): SearchParams = SearchParams(query = intent.dataString.orEmpty())
  * }
@@ -70,12 +78,14 @@ public abstract class InjectedActivity<
         get() = retained.screens
 
     // Не раньше onCreate: в конструкторе у Activity ещё нет ни Application, ни Intent. Типы сверил процессор: компонент
-    // создан по типам этого же класса.
+    // создан по типам этого же класса. onCreate читает screens раньше startRoute, поэтому поля к нему уже заполнены.
     @Suppress("UNCHECKED_CAST")
-    private val retained: RetainedActivity<V, VM, ROUTER> by lazy {
+    private val retained by lazy {
         val factories = getActivityFactories(application)
         val parts = factories.getOrCreate(activityClass = javaClass, owner = this) { createParams(intent) }
-        parts as RetainedActivity<V, VM, ROUTER>
+        val typedParts = parts as RetainedActivity<V, VM, ROUTER, InjectedActivity<*, *, *, *, *, *>>
+        typedParts.inject(this)
+        typedParts
     }
 
     final override fun createViewModel(): VM {
@@ -104,6 +114,8 @@ public abstract class InjectedActivity<
      * ### Как работает
      * Вызывается один раз, до создания ViewModel. Поворот вызов не повторяет, а после убийства процесса он приходит
      * снова с тем же `Intent`. Новый `Intent` из `onNewIntent` сюда не попадает: его передают через `actions`.
+     *
+     * Поля Activity с `@Inject` здесь ещё пустые: они заполняются из графа, которому нужны эти данные.
      *
      * Наследник называет точный тип результата: по нему Dagger находит данные. Саму Activity в данные не кладут: после
      * поворота она осталась бы в памяти.

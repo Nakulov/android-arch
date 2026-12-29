@@ -83,7 +83,7 @@ Activity заполняет свои поля:
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: Activity получает объекты из графа полями с `@Inject`
   - [x] Задача 1: Компонент Activity отдаёт то, что заполняет её поля
-  - [ ] Задача 2: InjectedActivity заполняет поля до startRoute
+  - [x] Задача 2: InjectedActivity заполняет поля до startRoute
   - [ ] Задача 3: Activity проверочного проекта получает контракт полем
   - [ ] Задача 4: README описывает поля Activity
   - [ ] Приёмка
@@ -240,7 +240,7 @@ Activity заполняет свои поля:
 
 Новый код: функции `inject` ещё нет, поэтому красного прогона нет. `InjectedActivity` исключена из покрытия (`strata-dagger/build.gradle.kts`), место вызова проверяется вручную, см. «После завершения».
 
-- [ ] 1. Тест: поля заполняются и у первой Activity, и у новой после поворота.
+- [x] 1. Тест: поля заполняются и у первой Activity, и у новой после поворота.
 
   `RetainedActivitySpec.kt`, к импортам:
   ```kotlin
@@ -277,7 +277,7 @@ Activity заполняет свои поля:
           }
       }
   ```
-- [ ] 2. Минимальный код: `RetainedActivity` передаёт Activity в `MembersInjector`, `InjectedActivity` вызывает его при первом обращении к графу.
+- [x] 2. Минимальный код: `RetainedActivity` передаёт Activity в `MembersInjector`, `InjectedActivity` вызывает его при первом обращении к графу.
 
   `RetainedActivity.kt`, объявление и первая функция:
   ```kotlin
@@ -329,9 +329,9 @@ Activity заполняет свои поля:
        *
        * Поля Activity с `@Inject` здесь ещё пустые: они заполняются из графа, которому нужны эти данные.
   ```
-- [ ] 3. Запустить `./gradlew :strata-dagger:testAndroidHostTest --tests '*RetainedActivitySpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`; снимок API после задачи 1 не меняется
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :strata-dagger:testAndroidHostTest --tests '*RetainedActivitySpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :strata-dagger:check` — `BUILD SUCCESSFUL`; снимок API после задачи 1 не меняется
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 3: Activity проверочного проекта получает контракт полем
 - Изменить: `strata-dagger-gradle-test/project/app-android/src/main/kotlin/user/app/CreateStartRoute.kt` — контракт параметром
