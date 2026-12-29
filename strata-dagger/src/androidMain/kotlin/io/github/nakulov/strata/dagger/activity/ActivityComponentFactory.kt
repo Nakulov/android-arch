@@ -14,5 +14,5 @@ public fun interface ActivityComponentFactory {
      * @param params то, что вернула [InjectedActivity.createParams]
      * @return компонент Activity
      */
-    public fun create(params: Any): ActivityComponent<*, *, *>
+    public fun create(params: Any): ActivityComponent<*, *, *, *>
 }

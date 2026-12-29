@@ -295,6 +295,30 @@ override fun createParams(intent: Intent): SearchParams {
 - `onNewIntent` не вызывает `createParams` снова. Новое из `Intent` передай через `actions`.
 - Саму Activity в данные не клади: после поворота она осталась бы в памяти.
 
+Саму Activity создаёт Android, поэтому свои объекты из графа она получает не через конструктор, а полями. Например,
+контракт, если первый экран лежит в другом модуле:
+
+```kotlin
+@ActivityEntry
+class SearchActivity :
+    InjectedActivity<SearchViewState, NoEvents, SearchActions, SearchRouter, SearchView, SearchViewModel>(
+        SearchViewModel::class,
+    ) {
+
+    override val startRoute: Route
+        get() = search.createRoute()
+
+    @Inject
+    lateinit var search: SearchContract
+}
+```
+
+- Поля, в том числе базовых классов, заполняются в каждом `onCreate` до `startRoute`. В `onNewIntent` они уже готовы.
+- Маршрут берётся из поля — пиши `startRoute` через `get()` или `by lazy`: обычный `val` вычисляется раньше.
+- В `createParams` поля ещё пустые: графу сначала нужны эти данные.
+- После поворота поля получает новая Activity. Объект без scope создаётся заново, а с `@ScreenScope`, `@StackScope` или
+  `@Singleton` остаётся прежним. Саму Activity такому объекту не отдавай: после поворота старая осталась бы в памяти.
+
 ## Маршрут в другую Activity
 
 Маршрут может открывать не экран, а Activity — свою или чужую:
@@ -422,6 +446,8 @@ interface SearchTestComponent {
 | `@ActivityEntry ставится на саму Activity`          | перенеси аннотацию с базового класса на наследника                    |
 | `SearchActivity не может быть private`              | сделай её `internal`: её читает созданный код                         |
 | `Тип в объявлении Activity не найден`               | исправь ошибку компилятора в этом классе                              |
+| `Dagger does not support injection into private fields` | убери `private` у поля Activity с `@Inject`                       |
+| `ActivityCloser cannot be provided without an @Inject constructor` | убери поле: навигацию и `ActivityCloser` получает Router, `StackSlot` — View |
 | `Добавь @Inject конструктору SearchScreen`          | поставь `@Inject`: свой класс экрана создаёт Dagger                   |
 | `Убери @ScreenScope с SearchScreen`                 | убери аннотацию: экран создаётся заново при каждом повороте           |
 | `Добавь @Inject конструктору HomeStacks`            | поставь `@Inject`: стеки контейнера создаёт Dagger                    |
@@ -448,6 +474,7 @@ interface SearchTestComponent {
 
 - `Application` не реализует `InjectedApplication`;
 - модуль с Activity не подключён к приложению;
+- к полю Activity с `@Inject` обратились раньше времени: в `createParams`, в обычном `val` или без `InjectedActivity`;
 - модуль экрана не подключён к приложению совсем;
 - экран открыт не в своём стеке;
 - у экрана нет объявления, а у его ViewModel нет `@Inject`;

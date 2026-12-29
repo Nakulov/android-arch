@@ -371,7 +371,7 @@ fun makeForgottenActivity(): Map<String, String?> {
 
 fun makeForgottenActivityError(): List<String> {
     val message = "Добавь @ActivityEntry классу LaunchActivity: части Activity создаёт Dagger"
-    return listOf(element = "user/app/LaunchActivity.kt:13: $message")
+    return listOf(element = "user/app/LaunchActivity.kt:14: $message")
 }
 
 fun makeDeletedActivity(): Map<String, String?> {
@@ -441,16 +441,21 @@ import io.github.nakulov.strata.screen.news.NoEvents
 import io.github.nakulov.strata.screen.news.NoNavigationRouter
 import io.github.nakulov.strata.screen.view.NoActions
 import user.home.launch.viewmodel.LaunchViewModel
-import user.home.main.router.HomeRoute
+import user.search.api.SearchContract
 import user.shared.PlainView
 import user.shared.PlainViewState
+import javax.inject.Inject
 
 $declaration :
     InjectedActivity<PlainViewState, NoEvents, NoActions, NoNavigationRouter, PlainView, LaunchViewModel>(
         LaunchViewModel::class,
     ) {
 
-    override val startRoute: Route = HomeRoute
+    override val startRoute: Route
+        get() = createStartRoute(search)
+
+    @Inject
+    lateinit var search: SearchContract
 }
 """
 }

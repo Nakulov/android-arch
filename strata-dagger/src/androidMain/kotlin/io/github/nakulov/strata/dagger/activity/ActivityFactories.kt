@@ -36,7 +36,7 @@ public constructor(
         activityClass: Class<*>,
         owner: ViewModelStoreOwner,
         paramsSupplier: () -> Any,
-    ): RetainedActivity<*, *, *> {
+    ): RetainedActivity<*, *, *, *> {
         val stackFactory = checkNotNull(stacksByActivity[activityClass.name]) {
             "${activityClass.simpleName} нет в графе приложения: подключи к нему модуль, где она лежит"
         }

@@ -7,8 +7,10 @@ import io.github.nakulov.strata.screen.news.NoEvents
 import io.github.nakulov.strata.screen.news.NoNavigationRouter
 import io.github.nakulov.strata.screen.view.NoActions
 import user.home.launch.viewmodel.LaunchViewModel
+import user.search.api.SearchContract
 import user.shared.PlainView
 import user.shared.PlainViewState
+import javax.inject.Inject
 
 @ActivityEntry
 class LaunchActivity :
@@ -16,5 +18,10 @@ class LaunchActivity :
         LaunchViewModel::class,
     ) {
 
-    override val startRoute: Route = createStartRoute()
+    override val startRoute: Route
+        get() = createStartRoute(search)
+
+    // Первый экран — из другого модуля. Activity создаёт Android, поэтому контракт она получает полем.
+    @Inject
+    lateinit var search: SearchContract
 }
