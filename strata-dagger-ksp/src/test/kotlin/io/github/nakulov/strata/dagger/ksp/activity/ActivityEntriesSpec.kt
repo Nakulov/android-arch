@@ -13,7 +13,7 @@ class ActivityEntriesSpec : BehaviorSpec({
     withGivens(
         nameFn = { case -> "Activity ${case.arg1}" },
         case(
-            arg1 = "с данными, своим Router и модулем",
+            arg1 = "с данными, своим Router, модулем и полем",
             arg2 = makeFullActivity(),
             arg3 = FULL_ACTIVITY_CODE,
         ),
@@ -22,9 +22,9 @@ class ActivityEntriesSpec : BehaviorSpec({
             arg2 = makePlainActivity(),
             arg3 = PLAIN_ACTIVITY_CODE,
         ),
-        // Типы частей и данных называют базовые классы, а сам наследник пуст.
+        // Типы частей и данных называют базовые классы, поле — тоже у базового, а сам наследник пуст.
         case(
-            arg1 = "через свои базовые классы и typealias",
+            arg1 = "через свои базовые классы с полем и typealias",
             arg2 = makeInheritedActivity(),
             arg3 = FULL_ACTIVITY_CODE,
         ),

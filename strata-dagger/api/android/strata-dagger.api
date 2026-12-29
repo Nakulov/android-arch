@@ -3,6 +3,7 @@ public abstract interface annotation class io/github/nakulov/strata/dagger/Strat
 
 public abstract interface class io/github/nakulov/strata/dagger/activity/ActivityComponent {
 	public abstract fun createViewModel ()Ljava/lang/Object;
+	public abstract fun getMembersInjector ()Ldagger/MembersInjector;
 	public abstract fun getRouterFactory ()Lio/github/nakulov/strata/dagger/activity/ActivityRouterFactory;
 	public abstract fun getViewFactory ()Lio/github/nakulov/strata/dagger/activity/ActivityViewFactory;
 }

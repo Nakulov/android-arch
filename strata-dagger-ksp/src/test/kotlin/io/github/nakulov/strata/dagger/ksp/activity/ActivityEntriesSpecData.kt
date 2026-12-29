@@ -41,7 +41,7 @@ internal object MainActivityEntryBindings {
 
 @Subcomponent(modules = [MainActivityPartsEntryBindings::class, TitleModule::class])
 @ScreenScope
-internal interface MainActivityEntryComponent : ActivityComponent<MainView, MainViewModel, MainRouter> {
+internal interface MainActivityEntryComponent : ActivityComponent<MainView, MainViewModel, MainRouter, MainActivity> {
   @Subcomponent.Factory
   public interface Factory {
     public fun create(@BindsInstance params: MainParams): MainActivityEntryComponent
@@ -115,7 +115,7 @@ internal object MainActivityEntryBindings {
 
 @Subcomponent(modules = [MainActivityPartsEntryBindings::class])
 @ScreenScope
-internal interface MainActivityEntryComponent : ActivityComponent<MainView, MainViewModel, NoNavigationRouter> {
+internal interface MainActivityEntryComponent : ActivityComponent<MainView, MainViewModel, NoNavigationRouter, MainActivity> {
   @Subcomponent.Factory
   public interface Factory {
     public fun create(): MainActivityEntryComponent
@@ -216,6 +216,8 @@ fun makeFullActivity(): String {
 
         @ActivityEntry(modules = [TitleModule::class])
         internal class MainActivity : $ACTIVITY_BASE {
+            @Inject
+            lateinit var title: String
             $START_ROUTE
             $CREATE_PARAMS
         }""",
@@ -257,6 +259,8 @@ fun makeInheritedActivity(): String {
         }
 
         abstract class QueryActivity : ParamsActivity<MainParams, MainView>() {
+            @Inject
+            lateinit var title: String
             $CREATE_PARAMS
         }
 

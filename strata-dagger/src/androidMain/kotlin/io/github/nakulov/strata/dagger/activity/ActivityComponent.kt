@@ -1,5 +1,6 @@
 package io.github.nakulov.strata.dagger.activity
 
+import dagger.MembersInjector
 import io.github.nakulov.strata.dagger.StrataDaggerGeneratedApi
 
 /**
@@ -12,9 +13,10 @@ import io.github.nakulov.strata.dagger.StrataDaggerGeneratedApi
  * @param V View Activity
  * @param VM ViewModel Activity
  * @param ROUTER Router Activity
+ * @param ACTIVITY сама Activity
  */
 @StrataDaggerGeneratedApi
-public interface ActivityComponent<V, VM, ROUTER> {
+public interface ActivityComponent<V, VM, ROUTER, ACTIVITY> {
 
     /**
      * Создаёт ViewModel. Activity вызывает его один раз, поворот его не повторяет.
@@ -36,4 +38,11 @@ public interface ActivityComponent<V, VM, ROUTER> {
      * @return фабрика View
      */
     public fun getViewFactory(): ActivityViewFactory<V>
+
+    /**
+     * Отдаёт объект, который заполняет поля Activity с `@Inject`.
+     *
+     * @return заполняет поля самой Activity и её базовых классов
+     */
+    public fun getMembersInjector(): MembersInjector<ACTIVITY>
 }

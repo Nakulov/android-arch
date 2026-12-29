@@ -13,7 +13,7 @@ import io.github.nakulov.strata.screen.view.StackSlot
 @OptIn(StrataDaggerGeneratedApi::class)
 internal class RetainedActivity<V, VM, ROUTER>(
     val screens: Screens,
-    private val component: ActivityComponent<V, VM, ROUTER>,
+    private val component: ActivityComponent<V, VM, ROUTER, *>,
 ) : ViewModel() {
 
     fun createViewModel(): VM {

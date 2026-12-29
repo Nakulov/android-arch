@@ -82,7 +82,7 @@ Activity заполняет свои поля:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: Activity получает объекты из графа полями с `@Inject`
-  - [ ] Задача 1: Компонент Activity отдаёт то, что заполняет её поля
+  - [x] Задача 1: Компонент Activity отдаёт то, что заполняет её поля
   - [ ] Задача 2: InjectedActivity заполняет поля до startRoute
   - [ ] Задача 3: Activity проверочного проекта получает контракт полем
   - [ ] Задача 4: README описывает поля Activity
@@ -105,7 +105,7 @@ Activity заполняет свои поля:
 - Изменить: `strata-dagger-ksp/src/main/kotlin/io/github/nakulov/strata/dagger/ksp/activity/ActivityFile.kt:94` — четвёртый аргумент типа
 - Изменить: `strata-dagger/api/android/strata-dagger.api` — порождённый
 
-- [ ] 1. Падающий тест: Activity с полем и с полем в базовом классе собираются, а их компонент называет класс Activity. Activity без полей — прежний случай «без данных и переходов».
+- [x] 1. Падающий тест: Activity с полем и с полем в базовом классе собираются, а их компонент называет класс Activity. Activity без полей — прежний случай «без данных и переходов».
 
   `ActivityEntriesSpec.kt`, первый и третий случаи первого `withGivens`:
   ```kotlin
@@ -147,8 +147,8 @@ Activity заполняет свои поля:
             $CREATE_PARAMS
         }
   ```
-- [ ] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests '*ActivityEntriesSpec*'` — падает случай «текст модуля»: ожидался `ActivityComponent<MainView, MainViewModel, MainRouter, MainActivity>`, получен `ActivityComponent<MainView, MainViewModel, MainRouter>`
-- [ ] 3. Минимальный код: компонент отдаёт `MembersInjector` своей Activity.
+- [x] 2. Запустить `./gradlew :strata-dagger-ksp:test --tests '*ActivityEntriesSpec*'` — падает случай «текст модуля»: ожидался `ActivityComponent<MainView, MainViewModel, MainRouter, MainActivity>`, получен `ActivityComponent<MainView, MainViewModel, MainRouter>`
+- [x] 3. Минимальный код: компонент отдаёт `MembersInjector` своей Activity.
 
   `ActivityComponent.kt` целиком:
   ```kotlin
@@ -227,10 +227,10 @@ Activity заполняет свои поля:
               entry.activity,
           )
   ```
-- [ ] 4. Запустить `./gradlew :strata-dagger:updateKotlinAbi` — `BUILD SUCCESSFUL`; в `strata-dagger/api/android/strata-dagger.api` добавилась одна строка: `public abstract fun getMembersInjector ()Ldagger/MembersInjector;`
-- [ ] 5. Запустить `./gradlew :strata-dagger-ksp:test --tests '*ActivityEntriesSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 6. Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check --parallel` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит — тест, код и `strata-dagger.api` вместе
+- [x] 4. Запустить `./gradlew :strata-dagger:updateKotlinAbi` — `BUILD SUCCESSFUL`; в `strata-dagger/api/android/strata-dagger.api` добавилась одна строка: `public abstract fun getMembersInjector ()Ldagger/MembersInjector;`
+- [x] 5. Запустить `./gradlew :strata-dagger-ksp:test --tests '*ActivityEntriesSpec*'` — `BUILD SUCCESSFUL`
+- [x] 6. Запустить `./gradlew :strata-dagger:check :strata-dagger-ksp:check --parallel` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит — тест, код и `strata-dagger.api` вместе
 
 ### Задача 2: InjectedActivity заполняет поля до startRoute
 - Изменить: `strata-dagger/src/androidHostTest/kotlin/io/github/nakulov/strata/dagger/activity/RetainedActivitySpec.kt` — заполнение до поворота и после

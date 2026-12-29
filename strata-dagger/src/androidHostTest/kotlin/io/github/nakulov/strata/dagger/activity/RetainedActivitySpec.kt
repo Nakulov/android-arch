@@ -38,7 +38,7 @@ class RetainedActivitySpec : BehaviorSpec({
     val viewFactory = mockk<ActivityViewFactory<String>> {
         every { create(stack) } returnsMany listOf(FIRST_VIEW, SECOND_VIEW)
     }
-    val component = mockk<ActivityComponent<String, String, String>> {
+    val component = mockk<ActivityComponent<String, String, String, String>> {
         every { getRouterFactory() } returns routerFactory
         every { getViewFactory() } returns viewFactory
     }

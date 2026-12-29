@@ -92,6 +92,7 @@ private fun createComponent(entry: ActivityEntryModel, names: ActivityNames): Ty
             entry.view,
             entry.viewModel,
             entry.router,
+            entry.activity,
         )
     val params = entry.params
     val instances = listOfNotNull(params?.let { type -> "params" to type })

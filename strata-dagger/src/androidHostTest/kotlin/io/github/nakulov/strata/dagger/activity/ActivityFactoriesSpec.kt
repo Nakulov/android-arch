@@ -35,7 +35,7 @@ class ActivityFactoriesSpec : BehaviorSpec({
     afterSpec { Dispatchers.resetMain() }
 
     val activityClass = ComponentActivity::class.java
-    val activityComponent = mockk<ActivityComponent<*, *, *>> {
+    val activityComponent = mockk<ActivityComponent<*, *, *, *>> {
         every { createViewModel() } returns ACTIVITY_VIEW_MODEL
     }
     val componentFactory = mockk<ActivityComponentFactory> {
