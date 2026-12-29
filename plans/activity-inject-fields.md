@@ -84,7 +84,7 @@ Activity заполняет свои поля:
 - PR 1: Activity получает объекты из графа полями с `@Inject`
   - [x] Задача 1: Компонент Activity отдаёт то, что заполняет её поля
   - [x] Задача 2: InjectedActivity заполняет поля до startRoute
-  - [ ] Задача 3: Activity проверочного проекта получает контракт полем
+  - [x] Задача 3: Activity проверочного проекта получает контракт полем
   - [ ] Задача 4: README описывает поля Activity
   - [ ] Приёмка
 
@@ -339,7 +339,7 @@ Activity заполняет свои поля:
 
 Проверочный проект сам и есть тест: его собирает `UserProjectSpec`, случай «приложения и тест модуля экранов». Граф соберётся, только если Dagger нашёл контракт для поля. `app-android/build.gradle.kts` не меняется: `search-api` приложению открывает плагин `.app`.
 
-- [ ] 1. Проверочный проект: первый маршрут Activity даёт контракт из `search-api`.
+- [x] 1. Проверочный проект: первый маршрут Activity даёт контракт из `search-api`.
 
   `CreateStartRoute.kt` целиком:
   ```kotlin
@@ -384,9 +384,9 @@ Activity заполняет свои поля:
       lateinit var search: SearchContract
   }
   ```
-- [ ] 2. Запустить `./gradlew :strata-dagger-gradle-test:test --tests '*UserProjectSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 3. Запустить `./gradlew :strata-dagger-gradle-test:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит
+- [x] 2. Запустить `./gradlew :strata-dagger-gradle-test:test --tests '*UserProjectSpec*'` — `BUILD SUCCESSFUL`
+- [x] 3. Запустить `./gradlew :strata-dagger-gradle-test:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит
 
 ### Задача 4: README описывает поля Activity
 - Изменить: `strata-dagger/README.md:296` — подраздел раздела «Activity»
