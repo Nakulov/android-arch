@@ -216,9 +216,9 @@ fun makeFullActivity(): String {
 
         @ActivityEntry(modules = [TitleModule::class])
         internal class MainActivity : $ACTIVITY_BASE {
+            $START_ROUTE
             @Inject
             lateinit var title: String
-            $START_ROUTE
             $CREATE_PARAMS
         }""",
     )

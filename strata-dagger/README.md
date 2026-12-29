@@ -474,8 +474,7 @@ interface SearchTestComponent {
 
 - `Application` не реализует `InjectedApplication`;
 - модуль с Activity не подключён к приложению;
-- к полю Activity с `@Inject` обратились раньше времени: в `createParams`, в обычном `val` или без `InjectedActivity` —
-  `UninitializedPropertyAccessException`;
+- к полю Activity с `@Inject` обратились раньше времени: в `createParams`, в обычном `val` или без `InjectedActivity`;
 - модуль экрана не подключён к приложению совсем;
 - экран открыт не в своём стеке;
 - у экрана нет объявления, а у его ViewModel нет `@Inject`;
