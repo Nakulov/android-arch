@@ -59,6 +59,8 @@ dependencies {
 
 - desktop — `./gradlew :sample:dagger:app-desktop:run`
 - Android — `./gradlew :sample:dagger:app-android:installDebug`, приложение «Strata Dagger»
+- Android, релиз с R8 — `./gradlew :sample:dagger:app-android:installRelease`. Подписан отладочным ключом, поэтому
+  ставится поверх отладочного
 
 На что смотреть:
 

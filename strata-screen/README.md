@@ -3,6 +3,9 @@
 Экран Strata: ViewModel с фичами, View на Compose и Router навигации. Экран не пишет подписку на состояние, связку
 News и обработку жизненного цикла — их делает библиотека.
 
+Проект на Dagger — начни с [strata-dagger](../strata-dagger/README.md): части экрана, которые здесь создаются руками, там
+создаёт Dagger.
+
 ## ViewModel
 
 ```kotlin
@@ -76,6 +79,22 @@ class SearchViewModel(
   При возврате событие может быть давним: устаревающее событие — поле состояния, а не News. Событие, которое
   должно пережить убийство процесса, — поле состояния и Wish «показано».
 - `FeatureNews` — в `onNews(news)` ViewModel: связь между фичами. Не переопределён — предупреждение в лог экрана.
+
+Переход из фичи. `Open` — и действие, и Effect: `data class Open(val id: Long) : SearchAction, SearchEffect, Wish`,
+обработчик у него готовый — `handle<SearchAction.Open>(PassThroughHandler())`. Навигацию отправляет `preProcessor`:
+
+```kotlin
+class SearchFeature(
+    actor: SearchActor,
+) : Feature<SearchAction, SearchState, SearchEffect, SearchNavigation>(
+    initialState = SearchState(),
+    actor = actor,
+    reducer = SearchReducer,
+    preProcessor = createReactions {
+        on<SearchAction.Open> { open, _ -> out(SearchNavigation.OpenItem(open.id)) }
+    },
+)
+```
 
 Фича с News разных получателей объявляет `Feature<…, ScreenNews>`: `ScreenNews` — `sealed`, своего общего типа у таких
 News нет. Навигацию или событие другого экрана компилятор в ней не заметит — это ошибка при запуске.
@@ -353,6 +372,9 @@ class MainActivity : StrataActivity<SessionViewState, NoEvents, SessionActions, 
 Фича с `Saver` сохраняется в `SavedStateHandle` записи стека: ключ — `strata.feature.<класс>#<номер среди фич
 класса>`; после убийства процесса новая ViewModel восстанавливает фичи до первой отрисовки: View сразу показывает
 сохранённое. Затем фичи запускаются, и ViewModel получает `onCreate()`.
+
+Имя класса фичи R8 в релизе не меняет: правило приходит вместе с библиотекой. Переименуешь или перенесёшь класс сам —
+сохранённое под прежним ключом состояние не найдётся, и фича начнёт с начального.
 
 ## Лог
 

@@ -133,7 +133,7 @@
 - PR 1: приложение на Dagger доходит от подключения до работающего релиза
   - [x] Задача 1: Имена маршрутов, стеков и фич сохраняются в релизе
   - [x] Задача 2: Магазин собирает релиз с R8
-  - [ ] Задача 3: README ведёт от подключения до релиза
+  - [x] Задача 3: README ведёт от подключения до релиза
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -353,15 +353,15 @@
 
 Тест: не применим — документация; код примеров собран при плане.
 
-- [ ] 1. `strata-dagger/README.md` — удалить строку `> **В разработке.** Модуль ещё меняется: подключай его, только чтобы попробовать.` и пустую строку после неё
-- [ ] 2. `strata-dagger/README.md`, «Подключение» — первыми пунктами списка, перед «Плагины работают в Kotlin Multiplatform…»:
+- [x] 1. `strata-dagger/README.md` — удалить строку `> **В разработке.** Модуль ещё меняется: подключай его, только чтобы попробовать.` и пустую строку после неё
+- [x] 2. `strata-dagger/README.md`, «Подключение» — первыми пунктами списка, перед «Плагины работают в Kotlin Multiplatform…»:
   ```markdown
   - Модулю экранов нужны ещё два плагина Kotlin, версия у них — как у самого Kotlin: `org.jetbrains.kotlin.plugin.compose`
     для View и `org.jetbrains.kotlin.plugin.serialization` для маршрутов и `Saver`. Приложению нужен первый, если View его
     Activity лежит в нём.
   - Библиотеку UI, например `org.jetbrains.compose.foundation:foundation`, модуль подключает сам.
   ```
-- [ ] 3. `strata-dagger/README.md` — новый раздел между «Подключение» и «Экран»:
+- [x] 3. `strata-dagger/README.md` — новый раздел между «Подключение» и «Экран»:
   ````markdown
   ## Первый экран целиком
 
@@ -485,7 +485,7 @@
 
   Дальше экрану нужны [компонент приложения](#компонент-приложения) и [Activity](#activity).
   ````
-- [ ] 4. `strata-dagger/README.md`, «Контракты» — после строки «Модуль, который открывает экран, получает `SearchContract` через `@Inject` и о модуле экрана не знает.»:
+- [x] 4. `strata-dagger/README.md`, «Контракты» — после строки «Модуль, который открывает экран, получает `SearchContract` через `@Inject` и о модуле экрана не знает.»:
   ````markdown
 
   Поэтому интерфейс контракта лежит в отдельном api-модуле. Плагин Strata ему не нужен, только навигация:
@@ -507,7 +507,7 @@
   - Маршрут контракта без параметра — `search.createRoute()`. Это функция-расширение из
     `io.github.nakulov.strata.navigation.contract`: без импорта компилятор пишет «No value passed for parameter 'input'».
   ```
-- [ ] 5. `strata-dagger/README.md`, «Activity» — в конец раздела, перед «Маршрут в другую Activity»:
+- [x] 5. `strata-dagger/README.md`, «Activity» — в конец раздела, перед «Маршрут в другую Activity»:
   ````markdown
   Activity, у которой нет своего состояния, только показывает стек. View и ViewModel ей всё равно нужны:
 
@@ -562,7 +562,7 @@
   ```
 
   ````
-- [ ] 6. `strata-dagger/README.md` — новый раздел между «Граф в тесте» и «Ошибки сборки»:
+- [x] 6. `strata-dagger/README.md` — новый раздел между «Граф в тесте» и «Ошибки сборки»:
   ````markdown
   ## Релизная сборка
 
@@ -590,12 +590,12 @@
   -keepnames class * extends io.github.nakulov.strata.core.Feature
   ```
   ````
-- [ ] 7. `strata-screen/README.md` — после первого абзаца, перед «ViewModel»:
+- [x] 7. `strata-screen/README.md` — после первого абзаца, перед «ViewModel»:
   ```markdown
   Проект на Dagger — начни с [strata-dagger](../strata-dagger/README.md): части экрана, которые здесь создаются руками, там
   создаёт Dagger.
   ```
-- [ ] 8. `strata-screen/README.md`, «News» — между списком получателей и абзацем «Фича с News разных получателей…»:
+- [x] 8. `strata-screen/README.md`, «News» — между списком получателей и абзацем «Фича с News разных получателей…»:
   ````markdown
   Переход из фичи. `Open` — и действие, и Effect: `data class Open(val id: Long) : SearchAction, SearchEffect, Wish`,
   обработчик у него готовый — `handle<SearchAction.Open>(PassThroughHandler())`. Навигацию отправляет `preProcessor`:
@@ -613,17 +613,17 @@
   )
   ```
   ````
-- [ ] 9. `strata-screen/README.md`, «Сохранение» — вторым абзацем раздела:
+- [x] 9. `strata-screen/README.md`, «Сохранение» — вторым абзацем раздела:
   ```markdown
   Имя класса фичи R8 в релизе не меняет: правило приходит вместе с библиотекой. Переименуешь или перенесёшь класс сам —
   сохранённое под прежним ключом состояние не найдётся, и фича начнёт с начального.
   ```
-- [ ] 10. `README.md`, «Магазин на Dagger» — после пункта `- Android — ./gradlew :sample:dagger:app-android:installDebug…`:
+- [x] 10. `README.md`, «Магазин на Dagger» — после пункта `- Android — ./gradlew :sample:dagger:app-android:installDebug…`:
   ```markdown
   - Android, релиз с R8 — `./gradlew :sample:dagger:app-android:installRelease`. Подписан отладочным ключом, поэтому
     ставится поверх отладочного
   ```
-- [ ] 11. Коммит
+- [x] 11. Коммит
 
 ### Приёмка
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
