@@ -32,7 +32,7 @@
 ## Структура файлов
 - Изменить: `strata-dagger/README.md` — примеры и требования к проекту
 - Изменить: `build-logic/convention/src/main/kotlin/io/github/nakulov/strata/buildlogic/config/StrataBuild.kt:8` — комментарии, что номера SDK повторяет README
-- Изменить: `gradle/libs.versions.toml:3` — комментарий, что номера Kotlin и Android-плагина повторяет README
+- Изменить: `gradle/libs.versions.toml:3` — комментарий, что номера Kotlin, Android-плагина и Compose повторяет README
 
 ## Прогресс
 - Номера строк README — на `99eece9a`; после первой правки они сдвигаются, поэтому место ищи по тексту и заголовку раздела.
@@ -48,7 +48,7 @@
   - поле состояния — `isInStockOnly`, а не `inStockOnly` из груминга — KT-NAME-7; изменено при плане, 2026-12-30
   - код README — по кодстайлу Kotlin, включая файлы сборки: литералы с именем параметра (KT-FUN-4), `CategoryParams` по KT-FMT-1, `getScreens()` по KT-NAME-9; изменено при плане, 2026-12-30 (груминг: у остальных рецептов — только импорты)
   - комментарий и у `ANDROID_MIN_SDK`: README называет оба номера; добавлено при плане, 2026-12-30
-  - README называет версии Kotlin и Android-плагина, комментарий о них — в `gradle/libs.versions.toml`: без номеров их пришлось бы угадывать; добавлено по ревью плана, 2026-12-30
+  - README называет версии Kotlin и Android-плагина, комментарий о них — в `gradle/libs.versions.toml`: без номеров их пришлось бы угадывать; добавлено по ревью плана, 2026-12-30; номер Compose — в том же комментарии: README называет и его, добавлено по ревью кода, 2026-12-30
   - один `AppComponent` на README — второй в том же пакете даёт ошибку сборки
   - у `LaunchActivity` пустая `LaunchFeature` — STRATA-SCREEN-8
 - Как вписывается в систему: README остаётся единственной документацией `strata-dagger`
@@ -88,7 +88,7 @@
 
 ### Задача 1: Номера версий связаны с README
 - Изменить: `build-logic/convention/src/main/kotlin/io/github/nakulov/strata/buildlogic/config/StrataBuild.kt:8` — `compileSdk` и `minSdk`
-- Изменить: `gradle/libs.versions.toml:3` — Kotlin и Android-плагин
+- Изменить: `gradle/libs.versions.toml:3` — Kotlin, Android-плагин и Compose
 
 Тест: не применим — меняются только комментарии.
 
@@ -104,7 +104,7 @@
   ```
 - [x] 2. В `gradle/libs.versions.toml` перед строкой 3 (`kotlin = "2.5.0"`) вставить строку:
   ```text
-  # Номера kotlin и agp — и в strata-dagger/README.md.
+  # Номера kotlin, agp и compose-multiplatform — и в strata-dagger/README.md.
   ```
 - [x] 3. Запустить `./gradlew :strata-dagger:compileKotlinDesktop` — `BUILD SUCCESSFUL`: build-logic и каталог версий читаются
 - [x] 4. Коммит
@@ -565,7 +565,8 @@ class CatalogView
 internal val catalogEntry = createScreenEntry<CatalogRoute, CatalogView, CatalogViewModel>()
 ```
 
-Приложение подключает оба модуля экранов: `implementation(project(path = ":catalog"))` и `implementation(project(path = ":search"))`.
+Приложение подключает оба модуля экранов: `implementation(project(path = ":catalog"))` и
+`implementation(project(path = ":search"))`.
 ````
 
 - [x] 3. Коммит

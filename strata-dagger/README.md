@@ -621,7 +621,8 @@ class CatalogView
 internal val catalogEntry = createScreenEntry<CatalogRoute, CatalogView, CatalogViewModel>()
 ```
 
-Приложение подключает оба модуля экранов: `implementation(project(path = ":catalog"))` и `implementation(project(path = ":search"))`.
+Приложение подключает оба модуля экранов: `implementation(project(path = ":catalog"))` и
+`implementation(project(path = ":search"))`.
 
 - Контракт без объявленного экрана соберётся, а переход закончится ошибкой «Экран SearchRoute не объявлен ни в одном
   стеке».
