@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Точка входа нужна релизу: R8 удаляет всё, до чего из неё не дойти. В общем манифесте её нет: тест удаляет класс
+         LaunchActivity между отладочными сборками. -->
+    <application android:name="user.app.SearchApplication">
+        <activity
+            android:name="user.app.LaunchActivity"
+            android:exported="true" />
+    </application>
+</manifest>

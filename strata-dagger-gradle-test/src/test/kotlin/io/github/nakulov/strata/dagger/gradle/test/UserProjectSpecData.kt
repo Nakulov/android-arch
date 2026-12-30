@@ -50,8 +50,9 @@ private const val HISTORY_SCREEN_PATH = "$HISTORY_SOURCES/main/HistoryScreen.kt"
 // Свойство historyEntry в HISTORY_ENTRY_CODE.
 private const val HISTORY_ENTRY_PLACE = "user/history/HistoryEntry.kt:8"
 
-// Компонент с @StrataApp: на нём стоят сообщения о подключённых модулях.
+// Компоненты с @StrataApp, desktop и Android: на них стоят сообщения о подключённых модулях.
 private const val APP_COMPONENT_PLACE = "user/app/AppComponent.kt:11"
+private const val ANDROID_COMPONENT_PLACE = "user/app/AppComponent.kt:12"
 private const val HOME_ENTRY_PATH = "home/src/commonMain/kotlin/user/home/HomeEntry.kt"
 private const val APP_SOURCES = "app-desktop/src/main/kotlin/user/app"
 
@@ -244,6 +245,15 @@ internal fun makeAppsBuild(): UserBuild {
     )
 }
 
+// Классы, на именах которых держится библиотека: маршрут, стек и фича. По одному на каждое правило R8.
+fun makeNamedClasses(): List<String> {
+    return listOf(
+        "user.search.SearchRoute",
+        "io.github.nakulov.strata.dagger.stack.MainStack",
+        "user.shared.feature.plain.PlainFeature",
+    )
+}
+
 internal fun makeProfileBuild(): UserBuild {
     return makeDesktopBuild(
         HISTORY_ROUTE,
@@ -379,7 +389,7 @@ fun makeDeletedActivity(): Map<String, String?> {
 }
 
 fun makeUnusedActivityViewModel(): List<String> {
-    return listOf(element = "$APP_COMPONENT_PLACE: LaunchViewModel $VIEW_MODEL_ADVICE")
+    return listOf(element = "$ANDROID_COMPONENT_PLACE: LaunchViewModel $VIEW_MODEL_ADVICE")
 }
 
 fun makeDeletedHomeEntry(): Map<String, String?> {

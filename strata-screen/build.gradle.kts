@@ -1,3 +1,5 @@
+import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget
+
 plugins {
     alias(libs.plugins.strata.library)
     alias(libs.plugins.strata.compose)
@@ -6,6 +8,12 @@ plugins {
 }
 
 kotlin {
+    extensions.configure<KotlinMultiplatformAndroidLibraryTarget> {
+        optimization {
+            consumerKeepRules.publish = true
+            consumerKeepRules.file(/* path = */ "consumer-rules.pro")
+        }
+    }
     sourceSets {
         commonMain.dependencies {
             api(projects.strataCore)

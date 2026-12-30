@@ -131,7 +131,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: приложение на Dagger доходит от подключения до работающего релиза
-  - [ ] Задача 1: Имена маршрутов, стеков и фич сохраняются в релизе
+  - [x] Задача 1: Имена маршрутов, стеков и фич сохраняются в релизе
   - [ ] Задача 2: Магазин собирает релиз с R8
   - [ ] Задача 3: README ведёт от подключения до релиза
   - [ ] Приёмка
@@ -149,7 +149,7 @@
 - Изменить: `strata-dagger-gradle-test/project/app-android/build.gradle.kts:11`, `strata-dagger-gradle-test/project/app-android/src/main/kotlin/user/app/AppComponent.kt:12` — релиз с R8, фабрики Activity
 - Изменить: `UserProject.kt`, `UserProjectSpec.kt`, `UserProjectSpecData.kt` в `strata-dagger-gradle-test/src/test/kotlin/io/github/nakulov/strata/dagger/gradle/test/` — случай «релиз с R8»
 
-- [ ] 1. Падающий тест: релиз проекта пользователя сохраняет имена маршрута, стека и фичи
+- [x] 1. Падающий тест: релиз проекта пользователя сохраняет имена маршрута, стека и фичи
 
   `strata-dagger-gradle-test/project/app-android/build.gradle.kts` — в блок `android`, после `defaultConfig { … }`:
   ```kotlin
@@ -278,8 +278,8 @@
       return listOf(element = "$ANDROID_COMPONENT_PLACE: LaunchViewModel $VIEW_MODEL_ADVICE")
   }
   ```
-- [ ] 2. Запустить `./gradlew :strata-dagger-gradle-test:test --tests '*UserProjectSpec*'` — падает один случай, «релиз с R8»: вместо трёх полных имён пришли короткие, например `p60`, `wt`, `d10` (сами буквы могут быть другими)
-- [ ] 3. Минимальный код: правила R8 и их публикация
+- [x] 2. Запустить `./gradlew :strata-dagger-gradle-test:test --tests '*UserProjectSpec*'` — падает один случай, «релиз с R8»: вместо трёх полных имён пришли короткие, например `p60`, `wt`, `d10` (сами буквы могут быть другими)
+- [x] 3. Минимальный код: правила R8 и их публикация
 
   `strata-dagger/consumer-rules.pro` — новый:
   ```proguard
@@ -317,10 +317,10 @@
           }
       }
   ```
-- [ ] 4. Запустить `./gradlew :strata-dagger-gradle-test:test --tests '*UserProjectSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Проверить, что тест держит каждое правило. По очереди убрать строку `-keepnames` для `Route`, для `Stack`, для `Feature`. Каждый раз запустить команду шага 4: падает «релиз с R8», не своё имя — соответственно у `SearchRoute`, `MainStack`, `PlainFeature`. Вернуть все три строки
-- [ ] 6. Запустить `./gradlew :strata-dagger-gradle-test:check :strata-dagger:check :strata-screen:check --parallel` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит — тест, правила и сборка вместе
+- [x] 4. Запустить `./gradlew :strata-dagger-gradle-test:test --tests '*UserProjectSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Проверить, что тест держит каждое правило. По очереди убрать строку `-keepnames` для `Route`, для `Stack`, для `Feature`. Каждый раз запустить команду шага 4: падает «релиз с R8», не своё имя — соответственно у `SearchRoute`, `MainStack`, `PlainFeature`. Вернуть все три строки
+- [x] 6. Запустить `./gradlew :strata-dagger-gradle-test:check :strata-dagger:check :strata-screen:check --parallel` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит — тест, правила и сборка вместе
 
 ### Задача 2: Магазин собирает релиз с R8
 - Изменить: `sample/dagger/app-android/build.gradle.kts:7` — релиз с R8 и отладочной подписью
