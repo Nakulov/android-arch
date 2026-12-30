@@ -100,6 +100,27 @@ internal fun createArchiveContract(): HistoryContract {
 }
 """
 
+private const val NESTED_ROUTE_CODE = """package user.history
+
+import io.github.nakulov.strata.dagger.entry.ScreenEntry
+import io.github.nakulov.strata.dagger.entry.createCustomScreenEntry
+import io.github.nakulov.strata.navigation.Route
+import kotlinx.serialization.Serializable
+import user.history.main.HistoryScreen
+
+object Promo {
+
+    object Sale {
+
+        @Serializable
+        data object ItemRoute : Route
+    }
+}
+
+@ScreenEntry
+internal val promoEntry = createCustomScreenEntry<Promo.Sale.ItemRoute, HistoryScreen>()
+"""
+
 private const val USER_SESSION_CODE = """package user.shared
 
 class UserSession
@@ -245,10 +266,18 @@ internal fun makeAppsBuild(): UserBuild {
     )
 }
 
-// Классы, на именах которых держится библиотека: маршрут, стек и фича. По одному на каждое правило R8.
+// Маршрут внутри обычных классов: сами они не маршруты, и код к ним не обращается.
+fun makeNestedRoute(): Map<String, String?> {
+    return mapOf("$HISTORY_SOURCES/PromoEntry.kt" to NESTED_ROUTE_CODE)
+}
+
+// Классы, на именах которых держится библиотека: маршрут, внешние классы вложенного маршрута, стек и фича. По одному на
+// каждое правило R8. Внешний класс удалён — полное имя маршрута на Android пишется через `$`, а не через точку.
 fun makeNamedClasses(): List<String> {
     return listOf(
         "user.search.SearchRoute",
+        "user.history.Promo",
+        "user.history.Promo\$Sale",
         "io.github.nakulov.strata.dagger.stack.MainStack",
         "user.shared.feature.plain.PlainFeature",
     )

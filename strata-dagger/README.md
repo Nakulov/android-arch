@@ -633,12 +633,17 @@ android {
 Маршруты, стеки и фичи сохраняют в релизе свои имена: по ним ошибка называет экран и стек, а фича находит сохранённое
 состояние. Остальные классы R8 переименовывает, поэтому ViewModel и Router в логах релиза — под короткими именами.
 
-Проект отключает правила библиотек — добавь эти три в свой файл правил:
+Проект отключает правила библиотек — добавь эти в свой файл правил. Пары с `-if` нужны маршруту,
+вложенному в другой класс:
 
 ```proguard
 -keepnames class * implements io.github.nakulov.strata.navigation.Route
 -keepnames class * implements io.github.nakulov.strata.dagger.stack.Stack
 -keepnames class * extends io.github.nakulov.strata.core.Feature
+-if class **$* implements io.github.nakulov.strata.navigation.Route
+-keep class <1>
+-if class **$*$* implements io.github.nakulov.strata.navigation.Route
+-keep class <1>$<2>
 ```
 
 ## Ошибки сборки
