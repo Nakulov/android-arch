@@ -1,5 +1,6 @@
 [versions]
 # Последние стабильные на 2026-12-12; совместимость Kotlin ↔ AGP ↔ Gradle проверена сборкой (#2).
+# Номера kotlin, agp и compose-multiplatform — и в strata-dagger/README.md.
 kotlin = "2.5.0"
 agp = "9.5.3"
 kotestkit = "2.3.1"

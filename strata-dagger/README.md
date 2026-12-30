@@ -3,6 +3,9 @@
 Экран Strata на Dagger 2. Экран объявляется одной строкой, а его View, ViewModel, фичи и Router создаёт Dagger:
 
 ```kotlin
+import io.github.nakulov.strata.dagger.entry.ScreenEntry
+import io.github.nakulov.strata.dagger.entry.createScreenEntry
+
 @ScreenEntry
 internal val searchEntry = createScreenEntry<SearchRoute, SearchView, SearchViewModel>()
 ```
@@ -15,13 +18,33 @@ internal val searchEntry = createScreenEntry<SearchRoute, SearchView, SearchView
 
 ## Подключение
 
-Модулю экранов нужен один плагин. Библиотеку, KSP, Dagger и его процессор он подключает сам — ко всем платформам и к
-тестам:
+Модулю экранов нужен один плагин Strata. Библиотеку, KSP, Dagger и его процессор он подключает сам — ко всем платформам
+и к тестам. `build.gradle.kts` модуля целиком:
 
 ```kotlin
 plugins {
-    id("org.jetbrains.kotlin.multiplatform")
-    id("io.github.nakulov.strata.dagger") version "<версия>"
+    id(/* id = */ "org.jetbrains.kotlin.multiplatform") version "<версия Kotlin>"
+    id(/* id = */ "org.jetbrains.kotlin.plugin.compose") version "<версия Kotlin>"
+    id(/* id = */ "org.jetbrains.kotlin.plugin.serialization") version "<версия Kotlin>"
+    id(/* id = */ "com.android.kotlin.multiplatform.library") version "<версия Android-плагина>"
+    id(/* id = */ "io.github.nakulov.strata.dagger") version "<версия Strata>"
+}
+
+kotlin {
+    jvmToolchain(jdkVersion = 17)
+    jvm(name = "desktop")
+    android {
+        namespace = "com.example.search"
+        compileSdk {
+            version = release(version = 37) { minorApiLevel = 1 }
+        }
+        minSdk = 24
+    }
+    sourceSets {
+        commonMain.dependencies {
+            implementation(dependencyNotation = "org.jetbrains.compose.foundation:foundation:<версия Compose>")
+        }
+    }
 }
 ```
 
@@ -29,26 +52,50 @@ plugins {
 
 ```kotlin
 plugins {
-    id("com.android.application")
-    id("io.github.nakulov.strata.dagger.app") version "<версия>"
+    id(/* id = */ "com.android.application") version "<версия Android-плагина>"
+    id(/* id = */ "org.jetbrains.kotlin.plugin.compose") version "<версия Kotlin>"
+    id(/* id = */ "io.github.nakulov.strata.dagger.app") version "<версия Strata>"
+}
+
+android {
+    namespace = "com.example.app"
+    compileSdk {
+        version = release(version = 37) { minorApiLevel = 1 }
+    }
+    defaultConfig {
+        applicationId = "com.example.app"
+        minSdk = 24
+    }
+}
+
+kotlin {
+    jvmToolchain(jdkVersion = 17)
+}
+
+dependencies {
+    implementation(project(path = ":search"))
 }
 ```
 
-- Модулю экранов нужны ещё два плагина Kotlin, версия у них — как у самого Kotlin: `org.jetbrains.kotlin.plugin.compose`
-  для View и `org.jetbrains.kotlin.plugin.serialization` для маршрутов и `Saver`. Приложению нужен первый, если View его
-  Activity лежит в нём.
+- `compileSdk` — не ниже 37.1, `minSdk` — не ниже 24: этого требует Compose 1.13.0, на котором собрана Strata.
+  Платформу 37.1 Android-плагин скачает сам.
+- Strata собрана на Kotlin 2.5.0 и Android-плагине 9.5.3.
+- `org.jetbrains.kotlin.plugin.compose` нужен для View, `org.jetbrains.kotlin.plugin.serialization` — для маршрутов
+  и `Saver`. Приложению нужен первый, если View его Activity лежит в нём.
 - Библиотеку UI, например `org.jetbrains.compose.foundation:foundation`, модуль подключает сам.
 - Плагины работают в Kotlin Multiplatform, Android и Kotlin JVM. Kotlin и Android-плагин подключает проект, KSP — нет.
 - Плагины лежат в том же репозитории, что и модули Strata: добавь его и в `pluginManagement { repositories { … } }`.
 - Плагин приложения показывает ему зависимости его зависимостей: Dagger собирает в нём граф целиком. Модули экранов
   поэтому оставляют свои зависимости в `implementation`.
-- Модуль с экранами компилируется под JVM 17 или новее: `kotlin { jvmToolchain(17) }`.
+- Модуль с экранами компилируется под JVM 17 или новее: `kotlin { jvmToolchain(jdkVersion = 17) }`.
 
 Если проект проверяет detekt, исключи папку `build/generated`: созданный код под стиль проекта не подстраивается.
 
 ## Первый экран целиком
 
-Строка поиска, которая помнит введённое. Фича:
+Экран поиска с переключателем «Только в наличии». Фича сохраняет его через `Saver`, поэтому он переживает и убийство
+процесса. Классы показаны одним блоком, в проекте у каждого свой файл. Импортов своих классов в примерах нет: они
+зависят от твоих пакетов. Фича:
 
 ```kotlin
 import io.github.nakulov.strata.core.Feature
@@ -57,25 +104,27 @@ import io.github.nakulov.strata.core.action.Action
 import io.github.nakulov.strata.core.action.Wish
 import io.github.nakulov.strata.core.actor.Actor
 import io.github.nakulov.strata.core.actor.PassThroughHandler
+import io.github.nakulov.strata.core.saving.Saver
 import io.github.nakulov.strata.screen.news.NoNavigation
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.serializer
 import javax.inject.Inject
 
 data class SearchState(
-    val query: String = "",
+    val isInStockOnly: Boolean = false,
 )
 
 sealed interface SearchAction : Action {
 
-    data class ChangeQuery(
-        val query: String,
-    ) : SearchAction, Wish
+    data object ToggleInStock : SearchAction, Wish
 }
 
 class SearchActor
 @Inject constructor() : Actor<SearchAction, SearchState, SearchAction>() {
 
     init {
-        handle<SearchAction.ChangeQuery>(PassThroughHandler())
+        handle<SearchAction.ToggleInStock>(PassThroughHandler())
     }
 }
 
@@ -84,8 +133,26 @@ class SearchReducer
 
     override fun reduce(state: SearchState, effect: SearchAction): SearchState {
         return when (effect) {
-            is SearchAction.ChangeQuery -> state.copy(query = effect.query)
+            is SearchAction.ToggleInStock -> state.copy(isInStockOnly = !state.isInStockOnly)
         }
+    }
+}
+
+@Serializable
+data class SearchSaved(
+    @SerialName("is_in_stock_only")
+    val isInStockOnly: Boolean,
+)
+
+class SearchSaver
+@Inject constructor() : Saver<SearchState, SearchSaved>(serializer<SearchSaved>()) {
+
+    override fun save(state: SearchState): SearchSaved {
+        return SearchSaved(isInStockOnly = state.isInStockOnly)
+    }
+
+    override fun restore(initial: SearchState, saved: SearchSaved): SearchState {
+        return initial.copy(isInStockOnly = saved.isInStockOnly)
     }
 }
 
@@ -93,18 +160,23 @@ class SearchFeature
 @Inject constructor(
     actor: SearchActor,
     reducer: SearchReducer,
+    saver: SearchSaver,
 ) : Feature<SearchAction, SearchState, SearchAction, NoNavigation>(
     initialState = SearchState(),
     actor = actor,
     reducer = reducer,
+    saver = saver,
 )
 ```
 
 Маршрут, ViewModel, View и объявление:
 
 ```kotlin
-import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import io.github.nakulov.strata.core.accept
 import io.github.nakulov.strata.dagger.entry.ScreenEntry
 import io.github.nakulov.strata.dagger.entry.createScreenEntry
@@ -116,6 +188,7 @@ import io.github.nakulov.strata.screen.view.ViewActions
 import io.github.nakulov.strata.screen.view.ViewState
 import io.github.nakulov.strata.screen.viewmodel.StrataViewModel
 import io.github.nakulov.strata.screen.viewmodel.viewStateOf
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import javax.inject.Inject
@@ -125,12 +198,12 @@ import javax.inject.Inject
 data object SearchRoute : Route
 
 data class SearchViewState(
-    val query: String,
+    val isInStockOnly: Boolean,
 ) : ViewState
 
 interface SearchActions : ViewActions {
 
-    fun changeQuery(query: String)
+    fun toggleInStock()
 }
 
 class SearchViewModel
@@ -139,15 +212,18 @@ class SearchViewModel
 ) : StrataViewModel<SearchViewState, NoEvents, SearchActions, NoNavigationRouter>(
     features = listOf(search),
     eventClass = NoEvents::class,
-), SearchActions {
+),
+    SearchActions {
 
-    override val viewState = viewStateOf(search) { state -> SearchViewState(query = state.query) }
+    override val viewState: StateFlow<SearchViewState> = viewStateOf(search) { state ->
+        SearchViewState(isInStockOnly = state.isInStockOnly)
+    }
 
     override val actions: SearchActions
         get() = this
 
-    override fun changeQuery(query: String) {
-        search.accept(SearchAction.ChangeQuery(query))
+    override fun toggleInStock() {
+        search.accept(SearchAction.ToggleInStock)
     }
 }
 
@@ -156,7 +232,12 @@ class SearchView
 
     @Composable
     override fun Content(state: SearchViewState, actions: SearchActions) {
-        BasicTextField(value = state.query, onValueChange = { query -> actions.changeQuery(query) })
+        val answer = if (state.isInStockOnly) "да" else "нет"
+        BasicText(
+            text = "Только в наличии: $answer",
+            modifier = Modifier.safeDrawingPadding()
+                .clickable { actions.toggleInStock() },
+        )
     }
 }
 
@@ -168,13 +249,17 @@ internal val searchEntry = createScreenEntry<SearchRoute, SearchView, SearchView
 - Фиче без News тип News всё равно нужен — `NoNavigation`.
 - Что умеет каждая часть — в [strata-core](../strata-core/README.md) и [strata-screen](../strata-screen/README.md).
 
-Дальше экрану нужны [компонент приложения](#компонент-приложения) и [Activity](#activity).
+Дальше экрану нужны [компонент приложения](#компонент-приложения) и [Activity](#activity). Этому экрану хватит
+`LaunchActivity` из конца раздела об Activity.
 
 ## Экран
 
 Части экрана получают зависимости через `@Inject`:
 
 ```kotlin
+import io.github.nakulov.strata.screen.viewmodel.StrataViewModel
+import javax.inject.Inject
+
 class SearchViewModel
 @Inject constructor(
     queryFeature: QueryFeature,
@@ -195,6 +280,9 @@ ViewModel `NoNavigationRouter`.
 Сам маршрут частям экрана не виден. Нужное из него достаёт `paramsFunction`:
 
 ```kotlin
+import io.github.nakulov.strata.dagger.entry.ScreenEntry
+import io.github.nakulov.strata.dagger.entry.createScreenEntry
+
 @ScreenEntry
 internal val foundItemEntry = createScreenEntry<FoundItemRoute, FoundItemParams, FoundItemView, FoundItemViewModel>(
     paramsFunction = { route -> FoundItemParams(route.id) },
@@ -210,6 +298,12 @@ internal val foundItemEntry = createScreenEntry<FoundItemRoute, FoundItemParams,
 `createScreenEntry`.
 
 ```kotlin
+import io.github.nakulov.strata.dagger.entry.ScreenEntry
+import io.github.nakulov.strata.dagger.entry.createCustomScreenEntry
+import io.github.nakulov.strata.dagger.screen.InjectedScreen
+import io.github.nakulov.strata.dagger.screen.ScreenParts
+import javax.inject.Inject
+
 class SearchScreen
 @Inject constructor(
     parts: ScreenParts<SearchView, SearchViewModel, SearchRouter>,
@@ -239,6 +333,13 @@ internal val searchEntry = createCustomScreenEntry<SearchRoute, SearchScreen>()
 один или несколько стеков, и с какого экрана начинается каждый, говорит класс стеков:
 
 ```kotlin
+import io.github.nakulov.strata.dagger.container.ContainerStacks
+import io.github.nakulov.strata.dagger.entry.ScreenEntry
+import io.github.nakulov.strata.dagger.entry.createContainerEntry
+import io.github.nakulov.strata.navigation.Route
+import io.github.nakulov.strata.navigation.contract.createRoute
+import javax.inject.Inject
+
 class HomeStacks
 @Inject constructor(
     private val search: SearchContract,
@@ -270,6 +371,9 @@ internal val homeEntry = createContainerEntry<HomeRoute, HomeStacks, HomeView, H
 `createCustomContainerEntry`, а всё остальное — как у [своего класса экрана](#свой-класс-экрана):
 
 ```kotlin
+import io.github.nakulov.strata.dagger.entry.ScreenEntry
+import io.github.nakulov.strata.dagger.entry.createCustomContainerEntry
+
 @ScreenEntry
 internal val homeEntry = createCustomContainerEntry<HomeRoute, HomeStacks, HomeScreen>()
 ```
@@ -279,7 +383,13 @@ internal val homeEntry = createCustomContainerEntry<HomeRoute, HomeStacks, HomeS
 Шаги мастера работают с одной фичей, и живёт она в контейнере. Экран берёт её у ViewModel контейнера:
 
 ```kotlin
-class CategoryParams(val handle: FeatureHandle<FilterAction, FilterState>)
+import io.github.nakulov.strata.core.FeatureHandle
+import io.github.nakulov.strata.dagger.entry.ScreenEntry
+import io.github.nakulov.strata.dagger.entry.createNestedScreenEntry
+
+class CategoryParams(
+    val handle: FeatureHandle<FilterAction, FilterState>,
+)
 
 @ScreenEntry
 internal val categoryEntry =
@@ -301,6 +411,9 @@ internal val categoryEntry =
 Зависимость, которую Dagger не создаст сам, отдаёт модуль. Если она нужна одному экрану, назови модуль в объявлении:
 
 ```kotlin
+import io.github.nakulov.strata.dagger.entry.ScreenEntry
+import io.github.nakulov.strata.dagger.entry.createScreenEntry
+
 @ScreenEntry(modules = [SearchFormatModule::class])
 internal val searchEntry = createScreenEntry<SearchRoute, SearchView, SearchViewModel>()
 ```
@@ -326,6 +439,8 @@ internal val searchEntry = createScreenEntry<SearchRoute, SearchView, SearchView
 сама:
 
 ```kotlin
+import io.github.nakulov.strata.dagger.contract.ContractEntry
+
 @ContractEntry
 internal fun createSearchContract(): SearchContract {
     return SearchContract { _ -> SearchRoute }
@@ -337,8 +452,26 @@ internal fun createSearchContract(): SearchContract {
 Поэтому интерфейс контракта лежит в отдельном api-модуле. Плагин Strata ему не нужен, только навигация:
 
 ```kotlin
-dependencies {
-    api("io.github.nakulov.strata:strata-navigation:<версия>")
+plugins {
+    id(/* id = */ "org.jetbrains.kotlin.multiplatform") version "<версия Kotlin>"
+    id(/* id = */ "com.android.kotlin.multiplatform.library") version "<версия Android-плагина>"
+}
+
+kotlin {
+    jvmToolchain(jdkVersion = 17)
+    jvm(name = "desktop")
+    android {
+        namespace = "com.example.search.api"
+        compileSdk {
+            version = release(version = 37) { minorApiLevel = 1 }
+        }
+        minSdk = 24
+    }
+    sourceSets {
+        commonMain.dependencies {
+            api(dependencyNotation = "io.github.nakulov.strata:strata-navigation:<версия Strata>")
+        }
+    }
 }
 ```
 
@@ -347,6 +480,149 @@ import io.github.nakulov.strata.navigation.contract.ScreenContract
 
 fun interface SearchContract : ScreenContract<Unit>
 ```
+
+Модуль экрана и модуль, который его открывает, подключают api-модуль:
+`commonMain.dependencies { implementation(project(path = ":search-api")) }`.
+
+Например, каталог открывает поиск. Действие доходит до `preProcessor` фичи, он отправляет News, а Router по ней
+открывает маршрут из контракта:
+
+```kotlin
+import io.github.nakulov.strata.core.Feature
+import io.github.nakulov.strata.core.action.Action
+import io.github.nakulov.strata.core.action.Wish
+import io.github.nakulov.strata.core.actor.Actor
+import io.github.nakulov.strata.core.actor.PassThroughHandler
+import io.github.nakulov.strata.core.processor.createReactions
+import io.github.nakulov.strata.navigation.command.NavigationCommand
+import io.github.nakulov.strata.navigation.contract.createRoute
+import io.github.nakulov.strata.navigation.holder.Navigator
+import io.github.nakulov.strata.screen.log.StrataScreenLogger
+import io.github.nakulov.strata.screen.news.NavigationNews
+import io.github.nakulov.strata.screen.news.Router
+import io.github.nakulov.strata.screen.view.ViewActions
+import javax.inject.Inject
+
+data object CatalogState
+
+sealed interface CatalogAction : Action {
+
+    data object OpenSearch : CatalogAction, Wish
+}
+
+sealed interface CatalogNavigation : NavigationNews {
+
+    data object OpenSearch : CatalogNavigation
+}
+
+class CatalogActor
+@Inject constructor() : Actor<CatalogAction, CatalogState, CatalogAction>() {
+
+    init {
+        handle<CatalogAction.OpenSearch>(PassThroughHandler())
+    }
+}
+
+class CatalogFeature
+@Inject constructor(
+    actor: CatalogActor,
+) : Feature<CatalogAction, CatalogState, CatalogAction, CatalogNavigation>(
+    initialState = CatalogState,
+    actor = actor,
+    reducer = { state, _ -> state },
+    preProcessor = createReactions {
+        on<CatalogAction.OpenSearch> { _, _ -> out(CatalogNavigation.OpenSearch) }
+    },
+)
+
+interface CatalogActions : ViewActions {
+
+    fun openSearch()
+}
+
+class CatalogRouter
+@Inject constructor(
+    private val navigator: Navigator,
+    private val search: SearchContract,
+    logger: StrataScreenLogger,
+) : Router<CatalogNavigation, CatalogActions>(navigationClass = CatalogNavigation::class, logger) {
+
+    override fun onNavigation(news: CatalogNavigation) {
+        when (news) {
+            is CatalogNavigation.OpenSearch -> {
+                navigator.execute(NavigationCommand.Push(route = search.createRoute()))
+            }
+        }
+    }
+}
+```
+
+Остальное — как у [первого экрана](#первый-экран-целиком), только вместо `NoNavigationRouter` стоит `CatalogRouter`:
+
+```kotlin
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import io.github.nakulov.strata.core.accept
+import io.github.nakulov.strata.dagger.entry.ScreenEntry
+import io.github.nakulov.strata.dagger.entry.createScreenEntry
+import io.github.nakulov.strata.navigation.Route
+import io.github.nakulov.strata.screen.news.NoEvents
+import io.github.nakulov.strata.screen.view.StrataView
+import io.github.nakulov.strata.screen.view.ViewState
+import io.github.nakulov.strata.screen.viewmodel.StrataViewModel
+import io.github.nakulov.strata.screen.viewmodel.viewStateOf
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+import javax.inject.Inject
+
+@Serializable
+@SerialName("catalog")
+data object CatalogRoute : Route
+
+data object CatalogViewState : ViewState
+
+class CatalogViewModel
+@Inject constructor(
+    private val catalog: CatalogFeature,
+) : StrataViewModel<CatalogViewState, NoEvents, CatalogActions, CatalogRouter>(
+    features = listOf(catalog),
+    eventClass = NoEvents::class,
+),
+    CatalogActions {
+
+    override val viewState: StateFlow<CatalogViewState> = viewStateOf(catalog) { _ -> CatalogViewState }
+
+    override val actions: CatalogActions
+        get() = this
+
+    override fun openSearch() {
+        catalog.accept(CatalogAction.OpenSearch)
+    }
+}
+
+class CatalogView
+@Inject constructor() : StrataView<CatalogViewState, NoEvents, CatalogActions>() {
+
+    @Composable
+    override fun Content(state: CatalogViewState, actions: CatalogActions) {
+        BasicText(
+            text = "Открыть поиск",
+            modifier = Modifier.safeDrawingPadding()
+                .clickable { actions.openSearch() },
+        )
+    }
+}
+
+@ScreenEntry
+internal val catalogEntry = createScreenEntry<CatalogRoute, CatalogView, CatalogViewModel>()
+```
+
+Приложение подключает оба модуля экранов: `implementation(project(path = ":catalog"))` и
+`implementation(project(path = ":search"))`.
 
 - Контракт без объявленного экрана соберётся, а переход закончится ошибкой «Экран SearchRoute не объявлен ни в одном
   стеке».
@@ -361,18 +637,37 @@ fun interface SearchContract : ScreenContract<Unit>
 в том числе подключённых через другой модуль:
 
 ```kotlin
+import dagger.Component
+import io.github.nakulov.strata.dagger.activity.ActivityFactories
+import io.github.nakulov.strata.dagger.app.StrataApp
+
 @StrataApp
 @Component(modules = [StrataAppModule::class])
 interface AppComponent {
 
-    fun getMainStack(): StackFactory<MainStack>
+    fun getActivityFactories(): ActivityFactories
 }
 ```
+
+`StrataAppModule` создаётся в пакете компонента, импорт ему не нужен. Методы компонента зависят от того, чем приложение
+открывает экраны. Нужны несколько — добавь их в тот же компонент:
+
+| Чем открываются экраны                                   | Метод компонента                                  |
+|----------------------------------------------------------|---------------------------------------------------|
+| [Activity на Dagger](#activity)                          | `fun getActivityFactories(): ActivityFactories`   |
+| Окно desktop, Compose или Activity без `InjectedActivity` | `fun getMainStack(): StackFactory<MainStack>`     |
+| [Другой стек](#несколько-стеков), например `FilterStack` | `fun getFilterStack(): StackFactory<FilterStack>` |
+
+`StackFactory` и `MainStack` лежат в `io.github.nakulov.strata.dagger.stack`.
 
 Стек хранит его владелец — Activity или окно: повторный вызов отдаёт тот же стек, поворот его не меняет.
 [Activity на Dagger](#activity) находит свой стек сама. В Compose, например в окне desktop:
 
 ```kotlin
+import io.github.nakulov.strata.dagger.stack.rememberStack
+import io.github.nakulov.strata.navigation.host.StrataNavHost
+import io.github.nakulov.strata.navigation.host.rememberNavigationHolder
+
 val stack = rememberStack(appComponent.getMainStack())
 StrataNavHost(rememberNavigationHolder(stack.screens, SearchRoute))
 ```
@@ -386,9 +681,16 @@ StrataNavHost(rememberNavigationHolder(stack.screens, SearchRoute))
 
 ## Activity
 
-ViewModel, Router и View самой Activity тоже создаёт Dagger:
+ViewModel, Router и View самой Activity тоже создаёт Dagger. `Search…` в примерах ниже — части самой Activity, а не
+[первого экрана](#первый-экран-целиком): у неё свой `SearchRouter`, а `SearchView` получает `StackSlot` и рисует в нём
+стек. Нужно только показать стек — возьми `LaunchActivity` из конца раздела.
 
 ```kotlin
+import io.github.nakulov.strata.dagger.activity.ActivityEntry
+import io.github.nakulov.strata.dagger.activity.InjectedActivity
+import io.github.nakulov.strata.navigation.Route
+import io.github.nakulov.strata.screen.news.NoEvents
+
 @ActivityEntry
 class SearchActivity :
     InjectedActivity<SearchViewState, NoEvents, SearchActions, SearchRouter, SearchView, SearchViewModel>(
@@ -399,24 +701,40 @@ class SearchActivity :
 }
 ```
 
-Граф Activity получает из `Application`. Компонент отдаёт `ActivityFactories`, а `Application` реализует
-`InjectedApplication`:
+Граф Activity получает из `Application`. [Компонент приложения](#компонент-приложения) отдаёт `ActivityFactories`,
+а `Application` реализует `InjectedApplication`:
 
 ```kotlin
-@StrataApp
-@Component(modules = [StrataAppModule::class])
-interface AppComponent {
+import android.app.Application
+import io.github.nakulov.strata.dagger.activity.ActivityFactories
+import io.github.nakulov.strata.dagger.activity.InjectedApplication
 
-    fun getActivityFactories(): ActivityFactories
-}
-
-class SearchApplication : Application(), InjectedApplication {
+class SearchApplication :
+    Application(),
+    InjectedApplication {
 
     override val activityFactories: ActivityFactories by lazy {
         DaggerAppComponent.create()
             .getActivityFactories()
     }
 }
+```
+
+`Application` и Activity, с которой начинается приложение, указывают в `AndroidManifest.xml`:
+
+```xml
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:name=".SearchApplication">
+        <activity
+            android:name=".LaunchActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
 ```
 
 - Activity может лежать в любом модуле, а её ViewModel — в другом. Модуль подключается к приложению как модуль экранов.
@@ -428,8 +746,13 @@ class SearchApplication : Application(), InjectedApplication {
 Данные из `Intent` достаёт `createParams`. Их получает через `@Inject` любая часть Activity:
 
 ```kotlin
+import android.content.Intent
+
 override fun createParams(intent: Intent): SearchParams {
-    return SearchParams(query = intent.dataString.orEmpty())
+    return SearchParams(
+        query = intent.dataString
+            .orEmpty(),
+    )
 }
 ```
 
@@ -441,6 +764,13 @@ override fun createParams(intent: Intent): SearchParams {
 контракт, если первый экран лежит в другом модуле:
 
 ```kotlin
+import io.github.nakulov.strata.dagger.activity.ActivityEntry
+import io.github.nakulov.strata.dagger.activity.InjectedActivity
+import io.github.nakulov.strata.navigation.Route
+import io.github.nakulov.strata.navigation.contract.createRoute
+import io.github.nakulov.strata.screen.news.NoEvents
+import javax.inject.Inject
+
 @ActivityEntry
 class SearchActivity :
     InjectedActivity<SearchViewState, NoEvents, SearchActions, SearchRouter, SearchView, SearchViewModel>(
@@ -461,34 +791,58 @@ class SearchActivity :
 - После поворота поля получает новая Activity. Объект без scope создаётся заново, а с `@ScreenScope`, `@StackScope` или
   `@Singleton` остаётся прежним. Саму Activity такому объекту не отдавай: после поворота старая осталась бы в памяти.
 
-Activity, у которой нет своего состояния, только показывает стек. View и ViewModel ей всё равно нужны:
+Activity, у которой нет своего состояния, только показывает стек. View, ViewModel и фича ей всё равно нужны, фича —
+пустая:
 
 ```kotlin
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import io.github.nakulov.strata.core.Feature
+import io.github.nakulov.strata.core.action.Action
+import io.github.nakulov.strata.core.actor.Actor
 import io.github.nakulov.strata.dagger.activity.ActivityEntry
 import io.github.nakulov.strata.dagger.activity.InjectedActivity
 import io.github.nakulov.strata.navigation.Route
 import io.github.nakulov.strata.screen.news.NoEvents
+import io.github.nakulov.strata.screen.news.NoNavigation
 import io.github.nakulov.strata.screen.news.NoNavigationRouter
 import io.github.nakulov.strata.screen.view.NoActions
 import io.github.nakulov.strata.screen.view.StackSlot
 import io.github.nakulov.strata.screen.view.StrataView
 import io.github.nakulov.strata.screen.view.ViewState
 import io.github.nakulov.strata.screen.viewmodel.StrataViewModel
-import kotlinx.coroutines.flow.MutableStateFlow
+import io.github.nakulov.strata.screen.viewmodel.viewStateOf
 import kotlinx.coroutines.flow.StateFlow
 import javax.inject.Inject
+
+data object LaunchState
+
+sealed interface LaunchAction : Action
+
+class LaunchActor
+@Inject constructor() : Actor<LaunchAction, LaunchState, LaunchAction>()
+
+class LaunchFeature
+@Inject constructor(
+    actor: LaunchActor,
+) : Feature<LaunchAction, LaunchState, LaunchAction, NoNavigation>(
+    initialState = LaunchState,
+    actor = actor,
+    reducer = { state, _ -> state },
+)
 
 data object LaunchViewState : ViewState
 
 class LaunchViewModel
-@Inject constructor() : StrataViewModel<LaunchViewState, NoEvents, NoActions, NoNavigationRouter>(
-    features = emptyList(),
+@Inject constructor(
+    launch: LaunchFeature,
+) : StrataViewModel<LaunchViewState, NoEvents, NoActions, NoNavigationRouter>(
+    features = listOf(launch),
     eventClass = NoEvents::class,
 ) {
 
-    override val viewState: StateFlow<LaunchViewState> = MutableStateFlow(LaunchViewState)
+    override val viewState: StateFlow<LaunchViewState> = viewStateOf(launch) { _ -> LaunchViewState }
+
     override val actions: NoActions = NoActions
 }
 
@@ -518,6 +872,10 @@ class LaunchActivity :
 Маршрут может открывать не экран, а Activity — свою или чужую:
 
 ```kotlin
+import android.content.Intent
+import io.github.nakulov.strata.dagger.entry.ScreenEntry
+import io.github.nakulov.strata.dagger.entry.createActivityRouteEntry
+
 @ScreenEntry
 internal val settingsEntry = createActivityRouteEntry<SettingsRoute>(
     intentFunction = { context, _ -> Intent(context, SettingsActivity::class.java) },
@@ -528,6 +886,11 @@ internal val settingsEntry = createActivityRouteEntry<SettingsRoute>(
 с результатом объявляют через `ActivityResultContract`, его создаёт Dagger:
 
 ```kotlin
+import androidx.activity.result.contract.ActivityResultContract
+import io.github.nakulov.strata.dagger.entry.ScreenEntry
+import io.github.nakulov.strata.dagger.entry.createActivityRouteEntry
+import javax.inject.Inject
+
 class ScanContract
 @Inject constructor() : ActivityResultContract<ScanRoute, ScanResult>()
 
@@ -543,6 +906,10 @@ internal val scanEntry = createActivityRouteEntry<ScanRoute, ScanResult, ScanCon
 `MainStack`. Другому окну со своими экранами нужен свой стек:
 
 ```kotlin
+import io.github.nakulov.strata.dagger.entry.ScreenEntry
+import io.github.nakulov.strata.dagger.entry.createScreenEntry
+import io.github.nakulov.strata.dagger.stack.Stack
+
 interface FilterStack : Stack
 
 @ScreenEntry(stack = FilterStack::class)
@@ -552,6 +919,8 @@ internal val filterEntry = createScreenEntry<FilterRoute, FilterView, FilterView
 Приложение просит его у компонента рядом с основным и открывает так же:
 
 ```kotlin
+import io.github.nakulov.strata.dagger.stack.StackFactory
+
 fun getFilterStack(): StackFactory<FilterStack>
 ```
 
@@ -568,6 +937,10 @@ fun getFilterStack(): StackFactory<FilterStack>
 Объект, один на все экраны стека, помечают `@StackScope`. Например, сеанс поиска с сервером:
 
 ```kotlin
+import io.github.nakulov.strata.dagger.stack.StackLifecycle
+import io.github.nakulov.strata.dagger.stack.StackScope
+import javax.inject.Inject
+
 @StackScope
 class SearchSession
 @Inject constructor(
@@ -589,6 +962,9 @@ class SearchSession
 Зависимость, которую Dagger не создаст сам, отдаёт модуль стека:
 
 ```kotlin
+import io.github.nakulov.strata.dagger.stack.Stack
+import io.github.nakulov.strata.dagger.stack.StackModules
+
 @StackModules(SearchClientModule::class)
 interface FilterStack : Stack
 ```
@@ -610,10 +986,13 @@ interface FilterStack : Stack
 `@StrataApp` берёт все экраны, которые видит модуль. Для теста одного экрана хватит обычного компонента с его модулем:
 
 ```kotlin
+import dagger.Component
+import io.github.nakulov.strata.navigation.screen.ScreenFactory
+
 @Component(modules = [SearchEntryModule::class])
 interface SearchTestComponent {
 
-    fun screens(): Set<ScreenFactory<*>>
+    fun getScreens(): Set<ScreenFactory<*>>
 }
 ```
 
@@ -626,7 +1005,7 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = true
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+            proguardFiles(getDefaultProguardFile(/* name = */ "proguard-android-optimize.txt"))
         }
     }
 }
@@ -689,6 +1068,7 @@ android {
 компоненте с `@StrataApp`. Так же проверяется, что контейнер есть в стеке экрана: его мог объявить другой модуль.
 
 Рядом может быть сообщение Dagger о том, что `StrataAppModule` не найден. Это следствие: сначала исправь ошибку Strata.
+Ошибки Strata в выводе нет — проверь импорт `@StrataApp`: без него Strata компонент не видит.
 
 О ViewModel и своём классе экрана с `@Inject`, которые нигде не объявлены, приложение предупреждает:
 «SearchViewModel никто не использует». Сборка при этом проходит: ViewModel из `commonMain` может быть нужна приложению
