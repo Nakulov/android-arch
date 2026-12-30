@@ -408,6 +408,8 @@ internal val searchEntry = createScreenEntry<SearchRoute, SearchView, SearchView
 сама:
 
 ```kotlin
+import io.github.nakulov.strata.dagger.contract.ContractEntry
+
 @ContractEntry
 internal fun createSearchContract(): SearchContract {
     return SearchContract { _ -> SearchRoute }
@@ -419,8 +421,26 @@ internal fun createSearchContract(): SearchContract {
 Поэтому интерфейс контракта лежит в отдельном api-модуле. Плагин Strata ему не нужен, только навигация:
 
 ```kotlin
-dependencies {
-    api("io.github.nakulov.strata:strata-navigation:<версия>")
+plugins {
+    id(/* id = */ "org.jetbrains.kotlin.multiplatform") version "<версия Kotlin>"
+    id(/* id = */ "com.android.kotlin.multiplatform.library") version "<версия Android-плагина>"
+}
+
+kotlin {
+    jvmToolchain(jdkVersion = 17)
+    jvm(name = "desktop")
+    android {
+        namespace = "com.example.search.api"
+        compileSdk {
+            version = release(version = 37) { minorApiLevel = 1 }
+        }
+        minSdk = 24
+    }
+    sourceSets {
+        commonMain.dependencies {
+            api(dependencyNotation = "io.github.nakulov.strata:strata-navigation:<версия Strata>")
+        }
+    }
 }
 ```
 
@@ -429,6 +449,148 @@ import io.github.nakulov.strata.navigation.contract.ScreenContract
 
 fun interface SearchContract : ScreenContract<Unit>
 ```
+
+Модуль экрана и модуль, который его открывает, подключают api-модуль:
+`commonMain.dependencies { implementation(project(path = ":search-api")) }`.
+
+Например, каталог открывает поиск. Действие доходит до `preProcessor` фичи, он отправляет News, а Router по ней
+открывает маршрут из контракта:
+
+```kotlin
+import io.github.nakulov.strata.core.Feature
+import io.github.nakulov.strata.core.action.Action
+import io.github.nakulov.strata.core.action.Wish
+import io.github.nakulov.strata.core.actor.Actor
+import io.github.nakulov.strata.core.actor.PassThroughHandler
+import io.github.nakulov.strata.core.processor.createReactions
+import io.github.nakulov.strata.navigation.command.NavigationCommand
+import io.github.nakulov.strata.navigation.contract.createRoute
+import io.github.nakulov.strata.navigation.holder.Navigator
+import io.github.nakulov.strata.screen.log.StrataScreenLogger
+import io.github.nakulov.strata.screen.news.NavigationNews
+import io.github.nakulov.strata.screen.news.Router
+import io.github.nakulov.strata.screen.view.ViewActions
+import javax.inject.Inject
+
+data object CatalogState
+
+sealed interface CatalogAction : Action {
+
+    data object OpenSearch : CatalogAction, Wish
+}
+
+sealed interface CatalogNavigation : NavigationNews {
+
+    data object OpenSearch : CatalogNavigation
+}
+
+class CatalogActor
+@Inject constructor() : Actor<CatalogAction, CatalogState, CatalogAction>() {
+
+    init {
+        handle<CatalogAction.OpenSearch>(PassThroughHandler())
+    }
+}
+
+class CatalogFeature
+@Inject constructor(
+    actor: CatalogActor,
+) : Feature<CatalogAction, CatalogState, CatalogAction, CatalogNavigation>(
+    initialState = CatalogState,
+    actor = actor,
+    reducer = { state, _ -> state },
+    preProcessor = createReactions {
+        on<CatalogAction.OpenSearch> { _, _ -> out(CatalogNavigation.OpenSearch) }
+    },
+)
+
+interface CatalogActions : ViewActions {
+
+    fun openSearch()
+}
+
+class CatalogRouter
+@Inject constructor(
+    private val navigator: Navigator,
+    private val search: SearchContract,
+    logger: StrataScreenLogger,
+) : Router<CatalogNavigation, CatalogActions>(navigationClass = CatalogNavigation::class, logger) {
+
+    override fun onNavigation(news: CatalogNavigation) {
+        when (news) {
+            is CatalogNavigation.OpenSearch -> {
+                navigator.execute(NavigationCommand.Push(route = search.createRoute()))
+            }
+        }
+    }
+}
+```
+
+Остальное — как у [первого экрана](#первый-экран-целиком), только вместо `NoNavigationRouter` стоит `CatalogRouter`:
+
+```kotlin
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import io.github.nakulov.strata.core.accept
+import io.github.nakulov.strata.dagger.entry.ScreenEntry
+import io.github.nakulov.strata.dagger.entry.createScreenEntry
+import io.github.nakulov.strata.navigation.Route
+import io.github.nakulov.strata.screen.news.NoEvents
+import io.github.nakulov.strata.screen.view.StrataView
+import io.github.nakulov.strata.screen.view.ViewState
+import io.github.nakulov.strata.screen.viewmodel.StrataViewModel
+import io.github.nakulov.strata.screen.viewmodel.viewStateOf
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+import javax.inject.Inject
+
+@Serializable
+@SerialName("catalog")
+data object CatalogRoute : Route
+
+data object CatalogViewState : ViewState
+
+class CatalogViewModel
+@Inject constructor(
+    private val catalog: CatalogFeature,
+) : StrataViewModel<CatalogViewState, NoEvents, CatalogActions, CatalogRouter>(
+    features = listOf(catalog),
+    eventClass = NoEvents::class,
+),
+    CatalogActions {
+
+    override val viewState: StateFlow<CatalogViewState> = viewStateOf(catalog) { _ -> CatalogViewState }
+
+    override val actions: CatalogActions
+        get() = this
+
+    override fun openSearch() {
+        catalog.accept(CatalogAction.OpenSearch)
+    }
+}
+
+class CatalogView
+@Inject constructor() : StrataView<CatalogViewState, NoEvents, CatalogActions>() {
+
+    @Composable
+    override fun Content(state: CatalogViewState, actions: CatalogActions) {
+        BasicText(
+            text = "Открыть поиск",
+            modifier = Modifier.safeDrawingPadding()
+                .clickable { actions.openSearch() },
+        )
+    }
+}
+
+@ScreenEntry
+internal val catalogEntry = createScreenEntry<CatalogRoute, CatalogView, CatalogViewModel>()
+```
+
+Приложение подключает оба модуля экранов: `implementation(project(path = ":catalog"))` и `implementation(project(path = ":search"))`.
 
 - Контракт без объявленного экрана соберётся, а переход закончится ошибкой «Экран SearchRoute не объявлен ни в одном
   стеке».

@@ -78,7 +78,7 @@
   - [x] Задача 1: Номера версий связаны с README
   - [x] Задача 2: Подключение показывает файлы сборки целиком
   - [x] Задача 3: Первый экран — переключатель с сохранением
-  - [ ] Задача 4: Контракты показывают переход целиком
+  - [x] Задача 4: Контракты показывают переход целиком
   - [ ] Задача 5: Один компонент приложения и запуск Activity
   - [ ] Задача 6: Импорты в остальных рецептах
   - [ ] Приёмка
@@ -379,7 +379,7 @@ internal val searchEntry = createScreenEntry<SearchRoute, SearchView, SearchView
 
 Тест: не применим — документация. Код проверен сборкой при плане.
 
-- [ ] 1. Блок `@ContractEntry` (строки 328–333) заменить на:
+- [x] 1. Блок `@ContractEntry` (строки 328–333) заменить на:
 
 ```kotlin
 import io.github.nakulov.strata.dagger.contract.ContractEntry
@@ -390,7 +390,7 @@ internal fun createSearchContract(): SearchContract {
 }
 ```
 
-- [ ] 2. Строки 337–349 (от «Поэтому интерфейс контракта» до конца блока `SearchContract`) заменить на:
+- [x] 2. Строки 337–349 (от «Поэтому интерфейс контракта» до конца блока `SearchContract`) заменить на:
 
 ````markdown
 Поэтому интерфейс контракта лежит в отдельном api-модуле. Плагин Strata ему не нужен, только навигация:
@@ -568,7 +568,7 @@ internal val catalogEntry = createScreenEntry<CatalogRoute, CatalogView, Catalog
 Приложение подключает оба модуля экранов: `implementation(project(path = ":catalog"))` и `implementation(project(path = ":search"))`.
 ````
 
-- [ ] 3. Коммит
+- [x] 3. Коммит
 
 ### Задача 5: Один компонент приложения и запуск Activity
 - Изменить: `strata-dagger/README.md:358` — раздел «Компонент приложения»
