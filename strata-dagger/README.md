@@ -93,7 +93,9 @@ dependencies {
 
 ## Первый экран целиком
 
-Строка поиска, которая помнит введённое. Фича:
+Экран поиска с переключателем «Только в наличии». Фича сохраняет его через `Saver`, поэтому он переживает и убийство
+процесса. Классы показаны одним блоком, в проекте у каждого свой файл. Импортов своих классов в примерах нет: они
+зависят от твоих пакетов. Фича:
 
 ```kotlin
 import io.github.nakulov.strata.core.Feature
@@ -102,25 +104,27 @@ import io.github.nakulov.strata.core.action.Action
 import io.github.nakulov.strata.core.action.Wish
 import io.github.nakulov.strata.core.actor.Actor
 import io.github.nakulov.strata.core.actor.PassThroughHandler
+import io.github.nakulov.strata.core.saving.Saver
 import io.github.nakulov.strata.screen.news.NoNavigation
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.serializer
 import javax.inject.Inject
 
 data class SearchState(
-    val query: String = "",
+    val isInStockOnly: Boolean = false,
 )
 
 sealed interface SearchAction : Action {
 
-    data class ChangeQuery(
-        val query: String,
-    ) : SearchAction, Wish
+    data object ToggleInStock : SearchAction, Wish
 }
 
 class SearchActor
 @Inject constructor() : Actor<SearchAction, SearchState, SearchAction>() {
 
     init {
-        handle<SearchAction.ChangeQuery>(PassThroughHandler())
+        handle<SearchAction.ToggleInStock>(PassThroughHandler())
     }
 }
 
@@ -129,8 +133,26 @@ class SearchReducer
 
     override fun reduce(state: SearchState, effect: SearchAction): SearchState {
         return when (effect) {
-            is SearchAction.ChangeQuery -> state.copy(query = effect.query)
+            is SearchAction.ToggleInStock -> state.copy(isInStockOnly = !state.isInStockOnly)
         }
+    }
+}
+
+@Serializable
+data class SearchSaved(
+    @SerialName("is_in_stock_only")
+    val isInStockOnly: Boolean,
+)
+
+class SearchSaver
+@Inject constructor() : Saver<SearchState, SearchSaved>(serializer<SearchSaved>()) {
+
+    override fun save(state: SearchState): SearchSaved {
+        return SearchSaved(isInStockOnly = state.isInStockOnly)
+    }
+
+    override fun restore(initial: SearchState, saved: SearchSaved): SearchState {
+        return initial.copy(isInStockOnly = saved.isInStockOnly)
     }
 }
 
@@ -138,18 +160,23 @@ class SearchFeature
 @Inject constructor(
     actor: SearchActor,
     reducer: SearchReducer,
+    saver: SearchSaver,
 ) : Feature<SearchAction, SearchState, SearchAction, NoNavigation>(
     initialState = SearchState(),
     actor = actor,
     reducer = reducer,
+    saver = saver,
 )
 ```
 
 Маршрут, ViewModel, View и объявление:
 
 ```kotlin
-import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import io.github.nakulov.strata.core.accept
 import io.github.nakulov.strata.dagger.entry.ScreenEntry
 import io.github.nakulov.strata.dagger.entry.createScreenEntry
@@ -161,6 +188,7 @@ import io.github.nakulov.strata.screen.view.ViewActions
 import io.github.nakulov.strata.screen.view.ViewState
 import io.github.nakulov.strata.screen.viewmodel.StrataViewModel
 import io.github.nakulov.strata.screen.viewmodel.viewStateOf
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import javax.inject.Inject
@@ -170,12 +198,12 @@ import javax.inject.Inject
 data object SearchRoute : Route
 
 data class SearchViewState(
-    val query: String,
+    val isInStockOnly: Boolean,
 ) : ViewState
 
 interface SearchActions : ViewActions {
 
-    fun changeQuery(query: String)
+    fun toggleInStock()
 }
 
 class SearchViewModel
@@ -184,15 +212,18 @@ class SearchViewModel
 ) : StrataViewModel<SearchViewState, NoEvents, SearchActions, NoNavigationRouter>(
     features = listOf(search),
     eventClass = NoEvents::class,
-), SearchActions {
+),
+    SearchActions {
 
-    override val viewState = viewStateOf(search) { state -> SearchViewState(query = state.query) }
+    override val viewState: StateFlow<SearchViewState> = viewStateOf(search) { state ->
+        SearchViewState(isInStockOnly = state.isInStockOnly)
+    }
 
     override val actions: SearchActions
         get() = this
 
-    override fun changeQuery(query: String) {
-        search.accept(SearchAction.ChangeQuery(query))
+    override fun toggleInStock() {
+        search.accept(SearchAction.ToggleInStock)
     }
 }
 
@@ -201,7 +232,12 @@ class SearchView
 
     @Composable
     override fun Content(state: SearchViewState, actions: SearchActions) {
-        BasicTextField(value = state.query, onValueChange = { query -> actions.changeQuery(query) })
+        val answer = if (state.isInStockOnly) "да" else "нет"
+        BasicText(
+            text = "Только в наличии: $answer",
+            modifier = Modifier.safeDrawingPadding()
+                .clickable { actions.toggleInStock() },
+        )
     }
 }
 
@@ -213,7 +249,8 @@ internal val searchEntry = createScreenEntry<SearchRoute, SearchView, SearchView
 - Фиче без News тип News всё равно нужен — `NoNavigation`.
 - Что умеет каждая часть — в [strata-core](../strata-core/README.md) и [strata-screen](../strata-screen/README.md).
 
-Дальше экрану нужны [компонент приложения](#компонент-приложения) и [Activity](#activity).
+Дальше экрану нужны [компонент приложения](#компонент-приложения) и [Activity](#activity). Этому экрану хватит
+`LaunchActivity` из конца раздела об Activity.
 
 ## Экран
 
