@@ -80,7 +80,7 @@
   - [x] Задача 3: Первый экран — переключатель с сохранением
   - [x] Задача 4: Контракты показывают переход целиком
   - [x] Задача 5: Один компонент приложения и запуск Activity
-  - [ ] Задача 6: Импорты в остальных рецептах
+  - [x] Задача 6: Импорты в остальных рецептах
   - [ ] Приёмка
 
 ## PR 1: README `strata-dagger` ведёт от подключения до работающего приложения
@@ -815,7 +815,7 @@ class LaunchActivity :
 
 Блок в README заменить на блок из шага. Меняются импорты, а в шагах 6, 12 и 13 — ещё и запись по кодстайлу Kotlin.
 
-- [ ] 1. «Экран» (строки 177–185):
+- [x] 1. «Экран» (строки 177–185):
 
 ```kotlin
 import io.github.nakulov.strata.screen.viewmodel.StrataViewModel
@@ -830,7 +830,7 @@ class SearchViewModel
 )
 ```
 
-- [ ] 2. «Данные из маршрута» (строки 197–202):
+- [x] 2. «Данные из маршрута» (строки 197–202):
 
 ```kotlin
 import io.github.nakulov.strata.dagger.entry.ScreenEntry
@@ -842,7 +842,7 @@ internal val foundItemEntry = createScreenEntry<FoundItemRoute, FoundItemParams,
 )
 ```
 
-- [ ] 3. «Свой класс экрана» (строки 212–229):
+- [x] 3. «Свой класс экрана» (строки 212–229):
 
 ```kotlin
 import io.github.nakulov.strata.dagger.entry.ScreenEntry
@@ -869,7 +869,7 @@ class SearchScreen
 internal val searchEntry = createCustomScreenEntry<SearchRoute, SearchScreen>()
 ```
 
-- [ ] 4. «Контейнер», первый блок (строки 241–255):
+- [x] 4. «Контейнер», первый блок (строки 241–255):
 
 ```kotlin
 import io.github.nakulov.strata.dagger.container.ContainerStacks
@@ -894,7 +894,7 @@ class HomeStacks
 internal val homeEntry = createContainerEntry<HomeRoute, HomeStacks, HomeView, HomeViewModel>()
 ```
 
-- [ ] 5. «Контейнер», второй блок (строки 272–275):
+- [x] 5. «Контейнер», второй блок (строки 272–275):
 
 ```kotlin
 import io.github.nakulov.strata.dagger.entry.ScreenEntry
@@ -904,7 +904,7 @@ import io.github.nakulov.strata.dagger.entry.createCustomContainerEntry
 internal val homeEntry = createCustomContainerEntry<HomeRoute, HomeStacks, HomeScreen>()
 ```
 
-- [ ] 6. «Экран с данными контейнера» (строки 281–289):
+- [x] 6. «Экран с данными контейнера» (строки 281–289):
 
 ```kotlin
 import io.github.nakulov.strata.core.FeatureHandle
@@ -922,7 +922,7 @@ internal val categoryEntry =
     )
 ```
 
-- [ ] 7. «Модули экрана» (строки 303–306):
+- [x] 7. «Модули экрана» (строки 303–306):
 
 ```kotlin
 import io.github.nakulov.strata.dagger.entry.ScreenEntry
@@ -932,7 +932,7 @@ import io.github.nakulov.strata.dagger.entry.createScreenEntry
 internal val searchEntry = createScreenEntry<SearchRoute, SearchView, SearchViewModel>()
 ```
 
-- [ ] 8. «Маршрут в другую Activity», первый блок (строки 520–525):
+- [x] 8. «Маршрут в другую Activity», первый блок (строки 520–525):
 
 ```kotlin
 import android.content.Intent
@@ -945,7 +945,7 @@ internal val settingsEntry = createActivityRouteEntry<SettingsRoute>(
 )
 ```
 
-- [ ] 9. «Маршрут в другую Activity», второй блок (строки 530–536):
+- [x] 9. «Маршрут в другую Activity», второй блок (строки 530–536):
 
 ```kotlin
 import androidx.activity.result.contract.ActivityResultContract
@@ -960,7 +960,7 @@ class ScanContract
 internal val scanEntry = createActivityRouteEntry<ScanRoute, ScanResult, ScanContract>()
 ```
 
-- [ ] 10. «Несколько стеков», оба блока (строки 545–550 и 554–556), фраза между ними остаётся:
+- [x] 10. «Несколько стеков», оба блока (строки 545–550 и 554–556), фраза между ними остаётся:
 
 ```kotlin
 import io.github.nakulov.strata.dagger.entry.ScreenEntry
@@ -979,7 +979,7 @@ import io.github.nakulov.strata.dagger.stack.StackFactory
 fun getFilterStack(): StackFactory<FilterStack>
 ```
 
-- [ ] 11. «Общие объекты стека», оба блока (строки 570–582 и 591–594):
+- [x] 11. «Общие объекты стека», оба блока (строки 570–582 и 591–594):
 
 ```kotlin
 import io.github.nakulov.strata.dagger.stack.StackLifecycle
@@ -1007,7 +1007,7 @@ import io.github.nakulov.strata.dagger.stack.StackModules
 interface FilterStack : Stack
 ```
 
-- [ ] 12. «Граф в тесте» (строки 612–618):
+- [x] 12. «Граф в тесте» (строки 612–618):
 
 ```kotlin
 import dagger.Component
@@ -1020,7 +1020,7 @@ interface SearchTestComponent {
 }
 ```
 
-- [ ] 13. «Релизная сборка» (строки 624–633):
+- [x] 13. «Релизная сборка» (строки 624–633):
 
 ```kotlin
 android {
@@ -1033,7 +1033,7 @@ android {
 }
 ```
 
-- [ ] 14. Коммит
+- [x] 14. Коммит
 
 ### Приёмка
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`

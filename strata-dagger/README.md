@@ -257,6 +257,9 @@ internal val searchEntry = createScreenEntry<SearchRoute, SearchView, SearchView
 Части экрана получают зависимости через `@Inject`:
 
 ```kotlin
+import io.github.nakulov.strata.screen.viewmodel.StrataViewModel
+import javax.inject.Inject
+
 class SearchViewModel
 @Inject constructor(
     queryFeature: QueryFeature,
@@ -277,6 +280,9 @@ ViewModel `NoNavigationRouter`.
 Сам маршрут частям экрана не виден. Нужное из него достаёт `paramsFunction`:
 
 ```kotlin
+import io.github.nakulov.strata.dagger.entry.ScreenEntry
+import io.github.nakulov.strata.dagger.entry.createScreenEntry
+
 @ScreenEntry
 internal val foundItemEntry = createScreenEntry<FoundItemRoute, FoundItemParams, FoundItemView, FoundItemViewModel>(
     paramsFunction = { route -> FoundItemParams(route.id) },
@@ -292,6 +298,12 @@ internal val foundItemEntry = createScreenEntry<FoundItemRoute, FoundItemParams,
 `createScreenEntry`.
 
 ```kotlin
+import io.github.nakulov.strata.dagger.entry.ScreenEntry
+import io.github.nakulov.strata.dagger.entry.createCustomScreenEntry
+import io.github.nakulov.strata.dagger.screen.InjectedScreen
+import io.github.nakulov.strata.dagger.screen.ScreenParts
+import javax.inject.Inject
+
 class SearchScreen
 @Inject constructor(
     parts: ScreenParts<SearchView, SearchViewModel, SearchRouter>,
@@ -321,6 +333,13 @@ internal val searchEntry = createCustomScreenEntry<SearchRoute, SearchScreen>()
 один или несколько стеков, и с какого экрана начинается каждый, говорит класс стеков:
 
 ```kotlin
+import io.github.nakulov.strata.dagger.container.ContainerStacks
+import io.github.nakulov.strata.dagger.entry.ScreenEntry
+import io.github.nakulov.strata.dagger.entry.createContainerEntry
+import io.github.nakulov.strata.navigation.Route
+import io.github.nakulov.strata.navigation.contract.createRoute
+import javax.inject.Inject
+
 class HomeStacks
 @Inject constructor(
     private val search: SearchContract,
@@ -352,6 +371,9 @@ internal val homeEntry = createContainerEntry<HomeRoute, HomeStacks, HomeView, H
 `createCustomContainerEntry`, а всё остальное — как у [своего класса экрана](#свой-класс-экрана):
 
 ```kotlin
+import io.github.nakulov.strata.dagger.entry.ScreenEntry
+import io.github.nakulov.strata.dagger.entry.createCustomContainerEntry
+
 @ScreenEntry
 internal val homeEntry = createCustomContainerEntry<HomeRoute, HomeStacks, HomeScreen>()
 ```
@@ -361,7 +383,13 @@ internal val homeEntry = createCustomContainerEntry<HomeRoute, HomeStacks, HomeS
 Шаги мастера работают с одной фичей, и живёт она в контейнере. Экран берёт её у ViewModel контейнера:
 
 ```kotlin
-class CategoryParams(val handle: FeatureHandle<FilterAction, FilterState>)
+import io.github.nakulov.strata.core.FeatureHandle
+import io.github.nakulov.strata.dagger.entry.ScreenEntry
+import io.github.nakulov.strata.dagger.entry.createNestedScreenEntry
+
+class CategoryParams(
+    val handle: FeatureHandle<FilterAction, FilterState>,
+)
 
 @ScreenEntry
 internal val categoryEntry =
@@ -383,6 +411,9 @@ internal val categoryEntry =
 Зависимость, которую Dagger не создаст сам, отдаёт модуль. Если она нужна одному экрану, назови модуль в объявлении:
 
 ```kotlin
+import io.github.nakulov.strata.dagger.entry.ScreenEntry
+import io.github.nakulov.strata.dagger.entry.createScreenEntry
+
 @ScreenEntry(modules = [SearchFormatModule::class])
 internal val searchEntry = createScreenEntry<SearchRoute, SearchView, SearchViewModel>()
 ```
@@ -840,6 +871,10 @@ class LaunchActivity :
 Маршрут может открывать не экран, а Activity — свою или чужую:
 
 ```kotlin
+import android.content.Intent
+import io.github.nakulov.strata.dagger.entry.ScreenEntry
+import io.github.nakulov.strata.dagger.entry.createActivityRouteEntry
+
 @ScreenEntry
 internal val settingsEntry = createActivityRouteEntry<SettingsRoute>(
     intentFunction = { context, _ -> Intent(context, SettingsActivity::class.java) },
@@ -850,6 +885,11 @@ internal val settingsEntry = createActivityRouteEntry<SettingsRoute>(
 с результатом объявляют через `ActivityResultContract`, его создаёт Dagger:
 
 ```kotlin
+import androidx.activity.result.contract.ActivityResultContract
+import io.github.nakulov.strata.dagger.entry.ScreenEntry
+import io.github.nakulov.strata.dagger.entry.createActivityRouteEntry
+import javax.inject.Inject
+
 class ScanContract
 @Inject constructor() : ActivityResultContract<ScanRoute, ScanResult>()
 
@@ -865,6 +905,10 @@ internal val scanEntry = createActivityRouteEntry<ScanRoute, ScanResult, ScanCon
 `MainStack`. Другому окну со своими экранами нужен свой стек:
 
 ```kotlin
+import io.github.nakulov.strata.dagger.entry.ScreenEntry
+import io.github.nakulov.strata.dagger.entry.createScreenEntry
+import io.github.nakulov.strata.dagger.stack.Stack
+
 interface FilterStack : Stack
 
 @ScreenEntry(stack = FilterStack::class)
@@ -874,6 +918,8 @@ internal val filterEntry = createScreenEntry<FilterRoute, FilterView, FilterView
 Приложение просит его у компонента рядом с основным и открывает так же:
 
 ```kotlin
+import io.github.nakulov.strata.dagger.stack.StackFactory
+
 fun getFilterStack(): StackFactory<FilterStack>
 ```
 
@@ -890,6 +936,10 @@ fun getFilterStack(): StackFactory<FilterStack>
 Объект, один на все экраны стека, помечают `@StackScope`. Например, сеанс поиска с сервером:
 
 ```kotlin
+import io.github.nakulov.strata.dagger.stack.StackLifecycle
+import io.github.nakulov.strata.dagger.stack.StackScope
+import javax.inject.Inject
+
 @StackScope
 class SearchSession
 @Inject constructor(
@@ -911,6 +961,9 @@ class SearchSession
 Зависимость, которую Dagger не создаст сам, отдаёт модуль стека:
 
 ```kotlin
+import io.github.nakulov.strata.dagger.stack.Stack
+import io.github.nakulov.strata.dagger.stack.StackModules
+
 @StackModules(SearchClientModule::class)
 interface FilterStack : Stack
 ```
@@ -932,10 +985,13 @@ interface FilterStack : Stack
 `@StrataApp` берёт все экраны, которые видит модуль. Для теста одного экрана хватит обычного компонента с его модулем:
 
 ```kotlin
+import dagger.Component
+import io.github.nakulov.strata.navigation.screen.ScreenFactory
+
 @Component(modules = [SearchEntryModule::class])
 interface SearchTestComponent {
 
-    fun screens(): Set<ScreenFactory<*>>
+    fun getScreens(): Set<ScreenFactory<*>>
 }
 ```
 
@@ -948,7 +1004,7 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = true
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+            proguardFiles(getDefaultProguardFile(/* name = */ "proguard-android-optimize.txt"))
         }
     }
 }
