@@ -75,7 +75,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: README `strata-dagger` ведёт от подключения до работающего приложения
-  - [ ] Задача 1: Номера версий связаны с README
+  - [x] Задача 1: Номера версий связаны с README
   - [ ] Задача 2: Подключение показывает файлы сборки целиком
   - [ ] Задача 3: Первый экран — переключатель с сохранением
   - [ ] Задача 4: Контракты показывают переход целиком
@@ -92,7 +92,7 @@
 
 Тест: не применим — меняются только комментарии.
 
-- [ ] 1. Заменить строки 8–12:
+- [x] 1. Заменить строки 8–12:
   ```text
       // Номера compileSdk и minSdk повторяет strata-dagger/README.md: их требует Compose, меняются вместе с ним.
       const val ANDROID_COMPILE_SDK = 37
@@ -102,12 +102,12 @@
       // Номер — и в strata-dagger/README.md.
       const val ANDROID_MIN_SDK = 24
   ```
-- [ ] 2. В `gradle/libs.versions.toml` перед строкой 3 (`kotlin = "2.5.0"`) вставить строку:
+- [x] 2. В `gradle/libs.versions.toml` перед строкой 3 (`kotlin = "2.5.0"`) вставить строку:
   ```text
   # Номера kotlin и agp — и в strata-dagger/README.md.
   ```
-- [ ] 3. Запустить `./gradlew :strata-dagger:compileKotlinDesktop` — `BUILD SUCCESSFUL`: build-logic и каталог версий читаются
-- [ ] 4. Коммит
+- [x] 3. Запустить `./gradlew :strata-dagger:compileKotlinDesktop` — `BUILD SUCCESSFUL`: build-logic и каталог версий читаются
+- [x] 4. Коммит
 
 ### Задача 2: Подключение показывает файлы сборки целиком
 - Изменить: `strata-dagger/README.md:3` — вступление
