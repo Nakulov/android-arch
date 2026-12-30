@@ -79,7 +79,8 @@ class SearchActor
     }
 }
 
-object SearchReducer : Reducer<SearchState, SearchAction> {
+class SearchReducer
+@Inject constructor() : Reducer<SearchState, SearchAction> {
 
     override fun reduce(state: SearchState, effect: SearchAction): SearchState {
         return when (effect) {
@@ -91,10 +92,11 @@ object SearchReducer : Reducer<SearchState, SearchAction> {
 class SearchFeature
 @Inject constructor(
     actor: SearchActor,
+    reducer: SearchReducer,
 ) : Feature<SearchAction, SearchState, SearchAction, NoNavigation>(
     initialState = SearchState(),
     actor = actor,
-    reducer = SearchReducer,
+    reducer = reducer,
 )
 ```
 
