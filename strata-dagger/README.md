@@ -3,6 +3,9 @@
 Экран Strata на Dagger 2. Экран объявляется одной строкой, а его View, ViewModel, фичи и Router создаёт Dagger:
 
 ```kotlin
+import io.github.nakulov.strata.dagger.entry.ScreenEntry
+import io.github.nakulov.strata.dagger.entry.createScreenEntry
+
 @ScreenEntry
 internal val searchEntry = createScreenEntry<SearchRoute, SearchView, SearchViewModel>()
 ```
@@ -15,13 +18,33 @@ internal val searchEntry = createScreenEntry<SearchRoute, SearchView, SearchView
 
 ## Подключение
 
-Модулю экранов нужен один плагин. Библиотеку, KSP, Dagger и его процессор он подключает сам — ко всем платформам и к
-тестам:
+Модулю экранов нужен один плагин Strata. Библиотеку, KSP, Dagger и его процессор он подключает сам — ко всем платформам
+и к тестам. `build.gradle.kts` модуля целиком:
 
 ```kotlin
 plugins {
-    id("org.jetbrains.kotlin.multiplatform")
-    id("io.github.nakulov.strata.dagger") version "<версия>"
+    id(/* id = */ "org.jetbrains.kotlin.multiplatform") version "<версия Kotlin>"
+    id(/* id = */ "org.jetbrains.kotlin.plugin.compose") version "<версия Kotlin>"
+    id(/* id = */ "org.jetbrains.kotlin.plugin.serialization") version "<версия Kotlin>"
+    id(/* id = */ "com.android.kotlin.multiplatform.library") version "<версия Android-плагина>"
+    id(/* id = */ "io.github.nakulov.strata.dagger") version "<версия Strata>"
+}
+
+kotlin {
+    jvmToolchain(jdkVersion = 17)
+    jvm(name = "desktop")
+    android {
+        namespace = "com.example.search"
+        compileSdk {
+            version = release(version = 37) { minorApiLevel = 1 }
+        }
+        minSdk = 24
+    }
+    sourceSets {
+        commonMain.dependencies {
+            implementation(dependencyNotation = "org.jetbrains.compose.foundation:foundation:<версия Compose>")
+        }
+    }
 }
 ```
 
@@ -29,20 +52,42 @@ plugins {
 
 ```kotlin
 plugins {
-    id("com.android.application")
-    id("io.github.nakulov.strata.dagger.app") version "<версия>"
+    id(/* id = */ "com.android.application") version "<версия Android-плагина>"
+    id(/* id = */ "org.jetbrains.kotlin.plugin.compose") version "<версия Kotlin>"
+    id(/* id = */ "io.github.nakulov.strata.dagger.app") version "<версия Strata>"
+}
+
+android {
+    namespace = "com.example.app"
+    compileSdk {
+        version = release(version = 37) { minorApiLevel = 1 }
+    }
+    defaultConfig {
+        applicationId = "com.example.app"
+        minSdk = 24
+    }
+}
+
+kotlin {
+    jvmToolchain(jdkVersion = 17)
+}
+
+dependencies {
+    implementation(project(path = ":search"))
 }
 ```
 
-- Модулю экранов нужны ещё два плагина Kotlin, версия у них — как у самого Kotlin: `org.jetbrains.kotlin.plugin.compose`
-  для View и `org.jetbrains.kotlin.plugin.serialization` для маршрутов и `Saver`. Приложению нужен первый, если View его
-  Activity лежит в нём.
+- `compileSdk` — не ниже 37.1, `minSdk` — не ниже 24: этого требует Compose 1.13.0, на котором собрана Strata.
+  Платформу 37.1 Android-плагин скачает сам.
+- Strata собрана на Kotlin 2.5.0 и Android-плагине 9.5.3.
+- `org.jetbrains.kotlin.plugin.compose` нужен для View, `org.jetbrains.kotlin.plugin.serialization` — для маршрутов
+  и `Saver`. Приложению нужен первый, если View его Activity лежит в нём.
 - Библиотеку UI, например `org.jetbrains.compose.foundation:foundation`, модуль подключает сам.
 - Плагины работают в Kotlin Multiplatform, Android и Kotlin JVM. Kotlin и Android-плагин подключает проект, KSP — нет.
 - Плагины лежат в том же репозитории, что и модули Strata: добавь его и в `pluginManagement { repositories { … } }`.
 - Плагин приложения показывает ему зависимости его зависимостей: Dagger собирает в нём граф целиком. Модули экранов
   поэтому оставляют свои зависимости в `implementation`.
-- Модуль с экранами компилируется под JVM 17 или новее: `kotlin { jvmToolchain(17) }`.
+- Модуль с экранами компилируется под JVM 17 или новее: `kotlin { jvmToolchain(jdkVersion = 17) }`.
 
 Если проект проверяет detekt, исключи папку `build/generated`: созданный код под стиль проекта не подстраивается.
 
