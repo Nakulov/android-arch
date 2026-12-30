@@ -132,7 +132,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: приложение на Dagger доходит от подключения до работающего релиза
   - [x] Задача 1: Имена маршрутов, стеков и фич сохраняются в релизе
-  - [ ] Задача 2: Магазин собирает релиз с R8
+  - [x] Задача 2: Магазин собирает релиз с R8
   - [ ] Задача 3: README ведёт от подключения до релиза
   - [ ] Приёмка
 
@@ -327,7 +327,7 @@
 
 Тест: не применим — в модуле только сборка; имена в релизе проверяет случай «релиз с R8» из задачи 1.
 
-- [ ] 1. `sample/dagger/app-android/build.gradle.kts` — между `plugins { … }` и `dependencies { … }`:
+- [x] 1. `sample/dagger/app-android/build.gradle.kts` — между `plugins { … }` и `dependencies { … }`:
   ```kotlin
   android {
       buildTypes {
@@ -341,10 +341,10 @@
       }
   }
   ```
-- [ ] 2. Запустить `./gradlew :sample:dagger:app-android:assembleRelease` — `BUILD SUCCESSFUL`, есть `sample/dagger/app-android/build/outputs/apk/release/app-android-release.apk`
-- [ ] 3. Запустить `grep "PaymentStack " sample/dagger/app-android/build/outputs/mapping/release/mapping.txt` — слева и справа от стрелки одно имя `io.github.nakulov.strata.sample.dagger.payment.PaymentStack`
-- [ ] 4. Запустить `./gradlew :sample:dagger:app-android:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит
+- [x] 2. Запустить `./gradlew :sample:dagger:app-android:assembleRelease` — `BUILD SUCCESSFUL`, есть `sample/dagger/app-android/build/outputs/apk/release/app-android-release.apk`
+- [x] 3. Запустить `grep "PaymentStack " sample/dagger/app-android/build/outputs/mapping/release/mapping.txt` — слева и справа от стрелки одно имя `io.github.nakulov.strata.sample.dagger.payment.PaymentStack`
+- [x] 4. Запустить `./gradlew :sample:dagger:app-android:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит
 
 ### Задача 3: README ведёт от подключения до релиза
 - Изменить: `strata-dagger/README.md` — плагины Kotlin, первый экран целиком, api-модуль контракта, Activity без своего состояния, релизная сборка
