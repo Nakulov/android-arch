@@ -79,7 +79,7 @@
   - [x] Задача 2: Подключение показывает файлы сборки целиком
   - [x] Задача 3: Первый экран — переключатель с сохранением
   - [x] Задача 4: Контракты показывают переход целиком
-  - [ ] Задача 5: Один компонент приложения и запуск Activity
+  - [x] Задача 5: Один компонент приложения и запуск Activity
   - [ ] Задача 6: Импорты в остальных рецептах
   - [ ] Приёмка
 
@@ -577,7 +577,7 @@ internal val catalogEntry = createScreenEntry<CatalogRoute, CatalogView, Catalog
 
 Тест: не применим — документация. Код проверен сборкой при плане.
 
-- [ ] 1. Строки 363–378 (от блока `AppComponent` до конца блока `rememberStack`) заменить на:
+- [x] 1. Строки 363–378 (от блока `AppComponent` до конца блока `rememberStack`) заменить на:
 
 ````markdown
 ```kotlin
@@ -617,7 +617,7 @@ StrataNavHost(rememberNavigationHolder(stack.screens, SearchRoute))
 ```
 ````
 
-- [ ] 2. Строки 389–400 (от «ViewModel, Router и View самой Activity» до конца блока первой `SearchActivity`) заменить на текст и блок:
+- [x] 2. Строки 389–400 (от «ViewModel, Router и View самой Activity» до конца блока первой `SearchActivity`) заменить на текст и блок:
 
 ```markdown
 ViewModel, Router и View самой Activity тоже создаёт Dagger. `Search…` в примерах ниже — части самой Activity, а не
@@ -641,7 +641,7 @@ class SearchActivity :
 }
 ```
 
-- [ ] 3. Строки 402–420 (от «Граф Activity получает» до конца блока `SearchApplication`) заменить на:
+- [x] 3. Строки 402–420 (от «Граф Activity получает» до конца блока `SearchApplication`) заменить на:
 
 ````markdown
 Граф Activity получает из `Application`. [Компонент приложения](#компонент-приложения) отдаёт `ActivityFactories`,
@@ -681,7 +681,7 @@ class SearchApplication :
 ```
 ````
 
-- [ ] 4. Блок `createParams` (строки 430–434) заменить на:
+- [x] 4. Блок `createParams` (строки 430–434) заменить на:
 
 ```kotlin
 import android.content.Intent
@@ -694,7 +694,7 @@ override fun createParams(intent: Intent): SearchParams {
 }
 ```
 
-- [ ] 5. Блок второй `SearchActivity` (строки 443–456) заменить на:
+- [x] 5. Блок второй `SearchActivity` (строки 443–456) заменить на:
 
 ```kotlin
 import io.github.nakulov.strata.dagger.activity.ActivityEntry
@@ -718,7 +718,7 @@ class SearchActivity :
 }
 ```
 
-- [ ] 6. Строки 464–514 (от «Activity, у которой нет своего состояния» до конца блока `LaunchActivity`) заменить на:
+- [x] 6. Строки 464–514 (от «Activity, у которой нет своего состояния» до конца блока `LaunchActivity`) заменить на:
 
 ````markdown
 Activity, у которой нет своего состояния, только показывает стек. View, ViewModel и фича ей всё равно нужны, фича —
@@ -798,14 +798,14 @@ class LaunchActivity :
 ```
 ````
 
-- [ ] 7. Строку 691 заменить на:
+- [x] 7. Строку 691 заменить на:
 
 ```markdown
 Рядом может быть сообщение Dagger о том, что `StrataAppModule` не найден. Это следствие: сначала исправь ошибку Strata.
 Ошибки Strata в выводе нет — проверь импорт `@StrataApp`: без него Strata компонент не видит.
 ```
 
-- [ ] 8. Коммит
+- [x] 8. Коммит
 
 ### Задача 6: Импорты в остальных рецептах
 - Изменить: `strata-dagger/README.md:177` — «Экран», «Данные из маршрута», «Свой класс экрана», «Контейнер», «Экран с данными контейнера», «Модули экрана»

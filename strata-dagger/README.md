@@ -605,18 +605,37 @@ internal val catalogEntry = createScreenEntry<CatalogRoute, CatalogView, Catalog
 в том числе подключённых через другой модуль:
 
 ```kotlin
+import dagger.Component
+import io.github.nakulov.strata.dagger.activity.ActivityFactories
+import io.github.nakulov.strata.dagger.app.StrataApp
+
 @StrataApp
 @Component(modules = [StrataAppModule::class])
 interface AppComponent {
 
-    fun getMainStack(): StackFactory<MainStack>
+    fun getActivityFactories(): ActivityFactories
 }
 ```
+
+`StrataAppModule` создаётся в пакете компонента, импорт ему не нужен. Методы компонента зависят от того, чем приложение
+открывает экраны. Нужны несколько — добавь их в тот же компонент:
+
+| Чем открываются экраны                                   | Метод компонента                                  |
+|----------------------------------------------------------|---------------------------------------------------|
+| [Activity на Dagger](#activity)                          | `fun getActivityFactories(): ActivityFactories`   |
+| Окно desktop, Compose или Activity без `InjectedActivity` | `fun getMainStack(): StackFactory<MainStack>`     |
+| [Другой стек](#несколько-стеков), например `FilterStack` | `fun getFilterStack(): StackFactory<FilterStack>` |
+
+`StackFactory` и `MainStack` лежат в `io.github.nakulov.strata.dagger.stack`.
 
 Стек хранит его владелец — Activity или окно: повторный вызов отдаёт тот же стек, поворот его не меняет.
 [Activity на Dagger](#activity) находит свой стек сама. В Compose, например в окне desktop:
 
 ```kotlin
+import io.github.nakulov.strata.dagger.stack.rememberStack
+import io.github.nakulov.strata.navigation.host.StrataNavHost
+import io.github.nakulov.strata.navigation.host.rememberNavigationHolder
+
 val stack = rememberStack(appComponent.getMainStack())
 StrataNavHost(rememberNavigationHolder(stack.screens, SearchRoute))
 ```
@@ -630,9 +649,16 @@ StrataNavHost(rememberNavigationHolder(stack.screens, SearchRoute))
 
 ## Activity
 
-ViewModel, Router и View самой Activity тоже создаёт Dagger:
+ViewModel, Router и View самой Activity тоже создаёт Dagger. `Search…` в примерах ниже — части самой Activity, а не
+[первого экрана](#первый-экран-целиком): у неё свой `SearchRouter`, а `SearchView` получает `StackSlot` и рисует в нём
+стек. Нужно только показать стек — возьми `LaunchActivity` из конца раздела.
 
 ```kotlin
+import io.github.nakulov.strata.dagger.activity.ActivityEntry
+import io.github.nakulov.strata.dagger.activity.InjectedActivity
+import io.github.nakulov.strata.navigation.Route
+import io.github.nakulov.strata.screen.news.NoEvents
+
 @ActivityEntry
 class SearchActivity :
     InjectedActivity<SearchViewState, NoEvents, SearchActions, SearchRouter, SearchView, SearchViewModel>(
@@ -643,24 +669,40 @@ class SearchActivity :
 }
 ```
 
-Граф Activity получает из `Application`. Компонент отдаёт `ActivityFactories`, а `Application` реализует
-`InjectedApplication`:
+Граф Activity получает из `Application`. [Компонент приложения](#компонент-приложения) отдаёт `ActivityFactories`,
+а `Application` реализует `InjectedApplication`:
 
 ```kotlin
-@StrataApp
-@Component(modules = [StrataAppModule::class])
-interface AppComponent {
+import android.app.Application
+import io.github.nakulov.strata.dagger.activity.ActivityFactories
+import io.github.nakulov.strata.dagger.activity.InjectedApplication
 
-    fun getActivityFactories(): ActivityFactories
-}
-
-class SearchApplication : Application(), InjectedApplication {
+class SearchApplication :
+    Application(),
+    InjectedApplication {
 
     override val activityFactories: ActivityFactories by lazy {
         DaggerAppComponent.create()
             .getActivityFactories()
     }
 }
+```
+
+`Application` и Activity, с которой начинается приложение, указывают в `AndroidManifest.xml`:
+
+```xml
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:name=".SearchApplication">
+        <activity
+            android:name=".LaunchActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
 ```
 
 - Activity может лежать в любом модуле, а её ViewModel — в другом. Модуль подключается к приложению как модуль экранов.
@@ -672,8 +714,13 @@ class SearchApplication : Application(), InjectedApplication {
 Данные из `Intent` достаёт `createParams`. Их получает через `@Inject` любая часть Activity:
 
 ```kotlin
+import android.content.Intent
+
 override fun createParams(intent: Intent): SearchParams {
-    return SearchParams(query = intent.dataString.orEmpty())
+    return SearchParams(
+        query = intent.dataString
+            .orEmpty(),
+    )
 }
 ```
 
@@ -685,6 +732,13 @@ override fun createParams(intent: Intent): SearchParams {
 контракт, если первый экран лежит в другом модуле:
 
 ```kotlin
+import io.github.nakulov.strata.dagger.activity.ActivityEntry
+import io.github.nakulov.strata.dagger.activity.InjectedActivity
+import io.github.nakulov.strata.navigation.Route
+import io.github.nakulov.strata.navigation.contract.createRoute
+import io.github.nakulov.strata.screen.news.NoEvents
+import javax.inject.Inject
+
 @ActivityEntry
 class SearchActivity :
     InjectedActivity<SearchViewState, NoEvents, SearchActions, SearchRouter, SearchView, SearchViewModel>(
@@ -705,34 +759,58 @@ class SearchActivity :
 - После поворота поля получает новая Activity. Объект без scope создаётся заново, а с `@ScreenScope`, `@StackScope` или
   `@Singleton` остаётся прежним. Саму Activity такому объекту не отдавай: после поворота старая осталась бы в памяти.
 
-Activity, у которой нет своего состояния, только показывает стек. View и ViewModel ей всё равно нужны:
+Activity, у которой нет своего состояния, только показывает стек. View, ViewModel и фича ей всё равно нужны, фича —
+пустая:
 
 ```kotlin
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import io.github.nakulov.strata.core.Feature
+import io.github.nakulov.strata.core.action.Action
+import io.github.nakulov.strata.core.actor.Actor
 import io.github.nakulov.strata.dagger.activity.ActivityEntry
 import io.github.nakulov.strata.dagger.activity.InjectedActivity
 import io.github.nakulov.strata.navigation.Route
 import io.github.nakulov.strata.screen.news.NoEvents
+import io.github.nakulov.strata.screen.news.NoNavigation
 import io.github.nakulov.strata.screen.news.NoNavigationRouter
 import io.github.nakulov.strata.screen.view.NoActions
 import io.github.nakulov.strata.screen.view.StackSlot
 import io.github.nakulov.strata.screen.view.StrataView
 import io.github.nakulov.strata.screen.view.ViewState
 import io.github.nakulov.strata.screen.viewmodel.StrataViewModel
-import kotlinx.coroutines.flow.MutableStateFlow
+import io.github.nakulov.strata.screen.viewmodel.viewStateOf
 import kotlinx.coroutines.flow.StateFlow
 import javax.inject.Inject
+
+data object LaunchState
+
+sealed interface LaunchAction : Action
+
+class LaunchActor
+@Inject constructor() : Actor<LaunchAction, LaunchState, LaunchAction>()
+
+class LaunchFeature
+@Inject constructor(
+    actor: LaunchActor,
+) : Feature<LaunchAction, LaunchState, LaunchAction, NoNavigation>(
+    initialState = LaunchState,
+    actor = actor,
+    reducer = { state, _ -> state },
+)
 
 data object LaunchViewState : ViewState
 
 class LaunchViewModel
-@Inject constructor() : StrataViewModel<LaunchViewState, NoEvents, NoActions, NoNavigationRouter>(
-    features = emptyList(),
+@Inject constructor(
+    launch: LaunchFeature,
+) : StrataViewModel<LaunchViewState, NoEvents, NoActions, NoNavigationRouter>(
+    features = listOf(launch),
     eventClass = NoEvents::class,
 ) {
 
-    override val viewState: StateFlow<LaunchViewState> = MutableStateFlow(LaunchViewState)
+    override val viewState: StateFlow<LaunchViewState> = viewStateOf(launch) { _ -> LaunchViewState }
+
     override val actions: NoActions = NoActions
 }
 
@@ -933,6 +1011,7 @@ android {
 компоненте с `@StrataApp`. Так же проверяется, что контейнер есть в стеке экрана: его мог объявить другой модуль.
 
 Рядом может быть сообщение Dagger о том, что `StrataAppModule` не найден. Это следствие: сначала исправь ошибку Strata.
+Ошибки Strata в выводе нет — проверь импорт `@StrataApp`: без него Strata компонент не видит.
 
 О ViewModel и своём классе экрана с `@Inject`, которые нигде не объявлены, приложение предупреждает:
 «SearchViewModel никто не использует». Сборка при этом проходит: ViewModel из `commonMain` может быть нужна приложению
