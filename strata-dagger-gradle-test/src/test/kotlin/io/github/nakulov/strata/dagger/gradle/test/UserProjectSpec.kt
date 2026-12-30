@@ -49,6 +49,17 @@ class UserProjectSpec : BehaviorSpec({
         }
     }
 
+    // Своих правил R8 у проекта нет: имена держат правила, опубликованные вместе с библиотекой.
+    given(name = "релиз с R8") {
+        project.replaceSources(makeNestedRoute())
+        `when` {
+            val names = project.findReleaseNames(makeNamedClasses())
+            then {
+                names shouldBe makeNamedClasses()
+            }
+        }
+    }
+
     // Перед каждым случаем с Activity проект собирается без ошибки: только после удачной сборки KSP покажет один
     // изменённый файл. Пересборка идёт без clean.
     given(name = "пересборка: у Activity убран @ActivityEntry") {

@@ -12,6 +12,10 @@ kotlin {
     extensions.configure<KotlinMultiplatformAndroidLibraryTarget> {
         // Dagger создаёт фабрики на Java: без этого цель Android их не скомпилирует.
         withJava()
+        optimization {
+            consumerKeepRules.publish = true
+            consumerKeepRules.file(/* path = */ "consumer-rules.pro")
+        }
     }
     sourceSets {
         commonMain.dependencies {

@@ -12,6 +12,13 @@ android {
         applicationId = "user.app"
         minSdk = 24
     }
+    buildTypes {
+        // Своих правил R8 нет: тест проверяет те, что пришли с библиотекой.
+        release {
+            isMinifyEnabled = true
+            proguardFiles(getDefaultProguardFile(/* name = */ "proguard-android-optimize.txt"))
+        }
+    }
 }
 
 kotlin {

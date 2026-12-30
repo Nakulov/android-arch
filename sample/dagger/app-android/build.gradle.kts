@@ -4,6 +4,18 @@ plugins {
     alias(libs.plugins.strata.dagger.app)
 }
 
+android {
+    buildTypes {
+        // Релиз — как у пользователя: с R8. Своих правил нет: понадобились — их не хватает в библиотеке.
+        release {
+            isMinifyEnabled = true
+            proguardFiles(getDefaultProguardFile(/* name = */ "proguard-android-optimize.txt"))
+            // Отладочный ключ: релиз ставится на устройство без своего хранилища ключей.
+            signingConfig = signingConfigs.getByName(/* name = */ "debug")
+        }
+    }
+}
+
 dependencies {
     implementation(projects.strataNavigation)
     implementation(projects.strataScreen)

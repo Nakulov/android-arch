@@ -50,8 +50,9 @@ private const val HISTORY_SCREEN_PATH = "$HISTORY_SOURCES/main/HistoryScreen.kt"
 // Свойство historyEntry в HISTORY_ENTRY_CODE.
 private const val HISTORY_ENTRY_PLACE = "user/history/HistoryEntry.kt:8"
 
-// Компонент с @StrataApp: на нём стоят сообщения о подключённых модулях.
+// Компоненты с @StrataApp, desktop и Android: на них стоят сообщения о подключённых модулях.
 private const val APP_COMPONENT_PLACE = "user/app/AppComponent.kt:11"
+private const val ANDROID_COMPONENT_PLACE = "user/app/AppComponent.kt:12"
 private const val HOME_ENTRY_PATH = "home/src/commonMain/kotlin/user/home/HomeEntry.kt"
 private const val APP_SOURCES = "app-desktop/src/main/kotlin/user/app"
 
@@ -97,6 +98,27 @@ import user.history.api.HistoryContract
 internal fun createArchiveContract(): HistoryContract {
     return HistoryContract { _ -> ArchiveRoute }
 }
+"""
+
+private const val NESTED_ROUTE_CODE = """package user.history
+
+import io.github.nakulov.strata.dagger.entry.ScreenEntry
+import io.github.nakulov.strata.dagger.entry.createCustomScreenEntry
+import io.github.nakulov.strata.navigation.Route
+import kotlinx.serialization.Serializable
+import user.history.main.HistoryScreen
+
+object Promo {
+
+    object Sale {
+
+        @Serializable
+        data object ItemRoute : Route
+    }
+}
+
+@ScreenEntry
+internal val promoEntry = createCustomScreenEntry<Promo.Sale.ItemRoute, HistoryScreen>()
 """
 
 private const val USER_SESSION_CODE = """package user.shared
@@ -244,6 +266,23 @@ internal fun makeAppsBuild(): UserBuild {
     )
 }
 
+// Маршрут внутри обычных классов: сами они не маршруты, и код к ним не обращается.
+fun makeNestedRoute(): Map<String, String?> {
+    return mapOf("$HISTORY_SOURCES/PromoEntry.kt" to NESTED_ROUTE_CODE)
+}
+
+// Классы, на именах которых держится библиотека: маршрут, внешние классы вложенного маршрута, стек и фича. По одному на
+// каждое правило R8. Внешний класс удалён — полное имя маршрута на Android пишется через `$`, а не через точку.
+fun makeNamedClasses(): List<String> {
+    return listOf(
+        "user.search.SearchRoute",
+        "user.history.Promo",
+        "user.history.Promo\$Sale",
+        "io.github.nakulov.strata.dagger.stack.MainStack",
+        "user.shared.feature.plain.PlainFeature",
+    )
+}
+
 internal fun makeProfileBuild(): UserBuild {
     return makeDesktopBuild(
         HISTORY_ROUTE,
@@ -379,7 +418,7 @@ fun makeDeletedActivity(): Map<String, String?> {
 }
 
 fun makeUnusedActivityViewModel(): List<String> {
-    return listOf(element = "$APP_COMPONENT_PLACE: LaunchViewModel $VIEW_MODEL_ADVICE")
+    return listOf(element = "$ANDROID_COMPONENT_PLACE: LaunchViewModel $VIEW_MODEL_ADVICE")
 }
 
 fun makeDeletedHomeEntry(): Map<String, String?> {

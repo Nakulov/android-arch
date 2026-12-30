@@ -1,7 +1,5 @@
 # strata-dagger
 
-> **В разработке.** Модуль ещё меняется: подключай его, только чтобы попробовать.
-
 Экран Strata на Dagger 2. Экран объявляется одной строкой, а его View, ViewModel, фичи и Router создаёт Dagger:
 
 ```kotlin
@@ -36,6 +34,10 @@ plugins {
 }
 ```
 
+- Модулю экранов нужны ещё два плагина Kotlin, версия у них — как у самого Kotlin: `org.jetbrains.kotlin.plugin.compose`
+  для View и `org.jetbrains.kotlin.plugin.serialization` для маршрутов и `Saver`. Приложению нужен первый, если View его
+  Activity лежит в нём.
+- Библиотеку UI, например `org.jetbrains.compose.foundation:foundation`, модуль подключает сам.
 - Плагины работают в Kotlin Multiplatform, Android и Kotlin JVM. Kotlin и Android-плагин подключает проект, KSP — нет.
 - Плагины лежат в том же репозитории, что и модули Strata: добавь его и в `pluginManagement { repositories { … } }`.
 - Плагин приложения показывает ему зависимости его зависимостей: Dagger собирает в нём граф целиком. Модули экранов
@@ -43,6 +45,130 @@ plugins {
 - Модуль с экранами компилируется под JVM 17 или новее: `kotlin { jvmToolchain(17) }`.
 
 Если проект проверяет detekt, исключи папку `build/generated`: созданный код под стиль проекта не подстраивается.
+
+## Первый экран целиком
+
+Строка поиска, которая помнит введённое. Фича:
+
+```kotlin
+import io.github.nakulov.strata.core.Feature
+import io.github.nakulov.strata.core.Reducer
+import io.github.nakulov.strata.core.action.Action
+import io.github.nakulov.strata.core.action.Wish
+import io.github.nakulov.strata.core.actor.Actor
+import io.github.nakulov.strata.core.actor.PassThroughHandler
+import io.github.nakulov.strata.screen.news.NoNavigation
+import javax.inject.Inject
+
+data class SearchState(
+    val query: String = "",
+)
+
+sealed interface SearchAction : Action {
+
+    data class ChangeQuery(
+        val query: String,
+    ) : SearchAction, Wish
+}
+
+class SearchActor
+@Inject constructor() : Actor<SearchAction, SearchState, SearchAction>() {
+
+    init {
+        handle<SearchAction.ChangeQuery>(PassThroughHandler())
+    }
+}
+
+class SearchReducer
+@Inject constructor() : Reducer<SearchState, SearchAction> {
+
+    override fun reduce(state: SearchState, effect: SearchAction): SearchState {
+        return when (effect) {
+            is SearchAction.ChangeQuery -> state.copy(query = effect.query)
+        }
+    }
+}
+
+class SearchFeature
+@Inject constructor(
+    actor: SearchActor,
+    reducer: SearchReducer,
+) : Feature<SearchAction, SearchState, SearchAction, NoNavigation>(
+    initialState = SearchState(),
+    actor = actor,
+    reducer = reducer,
+)
+```
+
+Маршрут, ViewModel, View и объявление:
+
+```kotlin
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.runtime.Composable
+import io.github.nakulov.strata.core.accept
+import io.github.nakulov.strata.dagger.entry.ScreenEntry
+import io.github.nakulov.strata.dagger.entry.createScreenEntry
+import io.github.nakulov.strata.navigation.Route
+import io.github.nakulov.strata.screen.news.NoEvents
+import io.github.nakulov.strata.screen.news.NoNavigationRouter
+import io.github.nakulov.strata.screen.view.StrataView
+import io.github.nakulov.strata.screen.view.ViewActions
+import io.github.nakulov.strata.screen.view.ViewState
+import io.github.nakulov.strata.screen.viewmodel.StrataViewModel
+import io.github.nakulov.strata.screen.viewmodel.viewStateOf
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+import javax.inject.Inject
+
+@Serializable
+@SerialName("search")
+data object SearchRoute : Route
+
+data class SearchViewState(
+    val query: String,
+) : ViewState
+
+interface SearchActions : ViewActions {
+
+    fun changeQuery(query: String)
+}
+
+class SearchViewModel
+@Inject constructor(
+    private val search: SearchFeature,
+) : StrataViewModel<SearchViewState, NoEvents, SearchActions, NoNavigationRouter>(
+    features = listOf(search),
+    eventClass = NoEvents::class,
+), SearchActions {
+
+    override val viewState = viewStateOf(search) { state -> SearchViewState(query = state.query) }
+
+    override val actions: SearchActions
+        get() = this
+
+    override fun changeQuery(query: String) {
+        search.accept(SearchAction.ChangeQuery(query))
+    }
+}
+
+class SearchView
+@Inject constructor() : StrataView<SearchViewState, NoEvents, SearchActions>() {
+
+    @Composable
+    override fun Content(state: SearchViewState, actions: SearchActions) {
+        BasicTextField(value = state.query, onValueChange = { query -> actions.changeQuery(query) })
+    }
+}
+
+@ScreenEntry
+internal val searchEntry = createScreenEntry<SearchRoute, SearchView, SearchViewModel>()
+```
+
+- `accept` и `viewStateOf` — функции-расширения: без импорта компилятор их не найдёт.
+- Фиче без News тип News всё равно нужен — `NoNavigation`.
+- Что умеет каждая часть — в [strata-core](../strata-core/README.md) и [strata-screen](../strata-screen/README.md).
+
+Дальше экрану нужны [компонент приложения](#компонент-приложения) и [Activity](#activity).
 
 ## Экран
 
@@ -208,10 +334,26 @@ internal fun createSearchContract(): SearchContract {
 
 Модуль, который открывает экран, получает `SearchContract` через `@Inject` и о модуле экрана не знает.
 
+Поэтому интерфейс контракта лежит в отдельном api-модуле. Плагин Strata ему не нужен, только навигация:
+
+```kotlin
+dependencies {
+    api("io.github.nakulov.strata:strata-navigation:<версия>")
+}
+```
+
+```kotlin
+import io.github.nakulov.strata.navigation.contract.ScreenContract
+
+fun interface SearchContract : ScreenContract<Unit>
+```
+
 - Контракт без объявленного экрана соберётся, а переход закончится ошибкой «Экран SearchRoute не объявлен ни в одном
   стеке».
 - Контракту нужна зависимость из графа — вместо `@ContractEntry` напиши обычный модуль с `@Provides` и подключи его к
   компоненту приложения.
+- Маршрут контракта без параметра — `search.createRoute()`. Это функция-расширение из
+  `io.github.nakulov.strata.navigation.contract`: без импорта компилятор пишет «No value passed for parameter 'input'».
 
 ## Компонент приложения
 
@@ -319,6 +461,58 @@ class SearchActivity :
 - После поворота поля получает новая Activity. Объект без scope создаётся заново, а с `@ScreenScope`, `@StackScope` или
   `@Singleton` остаётся прежним. Саму Activity такому объекту не отдавай: после поворота старая осталась бы в памяти.
 
+Activity, у которой нет своего состояния, только показывает стек. View и ViewModel ей всё равно нужны:
+
+```kotlin
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import io.github.nakulov.strata.dagger.activity.ActivityEntry
+import io.github.nakulov.strata.dagger.activity.InjectedActivity
+import io.github.nakulov.strata.navigation.Route
+import io.github.nakulov.strata.screen.news.NoEvents
+import io.github.nakulov.strata.screen.news.NoNavigationRouter
+import io.github.nakulov.strata.screen.view.NoActions
+import io.github.nakulov.strata.screen.view.StackSlot
+import io.github.nakulov.strata.screen.view.StrataView
+import io.github.nakulov.strata.screen.view.ViewState
+import io.github.nakulov.strata.screen.viewmodel.StrataViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import javax.inject.Inject
+
+data object LaunchViewState : ViewState
+
+class LaunchViewModel
+@Inject constructor() : StrataViewModel<LaunchViewState, NoEvents, NoActions, NoNavigationRouter>(
+    features = emptyList(),
+    eventClass = NoEvents::class,
+) {
+
+    override val viewState: StateFlow<LaunchViewState> = MutableStateFlow(LaunchViewState)
+    override val actions: NoActions = NoActions
+}
+
+class LaunchView
+@Inject constructor(
+    private val stack: StackSlot,
+) : StrataView<LaunchViewState, NoEvents, NoActions>() {
+
+    @Composable
+    override fun Content(state: LaunchViewState, actions: NoActions) {
+        stack.Content(Modifier)
+    }
+}
+
+@ActivityEntry
+class LaunchActivity :
+    InjectedActivity<LaunchViewState, NoEvents, NoActions, NoNavigationRouter, LaunchView, LaunchViewModel>(
+        LaunchViewModel::class,
+    ) {
+
+    override val startRoute: Route = SearchRoute
+}
+```
+
 ## Маршрут в другую Activity
 
 Маршрут может открывать не экран, а Activity — свою или чужую:
@@ -421,6 +615,37 @@ interface SearchTestComponent {
 
     fun screens(): Set<ScreenFactory<*>>
 }
+```
+
+## Релизная сборка
+
+R8 включается как в любом Android-приложении. Правила для Strata писать не нужно: они приходят вместе с библиотекой.
+
+```kotlin
+android {
+    buildTypes {
+        release {
+            isMinifyEnabled = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+        }
+    }
+}
+```
+
+Маршруты, стеки и фичи сохраняют в релизе свои имена: по ним ошибка называет экран и стек, а фича находит сохранённое
+состояние. Остальные классы R8 переименовывает, поэтому ViewModel и Router в логах релиза — под короткими именами.
+
+Проект отключает правила библиотек — добавь эти в свой файл правил. Пары с `-if` нужны маршруту,
+вложенному в другой класс:
+
+```proguard
+-keepnames class * implements io.github.nakulov.strata.navigation.Route
+-keepnames class * implements io.github.nakulov.strata.dagger.stack.Stack
+-keepnames class * extends io.github.nakulov.strata.core.Feature
+-if class **$* implements io.github.nakulov.strata.navigation.Route
+-keep class <1>
+-if class **$*$* implements io.github.nakulov.strata.navigation.Route
+-keep class <1>$<2>
 ```
 
 ## Ошибки сборки

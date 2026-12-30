@@ -7,6 +7,9 @@ import java.io.File
 private const val LOCAL_PROPERTIES = "local.properties"
 private const val APP_SCRIPT_PATH = "app-desktop/build.gradle.kts"
 private const val ANDROID_MODULE_PATH = "app-android/build/generated/ksp/debug/kotlin/user/app/StrataAppModule.kt"
+private const val RELEASE_MINIFY = ":app-android:minifyReleaseWithR8"
+private const val MAPPING_PATH = "app-android/build/outputs/mapping/release/mapping.txt"
+private const val MAPPING_ARROW = " -> "
 private const val ROUTE_PREFIX = "route: "
 private const val SUGGEST_PREFIX = "suggest: "
 private const val CONTRACT_PREFIX = "contract: "
@@ -90,6 +93,20 @@ internal class UserProject(
             WARNING_PREFIX,
             UNUSED_TEXT,
         )
+    }
+
+    // Собирает релиз с R8 и возвращает имена классов classes в нём — из карты R8. Удалённого класса в списке нет.
+    fun findReleaseNames(classes: List<String>): List<String> {
+        createRunner(listOf(RELEASE_MINIFY)).build()
+        val lines = directory.resolve(MAPPING_PATH)
+            .readLines()
+        return classes.flatMap { name -> findMappedNames(lines, prefix = name + MAPPING_ARROW) }
+    }
+
+    // Строка класса в карте: `исходное имя -> имя в релизе:`.
+    private fun findMappedNames(lines: List<String>, prefix: String): List<String> {
+        return lines.filter { line -> line.startsWith(prefix) }
+            .map { line -> line.removeSurrounding(prefix, suffix = ":") }
     }
 
     // Путь папки убран: она у каждого запуска своя.
