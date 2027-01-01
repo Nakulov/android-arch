@@ -26,7 +26,7 @@ Packages отдаёт пакеты только по токену.
 ## Выпуск
 
 Тег `vX.Y.Z` на коммите `dev` запускает `.github/workflows/release.yml`: все модули публикуются версией `X.Y.Z`
-в GitHub Packages. Подключение у потребителя — репозиторий `https://maven.pkg.github.com/Nakulov/android-arch`
+в GitHub Packages. Подключение у потребителя — репозиторий `https://maven.pkg.github.com/Nakulov/strata`
 с тем же токеном.
 
 ## Проверка соглашений у потребителя
