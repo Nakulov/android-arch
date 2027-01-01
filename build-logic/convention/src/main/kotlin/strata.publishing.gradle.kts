@@ -25,13 +25,13 @@ publishing {
         .configureEach {
             pom {
                 name = project.name
-                url = "https://github.com/Nakulov/android-arch"
+                url = "https://github.com/Nakulov/strata"
             }
         }
     repositories {
         maven {
             name = "GitHubPackages"
-            url = uri(/* path = */ "https://maven.pkg.github.com/Nakulov/android-arch")
+            url = uri(/* path = */ "https://maven.pkg.github.com/Nakulov/strata")
             // Логин и токен — свойства GitHubPackagesUsername / GitHubPackagesPassword, нужны только при publish.
             credentials(PasswordCredentials::class)
         }
